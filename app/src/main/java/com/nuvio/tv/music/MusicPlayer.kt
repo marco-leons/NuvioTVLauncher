@@ -29,6 +29,8 @@ import com.music.bitchord.data.model.durationMillis
 import com.music.bitchord.data.YtMusicRepository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.radio.RadioPlayback
+import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -321,6 +323,8 @@ object MusicPlayer {
         if (MusicSettings.keepPlayingWhileBrowsing.value) return
         // A OneTube video carried on as audio has its own setting (OneTube → background).
         if (com.nuvio.tv.youtube.OneTubeBackground.owns(_state.value.song)) return
+        // Radio keeps playing, as it does when started from a radio row on Home.
+        if (RadioStation.isRadio(_state.value.song)) return
         if (_state.value.isPlaying || _state.value.isBuffering) pause()
     }
 
@@ -337,6 +341,12 @@ object MusicPlayer {
             player?.pause()
             _state.update { it.copy(isPlaying = false, positionMs = it.durationMs) }
             com.nuvio.tv.youtube.OneTubeBackground.onAudioEnded()
+            return
+        }
+        // A radio stream that ends has dropped: stop on it instead of switching station.
+        if (auto && RadioStation.isRadio(current.song)) {
+            player?.pause()
+            _state.update { it.copy(isPlaying = false) }
             return
         }
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
@@ -748,7 +758,7 @@ object MusicPlayer {
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     if (reloading) p.volume = 1f else startFadeIn()
-                    if (!reloading && !com.nuvio.tv.youtube.OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                    if (!reloading && !com.nuvio.tv.youtube.OneTubeBackground.owns(song) && !RadioStation.isRadio(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -817,6 +827,7 @@ object MusicPlayer {
         stream?.sourceName?.takeIf { it.isNotBlank() }?.let { return it }
         val id = song.videoId
         return when {
+            RadioStation.isRadio(song) -> "Radio"
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
             id.startsWith("local:") || song.localUri != null -> "This device"
@@ -975,6 +986,13 @@ object MusicPlayer {
             _state.update { it.copy(isPlaying = isPlaying) }
         }
 
+        /** A radio stream names the song on air: show it under the station's name. */
+        override fun onMetadata(metadata: androidx.media3.common.Metadata) {
+            if (!RadioStation.isRadio(_state.value.song)) return
+            val onAir = RadioPlayback.liveTitle(metadata) ?: return
+            _state.update { s -> s.copy(song = s.song?.copy(artist = onAir)) }
+        }
+
         override fun onPlayerError(error: PlaybackException) {
             if (MusicStreamRecovery.shouldRetry(_state.value.song, error)) {
                 Log.i("MusicPlayer", "links refused for ${_state.value.song?.videoId}; looking it up again")
@@ -1058,7 +1076,7 @@ object MusicPlayer {
         val position = resumePositionMs
         resumeVideoId = null
         resumePositionMs = 0L
-        if (position > 0L) runCatching { p.seekTo(position) }
+        if (position > 0L && !RadioStation.isRadio(song)) runCatching { p.seekTo(position) }
     }
 
     /** Where the track is right now, to the millisecond (the state's position ticks less often). */
@@ -1135,6 +1153,7 @@ object MusicPlayer {
     private fun trackListening() {
         val p = player ?: return
         val song = _state.value.song ?: return
+        if (RadioStation.isRadio(song)) return
         if (!p.isPlaying) {
             lastListenTickMs = 0L
             return

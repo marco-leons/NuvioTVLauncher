@@ -178,6 +178,7 @@ object MusicScrobbler {
                 val config = _config.value
                 if (!config.enabled || !config.configured) return@collect
                 val song = state.song ?: return@collect
+                if (com.nuvio.tv.radio.RadioStation.isRadio(song)) return@collect
                 if (song.videoId != lastSongId) {
                     lastSongId = song.videoId
                     lastPositionMs = 0L

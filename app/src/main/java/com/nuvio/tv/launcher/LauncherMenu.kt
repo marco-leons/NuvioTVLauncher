@@ -134,7 +134,7 @@ class LauncherMenu(
     private val pinned: List<String>,
     private val items: Map<String, DrawerItem>,
     private val playingApp: String?,
-    /** Music or OneTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
+    /** Music, Radio or OneTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
     val playingPage: String?
 ) {
     /** The page order with pinned apps in it. */
@@ -182,6 +182,7 @@ fun rememberLauncherMenu(): LauncherMenu {
     val playingPage = when (NowPlaying.inApp.collectAsState().value?.takeIf { dots && it.isPlaying }?.source) {
         NowPlayingSource.MUSIC -> SideMenuPages.MUSIC
         NowPlayingSource.ONETUBE -> SideMenuPages.YOUTUBE
+        NowPlayingSource.RADIO -> SideMenuPages.RADIO
         else -> null
     }
     val packages = remember(pinned, playingApp) { (pinned + listOfNotNull(playingApp)).distinct() }

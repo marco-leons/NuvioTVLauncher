@@ -72,3 +72,9 @@ Lcom/nuvio/tv/ui/screens/setup/*LauncherHostCompose*;
 HSPLcom/nuvio/tv/ui/screens/setup/*LauncherHostCompose*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*HomeSportsCard*;
 HSPLcom/nuvio/tv/ui/screens/home/*HomeSportsCard*;->**(**)**
+Lcom/nuvio/tv/livetv/home/*HomeRadioRows*;
+HSPLcom/nuvio/tv/livetv/home/*HomeRadioRows*;->**(**)**
+Lcom/nuvio/tv/radio/RadioLibrary*;
+HSPLcom/nuvio/tv/radio/RadioLibrary*;->**(**)**
+Lcom/nuvio/tv/radio/RadioStation*;
+HSPLcom/nuvio/tv/radio/RadioStation*;->**(**)**

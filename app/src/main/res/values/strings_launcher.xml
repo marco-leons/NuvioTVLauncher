@@ -396,4 +396,30 @@
 <string name="launcher_settings_starting">Starting</string>
     <string name="launcher_settings_sync_part">Launcher, OneTube and Music</string>
     <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and OneTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
+
+    <!-- Radio (tab inside Music, side menu entry, Home rows) -->
+    <string name="music_tab_radio">Radio</string>
+    <string name="radio_nav_label">Radio</string>
+    <string name="radio_search_label">SEARCH STATIONS</string>
+    <string name="radio_search_placeholder">Station name</string>
+    <string name="radio_search_button">Search</string>
+    <string name="radio_favorite_playing">Add %1$s to Favorites</string>
+    <string name="radio_unfavorite_playing">Remove %1$s from Favorites</string>
+    <string name="radio_genres">Genres</string>
+    <string name="radio_row_results">Results for \u201c%1$s\u201d</string>
+    <string name="radio_row_favorites">Favorite Stations</string>
+    <string name="radio_row_recent">Recently Played</string>
+    <string name="radio_row_popular_in">Popular in %1$s</string>
+    <string name="radio_row_popular_worldwide">Popular Worldwide</string>
+    <string name="radio_offline_title">Radio Is Unavailable</string>
+    <string name="radio_offline_message">The station directory didn\'t answer. Check your connection and open Radio again.</string>
+    <string name="radio_empty_title">No Stations Yet</string>
+    <string name="radio_empty_message">Search for a station or pick a genre to start listening.</string>
+    <string name="home_rows_radio_favorites_title">Favorite Radio Stations</string>
+    <string name="home_rows_radio_recent_title">Recently Played Radio</string>
+    <string name="home_rows_radio_popular_title">Popular Radio Near You</string>
+    <string name="home_rows_pick_radio_favorites_hint">The stations you saved in Music\'s Radio tab. OK plays one; hold OK to take it off your favorites</string>
+    <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one to save it to your favorites</string>
+    <string name="home_rows_pick_radio_popular_hint">The most played stations in your country. Hold OK on one to save it to your favorites</string>
+    <string name="home_rows_radio_desc">Radio stations. OK plays one, hold OK saves it to your favorites</string>
 </resources>

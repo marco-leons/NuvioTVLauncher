@@ -169,6 +169,11 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             "YouTube Music browsing, playback, lyrics, downloads, library and party",
             id !in hidden
         ) { setHidden(id, id !in hidden) }
+        SideMenuPages.RADIO -> PageRow(
+            "Radio",
+            "Opens Music on its Radio tab: internet radio stations, favorites and genres",
+            id !in hidden
+        ) { setHidden(id, id !in hidden) }
         else -> PageRow(id, "", true) {}
     }
 

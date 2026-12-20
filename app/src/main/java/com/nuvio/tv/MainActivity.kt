@@ -49,6 +49,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.LibraryMusic
@@ -1060,7 +1061,8 @@ open class MainActivity : ComponentActivity() {
                     var optimisticRoute by remember { mutableStateOf<String?>(null) }
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val actualRoute = navBackStackEntry?.destination?.route
-                    val currentRoute = optimisticRoute ?: actualRoute
+                    // The Radio menu entry opens Music (on its Radio tab).
+                    val currentRoute = optimisticRoute?.let { if (it == com.nuvio.tv.radio.RADIO_MENU_ROUTE) Screen.Music.route else it } ?: actualRoute
                     startupDestination = startupDestinationForRoute(actualRoute ?: startDestination)
 
                     LaunchedEffect(actualRoute) {
@@ -1422,6 +1424,7 @@ open class MainActivity : ComponentActivity() {
                             // OneTube and Music are ordinary menu pages, so Menu & Features can switch them off and move them.
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = "OneTube", icon = Icons.Default.PlayCircle, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = com.nuvio.tv.radio.RADIO_MENU_ROUTE, label = "Radio", icon = Icons.Default.Radio, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
                         }
                         buildList {
@@ -3134,6 +3137,12 @@ private fun navigateToDrawerRoute(
     currentRoute: String?,
     targetRoute: String
 ) {
+    // Radio is Music's Radio tab: its menu entry opens Music there.
+    if (targetRoute == com.nuvio.tv.radio.RADIO_MENU_ROUTE) {
+        com.nuvio.tv.music.MusicLaunchRequest.requestRadio()
+        navigateToDrawerRoute(navController, currentRoute, Screen.Music.route)
+        return
+    }
     // OneTube playing in the background as audio: its page opens on that video again.
     if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()) return
     // Search picked from the side menu always shows everything, even when the

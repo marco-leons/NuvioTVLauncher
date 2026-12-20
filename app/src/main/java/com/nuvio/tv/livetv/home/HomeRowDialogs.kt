@@ -61,7 +61,7 @@ import kotlinx.coroutines.delay
 private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT }
 
 @Composable
-private fun Heading(text: String) {
+internal fun Heading(text: String) {
     Text(
         text = text.uppercase(),
         style = MaterialTheme.typography.labelMedium,
@@ -262,7 +262,7 @@ private fun cardOutlineIcon(name: String, left: Float, top: Float, right: Float,
 
 /** One choice in the Add a row lists: icon, full name, what it is, and (for some) how many. */
 @Composable
-private fun Choice(
+internal fun Choice(
     icon: ImageVector?,
     title: String,
     subtitle: String?,
@@ -299,7 +299,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 11
+    val count = 14
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -420,6 +420,7 @@ private fun LazyListScope.mainChoices(
             onClick = { onAdd(HomeLiveRow.recordings()) }
         )
     }
+    radioChoices(firstPosition = 12, count = count, onFocused = onFocused, onAdd = onAdd)
 }
 
 private fun LazyListScope.emptyNote(text: @Composable () -> String) {

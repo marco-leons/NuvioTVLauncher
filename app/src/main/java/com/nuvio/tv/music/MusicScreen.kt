@@ -117,6 +117,14 @@ fun MusicScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showNowPlaying by remember { mutableStateOf(MusicLaunchRequest.consumeNowPlaying()) }
+    // The side menu's Radio entry opens Music on its Radio tab.
+    val radioAsked by MusicLaunchRequest.radio.collectAsState()
+    LaunchedEffect(radioAsked) {
+        if (radioAsked) {
+            MusicLaunchRequest.radio.value = false
+            viewModel.selectTab(MusicTab.RADIO)
+        }
+    }
     var musicVideo by remember { mutableStateOf<MusicVideoRequest?>(null) }
     var musicVideoMinimized by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
@@ -629,6 +637,7 @@ fun MusicScreen(
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
+                    state.tab == MusicTab.RADIO -> com.nuvio.tv.radio.RadioTab()
                     else -> MusicSearchScreen(
                         state = state.search,
                         onQueryChange = viewModel::onSearchQueryChanged,
@@ -969,6 +978,16 @@ private fun MusicNavigationPill(
                 Modifier
             },
             onClick = { onTabSelected(MusicTab.LOCAL) }
+        )
+        MusicTopNavItem(
+            label = stringResource(R.string.music_tab_radio),
+            selected = selectedTab == MusicTab.RADIO,
+            modifier = if (selectedTab == MusicTab.RADIO) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.RADIO) }
         )
         MusicTopNavItem(
             label = stringResource(R.string.music_tab_search),

@@ -1,0 +1,178 @@
+package com.nuvio.tv.livetv.home
+
+import android.content.Context
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Radio
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.R
+import com.nuvio.tv.core.media.NowPlaying
+import com.nuvio.tv.domain.model.CatalogRow
+import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.radio.RadioBrowserApi
+import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioPlayback
+import com.nuvio.tv.radio.RadioStation
+import java.util.Locale
+
+/**
+ * Home's radio rows, added from Add a row: your favourite stations, the ones played last, or the
+ * most played near you. They are drawn by Home as poster rows (like Downloaded and Recordings);
+ * OK plays the station with the rest of the row as its queue, hold OK adds it to (or takes it off)
+ * your favourites, and See all opens Music's Radio tab.
+ */
+internal object HomeRadioRows {
+    const val ADDON = "nuvio-radio"
+    const val SOURCE_FAVORITES = "favorites"
+    const val SOURCE_RECENT = "recent"
+    const val SOURCE_POPULAR = "popular"
+    private const val CARD = "nuvioradio:"
+
+    /** Each radio row's stations, by row id, as last shown. */
+    @Volatile
+    private var lists: Map<String, List<RadioStation>> = emptyMap()
+
+    @Volatile
+    private var appContext: Context? = null
+
+    fun isCard(id: String): Boolean = id.startsWith(CARD)
+
+    /** Row ids are letters and digits and station ids are UUIDs, so neither has a ':'. */
+    private fun cardId(rowId: String, stationId: String) = "$CARD$rowId:$stationId"
+
+    /** The row's stations and the card's place in them. */
+    private fun find(id: String): Pair<List<RadioStation>, Int>? {
+        if (!isCard(id)) return null
+        val parts = id.removePrefix(CARD).split(':', limit = 2)
+        if (parts.size != 2) return null
+        val stations = lists[parts[0]] ?: return null
+        val index = stations.indexOfFirst { it.id == parts[1] }
+        return if (index < 0) null else stations to index
+    }
+
+    /** OK on a card: plays it. False for any other card. */
+    fun open(id: String): Boolean {
+        if (!isCard(id)) return false
+        val (stations, index) = find(id) ?: return true
+        appContext?.let { RadioPlayback.play(it, stations, index) }
+        return true
+    }
+
+    /** Hold OK on a card: adds the station to your favourites, or takes it off. */
+    fun longPress(id: String): Boolean {
+        if (!isCard(id)) return false
+        val (stations, index) = find(id) ?: return true
+        RadioLibrary.toggleFavorite(stations[index])
+        return true
+    }
+
+    fun seeAll(addonId: String): Boolean {
+        if (addonId != ADDON) return false
+        NowPlaying.openRadio()
+        return true
+    }
+
+    fun title(context: Context, source: String): String = context.getString(
+        when (source) {
+            SOURCE_RECENT -> R.string.home_rows_radio_recent_title
+            SOURCE_POPULAR -> R.string.home_rows_radio_popular_title
+            else -> R.string.home_rows_radio_favorites_title
+        }
+    )
+
+    /** The cards of the radio rows in [rows] (by row id); a row with no stations is left out. */
+    @Composable
+    fun rememberRows(rows: List<HomeLiveRow>, names: Map<String, String>): Map<String, CatalogRow> {
+        val context = LocalContext.current
+        remember(context) { RadioLibrary.init(context) }
+        val favorites by RadioLibrary.favorites.collectAsStateWithLifecycle()
+        val recents by RadioLibrary.recents.collectAsStateWithLifecycle()
+        val wantsPopular = rows.any { it.source == SOURCE_POPULAR }
+        val popular by produceState(initialValue = emptyList<RadioStation>(), wantsPopular) {
+            if (wantsPopular) value = runCatching { RadioBrowserApi.popular(Locale.getDefault().country) }.getOrDefault(emptyList())
+        }
+        val stationsByRow = remember(rows, favorites, recents, popular) {
+            rows.associate { r ->
+                r.id to when (r.source) {
+                    SOURCE_RECENT -> recents
+                    SOURCE_POPULAR -> popular
+                    else -> favorites
+                }
+            }
+        }
+        SideEffect {
+            lists = stationsByRow
+            appContext = context.applicationContext
+        }
+        return remember(rows, names, stationsByRow) {
+            rows.mapNotNull { r ->
+                val stations = stationsByRow[r.id].orEmpty()
+                if (stations.isEmpty()) return@mapNotNull null
+                val wide = r.shape == HomeLiveRow.SHAPE_LANDSCAPE
+                val name = names[r.id] ?: r.title
+                r.id to CatalogRow(
+                    addonId = ADDON,
+                    addonName = name,
+                    addonBaseUrl = ADDON,
+                    catalogId = "radio:${r.id}",
+                    catalogName = name,
+                    type = ContentType.MOVIE,
+                    items = stations.map { s ->
+                        MetaPreview(
+                            id = cardId(r.id, s.id),
+                            type = ContentType.MOVIE,
+                            name = s.name,
+                            poster = s.logoUrl,
+                            posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
+                            background = null,
+                            logo = null,
+                            description = s.subtitle.ifBlank { null },
+                            releaseInfo = s.subtitle.ifBlank { null },
+                            imdbRating = null,
+                            genres = s.tags.take(3)
+                        )
+                    },
+                    isLoading = false,
+                    hasMore = false
+                )
+            }.toMap()
+        }
+    }
+}
+
+/** Add a row's Radio choices (Choice and Heading are the Add a row list's own). */
+internal fun LazyListScope.radioChoices(
+    firstPosition: Int,
+    count: Int,
+    onFocused: (Int, Int) -> Unit,
+    onAdd: (HomeLiveRow) -> Unit
+) {
+    item(key = "h_radio") { Heading(stringResource(R.string.radio_nav_label)) }
+    val choices = listOf(
+        Triple(HomeRadioRows.SOURCE_FAVORITES, Icons.Default.Star, R.string.home_rows_pick_radio_favorites_hint),
+        Triple(HomeRadioRows.SOURCE_RECENT, Icons.Default.History, R.string.home_rows_pick_radio_recent_hint),
+        Triple(HomeRadioRows.SOURCE_POPULAR, Icons.Default.Radio, R.string.home_rows_pick_radio_popular_hint)
+    )
+    choices.forEachIndexed { i, (source, icon, hint) ->
+        item(key = "radio_$source") {
+            Choice(
+                icon = icon,
+                title = HomeRadioRows.title(LocalContext.current, source),
+                subtitle = stringResource(hint),
+                onFocused = { onFocused(firstPosition + i, count) },
+                onClick = { onAdd(HomeLiveRow.radio(source)) }
+            )
+        }
+    }
+}
