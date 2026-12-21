@@ -236,7 +236,8 @@ internal object HomeMusicRows {
         id = cardId(rowId, index),
         type = ContentType.MOVIE,
         name = title,
-        poster = image,
+        // Music thumbnails come small (60-120 px); ask YouTube for a sharp one.
+        poster = MusicArtistArt.tile(image),
         posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
         background = art[cardId(rowId, index)] ?: MusicArtistArt.cover(image),
         logo = null,

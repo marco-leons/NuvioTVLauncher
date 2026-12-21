@@ -44,6 +44,9 @@ object MusicArtistArt {
         return id
     }
 
+    /** A tile's cover at a size that stays sharp on a TV (only Google-hosted art can be resized). */
+    fun tile(url: String?): String? = url.artworkAt(544)
+
     /** The cover itself at backdrop size, for a tile whose artist isn't known. */
     fun cover(url: String?): String? = url.artworkAt(SIZE)
 }
