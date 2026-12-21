@@ -456,4 +456,6 @@
     <string name="music_pin_added">Pinned %1$s to Your Music on Home.</string>
     <string name="music_pin_removed">Removed %1$s from Your Music.</string>
     <string name="music_pin_open_failed">Couldn\'t open %1$s.</string>
+    <string name="home_rows_music_shuffle">Shuffle</string>
+    <string name="home_rows_music_shuffle_hint">Show the row in a random order each time Home loads it. Off keeps the playlist\'s own order.</string>
 </resources>

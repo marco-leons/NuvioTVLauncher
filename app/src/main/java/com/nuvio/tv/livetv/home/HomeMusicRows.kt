@@ -18,6 +18,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
@@ -56,6 +57,8 @@ internal object HomeMusicRows {
     const val ACCOUNT_LIKED = "liked:account"
     /** [HomeLiveRow.source]: Your Music, what you pinned in Music ([MusicHomePins]). */
     const val PINS = "pins"
+    /** [HomeLiveRow.sort]: the row in a random order (otherwise the playlist's own, "yours"). */
+    const val SHUFFLED = "random"
     private const val CARD = "nuviomusic:"
 
     /** Each playlist row's songs, by row id, as last shown. */
@@ -134,7 +137,9 @@ internal object HomeMusicRows {
         val liked by MusicLibrary.liked.collectAsStateWithLifecycle()
         remember(context) { MusicHomePins.init(context) }
         val pins by MusicHomePins.pins.collectAsStateWithLifecycle()
-        val pinRows = remember(rows, pins) { rows.filter { it.source == PINS }.associate { it.id to pins } }
+        val pinRows = remember(rows, pins) {
+            rows.filter { it.source == PINS }.associate { it.id to if (it.sort == SHUFFLED) pins.shuffled() else pins }
+        }
         val accountIds = remember(rows) {
             rows.mapNotNull { r -> r.source.takeIf { it.startsWith(ACCOUNT) || it == ACCOUNT_LIKED } }.distinct()
         }
@@ -157,11 +162,11 @@ internal object HomeMusicRows {
         }
         val songsByRow = remember(rows, local, liked, account) {
             rows.associate { r ->
-                r.id to when {
+                r.id to (when {
                     r.source == LIKED -> liked.map { it.toSong() }
                     r.source.startsWith(ACCOUNT) || r.source == ACCOUNT_LIKED -> account[r.source].orEmpty()
                     else -> local.firstOrNull { it.id == r.source.removePrefix(LOCAL) }?.songs.orEmpty().map { it.toSong() }
-                }
+                }).let { if (r.sort == SHUFFLED) it.shuffled() else it }
             }
         }
         // Behind a highlighted tile: its artist's picture, loaded after the row shows.
@@ -246,6 +251,18 @@ internal object HomeMusicRows {
         imdbRating = null,
         genres = emptyList()
     )
+}
+
+/** A Music row's options: Shuffle (a random order each time Home loads it) or the playlist's own order. */
+internal fun LazyListScope.musicRowOptions(row: HomeLiveRow, save: (HomeLiveRow) -> Unit) {
+    item(key = "music_order") {
+        SettingsToggleRow(
+            title = stringResource(R.string.home_rows_music_shuffle),
+            subtitle = stringResource(R.string.home_rows_music_shuffle_hint),
+            checked = row.sort == HomeMusicRows.SHUFFLED,
+            onToggle = { save(row.copy(sort = if (row.sort == HomeMusicRows.SHUFFLED) "yours" else HomeMusicRows.SHUFFLED)) }
+        )
+    }
 }
 
 /** A playlist Add a row can offer: [source] is the row's source, [count] null when not known. */

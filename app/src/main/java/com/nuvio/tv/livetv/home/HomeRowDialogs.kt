@@ -722,6 +722,7 @@ fun HomeRowOptionsDialog(
             }
             if (vod || saved) {
                 // On Demand, Downloaded and Recordings rows are Nuvio's own poster rows: OK works as on Home.
+                if (row.kind == HomeLiveRow.KIND_MUSIC) musicRowOptions(row, ::save)
             } else if (sports) {
                 item(key = "soon") {
                     SettingsToggleRow(
