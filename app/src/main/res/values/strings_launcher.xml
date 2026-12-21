@@ -435,24 +435,23 @@
     <string name="home_rows_radio_favorites_title">Favorite Radio Stations</string>
     <string name="home_rows_radio_recent_title">Recently Played Radio</string>
     <string name="home_rows_radio_popular_title">Popular Radio Stations</string>
-    <string name="home_rows_pick_radio_favorites_hint">The stations you saved in Music\'s Radio tab. OK plays one; hold OK to take it off your favorites</string>
-    <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one to save it to your favorites</string>
-    <string name="home_rows_pick_radio_popular_hint">The most played stations in the country picked in Music\'s Radio tab. Hold OK on one to save it to your favorites</string>
-    <string name="home_rows_radio_desc">Radio stations. OK plays one, hold OK saves it to your favorites</string>
+    <string name="home_rows_pick_radio_favorites_hint">The stations you saved in Music\'s Radio tab. OK plays one; hold OK for its options</string>
+    <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one for its options</string>
+    <string name="home_rows_pick_radio_popular_hint">The most played stations in the country picked in Music\'s Radio tab. Hold OK on one for its options</string>
+    <string name="home_rows_radio_desc">Radio stations. OK plays one, hold OK for its options</string>
     <string name="home_rows_section_music">Music</string>
     <string name="home_rows_pick_music_playlist">A Playlist</string>
     <string name="home_rows_pick_music_playlist_title">Pick a Playlist</string>
-    <string name="home_rows_pick_music_playlist_hint">Liked Songs or one of your playlists, on this TV or on YouTube Music, its songs as a row. OK plays from that song; hold OK to like it</string>
+    <string name="home_rows_pick_music_playlist_hint">Liked Songs or one of your playlists, on this TV or on YouTube Music, its songs as a row. OK plays from that song; hold OK for its options</string>
     <string name="home_rows_pick_music_loading">Loading your playlists…</string>
     <string name="home_rows_pick_music_none">No playlists yet. Make one in Music, or sign in to YouTube Music there.</string>
-    <string name="home_rows_music_desc">A Music playlist. OK plays from a song, hold OK likes it</string>
-    <string name="home_rows_music_unliked">Removed %1$s from Liked Songs.</string>
+    <string name="home_rows_music_desc">A Music playlist. OK plays from a song, hold OK for its options</string>
     <plurals name="home_rows_music_songs_count">
         <item quantity="one">%d song</item>
         <item quantity="other">%d songs</item>
     </plurals>
     <string name="home_rows_music_pins_title">Your Music</string>
-    <string name="home_rows_pick_music_pins_hint">The songs, albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK to unpin it</string>
+    <string name="home_rows_pick_music_pins_hint">The songs, albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK for its options</string>
     <string name="music_pin_to_home">Pin to Home</string>
     <string name="music_pin_on_home">On Home</string>
     <string name="music_pin_home_chip">Home</string>
@@ -461,4 +460,9 @@
     <string name="music_pin_open_failed">Couldn\'t open %1$s.</string>
     <string name="home_rows_music_shuffle">Shuffle</string>
     <string name="home_rows_music_shuffle_hint">Show the row in a random order each time Home loads it. Off keeps the playlist\'s own order.</string>
+    <string name="music_menu_like">Add to Liked Songs</string>
+    <string name="music_menu_unlike">Remove from Liked Songs</string>
+    <string name="music_menu_unpin">Remove from Your Music</string>
+    <string name="music_menu_on_air_like">Add the Song on Air to Liked Songs</string>
+    <string name="music_menu_on_air_to_playlist">Add the Song on Air to a Playlist</string>
 </resources>

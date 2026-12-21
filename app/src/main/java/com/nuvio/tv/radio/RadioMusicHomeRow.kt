@@ -41,6 +41,7 @@ internal fun RadioMusicHomeRow(onPlayed: () -> Unit) {
         onItemClick = { _, index ->
             RadioPlayback.play(context, stations, index)
             onPlayed()
-        }
+        },
+        onItemLongClick = { _, index -> stations.getOrNull(index)?.let(com.nuvio.tv.music.MusicItemMenu::openStation) }
     )
 }

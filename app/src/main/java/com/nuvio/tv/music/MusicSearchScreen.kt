@@ -371,7 +371,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
@@ -390,7 +391,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
@@ -409,7 +411,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
@@ -439,7 +442,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }

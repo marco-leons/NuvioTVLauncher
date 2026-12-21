@@ -58,6 +58,9 @@ fun LauncherNavEffects(navController: NavHostController) {
         com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collect { if (it) OneTubeBackground.stop() }
     }
 
+    // Hold OK on a song, station, album, artist or playlist, in Music or on Home.
+    com.nuvio.tv.music.MusicItemMenuHost()
+
     // OK on the card for Nuvio's own Music: its page.
     LaunchedEffect(navController) {
         NowPlaying.navRequests.collect { route -> navController.openMenuPage(route) }

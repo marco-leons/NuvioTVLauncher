@@ -28,6 +28,7 @@ import com.nuvio.tv.music.MusicLoading
 import com.nuvio.tv.music.MusicPill
 import com.nuvio.tv.music.MusicPlayer
 import com.nuvio.tv.music.MusicSectionHeader
+import com.nuvio.tv.music.MusicItemMenu
 import com.nuvio.tv.music.MusicShelfRow
 import java.util.Locale
 
@@ -150,7 +151,8 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
                 onItemClick = { _, index ->
                     RadioPlayback.play(context, row.stations, index)
                     onPlayed()
-                }
+                },
+                onItemLongClick = { _, index -> row.stations.getOrNull(index)?.let(MusicItemMenu::openStation) }
             )
         }
         radioStationList(

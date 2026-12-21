@@ -290,6 +290,7 @@ internal fun MusicArtwork(
 internal fun MusicCard(
     item: ShelfItem,
     modifier: Modifier = Modifier,
+    onLongClick: () -> Unit = { MusicItemMenu.open(item) },
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -315,7 +316,7 @@ internal fun MusicCard(
                 color = if (focused) Color.White else Color.Transparent,
                 shape = cardShape
             )
-            .clickable(onClick = onClick)
+            .musicHoldOk(onClick, onLongClick)
             .padding(6.dp)
     ) {
         Box(
@@ -385,7 +386,8 @@ internal fun MusicCard(
 internal fun MusicShelfRow(
     shelf: HomeShelf,
     onItemClick: (ShelfItem, Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemLongClick: (ShelfItem, Int) -> Unit = { item, _ -> MusicItemMenu.open(item) }
 ) {
     Column(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 26.dp)) {
@@ -422,7 +424,12 @@ internal fun MusicShelfRow(
                     "${item.videoId ?: item.browseId ?: item.title}#$index"
                 }
             ) { index, item ->
-                MusicCard(item = item, modifier = Modifier.musicFirstTile(first, index), onClick = { onItemClick(item, index) })
+                MusicCard(
+                    item = item,
+                    modifier = Modifier.musicFirstTile(first, index),
+                    onLongClick = { onItemLongClick(item, index) },
+                    onClick = { onItemClick(item, index) }
+                )
             }
         }
     }
@@ -436,7 +443,8 @@ internal fun MusicTrackRow(
     isPlaying: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    showArtwork: Boolean = true
+    showArtwork: Boolean = true,
+    onLongClick: () -> Unit = { MusicItemMenu.openSong(song) }
 ) {
     var focused by remember { mutableStateOf(false) }
     val background by animateColorAsState(
@@ -453,7 +461,7 @@ internal fun MusicTrackRow(
             .fillMaxWidth()
             .height(64.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .musicHoldOk(onClick, onLongClick)
             .clip(RoundedCornerShape(10.dp))
             .background(background)
             .border(
@@ -530,7 +538,9 @@ internal fun MusicBrowseRow(
     thumbnailUrl: String?,
     type: BrowseType,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Hold OK: [MusicItemMenu], when the row has something it can act on. */
+    onLongClick: (() -> Unit)? = null
 ) {
     var focused by remember { mutableStateOf(false) }
     Row(
@@ -538,7 +548,7 @@ internal fun MusicBrowseRow(
             .fillMaxWidth()
             .height(68.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .then(if (onLongClick != null) Modifier.musicHoldOk(onClick, onLongClick) else Modifier.clickable(onClick = onClick))
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
             .border(

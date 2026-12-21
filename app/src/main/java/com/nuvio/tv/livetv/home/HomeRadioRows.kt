@@ -75,11 +75,11 @@ internal object HomeRadioRows {
         return true
     }
 
-    /** Hold OK on a card: adds the station to your favourites, or takes it off. */
+    /** Hold OK on a card: the station's menu (favourite, pin to Home, the song on air). */
     fun longPress(id: String): Boolean {
         if (!isCard(id)) return false
         val (stations, index) = find(id) ?: return true
-        RadioLibrary.toggleFavorite(stations[index])
+        com.nuvio.tv.music.MusicItemMenu.openStation(stations[index])
         return true
     }
 

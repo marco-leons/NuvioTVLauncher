@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.home
 
 import android.content.Context
-import android.widget.Toast
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LibraryMusic
@@ -32,6 +31,7 @@ import com.nuvio.tv.music.MusicArtistArt
 import com.nuvio.tv.music.StoredPlaylist
 import com.nuvio.tv.music.MusicHomePin
 import com.nuvio.tv.music.MusicHomePins
+import com.nuvio.tv.music.MusicItemMenu
 import com.nuvio.tv.music.MusicLibrary
 import com.nuvio.tv.music.MusicPlayer
 import kotlinx.coroutines.Dispatchers
@@ -107,18 +107,12 @@ internal object HomeMusicRows {
         return true
     }
 
-    /** Hold OK on a card: likes the song, or takes the like off; on Your Music, unpins it. */
+    /** Hold OK on a card: the song's or pin's menu (playlist, like, pin to Home, as fits). */
     fun longPress(id: String): Boolean {
         if (!isCard(id)) return false
-        findPin(id)?.let { pin -> appContext?.let { MusicHomePins.toggle(it, pin) }; return true }
+        findPin(id)?.let { MusicItemMenu.openPin(it); return true }
         val (songs, index) = find(id) ?: return true
-        val context = appContext ?: return true
-        val song = songs[index]
-        MusicLibrary.init(context)
-        val liked = MusicLibrary.toggleLike(song)
-        MusicAccountRepository.syncLike(song, liked)
-        val message = if (liked) R.string.radio_like_done else R.string.home_rows_music_unliked
-        Toast.makeText(context, context.getString(message, song.title), Toast.LENGTH_SHORT).show()
+        MusicItemMenu.openSong(songs[index])
         return true
     }
 

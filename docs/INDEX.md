@@ -17,7 +17,7 @@ Read these before grepping; grep only inside the package they point to.
 | Radio Home backdrops, shared main colour | `radio/RadioGlow.kt` (glow in the logo's colour), `core/apps/MainColour.kt` |
 | Radio station logos, country picker | `radio/RadioLogos.kt` (sharper logos from station sites), `radio/RadioCountryPicker.kt` |
 | Radio (tab in Music, side menu entry, Home rows) | `radio/*` (Radio Browser API, favourites, `RadioTab`, `RadioPlayback` into `MusicPlayer`, `RadioSongLike` likes the song on air); Home rows `livetv/home/HomeRadioRows.kt` |
-| Music playlists and Your Music on Home (Add a row › Music) | `livetv/home/HomeMusicRows.kt` (local playlists from `MusicLibrary`, account ones from `MusicAccountRepository.playlists()`); Pin to Home and the pins `music/MusicHomePins.kt` |
+| Music playlists and Your Music on Home (Add a row › Music) | `livetv/home/HomeMusicRows.kt` (local playlists from `MusicLibrary`, account ones from `MusicAccountRepository.playlists()`); Pin to Home and the pins `music/MusicHomePins.kt`; hold OK menu (Music and Home) `music/MusicItemMenu.kt` |
 | Top bar clock, weather, bell, gear panel | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `NotificationsDrawer.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` (+ `LauncherPanel.kt`) |

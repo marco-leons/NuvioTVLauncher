@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.BrowseType
 import com.nuvio.tv.R
 import com.nuvio.tv.music.MusicBrowseRow
+import com.nuvio.tv.music.MusicItemMenu
 import com.nuvio.tv.music.MusicSectionHeader
 
 /** How many stations Music's search lists under Radio Stations in All, and with the Radio Stations filter. */
@@ -62,7 +63,8 @@ internal fun LazyListScope.radioStationList(
             onClick = {
                 RadioPlayback.play(context, stations, index)
                 onPlayed()
-            }
+            },
+            onLongClick = { MusicItemMenu.openStation(station) }
         )
     }
 }
