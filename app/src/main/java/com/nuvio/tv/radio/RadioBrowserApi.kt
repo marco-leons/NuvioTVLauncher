@@ -52,13 +52,14 @@ object RadioBrowserApi {
         if (query.isBlank()) emptyList()
         else stations("/json/stations/search", mapOf("name" to query.trim(), "order" to "clickcount"))
 
-    /** The most played stations with the genre [tag]. */
-    suspend fun byTag(tag: String): List<RadioStation> =
-        stations("/json/stations/search", mapOf("tag" to tag, "tagExact" to "true", "order" to "clickcount"))
-
-    /** The genres with the most stations. */
-    suspend fun topTags(limit: Int = 40): List<RadioCategory> =
-        categories("/json/tags", limit) { it.optString("name") }
+    /** The most played stations with the genre [tag], in one country when [countryCode] is given. */
+    suspend fun byTag(tag: String, countryCode: String? = null): List<RadioStation> =
+        stations("/json/stations/search", buildMap {
+            put("tag", tag)
+            put("tagExact", "true")
+            put("order", "clickcount")
+            countryCode?.takeIf { it.isNotBlank() }?.let { put("countrycode", it) }
+        })
 
     /** The countries with the most stations. */
     suspend fun topCountries(limit: Int = 60): List<RadioCategory> =

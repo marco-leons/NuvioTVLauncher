@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -17,7 +16,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -33,22 +31,19 @@ import com.nuvio.tv.music.MusicPill
 import com.nuvio.tv.music.MusicPlayer
 import com.nuvio.tv.music.MusicSectionHeader
 import com.nuvio.tv.music.MusicShelfRow
-import com.nuvio.tv.music.MusicTextField
-import kotlinx.coroutines.launch
 import java.util.Locale
 
 /** One row of stations on the Radio tab. */
 private data class RadioRow(val key: String, val title: String, val stations: List<RadioStation>)
 
 /**
- * The Radio tab inside Music: search, genres, your favourites and recently played, and the most
+ * The Radio tab inside Music: your country, its genres, your favourites and recently played, and the most
  * played stations near you and worldwide. Picking a station plays it and the rest of its row
  * becomes the queue (Next and Previous change station).
  */
 @Composable
 internal fun RadioTab(modifier: Modifier = Modifier) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) { RadioLibrary.init(context) }
     remember(context) { RadioLogos.init(context) }
     val logos by RadioLogos.found.collectAsState()
@@ -59,8 +54,6 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     val likeBusy by RadioSongLike.busy.collectAsState()
     val countryCode by RadioLibrary.country.collectAsState()
 
-    var query by remember { mutableStateOf("") }
-    var searchResults by remember { mutableStateOf<List<RadioStation>?>(null) }
     var genres by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
     var genre by remember { mutableStateOf<RadioCategory?>(null) }
     var genreStations by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
@@ -74,7 +67,6 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
 
     LaunchedEffect(Unit) {
         runCatching {
-            genres = RadioBrowserApi.topTags(limit = 60).filterNot { isPlaceTag(it.key) }.take(24)
             countries = RadioBrowserApi.topCountries(limit = 250)
             worldwide = RadioBrowserApi.popular()
         }.onFailure { failed = true }
@@ -85,23 +77,16 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         else runCatching { RadioBrowserApi.popular(countryCode) }.getOrDefault(emptyList())
         allInCountry = if (countryCode.isBlank()) emptyList()
         else runCatching { RadioOrder.grouped(RadioBrowserApi.allInCountry(countryCode)) }.getOrDefault(emptyList())
+        // The genres are the country's own: the commonest tags among its stations.
+        genre = null
+        genres = countryGenres(allInCountry)
     }
-    LaunchedEffect(genre) {
+    LaunchedEffect(genre, countryCode) {
         val picked = genre ?: return@LaunchedEffect
-        genreStations = runCatching { RadioBrowserApi.byTag(picked.key) }.getOrDefault(emptyList())
-    }
-
-    fun runSearch() {
-        val text = query.trim()
-        if (text.isBlank()) {
-            searchResults = null
-            return
-        }
-        scope.launch { searchResults = runCatching { RadioBrowserApi.search(text) }.getOrDefault(emptyList()) }
+        genreStations = runCatching { RadioBrowserApi.byTag(picked.key, countryCode) }.getOrDefault(emptyList())
     }
 
     val rows = buildList {
-        searchResults?.let { add(RadioRow("search", context.getString(R.string.radio_row_results, query.trim()), it)) }
         add(RadioRow("favorites", context.getString(R.string.radio_row_favorites), favorites))
         add(RadioRow("recents", context.getString(R.string.radio_row_recent), recents))
         genre?.let { add(RadioRow("genre", it.name, genreStations)) }
@@ -132,21 +117,12 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
-        item(key = "radio-search") {
+        item(key = "radio-actions") {
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 26.dp),
-                verticalAlignment = Alignment.Bottom,
+                verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp)
             ) {
-                MusicTextField(
-                    label = stringResource(R.string.radio_search_label),
-                    value = query,
-                    placeholder = stringResource(R.string.radio_search_placeholder),
-                    onValueChange = { query = it },
-                    onDone = { runSearch() },
-                    modifier = Modifier.width(420.dp)
-                )
-                MusicPill(label = stringResource(R.string.radio_search_button), selected = false, onClick = { runSearch() })
                 if (countryCode.isNotBlank() || countries.isNotEmpty()) {
                     MusicPill(
                         label = stringResource(R.string.radio_country_button, "${flag(countryCode)} ${RadioLibrary.countryName(countryCode)}".trim()),
@@ -239,3 +215,12 @@ private val PLACE_WORDS: Set<String> by lazy {
 }
 
 private fun isPlaceTag(tag: String): Boolean = tag.lowercase().replace('-', ' ').replace('_', ' ').trim() in PLACE_WORDS
+
+/** The commonest genres among [stations], countries and regions left out. */
+private fun countryGenres(stations: List<RadioStation>): List<RadioCategory> =
+    stations.flatMap { it.tags.map(String::lowercase).distinct() }
+        .filterNot(::isPlaceTag)
+        .groupingBy { it }.eachCount()
+        .entries.sortedByDescending { it.value }
+        .take(24)
+        .map { (tag, count) -> RadioCategory(key = tag, name = tag.replaceFirstChar { it.uppercase() }, stationCount = count) }
