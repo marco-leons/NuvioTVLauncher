@@ -259,10 +259,12 @@ internal fun ModernCarouselItem.catalogCardMetrics(
             height = landscapeCardHeight
         )
 
-        PosterShape.SQUARE -> ModernCatalogCardMetrics(
-            width = portraitCardHeight,
-            height = portraitCardHeight
-        )
+        // Radio station logos are app-icon sized, like the Apps row's tiles.
+        PosterShape.SQUARE -> if (com.nuvio.tv.livetv.home.HomeRadioRows.isCard(metaPreview?.id.orEmpty())) {
+            ModernCatalogCardMetrics(width = portraitCardWidth, height = portraitCardWidth)
+        } else {
+            ModernCatalogCardMetrics(width = portraitCardHeight, height = portraitCardHeight)
+        }
 
         PosterShape.POSTER -> ModernCatalogCardMetrics(
             width = portraitCardWidth,
@@ -522,10 +524,13 @@ internal fun buildCatalogItem(
         title = item.name,
         logo = item.logo,
         description = item.description,
-        contentTypeText = when (item.apiType.lowercase()) {
-            "movie" -> strTypeMovie.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
-            "series" -> strTypeSeries.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
-            else -> item.apiType.replaceFirstChar { ch -> ch.uppercase() }
+        contentTypeText = when {
+            com.nuvio.tv.livetv.home.HomeRadioRows.isCard(item.id) -> "Radio"
+            else -> when (item.apiType.lowercase()) {
+                "movie" -> strTypeMovie.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
+                "series" -> strTypeSeries.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
+                else -> item.apiType.replaceFirstChar { ch -> ch.uppercase() }
+            }
         },
         isSeries = isSeriesType(item.apiType),
         yearText = extractYearText(item.type, item.releaseInfo, item.released, showFullReleaseDate),
