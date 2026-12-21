@@ -88,8 +88,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
         update { it.copy(sideMenuOrder = list.joinToString(",")) }
     }
     fun setHidden(id: String, off: Boolean) = update {
-        val now = SideMenuPages.hidden(it.sideMenuHidden)
-        it.copy(sideMenuHidden = (if (off) now + id else now - id).joinToString(","))
+        it.copy(sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, id, off))
     }
 
     // What each page's row says and does.
@@ -287,7 +286,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             onOptionSelected = { v ->
                 update {
                     // Back to Home: Home goes back in the menu too.
-                    if (v == "HOME") it.copy(openOn = v, sideMenuHidden = (SideMenuPages.hidden(it.sideMenuHidden) - SideMenuPages.HOME).joinToString(","))
+                    if (v == "HOME") it.copy(openOn = v, sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, SideMenuPages.HOME, off = false))
                     else it.copy(openOn = v)
                 }
                 dialog = null
@@ -329,10 +328,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             selectedValue = when { SideMenuPages.CALENDAR in hidden -> "OFF"; s.calendarInMenu -> "ALWAYS"; else -> "BELL" },
             onOptionSelected = { v ->
                 update {
-                    val h = SideMenuPages.hidden(it.sideMenuHidden)
                     it.copy(
                         calendarInMenu = v == "ALWAYS",
-                        sideMenuHidden = (if (v == "OFF") h + SideMenuPages.CALENDAR else h - SideMenuPages.CALENDAR).joinToString(",")
+                        sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, SideMenuPages.CALENDAR, off = v == "OFF")
                     )
                 }
                 dialog = null
