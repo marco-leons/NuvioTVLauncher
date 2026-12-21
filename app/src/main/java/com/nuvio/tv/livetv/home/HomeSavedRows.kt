@@ -47,6 +47,10 @@ object SavedHomeIds {
         id.startsWith(DOWNLOAD) || id.startsWith(DOWNLOAD_SHOW) || id.startsWith(RECORDING) || id.startsWith(RECORDING_SHOW) ||
             HomeRadioRows.isCard(id) || HomeMusicRows.isCard(id)
 
+    /** Whether [addonId] is one of the launcher's own saved rows, which have no movie/series type to show. */
+    fun isSavedRow(addonId: String): Boolean =
+        addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == HomeRadioRows.ADDON
+
     fun download(id: String) = DOWNLOAD + id
     fun downloadShow(key: String) = DOWNLOAD_SHOW + key
     fun recording(id: String) = RECORDING + id

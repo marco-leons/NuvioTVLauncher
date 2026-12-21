@@ -707,12 +707,14 @@ internal fun MusicNowPlayingScreen(
                 firstFocus = firstPickerFocus,
                 onDismiss = { showPlaylistPicker = false },
                 onPick = { playlist ->
-                    song?.let { MusicLibrary.addToPlaylist(playlist.id, it) }
+                    if (RadioStation.isRadio(song)) RadioSongLike.saveOnAir(context, song, playlist.id)
+                    else song?.let { MusicLibrary.addToPlaylist(playlist.id, it) }
                     showPlaylistPicker = false
                 },
                 onCreate = {
                     val created = MusicLibrary.createPlaylist()
-                    song?.let { MusicLibrary.addToPlaylist(created.id, it) }
+                    if (RadioStation.isRadio(song)) RadioSongLike.saveOnAir(context, song, created.id)
+                    else song?.let { MusicLibrary.addToPlaylist(created.id, it) }
                     showPlaylistPicker = false
                 }
             )
