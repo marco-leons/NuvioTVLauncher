@@ -17,6 +17,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -40,6 +41,8 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.music.MusicHomePin
+import com.nuvio.tv.music.MusicHomePins
 import com.nuvio.tv.music.MusicLibrary
 import com.nuvio.tv.music.MusicPalette
 import com.nuvio.tv.music.MusicPill
@@ -47,7 +50,7 @@ import com.nuvio.tv.music.MusicPlayer
 import com.nuvio.tv.music.PlaylistPickerOverlay
 
 /**
- * The Radio tab's top bar: the country, then the playing station's own buttons (favourite), then the
+ * The Radio tab's top bar: the country, then the playing station's own buttons (favourite, pin to Home), then the
  * song on air with its buttons (like, add to a playlist). Station and song sit apart, split by a line.
  */
 @Composable
@@ -59,6 +62,7 @@ internal fun RadioActionBar(
 ) {
     val context = LocalContext.current
     val favorites by RadioLibrary.favorites.collectAsState()
+    val homePins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
     val onAirNow by RadioSongLike.onAir.collectAsState()
     val likeBusy by RadioSongLike.busy.collectAsState()
@@ -88,6 +92,14 @@ internal fun RadioActionBar(
                 description = stringResource(if (saved) R.string.radio_unfavorite_station else R.string.radio_favorite_station),
                 active = saved,
                 onClick = { RadioLibrary.toggleFavorite(playingStation) }
+            )
+            val pin = MusicHomePin.of(playingStation.toSong())
+            val pinned = homePins.any { it.key == pin.key }
+            RadioIconButton(
+                icon = Icons.Default.PushPin,
+                description = stringResource(if (pinned) R.string.music_pin_on_home else R.string.music_pin_to_home),
+                active = pinned,
+                onClick = { MusicHomePins.toggle(context, pin) }
             )
         }
         if (onAir != null) {
