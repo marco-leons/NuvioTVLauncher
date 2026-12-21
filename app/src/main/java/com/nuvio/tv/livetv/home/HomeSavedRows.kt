@@ -51,6 +51,9 @@ object SavedHomeIds {
     fun isSavedRow(addonId: String): Boolean =
         addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == HomeRadioRows.ADDON
 
+    /** Cards drawn as small app-icon sized tiles, which never expand on Home. */
+    fun isSmallTile(id: String): Boolean = HomeRadioRows.isCard(id)
+
     fun download(id: String) = DOWNLOAD + id
     fun downloadShow(key: String) = DOWNLOAD_SHOW + key
     fun recording(id: String) = RECORDING + id

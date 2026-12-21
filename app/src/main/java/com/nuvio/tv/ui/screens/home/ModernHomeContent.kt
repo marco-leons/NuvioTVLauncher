@@ -372,6 +372,8 @@ fun ModernHomeContent(
             if (verticalRowListState.isScrollInProgress) return@LaunchedEffect
             val selection = focusedCatalogSelection.value ?: return@LaunchedEffect
             if (selection.payload !is ModernPayload.Catalog) return@LaunchedEffect
+            // Small tiles (radio stations) keep their size: there's no film backdrop to expand into.
+            if (com.nuvio.tv.livetv.home.SavedHomeIds.isSmallTile((selection.payload as ModernPayload.Catalog).itemId)) return@LaunchedEffect
             val expansionDelayMs = (uiState.focusedPosterBackdropExpandDelaySeconds.coerceAtLeast(0) * 1000L).coerceAtLeast(150L)
             delay(expansionDelayMs)
             if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
