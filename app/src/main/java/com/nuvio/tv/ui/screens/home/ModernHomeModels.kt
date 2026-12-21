@@ -259,8 +259,10 @@ internal fun ModernCarouselItem.catalogCardMetrics(
             height = landscapeCardHeight
         )
 
-        // Radio station logos are app-icon sized, like the Apps row's tiles.
-        PosterShape.SQUARE -> if (com.nuvio.tv.livetv.home.HomeRadioRows.isCard(metaPreview?.id.orEmpty())) {
+        // Radio station logos and Music tiles are app-icon sized, like the Apps row's tiles.
+        PosterShape.SQUARE -> if (com.nuvio.tv.livetv.home.HomeRadioRows.isCard(metaPreview?.id.orEmpty()) ||
+            com.nuvio.tv.livetv.home.HomeMusicRows.isCard(metaPreview?.id.orEmpty())
+        ) {
             ModernCatalogCardMetrics(width = portraitCardWidth, height = portraitCardWidth)
         } else {
             ModernCatalogCardMetrics(width = portraitCardHeight, height = portraitCardHeight)
@@ -526,6 +528,7 @@ internal fun buildCatalogItem(
         description = item.description,
         contentTypeText = when {
             com.nuvio.tv.livetv.home.HomeRadioRows.isCard(item.id) -> "Radio"
+            com.nuvio.tv.livetv.home.HomeMusicRows.isCard(item.id) -> "Music"
             else -> when (item.apiType.lowercase()) {
                 "movie" -> strTypeMovie.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
                 "series" -> strTypeSeries.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }

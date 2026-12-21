@@ -49,7 +49,8 @@ object SavedHomeIds {
 
     /** Whether [addonId] is one of the launcher's own saved rows, which have no movie/series type to show. */
     fun isSavedRow(addonId: String): Boolean =
-        addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == HomeRadioRows.ADDON
+        addonId == DOWNLOADS_ADDON || addonId == RECORDINGS_ADDON || addonId == HomeRadioRows.ADDON ||
+            addonId == HomeMusicRows.ADDON
 
     fun download(id: String) = DOWNLOAD + id
     fun downloadShow(key: String) = DOWNLOAD_SHOW + key

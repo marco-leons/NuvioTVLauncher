@@ -5,6 +5,7 @@ import android.widget.Toast
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -26,6 +27,8 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.music.MusicAccountRepository
+import com.nuvio.tv.music.MusicHomePin
+import com.nuvio.tv.music.MusicHomePins
 import com.nuvio.tv.music.MusicLibrary
 import com.nuvio.tv.music.MusicPlayer
 import kotlinx.coroutines.Dispatchers
@@ -34,9 +37,10 @@ import kotlinx.coroutines.withContext
 /**
  * Home's Music playlist rows, added from Add a row: Liked Songs or one of your Music playlists
  * (made on this TV or imported), or the signed-in YouTube Music account's liked songs or one of
- * its playlists, the songs as square cards.
- * OK plays the playlist from that song, hold OK likes the song (or takes the like off), and
- * See all opens Music.
+ * its playlists, the songs as square cards. OK plays the playlist from that song, hold OK likes
+ * the song (or takes the like off).
+ * Or Your Music ([PINS]): the songs, stations, albums and playlists pinned in Music; OK plays
+ * one, hold OK unpins it. See all opens Music.
  */
 internal object HomeMusicRows {
     const val ADDON = "nuvio-music"
@@ -48,11 +52,17 @@ internal object HomeMusicRows {
     const val LIKED = "liked"
     /** [HomeLiveRow.source]: Liked Music on the YouTube Music account. */
     const val ACCOUNT_LIKED = "liked:account"
+    /** [HomeLiveRow.source]: Your Music, what you pinned in Music ([MusicHomePins]). */
+    const val PINS = "pins"
     private const val CARD = "nuviomusic:"
 
     /** Each playlist row's songs, by row id, as last shown. */
     @Volatile
     private var lists: Map<String, List<Song>> = emptyMap()
+
+    /** Your Music rows' pins, by row id, as last shown. */
+    @Volatile
+    private var pinLists: Map<String, List<MusicHomePin>> = emptyMap()
 
     @Volatile
     private var appContext: Context? = null
@@ -70,9 +80,16 @@ internal object HomeMusicRows {
         return songs to index
     }
 
-    /** OK on a card: plays the playlist from that song. False for any other card. */
+    private fun findPin(id: String): MusicHomePin? {
+        if (!isCard(id)) return null
+        val parts = id.removePrefix(CARD).split(':', limit = 2)
+        return pinLists[parts[0]]?.getOrNull(parts.getOrNull(1)?.toIntOrNull() ?: -1)
+    }
+
+    /** OK on a card: plays the playlist from that song, or the pin. False for any other card. */
     fun open(id: String): Boolean {
         if (!isCard(id)) return false
+        findPin(id)?.let { pin -> appContext?.let { MusicHomePins.play(it, pin) }; return true }
         val (songs, index) = find(id) ?: return true
         val context = appContext ?: return true
         MusicPlayer.init(context)
@@ -80,9 +97,10 @@ internal object HomeMusicRows {
         return true
     }
 
-    /** Hold OK on a card: likes the song, or takes the like off. */
+    /** Hold OK on a card: likes the song, or takes the like off; on Your Music, unpins it. */
     fun longPress(id: String): Boolean {
         if (!isCard(id)) return false
+        findPin(id)?.let { pin -> appContext?.let { MusicHomePins.toggle(it, pin) }; return true }
         val (songs, index) = find(id) ?: return true
         val context = appContext ?: return true
         val song = songs[index]
@@ -102,7 +120,8 @@ internal object HomeMusicRows {
 
     /** The playlist's name when it was added; shown until you rename the row. */
     fun title(context: Context, row: HomeLiveRow): String =
-        row.label.ifBlank { context.getString(R.string.music_screen_playlist) }
+        if (row.source == PINS) context.getString(R.string.home_rows_music_pins_title)
+        else row.label.ifBlank { context.getString(R.string.music_screen_playlist) }
 
     /** The cards of the playlist rows in [rows] (by row id); a row with no songs is left out. */
     @Composable
@@ -111,6 +130,9 @@ internal object HomeMusicRows {
         remember(context) { MusicLibrary.init(context) }
         val local by MusicLibrary.playlists.collectAsStateWithLifecycle()
         val liked by MusicLibrary.liked.collectAsStateWithLifecycle()
+        remember(context) { MusicHomePins.init(context) }
+        val pins by MusicHomePins.pins.collectAsStateWithLifecycle()
+        val pinRows = remember(rows, pins) { rows.filter { it.source == PINS }.associate { it.id to pins } }
         val accountIds = remember(rows) {
             rows.mapNotNull { r -> r.source.takeIf { it.startsWith(ACCOUNT) || it == ACCOUNT_LIKED } }.distinct()
         }
@@ -142,12 +164,14 @@ internal object HomeMusicRows {
         }
         SideEffect {
             lists = songsByRow
+            pinLists = pinRows
             appContext = context.applicationContext
         }
-        return remember(rows, names, songsByRow) {
+        return remember(rows, names, songsByRow, pinRows) {
             rows.mapNotNull { r ->
                 val songs = songsByRow[r.id].orEmpty()
-                if (songs.isEmpty()) return@mapNotNull null
+                val rowPins = pinRows[r.id]
+                if (songs.isEmpty() && rowPins.isNullOrEmpty()) return@mapNotNull null
                 val wide = r.shape == HomeLiveRow.SHAPE_LANDSCAPE
                 val name = names[r.id] ?: r.title
                 r.id to CatalogRow(
@@ -157,27 +181,28 @@ internal object HomeMusicRows {
                     catalogId = "music:${r.id}",
                     catalogName = name,
                     type = ContentType.MOVIE,
-                    items = songs.mapIndexed { i, s ->
-                        MetaPreview(
-                            id = cardId(r.id, i),
-                            type = ContentType.MOVIE,
-                            name = s.title,
-                            poster = s.thumbnailUrl,
-                            posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
-                            background = null,
-                            logo = null,
-                            description = s.artist.ifBlank { null },
-                            releaseInfo = s.artist.ifBlank { null },
-                            imdbRating = null,
-                            genres = emptyList()
-                        )
-                    },
+                    items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.title, p.subtitle, p.imageUrl, wide) }
+                        ?: songs.mapIndexed { i, s -> card(r.id, i, s.title, s.artist, s.thumbnailUrl, wide) },
                     isLoading = false,
                     hasMore = false
                 )
             }.toMap()
         }
     }
+
+    private fun card(rowId: String, index: Int, title: String, subtitle: String, image: String?, wide: Boolean) = MetaPreview(
+        id = cardId(rowId, index),
+        type = ContentType.MOVIE,
+        name = title,
+        poster = image,
+        posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
+        background = null,
+        logo = null,
+        description = subtitle.ifBlank { null },
+        releaseInfo = subtitle.ifBlank { null },
+        imdbRating = null,
+        genres = emptyList()
+    )
 }
 
 /** A playlist Add a row can offer: [source] is the row's source, [count] null when not known. */
@@ -217,12 +242,16 @@ internal fun rememberMusicPlaylistChoices(wanted: Boolean): MusicPlaylistChoices
     }
 }
 
-/** Add a row's Music choice (Choice and Heading are the Add a row list's own); it opens the playlist list. */
+/**
+ * Add a row's Music choices (Choice and Heading are the Add a row list's own): A Playlist opens
+ * the playlist list, Your Music adds the row of what you pinned.
+ */
 internal fun LazyListScope.musicChoices(
     position: Int,
     count: Int,
-    requester: FocusRequester,
+    requester: (String) -> FocusRequester,
     onFocused: (Int, Int) -> Unit,
+    onAdd: (HomeLiveRow) -> Unit,
     onOpen: () -> Unit
 ) {
     item(key = "h_music") { Heading(stringResource(R.string.home_rows_section_music)) }
@@ -232,9 +261,20 @@ internal fun LazyListScope.musicChoices(
             title = stringResource(R.string.home_rows_pick_music_playlist),
             subtitle = stringResource(R.string.home_rows_pick_music_playlist_hint),
             opensList = true,
-            modifier = Modifier.focusRequester(requester),
+            modifier = Modifier.focusRequester(requester("music_playlist")),
             onFocused = { onFocused(position, count) },
             onClick = onOpen
+        )
+    }
+    item(key = "music_pins") {
+        val title = stringResource(R.string.home_rows_music_pins_title)
+        Choice(
+            icon = Icons.Default.PushPin,
+            title = title,
+            subtitle = stringResource(R.string.home_rows_pick_music_pins_hint),
+            modifier = Modifier.focusRequester(requester("music_pins")),
+            onFocused = { onFocused(position + 1, count) },
+            onClick = { onAdd(HomeLiveRow.music(HomeMusicRows.PINS, title)) }
         )
     }
 }

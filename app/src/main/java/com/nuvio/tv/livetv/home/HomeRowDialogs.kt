@@ -297,7 +297,7 @@ private val MAIN_INDEX = mapOf(
     "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
     "sports_all" to 6, "sports_one" to 7,
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
-    "downloads" to 13, "recordings" to 14, "music_playlist" to 20
+    "downloads" to 13, "recordings" to 14, "music_playlist" to 20, "music_pins" to 21
 )
 
 private fun LazyListScope.mainChoices(
@@ -307,7 +307,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 15
+    val count = 16
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -429,7 +429,7 @@ private fun LazyListScope.mainChoices(
         )
     }
     radioChoices(firstPosition = 12, count = count, onFocused = onFocused, onAdd = onAdd)
-    musicChoices(15, count, requester("music_playlist"), onFocused) { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
+    musicChoices(15, count, requester, onFocused, onAdd) { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
 }
 
 internal fun LazyListScope.emptyNote(text: @Composable () -> String) {

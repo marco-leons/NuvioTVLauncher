@@ -47,6 +47,7 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Repeat
@@ -131,6 +132,7 @@ internal fun MusicNowPlayingScreen(
     val downloads by MusicDownloads.state.collectAsState()
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
+    val homePins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsState()
     val lyricsViewModel: MusicLyricsViewModel = hiltViewModel()
     val lyricsState by lyricsViewModel.state.collectAsState()
     val song = state.song
@@ -541,6 +543,15 @@ internal fun MusicNowPlayingScreen(
                                 label = stringResource(R.string.music_screen_playlist),
                                 onClick = { if (song != null) showPlaylistPicker = true }
                             )
+                            song?.let { playing ->
+                                val pin = MusicHomePin.of(playing)
+                                MusicActionChip(
+                                    icon = Icons.Default.PushPin,
+                                    label = stringResource(R.string.music_pin_home_chip),
+                                    active = homePins.any { it.key == pin.key },
+                                    onClick = { MusicHomePins.toggle(context, pin) }
+                                )
+                            }
                             if (song?.localUri == null) {
                                 MusicActionChip(
                                     icon = Icons.Default.Radio,

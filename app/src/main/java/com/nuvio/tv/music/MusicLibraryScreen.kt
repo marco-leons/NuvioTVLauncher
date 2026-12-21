@@ -1484,6 +1484,7 @@ internal fun MusicLocalPlaylistScreen(
                         label = stringResource(R.string.music_p2_delete_playlist),
                         onClick = onDelete
                     )
+                    MusicPinButton(MusicHomePin.of(playlist))
                 }
                 Spacer(Modifier.height(12.dp))
             }

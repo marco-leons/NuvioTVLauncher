@@ -481,6 +481,7 @@ private fun MusicDetailHeader(
                             )
                         }
                     }
+                    MusicHomePin.of(state)?.let { MusicPinButton(it) }
                 }
             }
         }

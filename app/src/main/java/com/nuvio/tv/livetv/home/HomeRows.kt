@@ -95,7 +95,7 @@ data class HomeLiveRow(
         const val KIND_RECORDINGS = "recordings"
         /** Radio stations: [source] is "favorites", "recent" or "popular" (HomeRadioRows). */
         const val KIND_RADIO = "radio"
-        /** A Music playlist's songs: [source] is "playlist:<id>" or "account:<id>" (HomeMusicRows). */
+        /** Music: [source] is "playlist:<id>", "account:<id>", "liked", "liked:account" or "pins" (HomeMusicRows). */
         const val KIND_MUSIC = "music"
         const val VOD_RECENT_MOVIES = "recent:movie"
         const val VOD_RECENT_SERIES = "recent:series"
