@@ -38,8 +38,9 @@ private data class RadioRow(val key: String, val title: String, val stations: Li
 
 /**
  * The Radio tab inside Music: your country, its genres, your favourites and recently played, and the most
- * played stations near you and worldwide. Picking a station plays it, opens Now Playing, and the rest of its row
- * becomes the queue (Next and Previous change station).
+ * played stations near you and worldwide, then every station in your country A to Z. Picking a station
+ * plays it, opens Now Playing, and the rest of its row or list becomes the queue (Next and Previous
+ * change station).
  */
 @Composable
 internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) {
@@ -60,6 +61,7 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
     var countries by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
     var pickingCountry by remember { mutableStateOf(false) }
     var nearYou by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
+    var aToZ by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var worldwide by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var failed by remember { mutableStateOf(false) }
@@ -79,6 +81,8 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
         else runCatching { RadioBrowserApi.allInCountry(countryCode) }.getOrDefault(emptyList())
         genre = null
         genres = countryGenres(allInCountry)
+        // One entry per name (the most liked, as the list comes most liked first), A to Z.
+        aToZ = allInCountry.distinctBy { it.name.trim().lowercase() }.sortedBy { it.name.trim().lowercase() }
     }
     LaunchedEffect(genre, countryCode) {
         val picked = genre ?: return@LaunchedEffect
@@ -179,6 +183,12 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
                 }
             )
         }
+        radioStationList(
+            keyPrefix = "radio-a-z",
+            title = { stringResource(R.string.radio_row_a_to_z, RadioLibrary.countryName(countryCode)) },
+            stations = aToZ,
+            onPlayed = onPlayed
+        )
         if (rows.isEmpty()) {
             item(key = "radio-state") {
                 when {

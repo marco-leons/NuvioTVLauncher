@@ -3,6 +3,7 @@ package com.nuvio.tv.radio
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -31,15 +32,24 @@ internal fun rememberRadioSearch(query: String, searchedAt: Any?): List<RadioSta
     return hits
 }
 
-/** Music search's Radio Stations section: OK plays a station, the others become its queue. */
-internal fun LazyListScope.radioSearchResults(stations: List<RadioStation>, onPlayed: () -> Unit) {
+/**
+ * A compact list of stations under a header: Music search's Radio Stations and the Radio tab's A to Z list.
+ * OK plays a station and the others become its queue. Logos are looked up only for rows that show.
+ */
+internal fun LazyListScope.radioStationList(
+    keyPrefix: String,
+    title: @Composable () -> String,
+    stations: List<RadioStation>,
+    onPlayed: () -> Unit
+) {
     if (stations.isEmpty()) return
-    item(key = "search-radio-header") {
-        MusicSectionHeader(title = stringResource(R.string.radio_search_results))
+    item(key = "$keyPrefix-header") {
+        MusicSectionHeader(title = title())
     }
-    itemsIndexed(stations, key = { _, s -> "search-radio-${s.id}" }) { index, station ->
+    itemsIndexed(stations, key = { _, s -> "$keyPrefix-${s.id}" }) { index, station ->
         val context = LocalContext.current
         val logos by RadioLogos.found.collectAsState()
+        LaunchedEffect(station.id) { RadioLogos.prefetch(listOf(station)) }
         MusicBrowseRow(
             title = station.name,
             subtitle = station.subtitle,
