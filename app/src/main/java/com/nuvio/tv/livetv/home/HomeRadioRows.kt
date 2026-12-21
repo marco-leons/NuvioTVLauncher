@@ -23,7 +23,6 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.radio.RadioBrowserApi
 import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioOnAirArt
-import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.music.MusicPlayer
 import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.radio.RadioStation
@@ -121,14 +120,19 @@ internal object HomeRadioRows {
             appContext = context.applicationContext
         }
         // The station playing and the song it says is on air: its card shows the song's cover,
-        // and Home's hero the song, its artist and the artist's picture.
-        val playingId by remember {
-            MusicPlayer.state.map { st -> st.song?.takeIf { RadioStation.isRadio(it) }?.videoId }.distinctUntilChanged()
+        // and Home's hero the song, its artist and the artist's picture. The player shows the song on air as the radio song's artist line (the station's own
+        // subtitle until the stream names one), so this reads the same text as the Now Playing pill.
+        val playingNow by remember {
+            MusicPlayer.state.map { st -> st.song?.takeIf { RadioStation.isRadio(it) }?.let { it.videoId to it.artist } }
+                .distinctUntilChanged()
         }.collectAsStateWithLifecycle(initialValue = null)
-        val onAir by RadioSongLike.onAir.collectAsStateWithLifecycle()
-        val onAirText = onAir?.takeIf { it.songId == playingId }?.text
-        val art by produceState<RadioOnAirArt.Art?>(initialValue = null, onAirText) {
-            value = onAirText?.let { RadioOnAirArt.lookup(it) }
+        val playingId = playingNow?.first
+        val onAirText = playingNow?.let { (id, line) ->
+            val station = stationsByRow.values.flatten().firstOrNull { RadioStation.ID_PREFIX + it.id == id }
+            line.trim().takeIf { it.isNotBlank() && it != station?.subtitle }
+        }
+        val art by produceState<Pair<String, RadioOnAirArt.Art?>?>(initialValue = null, onAirText) {
+            value = onAirText?.let { it to RadioOnAirArt.lookup(it) }
         }
         return remember(rows, names, stationsByRow, playingId, onAirText, art) {
             rows.mapNotNull { r ->
@@ -144,10 +148,13 @@ internal object HomeRadioRows {
                     catalogName = name,
                     type = ContentType.MOVIE,
                     items = stations.map { s ->
-                        val live = art?.takeIf { onAirText != null && playingId == RadioStation.ID_PREFIX + s.id }
-                        val nowPlaying = live?.let {
-                            context.getString(R.string.radio_on_air, listOf(it.artist, it.title).filter(String::isNotBlank).joinToString(" \u2013 "))
-                        }
+                        val isOnAir = onAirText != null && playingId == RadioStation.ID_PREFIX + s.id
+                        // Pictures only once they're for this song; the text right away.
+                        val live = art?.takeIf { isOnAir && it.first == onAirText }?.second
+                        val nowPlaying = if (!isOnAir) null else context.getString(
+                            R.string.radio_on_air,
+                            live?.let { listOf(it.artist, it.title).filter(String::isNotBlank).joinToString(" \u2013 ") } ?: onAirText
+                        )
                         MetaPreview(
                             id = cardId(r.id, s.id),
                             type = ContentType.MOVIE,
