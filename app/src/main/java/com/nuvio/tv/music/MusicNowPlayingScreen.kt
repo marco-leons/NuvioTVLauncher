@@ -524,6 +524,17 @@ internal fun MusicNowPlayingScreen(
                                 com.nuvio.tv.radio.RadioLibrary.find(song!!.videoId.removePrefix(RadioStation.ID_PREFIX))
                             } else null
                             val stationSaved = station != null && radioFavorites.any { it.id == station.id }
+                            val pinChip: @Composable () -> Unit = {
+                                song?.let { playing ->
+                                    val pin = MusicHomePin.of(playing)
+                                    MusicActionChip(
+                                        icon = Icons.Default.PushPin,
+                                        label = if (RadioStation.isRadio(playing)) "" else stringResource(R.string.music_pin_home_chip),
+                                        active = homePins.any { it.key == pin.key },
+                                        onClick = { MusicHomePins.toggle(context, pin) }
+                                    )
+                                }
+                            }
                             if (RadioStation.isRadio(song)) MusicActionChip(
                                 icon = if (stationSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 label = "",
@@ -549,20 +560,14 @@ internal fun MusicNowPlayingScreen(
                                     }
                                 }
                             )
+                            // On radio the pin sits by the heart: both are the station's.
+                            if (RadioStation.isRadio(song)) pinChip()
                             MusicActionChip(
                                 icon = if (RadioStation.isRadio(song)) Icons.Default.Add else Icons.Default.PlaylistAdd,
                                 label = stringResource(if (RadioStation.isRadio(song)) R.string.music_p2_add_to_playlist else R.string.music_screen_playlist),
                                 onClick = { if (song != null) showPlaylistPicker = true }
                             )
-                            song?.let { playing ->
-                                val pin = MusicHomePin.of(playing)
-                                MusicActionChip(
-                                    icon = Icons.Default.PushPin,
-                                    label = stringResource(R.string.music_pin_home_chip),
-                                    active = homePins.any { it.key == pin.key },
-                                    onClick = { MusicHomePins.toggle(context, pin) }
-                                )
-                            }
+                            if (!RadioStation.isRadio(song)) pinChip()
                             if (song?.localUri == null) {
                                 MusicActionChip(
                                     icon = Icons.Default.Radio,
