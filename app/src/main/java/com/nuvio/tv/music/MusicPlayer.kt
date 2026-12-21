@@ -30,6 +30,7 @@ import com.music.bitchord.data.YtMusicRepository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.radio.RadioPlayback
+import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import kotlinx.coroutines.CoroutineScope
@@ -989,7 +990,7 @@ object MusicPlayer {
         /** A radio stream names the song on air: show it under the station's name. */
         override fun onMetadata(metadata: androidx.media3.common.Metadata) {
             if (!RadioStation.isRadio(_state.value.song)) return
-            val onAir = RadioPlayback.liveTitle(metadata) ?: return
+            val onAir = RadioSongLike.noteOnAir(_state.value.song?.videoId, RadioPlayback.liveTitle(metadata)) ?: return
             _state.update { s -> s.copy(song = s.song?.copy(artist = onAir)) }
         }
 

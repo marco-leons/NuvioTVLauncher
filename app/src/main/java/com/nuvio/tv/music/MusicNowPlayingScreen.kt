@@ -107,6 +107,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.radio.RadioSongLike
+import com.nuvio.tv.radio.RadioStation
 
 private enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
@@ -128,6 +130,7 @@ internal fun MusicNowPlayingScreen(
     val playlists by MusicLibrary.playlists.collectAsState()
     val downloads by MusicDownloads.state.collectAsState()
     val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
     val lyricsViewModel: MusicLyricsViewModel = hiltViewModel()
     val lyricsState by lyricsViewModel.state.collectAsState()
     val song = state.song
@@ -518,7 +521,9 @@ internal fun MusicNowPlayingScreen(
                                 modifier = Modifier.focusRequester(likeFocus),
                                 active = isLiked,
                                 onClick = {
-                                    song?.let {
+                                    if (RadioStation.isRadio(song)) {
+                                        RadioSongLike.likeOnAir(context, song)
+                                    } else song?.let {
                                         val likedNow = MusicLibrary.toggleLike(it)
                                         when {
                                             it.videoId.startsWith("navidrome:") ->

@@ -52,6 +52,8 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     val favorites by RadioLibrary.favorites.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
+    val onAirNow by RadioSongLike.onAir.collectAsState()
+    val likeBusy by RadioSongLike.busy.collectAsState()
     val countryCode by RadioLibrary.country.collectAsState()
 
     var query by remember { mutableStateOf("") }
@@ -134,6 +136,14 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
                         ),
                         selected = saved,
                         onClick = { RadioLibrary.toggleFavorite(playingStation) }
+                    )
+                }
+                val onAir = onAirNow?.takeIf { it.songId == playback.song?.videoId }?.text
+                if (onAir != null) {
+                    MusicPill(
+                        label = stringResource(R.string.radio_like_song, onAir),
+                        selected = likeBusy,
+                        onClick = { RadioSongLike.likeOnAir(context, playback.song) }
                     )
                 }
             }

@@ -407,6 +407,10 @@
     <string name="radio_unfavorite_playing">Remove %1$s from Favorites</string>
     <string name="radio_genres">Genres</string>
     <string name="radio_countries">Countries</string>
+    <string name="radio_like_song">Like \u201c%1$s\u201d</string>
+    <string name="radio_like_no_song">This station isn\'t saying which song is playing.</string>
+    <string name="radio_like_not_found">Couldn\'t find \u201c%1$s\u201d on YouTube Music.</string>
+    <string name="radio_like_done">Added %1$s to Liked Songs.</string>
     <string name="radio_row_results">Results for \u201c%1$s\u201d</string>
     <string name="radio_row_favorites">Favorite Stations</string>
     <string name="radio_row_recent">Recently Played</string>
