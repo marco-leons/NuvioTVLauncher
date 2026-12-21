@@ -1255,7 +1255,7 @@ private fun MusicActionChip(
 }
 
 @Composable
-private fun PlaylistPickerOverlay(
+internal fun PlaylistPickerOverlay(
     playlists: List<StoredPlaylist>,
     firstFocus: FocusRequester,
     onDismiss: () -> Unit,

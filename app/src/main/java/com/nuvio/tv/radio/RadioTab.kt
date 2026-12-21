@@ -3,7 +3,6 @@ package com.nuvio.tv.radio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -51,8 +49,6 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
     val favorites by RadioLibrary.favorites.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
-    val onAirNow by RadioSongLike.onAir.collectAsState()
-    val likeBusy by RadioSongLike.busy.collectAsState()
     val countryCode by RadioLibrary.country.collectAsState()
 
     var genres by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
@@ -120,38 +116,12 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
         item(key = "radio-actions") {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 26.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                if (countryCode.isNotBlank() || countries.isNotEmpty()) {
-                    MusicPill(
-                        label = stringResource(R.string.radio_country_button, "${flag(countryCode)} ${RadioLibrary.countryName(countryCode)}".trim()),
-                        selected = false,
-                        onClick = { pickingCountry = true }
-                    )
-                }
-                if (playingStation != null) {
-                    val saved = favorites.any { it.id == playingStation.id }
-                    MusicPill(
-                        label = stringResource(
-                            if (saved) R.string.radio_unfavorite_playing else R.string.radio_favorite_playing,
-                            playingStation.name
-                        ),
-                        selected = saved,
-                        onClick = { RadioLibrary.toggleFavorite(playingStation) }
-                    )
-                }
-                val onAir = onAirNow?.takeIf { it.songId == playback.song?.videoId }?.text
-                if (onAir != null) {
-                    MusicPill(
-                        label = stringResource(R.string.radio_like_song, onAir),
-                        selected = likeBusy,
-                        onClick = { RadioSongLike.likeOnAir(context, playback.song) }
-                    )
-                }
-            }
+            RadioActionBar(
+                countryCode = countryCode,
+                showCountry = countryCode.isNotBlank() || countries.isNotEmpty(),
+                playingStation = playingStation,
+                onPickCountry = { pickingCountry = true }
+            )
         }
         if (genres.isNotEmpty()) {
             item(key = "radio-genres") {
