@@ -60,15 +60,4 @@ class RadioStationTest {
         assertFalse(RadioStation.isRadio(song.copy(videoId = "dQw4w9WgXcQ")))
         assertFalse(RadioStation.isRadio(null))
     }
-
-    @Test
-    fun `stations of one brand sit together, the biggest first`() {
-        fun st(name: String, votes: Int) = RadioStation(id = name, name = name, streamUrl = "https://x/$name", votes = votes)
-        val ordered = RadioOrder.grouped(
-            listOf(st("Sky Radio 80s Hits", 10), st("Radio 538", 300), st("Sky Radio", 500), st("Tiny FM", 1), st("538 Dance", 5))
-        ).map { it.name }
-        assertEquals(listOf("Sky Radio", "Sky Radio 80s Hits", "Radio 538", "538 Dance", "Tiny FM"), ordered)
-        assertEquals("538", RadioOrder.brand("Radio 538"))
-        assertEquals("npo", RadioOrder.brand("NPO Radio 2"))
-    }
 }

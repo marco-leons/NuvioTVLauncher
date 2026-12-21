@@ -43,7 +43,7 @@ object RadioBrowserApi {
             countryCode?.takeIf { it.isNotBlank() }?.let { put("countrycode", it) }
         })
 
-    /** Many of a country's stations, the most liked first (see [RadioOrder] for how they're shown). */
+    /** Many of a country's stations, the most liked first (the Radio tab reads its genres from them). */
     suspend fun allInCountry(countryCode: String): List<RadioStation> =
         stations("/json/stations/search", mapOf("countrycode" to countryCode, "order" to "votes"), limit = 300)
 
