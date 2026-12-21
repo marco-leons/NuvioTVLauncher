@@ -23,6 +23,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.radio.RadioBrowserApi
 import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioGlow
 import com.nuvio.tv.radio.RadioLogos
 import com.nuvio.tv.radio.RadioOnAirArt
 import com.nuvio.tv.music.MusicPlayer
@@ -103,8 +104,10 @@ internal object HomeRadioRows {
         remember(context) {
             RadioLibrary.init(context)
             RadioLogos.init(context)
+            RadioGlow.init(context)
         }
         val logos by RadioLogos.found.collectAsStateWithLifecycle()
+        val glows by RadioGlow.glows.collectAsStateWithLifecycle()
         val favorites by RadioLibrary.favorites.collectAsStateWithLifecycle()
         val recents by RadioLibrary.recents.collectAsStateWithLifecycle()
         val country by RadioLibrary.country.collectAsStateWithLifecycle()
@@ -125,7 +128,11 @@ internal object HomeRadioRows {
             lists = stationsByRow
             appContext = context.applicationContext
         }
-        LaunchedEffect(stationsByRow) { RadioLogos.prefetch(stationsByRow.values.flatten()) }
+        LaunchedEffect(stationsByRow) {
+            val all = stationsByRow.values.flatten()
+            RadioLogos.prefetch(all)
+            RadioGlow.prefetch(all) { RadioLogos.logoFor(it) }
+        }
         // The station playing and the song it says is on air: its card shows the song's cover,
         // and Home's hero the song, its artist and the artist's picture. The player shows the song on air as the radio song's artist line (the station's own
         // subtitle until the stream names one), so this reads the same text as the Now Playing pill.
@@ -141,7 +148,7 @@ internal object HomeRadioRows {
         val art by produceState<Pair<String, RadioOnAirArt.Art?>?>(initialValue = null, onAirText) {
             value = onAirText?.let { it to RadioOnAirArt.lookup(it) }
         }
-        return remember(rows, names, stationsByRow, playingId, onAirText, art, logos) {
+        return remember(rows, names, stationsByRow, playingId, onAirText, art, logos, glows) {
             rows.mapNotNull { r ->
                 val stations = stationsByRow[r.id].orEmpty()
                 if (stations.isEmpty()) return@mapNotNull null
@@ -168,7 +175,8 @@ internal object HomeRadioRows {
                             name = s.name,
                             poster = live?.cover ?: RadioLogos.logoFor(s, logos),
                             posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
-                            background = live?.backdrop,
+                            // The artist's picture while its song plays, else a glow in the logo's colour.
+                            background = live?.backdrop ?: glows[s.id],
                             logo = null,
                             // The subtitle is already the line above; this line is for the song on air.
                             description = nowPlaying,
