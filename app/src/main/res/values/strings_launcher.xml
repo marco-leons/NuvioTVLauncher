@@ -337,6 +337,7 @@
 <string name="launcher_settings_app_background">App Background</string>
 <string name="launcher_settings_background_glow">Glow</string>
 <string name="launcher_settings_background_artwork">App artwork</string>
+<string name="launcher_settings_background_app_colour">App Colour</string>
 <string name="launcher_settings_wallpaper">Custom Picture</string>
 <string name="launcher_settings_change">Change</string>
 <string name="launcher_settings_none">None</string>
@@ -352,6 +353,7 @@
 <string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are, at the poster cards\' sizes.</string>
 <string name="launcher_settings_background_custom">Custom</string>
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colours.</string>
+<string name="launcher_settings_background_app_colour_desc">Behind Home while an app is highlighted: a glow in that app\'s main colour, like red for YouTube.</string>
 <string name="launcher_settings_background_artwork_desc">Behind Home while an app is highlighted: that app\'s own artwork, blurred.</string>
 <string name="launcher_settings_background_custom_desc">Behind Home while an app is highlighted: a picture of your own.</string>
 <string name="launcher_settings_wallpaper_desc">An image from your TV\'s storage or a USB drive.</string>

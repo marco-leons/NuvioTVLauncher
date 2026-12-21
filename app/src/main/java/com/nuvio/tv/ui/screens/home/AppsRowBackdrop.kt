@@ -42,8 +42,8 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * While an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
- * colours (the default), the app's own artwork blurred and dimmed, or the user's wallpaper. It fades away again
- * when the highlight leaves the row.
+ * colours (the default) or in the app's main colour, the app's own artwork blurred and dimmed, or the user's
+ * wallpaper. It fades away again when the highlight leaves the row.
  * Fork file. The two Apps-row tiles call [reportAppsRowFocus]; HomeScreen makes one call to [AppsRowBackdrop],
  * placed behind the rows.
  */
@@ -119,6 +119,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val savedWallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
     val ownBackgrounds by AppBackgroundStore.files.collectAsState()
     val showIcon = mode == com.nuvio.tv.core.apps.AppsBackdropMode.ARTWORK
+    val appColour = mode == com.nuvio.tv.core.apps.AppsBackdropMode.APP_COLOUR
     // Custom with no picture chosen yet shows the glow.
     val wallpaperName = savedWallpaper?.takeIf { mode == com.nuvio.tv.core.apps.AppsBackdropMode.CUSTOM }
     val active by AppsRowFocus.active.collectAsState()
@@ -148,7 +149,15 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         // 100 ms a frame on the Onn (gfxinfo). Faded per draw so the fade needs no full-screen buffer.
         // Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
         val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
-        val style = remember(colors.Secondary, colors.SecondaryVariant) { glowStyle(colors.Secondary, colors.SecondaryVariant) }
+        // App Colour: the glow in the app's main colour. Kept from the last app until the next one's is known, and the
+        // theme's colours for art with no main colour (grey, black and white).
+        val tint by produceState<Color?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, appColour) {
+            value = if (current != null && appColour) mainColourOf(current) else null
+        }
+        val a = tint ?: colors.Secondary
+        val b = tint?.let { androidx.compose.ui.graphics.lerp(it, Color.Black, 0.35f) } ?: colors.SecondaryVariant
+        val style = remember(a, b) { glowStyle(a, b) }
+        val dim = if (tint != null) APP_COLOUR_DIM else GLOW_DIM
         ReportCovering(alpha) // The glow's base colour is opaque
         Box(
             Modifier
@@ -165,7 +174,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                     val glow = ImageBitmap(bw, bh)
                     CanvasDrawScope().draw(this, layoutDirection, Canvas(glow), Size(bw.toFloat(), bh.toFloat())) {
                         drawGuideBackdrop(style, bw.toFloat(), bh.toFloat())
-                        drawRect(Color.Black.copy(alpha = GLOW_DIM))
+                        drawRect(Color.Black.copy(alpha = dim))
                     }
                     onDrawBehind { drawImage(glow, dstSize = IntSize(w, h)) }
                 }
@@ -221,3 +230,58 @@ private fun glowStyle(a: Color, b: Color): String {
 
 /** How much the glow is darkened toward black: the guide's own glow is brighter than Nuvio's black pages. */
 private const val GLOW_DIM = 0.5f
+
+/** Less for App Colour, so the app's colour reads (YouTube's red should look red). */
+private const val APP_COLOUR_DIM = 0.3f
+
+/** Main colours already worked out, by package and icon; [Color.Unspecified] for art that has none. */
+private val mainColours = java.util.concurrent.ConcurrentHashMap<String, Color>()
+
+private suspend fun mainColourOf(focus: AppsRowFocus.Focus): Color? {
+    val key = "${focus.app.packageName}:${focus.app.iconKey}"
+    val colour = mainColours[key] ?: run {
+        val art = focus.loadImage(focus.app) ?: return null
+        val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { mainColour(art) }
+        (found ?: Color.Unspecified).also { mainColours[key] = it }
+    }
+    return colour.takeIf { it != Color.Unspecified }
+}
+
+/**
+ * The commonest hue among [art]'s colourful pixels, brightened enough to glow: YouTube's red, not the pink an
+ * average with its white would give. Null when hardly any of the art is colourful.
+ */
+private fun mainColour(art: Bitmap): Color? {
+    val readable = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && art.config == Bitmap.Config.HARDWARE) {
+        art.copy(Bitmap.Config.ARGB_8888, false) ?: return null
+    } else art
+    if (readable.width <= 0 || readable.height <= 0) return null
+    val buckets = 12 // 30° of hue each, red's centred on 0°
+    val weight = FloatArray(buckets)
+    val red = FloatArray(buckets)
+    val green = FloatArray(buckets)
+    val blue = FloatArray(buckets)
+    val hsv = FloatArray(3)
+    var samples = 0
+    val stepX = (readable.width / 24).coerceAtLeast(1)
+    val stepY = (readable.height / 24).coerceAtLeast(1)
+    for (y in 0 until readable.height step stepY) for (x in 0 until readable.width step stepX) {
+        val pixel = readable.getPixel(x, y)
+        if (android.graphics.Color.alpha(pixel) < 128) continue
+        samples++
+        android.graphics.Color.colorToHSV(pixel, hsv)
+        if (hsv[1] < 0.35f || hsv[2] < 0.25f) continue
+        val i = (((hsv[0] + 15f) / 30f).toInt()) % buckets
+        val w = hsv[1] * hsv[2]
+        weight[i] += w
+        red[i] += android.graphics.Color.red(pixel) * w
+        green[i] += android.graphics.Color.green(pixel) * w
+        blue[i] += android.graphics.Color.blue(pixel) * w
+    }
+    if (readable !== art) readable.recycle()
+    val best = weight.indices.maxByOrNull { weight[it] } ?: return null
+    if (samples == 0 || weight[best] < samples * 0.05f) return null
+    val w = weight[best]
+    android.graphics.Color.RGBToHSV((red[best] / w).toInt(), (green[best] / w).toInt(), (blue[best] / w).toInt(), hsv)
+    return Color.hsv(hsv[0], hsv[1].coerceAtLeast(0.6f), hsv[2].coerceIn(0.7f, 0.95f))
+}
