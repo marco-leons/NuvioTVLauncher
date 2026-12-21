@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.grid.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,7 +43,7 @@ import com.nuvio.tv.music.MusicTextField
 
 /**
  * Picks the country for the Radio tab and Home's popular radio row: a tile per country Radio Browser
- * has stations for (flag, code, how many stations), the one in use first and then the biggest.
+ * has stations for (flag, code, how many stations): the one in use first, then ones picked before, then the biggest.
  * Typing a name filters the tiles.
  */
 @Composable
@@ -53,8 +54,14 @@ internal fun RadioCountryPicker(
     onDismiss: () -> Unit
 ) {
     var filter by remember { mutableStateOf("") }
-    val sorted = remember(countries, current) {
-        countries.distinctBy { it.key }.sortedWith(compareBy<RadioCategory> { it.key != current }.thenByDescending { it.stationCount })
+    val picked by RadioLibrary.pickedCountries.collectAsState()
+    val sorted = remember(countries, current, picked) {
+        fun rank(code: String) = when (code) {
+            current -> -1
+            in picked -> picked.indexOf(code)
+            else -> Int.MAX_VALUE
+        }
+        countries.distinctBy { it.key }.sortedWith(compareBy<RadioCategory> { rank(it.key) }.thenByDescending { it.stationCount })
     }
     val shown = remember(sorted, filter) {
         val f = filter.trim()
