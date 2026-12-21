@@ -74,12 +74,17 @@ internal object HomeMusicRows {
 
     fun isCard(id: String): Boolean = id.startsWith(CARD)
 
-    /** By the song's place in the playlist, since a song's id can have a ':' and a playlist can hold it twice. */
-    private fun cardId(rowId: String, index: Int) = "$CARD$rowId:$index"
+    /**
+     * By the song's place in the playlist (a song's id can have a ':' and a playlist can hold it
+     * twice), then a hash of what's on it, so a card whose place now holds something else is a new card.
+     */
+    private fun cardId(rowId: String, index: Int, key: String) = "$CARD$rowId:$index:${Integer.toHexString(key.hashCode())}"
+
+    private fun songKey(song: Song) = "song:" + song.videoId
 
     private fun find(id: String): Pair<List<Song>, Int>? {
         if (!isCard(id)) return null
-        val parts = id.removePrefix(CARD).split(':', limit = 2)
+        val parts = id.removePrefix(CARD).split(':', limit = 3)
         val songs = lists[parts[0]] ?: return null
         val index = parts.getOrNull(1)?.toIntOrNull()?.takeIf { it in songs.indices } ?: return null
         return songs to index
@@ -87,7 +92,7 @@ internal object HomeMusicRows {
 
     private fun findPin(id: String): MusicHomePin? {
         if (!isCard(id)) return null
-        val parts = id.removePrefix(CARD).split(':', limit = 2)
+        val parts = id.removePrefix(CARD).split(':', limit = 3)
         return pinLists[parts[0]]?.getOrNull(parts.getOrNull(1)?.toIntOrNull() ?: -1)
     }
 
@@ -192,8 +197,8 @@ internal object HomeMusicRows {
                     catalogId = "music:${r.id}",
                     catalogName = name,
                     type = ContentType.MOVIE,
-                    items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.title, p.subtitle, p.imageUrl, art, wide) }
-                        ?: songs.mapIndexed { i, s -> card(r.id, i, s.title, s.artist, s.thumbnailUrl, art, wide) },
+                    items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.key, p.title, p.subtitle, p.imageUrl, art, wide) }
+                        ?: songs.mapIndexed { i, s -> card(r.id, i, songKey(s), s.title, s.artist, s.thumbnailUrl, art, wide) },
                     isLoading = false,
                     hasMore = false
                 )
@@ -205,7 +210,8 @@ internal object HomeMusicRows {
     private const val MAX_ART = 30
 
     /**
-     * Each card's artist picture, by card id: the song's artist, the album's, the artist pinned,
+     * Each card's artist picture, by what's on it (a pin's key or the song), so it follows the
+     * item when the row changes and not its place: the song's artist, the album's, the artist pinned,
      * or a random artist from a playlist. Stations are left to their own logo.
      */
     private suspend fun loadArt(
@@ -214,37 +220,37 @@ internal object HomeMusicRows {
         local: List<StoredPlaylist>
     ): Map<String, String> {
         val art = HashMap<String, String>()
-        for ((rowId, pins) in pinRows) pins.forEachIndexed { i, pin ->
+        for (pins in pinRows.values) pins.forEach { pin ->
             val artist = when (pin.kind) {
                 MusicHomePin.KIND_SONG -> pin.song?.artistId
                 MusicHomePin.KIND_ARTIST -> pin.id
                 MusicHomePin.KIND_COLLECTION -> MusicArtistArt.collectionArtist(pin.id, album = pin.id.startsWith("MPRE"))
                 MusicHomePin.KIND_PLAYLIST -> MusicArtistArt.artistOf(
-                    local.firstOrNull { it.id == pin.id }?.songs.orEmpty().map { it.toSong() }, random = true
+                    local.firstOrNull { it.id == pin.id }?.songs.orEmpty().map { it.toSong() }, random = true, key = pin.key
                 )
                 else -> null
             }
-            MusicArtistArt.banner(artist)?.let { art[cardId(rowId, i)] = it }
+            MusicArtistArt.banner(artist)?.let { art[pin.key] = it }
         }
         for ((rowId, songs) in songsByRow) {
             if (rowId in pinRows) continue
-            songs.withIndex().filter { !it.value.artistId.isNullOrBlank() }.take(MAX_ART).forEach { (i, song) ->
-                MusicArtistArt.banner(song.artistId)?.let { art[cardId(rowId, i)] = it }
+            songs.filter { !it.artistId.isNullOrBlank() }.take(MAX_ART).forEach { song ->
+                MusicArtistArt.banner(song.artistId)?.let { art[songKey(song)] = it }
             }
         }
         return art
     }
 
     private fun card(
-        rowId: String, index: Int, title: String, subtitle: String, image: String?, art: Map<String, String>, wide: Boolean
+        rowId: String, index: Int, key: String, title: String, subtitle: String, image: String?, art: Map<String, String>, wide: Boolean
     ) = MetaPreview(
-        id = cardId(rowId, index),
+        id = cardId(rowId, index, key),
         type = ContentType.MOVIE,
         name = title,
         // Music thumbnails come small (60-120 px); ask YouTube for a sharp one.
         poster = MusicArtistArt.tile(image),
         posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
-        background = art[cardId(rowId, index)] ?: MusicArtistArt.cover(image),
+        background = art[key] ?: MusicArtistArt.cover(image),
         logo = null,
         description = subtitle.ifBlank { null },
         releaseInfo = subtitle.ifBlank { null },

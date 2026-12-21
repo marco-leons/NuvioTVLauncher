@@ -15,6 +15,8 @@ object MusicArtistArt {
     private val banners = ConcurrentHashMap<String, String>()
     /** Album or playlist browse id to an artist id from it ("" when none). */
     private val collectionArtists = ConcurrentHashMap<String, String>()
+    /** A playlist's random artist, by the playlist. */
+    private val picked = ConcurrentHashMap<String, String>()
 
     /** The artist's YouTube Music picture at backdrop size, or null. Call off the main thread. */
     suspend fun banner(artistId: String?): String? {
@@ -25,10 +27,15 @@ object MusicArtistArt {
         return url
     }
 
-    /** One of [songs]' artists: the first for an album, a random one for a playlist. */
-    fun artistOf(songs: List<Song>, random: Boolean): String? {
+    /**
+     * One of [songs]' artists: the first for an album, a random one for a playlist. The random
+     * pick is kept per playlist ([key]) while the app runs, so the backdrop doesn't change each time Home redraws.
+     */
+    fun artistOf(songs: List<Song>, random: Boolean, key: String = ""): String? {
         val ids = songs.mapNotNull { it.artistId?.takeIf(String::isNotBlank) }
-        return if (random) ids.randomOrNull() else ids.firstOrNull()
+        if (!random) return ids.firstOrNull()
+        picked[key]?.takeIf { it in ids }?.let { return it }
+        return ids.randomOrNull()?.also { picked[key] = it }
     }
 
     /** An album's artist, or a random artist from a playlist page, by its browse id. */
