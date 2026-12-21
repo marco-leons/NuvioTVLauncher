@@ -841,7 +841,9 @@ fun ModernHomeContent(
                     val enrichingId = enrichingItemId.value
                     val enrichmentActive = enrichingId != null && enrichingId == activeItemId
 
-                    val enrichedItem = activeItemId?.let { enrichedPreviews.value[it] }
+                    // A radio card changes with the song on air: its own preview is always the current one.
+                    val liveRadioCard = activeItemId != null && com.nuvio.tv.livetv.home.HomeRadioRows.isCard(activeItemId)
+                    val enrichedItem = activeItemId?.takeUnless { liveRadioCard }?.let { enrichedPreviews.value[it] }
                     val enrichedHero = if (enrichedItem != null) {
                         HeroPreview(
                             title = enrichedItem.name,
@@ -885,7 +887,7 @@ fun ModernHomeContent(
                     val heroEnrichmentEnabled = uiState.heroEnrichmentEnabled
                     val enrichmentFailed = activeItemId != null && activeItemId in failedEnrichmentIds.value
                     val effectiveEnrichmentActive = activeCarouselItem == null || enrichmentActive ||
-                        (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed)
+                        (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed && !liveRadioCard)
                     
                     val activeRowKeyVal = activeRowKey.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }
