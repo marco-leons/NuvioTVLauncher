@@ -410,6 +410,7 @@
     <string name="radio_country_filter_placeholder">Country name</string>
     <string name="radio_like_song_button">Like Song</string>
     <string name="radio_on_air_label">On Air</string>
+    <string name="radio_sleep_in">Sleep in %1$d min</string>
     <string name="radio_like_no_song">This station isn\'t saying which song is playing.</string>
     <string name="radio_like_not_found">Couldn\'t find \u201c%1$s\u201d on YouTube Music.</string>
     <string name="radio_like_done">Added %1$s to Liked Songs.</string>

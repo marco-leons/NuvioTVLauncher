@@ -22,13 +22,16 @@ import java.util.concurrent.TimeUnit
  * Sharper station logos. Radio Browser's logo is whatever "favicon" a station listed, often a 32 to
  * 128 px website icon. Most station sites also publish a large logo for phones and link previews
  * (apple-touch-icon, a big icon, og:image), so the site is read once per station and the best
- * one is kept on the device. A station with no logo at all gets the plain radio tile.
+ * one is kept on the device. A station's own logo is also checked once: a dead link or a file that
+ * isn't a picture TVs can show counts as no logo. A station with no logo at all gets the plain radio tile.
  */
 object RadioLogos {
     private const val PREFS_NAME = "nuvio_radio_logos"
     /** Saved for a station whose site had nothing better, so it isn't read again. */
     private const val NONE = ""
     private const val MAX_PAGE_BYTES = 512L * 1024
+    /** Key prefix for the check of a station's own logo: "1" shows fine, "0" is broken. */
+    private const val OWN = "own:"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val permits = Semaphore(3)
@@ -41,7 +44,7 @@ object RadioLogos {
     private var prefs: SharedPreferences? = null
     private var placeholder: String = ""
 
-    /** Station id -> the larger logo found on its site ("" when there was none). */
+    /** Station id -> the larger logo found on its site ("" when there was none), and own-logo checks. */
     private val _found = MutableStateFlow<Map<String, String>>(emptyMap())
     val found: StateFlow<Map<String, String>> = _found.asStateFlow()
 
@@ -59,7 +62,7 @@ object RadioLogos {
      * one site ("1.FM Deep House" and "1.FM Jazz") and would all get the same picture.
      */
     fun logoFor(station: RadioStation, found: Map<String, String> = _found.value): String {
-        val own = station.logoUrl
+        val own = station.logoUrl?.takeIf { found[OWN + station.id] != "0" }
         val site = found[station.id]?.takeIf { it.isNotBlank() }
         return when {
             own != null && !looksLikeWebsiteIcon(own) -> own
@@ -74,21 +77,47 @@ object RadioLogos {
             Regex("""(?<![0-9])(16|24|32|48|57|64)x?(16|24|32|48|57|64)?(?![0-9])""").containsMatchIn(path.substringAfterLast('/'))
     }
 
-    /** Looks up the sites of [stations] not looked at yet, a few at a time. */
+    /**
+     * Checks the own logos and looks up the sites of [stations] not looked at yet, a few at a time.
+     * A site is only read when the own logo is missing, a website icon, or broken.
+     */
     fun prefetch(stations: List<RadioStation>) {
-        // Only stations whose own logo is missing or a website icon are worth a look.
+        val found = _found.value
         val todo = synchronized(asked) {
-            stations.filter {
-                it.homepage.isNotBlank() && (it.logoUrl == null || looksLikeWebsiteIcon(it.logoUrl)) &&
-                    it.id !in _found.value && asked.add(it.id)
-            }
+            stations.filter { it.id !in found || (it.logoUrl != null && OWN + it.id !in found) }
+                .filter { asked.add(it.id) }
         }
         todo.forEach { station ->
             scope.launch {
-                val logo = permits.withPermit { runCatching { fromSite(station.homepage) }.getOrNull() } ?: NONE
-                _found.update { it + (station.id to logo) }
-                prefs?.edit()?.putString(station.id, logo)?.apply()
+                val own = station.logoUrl
+                var ownOk = own != null && !looksLikeWebsiteIcon(own)
+                if (own != null && OWN + station.id !in _found.value) {
+                    // No answer (offline, a timeout) isn't saved, so it's checked again next time.
+                    val works = permits.withPermit { runCatching { showsAsPicture(own) }.getOrNull() }
+                    if (works != null) save(OWN + station.id, if (works) "1" else "0")
+                    if (works == false) ownOk = false
+                }
+                if (!ownOk && station.homepage.isNotBlank() && station.id !in _found.value) {
+                    save(station.id, permits.withPermit { runCatching { fromSite(station.homepage) }.getOrNull() } ?: NONE)
+                }
             }
+        }
+    }
+
+    private fun save(key: String, value: String) {
+        _found.update { it + (key to value) }
+        prefs?.edit()?.putString(key, value)?.apply()
+    }
+
+    /** False when [url] is dead or isn't a picture Android can draw (an SVG, a web page). */
+    private fun showsAsPicture(url: String): Boolean {
+        val request = Request.Builder().url(url)
+            .header("User-Agent", "NuvioTVLauncher/${BuildConfig.VERSION_NAME}")
+            .build()
+        return http.newCall(request).execute().use { response ->
+            val type = response.header("Content-Type").orEmpty().lowercase()
+            response.isSuccessful && (type.isEmpty() || (type.startsWith("image/") && "svg" !in type) ||
+                type.startsWith("application/octet-stream"))
         }
     }
 

@@ -26,9 +26,14 @@ data class RadioStation(
     val votes: Int = 0,
     val clicks: Int = 0
 ) {
+    /** The country's short name ("United Kingdom"), not Radio Browser's long official one. */
+    val place: String
+        get() = countryCode.takeIf { it.length == 2 }?.let { java.util.Locale("", it).displayCountry }
+            ?.takeIf { it.isNotBlank() && it != countryCode } ?: country
+
     /** What goes under the name: the country and the first two genres. */
     val subtitle: String
-        get() = (listOf(country) + tags.take(2)).filter { it.isNotBlank() }.joinToString(" · ")
+        get() = (listOf(place) + tags.take(2)).filter { it.isNotBlank() }.joinToString(" · ")
 
     fun toSong(): Song = Song(
         videoId = ID_PREFIX + id,

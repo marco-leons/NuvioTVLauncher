@@ -178,9 +178,9 @@ internal object HomeRadioRows {
                             // The artist's picture while its song plays, else a glow in the logo's colour.
                             background = live?.backdrop ?: glows[s.id],
                             logo = null,
-                            // The subtitle is already the line above; this line is for the song on air.
+                            // The country and genres are the line above; this line is for the song on air.
                             description = nowPlaying,
-                            releaseInfo = s.subtitle.ifBlank { null },
+                            releaseInfo = s.place.ifBlank { null },
                             imdbRating = null,
                             genres = s.tags.take(3)
                         )

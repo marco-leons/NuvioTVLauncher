@@ -30,6 +30,7 @@ import com.music.bitchord.data.YtMusicRepository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.radio.RadioPlayback
+import com.nuvio.tv.radio.RadioReconnect
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
@@ -985,6 +986,7 @@ object MusicPlayer {
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _state.update { it.copy(isPlaying = isPlaying) }
+            if (isPlaying) RadioReconnect.playing(_state.value.song)
         }
 
         /** A radio stream names the song on air: show it under the station's name. */
@@ -995,6 +997,16 @@ object MusicPlayer {
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            // A dropped radio stream: try the station again in a moment, unless something else plays by then.
+            val dropped = _state.value.song
+            if (RadioReconnect.shouldRetry(dropped)) {
+                _state.update { it.copy(isBuffering = true) }
+                scope.launch {
+                    delay(RadioReconnect.DELAY_MS)
+                    if (_state.value.song?.videoId == dropped?.videoId) reloadCurrent(play = true)
+                }
+                return
+            }
             if (MusicStreamRecovery.shouldRetry(_state.value.song, error)) {
                 Log.i("MusicPlayer", "links refused for ${_state.value.song?.videoId}; looking it up again")
                 reloadCurrent(play = player?.playWhenReady != false)
