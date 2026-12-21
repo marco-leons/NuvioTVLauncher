@@ -158,6 +158,21 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         val b = tint?.let { androidx.compose.ui.graphics.lerp(it, Color.Black, 0.35f) } ?: colors.SecondaryVariant
         val style = remember(a, b) { glowStyle(a, b) }
         val dim = if (tint != null) APP_COLOUR_DIM else GLOW_DIM
+        // Another app's colour fades in over the last one's, as the hero's pictures do for films and series.
+        val glow = style to dim
+        var under by remember { mutableStateOf<Pair<String, Float>?>(null) }
+        var over by remember { mutableStateOf(glow) }
+        val blend = remember { androidx.compose.animation.core.Animatable(1f) }
+        LaunchedEffect(glow) {
+            if (glow == over) return@LaunchedEffect
+            under = over
+            over = glow
+            blend.snapTo(0f)
+            blend.animateTo(1f, tween(com.nuvio.tv.ui.theme.NuvioMotion.tokens.durations.overlay))
+            under = null
+        }
+        // Painted pictures kept while shown, so a fade doesn't paint the one it fades from again.
+        val painted = remember { HashMap<Pair<Pair<String, Float>, IntSize>, ImageBitmap>() }
         ReportCovering(alpha) // The glow's base colour is opaque
         Box(
             Modifier
@@ -169,14 +184,26 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                 .drawWithCache {
                     val w = size.width.toInt().coerceAtLeast(1)
                     val h = size.height.toInt().coerceAtLeast(1)
-                    val bw = (w / 2).coerceAtLeast(1)
-                    val bh = (h / 2).coerceAtLeast(1)
-                    val glow = ImageBitmap(bw, bh)
-                    CanvasDrawScope().draw(this, layoutDirection, Canvas(glow), Size(bw.toFloat(), bh.toFloat())) {
-                        drawGuideBackdrop(style, bw.toFloat(), bh.toFloat())
-                        drawRect(Color.Black.copy(alpha = dim))
+                    val half = IntSize((w / 2).coerceAtLeast(1), (h / 2).coerceAtLeast(1))
+                    val from = under
+                    val to = over
+                    painted.keys.retainAll { it.second == half && (it.first == from || it.first == to) }
+                    fun paint(g: Pair<String, Float>) = painted.getOrPut(g to half) {
+                        val bw = half.width.toFloat()
+                        val bh = half.height.toFloat()
+                        ImageBitmap(half.width, half.height).also { bmp ->
+                            CanvasDrawScope().draw(this, layoutDirection, Canvas(bmp), Size(bw, bh)) {
+                                drawGuideBackdrop(g.first, bw, bh)
+                                drawRect(Color.Black.copy(alpha = g.second))
+                            }
+                        }
                     }
-                    onDrawBehind { drawImage(glow, dstSize = IntSize(w, h)) }
+                    val bottom = from?.let { paint(it) }
+                    val top = paint(to)
+                    onDrawBehind {
+                        bottom?.let { drawImage(it, dstSize = IntSize(w, h)) }
+                        drawImage(top, dstSize = IntSize(w, h), alpha = if (bottom != null) blend.value else 1f)
+                    }
                 }
         )
         return
