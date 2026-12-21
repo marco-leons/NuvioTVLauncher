@@ -430,7 +430,7 @@
     <string name="home_rows_section_music">Music</string>
     <string name="home_rows_pick_music_playlist">A Playlist</string>
     <string name="home_rows_pick_music_playlist_title">Pick a Playlist</string>
-    <string name="home_rows_pick_music_playlist_hint">One of your Music playlists or your YouTube Music playlists, its songs as a row. OK plays from that song; hold OK to like it</string>
+    <string name="home_rows_pick_music_playlist_hint">Liked Songs or one of your playlists, on this TV or on YouTube Music, its songs as a row. OK plays from that song; hold OK to like it</string>
     <string name="home_rows_pick_music_loading">Loading your playlists…</string>
     <string name="home_rows_pick_music_none">No playlists yet. Make one in Music, or sign in to YouTube Music there.</string>
     <string name="home_rows_music_desc">A Music playlist. OK plays from a song, hold OK likes it</string>

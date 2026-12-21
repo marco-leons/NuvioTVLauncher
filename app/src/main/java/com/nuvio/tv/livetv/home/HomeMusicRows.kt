@@ -32,8 +32,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
 /**
- * Home's Music playlist rows, added from Add a row: one of your Music playlists (made on this TV
- * or imported) or one from the signed-in YouTube Music account, its songs as square cards.
+ * Home's Music playlist rows, added from Add a row: Liked Songs or one of your Music playlists
+ * (made on this TV or imported), or the signed-in YouTube Music account's liked songs or one of
+ * its playlists, the songs as square cards.
  * OK plays the playlist from that song, hold OK likes the song (or takes the like off), and
  * See all opens Music.
  */
@@ -43,6 +44,10 @@ internal object HomeMusicRows {
     const val LOCAL = "playlist:"
     /** [HomeLiveRow.source]: a playlist on the YouTube Music account. */
     const val ACCOUNT = "account:"
+    /** [HomeLiveRow.source]: Liked Songs on this TV. */
+    const val LIKED = "liked"
+    /** [HomeLiveRow.source]: Liked Music on the YouTube Music account. */
+    const val ACCOUNT_LIKED = "liked:account"
     private const val CARD = "nuviomusic:"
 
     /** Each playlist row's songs, by row id, as last shown. */
@@ -105,8 +110,9 @@ internal object HomeMusicRows {
         val context = LocalContext.current
         remember(context) { MusicLibrary.init(context) }
         val local by MusicLibrary.playlists.collectAsStateWithLifecycle()
+        val liked by MusicLibrary.liked.collectAsStateWithLifecycle()
         val accountIds = remember(rows) {
-            rows.mapNotNull { r -> r.source.takeIf { it.startsWith(ACCOUNT) }?.removePrefix(ACCOUNT) }.distinct()
+            rows.mapNotNull { r -> r.source.takeIf { it.startsWith(ACCOUNT) || it == ACCOUNT_LIKED } }.distinct()
         }
         // The account's playlists are read once each time Home shows them (they aren't kept on the TV).
         val account by produceState(initialValue = emptyMap<String, List<Song>>(), accountIds) {
@@ -114,7 +120,9 @@ internal object HomeMusicRows {
             value = withContext(Dispatchers.IO) {
                 MusicAccountRepository.init(context)
                 if (!MusicAccountRepository.isSignedIn()) return@withContext emptyMap()
-                accountIds.associateWith { id ->
+                accountIds.associateWith { source ->
+                    if (source == ACCOUNT_LIKED) return@associateWith MusicAccountRepository.library().getOrNull()?.liked.orEmpty()
+                    val id = source.removePrefix(ACCOUNT)
                     MusicAccountRepository.playlistSongs(id).getOrNull().orEmpty().ifEmpty {
                         // A private playlist may only open by the card that listed it: list them, then try again.
                         MusicAccountRepository.playlists()
@@ -123,10 +131,11 @@ internal object HomeMusicRows {
                 }
             }
         }
-        val songsByRow = remember(rows, local, account) {
+        val songsByRow = remember(rows, local, liked, account) {
             rows.associate { r ->
                 r.id to when {
-                    r.source.startsWith(ACCOUNT) -> account[r.source.removePrefix(ACCOUNT)].orEmpty()
+                    r.source == LIKED -> liked.map { it.toSong() }
+                    r.source.startsWith(ACCOUNT) || r.source == ACCOUNT_LIKED -> account[r.source].orEmpty()
                     else -> local.firstOrNull { it.id == r.source.removePrefix(LOCAL) }?.songs.orEmpty().map { it.toSong() }
                 }
             }
@@ -179,25 +188,29 @@ internal class MusicPlaylistChoices(val choices: List<MusicPlaylistChoice>, val 
     var focusTaken = false
 }
 
-/** Your Music playlists, then the YouTube Music account's (read once [wanted] turns true). */
+/** Liked Songs and your Music playlists, then the YouTube Music account's (read once [wanted] turns true). */
 @Composable
 internal fun rememberMusicPlaylistChoices(wanted: Boolean): MusicPlaylistChoices {
     val context = LocalContext.current
     remember(context) { MusicLibrary.init(context) }
     val local by MusicLibrary.playlists.collectAsStateWithLifecycle()
+    val liked by MusicLibrary.liked.collectAsStateWithLifecycle()
+    val likedName = stringResource(R.string.music_p2_liked_songs)
     val account by produceState<List<MusicPlaylistChoice>?>(initialValue = null, wanted) {
         if (!wanted) return@produceState
         value = withContext(Dispatchers.IO) {
             MusicAccountRepository.init(context)
             if (!MusicAccountRepository.isSignedIn()) return@withContext emptyList()
-            MusicAccountRepository.playlists().getOrDefault(emptyList()).map {
-                MusicPlaylistChoice(HomeMusicRows.ACCOUNT + it.id, it.title, it.count, fromAccount = true)
-            }
+            listOf(MusicPlaylistChoice(HomeMusicRows.ACCOUNT_LIKED, likedName, null, fromAccount = true)) +
+                MusicAccountRepository.playlists().getOrDefault(emptyList()).map {
+                    MusicPlaylistChoice(HomeMusicRows.ACCOUNT + it.id, it.title, it.count, fromAccount = true)
+                }
         }
     }
-    return remember(local, account) {
+    return remember(local, liked, account) {
+        val likedChoice = MusicPlaylistChoice(HomeMusicRows.LIKED, likedName, liked.size, fromAccount = false)
         MusicPlaylistChoices(
-            choices = local.map { MusicPlaylistChoice(HomeMusicRows.LOCAL + it.id, it.name, it.songs.size, fromAccount = false) } +
+            choices = listOfNotNull(likedChoice.takeIf { liked.isNotEmpty() }) + local.map { MusicPlaylistChoice(HomeMusicRows.LOCAL + it.id, it.name, it.songs.size, fromAccount = false) } +
                 account.orEmpty(),
             loading = account == null
         )
