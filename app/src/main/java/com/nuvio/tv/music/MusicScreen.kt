@@ -548,7 +548,8 @@ fun MusicScreen(
                                 thumbnailUrl = playlist.thumbnailUrl,
                                 type = BrowseType.PLAYLIST
                             )
-                        }
+                        },
+                        onRadioPlayed = { showNowPlaying = true }
                     )
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
                         curation = state.home.curation,

@@ -193,7 +193,7 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
     }
 }
 
-private fun RadioStation.toShelfItem(logo: String) = ShelfItem(
+internal fun RadioStation.toShelfItem(logo: String) = ShelfItem(
     title = name,
     subtitle = subtitle,
     thumbnailUrl = logo,
