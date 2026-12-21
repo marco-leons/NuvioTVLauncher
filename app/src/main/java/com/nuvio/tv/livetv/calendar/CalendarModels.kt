@@ -363,7 +363,24 @@ object SideMenuPages {
         return out
     }
 
-    fun hidden(saved: String): Set<String> = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    /** Pages that are off until turned on in Settings. Turning one on saves "+id", so the choice sticks. */
+    private val OFF_BY_DEFAULT = setOf(RADIO)
+
+    fun hidden(saved: String): Set<String> {
+        val tokens = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        return tokens.filterNot { it.startsWith("+") }.toSet() + OFF_BY_DEFAULT.filter { "+$it" !in tokens }
+    }
+
+    /** [saved] with page [id] turned off or on, keeping the other pages' choices. */
+    fun withHidden(saved: String, id: String, off: Boolean): String {
+        val tokens = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() && it != id && it != "+$id" }
+        val mark = when {
+            off -> id
+            id in OFF_BY_DEFAULT -> "+$id"
+            else -> null
+        }
+        return (tokens + listOfNotNull(mark)).joinToString(",")
+    }
 
     /** Live TV's own pages (a thin line goes above the first of them). */
     val LIVE_FAMILY = setOf(LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS)
