@@ -414,6 +414,12 @@
     <string name="radio_like_done">Added %1$s to Liked Songs.</string>
     <string name="radio_playlist_done">Added %1$s to %2$s.</string>
     <string name="radio_on_air">Now playing: %1$s</string>
+    <string name="radio_info_station">Station</string>
+    <string name="radio_info_on_air">On Air</string>
+    <string name="radio_info_country">Country</string>
+    <string name="radio_info_genres">Genres</string>
+    <string name="radio_info_quality">Stream</string>
+    <string name="radio_info_website">Website</string>
     <string name="radio_row_favorites">Favorite Stations</string>
     <string name="radio_row_recent">Recently Played</string>
     <string name="radio_row_popular_in">Popular in %1$s</string>

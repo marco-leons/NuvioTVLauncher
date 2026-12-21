@@ -107,6 +107,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 
@@ -298,7 +299,7 @@ internal fun MusicNowPlayingScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                 }
-                NowHeaderButton(
+                if (!RadioStation.isRadio(song)) NowHeaderButton(
                     icon = if (lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                     label = if (lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
                     active = lyricsExpanded,
@@ -317,7 +318,7 @@ internal fun MusicNowPlayingScreen(
 
             Spacer(Modifier.height(10.dp))
 
-            if (lyricsExpanded) {
+            if (lyricsExpanded && !RadioStation.isRadio(song)) {
                 LyricsPanel(
                     state = lyricsState,
                     positionMs = state.positionMs,
@@ -548,13 +549,14 @@ internal fun MusicNowPlayingScreen(
                                     onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                 )
                             }
-                            MusicActionChip(
+                            // A station has no order to shuffle or repeat.
+                            if (!RadioStation.isRadio(song)) MusicActionChip(
                                 icon = Icons.Default.Shuffle,
                                 label = if (state.shuffle) stringResource(R.string.music_p2_shuffle_on) else stringResource(R.string.music_p2_shuffle),
                                 active = state.shuffle,
                                 onClick = { MusicPlayer.setShuffle(!state.shuffle) }
                             )
-                            MusicActionChip(
+                            if (!RadioStation.isRadio(song)) MusicActionChip(
                                 icon = if (state.repeatMode == RepeatMode.ONE) {
                                     Icons.Default.RepeatOne
                                 } else {
@@ -650,7 +652,8 @@ internal fun MusicNowPlayingScreen(
 
                         Spacer(Modifier.height(6.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            NowPlayingTab.entries.forEach { tab ->
+                            // A station has no lyrics or queue to show: its own panel stands in for the tabs.
+                            if (!RadioStation.isRadio(song)) NowPlayingTab.entries.forEach { tab ->
                                 NowPlayingTabButton(
                                     label = stringResource(tab.labelRes),
                                     selected = nowTab == tab,
@@ -670,7 +673,7 @@ internal fun MusicNowPlayingScreen(
                                 .height(160.dp)
                                 .padding(top = 7.dp)
                         ) {
-                            when (nowTab) {
+                            if (RadioStation.isRadio(song)) RadioNowPlayingInfo(song) else when (nowTab) {
                                 NowPlayingTab.LYRICS -> LyricsPanel(
                                     state = lyricsState,
                                     positionMs = state.positionMs,
