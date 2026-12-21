@@ -34,6 +34,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
@@ -579,6 +580,18 @@ internal fun MusicNowPlayingScreen(
                                 },
                                 active = state.repeatMode != RepeatMode.OFF,
                                 onClick = { MusicPlayer.cycleRepeat() }
+                            )
+                            // Radio plays on and on: the sleep timer sits here instead (Off, 15, 30, 60, 90 minutes).
+                            if (RadioStation.isRadio(song)) MusicActionChip(
+                                icon = Icons.Default.Bedtime,
+                                label = state.sleepTimerRemainingMs?.takeIf { state.sleepTimerMinutes != null }
+                                    ?.let { stringResource(R.string.radio_sleep_in, ((it + 59_999L) / 60_000L).toInt()) }
+                                    ?: stringResource(R.string.music_settings_sleep_timer),
+                                active = state.sleepTimerMinutes != null,
+                                onClick = {
+                                    val options = listOf(null, 15, 30, 60, 90)
+                                    MusicPlayer.setSleepTimer(options[(options.indexOf(state.sleepTimerMinutes) + 1) % options.size])
+                                }
                             )
                             if (state.videoAvailable && state.videoSong != null && song?.localUri == null) {
                                 MusicActionChip(
