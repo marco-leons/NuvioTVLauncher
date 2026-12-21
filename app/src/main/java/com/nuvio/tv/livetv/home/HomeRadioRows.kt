@@ -170,7 +170,8 @@ internal object HomeRadioRows {
                             posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
                             background = live?.backdrop,
                             logo = null,
-                            description = nowPlaying ?: s.subtitle.ifBlank { null },
+                            // The subtitle is already the line above; this line is for the song on air.
+                            description = nowPlaying,
                             releaseInfo = s.subtitle.ifBlank { null },
                             imdbRating = null,
                             genres = s.tags.take(3)

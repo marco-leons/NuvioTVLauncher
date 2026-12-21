@@ -53,14 +53,35 @@ object RadioLogos {
         _found.value = store.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
     }
 
-    /** The best logo known for [station]: the site's, Radio Browser's, or the plain radio tile. */
-    fun logoFor(station: RadioStation, found: Map<String, String> = _found.value): String =
-        found[station.id]?.takeIf { it.isNotBlank() } ?: station.logoUrl ?: placeholder
+    /**
+     * The best logo known for [station]: its own when it looks like a real logo, else the site's, else
+     * the plain radio tile. Its own wins when it isn't a website icon, because sister stations share
+     * one site ("1.FM Deep House" and "1.FM Jazz") and would all get the same picture.
+     */
+    fun logoFor(station: RadioStation, found: Map<String, String> = _found.value): String {
+        val own = station.logoUrl
+        val site = found[station.id]?.takeIf { it.isNotBlank() }
+        return when {
+            own != null && !looksLikeWebsiteIcon(own) -> own
+            else -> site ?: own ?: placeholder
+        }
+    }
+
+    /** A favicon-style link: an .ico, a "favicon" file, or a size of 64 px or less in its name. */
+    internal fun looksLikeWebsiteIcon(url: String): Boolean {
+        val path = url.substringBefore('?').lowercase()
+        return path.endsWith(".ico") || "favicon" in path ||
+            Regex("""(?<![0-9])(16|24|32|48|57|64)x?(16|24|32|48|57|64)?(?![0-9])""").containsMatchIn(path.substringAfterLast('/'))
+    }
 
     /** Looks up the sites of [stations] not looked at yet, a few at a time. */
     fun prefetch(stations: List<RadioStation>) {
+        // Only stations whose own logo is missing or a website icon are worth a look.
         val todo = synchronized(asked) {
-            stations.filter { it.homepage.isNotBlank() && it.id !in _found.value && asked.add(it.id) }
+            stations.filter {
+                it.homepage.isNotBlank() && (it.logoUrl == null || looksLikeWebsiteIcon(it.logoUrl)) &&
+                    it.id !in _found.value && asked.add(it.id)
+            }
         }
         todo.forEach { station ->
             scope.launch {
