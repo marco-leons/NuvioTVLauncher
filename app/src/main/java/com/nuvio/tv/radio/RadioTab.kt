@@ -35,6 +35,7 @@ import com.nuvio.tv.music.MusicSectionHeader
 import com.nuvio.tv.music.MusicShelfRow
 import com.nuvio.tv.music.MusicTextField
 import kotlinx.coroutines.launch
+import java.util.Locale
 
 /** One row of stations on the Radio tab. */
 private data class RadioRow(val key: String, val title: String, val stations: List<RadioStation>)
@@ -64,6 +65,7 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     var genre by remember { mutableStateOf<RadioCategory?>(null) }
     var genreStations by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var countries by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
+    var pickingCountry by remember { mutableStateOf(false) }
     var nearYou by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var worldwide by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
@@ -71,8 +73,8 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
 
     LaunchedEffect(Unit) {
         runCatching {
-            genres = RadioBrowserApi.topTags(limit = 24)
-            countries = RadioBrowserApi.topCountries()
+            genres = RadioBrowserApi.topTags(limit = 60).filterNot { isPlaceTag(it.key) }.take(24)
+            countries = RadioBrowserApi.topCountries(limit = 250)
             worldwide = RadioBrowserApi.popular()
         }.onFailure { failed = true }
         loading = false
@@ -109,6 +111,18 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         RadioLibrary.find(id) ?: rows.flatMap { it.stations }.firstOrNull { it.id == id }
     }
 
+    if (pickingCountry) {
+        RadioCountryPicker(
+            countries = countries,
+            current = countryCode,
+            onPick = {
+                RadioLibrary.setCountry(it)
+                pickingCountry = false
+            },
+            onDismiss = { pickingCountry = false }
+        )
+    }
+
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
@@ -129,6 +143,13 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
                     modifier = Modifier.width(420.dp)
                 )
                 MusicPill(label = stringResource(R.string.radio_search_button), selected = false, onClick = { runSearch() })
+                if (countryCode.isNotBlank() || countries.isNotEmpty()) {
+                    MusicPill(
+                        label = stringResource(R.string.radio_country_button, "${flag(countryCode)} ${RadioLibrary.countryName(countryCode)}".trim()),
+                        selected = false,
+                        onClick = { pickingCountry = true }
+                    )
+                }
                 if (playingStation != null) {
                     val saved = favorites.any { it.id == playingStation.id }
                     MusicPill(
@@ -170,30 +191,6 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
                 }
             }
         }
-        if (countries.isNotEmpty()) {
-            item(key = "radio-countries") {
-                // The picked country leads when it isn't among the biggest, so it always shows.
-                val missing = countryCode.isNotBlank() && countries.none { it.key == countryCode }
-                val shown = (if (missing) listOf(RadioCategory(countryCode, countryCode, 0)) + countries else countries)
-                    .distinctBy { it.key }
-                Column {
-                    MusicSectionHeader(title = stringResource(R.string.radio_countries))
-                    LazyRow(
-                        contentPadding = PaddingValues(start = 26.dp, end = 26.dp, top = 10.dp),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp)
-                    ) {
-                        items(shown, key = { it.key }) { country ->
-                            MusicPill(
-                                label = RadioLibrary.countryName(country.key),
-                                selected = country.key == countryCode,
-                                compact = true,
-                                onClick = { RadioLibrary.setCountry(country.key) }
-                            )
-                        }
-                    }
-                }
-            }
-        }
         items(rows, key = { it.key }) { row ->
             LaunchedEffect(row.stations) { RadioLogos.prefetch(row.stations) }
             MusicShelfRow(
@@ -222,3 +219,19 @@ private fun RadioStation.toShelfItem(logo: String) = ShelfItem(
     videoId = RadioStation.ID_PREFIX + id,
     browseId = null
 )
+
+/** Radio Browser tags that name a country or region ("usa", "western-europe"), kept out of Genres. */
+private val PLACE_WORDS: Set<String> by lazy {
+    val names = Locale.getISOCountries().flatMap { code ->
+        val place = Locale("", code)
+        listOf(place.getDisplayCountry(Locale.ENGLISH), code)
+    }
+    (names + listOf(
+        "usa", "us", "uk", "america", "europe", "asia", "africa", "oceania", "latin america", "latino",
+        "north america", "south america", "central america", "western europe", "eastern europe",
+        "northern europe", "southern europe", "middle east", "caribbean", "scandinavia", "england",
+        "scotland", "wales", "deutschland", "espana", "españa", "italia", "nederland", "france", "brasil"
+    )).map { it.lowercase() }.toSet()
+}
+
+private fun isPlaceTag(tag: String): Boolean = tag.lowercase().replace('-', ' ').replace('_', ' ').trim() in PLACE_WORDS

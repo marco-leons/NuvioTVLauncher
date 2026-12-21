@@ -406,7 +406,10 @@
     <string name="radio_favorite_playing">Add %1$s to Favorites</string>
     <string name="radio_unfavorite_playing">Remove %1$s from Favorites</string>
     <string name="radio_genres">Genres</string>
-    <string name="radio_countries">Countries</string>
+    <string name="radio_country_button">Country: %1$s</string>
+    <string name="radio_country_pick_title">Choose a Country</string>
+    <string name="radio_country_filter_label">FIND A COUNTRY</string>
+    <string name="radio_country_filter_placeholder">Country name</string>
     <string name="radio_like_song">Like \u201c%1$s\u201d</string>
     <string name="radio_like_no_song">This station isn\'t saying which song is playing.</string>
     <string name="radio_like_not_found">Couldn\'t find \u201c%1$s\u201d on YouTube Music.</string>
