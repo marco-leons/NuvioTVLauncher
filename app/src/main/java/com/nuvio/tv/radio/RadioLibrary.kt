@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
+import java.util.Locale
 
 /**
  * Your saved radio stations and the ones played last, kept on this device.
@@ -15,6 +16,7 @@ object RadioLibrary {
     private const val PREFS_NAME = "nuvio_radio"
     private const val KEY_FAVORITES = "favorites"
     private const val KEY_RECENTS = "recents"
+    private const val KEY_COUNTRY = "country"
     private const val MAX_RECENTS = 30
 
     private var prefs: SharedPreferences? = null
@@ -25,13 +27,26 @@ object RadioLibrary {
     private val _recents = MutableStateFlow<List<RadioStation>>(emptyList())
     val recents: StateFlow<List<RadioStation>> = _recents.asStateFlow()
 
+    /** The country (ISO 3166-1 code) whose popular stations Radio and Home show. Starts as the device's. */
+    private val _country = MutableStateFlow(Locale.getDefault().country)
+    val country: StateFlow<String> = _country.asStateFlow()
+
     fun init(context: Context) {
         if (prefs != null) return
         val store = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = store
         _favorites.value = RadioStation.listFromJson(store.getString(KEY_FAVORITES, null) ?: "[]")
         _recents.value = RadioStation.listFromJson(store.getString(KEY_RECENTS, null) ?: "[]")
+        store.getString(KEY_COUNTRY, null)?.let { _country.value = it }
     }
+
+    fun setCountry(code: String) {
+        _country.value = code
+        prefs?.edit()?.putString(KEY_COUNTRY, code)?.apply()
+    }
+
+    /** [code]'s name in the device's language, such as "Netherlands" for NL. */
+    fun countryName(code: String): String = Locale("", code).displayCountry.ifBlank { code }
 
     fun isFavorite(stationId: String): Boolean = _favorites.value.any { it.id == stationId }
 

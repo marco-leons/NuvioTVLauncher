@@ -35,7 +35,6 @@ import com.nuvio.tv.music.MusicSectionHeader
 import com.nuvio.tv.music.MusicShelfRow
 import com.nuvio.tv.music.MusicTextField
 import kotlinx.coroutines.launch
-import java.util.Locale
 
 /** One row of stations on the Radio tab. */
 private data class RadioRow(val key: String, val title: String, val stations: List<RadioStation>)
@@ -53,14 +52,14 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     val favorites by RadioLibrary.favorites.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
-    val countryCode = remember { Locale.getDefault().country }
-    val countryName = remember { Locale.getDefault().displayCountry }
+    val countryCode by RadioLibrary.country.collectAsState()
 
     var query by remember { mutableStateOf("") }
     var searchResults by remember { mutableStateOf<List<RadioStation>?>(null) }
     var genres by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
     var genre by remember { mutableStateOf<RadioCategory?>(null) }
     var genreStations by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
+    var countries by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
     var nearYou by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var worldwide by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
@@ -69,10 +68,14 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     LaunchedEffect(Unit) {
         runCatching {
             genres = RadioBrowserApi.topTags(limit = 24)
-            if (countryCode.isNotBlank()) nearYou = RadioBrowserApi.popular(countryCode)
+            countries = RadioBrowserApi.topCountries()
             worldwide = RadioBrowserApi.popular()
         }.onFailure { failed = true }
         loading = false
+    }
+    LaunchedEffect(countryCode) {
+        nearYou = if (countryCode.isBlank()) emptyList()
+        else runCatching { RadioBrowserApi.popular(countryCode) }.getOrDefault(emptyList())
     }
     LaunchedEffect(genre) {
         val picked = genre ?: return@LaunchedEffect
@@ -93,7 +96,7 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         add(RadioRow("favorites", context.getString(R.string.radio_row_favorites), favorites))
         add(RadioRow("recents", context.getString(R.string.radio_row_recent), recents))
         genre?.let { add(RadioRow("genre", it.name, genreStations)) }
-        add(RadioRow("near", context.getString(R.string.radio_row_popular_in, countryName), nearYou))
+        add(RadioRow("near", context.getString(R.string.radio_row_popular_in, RadioLibrary.countryName(countryCode)), nearYou))
         add(RadioRow("world", context.getString(R.string.radio_row_popular_worldwide), worldwide))
     }.filter { it.stations.isNotEmpty() }
 
@@ -149,6 +152,30 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
                                 selected = tag.key == genre?.key,
                                 compact = true,
                                 onClick = { genre = if (tag.key == genre?.key) null else tag }
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (countries.isNotEmpty()) {
+            item(key = "radio-countries") {
+                // The picked country leads when it isn't among the biggest, so it always shows.
+                val missing = countryCode.isNotBlank() && countries.none { it.key == countryCode }
+                val shown = (if (missing) listOf(RadioCategory(countryCode, countryCode, 0)) + countries else countries)
+                    .distinctBy { it.key }
+                Column {
+                    MusicSectionHeader(title = stringResource(R.string.radio_countries))
+                    LazyRow(
+                        contentPadding = PaddingValues(start = 26.dp, end = 26.dp, top = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        items(shown, key = { it.key }) { country ->
+                            MusicPill(
+                                label = RadioLibrary.countryName(country.key),
+                                selected = country.key == countryCode,
+                                compact = true,
+                                onClick = { RadioLibrary.setCountry(country.key) }
                             )
                         }
                     }

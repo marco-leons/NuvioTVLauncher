@@ -24,7 +24,6 @@ import com.nuvio.tv.radio.RadioBrowserApi
 import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.radio.RadioStation
-import java.util.Locale
 
 /**
  * Home's radio rows, added from Add a row: your favourite stations, the ones played last, or the
@@ -98,9 +97,10 @@ internal object HomeRadioRows {
         remember(context) { RadioLibrary.init(context) }
         val favorites by RadioLibrary.favorites.collectAsStateWithLifecycle()
         val recents by RadioLibrary.recents.collectAsStateWithLifecycle()
+        val country by RadioLibrary.country.collectAsStateWithLifecycle()
         val wantsPopular = rows.any { it.source == SOURCE_POPULAR }
-        val popular by produceState(initialValue = emptyList<RadioStation>(), wantsPopular) {
-            if (wantsPopular) value = runCatching { RadioBrowserApi.popular(Locale.getDefault().country) }.getOrDefault(emptyList())
+        val popular by produceState(initialValue = emptyList<RadioStation>(), wantsPopular, country) {
+            if (wantsPopular) value = runCatching { RadioBrowserApi.popular(country) }.getOrDefault(emptyList())
         }
         val stationsByRow = remember(rows, favorites, recents, popular) {
             rows.associate { r ->

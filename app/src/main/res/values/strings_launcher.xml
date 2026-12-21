@@ -406,6 +406,7 @@
     <string name="radio_favorite_playing">Add %1$s to Favorites</string>
     <string name="radio_unfavorite_playing">Remove %1$s from Favorites</string>
     <string name="radio_genres">Genres</string>
+    <string name="radio_countries">Countries</string>
     <string name="radio_row_results">Results for \u201c%1$s\u201d</string>
     <string name="radio_row_favorites">Favorite Stations</string>
     <string name="radio_row_recent">Recently Played</string>
@@ -417,9 +418,9 @@
     <string name="radio_empty_message">Search for a station or pick a genre to start listening.</string>
     <string name="home_rows_radio_favorites_title">Favorite Radio Stations</string>
     <string name="home_rows_radio_recent_title">Recently Played Radio</string>
-    <string name="home_rows_radio_popular_title">Popular Radio Near You</string>
+    <string name="home_rows_radio_popular_title">Popular Radio Stations</string>
     <string name="home_rows_pick_radio_favorites_hint">The stations you saved in Music\'s Radio tab. OK plays one; hold OK to take it off your favorites</string>
     <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one to save it to your favorites</string>
-    <string name="home_rows_pick_radio_popular_hint">The most played stations in your country. Hold OK on one to save it to your favorites</string>
+    <string name="home_rows_pick_radio_popular_hint">The most played stations in the country picked in Music\'s Radio tab. Hold OK on one to save it to your favorites</string>
     <string name="home_rows_radio_desc">Radio stations. OK plays one, hold OK saves it to your favorites</string>
 </resources>
