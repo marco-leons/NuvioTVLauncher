@@ -67,6 +67,7 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     var countries by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
     var pickingCountry by remember { mutableStateOf(false) }
     var nearYou by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
+    var allInCountry by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var worldwide by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var failed by remember { mutableStateOf(false) }
@@ -82,6 +83,8 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     LaunchedEffect(countryCode) {
         nearYou = if (countryCode.isBlank()) emptyList()
         else runCatching { RadioBrowserApi.popular(countryCode) }.getOrDefault(emptyList())
+        allInCountry = if (countryCode.isBlank()) emptyList()
+        else runCatching { RadioOrder.grouped(RadioBrowserApi.allInCountry(countryCode)) }.getOrDefault(emptyList())
     }
     LaunchedEffect(genre) {
         val picked = genre ?: return@LaunchedEffect
@@ -103,6 +106,7 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         add(RadioRow("recents", context.getString(R.string.radio_row_recent), recents))
         genre?.let { add(RadioRow("genre", it.name, genreStations)) }
         add(RadioRow("near", context.getString(R.string.radio_row_popular_in, RadioLibrary.countryName(countryCode)), nearYou))
+        add(RadioRow("all", context.getString(R.string.radio_row_all_in, RadioLibrary.countryName(countryCode)), allInCountry))
         add(RadioRow("world", context.getString(R.string.radio_row_popular_worldwide), worldwide))
     }.filter { it.stations.isNotEmpty() }
 

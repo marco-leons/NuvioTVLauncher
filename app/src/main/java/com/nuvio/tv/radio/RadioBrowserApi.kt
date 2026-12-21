@@ -43,6 +43,10 @@ object RadioBrowserApi {
             countryCode?.takeIf { it.isNotBlank() }?.let { put("countrycode", it) }
         })
 
+    /** Many of a country's stations, the most liked first (see [RadioOrder] for how they're shown). */
+    suspend fun allInCountry(countryCode: String): List<RadioStation> =
+        stations("/json/stations/search", mapOf("countrycode" to countryCode, "order" to "votes"), limit = 300)
+
     /** Stations whose name matches [query]. */
     suspend fun search(query: String): List<RadioStation> =
         if (query.isBlank()) emptyList()
@@ -65,8 +69,8 @@ object RadioBrowserApi {
         runCatching { get("/json/url/" + Uri.encode(stationId), emptyMap()) }
     }
 
-    private suspend fun stations(path: String, params: Map<String, String>): List<RadioStation> {
-        val text = get(path, params + mapOf("hidebroken" to "true", "reverse" to "true", "limit" to PAGE.toString()))
+    private suspend fun stations(path: String, params: Map<String, String>, limit: Int = PAGE): List<RadioStation> {
+        val text = get(path, params + mapOf("hidebroken" to "true", "reverse" to "true", "limit" to limit.toString()))
         return RadioStation.listFromJson(text)
     }
 
