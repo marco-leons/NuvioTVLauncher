@@ -372,6 +372,8 @@ fun ModernHomeContent(
             if (verticalRowListState.isScrollInProgress) return@LaunchedEffect
             val selection = focusedCatalogSelection.value ?: return@LaunchedEffect
             if (selection.payload !is ModernPayload.Catalog) return@LaunchedEffect
+            // Small tiles (radio stations) keep their size: there's no film backdrop to expand into.
+            if (com.nuvio.tv.livetv.home.SavedHomeIds.isSmallTile((selection.payload as ModernPayload.Catalog).itemId)) return@LaunchedEffect
             val expansionDelayMs = (uiState.focusedPosterBackdropExpandDelaySeconds.coerceAtLeast(0) * 1000L).coerceAtLeast(150L)
             delay(expansionDelayMs)
             if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
@@ -841,7 +843,9 @@ fun ModernHomeContent(
                     val enrichingId = enrichingItemId.value
                     val enrichmentActive = enrichingId != null && enrichingId == activeItemId
 
-                    val enrichedItem = activeItemId?.let { enrichedPreviews.value[it] }
+                    // A radio card changes with the song on air: its own preview is always the current one.
+                    val liveRadioCard = activeItemId != null && com.nuvio.tv.livetv.home.HomeRadioRows.isCard(activeItemId)
+                    val enrichedItem = activeItemId?.takeUnless { liveRadioCard }?.let { enrichedPreviews.value[it] }
                     val enrichedHero = if (enrichedItem != null) {
                         HeroPreview(
                             title = enrichedItem.name,
@@ -885,7 +889,7 @@ fun ModernHomeContent(
                     val heroEnrichmentEnabled = uiState.heroEnrichmentEnabled
                     val enrichmentFailed = activeItemId != null && activeItemId in failedEnrichmentIds.value
                     val effectiveEnrichmentActive = activeCarouselItem == null || enrichmentActive ||
-                        (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed)
+                        (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed && !liveRadioCard)
                     
                     val activeRowKeyVal = activeRowKey.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }

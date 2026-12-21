@@ -98,7 +98,7 @@ object RadioSongLike {
         }
     }
 
-    private suspend fun find(target: TrackMatcher.Target): Song? {
+    internal suspend fun find(target: TrackMatcher.Target): Song? {
         val query = listOf(target.artist, target.title).filter { it.isNotBlank() }.joinToString(" ")
         val rows = YtMusicRepository.search(query, SearchFilter.SONGS).getOrThrow()
         val candidates = rows.mapNotNull {
