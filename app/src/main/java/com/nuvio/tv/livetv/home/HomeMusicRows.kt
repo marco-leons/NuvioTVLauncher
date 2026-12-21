@@ -27,6 +27,8 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.music.MusicAccountRepository
+import com.nuvio.tv.music.MusicArtistArt
+import com.nuvio.tv.music.StoredPlaylist
 import com.nuvio.tv.music.MusicHomePin
 import com.nuvio.tv.music.MusicHomePins
 import com.nuvio.tv.music.MusicLibrary
@@ -162,12 +164,16 @@ internal object HomeMusicRows {
                 }
             }
         }
+        // Behind a highlighted tile: its artist's picture, loaded after the row shows.
+        val art by produceState(initialValue = emptyMap<String, String>(), songsByRow, pinRows, local) {
+            value = withContext(Dispatchers.IO) { loadArt(songsByRow, pinRows, local) }
+        }
         SideEffect {
             lists = songsByRow
             pinLists = pinRows
             appContext = context.applicationContext
         }
-        return remember(rows, names, songsByRow, pinRows) {
+        return remember(rows, names, songsByRow, pinRows, art) {
             rows.mapNotNull { r ->
                 val songs = songsByRow[r.id].orEmpty()
                 val rowPins = pinRows[r.id]
@@ -181,8 +187,8 @@ internal object HomeMusicRows {
                     catalogId = "music:${r.id}",
                     catalogName = name,
                     type = ContentType.MOVIE,
-                    items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.title, p.subtitle, p.imageUrl, wide) }
-                        ?: songs.mapIndexed { i, s -> card(r.id, i, s.title, s.artist, s.thumbnailUrl, wide) },
+                    items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.title, p.subtitle, p.imageUrl, art, wide) }
+                        ?: songs.mapIndexed { i, s -> card(r.id, i, s.title, s.artist, s.thumbnailUrl, art, wide) },
                     isLoading = false,
                     hasMore = false
                 )
@@ -190,13 +196,49 @@ internal object HomeMusicRows {
         }
     }
 
-    private fun card(rowId: String, index: Int, title: String, subtitle: String, image: String?, wide: Boolean) = MetaPreview(
+    /** Most artist pictures looked up for one row, so a long playlist doesn't fire hundreds of requests. */
+    private const val MAX_ART = 30
+
+    /**
+     * Each card's artist picture, by card id: the song's artist, the album's, the artist pinned,
+     * or a random artist from a playlist. Stations are left to their own logo.
+     */
+    private suspend fun loadArt(
+        songsByRow: Map<String, List<Song>>,
+        pinRows: Map<String, List<MusicHomePin>>,
+        local: List<StoredPlaylist>
+    ): Map<String, String> {
+        val art = HashMap<String, String>()
+        for ((rowId, pins) in pinRows) pins.forEachIndexed { i, pin ->
+            val artist = when (pin.kind) {
+                MusicHomePin.KIND_SONG -> pin.song?.artistId
+                MusicHomePin.KIND_ARTIST -> pin.id
+                MusicHomePin.KIND_COLLECTION -> MusicArtistArt.collectionArtist(pin.id, album = pin.id.startsWith("MPRE"))
+                MusicHomePin.KIND_PLAYLIST -> MusicArtistArt.artistOf(
+                    local.firstOrNull { it.id == pin.id }?.songs.orEmpty().map { it.toSong() }, random = true
+                )
+                else -> null
+            }
+            MusicArtistArt.banner(artist)?.let { art[cardId(rowId, i)] = it }
+        }
+        for ((rowId, songs) in songsByRow) {
+            if (rowId in pinRows) continue
+            songs.withIndex().filter { !it.value.artistId.isNullOrBlank() }.take(MAX_ART).forEach { (i, song) ->
+                MusicArtistArt.banner(song.artistId)?.let { art[cardId(rowId, i)] = it }
+            }
+        }
+        return art
+    }
+
+    private fun card(
+        rowId: String, index: Int, title: String, subtitle: String, image: String?, art: Map<String, String>, wide: Boolean
+    ) = MetaPreview(
         id = cardId(rowId, index),
         type = ContentType.MOVIE,
         name = title,
         poster = image,
         posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
-        background = null,
+        background = art[cardId(rowId, index)] ?: MusicArtistArt.cover(image),
         logo = null,
         description = subtitle.ifBlank { null },
         releaseInfo = subtitle.ifBlank { null },
