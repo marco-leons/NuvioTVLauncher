@@ -25,8 +25,9 @@ object RadioPlayback {
     fun play(context: Context, stations: List<RadioStation>, index: Int) {
         val station = stations.getOrNull(index) ?: return
         RadioLibrary.init(context)
+        RadioLogos.init(context)
         MusicPlayer.init(context)
-        MusicPlayer.playQueue(stations.map { it.toSong() }, index)
+        MusicPlayer.playQueue(stations.map { it.copy(logoUrl = RadioLogos.logoFor(it)).toSong() }, index)
         RadioLibrary.recordPlayed(station)
         scope.launch { RadioBrowserApi.countClick(station.id) }
     }

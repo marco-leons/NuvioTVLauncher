@@ -19,7 +19,9 @@ data class RadioStation(
     val countryCode: String = "",
     val tags: List<String> = emptyList(),
     val codec: String = "",
-    val bitrate: Int = 0
+    val bitrate: Int = 0,
+    /** The station's website, where a sharper logo is looked for (see [RadioLogos]). */
+    val homepage: String = ""
 ) {
     /** What goes under the name: the country and the first two genres. */
     val subtitle: String
@@ -43,6 +45,7 @@ data class RadioStation(
         .put("tags", tags.joinToString(","))
         .put("codec", codec)
         .put("bitrate", bitrate)
+        .put("homepage", homepage)
 
     companion object {
         const val ID_PREFIX = "radio:"
@@ -65,7 +68,8 @@ data class RadioStation(
                 countryCode = json.optString("countrycode").trim(),
                 tags = json.optString("tags").split(',').map { it.trim() }.filter { it.isNotBlank() },
                 codec = json.optString("codec").trim(),
-                bitrate = json.optInt("bitrate", 0)
+                bitrate = json.optInt("bitrate", 0),
+                homepage = json.optString("homepage").trim().takeIf { it.startsWith("http") }.orEmpty()
             )
         }
 

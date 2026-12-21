@@ -49,6 +49,8 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) { RadioLibrary.init(context) }
+    remember(context) { RadioLogos.init(context) }
+    val logos by RadioLogos.found.collectAsState()
     val favorites by RadioLibrary.favorites.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
@@ -193,8 +195,9 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
             }
         }
         items(rows, key = { it.key }) { row ->
+            LaunchedEffect(row.stations) { RadioLogos.prefetch(row.stations) }
             MusicShelfRow(
-                shelf = HomeShelf(title = row.title, items = row.stations.map { it.toShelfItem() }),
+                shelf = HomeShelf(title = row.title, items = row.stations.map { it.toShelfItem(RadioLogos.logoFor(it, logos)) }),
                 onItemClick = { _, index -> RadioPlayback.play(context, row.stations, index) }
             )
         }
@@ -212,10 +215,10 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     }
 }
 
-private fun RadioStation.toShelfItem() = ShelfItem(
+private fun RadioStation.toShelfItem(logo: String) = ShelfItem(
     title = name,
     subtitle = subtitle,
-    thumbnailUrl = logoUrl,
+    thumbnailUrl = logo,
     videoId = RadioStation.ID_PREFIX + id,
     browseId = null
 )

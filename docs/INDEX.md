@@ -14,7 +14,7 @@ Read these before grepping; grep only inside the package they point to.
 | Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
-| Radio (tab in Music, side menu entry, Home rows) | `radio/*` (Radio Browser API, favourites, `RadioTab`, `RadioPlayback` into `MusicPlayer`, `RadioSongLike` likes the song on air); Home rows `livetv/home/HomeRadioRows.kt` |
+| Radio (tab in Music, side menu entry, Home rows) | `radio/*` (Radio Browser API, favourites, `RadioTab`, `RadioPlayback` into `MusicPlayer`, `RadioSongLike` likes the song on air, `RadioLogos` finds sharper station logos); Home rows `livetv/home/HomeRadioRows.kt` |
 | Top bar clock, weather, bell, gear panel | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `NotificationsDrawer.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` (+ `LauncherPanel.kt`) |

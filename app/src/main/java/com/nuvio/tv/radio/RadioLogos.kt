@@ -1,0 +1,119 @@
+package com.nuvio.tv.radio
+
+import android.content.Context
+import android.content.SharedPreferences
+import com.nuvio.tv.BuildConfig
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
+import okhttp3.OkHttpClient
+import okhttp3.Request
+import java.net.URI
+import java.util.concurrent.TimeUnit
+
+/**
+ * Sharper station logos. Radio Browser's logo is whatever "favicon" a station listed, often a 32 to
+ * 128 px website icon. Most station sites also publish a large logo for phones and link previews
+ * (apple-touch-icon, a big icon, og:image), so the site is read once per station and the best
+ * one is kept on the device. A station with no logo at all gets the plain radio tile.
+ */
+object RadioLogos {
+    private const val PREFS_NAME = "nuvio_radio_logos"
+    /** Saved for a station whose site had nothing better, so it isn't read again. */
+    private const val NONE = ""
+    private const val MAX_PAGE_BYTES = 512L * 1024
+
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val permits = Semaphore(3)
+    private val asked = HashSet<String>()
+    private val http = OkHttpClient.Builder()
+        .connectTimeout(6, TimeUnit.SECONDS)
+        .readTimeout(8, TimeUnit.SECONDS)
+        .build()
+
+    private var prefs: SharedPreferences? = null
+    private var placeholder: String = ""
+
+    /** Station id -> the larger logo found on its site ("" when there was none). */
+    private val _found = MutableStateFlow<Map<String, String>>(emptyMap())
+    val found: StateFlow<Map<String, String>> = _found.asStateFlow()
+
+    fun init(context: Context) {
+        if (prefs != null) return
+        val store = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        prefs = store
+        placeholder = "android.resource://${context.packageName}/drawable/radio_logo_placeholder"
+        _found.value = store.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
+    }
+
+    /** The best logo known for [station]: the site's, Radio Browser's, or the plain radio tile. */
+    fun logoFor(station: RadioStation, found: Map<String, String> = _found.value): String =
+        found[station.id]?.takeIf { it.isNotBlank() } ?: station.logoUrl ?: placeholder
+
+    /** Looks up the sites of [stations] not looked at yet, a few at a time. */
+    fun prefetch(stations: List<RadioStation>) {
+        val todo = synchronized(asked) {
+            stations.filter { it.homepage.isNotBlank() && it.id !in _found.value && asked.add(it.id) }
+        }
+        todo.forEach { station ->
+            scope.launch {
+                val logo = permits.withPermit { runCatching { fromSite(station.homepage) }.getOrNull() } ?: NONE
+                _found.update { it + (station.id to logo) }
+                prefs?.edit()?.putString(station.id, logo)?.apply()
+            }
+        }
+    }
+
+    private fun fromSite(homepage: String): String? {
+        val request = Request.Builder().url(homepage)
+            .header("User-Agent", "NuvioTVLauncher/${BuildConfig.VERSION_NAME}")
+            .build()
+        val (html, base) = http.newCall(request).execute().use { response ->
+            if (!response.isSuccessful) return null
+            val body = response.body ?: return null
+            body.source().apply { request(MAX_PAGE_BYTES) }.buffer.clone().readUtf8() to response.request.url.toString()
+        }
+        return bestLogo(html, base)
+    }
+
+    /** The largest logo [html] names, as an absolute http(s) link. */
+    internal fun bestLogo(html: String, base: String): String? {
+        val head = html.substringBefore("</head>", html)
+        val candidates = mutableListOf<Pair<Int, String>>()
+        TAG.findAll(head).forEach { match ->
+            val tag = match.value
+            val name = "<" + match.groupValues[1].lowercase()
+            val rel = attr(tag, "rel")?.lowercase().orEmpty()
+            val property = (attr(tag, "property") ?: attr(tag, "name"))?.lowercase().orEmpty()
+            val size = attr(tag, "sizes")?.substringBefore('x')?.trim()?.toIntOrNull() ?: 0
+            when {
+                name == "<link" && "apple-touch-icon" in rel ->
+                    attr(tag, "href")?.let { candidates += (1000 + maxOf(size, 180)) to it }
+                name == "<link" && "icon" in rel.split(' ') && size >= 128 ->
+                    attr(tag, "href")?.let { candidates += (1000 + size) to it }
+                name == "<meta" && property == "og:image" ->
+                    attr(tag, "content")?.let { candidates += 500 to it }
+            }
+        }
+        return candidates.sortedByDescending { it.first }
+            .firstNotNullOfOrNull { (_, href) -> absolute(href, base) }
+    }
+
+    private fun attr(tag: String, name: String): String? =
+        Regex("""\b$name\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))""", RegexOption.IGNORE_CASE).find(tag)
+            ?.groupValues?.let { g -> g[2].ifEmpty { g[3] }.ifEmpty { g[4] } }
+            ?.trim()?.replace("&amp;", "&")?.takeIf { it.isNotBlank() }
+
+    private fun absolute(href: String, base: String): String? =
+        runCatching { URI(base).resolve(href.replace(" ", "%20")).toString() }.getOrNull()
+            ?.takeIf { it.startsWith("http") && !it.endsWith(".svg", ignoreCase = true) }
+
+    private val TAG = Regex("""<(link|meta)\b[^>]*>""", RegexOption.IGNORE_CASE)
+}
