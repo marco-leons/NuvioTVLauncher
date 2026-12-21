@@ -39,7 +39,7 @@ import kotlinx.coroutines.withContext
  * (made on this TV or imported), or the signed-in YouTube Music account's liked songs or one of
  * its playlists, the songs as square cards. OK plays the playlist from that song, hold OK likes
  * the song (or takes the like off).
- * Or Your Music ([PINS]): the songs, stations, albums and playlists pinned in Music; OK plays
+ * Or Your Music ([PINS]): the songs, stations, albums, artists and playlists pinned in Music; OK plays
  * one, hold OK unpins it. See all opens Music.
  */
 internal object HomeMusicRows {

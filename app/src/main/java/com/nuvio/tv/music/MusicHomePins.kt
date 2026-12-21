@@ -50,7 +50,8 @@ import kotlinx.serialization.json.Json
 
 /**
  * One thing pinned to Home's Your Music row: a song, a radio station, an album or playlist page
- * ([KIND_COLLECTION], by its browse id) or one of your own playlists ([KIND_PLAYLIST]).
+ * ([KIND_COLLECTION], by its browse id), an artist (by their channel id) or one of your own
+ * playlists ([KIND_PLAYLIST]).
  */
 @Serializable
 data class MusicHomePin(
@@ -71,6 +72,7 @@ data class MusicHomePin(
         const val KIND_STATION = "station"
         const val KIND_COLLECTION = "collection"
         const val KIND_PLAYLIST = "playlist"
+        const val KIND_ARTIST = "artist"
 
         /** The song or station playing in Now Playing. */
         fun of(song: Song): MusicHomePin = if (RadioStation.isRadio(song)) {
@@ -86,11 +88,11 @@ data class MusicHomePin(
             MusicHomePin(KIND_SONG, song.videoId, song.title, song.artist, song.thumbnailUrl, with(MusicLibrary) { song.toStored() })
         }
 
-        /** An album or playlist page; null for pages that can't be opened again later (account shelves, artists). */
+        /** An album, playlist or artist page; null for account shelves, which can't be opened again later. */
         fun of(detail: MusicDetailState): MusicHomePin? {
             if (detail.browseId.isBlank() || detail.browseId.startsWith("account:group:")) return null
-            if (detail.type == com.music.bitchord.data.model.BrowseType.ARTIST) return null
-            return MusicHomePin(KIND_COLLECTION, detail.browseId, detail.title, detail.subtitle, detail.thumbnailUrl)
+            val artist = detail.type == com.music.bitchord.data.model.BrowseType.ARTIST || detail.browseId.startsWith("UC")
+            return MusicHomePin(if (artist) KIND_ARTIST else KIND_COLLECTION, detail.browseId, detail.title, detail.subtitle, detail.thumbnailUrl)
         }
 
         fun of(playlist: StoredPlaylist): MusicHomePin =
@@ -131,7 +133,7 @@ object MusicHomePins {
         Toast.makeText(context, context.getString(message, pin.title), Toast.LENGTH_SHORT).show()
     }
 
-    /** Plays a pin: the song, the station, or the album or playlist from the top. */
+    /** Plays a pin: the song, the station, the album or playlist from the top, or the artist's top songs. */
     fun play(context: Context, pin: MusicHomePin) {
         MusicPlayer.init(context)
         when (pin.kind) {
@@ -141,9 +143,11 @@ object MusicHomePins {
             }
             MusicHomePin.KIND_PLAYLIST -> MusicLibrary.playlists.value.firstOrNull { it.id == pin.id }
                 ?.let { MusicPlayer.playQueue(it.songs.map(StoredSong::toSong), 0) }
-            MusicHomePin.KIND_COLLECTION -> scope.launch {
+            MusicHomePin.KIND_COLLECTION, MusicHomePin.KIND_ARTIST -> scope.launch {
                 val songs = withContext(Dispatchers.IO) {
-                    if (pin.id.startsWith("account:playlist:")) {
+                    if (pin.kind == MusicHomePin.KIND_ARTIST) {
+                        YtMusicRepository.artistPage(pin.id).getOrNull()?.songs
+                    } else if (pin.id.startsWith("account:playlist:")) {
                         MusicAccountRepository.init(context)
                         MusicAccountRepository.playlistSongs(pin.id.removePrefix("account:playlist:")).getOrNull()
                     } else {

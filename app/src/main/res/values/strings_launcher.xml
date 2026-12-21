@@ -441,7 +441,7 @@
         <item quantity="other">%d songs</item>
     </plurals>
     <string name="home_rows_music_pins_title">Your Music</string>
-    <string name="home_rows_pick_music_pins_hint">The songs, albums, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK to unpin it</string>
+    <string name="home_rows_pick_music_pins_hint">The songs, albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK to unpin it</string>
     <string name="music_pin_to_home">Pin to Home</string>
     <string name="music_pin_on_home">On Home</string>
     <string name="music_pin_home_chip">Home</string>
