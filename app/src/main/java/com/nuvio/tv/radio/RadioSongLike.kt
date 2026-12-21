@@ -20,8 +20,9 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Likes the song a radio station is playing: the station's "Artist - Title" is looked up on
- * YouTube Music, and the best match goes into Liked Songs (and the account's likes when signed in).
+ * Saves the song a radio station is playing: the station's "Artist - Title" is looked up on
+ * YouTube Music, and the best match goes into Liked Songs (and the account's likes when signed in)
+ * or into one of your playlists.
  */
 object RadioSongLike {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -57,7 +58,13 @@ object RadioSongLike {
     }
 
     /** Likes what's on air for the playing radio [song]. Says how it went in a toast. */
-    fun likeOnAir(context: Context, song: Song?) {
+    fun likeOnAir(context: Context, song: Song?) = saveOnAir(context, song, playlistId = null)
+
+    /**
+     * Adds what's on air for the playing radio [song] to the playlist [playlistId], or to Liked
+     * Songs when it is null. Says how it went in a toast.
+     */
+    fun saveOnAir(context: Context, song: Song?, playlistId: String?) {
         val text = onAirFor(song)
         val target = text?.let(::parse)
         val app = context.applicationContext
@@ -73,10 +80,17 @@ object RadioSongLike {
                 match == null -> app.getString(R.string.radio_like_not_found, text)
                 else -> {
                     MusicLibrary.init(app)
-                    if (!MusicLibrary.isLiked(match.videoId) && MusicLibrary.toggleLike(match)) {
-                        MusicAccountRepository.syncLike(match, true)
+                    val name = "${match.title} · ${match.artist}"
+                    if (playlistId != null) {
+                        MusicLibrary.addToPlaylist(playlistId, match)
+                        val playlist = MusicLibrary.playlists.value.firstOrNull { it.id == playlistId }?.name.orEmpty()
+                        app.getString(R.string.radio_playlist_done, name, playlist)
+                    } else {
+                        if (!MusicLibrary.isLiked(match.videoId) && MusicLibrary.toggleLike(match)) {
+                            MusicAccountRepository.syncLike(match, true)
+                        }
+                        app.getString(R.string.radio_like_done, name)
                     }
-                    app.getString(R.string.radio_like_done, "${match.title} · ${match.artist}")
                 }
             }
             _busy.value = false
