@@ -108,6 +108,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 
@@ -128,6 +129,8 @@ internal fun MusicNowPlayingScreen(
 ) {
     val state by MusicPlayer.state.collectAsState()
     val liked by MusicLibrary.liked.collectAsState()
+    // Radio: the heart is the station's (Favorite Stations); the song on air goes to a playlist or Liked Songs.
+    val radioFavorites by com.nuvio.tv.radio.RadioLibrary.favorites.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val downloads by MusicDownloads.state.collectAsState()
     val scope = rememberCoroutineScope()
@@ -300,7 +303,7 @@ internal fun MusicNowPlayingScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                 }
-                NowHeaderButton(
+                if (!RadioStation.isRadio(song)) NowHeaderButton(
                     icon = if (lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                     label = if (lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
                     active = lyricsExpanded,
@@ -319,7 +322,7 @@ internal fun MusicNowPlayingScreen(
 
             Spacer(Modifier.height(10.dp))
 
-            if (lyricsExpanded) {
+            if (lyricsExpanded && !RadioStation.isRadio(song)) {
                 LyricsPanel(
                     state = lyricsState,
                     positionMs = state.positionMs,
@@ -517,15 +520,23 @@ internal fun MusicNowPlayingScreen(
                                 Modifier
                             }
                         ) {
-                            MusicActionChip(
+                            val station = if (RadioStation.isRadio(song)) {
+                                com.nuvio.tv.radio.RadioLibrary.find(song!!.videoId.removePrefix(RadioStation.ID_PREFIX))
+                            } else null
+                            val stationSaved = station != null && radioFavorites.any { it.id == station.id }
+                            if (RadioStation.isRadio(song)) MusicActionChip(
+                                icon = if (stationSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                label = "",
+                                modifier = Modifier.focusRequester(likeFocus),
+                                active = stationSaved,
+                                onClick = { station?.let { com.nuvio.tv.radio.RadioLibrary.toggleFavorite(it) } }
+                            ) else MusicActionChip(
                                 icon = if (isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
                                 modifier = Modifier.focusRequester(likeFocus),
                                 active = isLiked,
                                 onClick = {
-                                    if (RadioStation.isRadio(song)) {
-                                        RadioSongLike.likeOnAir(context, song)
-                                    } else song?.let {
+                                    song?.let {
                                         val likedNow = MusicLibrary.toggleLike(it)
                                         when {
                                             it.videoId.startsWith("navidrome:") ->
@@ -539,8 +550,8 @@ internal fun MusicNowPlayingScreen(
                                 }
                             )
                             MusicActionChip(
-                                icon = Icons.Default.PlaylistAdd,
-                                label = stringResource(R.string.music_screen_playlist),
+                                icon = if (RadioStation.isRadio(song)) Icons.Default.Add else Icons.Default.PlaylistAdd,
+                                label = stringResource(if (RadioStation.isRadio(song)) R.string.music_p2_add_to_playlist else R.string.music_screen_playlist),
                                 onClick = { if (song != null) showPlaylistPicker = true }
                             )
                             song?.let { playing ->
@@ -559,13 +570,14 @@ internal fun MusicNowPlayingScreen(
                                     onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                 )
                             }
-                            MusicActionChip(
+                            // A station has no order to shuffle or repeat.
+                            if (!RadioStation.isRadio(song)) MusicActionChip(
                                 icon = Icons.Default.Shuffle,
                                 label = if (state.shuffle) stringResource(R.string.music_p2_shuffle_on) else stringResource(R.string.music_p2_shuffle),
                                 active = state.shuffle,
                                 onClick = { MusicPlayer.setShuffle(!state.shuffle) }
                             )
-                            MusicActionChip(
+                            if (!RadioStation.isRadio(song)) MusicActionChip(
                                 icon = if (state.repeatMode == RepeatMode.ONE) {
                                     Icons.Default.RepeatOne
                                 } else {
@@ -661,7 +673,8 @@ internal fun MusicNowPlayingScreen(
 
                         Spacer(Modifier.height(6.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            NowPlayingTab.entries.forEach { tab ->
+                            // A station has no lyrics or queue to show: its own panel stands in for the tabs.
+                            if (!RadioStation.isRadio(song)) NowPlayingTab.entries.forEach { tab ->
                                 NowPlayingTabButton(
                                     label = stringResource(tab.labelRes),
                                     selected = nowTab == tab,
@@ -681,7 +694,7 @@ internal fun MusicNowPlayingScreen(
                                 .height(160.dp)
                                 .padding(top = 7.dp)
                         ) {
-                            when (nowTab) {
+                            if (RadioStation.isRadio(song)) RadioNowPlayingInfo(song) else when (nowTab) {
                                 NowPlayingTab.LYRICS -> LyricsPanel(
                                     state = lyricsState,
                                     positionMs = state.positionMs,
@@ -722,6 +735,11 @@ internal fun MusicNowPlayingScreen(
                     else song?.let { MusicLibrary.addToPlaylist(playlist.id, it) }
                     showPlaylistPicker = false
                 },
+                // The song on air can also go to Liked Songs from here.
+                onLiked = if (RadioStation.isRadio(song)) ({
+                    RadioSongLike.likeOnAir(context, song)
+                    showPlaylistPicker = false
+                }) else null,
                 onCreate = {
                     val created = MusicLibrary.createPlaylist()
                     if (RadioStation.isRadio(song)) RadioSongLike.saveOnAir(context, song, created.id)
@@ -1232,7 +1250,7 @@ private fun MusicActionChip(
             },
             modifier = Modifier.size(15.dp)
         )
-        Text(
+        if (label.isNotEmpty()) Text(
             text = label,
             color = when {
                 focused -> MusicPalette.background
@@ -1253,7 +1271,8 @@ private fun PlaylistPickerOverlay(
     firstFocus: FocusRequester,
     onDismiss: () -> Unit,
     onPick: (StoredPlaylist) -> Unit,
-    onCreate: () -> Unit
+    onCreate: () -> Unit,
+    onLiked: (() -> Unit)? = null
 ) {
     Box(
         Modifier.fillMaxSize().background(Color(0xD9000000)),
@@ -1283,6 +1302,13 @@ private fun PlaylistPickerOverlay(
                         label = stringResource(R.string.music_action_new_playlist),
                         modifier = Modifier.focusRequester(firstFocus),
                         onClick = onCreate
+                    )
+                }
+                if (onLiked != null) item(key = "liked-songs") {
+                    PickerRow(
+                        icon = Icons.Default.Favorite,
+                        label = stringResource(R.string.music_p2_liked_songs),
+                        onClick = onLiked
                     )
                 }
                 itemsIndexed(

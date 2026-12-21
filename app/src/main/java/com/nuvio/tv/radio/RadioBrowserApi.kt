@@ -43,18 +43,23 @@ object RadioBrowserApi {
             countryCode?.takeIf { it.isNotBlank() }?.let { put("countrycode", it) }
         })
 
+    /** Many of a country's stations, the most liked first (see [RadioOrder] for how they're shown). */
+    suspend fun allInCountry(countryCode: String): List<RadioStation> =
+        stations("/json/stations/search", mapOf("countrycode" to countryCode, "order" to "votes"), limit = 300)
+
     /** Stations whose name matches [query]. */
     suspend fun search(query: String): List<RadioStation> =
         if (query.isBlank()) emptyList()
         else stations("/json/stations/search", mapOf("name" to query.trim(), "order" to "clickcount"))
 
-    /** The most played stations with the genre [tag]. */
-    suspend fun byTag(tag: String): List<RadioStation> =
-        stations("/json/stations/search", mapOf("tag" to tag, "tagExact" to "true", "order" to "clickcount"))
-
-    /** The genres with the most stations. */
-    suspend fun topTags(limit: Int = 40): List<RadioCategory> =
-        categories("/json/tags", limit) { it.optString("name") }
+    /** The most played stations with the genre [tag], in one country when [countryCode] is given. */
+    suspend fun byTag(tag: String, countryCode: String? = null): List<RadioStation> =
+        stations("/json/stations/search", buildMap {
+            put("tag", tag)
+            put("tagExact", "true")
+            put("order", "clickcount")
+            countryCode?.takeIf { it.isNotBlank() }?.let { put("countrycode", it) }
+        })
 
     /** The countries with the most stations. */
     suspend fun topCountries(limit: Int = 60): List<RadioCategory> =
@@ -65,8 +70,8 @@ object RadioBrowserApi {
         runCatching { get("/json/url/" + Uri.encode(stationId), emptyMap()) }
     }
 
-    private suspend fun stations(path: String, params: Map<String, String>): List<RadioStation> {
-        val text = get(path, params + mapOf("hidebroken" to "true", "reverse" to "true", "limit" to PAGE.toString()))
+    private suspend fun stations(path: String, params: Map<String, String>, limit: Int = PAGE): List<RadioStation> {
+        val text = get(path, params + mapOf("hidebroken" to "true", "reverse" to "true", "limit" to limit.toString()))
         return RadioStation.listFromJson(text)
     }
 

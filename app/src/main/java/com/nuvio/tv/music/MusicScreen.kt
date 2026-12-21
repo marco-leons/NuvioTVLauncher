@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
@@ -40,7 +42,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -418,7 +423,14 @@ fun MusicScreen(
                     )
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    // Up out of the page always lands on the selected tab, wherever on the page it started.
+                    .focusProperties { exit = { if (it == FocusDirection.Up) topNavFocus else FocusRequester.Default } }
+                    .focusGroup()
+            ) {
                 when {
                     showWebDav -> MusicWebDavScreen(
                         onClose = {
@@ -847,6 +859,8 @@ private fun MusicTopNavigation(
     onOpenNuvioMenu: () -> Unit,
     initialFocus: FocusRequester
 ) {
+    val accountFocus = remember { FocusRequester() }
+    val chipFocus = remember { FocusRequester() }
     Column(
         Modifier
             .fillMaxWidth()
@@ -874,6 +888,7 @@ private fun MusicTopNavigation(
                 onOpenIntegrations = onOpenIntegrations,
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
+                rightFocus = accountFocus,
                 // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
                 modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
             )
@@ -886,18 +901,25 @@ private fun MusicTopNavigation(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
+                    // Down from these goes to the Now Playing pill under them, not past it.
+                    val toChip = Modifier.focusProperties { if (playback.song != null) down = chipFocus }
                     MusicAccountButton(
                         name = accountName,
                         avatar = accountAvatar,
-                        onClick = onOpenAccount
+                        onClick = onOpenAccount,
+                        modifier = Modifier.focusRequester(accountFocus).then(toChip)
                     )
-                    MusicSettingsButton(onClick = onOpenSettings)
+                    MusicSettingsButton(onClick = onOpenSettings, modifier = toChip)
                 }
                 if (playback.song != null) {
                     NowPlayingChip(
                         playback = playback,
                         onClick = onOpenNowPlaying,
-                        onLongClick = onStopAndClear
+                        onLongClick = onStopAndClear,
+                        modifier = Modifier.focusRequester(chipFocus).focusProperties {
+                            up = accountFocus
+                            left = initialFocus
+                        }
                     )
                 }
             }
@@ -914,6 +936,7 @@ private fun MusicNavigationPill(
     onOpenIntegrations: () -> Unit,
     onOpenNuvioMenu: () -> Unit,
     initialFocus: FocusRequester,
+    rightFocus: FocusRequester,
     modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(50)
@@ -1008,6 +1031,7 @@ private fun MusicNavigationPill(
         MusicTopNavItem(
             label = stringResource(R.string.music_sidebar_integrations),
             selected = false,
+            modifier = Modifier.focusProperties { right = rightFocus },
             onClick = onOpenIntegrations
         )
     }
@@ -1202,10 +1226,10 @@ internal fun NowPlayingChip(
 }
 
 @Composable
-private fun MusicSettingsButton(onClick: () -> Unit) {
+private fun MusicSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     Box(
-        Modifier
+        modifier
             .size(30.dp)
             .clip(CircleShape)
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
@@ -1228,10 +1252,10 @@ private fun MusicSettingsButton(onClick: () -> Unit) {
 }
 
 @Composable
-private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Unit) {
+private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     Box(
-        Modifier
+        modifier
             .size(30.dp)
             .clip(CircleShape)
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
