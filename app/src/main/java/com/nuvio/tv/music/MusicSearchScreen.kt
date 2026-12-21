@@ -68,7 +68,8 @@ internal fun MusicSearchScreen(
     onTrackClick: (Song) -> Unit,
     onBrowseClick: (BrowseItem) -> Unit,
     onLoadMore: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val boxFocus = remember { FocusRequester() }
@@ -395,7 +396,7 @@ internal fun MusicSearchScreen(
                                     )
                                 }
                             }
-                            radioSearchResults(radioHits)
+                            radioSearchResults(radioHits, onRadioPlayed)
                         } else {
                             itemsIndexed(
                                 items = state.rows,

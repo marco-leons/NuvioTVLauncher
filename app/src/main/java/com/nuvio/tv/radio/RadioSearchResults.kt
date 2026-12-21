@@ -32,7 +32,7 @@ internal fun rememberRadioSearch(query: String, searchedAt: Any?): List<RadioSta
 }
 
 /** Music search's Radio Stations section: OK plays a station, the others become its queue. */
-internal fun LazyListScope.radioSearchResults(stations: List<RadioStation>) {
+internal fun LazyListScope.radioSearchResults(stations: List<RadioStation>, onPlayed: () -> Unit) {
     if (stations.isEmpty()) return
     item(key = "search-radio-header") {
         MusicSectionHeader(title = stringResource(R.string.radio_search_results))
@@ -45,7 +45,10 @@ internal fun LazyListScope.radioSearchResults(stations: List<RadioStation>) {
             subtitle = station.subtitle,
             thumbnailUrl = RadioLogos.logoFor(station, logos),
             type = BrowseType.OTHER,
-            onClick = { RadioPlayback.play(context, stations, index) }
+            onClick = {
+                RadioPlayback.play(context, stations, index)
+                onPlayed()
+            }
         )
     }
 }

@@ -38,11 +38,11 @@ private data class RadioRow(val key: String, val title: String, val stations: Li
 
 /**
  * The Radio tab inside Music: your country, its genres, your favourites and recently played, and the most
- * played stations near you and worldwide. Picking a station plays it and the rest of its row
+ * played stations near you and worldwide. Picking a station plays it, opens Now Playing, and the rest of its row
  * becomes the queue (Next and Previous change station).
  */
 @Composable
-internal fun RadioTab(modifier: Modifier = Modifier) {
+internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) {
     val context = LocalContext.current
     LaunchedEffect(Unit) { RadioLibrary.init(context) }
     remember(context) { RadioLogos.init(context) }
@@ -175,7 +175,10 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
             LaunchedEffect(row.stations) { RadioLogos.prefetch(row.stations) }
             MusicShelfRow(
                 shelf = HomeShelf(title = row.title, items = row.stations.map { it.toShelfItem(RadioLogos.logoFor(it, logos)) }),
-                onItemClick = { _, index -> RadioPlayback.play(context, row.stations, index) }
+                onItemClick = { _, index ->
+                    RadioPlayback.play(context, row.stations, index)
+                    onPlayed()
+                }
             )
         }
         if (rows.isEmpty()) {
