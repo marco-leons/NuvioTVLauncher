@@ -57,7 +57,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import com.nuvio.tv.radio.radioSearchResults
+import com.nuvio.tv.radio.radioStationList
 
 @Composable
 internal fun MusicSearchScreen(
@@ -68,7 +68,8 @@ internal fun MusicSearchScreen(
     onTrackClick: (Song) -> Unit,
     onBrowseClick: (BrowseItem) -> Unit,
     onLoadMore: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val boxFocus = remember { FocusRequester() }
@@ -395,7 +396,7 @@ internal fun MusicSearchScreen(
                                     )
                                 }
                             }
-                            radioSearchResults(radioHits)
+                            radioStationList("search-radio", { stringResource(R.string.radio_search_results) }, radioHits, onRadioPlayed)
                         } else {
                             itemsIndexed(
                                 items = state.rows,

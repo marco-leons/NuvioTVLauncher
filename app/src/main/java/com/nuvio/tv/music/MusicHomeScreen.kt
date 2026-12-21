@@ -65,7 +65,8 @@ internal fun MusicHomeScreen(
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
         localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty()
@@ -93,7 +94,8 @@ internal fun MusicHomeScreen(
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
             onOpenAccountPlaylist = onOpenAccountPlaylist,
-            modifier = modifier
+            modifier = modifier,
+            onRadioPlayed = onRadioPlayed
         )
     }
 }
@@ -113,7 +115,8 @@ private fun MusicHomeFeed(
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
     val nearEnd by remember {
@@ -255,6 +258,9 @@ private fun MusicHomeFeed(
                             onOpen = onOpenAccountPlaylist
                         )
                     }
+                }
+                MusicHomeRow.RADIO -> item(key = "radio-stations") {
+                    com.nuvio.tv.radio.RadioMusicHomeRow(onPlayed = onRadioPlayed)
                 }
             }
         }

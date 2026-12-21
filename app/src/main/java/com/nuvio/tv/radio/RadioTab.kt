@@ -3,7 +3,6 @@ package com.nuvio.tv.radio
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -17,7 +16,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -38,11 +36,12 @@ private data class RadioRow(val key: String, val title: String, val stations: Li
 
 /**
  * The Radio tab inside Music: your country, its genres, your favourites and recently played, and the most
- * played stations near you and worldwide. Picking a station plays it and the rest of its row
- * becomes the queue (Next and Previous change station).
+ * played stations near you and worldwide, then every station in your country A to Z. Picking a station
+ * plays it, opens Now Playing, and the rest of its row or list becomes the queue (Next and Previous
+ * change station).
  */
 @Composable
-internal fun RadioTab(modifier: Modifier = Modifier) {
+internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) {
     val context = LocalContext.current
     LaunchedEffect(Unit) { RadioLibrary.init(context) }
     remember(context) { RadioLogos.init(context) }
@@ -50,8 +49,6 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     val favorites by RadioLibrary.favorites.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
-    val onAirNow by RadioSongLike.onAir.collectAsState()
-    val likeBusy by RadioSongLike.busy.collectAsState()
     val countryCode by RadioLibrary.country.collectAsState()
 
     var genres by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
@@ -60,7 +57,7 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     var countries by remember { mutableStateOf<List<RadioCategory>>(emptyList()) }
     var pickingCountry by remember { mutableStateOf(false) }
     var nearYou by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
-    var allInCountry by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
+    var aToZ by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var worldwide by remember { mutableStateOf<List<RadioStation>>(emptyList()) }
     var loading by remember { mutableStateOf(true) }
     var failed by remember { mutableStateOf(false) }
@@ -75,11 +72,13 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     LaunchedEffect(countryCode) {
         nearYou = if (countryCode.isBlank()) emptyList()
         else runCatching { RadioBrowserApi.popular(countryCode) }.getOrDefault(emptyList())
-        allInCountry = if (countryCode.isBlank()) emptyList()
-        else runCatching { RadioOrder.grouped(RadioBrowserApi.allInCountry(countryCode)) }.getOrDefault(emptyList())
         // The genres are the country's own: the commonest tags among its stations.
+        val allInCountry = if (countryCode.isBlank()) emptyList()
+        else runCatching { RadioBrowserApi.allInCountry(countryCode) }.getOrDefault(emptyList())
         genre = null
         genres = countryGenres(allInCountry)
+        // One entry per name (the most liked, as the list comes most liked first), A to Z.
+        aToZ = allInCountry.distinctBy { it.name.trim().lowercase() }.sortedBy { it.name.trim().lowercase() }
     }
     LaunchedEffect(genre, countryCode) {
         val picked = genre ?: return@LaunchedEffect
@@ -91,7 +90,6 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         add(RadioRow("recents", context.getString(R.string.radio_row_recent), recents))
         genre?.let { add(RadioRow("genre", it.name, genreStations)) }
         add(RadioRow("near", context.getString(R.string.radio_row_popular_in, RadioLibrary.countryName(countryCode)), nearYou))
-        add(RadioRow("all", context.getString(R.string.radio_row_all_in, RadioLibrary.countryName(countryCode)), allInCountry))
         add(RadioRow("world", context.getString(R.string.radio_row_popular_worldwide), worldwide))
     }.filter { it.stations.isNotEmpty() }
 
@@ -118,38 +116,12 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
         item(key = "radio-actions") {
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 26.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                if (countryCode.isNotBlank() || countries.isNotEmpty()) {
-                    MusicPill(
-                        label = stringResource(R.string.radio_country_button, "${flag(countryCode)} ${RadioLibrary.countryName(countryCode)}".trim()),
-                        selected = false,
-                        onClick = { pickingCountry = true }
-                    )
-                }
-                if (playingStation != null) {
-                    val saved = favorites.any { it.id == playingStation.id }
-                    MusicPill(
-                        label = stringResource(
-                            if (saved) R.string.radio_unfavorite_playing else R.string.radio_favorite_playing,
-                            playingStation.name
-                        ),
-                        selected = saved,
-                        onClick = { RadioLibrary.toggleFavorite(playingStation) }
-                    )
-                }
-                val onAir = onAirNow?.takeIf { it.songId == playback.song?.videoId }?.text
-                if (onAir != null) {
-                    MusicPill(
-                        label = stringResource(R.string.radio_like_song, onAir),
-                        selected = likeBusy,
-                        onClick = { RadioSongLike.likeOnAir(context, playback.song) }
-                    )
-                }
-            }
+            RadioActionBar(
+                countryCode = countryCode,
+                showCountry = countryCode.isNotBlank() || countries.isNotEmpty(),
+                playingStation = playingStation,
+                onPickCountry = { pickingCountry = true }
+            )
         }
         if (genres.isNotEmpty()) {
             item(key = "radio-genres") {
@@ -175,9 +147,18 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
             LaunchedEffect(row.stations) { RadioLogos.prefetch(row.stations) }
             MusicShelfRow(
                 shelf = HomeShelf(title = row.title, items = row.stations.map { it.toShelfItem(RadioLogos.logoFor(it, logos)) }),
-                onItemClick = { _, index -> RadioPlayback.play(context, row.stations, index) }
+                onItemClick = { _, index ->
+                    RadioPlayback.play(context, row.stations, index)
+                    onPlayed()
+                }
             )
         }
+        radioStationList(
+            keyPrefix = "radio-a-z",
+            title = { stringResource(R.string.radio_row_a_to_z, RadioLibrary.countryName(countryCode)) },
+            stations = aToZ,
+            onPlayed = onPlayed
+        )
         if (rows.isEmpty()) {
             item(key = "radio-state") {
                 when {
@@ -192,7 +173,7 @@ internal fun RadioTab(modifier: Modifier = Modifier) {
     }
 }
 
-private fun RadioStation.toShelfItem(logo: String) = ShelfItem(
+internal fun RadioStation.toShelfItem(logo: String) = ShelfItem(
     title = name,
     subtitle = subtitle,
     thumbnailUrl = logo,

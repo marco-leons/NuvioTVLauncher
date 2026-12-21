@@ -548,7 +548,8 @@ fun MusicScreen(
                                 thumbnailUrl = playlist.thumbnailUrl,
                                 type = BrowseType.PLAYLIST
                             )
-                        }
+                        },
+                        onRadioPlayed = { showNowPlaying = true }
                     )
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
                         curation = state.home.curation,
@@ -649,7 +650,7 @@ fun MusicScreen(
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
-                    state.tab == MusicTab.RADIO -> com.nuvio.tv.radio.RadioTab()
+                    state.tab == MusicTab.RADIO -> com.nuvio.tv.radio.RadioTab(onPlayed = { showNowPlaying = true })
                     else -> MusicSearchScreen(
                         state = state.search,
                         onQueryChange = viewModel::onSearchQueryChanged,
@@ -672,7 +673,8 @@ fun MusicScreen(
                                 type = item.type
                             )
                         },
-                        onLoadMore = viewModel::loadMoreSearch
+                        onLoadMore = viewModel::loadMoreSearch,
+                        onRadioPlayed = { showNowPlaying = true }
                     )
                 }
                 if (spotifySync.busy) {

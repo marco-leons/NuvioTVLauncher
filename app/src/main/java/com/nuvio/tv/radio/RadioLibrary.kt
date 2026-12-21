@@ -17,6 +17,8 @@ object RadioLibrary {
     private const val KEY_FAVORITES = "favorites"
     private const val KEY_RECENTS = "recents"
     private const val KEY_COUNTRY = "country"
+    private const val KEY_PICKED_COUNTRIES = "picked_countries"
+    private const val MAX_PICKED_COUNTRIES = 12
     private const val MAX_RECENTS = 30
 
     private var prefs: SharedPreferences? = null
@@ -31,6 +33,10 @@ object RadioLibrary {
     private val _country = MutableStateFlow(Locale.getDefault().country)
     val country: StateFlow<String> = _country.asStateFlow()
 
+    /** Countries picked before, the latest first; the country picker lists them at the top. */
+    private val _pickedCountries = MutableStateFlow<List<String>>(emptyList())
+    val pickedCountries: StateFlow<List<String>> = _pickedCountries.asStateFlow()
+
     fun init(context: Context) {
         if (prefs != null) return
         val store = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
@@ -38,11 +44,18 @@ object RadioLibrary {
         _favorites.value = RadioStation.listFromJson(store.getString(KEY_FAVORITES, null) ?: "[]")
         _recents.value = RadioStation.listFromJson(store.getString(KEY_RECENTS, null) ?: "[]")
         store.getString(KEY_COUNTRY, null)?.let { _country.value = it }
+        _pickedCountries.value = store.getString(KEY_PICKED_COUNTRIES, null)
+            ?.split(',')?.filter { it.isNotBlank() }.orEmpty()
     }
 
     fun setCountry(code: String) {
         _country.value = code
-        prefs?.edit()?.putString(KEY_COUNTRY, code)?.apply()
+        val picked = (listOf(code) + _pickedCountries.value.filter { it != code }).take(MAX_PICKED_COUNTRIES)
+        _pickedCountries.value = picked
+        prefs?.edit()
+            ?.putString(KEY_COUNTRY, code)
+            ?.putString(KEY_PICKED_COUNTRIES, picked.joinToString(","))
+            ?.apply()
     }
 
     /** [code]'s name in the device's language, such as "Netherlands" for NL. */
