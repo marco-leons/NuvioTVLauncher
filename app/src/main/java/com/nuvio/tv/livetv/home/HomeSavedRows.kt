@@ -45,7 +45,7 @@ object SavedHomeIds {
 
     fun isSaved(id: String): Boolean =
         id.startsWith(DOWNLOAD) || id.startsWith(DOWNLOAD_SHOW) || id.startsWith(RECORDING) || id.startsWith(RECORDING_SHOW) ||
-            HomeRadioRows.isCard(id)
+            HomeRadioRows.isCard(id) || HomeMusicRows.isCard(id)
 
     fun download(id: String) = DOWNLOAD + id
     fun downloadShow(key: String) = DOWNLOAD_SHOW + key
@@ -122,7 +122,7 @@ internal class SavedHomeRows {
 
     /** OK on a card; false for any other card. */
     fun open(id: String): Boolean {
-        if (HomeRadioRows.open(id)) return true
+        if (HomeRadioRows.open(id) || HomeMusicRows.open(id)) return true
         SavedHomeIds.downloadOf(id)?.let { openDownload(it); return true }
         SavedHomeIds.downloadShowOf(id)?.let { openDownloadShow(it); return true }
         SavedHomeIds.recordingOf(id)?.let { playRecording(it); return true }
@@ -132,7 +132,7 @@ internal class SavedHomeRows {
 
     /** Hold OK: the download's options, the show's folder, or Recordings. */
     fun longPress(id: String): Boolean {
-        if (HomeRadioRows.longPress(id)) return true
+        if (HomeRadioRows.longPress(id) || HomeMusicRows.longPress(id)) return true
         SavedHomeIds.downloadOf(id)?.let { downloadOptions(it); return true }
         SavedHomeIds.downloadShowOf(id)?.let { openDownloadShow(it); return true }
         if (SavedHomeIds.recordingOf(id) != null) { openRecordings(); return true }
@@ -143,7 +143,7 @@ internal class SavedHomeRows {
     fun seeAll(addonId: String): Boolean = when (addonId) {
         SavedHomeIds.DOWNLOADS_ADDON -> { openDownloads(); true }
         SavedHomeIds.RECORDINGS_ADDON -> { openRecordings(); true }
-        else -> HomeRadioRows.seeAll(addonId)
+        else -> HomeRadioRows.seeAll(addonId) || HomeMusicRows.seeAll(addonId)
     }
 }
 
@@ -168,13 +168,15 @@ internal fun rememberSavedHomeRows(
     val recordingRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_RECORDINGS } }
     val radioRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_RADIO } }
     val radioCards = HomeRadioRows.rememberRows(radioRows, names)
+    val musicRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_MUSIC } }
+    val musicCards = HomeMusicRows.rememberRows(musicRows, names)
 
     val profile = if (downloadRows.isNotEmpty()) activeDownloadProfile() else null
     val dlCards = if (profile != null) downloadCards(profile) else emptyList()
     val recordings = if (recordingRows.isNotEmpty()) recordingCards() else null
     val recCards = recordings?.cards.orEmpty()
 
-    val built = remember(downloadRows, recordingRows, names, dlCards, recCards, radioCards) {
+    val built = remember(downloadRows, recordingRows, names, dlCards, recCards, radioCards, musicCards) {
         fun row(r: HomeLiveRow, addon: String, cards: List<SavedCard>): Pair<String, CatalogRow>? {
             if (cards.isEmpty()) return null
             val wide = r.shape == HomeLiveRow.SHAPE_LANDSCAPE
@@ -191,7 +193,7 @@ internal fun rememberSavedHomeRows(
             )
         }
         (downloadRows.mapNotNull { row(it, SavedHomeIds.DOWNLOADS_ADDON, dlCards) } +
-            recordingRows.mapNotNull { row(it, SavedHomeIds.RECORDINGS_ADDON, recCards) }).toMap() + radioCards
+            recordingRows.mapNotNull { row(it, SavedHomeIds.RECORDINGS_ADDON, recCards) }).toMap() + radioCards + musicCards
     }
     saved.rows = built
 

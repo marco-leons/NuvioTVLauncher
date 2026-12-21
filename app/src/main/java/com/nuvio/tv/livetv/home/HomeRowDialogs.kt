@@ -58,7 +58,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 
-private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT }
+private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT, MUSIC_PLAYLIST }
 
 @Composable
 internal fun Heading(text: String) {
@@ -88,6 +88,7 @@ fun AddHomeRowDialog(
     val sportsChoices by viewModel.sportsChoices.collectAsStateWithLifecycle()
     val vodGroups by viewModel.vodGroups.collectAsStateWithLifecycle()
     var step by remember { mutableStateOf<PickerOption?>(null) }
+    val musicPlaylists = rememberMusicPlaylistChoices(wanted = step == PickerOption.MUSIC_PLAYLIST)
     // Where Back from a second list puts the focus (the choice that opened it).
     var returnTo by remember { mutableStateOf<String?>(null) }
     var position by remember { mutableStateOf(1) }
@@ -109,6 +110,7 @@ fun AddHomeRowDialog(
             PickerOption.SPORTS_ONE -> stringResource(R.string.home_rows_pick_sports_one_title)
             PickerOption.VOD_GROUP -> stringResource(R.string.home_rows_pick_vod_group_title)
             PickerOption.VOD_RECENT -> stringResource(R.string.home_rows_pick_vod_recent)
+            PickerOption.MUSIC_PLAYLIST -> stringResource(R.string.home_rows_pick_music_playlist_title)
         },
         subtitle = stringResource(if (pending != null) R.string.home_rows_shape_step_subtitle else if (step == null) R.string.home_rows_add_subtitle else R.string.home_rows_add_pick_subtitle),
         width = 680.dp,
@@ -169,6 +171,12 @@ fun AddHomeRowDialog(
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onPick = { add(HomeLiveRow.vod(it)) }
+                    )
+                    PickerOption.MUSIC_PLAYLIST -> musicPlaylistChoices(
+                        state = musicPlaylists,
+                        first = requester("first"),
+                        onFocused = { pos, count -> position = pos; total = count },
+                        onPick = { add(HomeLiveRow.music(it.source, it.name)) }
                     )
                 }
             }
@@ -289,7 +297,7 @@ private val MAIN_INDEX = mapOf(
     "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
     "sports_all" to 6, "sports_one" to 7,
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
-    "downloads" to 13, "recordings" to 14
+    "downloads" to 13, "recordings" to 14, "music_playlist" to 20
 )
 
 private fun LazyListScope.mainChoices(
@@ -299,7 +307,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 14
+    val count = 15
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -421,9 +429,10 @@ private fun LazyListScope.mainChoices(
         )
     }
     radioChoices(firstPosition = 12, count = count, onFocused = onFocused, onAdd = onAdd)
+    musicChoices(15, count, requester("music_playlist"), onFocused) { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
 }
 
-private fun LazyListScope.emptyNote(text: @Composable () -> String) {
+internal fun LazyListScope.emptyNote(text: @Composable () -> String) {
     item(key = "empty") {
         Text(
             text = text(),

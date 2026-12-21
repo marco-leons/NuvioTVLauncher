@@ -134,8 +134,9 @@ fun HomeLiveRowSection(
     val height = if (landscape) style.landscapeHeight else style.portraitHeight
     when (row.kind) {
         HomeLiveRow.KIND_SPORTS -> SportsRow(row, title, style, landscape, width, height, modifier, viewModel)
-        // On Demand, Downloaded, Recordings and Radio rows are drawn by Home itself, as poster rows.
-        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS, HomeLiveRow.KIND_RADIO -> Unit
+        // On Demand, Downloaded, Recordings, Radio and Music rows are drawn by Home itself, as poster rows.
+        HomeLiveRow.KIND_VOD, HomeLiveRow.KIND_DOWNLOADS, HomeLiveRow.KIND_RECORDINGS, HomeLiveRow.KIND_RADIO,
+        HomeLiveRow.KIND_MUSIC -> Unit
         else -> ChannelsRow(row, title, style, landscape, width, height, modifier, viewModel)
     }
 }

@@ -427,4 +427,16 @@
     <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one to save it to your favorites</string>
     <string name="home_rows_pick_radio_popular_hint">The most played stations in the country picked in Music\'s Radio tab. Hold OK on one to save it to your favorites</string>
     <string name="home_rows_radio_desc">Radio stations. OK plays one, hold OK saves it to your favorites</string>
+    <string name="home_rows_section_music">Music</string>
+    <string name="home_rows_pick_music_playlist">A Playlist</string>
+    <string name="home_rows_pick_music_playlist_title">Pick a Playlist</string>
+    <string name="home_rows_pick_music_playlist_hint">One of your Music playlists or your YouTube Music playlists, its songs as a row. OK plays from that song; hold OK to like it</string>
+    <string name="home_rows_pick_music_loading">Loading your playlists…</string>
+    <string name="home_rows_pick_music_none">No playlists yet. Make one in Music, or sign in to YouTube Music there.</string>
+    <string name="home_rows_music_desc">A Music playlist. OK plays from a song, hold OK likes it</string>
+    <string name="home_rows_music_unliked">Removed %1$s from Liked Songs.</string>
+    <plurals name="home_rows_music_songs_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
 </resources>

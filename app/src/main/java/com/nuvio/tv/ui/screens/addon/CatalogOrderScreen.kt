@@ -403,6 +403,7 @@ private fun CatalogOrderCard(
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS,
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_section_saved)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RADIO -> stringResource(R.string.radio_nav_label)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> stringResource(R.string.home_rows_section_music)
                         else -> item.typeLabel.toDisplayTypeLabel()
                     }
                     Text(
@@ -428,6 +429,7 @@ private fun CatalogOrderCard(
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_DOWNLOADS -> stringResource(R.string.home_rows_pick_downloads_hint)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RECORDINGS -> stringResource(R.string.home_rows_pick_recordings_hint)
                         com.nuvio.tv.livetv.home.HomeLiveRow.KIND_RADIO -> stringResource(R.string.home_rows_radio_desc)
+                        com.nuvio.tv.livetv.home.HomeLiveRow.KIND_MUSIC -> stringResource(R.string.home_rows_music_desc)
                         else -> item.addonName
                     }
                     Row(
