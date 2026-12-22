@@ -159,6 +159,21 @@ class NowPlayingAfterVideoTest {
     }
 
     @Test
+    fun `on - the sleep timer during the film leaves the song paused on Home`() {
+        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
+        active(spotify)
+        page(watching = true)
+        spotify.state = PlaybackState.STATE_PAUSED
+        active(spotify)
+        SleepTimer.set(app, 15)
+        SleepTimer.onAlarm(app)
+        page(watching = false)
+        idle(Duration.ofSeconds(10))
+        assertEquals(0, spotify.remote.plays)
+        assertEquals("Song", NowPlaying.card.value?.title)
+    }
+
+    @Test
     fun `an app closed during the film keeps its song on Home`() {
         active(spotify)
         page(watching = true)

@@ -162,7 +162,7 @@ object NowPlaying {
         track()
     }
 
-    /** Everything is being stopped on purpose (a sleep timer): the audio before a video must not start by itself. */
+    /** Everything is being stopped on purpose ([SleepTimer]): the audio before a video must not start by itself. */
     fun dropResume() {
         tracker.pausedByHand()
         tracker.dropResume()

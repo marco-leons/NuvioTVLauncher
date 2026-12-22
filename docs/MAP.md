@@ -176,6 +176,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/media
 
+- `EarlierMedia.kt`: EarlierMedia
 - `NowPlaying.kt`: NowPlayingSource, NowPlayingInfo, NowPlaying
 - `SleepTimer.kt`: SleepTimer, SleepTimerReceiver, rememberSleepTimerMinutesLeft()
 
@@ -964,6 +965,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/media
 
+- `EarlierMediaTest.kt`: EarlierMediaTest
+- `NowPlayingAfterVideoTest.kt`: NowPlayingAfterVideoTest
 - `SleepTimerTest.kt`: SleepTimerTest
 
 ## app/src/test/java/com/nuvio/tv/core/player
@@ -1481,10 +1484,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
-
-## tv/core/media
-
-- `EarlierMedia.kt`: EarlierMedia
 
 ## tv/core/network
 
