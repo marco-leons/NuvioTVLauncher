@@ -87,6 +87,13 @@ internal fun PlaybackStreamSelectionSection(
         settings.streamAutoPlaySource
     }
 
+    SettingsToggleRow(
+        title = stringResource(R.string.best_match_title),
+        subtitle = stringResource(R.string.best_match_sub),
+        checked = settings.bestMatch,
+        onToggle = { onUpdate { setBestMatch(!settings.bestMatch) } }
+    )
+
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
         subtitle = null,
@@ -215,12 +222,6 @@ internal fun PlaybackStreamSelectionSection(
         subtitle = stringResource(R.string.autoplay_preload_next_episode_sub),
         checked = settings.preloadNextEpisodeSources,
         onToggle = { onUpdate { setPreloadNextEpisodeSources(!settings.preloadNextEpisodeSources) } }
-    )
-    SettingsToggleRow(
-        title = stringResource(R.string.autoplay_search_before_play),
-        subtitle = stringResource(R.string.autoplay_search_before_play_sub),
-        checked = settings.searchSourcesBeforePlay,
-        onToggle = { onUpdate { setSearchSourcesBeforePlay(!settings.searchSourcesBeforePlay) } }
     )
 
     SettingsToggleRow(
