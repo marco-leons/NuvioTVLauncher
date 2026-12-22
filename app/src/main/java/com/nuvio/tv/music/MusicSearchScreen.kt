@@ -519,9 +519,9 @@ private fun SearchTopResult(
     ) {
         MusicArtwork(
             url = artwork,
+            name = title,
             modifier = Modifier.size(150.dp),
             cornerRadius = 14.dp,
-            iconSize = 48.dp,
             artworkPx = 600
         )
         Column(Modifier.weight(1f)) {

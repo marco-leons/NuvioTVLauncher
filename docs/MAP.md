@@ -452,7 +452,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicAccountScreen.kt`: MusicAccountScreen()
 - `MusicAddons.kt`: MusicAddonConfig, MusicAddonOption, MusicAddonSetting, MusicAddonManifest, MusicAddonTrack, MusicAddonStream, MusicAddonSearchHit, resolvedMimeType(), MusicAddonClient, MusicAddonRegistry, +1
 - `MusicArtistArt.kt`: MusicArtistArt
-- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, +15
+- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), musicAuroraIndex(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, +16
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
 - `MusicDiscoverScreen.kt`: MusicDiscoverScreen()
@@ -495,6 +495,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
+- `MusicNoteTile.kt`: MusicNoteTile
 - `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen(), PlaylistPickerOverlay()
 - `MusicPartyScreen.kt`: MusicPartyScreen()
 - `MusicPartyServer.kt`: PartyPendingRequest, MusicPartyState, MusicPartyManager
@@ -537,6 +538,8 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioLibrary.kt`: RadioLibrary
 - `RadioLogos.kt`: RadioLogos
 - `RadioMusicHomeRow.kt`: RadioMusicHomeRow()
+- `RadioNotesBackdrop.kt`: RadioNotesBackdrop
+- `RadioNowPlayingBackdrop.kt`: RadioNowPlayingBackdrop()
 - `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo()
 - `RadioOnAirArt.kt`: RadioOnAirArt
 - `RadioPlayback.kt`: RADIO_MENU_ROUTE, RADIO_MENU_ICON, RadioPlayback

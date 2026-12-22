@@ -543,9 +543,9 @@ private fun PartyNowPlaying(
     ) {
         MusicArtwork(
             url = song?.thumbnailUrl,
+            name = song?.title,
             modifier = Modifier.size(92.dp),
             cornerRadius = 12.dp,
-            iconSize = 30.dp,
             artworkPx = 480
         )
         Column(Modifier.weight(1f)) {
@@ -635,9 +635,9 @@ private fun PartyPendingRow(
     ) {
         MusicArtwork(
             url = request.song.thumbnailUrl,
+            name = request.song.title,
             modifier = Modifier.size(38.dp),
             cornerRadius = 7.dp,
-            iconSize = 15.dp,
             artworkPx = 160
         )
         Column(Modifier.weight(1f)) {
@@ -735,9 +735,9 @@ private fun PartyQueueRow(
     ) {
         MusicArtwork(
             url = song.thumbnailUrl,
+            name = song.title,
             modifier = Modifier.size(42.dp),
             cornerRadius = 7.dp,
-            iconSize = 16.dp,
             artworkPx = 160
         )
         Column(Modifier.weight(1f)) {

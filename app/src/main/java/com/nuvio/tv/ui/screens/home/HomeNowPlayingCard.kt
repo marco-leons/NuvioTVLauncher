@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -45,6 +44,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -55,7 +55,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
-import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -174,7 +173,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequest
     }
 }
 
-/** What's playing's picture, or a note where it has none. */
+/** What's playing's picture, or a music note tile where it has none. */
 @Composable
 internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
     Box(
@@ -182,12 +181,13 @@ internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
         contentAlignment = Alignment.Center
     ) {
         val art = now.art
+        val tile = painterResource(com.nuvio.tv.music.MusicNoteTile.drawable(now.title))
         if (art != null) {
             Image(bitmap = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else if (now.artUrl != null) {
-            coil3.compose.AsyncImage(model = now.artUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            coil3.compose.AsyncImage(model = now.artUrl, error = tile, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
-            Icon(Icons.Default.MusicNote, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(16.dp))
+            Image(tile, contentDescription = null, modifier = Modifier.fillMaxSize())
         }
     }
 }

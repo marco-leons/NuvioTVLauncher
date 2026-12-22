@@ -17,6 +17,7 @@ import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.music.bitchord.data.model.Song
@@ -30,7 +31,9 @@ import com.nuvio.tv.music.MusicCurator
 import com.nuvio.tv.music.MusicDownloads
 import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import com.nuvio.tv.music.MusicLibrary
+import com.nuvio.tv.music.MusicNoteTile
 import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.radio.RadioGlow
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -82,18 +85,19 @@ private val queues = ConcurrentHashMap<String, Pair<List<Song>, Int>>()
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
 internal fun musicRowCards(source: String): List<SavedCard> {
     val context = LocalContext.current.applicationContext
+    remember(context) { RadioGlow.init(context) }
     val cards by produceState(emptyList<SavedCard>(), source) {
         if (source == MusicHomeFeed.DOWNLOADED) {
             // Downloads fill in as the store reads its index, so follow it instead of reading once.
             withContext(Dispatchers.Main) { MusicDownloads.init(context) }
             MusicDownloads.state.collect { state ->
                 value = songCards(source, state.completed.map { it.song })
-                value = withContext(Dispatchers.IO) { withArtistArt(value) }
+                value = withContext(Dispatchers.IO) { withArtistArt(context, value) }
             }
         } else {
             value = withContext(Dispatchers.IO) { loadMusicCards(context, source) }
             // The row shows first; the artist pictures behind its cards follow.
-            value = withContext(Dispatchers.IO) { withArtistArt(value) }
+            value = withContext(Dispatchers.IO) { withArtistArt(context, value) }
         }
     }
     return cards
@@ -198,9 +202,9 @@ internal fun musicCardMenu(id: String): Boolean {
 /**
  * Each card's backdrop as a big YouTube Music artist picture ([MusicArtistArt]): a song's artist,
  * a random artist from a mix or playlist; the cover at backdrop size when no artist is known.
- * Covers are asked for at a size that stays sharp.
+ * Covers are asked for at a size that stays sharp. A card with no cover gets a [MusicNoteTile] and its glow.
  */
-private suspend fun withArtistArt(cards: List<SavedCard>): List<SavedCard> = cards.map { card ->
+private suspend fun withArtistArt(context: Context, cards: List<SavedCard>): List<SavedCard> = cards.map { card ->
     val queueKey = SavedHomeIds.musicQueueOf(card.id)
     val artist = when {
         queueKey == null -> SavedHomeIds.musicPlaylistOf(card.id)?.let { MusicArtistArt.collectionArtist("account:playlist:$it", album = false) }
@@ -208,8 +212,8 @@ private suspend fun withArtistArt(cards: List<SavedCard>): List<SavedCard> = car
         else -> queues[queueKey]?.let { (songs, i) -> songs.getOrNull(i)?.artistId }
     }
     card.copy(
-        poster = MusicArtistArt.tile(card.poster),
-        background = MusicArtistArt.banner(artist) ?: MusicArtistArt.cover(card.poster)
+        poster = MusicArtistArt.tile(card.poster) ?: MusicNoteTile.uri(context, card.name),
+        background = MusicArtistArt.banner(artist) ?: MusicArtistArt.cover(card.poster) ?: RadioGlow.glowForTile(card.name)
     )
 }
 

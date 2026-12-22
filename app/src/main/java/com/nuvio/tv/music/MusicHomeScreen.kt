@@ -515,9 +515,9 @@ private fun MusicHero(
                     )
                     MusicArtwork(
                         url = item.thumbnailUrl,
+                        name = item.title,
                         modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)),
                         cornerRadius = 14.dp,
-                        iconSize = 52.dp,
                         artworkPx = 1080
                     )
                 }

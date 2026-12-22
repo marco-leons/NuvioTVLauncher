@@ -3,6 +3,7 @@ package com.nuvio.tv.radio
 import android.content.Context
 import android.content.SharedPreferences
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.music.MusicNoteTile
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -23,7 +24,7 @@ import java.util.concurrent.TimeUnit
  * 128 px website icon. Most station sites also publish a large logo for phones and link previews
  * (apple-touch-icon, a big icon, og:image), so the site is read once per station and the best
  * one is kept on the device. A station's own logo is also checked once: a dead link or a file that
- * isn't a picture TVs can show counts as no logo. A station with no logo at all gets the plain radio tile.
+ * isn't a picture TVs can show counts as no logo. A station with no logo at all gets a [MusicNoteTile].
  */
 object RadioLogos {
     private const val PREFS_NAME = "nuvio_radio_logos"
@@ -42,7 +43,7 @@ object RadioLogos {
         .build()
 
     private var prefs: SharedPreferences? = null
-    private var placeholder: String = ""
+    private var appContext: Context? = null
 
     /** Station id -> the larger logo found on its site ("" when there was none), and own-logo checks. */
     private val _found = MutableStateFlow<Map<String, String>>(emptyMap())
@@ -52,21 +53,22 @@ object RadioLogos {
         if (prefs != null) return
         val store = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = store
-        placeholder = "android.resource://${context.packageName}/drawable/radio_logo_placeholder" // theme-check: ok: an image URI
+        appContext = context.applicationContext
         _found.value = store.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
     }
 
     /**
      * The best logo known for [station]: its own when it looks like a real logo, else the site's, else
-     * the plain radio tile. Its own wins when it isn't a website icon, because sister stations share
+     * the music note tile. Its own wins when it isn't a website icon, because sister stations share
      * one site ("1.FM Deep House" and "1.FM Jazz") and would all get the same picture.
      */
     fun logoFor(station: RadioStation, found: Map<String, String> = _found.value): String {
-        val own = station.logoUrl?.takeIf { found[OWN + station.id] != "0" }
+        // A pinned station can carry the tile it had when it was pinned: not a logo.
+        val own = station.logoUrl?.takeIf { found[OWN + station.id] != "0" && !MusicNoteTile.isTile(it) }
         val site = found[station.id]?.takeIf { it.isNotBlank() }
         return when {
             own != null && !looksLikeWebsiteIcon(own) -> own
-            else -> site ?: own ?: placeholder
+            else -> site ?: own ?: appContext?.let { MusicNoteTile.uri(it, station.name) }.orEmpty()
         }
     }
 

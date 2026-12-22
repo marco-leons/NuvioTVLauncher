@@ -110,6 +110,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.radio.RadioNowPlayingBackdrop
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
@@ -236,11 +237,11 @@ internal fun MusicNowPlayingScreen(
     }
 
     Box(modifier.fillMaxSize().background(MusicPalette.background)) {
-        MusicAuroraBackground(
+        if (song != null && RadioStation.isRadio(song)) RadioNowPlayingBackdrop(song) else MusicAuroraBackground(
             seed = song?.thumbnailUrl ?: song?.title,
             modifier = Modifier.fillMaxSize()
         )
-        Box(
+        if (!RadioStation.isRadio(song)) Box(
             Modifier
                 .fillMaxSize()
                 .background(
@@ -354,9 +355,9 @@ internal fun MusicNowPlayingScreen(
                             )
                             MusicArtwork(
                                 url = song?.thumbnailUrl,
+                                name = song?.title,
                                 modifier = Modifier.size(300.dp),
                                 cornerRadius = 20.dp,
-                                iconSize = 72.dp,
                                 artworkPx = 1200
                             )
                         }
@@ -1435,9 +1436,9 @@ private fun UpNextRow(
         )
         MusicArtwork(
             url = song.thumbnailUrl,
+            name = song.title,
             modifier = Modifier.size(40.dp),
-            cornerRadius = 6.dp,
-            iconSize = 16.dp
+            cornerRadius = 6.dp
         )
         Column(Modifier.weight(1f)) {
             Text(
