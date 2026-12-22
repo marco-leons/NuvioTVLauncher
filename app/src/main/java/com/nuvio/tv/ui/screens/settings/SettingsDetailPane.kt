@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -24,6 +25,10 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
+import com.nuvio.tv.settings.sharing.SharingLaunch
+import com.nuvio.tv.settings.sharing.SharingMessages
+import com.nuvio.tv.settings.sharing.SharingViewModel
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 
 @Composable
 internal fun SettingsDetailPane(
@@ -43,7 +48,6 @@ internal fun SettingsDetailPane(
     integrationTmdbFocusRequester: FocusRequester,
     integrationMdbListFocusRequester: FocusRequester,
     integrationAnimeSkipFocusRequester: FocusRequester,
-    onSharingBack:()->Unit,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
@@ -75,10 +79,7 @@ internal fun SettingsDetailPane(
             }
         )
         SettingsCategory.SHARING -> SharingSettingsContent(
-            onBack=onSharingBack,
-            onManageProfiles=onNavigateToManageProfiles,
-            initialFocusRequester=contentFocusRequesters[SettingsCategory.SHARING],
-            allowDetailAutofocus=allowDetailAutofocus
+            initialFocusRequester = contentFocusRequesters[SettingsCategory.SHARING]
         )
         SettingsCategory.PROFILES -> ProfileSettingsContent(
             onManageProfiles = onNavigateToManageProfiles,
@@ -210,6 +211,7 @@ internal fun SettingsDetailPane(
         )
         SettingsCategory.ACCOUNT -> AccountSettingsInline(
             onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
+            onManageProfiles = onNavigateToManageProfiles,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.ACCOUNT]
             } else {
@@ -306,22 +308,50 @@ private fun EssentialAdvancedSettingsContent(
     }
 }
 
+/** Account & Profiles. Copy Profiles opens its steps in place of the page. */
 @Composable
 private fun AccountSettingsInline(
     onNavigateToAuthQrSignIn: () -> Unit,
+    onManageProfiles: () -> Unit,
     initialFocusRequester: FocusRequester?
 ) {
     val accountViewModel: com.nuvio.tv.ui.screens.account.AccountViewModel = hiltViewModel()
     val accountUiState by accountViewModel.uiState.collectAsStateWithLifecycle()
+    val sharing: SharingViewModel = hiltViewModel()
+    val copyMessage by sharing.message.collectAsStateWithLifecycle()
+    var copying by remember { mutableStateOf(false) }
+    var copyTarget by remember { mutableStateOf<Int?>(null) }
+    // Back from the copy steps: the highlight returns to the row that opened them.
+    var backFromCopy by remember { mutableStateOf(false) }
+    val copyRow = remember { FocusRequester() }
+
+    // Copy settings picked for a profile on the profile screen.
+    val launch by SharingLaunch.pending.collectAsStateWithLifecycle()
+    LaunchedEffect(launch) {
+        if (launch != SharingLaunch.Mode.COPY) return@LaunchedEffect
+        copyTarget = SharingLaunch.copyTarget
+        SharingLaunch.copyTarget = null
+        SharingLaunch.pending.value = null
+        copying = true
+    }
+
+    if (copying) {
+        CopySettingsSteps(sharing, copyTarget, initialFocusRequester, onClose = { copying = false; copyTarget = null; backFromCopy = true })
+        return
+    }
+    LaunchedEffect(backFromCopy) { if (backFromCopy) { copyRow.requestFocusAfterFrames(); backFromCopy = false } }
 
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.settings_account),
-            subtitle = stringResource(R.string.settings_account_section_subtitle)
+            title = stringResource(R.string.settings_account_profiles_title),
+            subtitle = stringResource(R.string.settings_account_profiles_subtitle)
         )
+        copyMessage?.let {
+            SettingsActionRow(stringResource(SharingMessages.of(it)), stringResource(R.string.sharing_dismiss), onClick = sharing::clearMessage)
+        }
         SettingsGroupCard(
             modifier = Modifier
                 .fillMaxWidth()
@@ -331,6 +361,9 @@ private fun AccountSettingsInline(
                 uiState = accountUiState,
                 viewModel = accountViewModel,
                 onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
+                onManageProfiles = onManageProfiles,
+                onCopyProfiles = { copying = true },
+                copyFocusRequester = copyRow,
                 initialFocusRequester = initialFocusRequester
             )
         }

@@ -346,7 +346,6 @@
     <string name="licenses_attributions_libmpv_body">Uporablja se kot mehanizem za predvajanje v sistemu Android. Ovoj libmpv-android je licenciran pod licenco MIT; mpv/libmpv in priložene izvorne komponente ohranjajo svoje izvirne licenčne pogoje.</string>
 	<!-- SettingsScreen categories -->
     <string name="settings_experience">Uporabniška izkušnja</string>
-	<string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Postavitev</string>
     <string name="settings_integration">Integracija</string>
@@ -445,7 +444,6 @@
     <string name="advanced_remember_last_profile">Zapomni si zadnji profil</string>
     <string name="advanced_remember_last_profile_subtitle">Zapomni si nazadnje izbrani profil ob zagonu</string>
     <string name="settings_debug">Odpravljanje napak</string>
-    <string name="settings_account_section_subtitle">Stanje računa in sinhronizacije.</string>
 	<string name="account_stat_addons">dodatki</string>
     <string name="account_stat_plugins">vtičniki</string>
     <string name="account_stat_library">knjižnica</string>
@@ -1222,7 +1220,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Nalaganje\u2026</string>
     <string name="account_sync_description">Sinhronizirajte svojo knjižnico, napredek ogledov, dodatke in vtičnike na več napravah.</string>
-	<string name="account_sync_restart_note">Sinhronizacija med aktivnimi napravami ne poteka v realnem času. Po prijavi ali za uveljavitev sprememb, narejenih drugje, znova zaženite to napravo.</string>																																										 
     <string name="account_signin_qr_title">Prijava s QR</string>
     <string name="account_signin_qr_subtitle">Skenirajte QR kodo in dokončajte prijavo z e-pošto na telefonu</string>
     <string name="account_signed_in_label">Prijavljeni</string>

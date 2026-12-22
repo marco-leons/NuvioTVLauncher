@@ -374,7 +374,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">App-Erlebnis</string>
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Layout</string>
     <string name="settings_integration">Integrationen</string>
@@ -473,7 +472,6 @@
     <string name="advanced_remember_last_profile">Remember Last Profile</string>
     <string name="advanced_remember_last_profile_subtitle">Remember last selected profile at startup</string>
     <string name="settings_debug">Debugging</string>
-    <string name="settings_account_section_subtitle">Konto und Synchronisierungsstatus</string>
     <string name="account_stat_addons">Add-ons</string>
     <string name="account_stat_plugins">Plugins</string>
     <string name="account_stat_library">Bibliothek</string>
@@ -1315,7 +1313,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Wird geladen\u2026</string>
     <string name="account_sync_description">Synchronisieren Sie Ihre Bibliothek, den Fortschritt, Add-ons und Plugins auf allen Geräten.</string>
-    <string name="account_sync_restart_note">Die Synchronisierung erfolgt nicht in Echtzeit auf allen aktiven Geräten. Starten Sie dieses Gerät nach der Anmeldung neu, um Änderungen zu übernehmen, die an anderer Stelle vorgenommen wurden.</string>
     <string name="account_signin_qr_title">Mit QR anmelden</string>
     <string name="account_signin_qr_subtitle">Scannen Sie einen QR-Code und schließen Sie die E-Mail-Anmeldung auf Ihrem Smartphone ab</string>
     <string name="account_signed_in_label">Angemeldet</string>

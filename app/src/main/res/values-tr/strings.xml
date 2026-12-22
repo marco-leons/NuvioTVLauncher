@@ -462,7 +462,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Deneyim</string>
-    <string name="settings_account">Hesap</string>
     <string name="settings_profiles">Profiller</string>
     <string name="settings_layout">Düzen</string>
     <string name="settings_content_discovery">İçerik ve Keşif</string>
@@ -619,7 +618,6 @@
     <string name="advanced_remember_last_profile_subtitle">Uygulama açılışında profil seçme ekranını atlar</string>
     <string name="confirm_exit_toast">Çıkmak için tekrar geri tuşuna basın</string>
     <string name="settings_debug">Hata Ayıklama</string>
-    <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>
     <string name="account_stat_addons">eklentiler</string>
     <string name="account_stat_plugins">uzantılar</string>
     <string name="account_stat_library">kütüphane</string>
@@ -2078,7 +2076,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Yükleniyor\u2026</string>
     <string name="account_sync_description">Kütüphanenizi, görüntüleme ilerlemenizi, eklentilerinizi ve uzantılarınızı cihazlar arasında eşitleyin.</string>
-    <string name="account_sync_restart_note">Eşitleme tüm cihazlarda anında gerçekleşmez. Hesabınıza girdikten veya başka bir yerde yaptığınız değişiklikleri görebilmek için cihazı yeniden başlatın.</string>
     <string name="account_signin_qr_title">QR ile Oturum Aç</string>
     <string name="account_signin_qr_subtitle">QR kodunu taratıp e-posta ile girişinizi telefondan tamamlayın</string>
     <string name="account_signin_email_title">Giriş Yap</string>

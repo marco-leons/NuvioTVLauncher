@@ -1,7 +1,12 @@
 package com.nuvio.tv.ui.screens.settings
 
-internal enum class SettingsRailGroup {
-    YOU,
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
+
+/** [title] is the heading over the group; a group without one gets a plain divider. */
+internal enum class SettingsRailGroup(@param:StringRes val title: Int? = null) {
+    SEARCH,
+    ACCOUNT(R.string.settings_group_account),
     LOOK,
     WATCH,
     EXTRAS,
@@ -10,12 +15,11 @@ internal enum class SettingsRailGroup {
 }
 
 internal enum class SettingsCategory(val group: SettingsRailGroup) {
-    SEARCH(SettingsRailGroup.YOU),
-    ACCOUNT(SettingsRailGroup.YOU),
-    // Profiles & Sync: Nuvio's profiles, sync to other devices and backups on one page.
-    SHARING(SettingsRailGroup.YOU),
-    PROFILES(SettingsRailGroup.YOU),
-    WATCH_PARTY(SettingsRailGroup.YOU),
+    SEARCH(SettingsRailGroup.SEARCH),
+    ACCOUNT(SettingsRailGroup.ACCOUNT), // Account & Profiles
+    SHARING(SettingsRailGroup.ACCOUNT), // Sync
+    PROFILES(SettingsRailGroup.ACCOUNT),
+    WATCH_PARTY(SettingsRailGroup.ACCOUNT),
     APPEARANCE(SettingsRailGroup.LOOK),
     LAYOUT(SettingsRailGroup.LOOK),
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
@@ -41,13 +45,15 @@ internal fun visibleSettingsCategories(
     isPrimaryProfile: Boolean,
     isEssentialMode: Boolean,
     isDebugBuild: Boolean,
-    isWatchPartyAvailable: Boolean = false
+    isWatchPartyAvailable: Boolean = false,
+    isMobileView: Boolean = false
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
         SettingsCategory.ACCOUNT -> isPrimaryProfile
-        // Manage Profiles lives on Profiles & Sync now.
+        // Manage Profiles lives on Account & Profiles now.
         SettingsCategory.PROFILES -> false
-        SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
+        // The TV opens it from Home's gear panel, which a phone doesn't have.
+        SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable && isMobileView
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
         else -> true

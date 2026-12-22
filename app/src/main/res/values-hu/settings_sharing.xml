@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profilok és szinkronizálás</string>
     <string name="sharing_subtitle">Válaszd ki, mely profilok használják az egyes beállításokat, és mely beállítások kerüljenek át a többi eszközödre.</string>
     <string name="sharing_copy_subtitle">Másold át a kiválasztott beállításokat egyszer más profilokba. Mielőtt bármi megváltozna, átnézed őket.</string>
     <string name="sharing_back">Vissza</string>
     <string name="sharing_dismiss">Kiválasztás a bezáráshoz</string>
     <string name="sharing_review_title">Másolás átnézése</string>
-    <string name="sharing_copy_title">Beállítások másolása</string>
     <string name="sharing_copy_row_summary">Másold át a kiválasztott beállításokat egyszer más profilokba.</string>
-    <string name="sharing_copy_main_only">Csak a főprofil másolhat beállításokat.</string>
     <string name="sharing_copy_direction">%1$s profilból %2$s profilba</string>
     <string name="sharing_copy_review_note">A nem kiválasztott beállítások, a nézési előzmények és az emlékeztetők változatlanok maradnak.</string>
     <string name="sharing_apply_copy">Másolás alkalmazása</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Profilok kiválasztása</string>
     <string name="sharing_main_profile">Főprofil</string>
     <string name="sharing_unknown_setting">Beállítás</string>
-    <string name="sharing_group_sync">Szinkronizálás a többi eszközödre</string>
     <string name="sharing_group_sync_off">A beállítások szinkronizálása ki van kapcsolva. Kapcsold be a Live TV beállításaiban az eszközök közötti szinkronizáláshoz.</string>
     <string name="sharing_group_profiles">Profilok ezen a TV-n</string>
     <string name="sharing_group_settings">Minden beállítás</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Válaszd ki, mi szinkronizálódjon</string>
     <string name="sharing_choose_what_syncs_summary">Megnyitja a Profilok és szinkronizálás részt, ahol egyedi beállításokat is kiválaszthatsz.</string>
     <string name="sharing_choose_settings">Beállítások kiválasztása…</string>
-    <string name="sharing_choose_settings_summary">Csak egyes beállításokat másolj, a Beállítások › Profilok és szinkronizálás részben.</string>
     <string name="sharing_err_main_profile_change">Nyisd meg a főprofilt a többi profil módosításához.</string>
     <string name="sharing_err_profile_removed">Ez a profil el lett távolítva.</string>
     <string name="sharing_err_not_saved">A beállításokat nem sikerült menteni.</string>

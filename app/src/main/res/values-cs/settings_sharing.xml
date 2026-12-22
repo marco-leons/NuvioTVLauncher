@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profily a synchronizace</string>
     <string name="sharing_subtitle">Zvolte, které profily používají jednotlivá nastavení a která nastavení se odešlou do vašich dalších zařízení.</string>
     <string name="sharing_copy_subtitle">Jednorázově zkopíruje vybraná nastavení do jiných profilů. Než se cokoli změní, zkontrolujete je.</string>
     <string name="sharing_back">Zpět</string>
     <string name="sharing_dismiss">Vyberte pro zavření</string>
     <string name="sharing_review_title">Zkontrolovat kopii</string>
-    <string name="sharing_copy_title">Kopírovat nastavení</string>
     <string name="sharing_copy_row_summary">Jednorázově zkopíruje vybraná nastavení do jiných profilů.</string>
-    <string name="sharing_copy_main_only">Nastavení může kopírovat pouze hlavní profil.</string>
     <string name="sharing_copy_direction">%1$s do %2$s</string>
     <string name="sharing_copy_review_note">Nastavení, která jste nevybrali, historie sledování a připomenutí zůstanou beze změny.</string>
     <string name="sharing_apply_copy">Použít kopii</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Vybrat profily</string>
     <string name="sharing_main_profile">Hlavní profil</string>
     <string name="sharing_unknown_setting">Nastavení</string>
-    <string name="sharing_group_sync">Synchronizovat do vašich dalších zařízení</string>
     <string name="sharing_group_sync_off">Synchronizace nastavení je vypnutá. Zapněte ji v nastavení Live TV, aby se synchronizovalo mezi zařízeními.</string>
     <string name="sharing_group_profiles">Profily na této TV</string>
     <string name="sharing_group_settings">Všechna nastavení</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Vybrat, co se synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otevře Profily a synchronizaci, kde můžete vybrat i jednotlivá nastavení.</string>
     <string name="sharing_choose_settings">Vybrat nastavení…</string>
-    <string name="sharing_choose_settings_summary">Kopírovat jen některá nastavení, v Nastavení › Profily a synchronizace.</string>
     <string name="sharing_err_main_profile_change">Otevřete hlavní profil, abyste mohli měnit jiné profily.</string>
     <string name="sharing_err_profile_removed">Tento profil byl odebrán.</string>
     <string name="sharing_err_not_saved">Nastavení se nepodařilo uložit.</string>

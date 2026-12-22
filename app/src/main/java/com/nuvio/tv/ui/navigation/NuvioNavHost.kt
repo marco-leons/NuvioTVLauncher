@@ -580,6 +580,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onNavigateToSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
+                onOpenWatchParty = { navController.navigate(Screen.WatchParty.createRoute()) },
                 // The gear panel's Library button, opened like the side menu opens it.
                 onOpenLibrary = {
                     navController.navigate(Screen.Library.route) {

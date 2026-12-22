@@ -47,7 +47,6 @@
     <string name="iptv_settings_channel_order_2">Orden de canales</string>
     <string name="iptv_settings_account_2">Cuenta</string>
     <string name="iptv_settings_connected">Conectado</string>
-    <string name="iptv_settings_signed_in">Sesión iniciada</string>
     <string name="iptv_settings_done">Listo</string>
     <string name="iptv_settings_language">Idioma</string>
     <string name="iptv_settings_guides_all">Todos</string>

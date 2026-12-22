@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Профілі та синхронізація</string>
     <string name="sharing_subtitle">Виберіть, які профілі використовують кожне налаштування і які налаштування надсилаються на ваші інші пристрої.</string>
     <string name="sharing_copy_subtitle">Одноразово скопіюйте вибрані налаштування до інших профілів. Ви перевірите їх, перш ніж щось зміниться.</string>
     <string name="sharing_back">Назад</string>
     <string name="sharing_dismiss">Виберіть, щоб закрити</string>
     <string name="sharing_review_title">Перевірити копіювання</string>
-    <string name="sharing_copy_title">Копіювати налаштування</string>
     <string name="sharing_copy_row_summary">Одноразово скопіюйте вибрані налаштування до інших профілів.</string>
-    <string name="sharing_copy_main_only">Копіювати налаштування може лише головний профіль.</string>
     <string name="sharing_copy_direction">%1$s → %2$s</string>
     <string name="sharing_copy_review_note">Налаштування, які ви не вибрали, історія перегляду та нагадування залишаються без змін.</string>
     <string name="sharing_apply_copy">Застосувати копіювання</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Виберіть профілі</string>
     <string name="sharing_main_profile">Головний профіль</string>
     <string name="sharing_unknown_setting">Налаштування</string>
-    <string name="sharing_group_sync">Синхронізувати з вашими іншими пристроями</string>
     <string name="sharing_group_sync_off">Синхронізацію налаштувань вимкнено. Увімкніть її в налаштуваннях Live TV, щоб синхронізувати пристрої.</string>
     <string name="sharing_group_profiles">Профілі на цьому ТВ</string>
     <string name="sharing_group_settings">Усі налаштування</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Виберіть, що синхронізувати</string>
     <string name="sharing_choose_what_syncs_summary">Відкриває «Профілі та синхронізація», де також можна вибрати окремі налаштування.</string>
     <string name="sharing_choose_settings">Виберіть налаштування…</string>
-    <string name="sharing_choose_settings_summary">Копіюйте лише деякі налаштування в «Налаштування › Профілі та синхронізація».</string>
     <string name="sharing_err_main_profile_change">Відкрийте головний профіль, щоб змінювати інші профілі.</string>
     <string name="sharing_err_profile_removed">Цей профіль було видалено.</string>
     <string name="sharing_err_not_saved">Не вдалося зберегти налаштування.</string>

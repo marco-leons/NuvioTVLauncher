@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">প্রোফাইল ও সিঙ্ক</string>
     <string name="sharing_subtitle">কোন প্রোফাইল কোন সেটিংস ব্যবহার করবে এবং কোন সেটিংস আপনার অন্য ডিভাইসে যাবে তা বেছে নিন।</string>
     <string name="sharing_copy_subtitle">বেছে নেওয়া সেটিংস একবার অন্য প্রোফাইলে কপি করুন। কিছু বদলানোর আগে আপনি সেগুলো চেক করেন।</string>
     <string name="sharing_back">পিছনে</string>
     <string name="sharing_dismiss">বাতিল করতে বেছে নিন</string>
     <string name="sharing_review_title">কপি রিভিউ করুন</string>
-    <string name="sharing_copy_title">সেটিংস কপি করুন</string>
     <string name="sharing_copy_row_summary">বেছে নেওয়া সেটিংস একবার অন্য প্রোফাইলে কপি করুন।</string>
-    <string name="sharing_copy_main_only">শুধু প্রধান প্রোফাইলই সেটিংস কপি করতে পারে।</string>
     <string name="sharing_copy_direction">%1$s থেকে %2$s</string>
     <string name="sharing_copy_review_note">আপনি যেসব সেটিংস বেছে নেননি, দেখার হিস্ট্রি ও রিমাইন্ডার যেমন আছে তেমনই থাকবে।</string>
     <string name="sharing_apply_copy">কপি প্রয়োগ করুন</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">প্রোফাইল বেছে নিন</string>
     <string name="sharing_main_profile">প্রধান প্রোফাইল</string>
     <string name="sharing_unknown_setting">সেটিংস</string>
-    <string name="sharing_group_sync">আপনার অন্য ডিভাইসে সিঙ্ক করুন</string>
     <string name="sharing_group_sync_off">সেটআপ সিঙ্ক বন্ধ আছে। ডিভাইসের মধ্যে সিঙ্ক করতে Live TV সেটিংসে এটি চালু করুন।</string>
     <string name="sharing_group_profiles">এই টিভির প্রোফাইল</string>
     <string name="sharing_group_settings">সব সেটিংস</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">কী সিঙ্ক হবে বেছে নিন</string>
     <string name="sharing_choose_what_syncs_summary">প্রোফাইল ও সিঙ্ক খোলে, যেখানে আপনি আলাদা সেটিংসও বেছে নিতে পারেন।</string>
     <string name="sharing_choose_settings">সেটিংস বেছে নিন…</string>
-    <string name="sharing_choose_settings_summary">শুধু কিছু সেটিংস কপি করুন, সেটিংস › প্রোফাইল ও সিঙ্ক-এ।</string>
     <string name="sharing_err_main_profile_change">অন্য প্রোফাইল বদলাতে প্রধান প্রোফাইল খুলুন।</string>
     <string name="sharing_err_profile_removed">এই প্রোফাইল সরানো হয়েছে।</string>
     <string name="sharing_err_not_saved">সেটিংস সেভ করা যায়নি।</string>

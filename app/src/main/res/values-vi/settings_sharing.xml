@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Hồ sơ &amp; Đồng bộ</string>
     <string name="sharing_subtitle">Chọn hồ sơ nào dùng từng cài đặt và cài đặt nào được gửi sang các thiết bị khác của bạn.</string>
     <string name="sharing_copy_subtitle">Sao chép cài đặt đã chọn sang các hồ sơ khác một lần. Bạn kiểm tra trước khi có thay đổi.</string>
     <string name="sharing_back">Quay lại</string>
     <string name="sharing_dismiss">Chọn để đóng</string>
     <string name="sharing_review_title">Xem lại bản sao chép</string>
-    <string name="sharing_copy_title">Sao chép cài đặt</string>
     <string name="sharing_copy_row_summary">Sao chép cài đặt đã chọn sang các hồ sơ khác một lần.</string>
-    <string name="sharing_copy_main_only">Chỉ hồ sơ chính mới có thể sao chép cài đặt.</string>
     <string name="sharing_copy_direction">%1$s đến %2$s</string>
     <string name="sharing_copy_review_note">Các cài đặt bạn không chọn, lịch sử xem và lời nhắc vẫn giữ nguyên.</string>
     <string name="sharing_apply_copy">Áp dụng bản sao</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Chọn hồ sơ</string>
     <string name="sharing_main_profile">Hồ sơ chính</string>
     <string name="sharing_unknown_setting">Cài đặt</string>
-    <string name="sharing_group_sync">Đồng bộ sang các thiết bị khác của bạn</string>
     <string name="sharing_group_sync_off">Đồng bộ thiết lập đang tắt. Bật trong cài đặt Live TV để đồng bộ giữa các thiết bị.</string>
     <string name="sharing_group_profiles">Hồ sơ trên TV này</string>
     <string name="sharing_group_settings">Tất cả cài đặt</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Chọn nội dung đồng bộ</string>
     <string name="sharing_choose_what_syncs_summary">Mở Hồ sơ &amp; Đồng bộ, nơi bạn cũng có thể chọn từng cài đặt.</string>
     <string name="sharing_choose_settings">Chọn cài đặt…</string>
-    <string name="sharing_choose_settings_summary">Chỉ sao chép một số cài đặt, trong Cài đặt › Hồ sơ &amp; Đồng bộ.</string>
     <string name="sharing_err_main_profile_change">Mở hồ sơ chính để thay đổi các hồ sơ khác.</string>
     <string name="sharing_err_profile_removed">Hồ sơ này đã bị xóa.</string>
     <string name="sharing_err_not_saved">Không thể lưu cài đặt.</string>

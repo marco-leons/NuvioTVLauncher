@@ -159,7 +159,7 @@ internal fun CopyProfileSettingsDialog(
     errorMessage: String?,
     onDismiss: () -> Unit,
     onCopy: (sourceProfileId: Int, copyProviderCredentials: Boolean, copyLiveTv: Boolean, keepMatched: Boolean) -> Unit,
-    /** Opens Settings › Profiles & Sync to copy only some settings to this profile. */
+    /** Opens Settings › Account & Profiles to copy only some settings to this profile. */
     onChooseSettings: (() -> Unit)? = null
 ) {
     val sourceProfiles = remember(profiles, targetProfile.id) {
@@ -262,7 +262,7 @@ internal fun CopyProfileSettingsDialog(
                     selected = false
                 )
                 Text(
-                    text = stringResource(R.string.sharing_choose_settings_summary),
+                    text = stringResource(R.string.sharing_choose_settings_where),
                     color = NuvioTheme.colors.TextSecondary,
                     style = MaterialTheme.typography.bodySmall
                 )

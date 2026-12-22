@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiler og synkronisering</string>
     <string name="sharing_subtitle">Vælg, hvilke profiler der bruger hver indstilling, og hvilke indstillinger der sendes til dine andre enheder.</string>
     <string name="sharing_copy_subtitle">Kopier valgte indstillinger til andre profiler én gang. Du tjekker dem, før noget ændres.</string>
     <string name="sharing_back">Tilbage</string>
     <string name="sharing_dismiss">Vælg for at lukke</string>
     <string name="sharing_review_title">Gennemse kopi</string>
-    <string name="sharing_copy_title">Kopier indstillinger</string>
     <string name="sharing_copy_row_summary">Kopier valgte indstillinger til andre profiler én gang.</string>
-    <string name="sharing_copy_main_only">Kun hovedprofilen kan kopiere indstillinger.</string>
     <string name="sharing_copy_direction">%1$s til %2$s</string>
     <string name="sharing_copy_review_note">Indstillinger, du ikke valgte, sehistorik og påmindelser forbliver, som de er.</string>
     <string name="sharing_apply_copy">Anvend kopi</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Vælg profiler</string>
     <string name="sharing_main_profile">Hovedprofil</string>
     <string name="sharing_unknown_setting">Indstilling</string>
-    <string name="sharing_group_sync">Synkroniser til dine andre enheder</string>
     <string name="sharing_group_sync_off">Setup Sync er slået fra. Slå den til i Live TV-indstillingerne for at synkronisere mellem enheder.</string>
     <string name="sharing_group_profiles">Profiler på dette tv</string>
     <string name="sharing_group_settings">Alle indstillinger</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Vælg, hvad der synkroniseres</string>
     <string name="sharing_choose_what_syncs_summary">Åbner Profiler og synkronisering, hvor du også kan vælge enkelte indstillinger.</string>
     <string name="sharing_choose_settings">Vælg indstillinger…</string>
-    <string name="sharing_choose_settings_summary">Kopier kun nogle indstillinger, i Indstillinger › Profiler og synkronisering.</string>
     <string name="sharing_err_main_profile_change">Åbn hovedprofilen for at ændre andre profiler.</string>
     <string name="sharing_err_profile_removed">Denne profil blev fjernet.</string>
     <string name="sharing_err_not_saved">Indstillingerne kunne ikke gemmes.</string>

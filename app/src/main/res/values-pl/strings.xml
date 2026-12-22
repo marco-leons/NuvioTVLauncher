@@ -140,13 +140,11 @@
     <string name="about_supporters_contributors_subtitle">Podziękowania i autorzy projektu</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Układ</string>
     <string name="settings_integration">Integracje</string>
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Status konta i synchronizacji</string>
     <string name="account_stat_addons">dodatki</string>
     <string name="account_stat_plugins">wtyczki</string>
     <string name="account_stat_library">biblioteka</string>
@@ -1164,7 +1162,6 @@
     <string name="movie_status_rumored">Plotki</string>
     <string name="movie_status_in_production">W produkcji</string>
     <string name="movie_status_post_production">Postprodukcja</string>
-    <string name="account_sync_restart_note">Synchronizacja nie jest natychmiastowa na aktywnych urządzeniach. Uruchom ponownie to urządzenie po zalogowaniu lub aby pobrać zmiany wprowadzone gdzie indziej.</string>
     <string name="audio_mix_label">Wzmocnienie (PCM)</string>
     <string name="audio_mix_persist_on">Zachowaj między sesjami: WŁ</string>
     <string name="audio_mix_persist_off">Zachowaj między sesjami: WYŁ</string>

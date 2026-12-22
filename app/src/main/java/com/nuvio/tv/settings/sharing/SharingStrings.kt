@@ -2,7 +2,7 @@ package com.nuvio.tv.settings.sharing
 
 import com.nuvio.tv.R
 
-/** Translatable names for the Profiles & Sync page. Generated from SharingCatalog: keep in step when adding settings. */
+/** Translatable names for the Sync page and the copy steps. Generated from SharingCatalog: keep in step when adding settings. */
 internal object SharingStrings {
     fun label(field: SharingField): Int = labels[field.id] ?: R.string.sharing_unknown_setting
     fun section(section: String): Int = sections[section] ?: R.string.sharing_unknown_setting

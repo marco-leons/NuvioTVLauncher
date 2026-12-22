@@ -169,7 +169,7 @@ internal fun LiveTvSettingsContent(
     viewModel: LiveTvSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
     page: LiveTvPage,
-    /** Opens Settings › Profiles & Sync, where Setup Sync and backups live. */
+    /** Opens Settings › Sync, where Setup Sync and backups live. */
     onOpenSharing: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
@@ -263,7 +263,7 @@ internal fun LiveTvSettingsContent(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             // ------------------------------------------------------------ Sync & backups
-            // Setup Sync, Google Drive and backup files live in Settings › Profiles & Sync; this
+            // Setup Sync, Google Drive and backup files live in Settings › Sync; this
             // row takes you there.
             if (show(LiveTvPage.MAIN) && onOpenSharing != null) item(key = "sync_shortcut") {
                 val syncStatus = when {
@@ -273,7 +273,7 @@ internal fun LiveTvSettingsContent(
                 }
                 SettingsActionRow(
                     title = context.getString(R.string.live_sync_shortcut_title),
-                    subtitle = syncStatus + " · " + context.getString(R.string.live_sync_shortcut_opens),
+                    subtitle = syncStatus + " · " + context.getString(R.string.live_sync_shortcut_where),
                     onClick = onOpenSharing,
                     leadingIcon = Icons.Default.Backup,
                     modifier = if (firstRequester != null) Modifier.focusRequester(firstRequester) else Modifier

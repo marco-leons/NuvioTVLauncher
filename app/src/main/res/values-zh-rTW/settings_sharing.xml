@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">個人資料與同步</string>
     <string name="sharing_subtitle">選擇每個設定適用於哪些個人資料，以及哪些設定同步到你的其他裝置。</string>
     <string name="sharing_copy_subtitle">將選定的設定一次性複製到其他個人資料。任何更改前都會先讓你確認。</string>
     <string name="sharing_back">返回</string>
     <string name="sharing_dismiss">選擇以關閉</string>
     <string name="sharing_review_title">確認複製</string>
-    <string name="sharing_copy_title">複製設定</string>
     <string name="sharing_copy_row_summary">將選定的設定一次性複製到其他個人資料。</string>
-    <string name="sharing_copy_main_only">只有主個人資料可以複製設定。</string>
     <string name="sharing_copy_direction">%1$s 到 %2$s</string>
     <string name="sharing_copy_review_note">未選定的設定、觀看歷史和提醒保持不變。</string>
     <string name="sharing_apply_copy">套用複製</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">選擇個人資料</string>
     <string name="sharing_main_profile">主個人資料</string>
     <string name="sharing_unknown_setting">設定</string>
-    <string name="sharing_group_sync">同步到你的其他裝置</string>
     <string name="sharing_group_sync_off">設定同步已關閉。在 Live TV 設定中開啟後即可在裝置間同步。</string>
     <string name="sharing_group_profiles">此電視上的個人資料</string>
     <string name="sharing_group_settings">所有設定</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">選擇同步內容</string>
     <string name="sharing_choose_what_syncs_summary">開啟“個人資料與同步”，在那裡也可以選擇單個設定。</string>
     <string name="sharing_choose_settings">選擇設定…</string>
-    <string name="sharing_choose_settings_summary">在“設定 › 個人資料與同步”中只複製部分設定。</string>
     <string name="sharing_err_main_profile_change">開啟主個人資料以更改其他個人資料。</string>
     <string name="sharing_err_profile_removed">此個人資料已被移除。</string>
     <string name="sharing_err_not_saved">無法儲存設定。</string>

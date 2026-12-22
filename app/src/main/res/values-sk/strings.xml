@@ -386,7 +386,6 @@
 
     
     <string name="settings_experience">Skúsenosť</string>
-    <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozloženie</string>
     <string name="settings_integration">Integrácie</string>
@@ -485,7 +484,6 @@
     <string name="advanced_remember_last_profile">Zapamätať posledný profil</string>
     <string name="advanced_remember_last_profile_subtitle">Zapamätať posledný vybraný profil pri spustení</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Účet a stav synchronizácie</string>
     <string name="account_stat_addons">doplnky</string>
     <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knižnica</string>
@@ -1428,7 +1426,6 @@
     
     <string name="account_loading">Načítava sa…</string>
     <string name="account_sync_description">Synchronizujte knižnicu, postup sledovania, doplnky a pluginy medzi zariadeniami.</string>
-    <string name="account_sync_restart_note">Synchronizácia nie je v reálnom čase medzi aktívnymi zariadeniami. Reštartujte toto zariadenie po prihlásení alebo pre načítanie zmien vykonaných inde.</string>
     <string name="account_signin_qr_title">Prihlásiť sa pomocou QR</string>
     <string name="account_signin_qr_subtitle">Naskenujte QR kód a dokončite prihlásenie cez telefón</string>
     <string name="account_signed_in_label">Prihlásený</string>

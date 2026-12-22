@@ -459,7 +459,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Experiência</string>
-    <string name="settings_account">Conta</string>
     <string name="settings_profiles">Perfis</string>
     <string name="settings_layout">Disposição</string>
     <string name="settings_content_discovery">Conteúdo e descoberta</string>
@@ -616,7 +615,6 @@
     <string name="advanced_remember_last_profile_subtitle">Memorizar o último perfil selecionado no arranque</string>
     <string name="confirm_exit_toast">Prime Voltar novamente para sair</string>
     <string name="settings_debug">Depuração</string>
-    <string name="settings_account_section_subtitle">Estado da conta e da sincronização</string>
     <string name="account_stat_addons">extensões</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">biblioteca</string>
@@ -2082,7 +2080,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">A carregar\u2026</string>
     <string name="account_sync_description">Sincroniza a tua biblioteca, progresso de visualização, extensões e plugins entre dispositivos.</string>
-    <string name="account_sync_restart_note">A sincronização não ocorre em tempo real entre dispositivos ativos. Reinicia este dispositivo após iniciar sessão ou para aplicar alterações feitas noutro local.</string>
     <string name="account_signin_qr_title">Iniciar sessão com QR</string>
     <string name="account_signin_qr_subtitle">Lê um código QR e conclui o início de sessão com e-mail no teu telemóvel</string>
     <string name="account_signin_email_title">Iniciar sessão</string>

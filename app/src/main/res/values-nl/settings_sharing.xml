@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profielen &amp; synchronisatie</string>
     <string name="sharing_subtitle">Kies welke profielen elke instelling gebruiken en welke instellingen naar je andere apparaten gaan.</string>
     <string name="sharing_copy_subtitle">Kopieer gekozen instellingen één keer naar andere profielen. Je controleert ze voordat er iets verandert.</string>
     <string name="sharing_back">Terug</string>
     <string name="sharing_dismiss">Selecteer om te sluiten</string>
     <string name="sharing_review_title">Kopie controleren</string>
-    <string name="sharing_copy_title">Instellingen kopiëren</string>
     <string name="sharing_copy_row_summary">Kopieer gekozen instellingen één keer naar andere profielen.</string>
-    <string name="sharing_copy_main_only">Alleen het hoofdprofiel kan instellingen kopiëren.</string>
     <string name="sharing_copy_direction">%1$s naar %2$s</string>
     <string name="sharing_copy_review_note">Instellingen die je niet hebt gekozen, kijkgeschiedenis en herinneringen blijven zoals ze zijn.</string>
     <string name="sharing_apply_copy">Kopie toepassen</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Profielen kiezen</string>
     <string name="sharing_main_profile">Hoofdprofiel</string>
     <string name="sharing_unknown_setting">Instelling</string>
-    <string name="sharing_group_sync">Synchroniseren met je andere apparaten</string>
     <string name="sharing_group_sync_off">Setup Sync staat uit. Zet het aan in de Live TV-instellingen om tussen apparaten te synchroniseren.</string>
     <string name="sharing_group_profiles">Profielen op deze tv</string>
     <string name="sharing_group_settings">Alle instellingen</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Kiezen wat synchroniseert</string>
     <string name="sharing_choose_what_syncs_summary">Opent Profielen &amp; synchronisatie, waar je ook losse instellingen kunt kiezen.</string>
     <string name="sharing_choose_settings">Instellingen kiezen…</string>
-    <string name="sharing_choose_settings_summary">Kopieer alleen sommige instellingen, in Instellingen › Profielen &amp; synchronisatie.</string>
     <string name="sharing_err_main_profile_change">Open het hoofdprofiel om andere profielen te wijzigen.</string>
     <string name="sharing_err_profile_removed">Dit profiel is verwijderd.</string>
     <string name="sharing_err_not_saved">Instellingen konden niet worden opgeslagen.</string>

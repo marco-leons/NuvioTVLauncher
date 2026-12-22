@@ -470,7 +470,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Experiență</string>
-    <string name="settings_account">Cont</string>
     <string name="settings_profiles">Profiluri</string>
     <string name="settings_layout">Aranjament</string>
     <string name="settings_content_discovery">Conținut &amp; Descoperire</string>
@@ -647,7 +646,6 @@
     <string name="advanced_remember_last_profile_subtitle">Selectează automat ultimul profil folosit la pornire</string>
     <string name="confirm_exit_toast">Apasă din nou Înapoi pentru a ieși</string>
     <string name="settings_debug">Depanare</string>
-    <string name="settings_account_section_subtitle">Starea contului și a sincronizării</string>
     <string name="account_stat_addons">addon-uri</string>
     <string name="account_stat_plugins">plugin-uri</string>
     <string name="account_stat_library">bibliotecă</string>
@@ -2110,7 +2108,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Se încarcă\u2026</string>
     <string name="account_sync_description">Sincronizează Biblioteca, progresul de vizionare, addon-urile și plugin-urile între dispozitive.</string>
-    <string name="account_sync_restart_note">Sincronizarea nu este în timp real între dispozitivele active. Repornește acest dispozitiv după conectare sau pentru a prelua modificările făcute în altă parte.</string>
     <string name="account_signin_qr_title">Conectare cu QR</string>
     <string name="account_signin_qr_subtitle">Scanează un cod QR și finalizează conectarea cu e-mail pe telefon</string>
     <string name="account_signin_email_title">Conectare</string>

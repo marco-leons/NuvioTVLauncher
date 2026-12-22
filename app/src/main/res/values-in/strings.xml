@@ -374,7 +374,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Pengalaman</string>
-    <string name="settings_account">Akun</string>
     <string name="settings_profiles">Profil</string>
     <string name="settings_layout">Tata Letak</string>
     <string name="settings_integration">Integrasi</string>
@@ -473,7 +472,6 @@
     <string name="advanced_remember_last_profile">Ingat Profil Terakhir</string>
     <string name="advanced_remember_last_profile_subtitle">Ingat profil terakhir yang dipilih saat startup</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Status akun dan sinkronisasi</string>
     <string name="account_stat_addons">addon</string>
     <string name="account_stat_plugins">plugin</string>
     <string name="account_stat_library">pustaka</string>
@@ -1416,7 +1414,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Memuat\u2026</string>
     <string name="account_sync_description">Sinkronkan pustaka, progres tonton, addon, dan plugin di semua perangkat.</string>
-    <string name="account_sync_restart_note">Sinkronisasi tidak real-time di semua perangkat aktif. Restart perangkat ini setelah masuk atau untuk mengambil perubahan yang dibuat di tempat lain.</string>
     <string name="account_signin_qr_title">Masuk dengan QR</string>
     <string name="account_signin_qr_subtitle">Pindai kode QR dan selesaikan login email di ponsel Anda</string>
     <string name="account_signed_in_label">Sudah masuk</string>

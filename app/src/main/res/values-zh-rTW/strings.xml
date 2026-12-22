@@ -438,7 +438,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">使用體驗</string>
-    <string name="settings_account">帳戶</string>
     <string name="settings_profiles">個人資料</string>
     <string name="settings_layout">佈局</string>
     <string name="settings_content_discovery">內容與探索</string>
@@ -591,7 +590,6 @@
     <string name="advanced_remember_last_profile_subtitle">在啟動時記住上次選擇的個人資料</string>
     <string name="confirm_exit_toast">再按一次返回鍵退出</string>
     <string name="settings_debug">除錯</string>
-    <string name="settings_account_section_subtitle">帳戶與同步狀態</string>
     <string name="account_stat_addons">擴充套件</string>
     <string name="account_stat_plugins">外掛</string>
     <string name="account_stat_library">媒體庫</string>
@@ -1850,7 +1848,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">載入中…</string>
     <string name="account_sync_description">在裝置間同步您的媒體庫、觀看進度、擴充套件和外掛。</string>
-    <string name="account_sync_restart_note">同步並非跨作用中裝置即時進行。登入後或要套用在其他位置進行的變更時，請重新啟動此裝置。</string>
     <string name="account_signin_qr_title">使用 QR 碼登入</string>
     <string name="account_signin_qr_subtitle">掃描 QR 碼並在手機上完成電子郵件登入</string>
     <string name="account_signin_email_title">登入</string>

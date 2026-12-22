@@ -1,20 +1,22 @@
 package com.nuvio.tv.livetv.sync
 
 import android.content.SharedPreferences
+import com.nuvio.tv.settings.sharing.SharingPolicy
+import com.nuvio.tv.settings.sharing.SyncGroup
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** The parts of the Live TV setup that Setup Sync can leave out on one device. */
-enum class SyncPart(val label: String, val description: String, val defaultOn: Boolean) {
-    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Stored encrypted.", true),
-    VPN("VPN profiles and protection", "VPN configurations, selected profile and automatic protection scope.", true),
-    FAVORITES("Favorites and groups", "Favorite channels, hidden channels and group order.", true),
-    HOME_ROWS("Home rows", "Live TV, Sports and On Demand rows you added to Home. Shared with your phone too.", true),
-    SPORTS("Sports", "Followed teams and leagues, and your league list.", true),
-    CALENDAR("Calendar", "Followed and hidden shows.", true),
-    BEHAVIOR("Behavior and options", "Playback and seek preview settings, guide refresh, recording, sorting, search and Calendar. Compatible options are shared with your phone.", true),
-    LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true),
-    LAUNCHER("Launcher, nuTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube's and Music's settings. Sign-ins stay on each TV.", true)
+/** The parts of the Live TV setup. The switches people see are the topics in [SyncGroup]; a part follows its topic. */
+enum class SyncPart {
+    LOGINS,
+    VPN,
+    FAVORITES,
+    HOME_ROWS,
+    SPORTS,
+    CALENDAR,
+    BEHAVIOR,
+    LOOK,
+    LAUNCHER
 }
 
 /**
@@ -42,27 +44,33 @@ internal class SyncParts(private val store: SharedPreferences) {
         // Home rows became their own part (they were in Look and layout). A TV that kept its look to
         // itself kept its rows to itself too: the first time, its rows are combined with the saved ones.
         if (!store.getBoolean(HOME_ROWS_SEEN, false)) {
-            val lookWasOff = !store.getBoolean(KEY + SyncPart.LOOK.name, SyncPart.LOOK.defaultOn)
+            val lookWasOff = !store.getBoolean(KEY + SyncPart.LOOK.name, true)
             store.edit().putBoolean(HOME_ROWS_SEEN, true).also {
                 if (lookWasOff) it.putBoolean(FRESH + SyncPart.HOME_ROWS.name, true)
             }.apply()
         }
     }
 
-    fun isOn(part: SyncPart): Boolean = store.getBoolean(KEY + part.name, part.defaultOn)
+    /** The topic's switch on Settings › Sync, or the part's own choice from before the topics. */
+    fun isOn(part: SyncPart): Boolean =
+        SharingPolicy.current.groups[SyncGroup.of(part).name] ?: store.getBoolean(KEY + part.name, true)
+
+    /** Whether a topic shows as on. One that was never switched is on when any of it syncs. */
+    fun isOn(group: SyncGroup): Boolean = SharingPolicy.current.groups[group.name] ?: run {
+        val own = SyncPart.values().filter { SyncGroup.of(it) == group }
+        own.isEmpty() || group.followsAccount || own.any { isOn(it) }
+    }
 
     fun isOff(part: SyncPart): Boolean = !isOn(part)
 
-    fun enabled(): Set<SyncPart> = SyncPart.values().filter { isOn(it) }.toSet()
-
     /**
-     * Turns a part on or off on this device. A part just turned on takes the saved copy's values
+     * Turns a topic on or off on this device. A topic just turned on takes the saved copy's values
      * for what the copy has (see [freshen]), so this device doesn't overwrite what other devices
      * changed meanwhile.
      */
-    fun set(part: SyncPart, on: Boolean) {
-        if (isOn(part) == on) return
-        store.edit().putBoolean(KEY + part.name, on).putBoolean(FRESH + part.name, on).apply()
+    fun set(group: SyncGroup, on: Boolean) {
+        store.edit().putBoolean(FRESH_GROUP + group.name, on && !isOn(group)).apply()
+        SharingPolicy.saveNow(SharingPolicy.current.withGroup(group, on))
     }
 
     private fun keyIsOn(key: String): Boolean =
@@ -81,13 +89,14 @@ internal class SyncParts(private val store: SharedPreferences) {
      */
     private fun freshenLegacy(local: JSONObject, remote: JSONObject): JSONObject {
         val fresh = SyncPart.values().filter { isOn(it) && store.getBoolean(FRESH + it.name, false) }
-        if (fresh.isEmpty() && local.keys().asSequence().none(DeviceSettingsBackup::isRecordingOptimization)) return local
+        val freshGroups = SyncGroup.entries.filter { store.getBoolean(FRESH_GROUP + it.name, false) }
+        if (fresh.isEmpty() && freshGroups.isEmpty() && local.keys().asSequence().none(DeviceSettingsBackup::isRecordingOptimization)) return local
         val out = JSONObject()
         local.keys().forEach { k ->
             if (DeviceSettingsBackup.isRecordingOptimization(k)) return@forEach
             val base = k.replace(PROFILE_SUFFIX, "")
             val takeSaved = base != "playlists" && base != "epg_sources" &&
-                partOf(k)?.let { it in fresh } == true && remote.has(k)
+                (partOf(k)?.let { it in fresh } == true || freshGroups.isNotEmpty() && SyncGroup.ofKey(k) in freshGroups) && remote.has(k)
             out.put(k, when {
                 !takeSaved -> local.get(k)
                 // Home rows: the saved rows, plus this device's own rows the saved copy doesn't have.
@@ -102,6 +111,7 @@ internal class SyncParts(private val store: SharedPreferences) {
     fun clearFresh() {
         val edit = store.edit()
         SyncPart.values().forEach { if (store.getBoolean(FRESH + it.name, false)) edit.putBoolean(FRESH + it.name, false) }
+        SyncGroup.entries.forEach { edit.remove(FRESH_GROUP + it.name) }
         edit.apply()
     }
 
@@ -126,6 +136,7 @@ internal class SyncParts(private val store: SharedPreferences) {
     companion object {
         private const val KEY = "sync_part_"
         private const val FRESH = "sync_part_fresh_"
+        private const val FRESH_GROUP = "sync_group_fresh_"
         private const val BEHAVIOR_SEEN = "sync_part_behavior_seen"
         private const val HOME_ROWS_SEEN = "sync_part_home_rows_seen"
         private val PROFILE_SUFFIX = Regex("""_p\d+$""")

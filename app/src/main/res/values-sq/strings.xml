@@ -374,7 +374,6 @@
     <string name="licenses_attributions_libmpv_body">Përdoret si motor riprodhimi në Android. Mbështjellësi libmpv-android licencohet sipas licencës MIT; mpv/libmpv dhe komponentët native të përfshirë ruajnë kushtet e licencave të tyre burimore.</string>
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Përvoja</string>
-    <string name="settings_account">Llogaria</string>
     <string name="settings_profiles">Profilet</string>
     <string name="settings_layout">Paraqitja</string>
     <string name="settings_content_discovery">Përmbajtja dhe zbulimi</string>
@@ -521,7 +520,6 @@
     <string name="advanced_remember_last_profile">Mbaj mend profilin e fundit</string>
     <string name="advanced_remember_last_profile_subtitle">Mbaj mend profilin e fundit të zgjedhur gjatë nisjes</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Llogaria dhe statusi i sinkronizimit</string>
     <string name="account_stat_addons">shtesa</string>
     <string name="account_stat_plugins">shtojca</string>
     <string name="account_stat_library">biblioteka</string>
@@ -1602,7 +1600,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Duke ngarkuar\u2026</string>
     <string name="account_sync_description">Sinkronizo bibliotekën, progresin e shikimit, shtesat dhe shtojcat në të gjitha pajisjet.</string>
-    <string name="account_sync_restart_note">Sinkronizimi nuk është në kohë reale ndërmjet pajisjeve aktive. Rinis këtë pajisje pas hyrjes ose për të marrë ndryshimet e bëra diku tjetër.</string>
     <string name="account_signin_qr_title">Hyr me QR</string>
     <string name="account_signin_qr_subtitle">Skano një kod QR dhe përfundo hyrjen me email në telefon</string>
     <string name="account_signin_email_title">Hyr</string>

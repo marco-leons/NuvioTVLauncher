@@ -478,7 +478,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">חווית שימוש</string>
-    <string name="settings_account">חשבון</string>
     <string name="settings_profiles">פרופילים</string>
     <string name="settings_layout">תצוגה</string>
     <string name="settings_content_discovery">תוכן וגילוי</string>
@@ -656,7 +655,6 @@
     <string name="advanced_remember_last_profile_subtitle">זכירת הפרופיל האחרון שנבחר</string>
     <string name="confirm_exit_toast">יש ללחוץ שוב על חזרה כדי לצאת</string>
     <string name="settings_debug">ניפוי שגיאות</string>
-    <string name="settings_account_section_subtitle">חשבון וסטטוס סנכרון</string>
     <string name="account_stat_addons">תוספים</string>
     <string name="account_stat_plugins">פלאגינים</string>
     <string name="account_stat_library">נשמרו בספרייה</string>
@@ -2154,7 +2152,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">טוען…</string>
     <string name="account_sync_description">סנכרון הספרייה, התקדמות הצפייה, התוספים והפלאגינים שלך בין מכשירים.</string>
-    <string name="account_sync_restart_note">הסנכרון אינו בזמן אמת בין מכשירים פעילים. יש להפעיל מחדש את המכשיר הזה לאחר הכניסה כדי לקבל שינויים שנעשו במקום אחר.</string>
     <string name="account_signin_qr_title">התחברות עם קוד QR</string>
     <string name="account_signin_qr_subtitle">יש לסרוק קוד QR ולהשלים כניסה באמצעות אימייל וסיסמה בטלפון</string>
     <string name="account_signin_email_title">התחברות</string>

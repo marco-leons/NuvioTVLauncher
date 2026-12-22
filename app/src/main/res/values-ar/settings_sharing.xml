@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">الملفات الشخصية والمزامنة</string>
     <string name="sharing_subtitle">اختر الملفات الشخصية التي تستخدم كل إعداد، والإعدادات التي تنتقل إلى أجهزتك الأخرى.</string>
     <string name="sharing_copy_subtitle">انسخ الإعدادات المختارة إلى ملفات شخصية أخرى مرة واحدة. تراجعها قبل أن يتغيّر أي شيء.</string>
     <string name="sharing_back">رجوع</string>
     <string name="sharing_dismiss">اختر للإغلاق</string>
     <string name="sharing_review_title">مراجعة النسخ</string>
-    <string name="sharing_copy_title">نسخ الإعدادات</string>
     <string name="sharing_copy_row_summary">انسخ الإعدادات المختارة إلى ملفات شخصية أخرى مرة واحدة.</string>
-    <string name="sharing_copy_main_only">الملف الشخصي الرئيسي فقط يمكنه نسخ الإعدادات.</string>
     <string name="sharing_copy_direction">%1$s إلى %2$s</string>
     <string name="sharing_copy_review_note">الإعدادات التي لم تخترها وسجل المشاهدة والتذكيرات تبقى كما هي.</string>
     <string name="sharing_apply_copy">تطبيق النسخ</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">اختيار الملفات الشخصية</string>
     <string name="sharing_main_profile">الملف الشخصي الرئيسي</string>
     <string name="sharing_unknown_setting">الإعداد</string>
-    <string name="sharing_group_sync">المزامنة مع أجهزتك الأخرى</string>
     <string name="sharing_group_sync_off">مزامنة الإعداد متوقفة. شغّلها في إعدادات Live TV للمزامنة بين الأجهزة.</string>
     <string name="sharing_group_profiles">الملفات الشخصية على هذا التلفاز</string>
     <string name="sharing_group_settings">كل الإعدادات</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">اختيار ما يُزامَن</string>
     <string name="sharing_choose_what_syncs_summary">يفتح «الملفات الشخصية والمزامنة»، حيث يمكنك أيضًا اختيار إعدادات مفردة.</string>
     <string name="sharing_choose_settings">اختيار الإعدادات…</string>
-    <string name="sharing_choose_settings_summary">انسخ بعض الإعدادات فقط، في الإعدادات › الملفات الشخصية والمزامنة.</string>
     <string name="sharing_err_main_profile_change">افتح الملف الشخصي الرئيسي لتغيير الملفات الأخرى.</string>
     <string name="sharing_err_profile_removed">أُزيل هذا الملف الشخصي.</string>
     <string name="sharing_err_not_saved">تعذّر حفظ الإعدادات.</string>

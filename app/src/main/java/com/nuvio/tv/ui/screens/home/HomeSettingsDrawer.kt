@@ -66,6 +66,7 @@ fun HomeSettingsDrawer(
     onOpenNuvioSettings: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenLibrary: () -> Unit = {},
+    onOpenWatchParty: () -> Unit = {},
     /** Open straight on the apps list (a remote button mapped to "Open Apps"). */
     startInApps: Boolean = false,
     appsViewModel: InstalledAppsViewModel = hiltViewModel()
@@ -127,6 +128,7 @@ fun HomeSettingsDrawer(
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
+                        onOpenWatchParty = onOpenWatchParty,
                         onDismiss = onDismiss
                     )
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

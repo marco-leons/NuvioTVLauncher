@@ -133,4 +133,29 @@ class SettingsSharingTest {
   assertEquals(listOf(2),r.privateSyncOverrides(portable,setOf(1,2,3)))
   assertTrue(r.withScope(portable,2,SharingScope.THIS_PROFILE).privateSyncOverrides(portable,setOf(1,2,3)).isEmpty())
  }
+
+ private val grouped get()=SharingCatalog.fields.first {it.syncGroup==SyncGroup.PLAYBACK && it.defaultSync && it.canCopy}
+ @Test fun everyTopicButTheLauncherHasSettingsAndEachSettingHasOne() {
+  for(g in SyncGroup.entries-SyncGroup.LAUNCHER) assertTrue(g.fields.isNotEmpty(),g.name)
+  assertEquals(SharingCatalog.fields.size,SyncGroup.entries.sumOf {it.fields.size})
+ }
+ @Test fun topicSwitchCoversItsSettingsButNotDeviceDependentOnes() {
+  val off=SharingRules().withGroup(SyncGroup.PLAYBACK,false);assertFalse(off.canSync(grouped,1));assertFalse(off.canSync(grouped,2))
+  val on=SharingRules().withGroup(SyncGroup.PLAYBACK,true)
+  for(f in SyncGroup.PLAYBACK.fields) assertEquals(f.defaultSync,on.canSync(f,1),f.id)
+ }
+ @Test fun aSingleChoiceWinsUntilItsTopicIsSwitched() {
+  val r=SharingRules().withGroup(SyncGroup.PLAYBACK,false).withSync(grouped,2,true)
+  assertTrue(r.canSync(grouped,2));assertEquals(1,r.exceptions(SyncGroup.PLAYBACK,2,false))
+  val again=r.withGroup(SyncGroup.PLAYBACK,false);assertFalse(again.canSync(grouped,2));assertEquals(0,again.exceptions(SyncGroup.PLAYBACK,2,false))
+ }
+ @Test fun aTopicLeavesOtherTopicsAlone() {
+  val other=SharingCatalog.fields.first {it.syncGroup==SyncGroup.LOOK && it.defaultSync}
+  val r=SharingRules().withSync(other,1,false).withGroup(SyncGroup.PLAYBACK,false)
+  assertEquals(false,r.syncChoice(other,1))
+ }
+ @Test fun topicChoicesSurviveSaving() {
+  val r=SharingRules().withGroup(SyncGroup.VPN,false).withGroup(SyncGroup.LOOK,true)
+  assertEquals(r.groups,SharingRules.decode(r.encode()).groups)
+ }
 }

@@ -379,7 +379,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Zkušenost</string>
-    <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozvržení</string>
     <string name="settings_content_discovery">Obsah a objevování</string>
@@ -500,7 +499,6 @@
     <string name="advanced_remember_last_profile">Pamatovat si poslední profil</string>
     <string name="advanced_remember_last_profile_subtitle">Pamatovat si poslední vybraný profil při spuštění</string>
     <string name="settings_debug">Ladění</string>
-    <string name="settings_account_section_subtitle">Stav účtu a synchronizace</string>
     <string name="account_stat_addons">doplňky</string>
     <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knihovna</string>
@@ -1564,7 +1562,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Načítání…</string>
     <string name="account_sync_description">Synchronizujte svou knihovnu, postup sledování, doplňky a pluginy napříč zařízeními.</string>
-    <string name="account_sync_restart_note">Synchronizace není v reálném čase napříč aktivními zařízeními. Po přihlášení restartujte toto zařízení nebo pro načtení změn provedených jinde.</string>
     <string name="account_signin_qr_title">Přihlásit se pomocí QR</string>
     <string name="account_signin_qr_subtitle">Naskenujte QR kód a dokončete přihlášení e-mailem na telefonu</string>
     <string name="account_signin_email_title">Přihlásit se</string>

@@ -173,13 +173,11 @@
     <string name="about_supporters_contributors_subtitle">Paremkite projektą ir peržiūrėkite bendruomenės narius</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_account">Paskyra</string>
     <string name="settings_profiles">Profiliai</string>
     <string name="settings_layout">Išdėstymas</string>
     <string name="settings_integration">Integracijos</string>
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
-    <string name="settings_account_section_subtitle">Paskyros ir sinchronizavimo būsena</string>
     <string name="account_stat_addons">priedai</string>
     <string name="account_stat_plugins">įskiepiai</string>
     <string name="account_stat_library">biblioteka</string>
@@ -712,7 +710,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Įkeliama…</string>
     <string name="account_sync_description">Sinchronizuokite biblioteką, žiūrėjimo pažangą, priedus ir įskiepius tarp įrenginių.</string>
-    <string name="account_sync_restart_note">Aktyvūs įrenginiai nesinchronizuojami realiuoju laiku. Prisijungę arba norėdami gauti kitur atliktus pakeitimus, paleiskite šį įrenginį iš naujo.</string>
     <string name="account_signin_qr_title">Prisijungti naudojant QR kodą</string>
     <string name="account_signin_qr_subtitle">Nuskenuokite QR kodą ir prisijunkite el. paštu telefone</string>
     <string name="account_signed_in_label">Prisijungta</string>

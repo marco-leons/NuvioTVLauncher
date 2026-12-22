@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Perfiles y sincronización</string>
     <string name="sharing_subtitle">Elige qué perfiles usan cada ajuste y qué ajustes van a tus otros dispositivos.</string>
     <string name="sharing_copy_subtitle">Copia los ajustes elegidos a otros perfiles una vez. Los revisas antes de que cambie nada.</string>
     <string name="sharing_back">Atrás</string>
     <string name="sharing_dismiss">Selecciona para cerrar</string>
     <string name="sharing_review_title">Revisar copia</string>
-    <string name="sharing_copy_title">Copiar ajustes</string>
     <string name="sharing_copy_row_summary">Copia los ajustes elegidos a otros perfiles una vez.</string>
-    <string name="sharing_copy_main_only">Solo el perfil principal puede copiar ajustes.</string>
     <string name="sharing_copy_direction">%1$s a %2$s</string>
     <string name="sharing_copy_review_note">Los ajustes que no elegiste, el historial y los recordatorios se quedan como están.</string>
     <string name="sharing_apply_copy">Aplicar copia</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Elegir perfiles</string>
     <string name="sharing_main_profile">Perfil principal</string>
     <string name="sharing_unknown_setting">Ajuste</string>
-    <string name="sharing_group_sync">Sincronizar con tus otros dispositivos</string>
     <string name="sharing_group_sync_off">La sincronización de configuración está desactivada. Actívala en los ajustes de Live TV para sincronizar entre dispositivos.</string>
     <string name="sharing_group_profiles">Perfiles en este televisor</string>
     <string name="sharing_group_settings">Todos los ajustes</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Elegir qué se sincroniza</string>
     <string name="sharing_choose_what_syncs_summary">Abre Perfiles y sincronización, donde también puedes elegir ajustes sueltos.</string>
     <string name="sharing_choose_settings">Elegir ajustes…</string>
-    <string name="sharing_choose_settings_summary">Copia solo algunos ajustes, en Ajustes › Perfiles y sincronización.</string>
     <string name="sharing_err_main_profile_change">Abre el perfil principal para cambiar otros perfiles.</string>
     <string name="sharing_err_profile_removed">Este perfil se eliminó.</string>
     <string name="sharing_err_not_saved">No se pudieron guardar los ajustes.</string>

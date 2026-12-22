@@ -414,7 +414,6 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Android প্লেব্যাক ইঞ্জিন হিসেবে ব্যবহৃত হয়। libmpv-android র‍্যাপারটি MIT লাইসেন্সের অধীনে লাইসেন্সকৃত; mpv/libmpv এবং এর সাথে থাকা নেটিভ কম্পোনেন্টগুলো তাদের আপস্ট্রিম লাইসেন্সের শর্তাবলী বজায় রাখে।</string>
     <string name="settings_experience">এক্সপেরিয়েন্স</string>
-    <string name="settings_account">অ্যাকাউন্ট</string>
     <string name="settings_profiles">প্রোফাইল</string>
     <string name="settings_layout">লেআউট</string>
     <string name="settings_content_discovery">কন্টেন্ট ও ডিসকভারি</string>
@@ -568,7 +567,6 @@
     <string name="advanced_remember_last_profile_subtitle">স্টার্টআপে সর্বশেষ নির্বাচিত প্রোফাইল মনে রাখবেন</string>
     <string name="confirm_exit_toast">বেরিয়ে যেতে আবার ব্যাক চাপুন</string>
     <string name="settings_debug">ডিবাগ</string>
-    <string name="settings_account_section_subtitle">অ্যাকাউন্ট এবং সিঙ্ক স্থিতি</string>
     <string name="account_stat_addons">অ্যাডন</string>
     <string name="account_stat_plugins">প্লাগিন</string>
     <string name="account_stat_library">লাইব্রেরি</string>
@@ -1841,7 +1839,6 @@
     <string name="cloud_library_error_disabled">ক্লাউড লাইব্রেরি নিষ্ক্রিয় করা হয়েছে।</string>
     <string name="account_loading">লোড হচ্ছে\u2026</string>
     <string name="account_sync_description">ডিভাইস জুড়ে আপনার লাইব্রেরি, ওয়াচ প্রগ্রেস, অ্যাডন এবং প্লাগিন সিঙ্ক করুন।</string>
-    <string name="account_sync_restart_note">অ্যাক্টিভ ডিভাইস জুড়ে সিঙ্ক রিয়েল-টাইম নয়। সাইন ইন করার পরে বা অন্য কোথাও করা পরিবর্তনগুলো পেতে এই ডিভাইসটি রিস্টার্ট করুন।</string>
     <string name="account_signin_qr_title">QR-এর মাধ্যমে সাইন ইন করুন</string>
     <string name="account_signin_qr_subtitle">একটি QR কোড স্ক্যান করুন এবং আপনার ফোনে ইমেইল লগইন সম্পূর্ণ করুন</string>
     <string name="account_signin_email_title">সাইন ইন</string>

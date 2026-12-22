@@ -37,6 +37,7 @@ import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
+import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -55,6 +56,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
@@ -63,6 +65,7 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
@@ -83,9 +86,12 @@ internal fun HomeQuickSettingsPanel(
     onOpenApps: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     onOpenLibrary: () -> Unit,
+    onOpenWatchParty: () -> Unit,
     onDismiss: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    partyViewModel: PartyViewModel = hiltViewModel()
 ) {
+    val watchPartyAvailable by partyViewModel.party.available.collectAsState()
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
     // Some TVs answer a page they don't have with Android's "Can't find an app" box (Shield), or with the main
@@ -209,6 +215,9 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {
                 onDismiss(); onOpenLibrary()
             },
+            if (watchPartyAvailable) QuickTile(Icons.Rounded.Groups, stringResource(R.string.party_title), null) {
+                onDismiss(); onOpenWatchParty()
+            } else null,
             // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
             QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null, art = true) {
                 val saver = ambient

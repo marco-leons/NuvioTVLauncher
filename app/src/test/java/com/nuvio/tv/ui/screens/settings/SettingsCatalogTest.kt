@@ -99,6 +99,7 @@ class SettingsCatalogTest {
 
         assertEquals(
             listOf(
+                SettingsCategory.ACCOUNT,
                 SettingsCategory.APPEARANCE,
                 SettingsCategory.CONTENT_DISCOVERY,
                 SettingsCategory.LIVE_TV,
@@ -122,16 +123,18 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `watch party shows for every profile only while available`() {
+    fun `watch party shows in the phone view only, for every profile, while available`() {
         listOf(true, false).forEach { primary ->
-            val available = visibleSettingsCategories(primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true)
-            val unavailable = visibleSettingsCategories(primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = false)
-            assertTrue(SettingsCategory.WATCH_PARTY in available)
-            assertFalse(SettingsCategory.WATCH_PARTY in unavailable)
+            fun shown(available: Boolean, mobile: Boolean) = SettingsCategory.WATCH_PARTY in visibleSettingsCategories(
+                primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = available, isMobileView = mobile
+            )
+            assertTrue(shown(available = true, mobile = true))
+            assertFalse(shown(available = false, mobile = true))
+            assertFalse(shown(available = true, mobile = false))
         }
         assertEquals(
             listOf(SettingsCategory.SEARCH, SettingsCategory.ACCOUNT, SettingsCategory.SHARING, SettingsCategory.WATCH_PARTY),
-            visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true).take(4)
+            visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true, isMobileView = true).take(4)
         )
     }
 
@@ -139,8 +142,12 @@ class SettingsCatalogTest {
         listOf(true, false).flatMap { primary ->
             listOf(true, false).flatMap { essential ->
                 listOf(true, false).flatMap { debug ->
-                    listOf(true, false).map { watchParty ->
-                        visibleSettingsCategories(primary, essential, debug, watchParty)
+                    listOf(true, false).flatMap { watchParty ->
+                        listOf(true, false).map { mobile ->
+                            visibleSettingsCategories(
+                                primary, essential, debug, isWatchPartyAvailable = watchParty, isMobileView = mobile
+                            )
+                        }
                     }
                 }
             }

@@ -456,7 +456,6 @@
 
 <!-- SettingsScreen categories -->
     <string name="settings_experience">Изживяване</string>
-    <string name="settings_account">Акаънт</string>
     <string name="settings_profiles">Профили</string>
     <string name="settings_layout">Оформление</string>
     <string name="settings_content_discovery">Съдържание и откриване</string>
@@ -611,7 +610,6 @@
     <string name="advanced_remember_last_profile_subtitle">Запомняне на последния избран профил при стартиране</string>
     <string name="confirm_exit_toast">Натиснете отново бутона за изход</string>
     <string name="settings_debug">Отстраняване на грешки</string>
-    <string name="settings_account_section_subtitle">Състояние на акаунта и синхронизацията</string>
     <string name="account_stat_addons">добавки</string>
     <string name="account_stat_plugins">плъгини</string>
     <string name="account_stat_library">библиотека</string>
@@ -1972,7 +1970,6 @@
 <!-- AccountSettingsContent --> 
     <string name="account_loading">Зареждане\u2026</string>
     <string name="account_sync_description">Синхронизирайте библиотеката си, гледайте напредъка, добавките и плъгините на различни устройства.</string>
-    <string name="account_sync_restart_note">Синхронизирането не е в реално време между активните устройства. Рестартирайте това устройство след влизане или за да се включат промените, направени другаде.</string>
     <string name="account_signin_qr_title">Вход с QR код</string>
     <string name="account_signin_qr_subtitle">Сканирайте QR код и завършете вход в имейл акаунта си на телефона си</string>
     <string name="account_signin_email_title">Вход</string>

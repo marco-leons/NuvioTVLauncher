@@ -433,7 +433,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">مستوى الإعدادات</string>
-    <string name="settings_account">الحساب</string>
     <string name="settings_profiles">الملفات الشخصية</string>
     <string name="settings_layout">التخطيط</string>
     <string name="settings_integration">الخدمات المرتبطة</string>
@@ -540,7 +539,6 @@
     <string name="advanced_remember_last_profile_subtitle">تذكر آخر ملف شخصي تم اختياره عند بدء التشغيل</string>
     <string name="confirm_exit_toast">اضغط زر الرجوع مرة أخرى للخروج</string>
     <string name="settings_debug">تصحيح الأخطاء</string>
-    <string name="settings_account_section_subtitle">الحساب وحالة المزامنة</string>
     <string name="account_stat_addons">إضافات</string>
     <string name="account_stat_plugins">ملحقات</string>
     <string name="account_stat_library">مكتبة</string>
@@ -1943,7 +1941,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">جارٍ التحميل…</string>
     <string name="account_sync_description">مزامنة مكتبتك وتقدم المشاهدة والإضافات والملحقات عبر أجهزتك.</string>
-    <string name="account_sync_restart_note">المزامنة ليست فورية بين الأجهزة النشطة. أعد تشغيل هذا الجهاز بعد تسجيل الدخول أو للحصول على التغييرات التي أُجريت على جهاز آخر.</string>
     <string name="account_signin_qr_title">الدخول برمز QR</string>
     <string name="account_signin_qr_subtitle">امسح رمز QR وأكمل تسجيل الدخول ببريدك من هاتفك</string>
     <string name="account_signed_in_label">تم تسجيل الدخول</string>

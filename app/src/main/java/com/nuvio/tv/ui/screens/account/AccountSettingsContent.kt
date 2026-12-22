@@ -19,17 +19,19 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Logout
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material.icons.filled.ContentCopy
+import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.VpnKey
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -60,49 +62,47 @@ import com.nuvio.tv.domain.model.AuthState
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.screens.settings.rememberSettingsSearchListState
+import com.nuvio.tv.ui.screens.settings.settingsSearchTarget
 import kotlinx.coroutines.launch
 import com.nuvio.tv.core.util.firstGraphemeOrNull
 
+/** Settings › Account & Profiles: the account first, then the server, watch stats and the profiles. */
 @Composable
 fun AccountSettingsContent(
     uiState: AccountUiState,
     viewModel: AccountViewModel,
+    onManageProfiles: () -> Unit,
+    onCopyProfiles: () -> Unit,
+    copyFocusRequester: FocusRequester,
     onNavigateToAuthQrSignIn: () -> Unit = {},
     initialFocusRequester: FocusRequester? = null
 ) {
     val statsFocus = remember { FocusRequester() }
     val scope = rememberCoroutineScope()
     var showWatchStats by remember { mutableStateOf(false) }
+    var showSignOutConfirmation by remember { mutableStateOf(false) }
     if (showWatchStats) {
         WatchStatsDialog(onDismiss = {
             showWatchStats = false
             scope.launch { statsFocus.requestFocusAfterFrames() }
         })
     }
-    if (uiState.authState is AuthState.FullAccount) {
-        SignedInAccountSettingsContent(
-            uiState = uiState,
-            viewModel = viewModel,
-            initialFocusRequester = initialFocusRequester,
-            watchStatsEntry = { WatchStatsEntry(statsFocus) { showWatchStats = true } },
-        )
-        return
-    }
+    val first = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
 
     LazyColumn(
+        state = rememberSettingsSearchListState(),
         modifier = Modifier.fillMaxSize(),
         contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         when (val authState = uiState.authState) {
-            is AuthState.Loading -> {
-                item(key = "account_loading") {
-                    Text(
-                        text = stringResource(R.string.account_loading),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = NuvioTheme.colors.TextSecondary
-                    )
-                }
+            is AuthState.Loading -> item(key = "account_loading") {
+                Text(
+                    text = stringResource(R.string.account_loading),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = NuvioTheme.colors.TextSecondary
+                )
             }
 
             is AuthState.SignedOut -> {
@@ -112,9 +112,6 @@ fun AccountSettingsContent(
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
                     )
-                }
-                item(key = "account_sync_note_signed_out") {
-                    AccountInlineNote(text = stringResource(R.string.account_sync_restart_note))
                 }
                 item(key = "account_sign_in_qr") {
                     SettingsActionButton(
@@ -126,71 +123,44 @@ fun AccountSettingsContent(
                             if (viewModel.usesEmailPasswordLogin) R.string.account_signin_email_subtitle else R.string.account_signin_qr_subtitle
                         ),
                         onClick = onNavigateToAuthQrSignIn,
-                        modifier = if (initialFocusRequester != null) {
-                            Modifier.focusRequester(initialFocusRequester)
-                        } else {
-                            Modifier
-                        }
+                        modifier = first
                     )
                 }
-                item(key = "account_watch_stats") { WatchStatsEntry(statsFocus) { showWatchStats = true } }
-                item(key = "account_server") { AccountServerEntry() }
             }
 
-            is AuthState.FullAccount -> Unit
-
-        }
-    }
-}
-
-@Composable
-private fun SignedInAccountSettingsContent(
-    uiState: AccountUiState,
-    viewModel: AccountViewModel,
-    initialFocusRequester: FocusRequester?,
-    watchStatsEntry: @Composable () -> Unit,
-) {
-    val listState = rememberLazyListState()
-    var showSignOutConfirmation by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier
-                .fillMaxWidth()
-                .weight(1f),
-            contentPadding = PaddingValues(bottom = NuvioTheme.spacing.xs),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            val authState = uiState.authState as AuthState.FullAccount
-            item(key = "account_status") {
-                StatusCard(label = stringResource(R.string.account_signed_in_label), value = authState.email)
-            }
-            item(key = "account_sync_note_signed_in") {
-                AccountInlineNote(text = stringResource(R.string.account_sync_restart_note))
-            }
-            item(key = "account_watch_stats") { watchStatsEntry() }
-            item(key = "account_server") { AccountServerEntry() }
-
-            val overview = uiState.syncOverview
-            if (overview != null) {
-                item(key = "account_sync_overview") { SyncOverviewCard(overview) }
-            } else if (uiState.isSyncOverviewLoading) {
-                item(key = "account_sync_overview_loading") { SyncOverviewLoadingCard() }
+            is AuthState.FullAccount -> {
+                item(key = "account_status") {
+                    StatusCard(label = stringResource(R.string.account_signed_in_label), value = authState.email, modifier = first)
+                }
+                val overview = uiState.syncOverview
+                if (overview != null) {
+                    item(key = "account_sync_overview") { SyncOverviewCard(overview) }
+                } else if (uiState.isSyncOverviewLoading) {
+                    item(key = "account_sync_overview_loading") { SyncOverviewLoadingCard() }
+                }
+                item(key = "account_sign_out") { SignOutSettingsButton(onClick = { showSignOutConfirmation = true }) }
             }
         }
-
-        SignOutSettingsButton(
-            onClick = { showSignOutConfirmation = true },
-            modifier = if (initialFocusRequester != null) {
-                Modifier.focusRequester(initialFocusRequester)
-            } else {
-                Modifier
-            }
-        )
+        item(key = "account_gap") { Spacer(Modifier.height(NuvioTheme.spacing.sm)) }
+        item(key = "account_server") { AccountServerEntry() }
+        item(key = "account_watch_stats") { WatchStatsEntry(statsFocus) { showWatchStats = true } }
+        item(key = "account_manage_profiles") {
+            SettingsActionButton(
+                icon = Icons.Default.People,
+                title = stringResource(R.string.profile_manage_button),
+                subtitle = stringResource(R.string.sharing_manage_profiles_summary),
+                onClick = onManageProfiles
+            )
+        }
+        item(key = "account_copy_profiles") {
+            SettingsActionButton(
+                icon = Icons.Default.ContentCopy,
+                title = stringResource(R.string.sharing_copy_profiles_title),
+                subtitle = stringResource(R.string.sharing_copy_row_summary),
+                onClick = onCopyProfiles,
+                modifier = Modifier.focusRequester(copyFocusRequester)
+            )
+        }
     }
 
     if (showSignOutConfirmation) {
@@ -216,18 +186,6 @@ private fun WatchStatsEntry(focus: FocusRequester, onClick: () -> Unit) {
 }
 
 @Composable
-private fun AccountInlineNote(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.bodySmall,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(horizontal = NuvioTheme.spacing.md)
-    )
-}
-
-@Composable
 private fun SyncOverviewCard(overview: SyncOverview) {
     Box(
         modifier = Modifier
@@ -239,6 +197,11 @@ private fun SyncOverviewCard(overview: SyncOverview) {
             .padding(10.dp)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+                text = stringResource(R.string.account_linked_profiles),
+                style = MaterialTheme.typography.labelMedium,
+                color = NuvioTheme.colors.TextTertiary
+            )
             // Totals row — layout matches ProfileSyncRow columns
             Row(
                 modifier = Modifier
@@ -395,7 +358,8 @@ internal fun SettingsActionButton(
 
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier.settingsSearchTarget(title, true)
+            .mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
         colors = CardDefaults.colors(
@@ -441,15 +405,18 @@ internal fun SettingsActionButton(
     }
 }
 
+/** Takes the page's first focus, so opening the page starts at its top. */
 @Composable
-private fun StatusCard(label: String, value: String) {
+private fun StatusCard(label: String, value: String, modifier: Modifier = Modifier) {
+    var isFocused by remember { mutableStateOf(false) }
+    val shape = RoundedCornerShape(NuvioTheme.radii.sm)
     Row(
-        modifier = Modifier
+        modifier = modifier
             .fillMaxWidth()
-            .background(
-                color = NuvioTheme.colors.Secondary.copy(alpha = 0.1f),
-                shape = RoundedCornerShape(NuvioTheme.radii.sm)
-            )
+            .onFocusChanged { isFocused = it.isFocused }
+            .focusable()
+            .background(color = NuvioTheme.colors.Secondary.copy(alpha = 0.1f), shape = shape)
+            .border(NuvioTheme.spacing.xxs, if (isFocused) NuvioTheme.colors.FocusRing else Color.Transparent, shape)
             .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -481,7 +448,7 @@ private fun SignOutSettingsButton(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth(),
+        modifier = modifier.settingsSearchTarget(stringResource(R.string.account_sign_out), true).mobileTap(onClick = { onClick() }).fillMaxWidth(),
         colors = CardDefaults.colors(
             containerColor = NuvioPrimitives.red600.copy(alpha = 0.12f),
             focusedContainerColor = NuvioPrimitives.red600.copy(alpha = 0.25f)

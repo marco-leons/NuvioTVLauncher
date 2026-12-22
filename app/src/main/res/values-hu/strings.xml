@@ -474,7 +474,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_experience">Felhasználói élmény</string>
-    <string name="settings_account">Fiók</string>
     <string name="settings_profiles">Profilok</string>
     <string name="settings_layout">Elrendezés</string>
     <string name="settings_content_discovery">Tartalom és felfedezés</string>
@@ -655,7 +654,6 @@
     <string name="advanced_remember_last_profile_subtitle">Indításkor a legutóbb kiválasztott profil nyílik meg</string>
     <string name="confirm_exit_toast">A kilépéshez nyomd meg újra a Vissza gombot</string>
     <string name="settings_debug">Hibakeresés</string>
-    <string name="settings_account_section_subtitle">Fiók- és szinkronizálási állapot</string>
     <string name="account_stat_addons">kiegészítő</string>
     <string name="account_stat_plugins">bővítmény</string>
     <string name="account_stat_library">könyvtár</string>
@@ -2161,7 +2159,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Betöltés...</string>
     <string name="account_sync_description">Könyvtár, megtekintési előrehaladás, kiegészítők és bővítmények szinkronizálása az eszközök között.</string>
-    <string name="account_sync_restart_note">A szinkronizálás nem valós idejű az aktív eszközök között. Indítsd újra ezt az eszközt bejelentkezés után, vagy ha máshol végzett módosításokat szeretnél érvényesíteni.</string>
     <string name="account_signin_qr_title">Bejelentkezés QR-kóddal</string>
     <string name="account_signin_qr_subtitle">Olvasd be a QR-kódot, és fejezd be a bejelentkezést e-mailben a telefonodon</string>
     <string name="account_signin_email_title">Bejelentkezés</string>

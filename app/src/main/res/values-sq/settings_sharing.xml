@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profilet &amp; Sinkronizimi</string>
     <string name="sharing_subtitle">Zgjidh cilët profile përdorin çdo cilësim dhe cilat cilësime shkojnë te pajisjet e tua të tjera.</string>
     <string name="sharing_copy_subtitle">Kopjo cilësimet e zgjedhura te profilet e tjerë një herë. I kontrollon para se të ndryshojë diçka.</string>
     <string name="sharing_back">Kthehu</string>
     <string name="sharing_dismiss">Zgjidh për ta mbyllur</string>
     <string name="sharing_review_title">Rishiko kopjen</string>
-    <string name="sharing_copy_title">Kopjo cilësimet</string>
     <string name="sharing_copy_row_summary">Kopjo cilësimet e zgjedhura te profilet e tjerë një herë.</string>
-    <string name="sharing_copy_main_only">Vetëm profili kryesor mund të kopjojë cilësime.</string>
     <string name="sharing_copy_direction">%1$s te %2$s</string>
     <string name="sharing_copy_review_note">Cilësimet që nuk i zgjodhe, historiku i shikimit dhe përkujtuesit mbeten siç janë.</string>
     <string name="sharing_apply_copy">Zbato kopjen</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Zgjidh profilet</string>
     <string name="sharing_main_profile">Profili kryesor</string>
     <string name="sharing_unknown_setting">Cilësimi</string>
-    <string name="sharing_group_sync">Sinkronizo te pajisjet e tua të tjera</string>
     <string name="sharing_group_sync_off">Sinkronizimi i konfigurimit është i fikur. Ndize te cilësimet e Live TV për të sinkronizuar mes pajisjeve.</string>
     <string name="sharing_group_profiles">Profilet në këtë televizor</string>
     <string name="sharing_group_settings">Të gjitha cilësimet</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Zgjidh çfarë sinkronizohet</string>
     <string name="sharing_choose_what_syncs_summary">Hap Profilet &amp; Sinkronizimi, ku mund të zgjedhësh edhe cilësime të veçanta.</string>
     <string name="sharing_choose_settings">Zgjidh cilësimet…</string>
-    <string name="sharing_choose_settings_summary">Kopjo vetëm disa cilësime, te Cilësimet › Profilet &amp; Sinkronizimi.</string>
     <string name="sharing_err_main_profile_change">Hap profilin kryesor për të ndryshuar profilet e tjerë.</string>
     <string name="sharing_err_profile_removed">Ky profil u hoq.</string>
     <string name="sharing_err_not_saved">Cilësimet nuk mundën të ruhen.</string>

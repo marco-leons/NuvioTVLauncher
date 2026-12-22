@@ -418,7 +418,6 @@
 
     <!-- SettingsScreen categories -->
 <string name="settings_experience">Esperienza</string>
-<string name="settings_account">Account</string>
 <string name="settings_profiles">Profili</string>
 <string name="settings_layout">Aspetto</string>
 <string name="settings_content_discovery">Contenuti e scoperta</string>
@@ -570,7 +569,6 @@
 <string name="advanced_remember_last_profile_subtitle">Ricorda l\'ultimo profilo selezionato all\'avvio</string>
 <string name="confirm_exit_toast">Premi di nuovo indietro per uscire</string>
 <string name="settings_debug">Debug</string>
-<string name="settings_account_section_subtitle">Stato dell\'account e della sincronizzazione</string>
 <string name="account_stat_addons">addon</string>
 <string name="account_stat_plugins">plugin</string>
 <string name="account_stat_library">libreria</string>
@@ -1776,7 +1774,6 @@
     <!-- AccountSettingsContent -->
 <string name="account_loading">Caricamento\u2026</string>
 <string name="account_sync_description">Sincronizza la tua libreria, l\'avanzamento della visione, gli addon e i plugin su tutti i tuoi dispositivi.</string>
-<string name="account_sync_restart_note">La sincronizzazione non è in tempo reale tra dispositivi attivi. Riavvia questo dispositivo dopo l\'accesso o per ricevere modifiche fatte altrove.</string>
 <string name="account_signin_qr_title">Accedi con QR</string>
 <string name="account_signin_qr_subtitle">Scansiona un codice QR e completa l\'accesso via email sul tuo telefono</string>
 <string name="account_signin_email_title">Accedi</string>
