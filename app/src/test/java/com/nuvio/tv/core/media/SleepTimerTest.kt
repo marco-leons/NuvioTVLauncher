@@ -2,8 +2,10 @@ package com.nuvio.tv.core.media
 
 import android.app.AlarmManager
 import android.content.Context
+import android.media.AudioManager
 import android.os.Looper
 import android.os.SystemClock
+import android.view.KeyEvent
 import androidx.test.core.app.ApplicationProvider
 import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
@@ -54,6 +56,10 @@ class SleepTimerTest {
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(1, fired)
         assertNull(SleepTimer.running(context).value)
+        // Other players are paused both ways: the remote's Pause, and taking the sound.
+        val audio = shadowOf(context.getSystemService(AudioManager::class.java))
+        assertEquals(listOf(KeyEvent.KEYCODE_MEDIA_PAUSE, KeyEvent.KEYCODE_MEDIA_PAUSE), audio.dispatchedMediaKeyEvents.map { it.keyCode })
+        assertEquals(AudioManager.AUDIOFOCUS_GAIN, audio.lastAudioFocusRequest.durationHint)
         SleepTimer.onAlarm(context)
         shadowOf(Looper.getMainLooper()).idle()
         assertEquals(1, fired)
