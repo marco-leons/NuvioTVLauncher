@@ -11,14 +11,27 @@ shared helpers: `docs/HELPERS.md`.
 
 - `launcher.gradle`
 
+## app/src/androidTest/java/com/nuvio/tv/ui/components
+
+- `LightweightCardFocusGeometryInstrumentedTest.kt`: LightweightCardFocusGeometryInstrumentedTest
+- `LightweightCardFocusRingInstrumentedTest.kt`: LightweightCardFocusRingInstrumentedTest
+
 ## app/src/androidTest/java/com/nuvio/tv/ui/screens/home
 
+- `HomeSmoothnessInstrumentedTest.kt`: HomeSmoothnessInstrumentedTest
 - `LauncherRowStartKeeperTest.kt`: LauncherRowStartKeeperTest
+- `StartupSplashOverlayInstrumentedTest.kt`: StartupSplashOverlayInstrumentedTest
 
 ## full/tv/core/launcher
 
+- `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
+- `AdbTunnelVpnService.kt`: AdbTunnelVpnService
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
 - `LoopbackAdbSetup.kt`: LoopbackAdbSetup
+
+## full/tv/updater
+
+- `UpdateInstallRoute.kt`: UpdateInstallRoute, updateInstallRoute()
 
 ## full/tv/updater/ui
 
@@ -82,12 +95,21 @@ shared helpers: `docs/HELPERS.md`.
 
 - `WebDavAuth.kt`: WebDavAuth
 
+## tv
+
+- `MainSidebarLegacy.kt`: LegacySidebarScaffold()
+- `MainSidebarModern.kt`: ModernSidebarScaffold()
+- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
+- `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
+- `StartupSplashOverlay.kt`: StartupSplashOverlay()
+
 ## tv/core/apps
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
 - `AppTileArt.kt`: AppTileArt
 - `AppTileShape.kt`: AppTileShape, AppTileShapeStore, AppsRowSize, rememberAppsRowSize(), AppNameMode, AppNameModeStore, rememberAppNameMode(), rememberAppTileShape()
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
+- `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
 - `AppsRowVisibility.kt`: AppsRowVisibility
 - `IconPackManager.kt`: IconPackInfo, IconPackEntry, IconPackData, IconPackManager
 - `InstalledApps.kt`: MenuApp, InstalledApp, AppTileImages, InstalledAppsRepository, IconChoice, AppOrder, AppHidden, AppLabels
@@ -114,12 +136,15 @@ shared helpers: `docs/HELPERS.md`.
 - `ButtonActionExecutor.kt`: ActionExecutionResult, ForegroundButtonActionHandler, ButtonActionPlatformBridge, AndroidButtonActionPlatformBridge, ButtonActionExecutor
 - `ButtonCaptureController.kt`: CapturedButtonInfo, ButtonCaptureState, ButtonCaptureController
 - `ButtonKeyEventHandler.kt`: ButtonMapperEntryPoint, ButtonKeyEventHandler
+- `ButtonMapperExtraActions.kt`: MappablePage, ButtonMapperExtraActions
 - `ButtonMapping.kt`: ButtonPressType, ButtonMappingScope, ButtonCapabilityStatus, RemoteButtonCategory, ButtonActionCategory, ButtonMapperTimingConfig, ButtonAction, ButtonMapping, RemoteButtonDescriptor, RemoteButtonCatalog
 - `ButtonMappingDataStore.kt`: ButtonMapperPersistedState, ButtonMappingDataStore
 - `ButtonMappingEngine.kt`: ButtonEventSource, ResolvedButtonGesture, ButtonGestureScheduler, CoroutineButtonGestureScheduler, ButtonMappingEngine
 - `ButtonMappingRepository.kt`: ButtonMappingRepository
+- `DebugStrictMode.kt`: DebugStrictMode
 - `DebuggingStatus.kt`: TvFamily, DebuggingStatus
 - `DeviceCommands.kt`: DeviceAction, DeviceCommands
+- `FireTvHomeCover.kt`: FireTvHomeCover
 - `GearPanelRequest.kt`: GearPanelRequest
 - `HomeCapabilityPolicy.kt`: HomeMechanism, NativeHomeRestriction, HomeCapabilityPolicy, HomeFallbackPolicy
 - `HomeForegroundDelivery.kt`: HomeForegroundDelivery
@@ -142,9 +167,12 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
+- `NavigationSounds.kt`: NavigationSounds
 - `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
+- `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
+- `WakeFocusRescue.kt`: WakeFocusRescue
 
 ## tv/core/media
 
@@ -161,8 +189,25 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/player
 
 - `DeviceMatchScore.kt`: DeviceMatchScore
+- `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
+- `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
+- `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
+- `ExternalPlaybackProgress.kt`: startZidooMonitor(), getResumePosition(), saveProgress(), saveCloudProgress(), buildScrobbleItem()
+- `ExternalPlaybackResult.kt`: onActivityResult(), processResult(), resolveFallbackDurationMs(), currentSavedProgress(), fetchRuntimeMsFromMeta()
+- `FrameRateCache.kt`: sanitizeHeaders(), streamHeadersForAfrProbe(), extractorProbeHeaders(), hasNextLibBlockingHeaders(), buildCacheKey(), getCachedFrameRate(), cacheFrameRate(), clearFrameRateCache()
+- `FrameRateContainers.kt`: isMp4Source(), parseContentRangeTotalLength(), patchMdatHeaderForCompactMp4(), hasFtypAtom(), hasEbmlHeader(), hasMoovAtom(), resolveMp4TailStartAfterMdat(), walkMp4BoxesForMdatEnd(), findNextBoxOffsetAfterMdat(), fetchHttpRangeToFile(), +1
+- `FrameRateDetect.kt`: snapToStandardRate(), averageSampleDurationUs(), snapProbeRateByFrameDuration(), isValidVideoFrameRate(), warmHttpOriginForAfrProbe(), detectFrameRateFromSource(), detectFrameRateFromNextLib(), detectFrameRateFromExtractor()
+- `FrameRateDisplay.kt`: matchesTargetRefresh(), pickBestForTarget(), refreshError(), refreshWeight(), recordOriginalMode(), refineFrameRateForDisplay(), chooseBestModeForFrameRate(), hasValidVideoSize(), normalizedSize(), resolutionCandidateGroups(), +5
+- `FrameRateHls.kt`: HlsMediaSegment, HlsMediaPlaylist, isHlsSource(), withFallbackVideoSize(), decodeInlineHlsPlaylist(), percentDecodeDataUriPayload(), looksLikeHlsPlaylistText(), fileStartsWithHlsPlaylist(), readPlaylistTextIfPlaylist(), fetchHttpRangeBytes(), +27
+- `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
+- `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithNextLibFromLocalFile(), detectFrameRateWithNextLib(), detectFrameRateWithExtractor(), shouldUseNextLibProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
+- `PgsPassthroughSubtitleParserFactory.kt`: PgsPassthroughSubtitleParserFactory, isPgs(), decodeRawPgs()
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
 - `StreamThroughputStore.kt`: StreamThroughputStore
+
+## tv/core/player/dvmkv
+
+- `DtsStreamType.java`
 
 ## tv/core/profile
 
@@ -170,22 +215,50 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/tmdb
 
+- `TmdbMetadataEntity.kt`: fetchEntityBrowse(), fetchEntityHeader(), fetchEntityRailPage(), mapEntityDiscoverResult(), buildEntityMediaOrder(), normalizeEntitySourceType(), movieSortBy(), tvSortBy(), buildShowYearRange()
+- `TmdbMetadataImages.kt`: buildImageUrl(), normalizeTmdbLanguage(), selectBestLocalizedImagePath(), mapAggregateCreditsToStandard()
+- `TmdbMetadataModels.kt`: TmdbMovieCollection, TmdbEnrichment, TmdbEpisodeEnrichment, TmdbEntityKind, TmdbEntityMediaType, TmdbEntityRailType, TmdbEntityHeader, TmdbEntityRail, TmdbEntityBrowseData, TmdbEntityRailPageResult
+- `TmdbMetadataPeople.kt`: fetchPersonDetail(), shouldPreferCrewCredits(), mapMovieCreditsFromCast(), mapMovieCreditsFromCrew(), mapTvCreditsFromCast(), mapTvCreditsFromCrew()
+- `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
+- `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
 
 ## tv/data/local
 
 - `BadStreamLinks.kt`: BadStreamLinks
+- `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), setForceOpticalPassthrough(), setSkipSilence(), +8
+- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +23
+- `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
+- `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
+- `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
+- `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +2
+- `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), setSubtitleOutlineColor(), setSubtitleOutlineWidth(), setSubtitleHdrStyleEnabled(), +14
+- `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +19
 
 ## tv/data/mediaserver
 
 - `ServerExternalPlayback.kt`: ServerExternalPlayback
 
+## tv/data/repository
+
+- `LibraryStatusAutomation.kt`: LibraryStatusAutomation
+- `TraktEpisodeMappingStorage.kt`: TraktEpisodeMappingStorage, AndroidTraktEpisodeMappingStorage
+- `WatchProgressRepositoryHistory.kt`: addonEpisodeVideoId(), resolveAddonContentType(), removeFromHistoryInternal(), removeFromHistoryBatchInternal(), emitAddonWatchedEvents(), markAsCompletedInternal(), markAsCompletedBatchInternal(), resolveRemoteDeleteKeys()
+- `WatchProgressRepositoryMetadata.kt`: canAttemptMetadata(), recordMetadataAttempt(), hydrateMetadata(), fetchContentMetadata(), enrichWithMetadata(), hydrateProgressArtwork(), parseRuntimeToMs()
+- `WatchProgressRepositoryProviders.kt`: acknowledgeReportedProviderMarks(), pendingMarksReportedBy(), activeProgressProviderFlow(), profileProgressProviderFlow(), activeProgressProvider(), connectedProgressProviders(), isMalformedNextUpSeedContentId()
+- `WatchProgressRepositorySync.kt`: triggerRemoteSync(), triggerWatchedItemsSync(), syncServerWatched(), restoreServerWatched(), broadcastHistoryAdd(), broadcastHistoryRemoval()
+
 ## tv/data/trailer
 
 - `OneTubeTrailerFallback.kt`: TrailerStreamHeaders, OneTubeTrailerFallback
 
+## tv/domain/model
+
+- `LibraryStatusRules.kt`: LibraryStatusChange, LibraryStatusRules
+
 ## tv/launcher
 
+- `AppIconSplash.kt`: AppIconSplash
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
 - `LauncherNavEffects.kt`: LauncherNavEffects()
@@ -196,8 +269,51 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 
+## tv/livetv/calendar
+
+- `CalendarDayRows.kt`: DayRows(), seasonDrop()
+- `CalendarGames.kt`: GameArt(), GameHubCard()
+- `CalendarGrids.kt`: PosterGrid(), FollowingGrid()
+- `CalendarHero.kt`: entryLine(), HeroBackdrop(), Hero()
+- `CalendarMonth.kt`: MonthView()
+- `CalendarParts.kt`: Pill(), TabPill(), SwitchPill(), Segmented(), Divider(), IconPill(), TagChip(), EmptyNote(), whenOf(), cardTime(), +3
+- `CalendarRepositoryBuild.kt`: build(), buildCheckpoint(), buildLocked(), gamesFingerprint(), followedEventLeagues(), withGames(), gameEntries()
+- `CalendarRepositoryEpisodes.kt`: cachedTvmazeId(), stale(), episodesOf(), nuvioEpisodesOf(), moviesOf(), loadAiring()
+- `CalendarRepositoryFollow.kt`: text(), start(), refresh(), isFollowed(), toggleFollow(), hide(), unhide(), dropped(), candidates(), seenEpisodes()
+- `CalendarRepositoryGuide.kt`: matchGuide(), matchGuideNow(), pickKey(), rematch(), rematchNow(), channelLabel(), episodeEntry(), episodeEntryNow(), savedChoice(), savedChannels(), +12
+- `CalendarRepositoryLive.kt`: liveKey(), knownLiveTitle(), liveTitle(), isLiveBellOn(), toggleLiveBell(), showInfo(), movieDates(), publishHome()
+- `CalendarRepositoryRecording.kt`: isRecording(), record(), channelOf(), channelFor(), episodeKey(), channelsOf(), bestHit(), recordingOf(), recordingById(), recordingUrl(), +7
+- `CalendarWeek.kt`: WeekView()
+
+## tv/livetv/data
+
+- `EpgDatabaseReads.kt`: links(), readStableLinks(), forEachLinkRow(), readLinks(), groups(), allGroups(), readAllGroups(), mappedChannels(), range(), nowNext(), +12
+- `EpgDatabaseRevisions.kt`: addColumnIfMissing(), putFingerprint(), parts(), revision(), putRevision(), newRevision(), fingerprint(), hasPendingTitleMigration()
+- `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), putAuto(), forgetSource(), +3
+- `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
+- `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), tidy(), bindListing(), +3
+- `LiveTvPreferencesCalendar.kt`: mineOrShared(), editMine(), editCalendarFollows(), editCalendarHiddenShows(), editCalendarChannelPicks(), editTitleMatchFixes(), editRecordingWatched(), editCalendarPlans(), saveListChannelDefs(), writeSettings()
+- `LiveTvPreferencesChannelState.kt`: setChannelHidden(), updateHiddenGroups(), updateHiddenChannels(), clearHiddenChannels(), setPlaylistShownOn(), setGroupHidden(), setGroupFavorite(), clearHiddenGroups(), setFavoritesIn(), moveFavorite(), +7
+- `LiveTvPreferencesChannels.kt`: setChannelName(), catchupLinkForms(), setCatchupLinkForm(), forgetLearnedCatchupHls(), forgetLearnedCatchupHlsOnce(), setChannelLogo(), setChannelNumber(), setGroupName(), moveGroup(), createCustomGroup(), +7
+- `LiveTvPreferencesExtras.kt`: editHomeRows(), setPictureShape(), clearEpgOverrides(), setGroupLocked(), addReminder(), removeReminder(), pruneReminders(), setChannelAudio(), setChannelCaptions(), setChannelQuality(), +24
+- `LiveTvPreferencesJson.kt`: decodePlaylists(), encodePlaylists(), decodeEpgs(), encodeEpgs(), decodeStringList(), encodeStringList(), decodeListMap(), encodeListMap(), decodeStringMap(), encodeStringMap(), +2
+- `LiveTvPreferencesProfiles.kt`: my(), decodeMatch(), groupsOf(), encodeMatch(), seededKey(), menuSeededKey(), sportsFlagFromJson(), withSportsFlag(), sportsFlagFor(), profileView(), +10
+- `LiveTvPreferencesSources.kt`: moveTimeShiftsToSources(), moveTimeShifts(), noteRemovedSources()
+- `LiveTvPreferencesSync.kt`: syncString(), isExternalBackupKey(), migrateLegacyUsenet(), sharingRead(), sharingWrite(), sharingExport(), sharingRestore()
+- `LiveTvRepositoryChannels.kt`: fingerprintDiff(), channelsFingerprint(), playlistSegment(), loadSavedChannels(), segmentsOf(), saveChannels(), saveSkipped(), loadSkipped(), watchHidden(), syncHidden(), +2
+- `LiveTvRepositoryDownloads.kt`: downloadGuide(), downloadM3u(), notAPlaylist(), stampFile(), contentStamp(), markChanged(), sameDecoded(), firstBytes(), getText(), httpError(), +5
+- `LiveTvRepositoryGuideBuild.kt`: buildPrograms(), scheduleSkippedGuideRetry(), buildProgramsInner(), addHit(), readGuideCollapse(), writeGuideCollapse(), clearGuideCollapse(), guideRank(), cleanListings(), resolveOverlaps(), +2
+- `LiveTvRepositoryGuideMatch.kt`: guideKeyFor(), guideKeysFor(), guideFingerprint(), nameMatchOff(), targetStamp(), tvgShiftStamp(), guideParts(), dropRemovedPlaylistsFromGuide(), guideShiftMs(), collectEpgTargets(), +6
+- `LiveTvRepositoryGuideRanges.kt`: ensureRange(), ensureBrowseRange(), releaseOffScreenGuide(), providerGuideCoverage(), ensureFullRange(), loadXtreamArchive(), loadStalkerArchive(), listingsBetween(), ensureChannelSchedule(), ensureSchedulePreview(), +5
+- `LiveTvRepositoryGuideRead.kt`: ensureEpgDetails(), liveGuideKeys(), mappedGuideKeys(), pinnedGuideWindows(), retainGuideRanges(), publishGuideBase(), guideClock(), priorityKeys(), browsingRange(), browsingNowNext(), +10
+- `LiveTvRepositoryProviders.kt`: ensureCurrentStalker(), decodeStalkerEntry(), downloadStalker(), downloadStalkerGuide(), downloadXtream(), xtreamExtension(), downloadAddonGuide(), addonListMoved(), downloadAddonList(), writeXtreamPlaylist(), +12
+- `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), setStatus(), statusText(), +9
+- `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), updatePlaylist(), renamePlaylist(), +17
+
 ## tv/livetv/home
 
+- `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
+- `HomeMusicPlaylistRows.kt`: HomeMusicPlaylistRows, musicRowOptions(), MusicPlaylistChoice, MusicPlaylistChoices, rememberMusicPlaylistChoices(), musicChoices(), musicPlaylistChoices()
 - `HomeMusicRows.kt`: MusicHomeFeed, musicRowCards(), musicCardMenu(), playMusicCard()
 - `HomeRadioRows.kt`: HomeRadioRows, radioChoices()
 
@@ -208,19 +324,78 @@ shared helpers: `docs/HELPERS.md`.
 - `ListChannels.kt`: ListChannelsEntryPoint, ListChannelUnavailableException, ListItem, ListChannels
 - `ListChannelsHooks.kt`: attachListChannelsToProfile()
 
+## tv/livetv/model
+
+- `SpecialGroupTitles.kt`: SpecialGroupTitles
+
 ## tv/livetv/ondemand
 
+- `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
+- `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
+- `OnDemandDatabaseImport.kt`: categoryName(), fingerprint(), replace(), removeExcept()
+- `OnDemandDatabaseLearning.kt`: mutateBrowseCache(), browseTransaction(), createTidyGenreTable(), createMatchTable(), createLanguageTable(), savedMatches(), saveMatch(), needingLanguage(), knownLanguages(), saveLanguages(), +6
+- `OnDemandDatabasePosters.kt`: createPrefixTable(), learnPrefixes(), hasLearnedPrefixes(), loadPrefixes(), createPosterFixTable(), posterFix(), setPosterFix(), createPosterTable(), cachedPoster(), cachePoster(), +2
+- `OnDemandDatabaseQueries.kt`: count(), hasAny(), categories(), inOrder(), moviesWithTmdb(), search(), versions(), tagAdultTitles(), adultMark(), categoryNames(), +5
+- `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +9
+- `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
+- `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +9
+- `OnDemandViewModelHomePaging.kt`: requestHomeWindow(), loadInitialHomeRow(), loadNextHomeRow(), resetHomePageFocus(), dedupe(), sortOf(), currentSort(), defaultSortLabel(), str(), setGroupSort(), +7
+- `OnDemandViewModelHomeRows.kt`: primePosters(), updateHomeRows(), pendingHomeKinds(), homeRowKey(), readHomeScreenRows(), readHomeRow(), publishHomeScreenRows(), homeCard(), buildHomeRows(), mergeMatched(), +7
+- `OnDemandViewModelMatch.kt`: pinned(), pinnedNow(), searchMatches(), pickMatch(), imdbFor(), matchTitle(), matchTitles(), matchAny(), matchAnswered(), tmdbMatch(), +5
+- `OnDemandViewModelTidy.kt`: isTidyFolderLocked(), unlockAdult(), adultFilter(), tidySettings(), canHideTidyFolder(), hideTidyFolder(), saveTidyHidden(), readHomePage(), tidyFolderRows(), tidyFolderName(), +8
 - `OnDemandVisibility.kt`: OnDemandVisibility
 - `VodTitleMatch.kt`: VodTitleMatch, VodExtras
 
 ## tv/livetv/player
 
+- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
+- `LiveTvPlaybackListener.kt`: playerListener()
+- `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
+- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), tsLinkFor(), isMalformedManifest(), markStarting(), clearStarting(), +10
+- `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
+- `LiveTvPlaybackStall.kt`: setSleepTimer(), startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
+- `LiveTvPlaybackTracks.kt`: seekBy(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), captionsNote(), +8
+- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
+
+## tv/livetv/record
+
+- `RecordingsCards.kt`: SectionTitle(), EmptyNote(), cardColors(), ArtThumb(), ProgressLine(), RecordingNowCard(), PillButton(), RecordingsGearButton()
+- `RecordingsDialogs.kt`: RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
+- `RecordingsLabels.kt`: dateLabel(), shortDayLabel(), dayOffset(), durationLabel(), sizeLabel(), repeatTime()
+- `RecordingsSchedule.kt`: ScheduledByDay()
+- `RecordingsTabs.kt`: posterKey(), RecordingsTab(), PosterThumb(), SeriesPosterCard(), RecordedCard()
+- `RecordingsViewModel.kt`: RecordingArt, RecordingsViewModel
 
 ## tv/livetv/sports
 
+- `SportsBackdrop.kt`: SportsBackdropPainter, SportsBackdrop(), gameGlowColors(), SportsTableGlow
+- `SportsChannelDialogs.kt`: FixChannelDialog(), ChannelLine(), EndedGameChannelsDialog(), ChannelPickerDialog()
+- `SportsFeedsEspn.kt`: parseIso(), hexColor(), team(), pickLogo(), parseTeams(), brandLogo(), parseSchedule(), parseScoreboard(), overallRecord(), offensiveTeam(), +1
+- `SportsFeedsFootball.kt`: safeFileId(), clubColor(), clubAbbr(), parseFootballIndex(), clubTeam(), parseFootballLeague(), tsdbSummary()
+- `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf()
+- `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
+- `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
+- `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), StandingRow(), +2
+- `SportsGamePage.kt`: GamePage()
+- `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
+- `SportsMatcherGuide.kt`: showsOnAt(), guideEvents(), guideListingsDays(), guideEventsFrom(), mergeSameSession(), sessionWords(), otherSport(), guideHitsBySlot(), guideHitsBySlotOnce(), hitsBySlot(), +1
+- `SportsMatcherStore.kt`: esc(), unesc(), saveLines(), loadLines(), writeShow(), readShow(), saveSlots(), loadSlots(), saveDays(), loadDays()
+- `SportsMatcherTable.kt`: scanGuideText(), readRows(), configureTable(), tableNote(), rejectTable(), canonicalHits(), takeTableNotes(), refreshTable(), pickSource(), tableCovers(), +2
+- `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsFor()
+- `SportsOtherFeeds.kt`: OtherFeeds
+- `SportsPageWash.kt`: SportsPageWash, drawTeamWash()
 - `SportsPressGuard.kt`: swallowPressFromBefore()
+- `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
+- `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), describe(), coroutineScopeFetch(), updateTeamColors(), updateTv(), teamPlayers(), +11
+- `SportsRepositoryGames.kt`: openGame(), findChannelsNow(), findOnce(), vodFresh(), warmGame(), lookForVideos(), playableVideo(), lookInAddons(), closeGame(), nextChannelForGame(), +6
+- `SportsRepositoryLifecycle.kt`: awaitFirstRound(), followedGameOn(), setViewScope(), setViewing(), setForeground(), refreshNow(), allEspnLeagues(), followedLeagueIds(), isMine(), alertLeagueIds(), +5
+- `SportsRepositoryMatching.kt`: matchLoop(), kickMatch(), matchOrDefer(), watching(), videoBusy(), awaitVideoIdle(), awaitVideoIdleIfSmall(), awaitNotWatching(), saveMatches(), writeMatches(), +8
+- `SportsRepositoryScores.kt`: rebuildLiveScores(), watchDelayedScores(), noticeScoring(), mayHaveTable(), tableLeagues(), parseTable(), loadTeamTables(), teamFor(), teamGames(), teams(), +6
+- `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), isReminded(), toggleReminder(), +14
+- `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), readGames(), memoryTight(), noteSkipped(), +12
 - `SportsStrings.kt`: SportsStrings, sportsText()
+- `SportsType.kt`: SportsType
 
 ## tv/livetv/sync
 
@@ -228,6 +403,29 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/ui
 
+- `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
+- `HomeCardSize.kt`: HomeCardSizeEntryPoint, rememberHomeWideCardSize(), homeWideCardSize()
+- `LiveTvGuideDialogs.kt`: ChannelContextMenu(), TextPrompt, GroupPickerDialog(), ActionMenuDialog(), GuideInfoPart, MenuHeader(), MenuItem(), ProgramInfoDialog(), SearchDialog(), GuideShowResults(), +2
+- `LiveTvGuideEpgPanel.kt`: EpgSidePanel(), epgTileColors(), EpgPanelButton(), epgClosestRow(), epgSearchSeed()
+- `LiveTvGuideGrid.kt`: channelColumnWidth(), channelNameScheduleLabel(), GuideHeader(), ProgressBar(), GuideRow(), ProgramArea(), EmptyGuideMessage()
+- `LiveTvGuideGroups.kt`: GroupColumn(), groupListIndex()
+- `LiveTvGuideLogoPanel.kt`: LogoSidePanel()
+- `LiveTvGuidePhone.kt`: GuidePhoneGroupsButton()
+- `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
+- `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
+- `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), SleepTimerDialog()
+- `LiveTvViewModelBackupNames.kt`: backupQuality(), backupName(), stationNote()
+- `LiveTvViewModelBackups.kt`: switchToBackup(), backupsFor(), guideBackupLanguage(), canOfferAsBackup(), watchStationFeeds(), prepareStationFeed()
+- `LiveTvViewModelBuildUi.kt`: sameForLiveTvLists(), buildUi(), channelInGroup()
+- `LiveTvViewModelCatchup.kt`: playCatchup(), startCatchup(), warnZoneUnknown(), catchupPrefersHls(), followCatchup(), catchupStartPossible(), canWatchFromStart(), vmText(), restartLabel(), watchFromStart(), +4
+- `LiveTvViewModelChannels.kt`: previewGuideChannel(), preview(), isAdultChannel(), recentForPanel(), clearRecent(), removeFromRecent(), releaseRecentOrder(), rowListChannels(), channelsWithHidden(), groupsWithHidden(), +12
+- `LiveTvViewModelControls.kt`: pictureShapeOf(), setPictureShape(), sameForLists(), selectGroup(), setSleepTimer(), recordQuality(), toggleReminder(), parentalEnabled(), unlockGroup(), isGroupLockSet(), +6
+- `LiveTvViewModelDetails.kt`: posterFor(), recordingPosterFor(), details(), channelAbout(), showNames247(), channelPoster(), findInNuvio(), rememberPriority(), renameChannel(), setChannelLogo(), +2
+- `LiveTvViewModelEditing.kt`: toggleFavorite(), moveFavorite(), channelsInGroup(), saveFavorites(), hideChannel(), hideGroup(), refresh(), ensureEpgLists(), releaseEpgLists(), setChannelNumber(), +26
+- `LiveTvViewModelGuide.kt`: ensureGuideRange(), searchGuideAirings(), searchUpcomingGuide(), ensureGroupFullRange(), ensureChannelSchedule(), ensureSchedulePreview(), releaseScheduleViewport(), loadCatchupArchive(), loadMissingListings(), ensureEpgDetails(), +7
+- `LiveTvViewModelRecording.kt`: toggleScheduled(), toggleSeries(), isSeries(), toggleRecording(), showEndStopMs()
+- `LiveTvViewModelRecordingPlayback.kt`: recordingStillStarting(), playRecording(), stopRecordingPlayback(), nextInFolder(), playNextRecording(), saveRecordingSpot()
+- `LiveTvViewModelZap.kt`: nextProgram(), zapList(), zap(), channelByNumber(), previousChannel(), resumeCandidate(), skipCrashed(), autoPlayCandidate()
 - `OverlayChannelInfo.kt`: ExpandingDescription()
 
 ## tv/mobile
@@ -242,6 +440,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSemanticTap.kt`: mobileSemanticTap(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsHeader()
 - `MobileSignIn.kt`: MobileSignIn()
+- `MobileTouchHints.kt`: touchHint(), keyHintsShown
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), MobileActionRow(), mobileDp(), +5
 
 ## tv/music
@@ -281,7 +480,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicItemMenu.kt`: MusicMenuTarget, MusicItemMenu, MusicItemMenuHost(), musicHoldOk()
 - `MusicLaunchRequest.kt`: MusicLaunchRequest
 - `MusicLibrary.kt`: StoredSong, StoredPlaylist, MusicLibrary
+- `MusicLibraryPlaylist.kt`: MusicLocalPlaylistScreen()
+- `MusicLibraryRail.kt`: LibraryRailAccount(), LibraryFilterRow(), RailNewPlaylistButton()
 - `MusicLibraryScreen.kt`: MusicLibraryScreen()
+- `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
 - `MusicListeningStore.kt`: MusicTrackListen, MusicArtistListen, MusicListeningStore
 - `MusicLocalScreen.kt`: MusicLocalScreen()
 - `MusicLosslessOutput.kt`: MusicLosslessOutput
@@ -355,72 +557,261 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
+- `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
+- `LaunchAnimationPlayer.kt`: LaunchAnimationPlayer
+- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
 - `LauncherSidebarProfile.kt`: LauncherRailProfileAvatar(), LauncherPillProfileAvatar()
+- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
+- `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
+
+## tv/ui/components/posteroptions
+
+- `PosterListPickerDialog.kt`: PosterListPickerDialog()
+
+## tv/ui/navigation
+
+- `NuTubePlayerTransition.kt`: NuTubePlayerTransition
+- `NuvioNavDetailRoute.kt`: detailDestination()
+- `NuvioNavPlayerRoute.kt`: playerDestination()
+- `NuvioNavStreamRoute.kt`: streamDestination()
+
+## tv/ui/screens/account
+
+- `AccountServerEntry.kt`: AccountServerEntry(), serverDisplayHost()
+
+## tv/ui/screens/addon
+
+- `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
+- `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
+- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
 
 ## tv/ui/screens/apps
 
 - `AppsScreen.kt`: AppsScreen()
 
+## tv/ui/screens/collection
+
+- `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
+- `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
+- `FolderDetailViewModelLoad.kt`: observeWatchedStatusCombined(), loadFolder()
+- `FolderDetailViewModelPaging.kt`: onFocusedRowChanged(), scheduleMdbBatchPrefetch(), roundRobinMerge(), loadSourceForTab(), loadAddonCatalogForTab(), loadMoreItems(), loadMoreForCatalog()
+- `FolderDetailViewModelPreview.kt`: onItemFocused(), requestTrailerPreview(), beginTrailerHandoff(), extractYear(), publishEnrichedPreview(), updateItemInTabs(), scrollToTop(), preloadAdjacentItem()
+- `FolderDetailViewModelSources.kt`: loadTmdbSourceForTab(), loadTraktSourceForTab(), buildAddonTabLabels(), buildTmdbTypeLabel(), buildTraktTypeLabel(), buildTmdbSourceKey(), buildTraktSourceKey(), buildCatalogExtraArgs()
+
 ## tv/ui/screens/detail
 
+- `DetailEpisodeSources.kt`: ProfileScoped, DetailEpisodeSources
+- `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
+- `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
+- `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
+- `MetaDetailsContent.kt`: MetaDetailsContent()
+- `MetaDetailsReturnFocus.kt`: resolveEpisode(), DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, +3
+- `MetaDetailsViewModelComments.kt`: loadComments(), supportsComments(), loadMoreComments(), openCommentOverlay(), advanceCommentOverlay(), dismissCommentOverlay(), cancelCommentsRequests(), selectCommentsMode(), selectCommentsEpisode(), currentCommentsEpisodeTarget(), +1
+- `MetaDetailsViewModelLibrary.kt`: toggleLibrary(), openListPicker(), togglePickerMembership(), savePickerMembership(), dismissListPicker(), confirmPickerRemoval(), confirmDefaultLibraryRemoval(), cancelPickerRemoval(), completePickerSave()
+- `MetaDetailsViewModelLoad.kt`: loadMeta(), tryApplyTmdbFallbackMeta(), resolveMetaLookupId(), buildMetaLoadErrorMessage(), syncEffectiveContentId(), applyMeta(), applyMetaWithEnrichment(), cachedMdbListRatings(), loadMDBListRatings(), loadEpisodeRatingsAsync(), +3
+- `MetaDetailsViewModelNextToWatch.kt`: selectEntryEpisodeSeason(), selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), currentSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), +1
+- `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +12
+- `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
+- `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
+- `MetaDetailsViewModelWatched.kt`: toggleMovieWatched(), toggleSeriesWatched(), toggleEpisodeWatched(), markEpisodeRewatched(), unmarkEpisodeRewatched(), markSeasonWatched(), markSeasonUnwatched(), markPreviousEpisodesWatched(), markPreviousSeasonsWatched(), resolveFallbackVideoId(), +6
 - `SearchBeforePlay.kt`: SearchBeforePlay(), SourceLine, SourceLineRow(), SearchBeforePlayViewModel, describeSource()
 - `SeasonOptionsDialog.kt`: SeasonOptionsDialog()
+- `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 
 ## tv/ui/screens/home
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
+- `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
+- `HeroLandingSlides.kt`: HeroLandingSlides()
+- `HeroLandingViewModel.kt`: HeroLandingViewModel
+- `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeMusicPill.kt`: HomeMusicPill()
+- `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification()
 - `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
+- `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
 - `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), upToHomeTopBar(), HomeTopBarHeader(), ScreensaverClock(), topBarTextStyle(), LauncherClockFormat
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
+- `HomeViewModelCwEnrichment.kt`: enrichVisibleContinueWatchingItems(), enrichPremiereNextUpItem(), applyContinueWatchingEnrichmentOverlay(), clearStaleFullyWatchedForAiredNextUp(), hasEpisodeAired()
+- `HomeViewModelCwMeta.kt`: CwMetaSummary, CwVideoSummary, resolveVideoForProgress(), CW_META_NEGATIVE_CACHE_TTL_MS, resolveCwMeta(), resolveMetaForProgress(), resolveBadgeGroup(), buildLightweightEpisodeVideoId(), persistLocalContinueWatchingMetadata(), isSeriesTypeCW(), +3
+- `HomeViewModelCwPipeline.kt`: loadContinueWatchingPipeline()
 - `HomeViewModelInstalledApps.kt`: observeInstalledAppsRowPipeline()
+- `HomeViewModelNextUp.kt`: shouldUseAsCompletedSeed(), CompletedEpisodeSeed, shouldTreatAsActiveInProgressForNextUpSuppression(), logNextUpDecision(), shouldTraceNextUpSeries(), choosePreferredNextUpSeed(), buildLightweightNextUpItems(), buildNextUpItem(), buildNextUpSeedCacheKey(), toProgressSeed()
+- `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), resolveNextUpVideoFromMeta(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
 - `HomeViewModelYouTubeContinueWatching.kt`: observeYouTubeContinueWatching()
 - `HomeVpnChip.kt`: HomeVpnChip()
+- `LauncherClockVisibility.kt`: LauncherClockVisibility, rememberHiddenClockSpots()
 - `LauncherHomeOverlays.kt`: LauncherHomeOverlays()
 - `LauncherRowEndEase.kt`: rememberRowEndEase()
 - `LauncherRowStartKeeper.kt`: LauncherKeepRowAtStart()
 - `LauncherSettledFocus.kt`: rememberSettledFocus()
 - `ModernAppsRow.kt`: AppMoveHolder, ModernAppsRowState, rememberModernAppsRow(), ModernAppsRowEffects(), ModernAppsRowTile()
+- `ModernHomeCarouselCard.kt`: ModernCarouselCard()
+- `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
+- `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
+- `ModernHomeStores.kt`: CardEnrichedArt, EnrichedCardArtStore, TargetFocusStore, FocusTargetClaimEffect(), rememberIsFocusTarget(), PLACEHOLDER_SHIMMER_DURATION_NANOS, PLACEHOLDER_SHIMMER_PARKED_OFFSET, computePlaceholderShimmerOffset(), PlaceholderShimmerClock, SharedPlaceholderShimmerDriver(), +1
 - `NotificationsDrawer.kt`: NotificationsDrawer()
+- `SetupCompileCover.kt`: SetupCompileCover()
+
+## tv/ui/screens/library
+
+- `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
+- `LibrarySelectors.kt`: LibraryViewModeRow(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
 
 ## tv/ui/screens/player
 
+- `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
+- `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `OneTubeFake403.kt`: OneTubeFake403
+- `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
+- `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
+- `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
+- `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
+- `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
+- `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
+- `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
+- `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
+- `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
+- `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
+- `PlayerRuntimeControllerDiagnostics.kt`: isDolbyVisionDecoderFailure(), isUnexpectedLoaderNullPointer(), isStuckPlayingNoProgress(), isMediaPeriodHolderStateCrash(), safeHost(), recordFirstFrameDiagnostics(), videoBoundsFraction()
+- `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
+- `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
+- `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
+- `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOneTubeRefresh.kt`: oneTubeVideoId(), tryOneTubeStreamRefresh(), oneTubeErrorMessage()
+- `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
+- `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
+- `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitPauseScrobbleForCurrentProgress(), +4
+- `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
+- `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
+- `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
+- `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
+- `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
+- `PlayerRuntimeControllerSubtitleSyncPanel.kt`: AutoSyncOverride, SubtitleSyncAction, SubtitleSyncPanelState, SubtitleBeforeToggleOff, subtitleSyncActions(), usesLibassAutoSync(), openSubtitleSyncPanel(), applySubtitleSyncAction(), selectInternalSubtitleByUser(), disableSubtitlesByUser(), +2
+- `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
+- `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
+- `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
+- `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
+- `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerVideoZoom.kt`: VideoZoom, VideoZoomAxis, SurfaceZoomTransform, VideoZoomPolicy
+- `PrefetchWindowStore.kt`: PrefetchWindowStore
+- `RedirectPinningDataSource.kt`: RedirectPinningDataSource
 - `SevenBandEqualizerAudioProcessor.kt`: SevenBandEqualizerAudioProcessor
+- `SubtitleSelectionCards.kt`: SubtitleLanguageCard(), SubtitleOptionCard(), OverlayLoadingCard(), OverlayEmptyCard(), OverlaySectionCard()
+- `SubtitleSelectionControls.kt`: StepperRow(), ToggleChip(), ColorChipRow(), overlayCardColors(), overlayCardBorder()
+- `SubtitleSelectionFocus.kt`: StyleFocusKey, OverlayFocusRail, isHdrBrightnessFocusKey(), isAssAlwaysEnabledFocusKey(), styleListIndexForFocusKey(), rememberFocusRequesterMap(), rememberStyleFocusRequesters(), preferredVisibleStartIndex()
+- `SubtitleSelectionItems.kt`: SubtitleLanguageRailItem, SubtitleOptionKind, SubtitleOptionRailItem, buildSubtitleLanguageRailItems(), buildSubtitleOptionRailItems(), selectedSubtitleLanguageKey(), selectedSubtitleOptionId(), subtitleFormatBadge()
+- `SubtitleSelectionRails.kt`: RailFadeIn(), SubtitleLanguageRail(), SubtitleOptionsRail(), RailColumn()
+- `SubtitleSelectionStyleRail.kt`: SubtitleStyleRail()
+- `SubtitleSyncSidePanel.kt`: SubtitleSyncSidePanel()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
 - `YouTubePageScrollUi.kt`: YouTubePageScrollUi
+
+## tv/ui/screens/player/autosync
+
+- `AutoSyncLocalAlignment.kt`: AutoSyncLocalAlignment
+- `AutoSyncModels.kt`: AutoSyncSearchDiagnostics, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
+- `AutoSyncProgressivePolicy.kt`: AutoSyncSubtitleKey, AutoSyncContentDigest, AutoSyncProgressiveProposal, AutoSyncProposalSignature, AutoSyncUpgradeDecision, AutoSyncFinalStatus, AutoSyncProgressivePolicy
+- `AutoSyncProgressiveSession.kt`: AutoSyncProgressiveMetrics, AutoSyncSessionSummary, AutoSyncProgressiveSession
+- `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
+- `AutoSyncReferenceProfiles.kt`: distinctReferenceTracks(), groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +10
+- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), lowerBoundCueStart()
+- `AutoSyncRetimeActivity.kt`: targetActivityCoverageAtOffsetSegment(), scoreActivityOffsetSegment(), scoreOrCoverageActivityOffsetSegment(), discoverActivityAlignment(), fineActivitySearch(), startAgreement(), buildActivityTimeline(), countShiftedActivityIntersection(), packedActivityWindow(), activityRangeMask(), +7
+- `AutoSyncRetimeDelayOnly.kt`: findDelayOnlyAlignment(), prepareDelayOnlySearchEvidence(), scoreCoarseRangeInto(), findCoarseTieRangeMs(), buildDelayOnlySearchSeedFromScores(), findDelayOnlyAlignmentPrepared(), buildUniformDelayCues(), medianOf(), refineValidatedDelayOffset(), estimateRefinedAffineTransform(), +2
+- `AutoSyncRetimeDp.kt`: finalizeDiscoveredResult(), retimeWithSeed(), computeDpCenters(), fillBandedDp(), relaxGroup(), backtrackDpGroups(), buildRetimeResultFromGroups(), computeGroupCost()
+- `AutoSyncRetimeGroupedReply.kt`: refineGroupedReplyTiming(), hasSupportingSimpleGroup(), hasAmbiguousReferenceGap(), isValidCueInterval(), isValidRetimedCue(), rejectLocalShiftOutliers(), transplantGroupTiming(), groupCost(), lowerBoundReference(), transformTime(), +3
+- `AutoSyncRetimeSparse.kt`: canTrySparseTarget(), findSparseTargetAlignment(), searchSparseTargetAtMaxOffset(), nearestRefIndex(), evaluateSparsePeakCandidate(), lowerBoundLong(), buildDelayOnlyTimeline()
+- `AutoSyncSubtitleLoading.kt`: loadSelectedSubtitle(), downloadSubtitleTextWithSingle429Retry(), requestSubtitle(), validatedSubtitleBody(), awaitNearCompleteLiveReferences()
+- `EmbeddedSubtitleCueStore.kt`: EmbeddedSubtitleCueStore
+- `EmbeddedSubtitleCues.kt`: findAndParseCuesNearFileEnd(), findSegment(), findInitialTopLevelPositions(), parseSeekHead(), parseTimestampScaleNs(), parseSubtitleTracks(), parseSubtitleCueTimelines(), sortAndDeduplicateInPlace()
+- `EmbeddedSubtitleEbml.kt`: forEachEbmlChild(), vintLengthInt(), readRawId(), readVintSize(), readUnsignedInline(), buildFallbackTrackLabel(), ticksToMs(), findElementIdOffsets(), elementIdBytes(), forEachChild(), +5
+- `EmbeddedSubtitleFetch.kt`: extractElementFromInitialProbe(), fetchElementAt(), fetchRange(), parseContentRange()
+- `EmbeddedSubtitleMatroska.kt`: loadMatroskaCueIndex()
+- `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
+- `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
+
+## tv/ui/screens/player/iec
+
+- `DirectOpenProbeLock.kt`: DirectOpenProbeLock
+- `DtsHdFrameDurationEstimator.kt`: DtsHdFrameDurationEstimator
+- `DtsSilence.kt`: DtsSilence
+- `Iec61937Packer.kt`: DtsHdPackResult, Iec61937Packer
+- `IecAudioTimestampClock.kt`: IecAudioTimestampSample, IecClockReading, IecAudioTimestampClock
+- `IecAudioTrack.kt`: HbrPayload, iecPathName(), IecAudioTrack, IEC_MAX_OUTPUT_LATENCY_US, iecOutputLatencyUs(), IecAudioTrackFactory, PlatformIecAudioTrackFactory, FULL_SIZE_OPEN_ATTEMPTS, FULL_SIZE_RETRY_MS, openIecTrackStepped(), +7
+- `IecFallbackStartWatch.kt`: IecFallbackStartWatch
+- `IecFlushSettleGate.kt`: IecFlushSettleGate
+- `IecHeadRateCheck.kt`: IecHeadRateCheck
+- `IecKeepAliveLedger.kt`: IecKeepAliveLedger
+- `IecKeepAliveLevels.kt`: IecKeepAliveLevels
+- `IecOutputRoutePolicy.kt`: IecOutputRoutePolicy
+- `IecOutputStallWatch.kt`: IecOutputStallWatch
+- `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
+- `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
+- `IecStallMargin.kt`: IecStallMargin
+- `IecSteadyHeadClock.kt`: IecSteadyHeadClock
+- `IecTrackRelease.kt`: IecTrackRelease
+- `LiveDirectAudioPlayback.kt`: LiveDirectAudioPlayback
+- `SourceCopyPool.kt`: SourceCopyPool
+- `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
+- `TrueHdMatPacker.kt`: TrueHdMatPacker
+- `TrueHdSilence.kt`: TrueHdSilence, TrueHdSilenceFeeder
+
+## tv/ui/screens/plugin
+
+- `PluginCards.kt`: PluginStreamGroupingCard(), PluginsEnabledCard(), AddRepositoryInline(), ManageFromPhoneCard()
+- `PluginDialogs.kt`: QrCodeOverlay(), ConfirmRepoChangesDialog(), ConfirmScraperEnableDialog()
+- `PluginRepos.kt`: RepositoryCard(), ScraperCard(), EmptyState(), MessageOverlay()
 
 ## tv/ui/screens/profile
 
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
+- `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), OverlayButton()
+- `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
+- `ProfileSelectionPin.kt`: isProfileSelectKey(), ProfileUnlockDialog(), ProfilePinOverlay()
+
+## tv/ui/screens/search
+
+- `SearchInputField.kt`: SearchInputField()
+- `SearchRecent.kt`: RecentSearchesSection()
 
 ## tv/ui/screens/settings
 
+- `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
+- `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
+- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), nowPlayingActionOptions()
 - `ButtonMapperScreen.kt`: ButtonMapperSettingsContent()
 - `ButtonMapperViewModel.kt`: ButtonMapperViewModel
+- `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
+- `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
+- `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
+- `LauncherDeviceTools.kt`: LauncherDeviceTools()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
+- `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
+- `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
+- `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
+- `SettingsDetailPane.kt`: SettingsDetailPane()
+- `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
+- `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
+- `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
 - `YouTubeTabOrderEditor.kt`: TabOrderEditor()
 
@@ -429,14 +820,41 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
+- `PreflightChecklist.kt`: PreflightChecklist()
+- `SetupComputerSteps.kt`: SetupComputerStepsDialog()
+- `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
+- `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
+- `SetupSuggestions.kt`: SetupSuggestions()
 
 ## tv/ui/screens/stream
 
 - `StreamBestPick.kt`: StreamBestPickViewModel, StreamBestPickCard()
+- `StreamScreenBackdrop.kt`: StreamBackdrop()
+- `StreamScreenBadges.kt`: updateUiStateIfChanged(), scheduleStreamBadgePresentation()
+- `StreamScreenCard.kt`: StreamCard(), PlayerChoiceDialog()
+- `StreamScreenExternal.kt`: getResumePositionMs(), launchExternalPlayer(), launchExternalPlayerPrepared(), abortExternalHandoff(), fetchSubtitlesForExternalPlayer(), buildScrobbleItem(), buildCurrentMediaScrobbleItem()
+- `StreamScreenFilter.kt`: arrangeUsenetOutcomes(), filterByAddon(), viewOf(), scheduleListOrder(), expandFilteredStreamsIfNeeded(), abandonPendingUsenetPlayback()
+- `StreamScreenList.kt`: LoadingState(), ErrorState(), EmptyState(), StreamsList()
+- `StreamScreenPlayback.kt`: rememberPlayedPlugin(), onInternalPlayerLaunching(), isExternalPlayerActive(), isExternalPlayerAutoLaunch(), isAutoNextContinuationAborted(), consumeAbortedAutoNextContinuation(), dismissExternalAutoNextOverlay(), onHostStopped(), prefetchTopUsenet(), stopExternalPlayerTracking(), +7
+- `StreamScreenResolve.kt`: resolveStreamForPlayback(), resolveForPlayback(), resolveAutoPlayStreamForPlayback(), prepareServerStream(), resolveYouTubeStreamForPlayback(), onPlaybackErrorShown(), preparePlayback(), preparePlaybackForStream()
+- `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
+- `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), updateSourceChipsForEmbedded(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
+
+## tv/ui/util
+
+- `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
+- `TryRequestFocus.kt`: tryRequestFocus()
 
 ## tv/youtube
 
+- `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
+- `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
+- `NuTubeMiniWindow.kt`: NuTubeMiniWindow, NuTubeMiniWindowHost(), NuTubeMiniWindowSettingRow()
+- `NuTubeRepeat.kt`: NuTubeRepeat
+- `NuTubeStart.kt`: NuTubeStart
+- `NuTubeTitleCase.kt`: nuTubeTitleCase()
 - `OneTubeBackground.kt`: OneTubeBackground, OneTubeBackgroundSettingRow(), OneTubeBackgroundPlayerHooks()
+- `OneTubeColors.kt`: OneTubeColors
 - `OneTubeStartupBufferPolicy.kt`: OneTubeStartupBufferPolicy
 - `OneTubeStreamRefresh.kt`: OneTubeStreamRefresh
 - `YouTubeAccountScopes.kt`: AccountScope, YouTubeAccountScopes
@@ -456,13 +874,25 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubePlaybackEntryPoint.kt`: YouTubePlaybackEntryPoint
 - `YouTubePlayerPanel.kt`: focusBorder(), YouTubePlayerPanel()
 - `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
+- `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, YouTubeScreen()
+- `YouTubeScreenCards.kt`: ItemCard()
+- `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip(), tabStripEdgeFade()
+- `YouTubeScreenContent.kt`: Content()
+- `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
+- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
 - `YouTubeSettings.kt`: normalizeYouTubeContentRegion(), YouTubeSettings
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
 - `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtUiState, YtItemMenu, YtPlayable, uniqueKey(), cardKey(), YouTubeViewModel
+- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), open(), openChannel(), openSubscribedChannel(), openPlaylistById(), +6
+- `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
+- `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
+- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
+- `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
+- `YouTubeVoiceSearch.kt`: rememberYouTubeVoiceSearch()
 
 ## playstore/tv/core/launcher
 
@@ -476,6 +906,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `VersionTimeMapTest.kt`: VersionTimeMapTest
 
+## app/src/test/java/com/nuvio/tv
+
+- `ProfileTestFixtures.kt`: cachedInProgress(), cachedNextUp(), testWatchProgress(), profileManagerMock(), inMemoryStoreFactory()
+
 ## app/src/test/java/com/nuvio/tv/core/apps
 
 - `AppTileShapeTest.kt`: AppTileShapeTest
@@ -484,10 +918,15 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
 
+## app/src/test/java/com/nuvio/tv/core/image
+
+- `ImageInvalidationBusTest.kt`: ImageInvalidationBusTest
+
 ## app/src/test/java/com/nuvio/tv/core/launcher
 
 - `AccessibilityWatchdogBackoffTest.kt`: AccessibilityWatchdogBackoffTest
 - `ButtonActionExecutorTest.kt`: ButtonActionExecutorTest
+- `ButtonMapperExtraActionsTest.kt`: ButtonMapperExtraActionsTest
 - `ButtonMappingEngineTest.kt`: FakeButtonGestureScheduler, ButtonMappingEngineTest
 - `ButtonMappingRepositoryTest.kt`: ButtonMappingRepositoryTest
 - `HomeButtonRegressionTest.kt`: HomeButtonRegressionTest
@@ -501,21 +940,68 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 
+## app/src/test/java/com/nuvio/tv/core/player
+
+- `FrameRateUtilsHlsProbeTest.kt`: FrameRateUtilsHlsProbeTest
+- `PgsPassthroughSubtitleParserFactoryTest.kt`: PgsPassthroughSubtitleParserFactoryTest
+- `SubtitleFontIdTest.kt`: SubtitleFontIdTest
+
+## app/src/test/java/com/nuvio/tv/core/profile
+
+- `ProfileManagerActiveProfileReadyTest.kt`: ProfileManagerActiveProfileReadyTest
+
 ## app/src/test/java/com/nuvio/tv/core/sync
 
+- `ContinueWatchingSnapshotEvictionTest.kt`: ContinueWatchingSnapshotEvictionTest
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
+
+## app/src/test/java/com/nuvio/tv/core/sync/androidtv
+
+- `AndroidTvChannelSyncServiceProfileTest.kt`: AndroidTvChannelSyncServiceProfileTest
 
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
 
+## app/src/test/java/com/nuvio/tv/core/tracking
+
+- `TrackingSourceControllerCwSnapshotTest.kt`: TrackingSourceControllerCwSnapshotTest
+
+## app/src/test/java/com/nuvio/tv/core/usenet
+
+- `UsenetIndexerOverridesTest.kt`: UsenetIndexerOverridesTest
+
+## app/src/test/java/com/nuvio/tv/data/local
+
+- `ContinueWatchingEnrichmentCacheProfileTest.kt`: ContinueWatchingEnrichmentCacheProfileTest
+- `WatchedSeriesStateHolderLivenessTest.kt`: WatchedSeriesStateHolderLivenessTest
+- `WatchedSeriesTestFixtures.kt`: WATCHED_SERIES_FEATURE, WATCHED_SERIES_IDS_KEY, WATCHED_SERIES_REVALIDATE_KEY, WATCHED_SERIES_RESET_KEY, savedWatchedPrefs(), watchedSeriesFactory(), traktProgressProviderMock(), testWatchProgressRepository(), HookedPreferencesStore
+
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
+- `ServerRepositoryProfileStateTest.kt`: ServerRepositoryProfileStateTest
+
+## app/src/test/java/com/nuvio/tv/data/remote/supabase
+
+- `SupabaseLibrarySyncContractTest.kt`: SupabaseLibrarySyncContractTest
+
+## app/src/test/java/com/nuvio/tv/data/repository
+
+- `CatalogRepositoryPrefetchTest.kt`: CatalogRepositoryPrefetchTest
+- `TraktTrackingProgressProviderTest.kt`: TraktTrackingProgressProviderTest
+
+## app/src/test/java/com/nuvio/tv/domain/model
+
+- `LibraryStatusRulesTest.kt`: LibraryStatusRulesTest
 
 ## app/src/test/java/com/nuvio/tv/launcher
 
 - `ManifestComponentNamesTest.kt`: ManifestComponentNamesTest
+
+## app/src/test/java/com/nuvio/tv/livetv
+
+- `KotlinReflection.kt`: declaredKotlinMethod()
 
 ## app/src/test/java/com/nuvio/tv/livetv/lists
 
@@ -544,10 +1030,64 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RadioStationTest.kt`: RadioStationTest
 
+## app/src/test/java/com/nuvio/tv/ui/components/posteroptions
+
+- `PosterOptionsControllerSeriesRollbackTest.kt`: PosterOptionsControllerSeriesRollbackTest
+
+## app/src/test/java/com/nuvio/tv/ui/navigation
+
+- `DetailEntryEpisodeFocusRouteTest.kt`: DetailEntryEpisodeFocusRouteTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/account
+
+- `AccountServerEntryTest.kt`: AccountServerEntryTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/detail
+
+- `MetaDetailsViewModelProfileTest.kt`: MetaDetailsViewModelProfileTest
+- `SeriesWatchedBadgeSyncTest.kt`: SeriesWatchedBadgeSyncTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/home
+
+- `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
+- `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
+- `HomeStartupReviewFixesTest.kt`: HomeStartupReviewFixesTest
+- `ModernHeroSceneStateTest.kt`: ModernHeroSceneStateTest
+- `ModernHomeHeroBackdropSlotTest.kt`: ModernHomeHeroBackdropSlotTest
+- `ModernHomeStoresTest.kt`: ModernHomeStoresTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
+- `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
+- `RedirectPinningDataSourceTest.kt`: RedirectPinningDataSourceTest
+- `SubtitleSyncActionsTest.kt`: SubtitleSyncActionsTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
+
+## app/src/test/java/com/nuvio/tv/ui/screens/player/autosync
+
+- `AutoSyncLocalAlignmentTest.kt`: AutoSyncLocalAlignmentTest
+- `AutoSyncProgressivePolicyTest.kt`: AutoSyncProgressivePolicyTest
+- `AutoSyncProgressiveSessionTest.kt`: AutoSyncProgressiveSessionTest
+- `AutoSyncProgressiveTestFixtures.kt`: AutoSyncProgressiveTestFixtures
+
+## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
+
+- `Iec61937PackerTest.kt`: Iec61937PackerTest
+- `IecTrackReleaseTest.kt`: IecTrackReleaseTest
+- `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/profile
+
+- `ProfileDeleteRemoteStepsTest.kt`: ProfileDeleteRemoteStepsTest
+
+## app/src/test/java/com/nuvio/tv/ui/util
+
+- `ImeTeardownKeyBypassTest.kt`: ImeTeardownKeyBypassTest
+
+## app/src/test/java/com/nuvio/tv/updater
+
+- `UpdateInstallRouteTest.kt`: UpdateInstallRouteTest
 
 ## app/src/test/java/com/nuvio/tv/youtube
 
@@ -563,6 +1103,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeDeviceProfileTest.kt`: YouTubeDeviceProfileTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
+- `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
+
+## baselineprofile/src/main/java/com/nuvio/tv/baselineprofile
+
+- `NuvioVariants.kt`: SettingsLabels, Variant, runVariant()
 
 ## mediaservicecore/j2v8
 
@@ -572,13 +1117,152 @@ shared helpers: `docs/HELPERS.md`.
 
 - `build.gradle.kts`
 
+## mediaservicecore/mediaserviceinterfaces/ours/com/liskovsoft/mediaserviceinterfaces
+
+- `ContentService.java`: ContentService
+- `ServiceManager.java`: ServiceManager
+- `SignInService.java`: SignInService
+
+## mediaservicecore/mediaserviceinterfaces/ours/com/liskovsoft/mediaserviceinterfaces/data
+
+- `MediaItemMetadata.java`: MediaItemMetadata
+
 ## mediaservicecore/sharedutils
 
 - `build.gradle.kts`
 
+## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/helpers
+
+- `FileHelpers.java`: FileHelpers
+
+## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/okhttp
+
+- `DohProviders.kt`: DohProviders
+- `OkHttpManager.java`: OkHttpManager
+
+## mediaservicecore/sharedutils/ours/com/liskovsoft/sharedutils/rx
+
+- `RxHelper.java`: RxHelper
+
 ## mediaservicecore/youtubeapi
 
 - `build.gradle.kts`
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/converters/jsonpath/typeadapter
+
+- `JsonPathSkipTypeAdapter.java`: JsonPathSkipTypeAdapter
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/helpers
+
+- `RetrofitOkHttpHelper.kt`: RetrofitOkHttpHelper
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/googlecommon/common/locale
+
+- `LocaleManager.java`: LocaleManager
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/nsigsolver/common
+
+- `InfoExtractor.kt`: InfoExtractor
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/potokennp2/generators
+
+- `PoTokenWebView.kt`: PoTokenWebView
+- `PoTokenWebView4.kt`: PoTokenWebView4
+- `TvPoTokenWebView4.kt`: TvPoTokenWebView4
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/potokennp2/misc
+
+- `JavaScriptUtil.kt`: parseChallengeData(), parseDescrambledChallengeData(), parseLooseJSON(), parseIntegrityTokenData(), stringToU8(), u8ToBase64()
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/app/visitor
+
+- `ClientVisitorService.kt`: ClientVisitorService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/auth/V2
+
+- `AuthService.java`: AuthService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/browse/v2
+
+- `BrowseApiHelper.kt`: BrowseApiHelper
+- `BrowseService2.kt`: BrowseService2
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/comments/gen
+
+- `CommentsResult.kt`: CommentsResult
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/comments/impl
+
+- `CommentGroupImpl.kt`: CommentGroupImpl
+- `CommentItemImpl.kt`: CommentItemImpl
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/helpers
+
+- `AppClient.kt`: AppClient
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/models/gen
+
+- `CommonHelper.kt`: getText(), getAccessibilityLabel(), getOptimalResThumbnailUrl(), getHighResThumbnailUrl(), getUrl(), getBrowseId(), getParams(), getOverlayToggleButton(), getOverlaySubscribeButton(), isSubscribed(), +57
+- `CommonItems.kt`: NavigationEndpointItem, PopupActionItem, OverlayPanelRenderer, BrowseEndpoint, WatchEndpointItem, ChannelsEndpoint, CommentEndpoint, DefaultServiceEndpoint, ToggledServiceEndpoint, ShowEngagementPanelEndpoint, +42
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/common/models/items
+
+- `ItemWrapper.java`: ItemWrapper
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/formatbuilders/mpdbuilder
+
+- `YouTubeMPDBuilder.java`: YouTubeMPDBuilder
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube
+
+- `InnertubeService.kt`: InnertubeService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube/initialresponse
+
+- `InitialResponseService.kt`: InitialResponseService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/innertube/utils
+
+- `Constants.kt`: URLS, CLIENTS, CLIENT, CLIENT_NAME_IDS, STREAM_HEADERS, INNERTUBE_HEADERS_BASE, SUPPORTED_CLIENTS
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/gen
+
+- `WatchNextHelper.kt`: isSubscribed(), getChannelId(), getThumbnails(), getParams(), getNotificationPreference(), getSubscriberCount(), getShortSubscriberCount(), getSuggestedSections(), getVideoMetadata(), getNextVideoItem(), +60
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/next/v2/impl
+
+- `MediaItemMetadataImpl.kt`: MediaItemMetadataImpl
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service
+
+- `YouTubeContentService.java`: YouTubeContentService
+- `YouTubeServiceManager.java`: YouTubeServiceManager
+- `YouTubeSignInService.java`: YouTubeSignInService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service/data
+
+- `YouTubeMediaItem.java`: YouTubeMediaItem
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/service/internal
+
+- `YouTubeAccountManager.java`: YouTubeAccountManager
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/V2
+
+- `VideoInfoApiHelper.java`: VideoInfoApiHelper
+- `VideoInfoService.java`: VideoInfoService
+
+## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/models
+
+- `VideoInfo.java`: VideoInfo
+
+## vpn-android/src/main/java/com/nuvio/vpn/android
+
+- `VpnIptvBypass.java`
+
+## vpn-android/src/test/java/com/nuvio/vpn/android
+
+- `VpnIptvBypassTest.java`
 
 # Part 2: came with NuvioPlusIPTV
 
@@ -611,11 +1295,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppFeaturePolicy.kt`: AppFeaturePolicy
 
-## full/tv/core/launcher
-
-- `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
-- `AdbTunnelVpnService.kt`: AdbTunnelVpnService
-
 ## full/tv/core/plugin
 
 - `FetchResponseHeaders.kt`: toPluginResponseHeaders(), truncateString()
@@ -646,7 +1325,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateDexMetadata.kt`: UpdateDexMetadata
 - `UpdateDownloadStore.kt`: UpdateDownloadStore
 - `UpdateInstallResultReceiver.kt`: UpdateInstallResultReceiver
-- `UpdateInstallRoute.kt`: UpdateInstallRoute, updateInstallRoute()
 - `UpdateJobService.kt`: UpdateJobService
 - `UpdatePlaybackPolicy.kt`: AutomaticUpdateDeferred, UpdatePlaybackPolicy
 - `UpdatePreferences.kt`: updateStoreForSetupSync(), UpdatePreferences
@@ -679,18 +1357,9 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +4
-- `MainSidebarLegacy.kt`: LegacySidebarScaffold()
-- `MainSidebarModern.kt`: ModernSidebarScaffold()
-- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
-- `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
-- `StartupSplashOverlay.kt`: StartupSplashOverlay()
-
-## tv/core/apps
-
-- `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
 
 ## tv/core/auth
 
@@ -781,15 +1450,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
-## tv/core/launcher
-
-- `ButtonMapperExtraActions.kt`: MappablePage, ButtonMapperExtraActions
-- `DebugStrictMode.kt`: DebugStrictMode
-- `FireTvHomeCover.kt`: FireTvHomeCover
-- `NavigationSounds.kt`: NavigationSounds
-- `StartPageReturn.kt`: StartPageReturn
-- `WakeFocusRescue.kt`: WakeFocusRescue
-
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -834,23 +1494,11 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeShufflePlayback.kt`: PlaybackShuffleState, EpisodeShufflePlayback
 - `ExternalAutoNextNavigationEvents.kt`: ExternalAutoNextNavigationEvents
 - `ExternalAutoNextPolicy.kt`: ExternalAutoNextPolicy
-- `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackKeepAliveService.kt`: ExternalPlaybackKeepAliveService
-- `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
-- `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
-- `ExternalPlaybackProgress.kt`: startZidooMonitor(), getResumePosition(), saveProgress(), saveCloudProgress(), buildScrobbleItem()
-- `ExternalPlaybackResult.kt`: onActivityResult(), processResult(), resolveFallbackDurationMs(), currentSavedProgress(), fetchRuntimeMsFromMeta()
 - `ExternalPlaybackTracker.kt`: shouldSendSkipSegments(), EXTERNAL_CONTENT_END_TYPES, EXTERNAL_CONTENT_END_TOLERANCE_SECONDS, externalSkipIntervals(), ExternalPlaybackMetadata, ExternalAutoNextEpisode, ExternalAutoNextOverlay, ExternalNextEpisodeSnapshot, resolveExternalNextEpisodeSnapshot(), ExternalPlaybackTracker
 - `ExternalPlayerLauncher.kt`: ExternalPlayerLauncher
 - `ExternalPlayerResultContract.kt`: SubtitleInput, ExternalPlayerInput, ExternalPlayerResult, ExternalPlayerResultContract
 - `FilenameEpisodeMatcher.kt`: FilenameEpisodeMatcher
-- `FrameRateCache.kt`: sanitizeHeaders(), streamHeadersForAfrProbe(), extractorProbeHeaders(), hasNextLibBlockingHeaders(), buildCacheKey(), getCachedFrameRate(), cacheFrameRate(), clearFrameRateCache()
-- `FrameRateContainers.kt`: isMp4Source(), parseContentRangeTotalLength(), patchMdatHeaderForCompactMp4(), hasFtypAtom(), hasEbmlHeader(), hasMoovAtom(), resolveMp4TailStartAfterMdat(), walkMp4BoxesForMdatEnd(), findNextBoxOffsetAfterMdat(), fetchHttpRangeToFile(), +1
-- `FrameRateDetect.kt`: snapToStandardRate(), averageSampleDurationUs(), snapProbeRateByFrameDuration(), isValidVideoFrameRate(), warmHttpOriginForAfrProbe(), detectFrameRateFromSource(), detectFrameRateFromNextLib(), detectFrameRateFromExtractor()
-- `FrameRateDisplay.kt`: matchesTargetRefresh(), pickBestForTarget(), refreshError(), refreshWeight(), recordOriginalMode(), refineFrameRateForDisplay(), chooseBestModeForFrameRate(), hasValidVideoSize(), normalizedSize(), resolutionCandidateGroups(), +5
-- `FrameRateHls.kt`: HlsMediaSegment, HlsMediaPlaylist, isHlsSource(), withFallbackVideoSize(), decodeInlineHlsPlaylist(), percentDecodeDataUriPayload(), looksLikeHlsPlaylistText(), fileStartsWithHlsPlaylist(), readPlaylistTextIfPlaylist(), fetchHttpRangeBytes(), +27
-- `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
-- `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithNextLibFromLocalFile(), detectFrameRateWithNextLib(), detectFrameRateWithExtractor(), shouldUseNextLibProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
 - `FrameRateUtils.kt`: FrameRateUtils
 - `HevcDvRpuStripper.kt`: ExposedByteArrayOutputStream, HevcDvRpuStripper
 - `HevcHdr10PlusStripper.kt`: HevcHdr10PlusStripper
@@ -862,7 +1510,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MovieStartupTrace.kt`: MovieSourceFailure, MovieStartupStep, MovieStartupTrace
 - `MovieStartupWorkers.kt`: MovieStartupWorkers
 - `OpenSubtitlesHasher.kt`: OpenSubtitlesHasher
-- `PgsPassthroughSubtitleParserFactory.kt`: PgsPassthroughSubtitleParserFactory, isPgs(), decodeRawPgs()
 - `PlaybackDeviceSupport.kt`: PlaybackDeviceSupport
 - `PlayerSessionTracker.kt`: PlayerSessionTracker
 - `QualityRules.kt`: LowQualityGroups, QualityRules, QualityRulesJson
@@ -888,7 +1535,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ChunkIndexProvider.java`: ChunkIndexProvider
 - `DefaultEbmlReader.java`
 - `DolbyVisionCompatibility.java`
-- `DtsStreamType.java`
 - `DtsUtil.java`
 - `EbmlProcessor.java`: EbmlProcessor
 - `EbmlReader.java`
@@ -1012,13 +1658,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MetaPreviewEnricher.kt`: MetaPreviewEnricher
 - `TmdbCollectionSourceResolver.kt`: TmdbSourceImportMetadata, TmdbCollectionSourceResolver
-- `TmdbMetadataEntity.kt`: fetchEntityBrowse(), fetchEntityHeader(), fetchEntityRailPage(), mapEntityDiscoverResult(), buildEntityMediaOrder(), normalizeEntitySourceType(), movieSortBy(), tvSortBy(), buildShowYearRange()
-- `TmdbMetadataImages.kt`: buildImageUrl(), normalizeTmdbLanguage(), selectBestLocalizedImagePath(), mapAggregateCreditsToStandard()
-- `TmdbMetadataModels.kt`: TmdbMovieCollection, TmdbEnrichment, TmdbEpisodeEnrichment, TmdbEntityKind, TmdbEntityMediaType, TmdbEntityRailType, TmdbEntityHeader, TmdbEntityRail, TmdbEntityBrowseData, TmdbEntityRailPageResult
-- `TmdbMetadataPeople.kt`: fetchPersonDetail(), shouldPreferCrewCredits(), mapMovieCreditsFromCast(), mapMovieCreditsFromCrew(), mapTvCreditsFromCast(), mapTvCreditsFromCrew()
-- `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataService.kt`: TMDB_TRAILER_FALLBACK_LANGUAGE, TMDB_SEASON_REQUEST_CONCURRENCY, YOUTUBE_VIDEO_ID_REGEX, TmdbMetadataService, LANGUAGE_DEFAULT_REGION, toEnrichment(), discoverResultsContainCjkTitles(), englishDiscoverTitlesById(), personCreditsContainCjkTitles(), englishCreditTitlesById(), +5
-- `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TmdbService.kt`: TmdbService, TmdbImages
 
 ## tv/core/torrent
@@ -1130,14 +1770,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MemberAccessDataStore.kt`: MemberAccessDataStore
 - `MemberCatalogStorage.kt`: MemberCatalogStorage
 - `PlayerSettingsDataStore.kt`: PlayerSettingsDataStore
-- `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), setForceOpticalPassthrough(), setSkipSilence(), +8
-- `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +23
-- `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
-- `PlayerSettingsDataStoreDecoder.kt`: setMpvHardwareDecodeMode(), setMpvHi10pGnextSoftwareFallbackEnabled(), setLibassRenderType(), setLibassRenderScale(), setLibassRenderMode(), setDv5ToDv81Enabled(), setDv7ToDv81PreserveMappingEnabled(), setDv7HandlingMode(), setDv7LibdoviModeOverride(), setStripHdr10PlusSei(), +2
-- `PlayerSettingsDataStoreLanguages.kt`: parseSubtitleOrganizationMode(), parseMpvHardwareDecodeMode(), normalizeSelectableLanguageCode(), normalizeSecondaryAudioLanguageCode(), resolveDeviceSubtitleLanguage(), resolveSubtitlePreferredLanguage()
-- `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +2
-- `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), setSubtitleOutlineColor(), setSubtitleOutlineWidth(), setSubtitleHdrStyleEnabled(), +14
-- `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +19
 - `PluginDataStore.kt`: PluginDataStore
 - `PluginSyncProfile.kt`: PluginSyncProfile, effectivePluginProfileId()
 - `ProfileDataStore.kt`: profileDataStore, ProfileDataStore, ProfileJson
@@ -1335,7 +1967,6 @@ shared helpers: `docs/HELPERS.md`.
 - `GitHubContributorsRepository.kt`: GitHubContributor, GitHubContributorsRepository
 - `ImdbEpisodeRatingsRepository.kt`: ImdbEpisodeRatingsRepository
 - `LibraryRepositoryImpl.kt`: LibraryRepositoryImpl
-- `LibraryStatusAutomation.kt`: LibraryStatusAutomation
 - `MDBListRepository.kt`: MDBListRepository
 - `MemberAccessRepository.kt`: MemberAccessStaleAfterMs, MemberAccessRepository, shouldRefreshMemberAccess(), memberAccessRetryDelayMs(), resolveMemberAccess()
 - `MembershipOverviewRepository.kt`: MembershipOverviewRepository
@@ -1356,7 +1987,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktCommentsService.kt`: TraktCommentsType, ResolvedCommentsTarget, TraktCommentsPage, TraktCommentsService, filterDisplayableComments(), containsInlineSpoilers(), stripInlineSpoilerMarkup(), toTraktPathId(), toBestCommentsPathId()
 - `TraktEpisodeMapping.kt`: EpisodeMappingEntry, parseEpisodeAiredAtMs(), remapEpisodeByTitleOrIndex(), reverseRemapEpisodeByTitleOrIndex(), hasSameSeasonStructure(), hasSameSeasonNumbers()
 - `TraktEpisodeMappingService.kt`: TraktEpisodeResolution, AddonEpisodeResolution, TraktEpisodeMappingService
-- `TraktEpisodeMappingStorage.kt`: TraktEpisodeMappingStorage, AndroidTraktEpisodeMappingStorage
 - `TraktIdUtils.kt`: ParsedContentIds, parseContentIds(), normalizeContentId(), toTraktPathId(), extractYear(), parseIsoToMillis(), toTraktIds(), hasAnyId(), isTraktCompatibleId(), resolveEffectiveContentId()
 - `TraktLibraryService.kt`: TraktLibraryService
 - `TraktRelatedService.kt`: TraktRelatedType, ResolvedRelatedTarget, TraktRelatedService, toTraktPathId(), toBestRelatedPathId()
@@ -1366,11 +1996,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TraktTrackingProgressProvider.kt`: TraktTrackingProgressProvider, withinContinueWatchingWindow(), shouldRetainTraktLocalProgress(), shouldRetainTraktLocalWatchedEpisode(), traktContinueWatchingCutoffEpochMs(), shouldUseTraktNextUpSeed()
 - `TraktTrackingProvider.kt`: TraktTrackingProvider
 - `TraktTrackingScrobbler.kt`: TraktTrackingScrobbler
-- `WatchProgressRepositoryHistory.kt`: addonEpisodeVideoId(), resolveAddonContentType(), removeFromHistoryInternal(), removeFromHistoryBatchInternal(), emitAddonWatchedEvents(), markAsCompletedInternal(), markAsCompletedBatchInternal(), resolveRemoteDeleteKeys()
 - `WatchProgressRepositoryImpl.kt`: RemoteProgressWriteDeduplicator, resolveProviderEpisodeProgress(), WatchProgressRepositoryImpl
-- `WatchProgressRepositoryMetadata.kt`: canAttemptMetadata(), recordMetadataAttempt(), hydrateMetadata(), fetchContentMetadata(), enrichWithMetadata(), hydrateProgressArtwork(), parseRuntimeToMs()
-- `WatchProgressRepositoryProviders.kt`: acknowledgeReportedProviderMarks(), pendingMarksReportedBy(), activeProgressProviderFlow(), profileProgressProviderFlow(), activeProgressProvider(), connectedProgressProviders(), isMalformedNextUpSeedContentId()
-- `WatchProgressRepositorySync.kt`: triggerRemoteSync(), triggerWatchedItemsSync(), syncServerWatched(), restoreServerWatched(), broadcastHistoryAdd(), broadcastHistoryRemoval()
 
 ## tv/data/simkl
 
@@ -1478,7 +2104,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ImdbRatingVisibility.kt`: HomeImdbRatingsVisibility, DetailImdbRatingsVisibility
 - `LibraryListTabLocalization.kt`: trackingSourceTitle(), localizedTitle(), titleRes, libraryToggleMessage()
 - `LibraryModels.kt`: LibraryEntry, LibrarySourceMode, LibraryListPrivacy, LibraryListTab, ListMembershipSnapshot, ListMembershipChanges, LibraryEntryInput
-- `LibraryStatusRules.kt`: LibraryStatusChange, LibraryStatusRules
 - `LibrarySyncModels.kt`: LIBRARY_SNAPSHOT_VERSION, LibrarySyncKey, LibraryDeltaEvent, LibrarySyncState, LibrarySnapshotApplyResult, LibraryDeltaApplyResult, toLibrarySyncKey(), librarySyncIdentity()
 - `LibrarySyncReducer.kt`: LibrarySyncReducer
 - `MDBListRatings.kt`: MDBListRatings, RottenTomatoesStatus, MDBListRatingsResult
@@ -1521,7 +2146,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
-- `AppIconSplash.kt`: AppIconSplash
 
 ## tv/livetv/branding
 
@@ -1531,32 +2155,19 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/calendar
 
 - `CalendarBuildWork.kt`: CalendarBuildWork
-- `CalendarDayRows.kt`: DayRows(), seasonDrop()
 - `CalendarDetailExtras.kt`: CalendarBell, rememberCalendarBell(), rememberShowBell(), CalendarNextLine(), rememberEpisodeLiveTv()
 - `CalendarEntryPoint.kt`: CalendarEntryPoint
-- `CalendarGames.kt`: GameArt(), GameHubCard()
-- `CalendarGrids.kt`: PosterGrid(), FollowingGrid()
 - `CalendarGuideWork.kt`: CalendarGuideWork
-- `CalendarHero.kt`: entryLine(), HeroBackdrop(), Hero()
 - `CalendarHomeFeed.kt`: CalendarHomeFeed
 - `CalendarLists.kt`: AirFilter, CalendarPeriods, rememberCalendarKindEntries(), rememberCalendarPeriods(), rememberCalendarAiring(), rememberCalendarWeekDays(), calendarWhenOf()
 - `CalendarLiveBell.kt`: LiveBell, rememberLiveBell()
 - `CalendarLiveMenu.kt`: MenuAction, LiveMenuHandlers, liveActions(), whenLabel(), LiveBadges(), CalendarMenu(), ChannelPicker(), SwitchMark(), ShowChannelPicker(), LiveMenuState, +5
 - `CalendarModels.kt`: CalendarFollow, CalendarFollowing, CalendarHidden, CalendarKind, CalendarTag, CalendarGuideHit, CalendarTeam, CalendarPlan, CalendarLiveStatus, CalendarReason, +7
-- `CalendarMonth.kt`: MonthView()
 - `CalendarNav.kt`: CalendarNav
-- `CalendarParts.kt`: Pill(), TabPill(), SwitchPill(), Segmented(), Divider(), IconPill(), TagChip(), EmptyNote(), whenOf(), cardTime(), +3
 - `CalendarRepository.kt`: CalendarRepository
-- `CalendarRepositoryBuild.kt`: build(), buildCheckpoint(), buildLocked(), gamesFingerprint(), followedEventLeagues(), withGames(), gameEntries()
-- `CalendarRepositoryEpisodes.kt`: cachedTvmazeId(), stale(), episodesOf(), nuvioEpisodesOf(), moviesOf(), loadAiring()
-- `CalendarRepositoryFollow.kt`: text(), start(), refresh(), isFollowed(), toggleFollow(), hide(), unhide(), dropped(), candidates(), seenEpisodes()
-- `CalendarRepositoryGuide.kt`: matchGuide(), matchGuideNow(), pickKey(), rematch(), rematchNow(), channelLabel(), episodeEntry(), episodeEntryNow(), savedChoice(), savedChannels(), +12
-- `CalendarRepositoryLive.kt`: liveKey(), knownLiveTitle(), liveTitle(), isLiveBellOn(), toggleLiveBell(), showInfo(), movieDates(), publishHome()
-- `CalendarRepositoryRecording.kt`: isRecording(), record(), channelOf(), channelFor(), episodeKey(), channelsOf(), bestHit(), recordingOf(), recordingById(), recordingUrl(), +7
 - `CalendarScreen.kt`: NoTeamColor, HELD_ROW_MS, HERO_H, FOCUS_SCALE, focusRing(), homeMark(), cardFocus(), keepFocusIn(), dayKey(), CalendarScreen()
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel
-- `CalendarWeek.kt`: WeekView()
 
 ## tv/livetv/crash
 
@@ -1578,11 +2189,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DnsFallbackResolver.kt`: DnsFallbackAnswer, DnsFallbackResolver
 - `DownloadContent.kt`: DownloadContent
 - `EpgDatabase.kt`: EpgDatabase, HOUR_MS, MAX_SHOW_MS, LIGHT_COLUMNS, FULL_COLUMNS, LISTING_VALUES, GID_CHUNK, PURGE_BATCH, LINK_PAGE, LINK_READ_TRIES, +3
-- `EpgDatabaseReads.kt`: links(), readStableLinks(), forEachLinkRow(), readLinks(), groups(), allGroups(), readAllGroups(), mappedChannels(), range(), nowNext(), +12
-- `EpgDatabaseRevisions.kt`: addColumnIfMissing(), putFingerprint(), parts(), revision(), putRevision(), newRevision(), fingerprint(), hasPendingTitleMigration()
-- `EpgDatabaseSources.kt`: startSource(), markUnfinishedDead(), sourceState(), sourceExtraIds(), sourceChannels(), guideChannels(), releaseUnused(), applyGuide(), putAuto(), forgetSource(), +3
-- `EpgDatabaseSports.kt`: ensureSportsTables(), sportsRowsInfo(), sportsRowsWords(), startSportsRows()
-- `EpgDatabaseWrites.kt`: putChannelRange(), deleteChannels(), purgeDead(), purgeDeadNow(), emptyOut(), emptyOutNow(), gently(), clearUpLater(), tidy(), bindListing(), +3
 - `ForgivingTls.kt`: ForgivingTls
 - `ForkDns.kt`: DnsChoice, ForkDns
 - `ForkDnsLookup.kt`: ForkDnsLookup
@@ -1601,24 +2207,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPosterResolver.kt`: LiveTvPosterResolver
 - `LiveTvPosterStore.kt`: LiveTvPosterStore
 - `LiveTvPreferences.kt`: LiveTvPreferences, HiddenView, HiddenEverywhere
-- `LiveTvPreferencesCalendar.kt`: mineOrShared(), editMine(), editCalendarFollows(), editCalendarHiddenShows(), editCalendarChannelPicks(), editTitleMatchFixes(), editRecordingWatched(), editCalendarPlans(), saveListChannelDefs(), writeSettings()
-- `LiveTvPreferencesChannelState.kt`: setChannelHidden(), updateHiddenGroups(), updateHiddenChannels(), clearHiddenChannels(), setPlaylistShownOn(), setGroupHidden(), setGroupFavorite(), clearHiddenGroups(), setFavoritesIn(), moveFavorite(), +7
-- `LiveTvPreferencesChannels.kt`: setChannelName(), catchupLinkForms(), setCatchupLinkForm(), forgetLearnedCatchupHls(), forgetLearnedCatchupHlsOnce(), setChannelLogo(), setChannelNumber(), setGroupName(), moveGroup(), createCustomGroup(), +7
-- `LiveTvPreferencesExtras.kt`: editHomeRows(), setPictureShape(), clearEpgOverrides(), setGroupLocked(), addReminder(), removeReminder(), pruneReminders(), setChannelAudio(), setChannelCaptions(), setChannelQuality(), +24
-- `LiveTvPreferencesJson.kt`: decodePlaylists(), encodePlaylists(), decodeEpgs(), encodeEpgs(), decodeStringList(), encodeStringList(), decodeListMap(), encodeListMap(), decodeStringMap(), encodeStringMap(), +2
-- `LiveTvPreferencesProfiles.kt`: my(), decodeMatch(), groupsOf(), encodeMatch(), seededKey(), menuSeededKey(), sportsFlagFromJson(), withSportsFlag(), sportsFlagFor(), profileView(), +10
-- `LiveTvPreferencesSources.kt`: moveTimeShiftsToSources(), moveTimeShifts(), noteRemovedSources()
-- `LiveTvPreferencesSync.kt`: syncString(), isExternalBackupKey(), migrateLegacyUsenet(), sharingRead(), sharingWrite(), sharingExport(), sharingRestore()
 - `LiveTvRepository.kt`: LiveTvStatus, LiveTvRepository, readNBytesCompat()
-- `LiveTvRepositoryChannels.kt`: fingerprintDiff(), channelsFingerprint(), playlistSegment(), loadSavedChannels(), segmentsOf(), saveChannels(), saveSkipped(), loadSkipped(), watchHidden(), syncHidden(), +2
-- `LiveTvRepositoryDownloads.kt`: downloadGuide(), downloadM3u(), notAPlaylist(), stampFile(), contentStamp(), markChanged(), sameDecoded(), firstBytes(), getText(), httpError(), +5
-- `LiveTvRepositoryGuideBuild.kt`: buildPrograms(), scheduleSkippedGuideRetry(), buildProgramsInner(), addHit(), readGuideCollapse(), writeGuideCollapse(), clearGuideCollapse(), guideRank(), cleanListings(), resolveOverlaps(), +2
-- `LiveTvRepositoryGuideMatch.kt`: guideKeyFor(), guideKeysFor(), guideFingerprint(), nameMatchOff(), targetStamp(), tvgShiftStamp(), guideParts(), dropRemovedPlaylistsFromGuide(), guideShiftMs(), collectEpgTargets(), +6
-- `LiveTvRepositoryGuideRanges.kt`: ensureRange(), ensureBrowseRange(), releaseOffScreenGuide(), providerGuideCoverage(), ensureFullRange(), loadXtreamArchive(), loadStalkerArchive(), listingsBetween(), ensureChannelSchedule(), ensureSchedulePreview(), +5
-- `LiveTvRepositoryGuideRead.kt`: ensureEpgDetails(), liveGuideKeys(), mappedGuideKeys(), pinnedGuideWindows(), retainGuideRanges(), publishGuideBase(), guideClock(), priorityKeys(), browsingRange(), browsingNowNext(), +10
-- `LiveTvRepositoryProviders.kt`: ensureCurrentStalker(), decodeStalkerEntry(), downloadStalker(), downloadStalkerGuide(), downloadXtream(), xtreamExtension(), downloadAddonGuide(), addonListMoved(), downloadAddonList(), writeXtreamPlaylist(), +12
-- `LiveTvRepositoryRefresh.kt`: refreshInternal(), waitForUpdateWindow(), sweepLeftoverFiles(), sweepStrayTempFiles(), refreshBody(), finishGuideRefresh(), rebuildLocked(), awaitMovieForStartupRead(), setStatus(), statusText(), +9
-- `LiveTvRepositorySources.kt`: addPlaylist(), addGuideForNewPlaylist(), setPlaylistGuide(), addAddonList(), updatePlaylistNow(), setGuideNameMatch(), addXtream(), addStalker(), updatePlaylist(), renamePlaylist(), +17
 - `LogoLibrary.kt`: LogoChoice, LogoLibrary, TmdbLogos, ChannelNameCleaner
 - `M3uParser.kt`: M3uEntry, M3uPlaylist, M3uParser
 - `MemoryPressure.kt`: MemoryPressure
@@ -1641,22 +2230,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/home
 
-- `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
-- `HomeLiveRowSection.kt`: HomeLiveRowStyle, HomeLiveRowSection(), HomeRowScroll(), homeRowGames(), homeRowFallbackEvents(), upcomingLabel()
-- `HomeLiveRowSection.kt`: HomeLiveRowStyle, HomeLiveRowSection(), HomeRowScroll(), homeRowGames(), homeRowFallbackEvents(), upcomingLabel()
 - `HomeLiveRowSection.kt`: HomeLiveRowStyle, HomeLiveRowSection(), HomeRowScroll(), homeRowGames(), homeRowFallbackEvents(), upcomingLabel()
 - `HomeLiveRowsViewModel.kt`: HomeLiveRowsViewModel
 - `HomeRowChannels.kt`: homeRowGroup(), homeRowChannelSelections(), rowUser()
 - `HomeRowChoices.kt`: VodRowChoice, SportsRowChoice, HomeRowChoices
 - `HomeRowDialogs.kt`: Heading(), AddHomeRowDialog(), Choice(), emptyNote(), HomeRowOptionsDialog()
-- `HomeRowDialogs.kt`: Heading(), AddHomeRowDialog(), Choice(), emptyNote(), HomeRowOptionsDialog()
-- `HomeRowDialogs.kt`: Heading(), AddHomeRowDialog(), Choice(), emptyNote(), HomeRowOptionsDialog()
-- `HomeRows.kt`: HomeLiveRow, isLiveHomeRowKey(), HomeLiveRows
-- `HomeRows.kt`: HomeLiveRow, isLiveHomeRowKey(), HomeLiveRows
 - `HomeRows.kt`: HomeLiveRow, isLiveHomeRowKey(), HomeLiveRows
 - `HomeRowsSetupViewModel.kt`: HomeRowsSetupViewModel
-- `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()
-- `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()
 - `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()
 - `HomeVodRowsHost.kt`: HomeVodActions, HomeVodPosterActions, LocalHomeVodActions, HomeVodRowsHost()
 - `LauncherCards.kt`: CardShape, CardTag, Tags, CardSpec, LauncherCards
@@ -1683,7 +2263,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaylistAddressInput.kt`: playlistAddressPrefix(), completePlaylistAddress()
 - `PlaylistServerChanges.kt`: PlaylistServerChanges
 - `SourceLookupReport.kt`: SourceLookupReport
-- `SpecialGroupTitles.kt`: SpecialGroupTitles
 
 ## tv/livetv/multiview
 
@@ -1709,12 +2288,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ManageVodGroupsPanel.kt`: ManageVodGroupsPanel()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
-- `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
-- `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
-- `OnDemandDatabaseImport.kt`: categoryName(), fingerprint(), replace(), removeExcept()
-- `OnDemandDatabaseLearning.kt`: mutateBrowseCache(), browseTransaction(), createTidyGenreTable(), createMatchTable(), createLanguageTable(), savedMatches(), saveMatch(), needingLanguage(), knownLanguages(), saveLanguages(), +6
-- `OnDemandDatabasePosters.kt`: createPrefixTable(), learnPrefixes(), hasLearnedPrefixes(), loadPrefixes(), createPosterFixTable(), posterFix(), setPosterFix(), createPosterTable(), cachedPoster(), cachePoster(), +2
-- `OnDemandDatabaseQueries.kt`: count(), hasAny(), categories(), inOrder(), moviesWithTmdb(), search(), versions(), tagAdultTitles(), adultMark(), categoryNames(), +5
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
 - `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
 - `OnDemandLanguages.kt`: OnDemandLanguages
@@ -1726,13 +2299,6 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandSeeAll.kt`: OnDemandSeeAll()
 - `OnDemandStreams.kt`: OnDemandEntryPoint, onDemandRepository(), OnDemandStreams
 - `OnDemandViewModel.kt`: OnDemandSection, OnDemandUiState, OnDemandTarget, OnDemandViewModel, rethrowCancel(), interleaveByPlaylist()
-- `OnDemandViewModelBrowse.kt`: selectKind(), select(), searchEverywhere(), search(), loadMore(), refreshNow(), refreshGenres(), toggleGenres(), setSort(), isLocked(), +9
-- `OnDemandViewModelHomeActions.kt`: optionsForItem(), requestTrailer(), stopTrailers(), continueWatching(), withoutRemovedFromHome(), removeFromHome(), continueTarget(), resetGroups(), loadItems()
-- `OnDemandViewModelHomeCache.kt`: excluded(), discardHomeCard(), rememberHomeMatch(), forgetHomeMatch(), homeMatchId(), markHomeChanged(), setHomeItems(), appendHomeItems(), homeWorkingRowKeys(), homeWorkingItems(), +9
-- `OnDemandViewModelHomePaging.kt`: requestHomeWindow(), loadInitialHomeRow(), loadNextHomeRow(), resetHomePageFocus(), dedupe(), sortOf(), currentSort(), defaultSortLabel(), str(), setGroupSort(), +7
-- `OnDemandViewModelHomeRows.kt`: primePosters(), updateHomeRows(), pendingHomeKinds(), homeRowKey(), readHomeScreenRows(), readHomeRow(), publishHomeScreenRows(), homeCard(), buildHomeRows(), mergeMatched(), +7
-- `OnDemandViewModelMatch.kt`: pinned(), pinnedNow(), searchMatches(), pickMatch(), imdbFor(), matchTitle(), matchTitles(), matchAny(), matchAnswered(), tmdbMatch(), +5
-- `OnDemandViewModelTidy.kt`: isTidyFolderLocked(), unlockAdult(), adultFilter(), tidySettings(), canHideTidyFolder(), hideTidyFolder(), saveTidyHidden(), readHomePage(), tidyFolderRows(), tidyFolderName(), +8
 - `PlaylistDownloadActions.kt`: PlaylistDownloadPick, PlaylistDownloadActionState, CatalogDownloadActionState, activeDownloadProfile(), rememberMatchedDownloadAction(), rememberPlaylistDownloadAction(), rememberCatalogDownloadAction()
 - `PlaylistDownloadFolderPicker.kt`: PlaylistDownloadFolderPicker()
 - `PlaylistDownloadsScreen.kt`: PlaylistDownloadsScreen(), VodDownloadShown, shown(), DownloadedShow, groupShows()
@@ -1790,14 +2356,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvBufferPolicy.kt`: LiveTvBufferPolicy
 - `LiveTvDecoderFallback.kt`: LiveTvDecoderFallback
 - `LiveTvPlaybackController.kt`: LivePlaybackState, LiveTrackOption, LiveTvPlaybackController, LiveWatching
-- `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
-- `LiveTvPlaybackListener.kt`: playerListener()
-- `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
-- `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), tsLinkFor(), isMalformedManifest(), markStarting(), clearStarting(), +10
-- `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
-- `LiveTvPlaybackStall.kt`: setSleepTimer(), startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
-- `LiveTvPlaybackTracks.kt`: seekBy(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), captionsNote(), +8
-- `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveTvPlayerHooks.kt`: LiveTvPlayerHooks
 - `LiveTvTimeshift.kt`: LiveTvTimeshift
 - `LiveWatchStats.kt`: watchStatsActivity()
@@ -1835,13 +2393,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RecordingShows.kt`: RecordedEntry, SingleRecording, RecordedShow, RECORDING_EPISODE_NUMBERS, recordingAbout(), recordingShowPart(), recordingTitleRest(), groupRecorded(), EpisodeState, episodeLabel(), +3
 - `RecordingStorage.kt`: RecordingStorage, RecordingResume
 - `RecordingTitles.kt`: RecordingTitles
-- `RecordingsCards.kt`: SectionTitle(), EmptyNote(), cardColors(), ArtThumb(), ProgressLine(), RecordingNowCard(), PillButton(), RecordingsGearButton()
-- `RecordingsDialogs.kt`: RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
-- `RecordingsLabels.kt`: dateLabel(), shortDayLabel(), dayOffset(), durationLabel(), sizeLabel(), repeatTime()
-- `RecordingsSchedule.kt`: ScheduledByDay()
 - `RecordingsScreen.kt`: RecordingsScreen(), TAB_RECORDED, TAB_SCHEDULED, TAB_SERIES
-- `RecordingsTabs.kt`: posterKey(), RecordingsTab(), PosterThumb(), SeriesPosterCard(), RecordedCard()
-- `RecordingsViewModel.kt`: RecordingArt, RecordingsViewModel
 - `SmbDiscovery.kt`: SmbShare, SmbDiscovery
 - `SmbFolder.kt`: NetworkFolderConfig, SmbFolder, NetworkFolderException
 - `SmbSecurity.kt`: SmbSecurity
@@ -1864,9 +2416,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RugbyLive.kt`: RugbyLive
 - `SportsAddonSource.kt`: SportsAddonSource
 - `SportsAutoplay.kt`: SportsAutoplayMode, SportsAutoplay
-- `SportsBackdrop.kt`: SportsBackdropPainter, SportsBackdrop(), gameGlowColors(), SportsTableGlow
 - `SportsCatalog.kt`: SportsCatalog, withoutAirDate(), wrestlingHeadline()
-- `SportsChannelDialogs.kt`: FixChannelDialog(), ChannelLine(), EndedGameChannelsDialog(), ChannelPickerDialog()
 - `SportsChannelIndex.kt`: SportsChannelIndex
 - `SportsChannelRegion.kt`: ChannelRegions, RegionButton(), RegionDialog()
 - `SportsChannelSort.kt`: SportsChannelSort
@@ -1877,15 +2427,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsExtras.kt`: StatLine, Performer, Standout, FormRow, Meeting, TableRow, Lineup, MomentKind, GameMoment, GameExtras, +1
 - `SportsFeedCache.kt`: SportsFeedCache
 - `SportsFeeds.kt`: ScoringPlay, SportsFeeds
-- `SportsFeedsEspn.kt`: parseIso(), hexColor(), team(), pickLogo(), parseTeams(), brandLogo(), parseSchedule(), parseScoreboard(), overallRecord(), offensiveTeam(), +1
-- `SportsFeedsFootball.kt`: safeFileId(), clubColor(), clubAbbr(), parseFootballIndex(), clubTeam(), parseFootballLeague(), tsdbSummary()
-- `SportsFeedsRaces.kt`: sessionOf(), raceWeekend(), standingsOf(), matchesOf(), progressOf()
-- `SportsFeedsSummary.kt`: parseSummary(), periodLabel(), parseFixtures()
-- `SportsFeedsWrestling.kt`: wrestlingLeague(), parseWrestling()
 - `SportsFetchPlan.kt`: SportsFetchPlan
-- `SportsGameDetails.kt`: WATCH_WIDTH, TEAM_WASH_HEIGHT, GamePreviewHeader(), TeamColourWash(), periodsAddUp(), periodHeading(), PeriodTable(), ScrollingDetails(), standingPosWidth(), StandingRow(), +2
 - `SportsGameExtras.kt`: rememberGameExtras(), ExtrasPanel, gameExtrasPanels(), gameExtrasTabs(), ExtrasBox(), ExtrasRow()
-- `SportsGamePage.kt`: GamePage()
 - `SportsGamePanel.kt`: GamePanelTab, LiveGamePanel(), EventsView(), GoalPopup()
 - `SportsGameParts.kt`: GuideKind, GuideLine, guideColor(), guideLine(), GuideLineText(), stripGames(), GamesStrip(), GameTabButton(), GameChannelsDialog()
 - `SportsGameStrip.kt`: SportsGameStrip(), StripGameCard()
@@ -1893,23 +2436,16 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsGuideTitleExclusions.kt`: SportsGuideTitleExclusions
 - `SportsGuideWords.kt`: SportsGuideWords
 - `SportsHost.kt`: SportsEntryPoint, openLiveTvFullscreen(), SportsHost(), SportsScoreTag(), SportsCornerCard(), rememberLiveGameOn(), SportsPosterCard()
-- `SportsHub.kt`: SportsHub(), SportsScoresToggle(), SportsHubHeader(), ScoreboardStrip(), SportsPill()
 - `SportsHubPanel.kt`: LeagueChip(), NextMatchDayNote(), HubIdlePanel(), GameTablePanel()
 - `SportsLeagueNetworks.kt`: LeagueNetwork, NetworkTile, LeagueNetworks, LeagueNetworksPage()
 - `SportsLiveTable.kt`: LiveTableRow, LiveTable, SportsLiveTable
 - `SportsLogoImage.kt`: SportsImages, SportsLogoImage()
 - `SportsMatchIncidents.kt`: MatchIncidentKind, MatchIncidentSource, MatchIncident, SportsMatchIncidents
 - `SportsMatcher.kt`: SportsMatcher, hasAnySportsGuideWord(), teamChannelKey()
-- `SportsMatcherGuide.kt`: showsOnAt(), guideEvents(), guideListingsDays(), guideEventsFrom(), mergeSameSession(), sessionWords(), otherSport(), guideHitsBySlot(), guideHitsBySlotOnce(), hitsBySlot(), +1
-- `SportsMatcherStore.kt`: esc(), unesc(), saveLines(), loadLines(), writeShow(), readShow(), saveSlots(), loadSlots(), saveDays(), loadDays()
-- `SportsMatcherTable.kt`: scanGuideText(), readRows(), configureTable(), tableNote(), rejectTable(), canonicalHits(), takeTableNotes(), refreshTable(), pickSource(), tableCovers(), +2
-- `SportsMatcherTerms.kt`: wrestlingTitle(), nameNorm(), fillerOrLoop(), termsFor()
 - `SportsMatchingEvents.kt`: SportsMatchingEvents
 - `SportsModels.kt`: Sport, LeagueKind, League, TeamInfo, Side, GameState, Standing, EventSession, EventSource, SportsEvent, +9
 - `SportsMyTeams.kt`: dayWord(), whenLabel(), MyTeamsRows(), RowCard(), LeagueChip(), ChipGap()
-- `SportsOtherFeeds.kt`: OtherFeeds
 - `SportsPageLists.kt`: prepareSportsPages(), sportsPageFor(), SportsPageQuery, DaySections, SportsPageData, SportsPageLists
-- `SportsPageWash.kt`: SportsPageWash, drawTeamWash()
 - `SportsPickedChannels.kt`: SportsPickedChannels
 - `SportsPicker.kt`: SportsPicker(), ExcludedGuideTitlesDialog(), SportsListingSourceChoices()
 - `SportsPins.kt`: SportsPinsHost(), rememberPinnableGame()
@@ -1921,14 +2457,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRecord.kt`: SportsRecordings, isRecording(), RecordDialog(), RecBadge()
 - `SportsReportedQuality.kt`: SportsReportedQuality, reportedSportsQuality(), withoutSportsQualityTags(), sportsMatchQuality()
 - `SportsRepository.kt`: SportsRepository, SportsAlert, LIKELY_SCORE, SportsLive
-- `SportsRepositoryEvents.kt`: guideEvents(), publishGuide(), selectedListingContext(), selectedFixtureEvents(), reminderEvents(), matchingInputEvents(), restFingerprint(), plainEvents(), timed(), sameShowShifted(), +5
-- `SportsRepositoryFetch.kt`: updateTsdb(), applyTsdbIndex(), fetchScoreboard(), fetchViaSharedCache(), fetchWeekViaSharedCache(), describe(), coroutineScopeFetch(), updateTeamColors(), updateTv(), teamPlayers(), +11
-- `SportsRepositoryGames.kt`: openGame(), findChannelsNow(), findOnce(), vodFresh(), warmGame(), lookForVideos(), playableVideo(), lookInAddons(), closeGame(), nextChannelForGame(), +6
-- `SportsRepositoryLifecycle.kt`: awaitFirstRound(), followedGameOn(), setViewScope(), setViewing(), setForeground(), refreshNow(), allEspnLeagues(), followedLeagueIds(), isMine(), alertLeagueIds(), +5
-- `SportsRepositoryMatching.kt`: matchLoop(), kickMatch(), matchOrDefer(), watching(), videoBusy(), awaitVideoIdle(), awaitVideoIdleIfSmall(), awaitNotWatching(), saveMatches(), writeMatches(), +8
-- `SportsRepositoryScores.kt`: rebuildLiveScores(), watchDelayedScores(), noticeScoring(), mayHaveTable(), tableLeagues(), parseTable(), loadTeamTables(), teamFor(), teamGames(), teams(), +6
-- `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), isReminded(), toggleReminder(), +14
-- `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), readGames(), memoryTight(), noteSkipped(), +12
 - `SportsRows.kt`: SportsRow, MyTeamsPage, SportsRows
 - `SportsScoreDelay.kt`: SportsScoreDelay
 - `SportsScreen.kt`: SportsLaunch, CHIP_MINE, CHIP_LIVE, CHIP_ALL, CHIP_LEAGUE, CHIP_SPORT, CHIP_TABLES, CHIP_NETWORKS, LIST_WIDTH, SportsScreen(), +1
@@ -1938,7 +2466,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsTextNative.java`
 - `SportsTopPlayers.kt`: TopPlayersPanel()
 - `SportsTvListings.kt`: TvListing, SportsTvListings
-- `SportsType.kt`: SportsType
 - `SportsUi.kt`: teamColor(), leagueColor(), startLabel(), untilLabel(), cornerStatus(), progressOf(), endEstimate(), isMine()
 - `SportsVideos.kt`: SportsVideos
 - `SportsViewModel.kt`: SportsViewModel
@@ -2017,49 +2544,26 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideGearPanel.kt`: GuideGearPanel(), GuideGearButton(), GuideMultiviewButton(), GuideHeaderReturn, GuideRecordingsButton()
 - `GuidePresentation.kt`: EnglishEventLabel, EventName, preferredEnglishEventTitle(), GuidePresentation, GuideEventChannels, englishEventGuide()
 - `GuidePrograms.kt`: NO_GUIDE_TITLE, prepareGuidePrograms()
-- `GuideRowFocus.kt`: GuideRowFocus, guideRowFocus(), rememberGuideRowFocus()
 - `GuideRowStrip.kt`: StripItem, GuideRowStrip()
 - `GuideStationChecks.kt`: stationChecks()
 - `GuideStationIdentity.kt`: GuideStationIdentity
 - `GuideStations.kt`: GuideStations, GuideStationRows
 - `HideKeyboard.kt`: hideKeyboard(), HideKeyboardOn()
-- `HomeCardSize.kt`: HomeCardSizeEntryPoint, rememberHomeWideCardSize(), homeWideCardSize()
 - `KeepScreenAwake.kt`: KeepScreenAwake(), ScreenAwake
 - `LeftToTop.kt`: leftJumpsToTop()
 - `LivePosterImage.kt`: LivePosterImage()
 - `LiveTvChannelVisibility.kt`: LiveTvChannelVisibility, liveTvChannelVisibility(), filterOrSame(), sortLiveTvChannels(), allowedLiveTvChannels(), allowedLiveTvChannelsFlow()
 - `LiveTvComponents.kt`: LocalGuideDarkness, LiveText(), ScrollingDescription(), ReadableDescription(), dpadScrollsText(), GuideBackdrops, resolveBackdrop(), guideBackdrop(), drawGuideBackdrop(), guideSurface(), +38
 - `LiveTvGearPanel.kt`: GearPanel(), gearText(), GearRow(), Switch(), quickChannelsLabel()
-- `LiveTvGuideDialogs.kt`: ChannelContextMenu(), TextPrompt, GroupPickerDialog(), ActionMenuDialog(), GuideInfoPart, MenuHeader(), MenuItem(), ProgramInfoDialog(), SearchDialog(), GuideShowResults(), +2
-- `LiveTvGuideEpgPanel.kt`: EpgSidePanel(), epgTileColors(), EpgPanelButton(), epgClosestRow(), epgSearchSeed()
-- `LiveTvGuideGrid.kt`: channelColumnWidth(), channelNameScheduleLabel(), GuideHeader(), ProgressBar(), GuideRow(), ProgramArea(), EmptyGuideMessage()
-- `LiveTvGuideGroups.kt`: GroupColumn(), groupListIndex()
-- `LiveTvGuideLogoPanel.kt`: LogoSidePanel()
-- `LiveTvGuidePhone.kt`: GuidePhoneGroupsButton()
-- `LiveTvGuideScale.kt`: guideRowHeight(), guideScale(), LocalGuideScale, gsp(), gdp(), guideWindowMs(), BoxPart(), ColumnPart(), RowPart()
 - `LiveTvGuideScreen.kt`: WINDOW_MS, GuideColumn, GuideBlock, MenuTarget, titleForGuide(), infoTitleForGuide(), LiveTvGuideScreen(), LiveTvFullscreen, LONG_PRESS_MS
 - `LiveTvLoadingHost.kt`: LoadingEntryPoint, LiveTvLoadingHost(), LoadingSpinner()
 - `LiveTvOverlayMode.kt`: LiveTvOverlayMode(), LiveTvBackupFlyout()
-- `LiveTvPlayerFrameRate.kt`: MatchFrameRate()
 - `LiveTvPlayerPanel.kt`: PanelMode, PanelControl, PanelTimeline, BarPart, panelControls(), glassColor(), guideInfoGlass(), GLASS_SHAPE, glass(), LiveTvPlayerPanel(), +4
 - `LiveTvPlayerScreen.kt`: aspectModeOf(), LiveTvPlayerScreen()
-- `LiveTvPlayerScreenDialogs.kt`: TrackDialog(), BackupChannelsDialog(), ScreenSizeDialog(), formatDuration(), StreamInfoDialog(), streamInfoRows(), SleepTimerDialog()
 - `LiveTvPlayerView.kt`: LiveTvPlayerView
 - `LiveTvSearch.kt`: LiveSearchHit, LiveTvSearchResults, rememberLiveTvSearchResults(), LiveTvSearchRow(), LiveTvSearchPreview(), LiveTvSearchBridge, SearchScope, SEARCH_SECTIONS, parseSearchOrder(), rememberSearchScope()
 - `LiveTvSettingsViewModel.kt`: LiveTvSettingsViewModel, RowGroupOption, buildRowGroupOptions()
 - `LiveTvViewModel.kt`: LiveMenuStyle, LiveTvAppOpens, LiveTvSession, LiveTvUiState, LiveTvViewModel, ROW_LIST_MAX, CONTINUE_MS, ZONE_WAIT_MS, zoneWarned, toMeta(), +1
-- `LiveTvViewModelBackupNames.kt`: backupQuality(), backupName(), stationNote()
-- `LiveTvViewModelBackups.kt`: switchToBackup(), backupsFor(), guideBackupLanguage(), canOfferAsBackup(), watchStationFeeds(), prepareStationFeed()
-- `LiveTvViewModelBuildUi.kt`: sameForLiveTvLists(), buildUi(), channelInGroup()
-- `LiveTvViewModelCatchup.kt`: playCatchup(), startCatchup(), warnZoneUnknown(), catchupPrefersHls(), followCatchup(), catchupStartPossible(), canWatchFromStart(), vmText(), restartLabel(), watchFromStart(), +4
-- `LiveTvViewModelChannels.kt`: previewGuideChannel(), preview(), isAdultChannel(), recentForPanel(), clearRecent(), removeFromRecent(), releaseRecentOrder(), rowListChannels(), channelsWithHidden(), groupsWithHidden(), +12
-- `LiveTvViewModelControls.kt`: pictureShapeOf(), setPictureShape(), sameForLists(), selectGroup(), setSleepTimer(), recordQuality(), toggleReminder(), parentalEnabled(), unlockGroup(), isGroupLockSet(), +6
-- `LiveTvViewModelDetails.kt`: posterFor(), recordingPosterFor(), details(), channelAbout(), showNames247(), channelPoster(), findInNuvio(), rememberPriority(), renameChannel(), setChannelLogo(), +2
-- `LiveTvViewModelEditing.kt`: toggleFavorite(), moveFavorite(), channelsInGroup(), saveFavorites(), hideChannel(), hideGroup(), refresh(), ensureEpgLists(), releaseEpgLists(), setChannelNumber(), +26
-- `LiveTvViewModelGuide.kt`: ensureGuideRange(), searchGuideAirings(), searchUpcomingGuide(), ensureGroupFullRange(), ensureChannelSchedule(), ensureSchedulePreview(), releaseScheduleViewport(), loadCatchupArchive(), loadMissingListings(), ensureEpgDetails(), +7
-- `LiveTvViewModelRecording.kt`: toggleScheduled(), toggleSeries(), isSeries(), toggleRecording(), showEndStopMs()
-- `LiveTvViewModelRecordingPlayback.kt`: recordingStillStarting(), playRecording(), stopRecordingPlayback(), nextInFolder(), playNextRecording(), saveRecordingSpot()
-- `LiveTvViewModelZap.kt`: nextProgram(), zapList(), zap(), channelByNumber(), previousChannel(), resumeCandidate(), skipCrashed(), autoPlayCandidate()
 - `LoadReportDialog.kt`: LoadReportDialog()
 - `NuvioTitleFind.kt`: NuvioTitle, guideSeasonEpisode()
 - `OkTapOrHold.kt`: okTapOrHold()
@@ -2068,16 +2572,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
-
-## tv/mobile
-
-- `MobileTouchHints.kt`: touchHint(), keyHintsShown
-
-## tv/music
-
-- `MusicLibraryPlaylist.kt`: MusicLocalPlaylistScreen()
-- `MusicLibraryRail.kt`: LibraryRailAccount(), LibraryFilterRow(), RailNewPlaylistButton()
-- `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
 
 ## tv/settings/sharing
 
@@ -2123,9 +2617,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroCarousel.kt`: resolveHeroActiveIndex(), resolveHeroNextIndex(), HeroCarousel(), HeroCarouselBackdrop()
 - `HeroMetaBadges.kt`: heroAgeRatingBadgeText(), rememberHeroStatusBadgeText(), HeroAgeRatingStatusBadges(), HeroCombinedMetaBadge(), HeroMetaBadge()
 - `ImdbRatingSourceLabel.kt`: ImdbRatingSourceLabel()
-- `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
-- `LaunchAnimationPlayer.kt`: LaunchAnimationPlayer
-- `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo()
 - `LayoutPreviewAnimation.kt`: ClassicLayoutPreview(), GridLayoutPreview(), ModernLayoutPreview(), CardCwStylePreview(), WideCwStylePreview(), PosterCwStylePreview()
 - `LibraryMarker.kt`: LocalLibraryMembershipLookup, LibraryMarker()
 - `LightweightCard.kt`: LightweightCard(), LightweightBoxCard()
@@ -2134,7 +2625,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MemberBrandWordmark.kt`: MemberBadgeGradientAngleDegrees, MemberBadgeGradientWidthMultiplier, MemberBadgeSweepHalfDurationMs, MemberBadgeStyle, badgeStyle(), MemberBrandWordmark(), rememberMemberBadgeGradientBrush()
 - `MonochromePosterPlaceholder.kt`: MonochromePosterPlaceholder()
 - `NuvioDialog.kt`: NuvioDialog()
-- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
 - `P2pConsentDialog.kt`: P2pConsentDialog()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
@@ -2156,7 +2646,6 @@ shared helpers: `docs/HELPERS.md`.
 - `StartupSplashScreen.kt`: StartupSplashScreen()
 - `StreamBadgeChips.kt`: StreamBadgeChips(), StreamImportedBadgeChip()
 - `Synopsis.kt`: SynopsisDescription(), SynopsisOverlay()
-- `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 - `TrackingAddonConsentDialog.kt`: TrackingAddonConsentDialog()
 - `TrailerPlayer.kt`: TrailerPlayer()
 - `TvReorderList.kt`: TvReorderList(), TvReorderRowCache, shouldSuppressSameRowBringIntoView(), computeAnchoredHeaderScrollPx(), computeCancelScrollTargetPx(), computeSlotTops(), visibleSlotRangeFromTops(), tvReorderDisabledFocusBorder()
@@ -2164,7 +2653,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/components/posteroptions
 
-- `PosterListPickerDialog.kt`: PosterListPickerDialog()
 - `PosterOptionsController.kt`: PosterOptionsController
 - `PosterOptionsDialog.kt`: PosterOptionsDialog(), PosterOptionsHost(), TrackingRemovalConfirmationDialog()
 - `PosterOptionsState.kt`: PosterOptionsState
@@ -2178,11 +2666,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuTubePlayerTransition.kt`: NuTubePlayerTransition
-- `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), NuvioNavHost(), playDownload()
-- `NuvioNavPlayerRoute.kt`: playerDestination()
-- `NuvioNavStreamRoute.kt`: streamDestination()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
@@ -2198,7 +2682,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/account
 
 - `AccountScreen.kt`: AccountScreen()
-- `AccountServerEntry.kt`: AccountServerEntry(), serverDisplayHost()
 - `AccountSettingsContent.kt`: AccountSettingsContent(), SettingsActionButton()
 - `AccountSignOutConfirmationDialog.kt`: AccountSignOutConfirmationDialog()
 - `AccountUiState.kt`: AccountConnectedStats, ProfileSyncStats, SyncOverview, AccountUiState
@@ -2216,14 +2699,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/addon
 
 - `AddonManagementAccess.kt`: AddonManagementAccess
-- `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
-- `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
-- `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
 - `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), AddonManagerScreen()
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
-- `CatalogOrderScreen.kt`: CatalogOrderScreen()
-- `CatalogOrderScreen.kt`: CatalogOrderScreen()
 - `CatalogOrderScreen.kt`: CatalogOrderScreen()
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem
 - `EssentialAddonSetupScreen.kt`: EssentialAddonSetupScreen()
@@ -2270,12 +2748,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionManagementViewModel.kt`: ImportMode, CollectionManagementUiState, CollectionManagementViewModel
 - `FolderDetailScreen.kt`: FolderDetailScreen()
 - `FolderDetailViewModel.kt`: FolderDetailUiState, FolderTab, FolderDetailGridFocusState, TRAILER_PREVIEW_DEBOUNCE_MS, FolderDetailViewModel, filteredForRelease()
-- `FolderDetailViewModelFocusState.kt`: selectTab(), saveTabFocusState(), saveRowsFocusState(), saveFollowLayoutFocusState(), saveFollowLayoutGridFocusState()
-- `FolderDetailViewModelLayout.kt`: rebuildAllTab(), rebuildFollowLayoutState()
-- `FolderDetailViewModelLoad.kt`: observeWatchedStatusCombined(), loadFolder()
-- `FolderDetailViewModelPaging.kt`: onFocusedRowChanged(), scheduleMdbBatchPrefetch(), roundRobinMerge(), loadSourceForTab(), loadAddonCatalogForTab(), loadMoreItems(), loadMoreForCatalog()
-- `FolderDetailViewModelPreview.kt`: onItemFocused(), requestTrailerPreview(), beginTrailerHandoff(), extractYear(), publishEnrichedPreview(), updateItemInTabs(), scrollToTop(), preloadAdjacentItem()
-- `FolderDetailViewModelSources.kt`: loadTmdbSourceForTab(), loadTraktSourceForTab(), buildAddonTabLabels(), buildTmdbTypeLabel(), buildTraktTypeLabel(), buildTmdbSourceKey(), buildTraktSourceKey(), buildCatalogExtraArgs()
 
 ## tv/ui/screens/detail
 
@@ -2285,7 +2757,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CompanyLogosSection.kt`: CompanyLogosSection()
 - `DateFormat.kt`: formatReleaseDate()
 - `DetailEpisodeShuffle.kt`: applyDetailShuffle(), resolveHeroPlaybackVideo()
-- `DetailEpisodeSources.kt`: ProfileScoped, DetailEpisodeSources
 - `DetailRowWindowAnchor.kt`: previewRowLazyKey(), keepDetailRowWindow()
 - `EpisodeDownloadChooser.kt`: EpisodeDownloadChooser()
 - `EpisodeOptionsOverlay.kt`: EpisodeOptionsOverlay(), episodeStepForKey(), adjacentEpisode(), shouldShowEpisodeOverlayBackdrop(), shouldBlurEpisodeOverlayBackdrop(), episodeOverlayBackdropUrl(), episodeOverlayBackdropDecodeSize(), episodeOverlayBackdropMemoryCacheKey(), episodeOverlayBackdropRequest(), upgradeTmdbImageUrl()
@@ -2293,26 +2764,13 @@ shared helpers: `docs/HELPERS.md`.
 - `EpisodeShuffleDialog.kt`: EpisodeShuffleDialog()
 - `EpisodeShufflePreview.kt`: EpisodeShufflePreview()
 - `EpisodeWatchedProjection.kt`: resolveEpisodeWatchedState()
-- `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
-- `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
 - `EpisodesSection.kt`: EPISODE_SCROLL_REPEAT_THROTTLE_MS, EPISODE_OVERLAY_PREFETCH_DELAY_MS, SEASON_POSTER_ASPECT, EpisodesRow()
 - `FocusRestoreUtils.kt`: requestFocusAfterFrames()
 - `HeroSection.kt`: HeroContentSection(), PlayButton()
-- `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
-- `MetaDetailsContent.kt`: MetaDetailsContent()
-- `MetaDetailsReturnFocus.kt`: resolveEpisode(), DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, +3
 - `MetaDetailsScreen.kt`: RestoreTarget, DetailTapScroll, RAPID_DOWN_TAP_MS, LEFT_GRADIENT_FADE_FRACTION, MetaDetailsScreen()
 - `MetaDetailsSessionState.kt`: MetaDetailsSessionState
 - `MetaDetailsUiState.kt`: MoreLikeThisSource, CommentsMode, MetaDetailsUiState, MetaDetailsEvent
 - `MetaDetailsViewModel.kt`: TAG, shouldContinueTrailerInBackgroundOnBack(), SeasonSelectionMode, MetaDetailsViewModel
-- `MetaDetailsViewModelComments.kt`: loadComments(), supportsComments(), loadMoreComments(), openCommentOverlay(), advanceCommentOverlay(), dismissCommentOverlay(), cancelCommentsRequests(), selectCommentsMode(), selectCommentsEpisode(), currentCommentsEpisodeTarget(), +1
-- `MetaDetailsViewModelLibrary.kt`: toggleLibrary(), openListPicker(), togglePickerMembership(), savePickerMembership(), dismissListPicker(), confirmPickerRemoval(), confirmDefaultLibraryRemoval(), cancelPickerRemoval(), completePickerSave()
-- `MetaDetailsViewModelLoad.kt`: loadMeta(), tryApplyTmdbFallbackMeta(), resolveMetaLookupId(), buildMetaLoadErrorMessage(), syncEffectiveContentId(), applyMeta(), applyMetaWithEnrichment(), cachedMdbListRatings(), loadMDBListRatings(), loadEpisodeRatingsAsync(), +3
-- `MetaDetailsViewModelNextToWatch.kt`: selectEntryEpisodeSeason(), selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), currentSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), +1
-- `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +12
-- `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
-- `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
-- `MetaDetailsViewModelWatched.kt`: toggleMovieWatched(), toggleSeriesWatched(), toggleEpisodeWatched(), markEpisodeRewatched(), unmarkEpisodeRewatched(), markSeasonWatched(), markSeasonUnwatched(), markPreviousEpisodesWatched(), markPreviousSeasonsWatched(), resolveFallbackVideoId(), +6
 - `MoreLikeThisSection.kt`: MoreLikeThisSection()
 - `NextToWatchProgress.kt`: resolveNextToWatchLatestProgress()
 - `RatingActionButton.kt`: RatingActionButton()
@@ -2320,7 +2778,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RatingStars.kt`: RatingStars()
 - `RatingViewModel.kt`: RatingResult, RatingViewModel, rememberRatingState(), ratingReference()
 - `RewatchRunEpisodeSelection.kt`: RewatchPlayAction, playActionFor(), nextEpisodeAfterRun()
-- `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
 
@@ -2336,53 +2793,34 @@ shared helpers: `docs/HELPERS.md`.
 - `ContinueWatchingRewatchClosePolicy.kt`: shouldHoldContinueWatchingDuringRewatchClose()
 - `GridHomeContent.kt`: GridHomeContent()
 - `HeroBackdropState.kt`: HeroBackdropState
-- `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
-- `HeroLandingSlides.kt`: HeroLandingSlides()
-- `HeroLandingViewModel.kt`: HeroLandingViewModel
-- `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeEpisodeShuffle.kt`: HomeShuffleRefresh, createShuffleHomeState(), applyHomeShuffle()
 - `HomeLibraryPremieres.kt`: libraryPremiereCards(), withPremiereEnrichment(), LibraryPremiereOverlay, nextLibraryPremiereChangeMs(), applyLibraryPremieres(), normalizePremiereName(), libraryPremiereCardsFlow(), observeLibraryPremiereRefresh(), refreshLibraryPremieresIfStale()
-- `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification()
 - `HomeScreen.kt`: LocalHomeContinueWatchingDownload, HomeScreen()
 - `HomeScreenFocusState.kt`: HomeScreenFocusState
-- `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
 - `HomeUiState.kt`: HomeUiState, ContinueWatchingItem, shuffleFocusKey, opensDetails(), NextUpInfo, HomeRow, GridItem, HomeEvent, canMarkWatched(), toCompletedProgress(), +1
 - `HomeViewModel.kt`: HomeViewModel
 - `HomeViewModelCatalogPipeline.kt`: observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), releaseStartupFlushHoldAndFlush(), +8
 - `HomeViewModelCatalogUtils.kt`: catalogKey(), buildHomeCatalogLoadSignature(), registerCatalogLoadJob(), cancelInFlightCatalogLoads(), hasAnyCatalogRows(), hasRenderableCatalogRows(), isCatalogOrderEmpty(), hasCatalogOrderEntries(), readCatalogRow(), replaceCatalogRow(), +19
 - `HomeViewModelContinueWatching.kt`: CW_MAX_RECENT_PROGRESS_ITEMS, CW_MAX_NEXT_UP_LOOKUPS, CW_MAX_NEXT_UP_CONCURRENCY, CW_MAX_ENRICHMENT_CONCURRENCY, CW_PROGRESS_DEBOUNCE_MS, ProgressSnapshot, ContinueWatchingSettingsSnapshot, CwDebugSession, deduplicateInProgress(), shouldTreatAsInProgressForContinueWatching(), +5
-- `HomeViewModelCwEnrichment.kt`: enrichVisibleContinueWatchingItems(), enrichPremiereNextUpItem(), applyContinueWatchingEnrichmentOverlay(), clearStaleFullyWatchedForAiredNextUp(), hasEpisodeAired()
-- `HomeViewModelCwMeta.kt`: CwMetaSummary, CwVideoSummary, resolveVideoForProgress(), CW_META_NEGATIVE_CACHE_TTL_MS, resolveCwMeta(), resolveMetaForProgress(), resolveBadgeGroup(), buildLightweightEpisodeVideoId(), persistLocalContinueWatchingMetadata(), isSeriesTypeCW(), +3
-- `HomeViewModelCwPipeline.kt`: loadContinueWatchingPipeline()
 - `HomeViewModelLibraryActions.kt`: observeLibraryState(), refreshPosterLibraryStatus(), togglePosterLibrary(), openPosterListPicker(), togglePosterListPickerMembership(), savePosterListPickerMembership(), confirmPosterListPickerRemoval(), cancelPosterListPickerRemoval(), dismissPosterListPicker(), togglePosterMovieWatched(), +1
 - `HomeViewModelLiveTv.kt`
 - `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged(), batchFetchRatingsForRowAndNext(), batchFetchRatingsForItems()
-- `HomeViewModelNextUp.kt`: shouldUseAsCompletedSeed(), CompletedEpisodeSeed, shouldTreatAsActiveInProgressForNextUpSuppression(), logNextUpDecision(), shouldTraceNextUpSeries(), choosePreferredNextUpSeed(), buildLightweightNextUpItems(), buildNextUpItem(), buildNextUpSeedCacheKey(), toProgressSeed()
-- `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), resolveNextUpVideoFromMeta(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
 - `HomeViewModelPresentationPipeline.kt`: observeLayoutPreferencesPipeline(), observeModernHomePresentationPipeline(), observeExternalMetaPrefetchPreferencePipeline(), requestTrailerPreviewPipeline(), findVodCard(), onItemFocusPipeline(), preloadAdjacentItemPipeline(), updateCatalogItemsMdbListRatingsBatch(), updateCatalogItemImdbRating(), enrichHeroItemsPipeline(), +2
-- `LauncherClockVisibility.kt`: LauncherClockVisibility, rememberHiddenClockSpots()
-- `ModernHomeCarouselCard.kt`: ModernCarouselCard()
 - `ModernHomeContent.kt`: ModernHomeContent()
-- `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HOME_HERO_TRAILER_OWNER
 - `ModernHomeModels.kt`: YEAR_REGEX, MODERN_HERO_TEXT_WIDTH_FRACTION, MODERN_HERO_MEDIA_WIDTH_FRACTION, MODERN_TRAILER_OVERSCAN_ZOOM, MODERN_HERO_FOCUS_DEBOUNCE_MS, MODERN_ROW_HEADER_FOCUS_INSET, MODERN_CONTINUE_WATCHING_ROW_KEY, MODERN_YOUTUBE_ROW_KEY, MODERN_UPCOMING_ROW_KEY, MODERN_LANDSCAPE_LOGO_GRADIENT, +34
 - `ModernHomePlaceholderShimmer.kt`: showsPlaceholderShimmer()
 - `ModernHomePresentation.kt`: ModernHomePresentationInput, buildModernHomePresentation(), buildCarouselRowLookups()
-- `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
 - `ModernHomeRows.kt`: MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS, LocalVerticalRowsScrolling, LocalFastScrollActive, ModernRowSection()
 - `ModernHomeRowsList.kt`: ModernHomeRowsList()
-- `ModernHomeStores.kt`: CardEnrichedArt, EnrichedCardArtStore, TargetFocusStore, FocusTargetClaimEffect(), rememberIsFocusTarget(), PLACEHOLDER_SHIMMER_DURATION_NANOS, PLACEHOLDER_SHIMMER_PARKED_OFFSET, computePlaceholderShimmerOffset(), PlaceholderShimmerClock, SharedPlaceholderShimmerDriver(), +1
 - `RewatchRunNextUpSeeds.kt`: SERIES_CONTENT_TYPE, applyRewatchRunPositions(), mergeOptimisticRewatchRuns(), changedRewatchRunKeys(), accountCaughtUpWithOptimisticRun(), isAtOrPast(), withoutLiveRewatchDismissals(), runsLeadingTheirSeries(), isRewatchRunCard()
-- `SetupCompileCover.kt`: SetupCompileCover()
 - `SimklContinueWatchingDiagnostics.kt`: SimklCwDiagnosticOrigin, SimklCwDiagnosticFinding, SimklCwDiagnosticItemKind, SimklCwDiagnosticEpisode, SimklCwDisplayDiagnosticRecord, SimklCwDisplayDiagnosticReport, buildSimklCwDisplayDiagnosticReport(), SimklContinueWatchingDisplayLogger, logSimklAsyncNextUpResolution()
 
 ## tv/ui/screens/library
 
-- `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
 - `LibraryListDialogs.kt`: ManageListsDialog(), ListEditorDialog()
 - `LibraryProviderOrder.kt`: LibraryProviderOrder
 - `LibraryScreen.kt`: LibraryViewMode, localizedTypeLabel(), LibraryScreen()
-- `LibrarySelectors.kt`: LibraryViewModeRow(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
 - `LibraryServerContent.kt`: libraryServerContent()
 - `LibraryServersViewModel.kt`: LibraryServerShelf, LibraryServersViewModel
 - `LibraryViewModel.kt`: LibraryTypeTab, LibrarySortOption, LibraryWatchedFilter, FilterOption, LibraryListEditorState, LibraryUiState, LibraryViewModel
@@ -2409,7 +2847,6 @@ shared helpers: `docs/HELPERS.md`.
 - `BdavM2tsDataSource.kt`: BdavM2tsDataSource, BdavM2tsDataSourceFactory
 - `BdavPgsReader.kt`: BdavPgsReader
 - `BdavTrueHdReader.kt`: BdavTsPayloadReaderFactory, BdavTrueHdReader
-- `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
 - `BlurayClipInfo.kt`: BlurayClipInfo
 - `BlurayPlaylistResolver.kt`: BlurayPlaylistResolver
 - `BufferedReadDataSource.kt`: BufferedReadDataSource
@@ -2429,7 +2866,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LivePlaybackUiPolicy.kt`: LivePlaybackUiPolicy, LivePlaybackWatchClock
 - `LoadingOverlay.kt`: LoadingOverlay()
 - `LoggingDataSource.kt`: LoggingDataSource, LoggingDataSourceFactory
-- `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `MatroskaChapterLoader.kt`: MatroskaChapterLoader, MatroskaChapterParser
 - `MpvHi10pFallback.kt`: shouldUseMpvHi10pGnextSoftwareFallback(), mpvPlaybackHintsIndicateHi10p()
 - `MpvMediaSessionPlayer.kt`: MpvMediaSessionSnapshot, MpvMediaSessionCommandTarget, MpvMediaSessionPlayer
@@ -2443,13 +2879,9 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioBaseMpvView.kt`: NuvioBaseMpvView
 - `NuvioExoPlayerPerformanceHelper.kt`: NuvioExoPlayerPerformanceHelper
 - `NuvioMpvSurfaceView.kt`: MPV_TRACK_LIST_PROPERTY, MPV_CHAPTER_LIST_PROPERTY, MPV_SID_PROPERTY, MPV_SUB_TEXT_PROPERTY, MPV_WATCH_STATS_PLAYBACK_PROPERTIES, NuvioMpvSurfaceView, MpvTrackSnapshot, MpvTrack, mpvPathBaselineForRequest(), isMpvPositionFromMediaRequest(), +4
-- `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
 - `ParallelRangeDataSource.kt`: ParallelRangeDataSource
-- `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
-- `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `ParallelRangeRetryAfter.kt`: ParallelRangeRetryAfter
 - `ParentalGuideOverlay.kt`: ParentalGuideOverlay()
-- `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
 - `PauseOverlay.kt`: PauseOverlay(), mergePauseCast()
 - `PeakLimiter.kt`: PeakLimiter
 - `PlaybackConnectionEvents.kt`: PlaybackConnectionEventListener, PlaybackConnectionEvents
@@ -2466,14 +2898,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerChapters.kt`: PlayerChapter, PlayerChapters
 - `PlayerContentEndPolicy.kt`: ContentEndSegmentTypes, contentEndPercent(), CONTENT_END_TOLERANCE_SECONDS, contentEndWithTolerance(), currentContentEndPercent()
 - `PlayerControlsBrightness.kt`: playerControlsBrightness()
-- `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay()
-- `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDisplayModeUtils.kt`: PlayerDisplayModeUtils
 - `PlayerFirstFrameCodecRecoveryPolicy.kt`: PlayerFirstFrameCodecRecoveryPolicy
 - `PlayerFirstFrameWatchdogPolicy.kt`: PlayerFirstFrameWatchdogPolicy
 - `PlayerFrameRateHeuristics.kt`: PlayerFrameRateHeuristics
-- `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
 - `PlayerLetterboxMask.kt`: PlayerLetterboxMaskView, syncLetterboxMask(), LetterboxBar, letterboxBars()
 - `PlayerLibassCompat.kt`: buildWithAssSupportCompat(), getAssHandlerCompat(), applyAssFontScaleCompat(), releaseAssHandlerCompat()
 - `PlayerLoadingDiagnostics.kt`: PlayerLoadingDiagnosticEvent, resetLoadingDiagnostics(), setLoadingStatus(), recordLoadingDiagnosticEvent(), finishLoadingDiagnostics(), scheduleLoadingIssueReportAvailability(), buildPlaybackIssueLoadingInput()
@@ -2482,63 +2911,43 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerMediaSourceFactory.kt`: PlayerMediaSourceFactory, shouldPreferAlternativeHlsTrack()
 - `PlayerNavigationArgs.kt`: PlayerNavigationArgs
 - `PlayerNextEpisodeRules.kt`: PlayerNextEpisodeRules
-- `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
 - `PlayerOverlayScaffold.kt`: PlayerOverlayScaffold()
 - `PlayerPercentResume.kt`: isPercentOnlyResume()
 - `PlayerPlaybackAnalyticsDiagnostics.kt`: PlaybackMemorySnapshot, PlayerPlaybackAnalyticsDiagnostics, queuePlaybackRawEventLine(), flushPendingPlaybackRawEventLines(), findHttpStatus(), safeBufferedPercentage()
 - `PlayerPlaybackNetworking.kt`: PlayerPlaybackNetworking
-- `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
 - `PlayerProgressFill.kt`: playerProgressFill()
 - `PlayerRuntimeController.kt`: PlayerRuntimeController, beginSwitchTraceSession(), logSwitchTrace()
 - `PlayerRuntimeControllerAfrPreflight.kt`: AFR_PREFLIGHT_OKHTTP_TIMEOUT_MS, AFR_PREFLIGHT_NEXTLIB_TIMEOUT_MS, AFR_PREFLIGHT_FALLBACK_TIMEOUT_MS, AFR_PREFLIGHT_TOTAL_TIMEOUT_MS, AFR_PREFLIGHT_MIN_STAGE_MS, cancelAfrPreflight(), runAfrPreflightIfEnabled()
-- `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
 - `PlayerRuntimeControllerAudioDelayRoutes.kt`: BluetoothRoutePlaybackAction, decideBluetoothRoutePlaybackAction(), MpvBluetoothAudioPolicy, audioDelayMsToSeconds(), applyStoredAudioDelayForCurrentRouteIfEnabled(), persistAudioDelayForCurrentRoute(), registerAudioDelayRouteCallback(), unregisterAudioDelayRouteCallback(), applyBluetoothAudioRouteInPlace(), applyMpvBluetoothAudioRouteInPlace()
 - `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), invalidateAutomaticSubtitleSyncUserIntent(), invalidateAutomaticSubtitleSyncPlayback(), maybeRunAutomaticSubtitleSync(), isLibassAddonSubtitle()
 - `PlayerRuntimeControllerBdavAutoSync.kt`: configureBdavAutoSync(), BdavAutoSyncSources
 - `PlayerRuntimeControllerChapters.kt`: shouldReadMpvChapters(), refreshMpvChapters(), seekToChapter(), showChaptersPanel(), dismissChaptersPanel(), loadExoChapters(), recomputeChapterSkipIntervalsIfNeeded(), clearChapterSkipState(), setExternalChapters()
-- `PlayerRuntimeControllerDiagnostics.kt`: isDolbyVisionDecoderFailure(), isUnexpectedLoaderNullPointer(), isStuckPlayingNoProgress(), isMediaPeriodHolderStateCrash(), safeHost(), recordFirstFrameDiagnostics(), videoBoundsFraction()
 - `PlayerRuntimeControllerDiscTitles.kt`: showDiscTitles(), resetDiscTitles(), isPlayingDiscExtra(), isPlayingDiscExtra, loadDiscTitleLanguages(), returnToDiscFeature(), returnToFeatureAfterExtraFailure(), returnToFeatureAfterExtraEnded(), selectDiscTitle()
 - `PlayerRuntimeControllerEngineFailover.kt`: maybeAutoSwitchInternalPlayerOnStartupError(), switchToInternalPlayerEngine(), switchInternalPlayerEngineManually(), clearPendingEngineSwitchTrackPreference(), buildRememberedInternalSubtitleSelectionForEngineSwitch(), subtitleLanguageOrdinalHintForEngineSwitch()
-- `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
 - `PlayerRuntimeControllerErrorRecovery.kt`: showRecoveryOverlay(), attemptStartupRecovery(), isRetryablePlaybackError(), VIDEO_DECODER_ERROR_CODES, trySoftwareVideoDecoderFallback(), toUserFacingMessage(), isPermanentHttpStatus(), shouldRenewStalkerTemporaryLink(), isAudioTrackFailure(), isAudioDrmFailure(), +12
 - `PlayerRuntimeControllerExpiredLinkRefresh.kt`: CachedSourceIdentity, tryRefreshExpiredLinkAfterError(), findCachedSourceRefreshCandidate()
 - `PlayerRuntimeControllerInitialization.kt`: StartupSubtitlePreparation, reinitializeCurrentStream(), initializePlayer(), resolveAutoInternalPlayerEngine()
-- `PlayerRuntimeControllerIssueReport.kt`: submitPlaybackIssueReport()
 - `PlayerRuntimeControllerLifecycle.kt`: releasePlayer(), notifyAudioSessionUpdate()
 - `PlayerRuntimeControllerMetadata.kt`: fetchMetaDetails(), initializeCloudPlaybackSequence(), applyMetaDetails(), resolveDescription(), updateEpisodeDescription(), recomputeNextEpisode(), resetPostPlayOverlayState(), evaluatePostPlayOverlayVisibility(), showStreamSourceIndicator(), updateActiveSkipInterval(), +2
 - `PlayerRuntimeControllerMpv.kt`: attachMpvView(), initializeMpvPlayer(), releaseMpvPlayer(), pauseForLifecycle(), releaseForBackground(), isAppBackgroundStop(), resumeForLifecycle(), markMpvTracksStale(), markMpvChaptersStale(), updateMpvTracksOnTick(), +14
 - `PlayerRuntimeControllerMpvEvents.kt`: MpvEndFile, parseMpvEndFile(), isStaleMpvEndFile(), mpvErrorCodeForFileError(), MpvEventRelay, registerMpvEventRelay(), unregisterMpvEventRelay(), onMpvEvent(), onMpvLogLine(), handleMpvPlaybackError(), +13
-- `PlayerRuntimeControllerNextEpisode.kt`: preloadNextEpisodeSources(), cancelNextEpisodePreload(), playNextEpisode()
-- `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
-- `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
-- `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
-- `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitPauseScrobbleForCurrentProgress(), +4
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), nextSourceFallbackCandidate(), sourceFallbackKey()
-- `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
-- `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
 - `PlayerRuntimeControllerStreamFallback.kt`: beginStreamFallbackSession(), cancelStreamFallback(), resolveFallbackCandidate(), resolveSelectedStreamWithFallback(), recordPlayedRelease(), tryNextStream()
-- `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerStreams.kt`: isReadyForDebridPreparation(), streamFilenameFromUrl(), recordDistinctPluginPlay(), handleStreamRedirect(), switchToSourceStream(), switchToEpisodeStream(), resolveYouTubeStream(), resolveDirectDebridStreamIfNeeded()
 - `PlayerRuntimeControllerStyledSubtitles.kt`: presentExoCues(), refreshStyledSubtitles(), syncMpvStyledSubtitles()
-- `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
-- `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
-- `PlayerRuntimeControllerSubtitleSyncPanel.kt`: AutoSyncOverride, SubtitleSyncAction, SubtitleSyncPanelState, SubtitleBeforeToggleOff, subtitleSyncActions(), usesLibassAutoSync(), openSubtitleSyncPanel(), applySubtitleSyncAction(), selectInternalSubtitleByUser(), disableSubtitlesByUser(), +2
 - `PlayerRuntimeControllerSubtitleTiming.kt`: subtitleHttpClient, subtitleUnvalidatedTlsHttpClient, showSubtitleTimingDialog(), dismissSubtitleTimingDialog(), captureSubtitleAutoSyncTime(), applySubtitleAutoSyncCue(), reloadSubtitleAutoSyncCues(), resetSubtitleAutoSyncState(), downloadSubtitleBody(), playingSubtitleEpisode(), +10
 - `PlayerRuntimeControllerTorrent.kt`: startTorrentStream(), stopTorrentStream(), observeTorrentState(), launchTorrentSourceStream()
-- `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
 - `PlayerRuntimeControllerTrackSelection.kt`: filterEpisodeStreamsByAddon(), showControlsTemporarily(), showSeekOverlayTemporarily(), selectAudioTrack(), rememberAudioSelection(), applyAddonSubtitleOverride(), applyAddonSubtitleOverrideByLanguage(), selectSubtitleTrack(), rememberInternalSubtitleSelection(), disableSubtitles(), +12
 - `PlayerRuntimeControllerTracks.kt`: updateAvailableTracks(), maybeAdjustLibassPipelineForTracks(), H265_NAL_UNIT_TYPE_SPS, applyPersistedTrackPreference()
 - `PlayerRuntimeControllerUsenet.kt`: resolveUsenetForSwitch()
-- `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
-- `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
 - `PlayerScreen.kt`: playerBackTreatsSkipAsAutoPlay(), playerBackOpensCurrentEpisodeStreams(), PlayerScreen(), formatTime()
 - `PlayerScrobblePolicy.kt`: trackingActionForNonPlayingState(), shouldSendPauseScrobble(), shouldSendStopScrobble(), isSessionlessStop(), shouldSendStartAboveCompletionBar()
 - `PlayerScrubRates.kt`: PlayerScrubRates
@@ -2552,9 +2961,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSubtitleCueParser.kt`: PlayerSubtitleCueParser
 - `PlayerSubtitleDataSource.kt`: SubtitleRoute, SubtitleRequestTarget, subtitleRequestTarget(), subtitleRouteRequest(), SubtitleRoutingDataSourceFactory
 - `PlayerSubtitleRtlFix.kt`: PlayerSubtitleRtlFix
-- `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
 - `PlayerSubtitleUtils.kt`: PlayerSubtitleUtils
-- `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, TrackRole, +9
 - `PlayerViewModel.kt`: PlayerViewModel
 - `PlayerWatchStats.kt`: updateWatchStatsPlayback(), updateExoWatchStats(), refreshMpvWatchStats(), pauseWatchStatsPlayback(), resetWatchStatsPlayback(), vodWatchActivity()
@@ -2565,8 +2972,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PostPlayRecommendationPlayerWindow.kt`: PostPlayRecommendationPlayerWindow()
 - `PostPlayRecommendationState.kt`: PostPlayRecommendation, PostPlayRecommendationUiState, returnToPlayer(), blocksPostPlayRecommendation(), POST_PLAY_RECOMMENDATION_PREFETCH_PROGRESS, POST_PLAY_RECOMMENDATION_PREFETCH_REMAINING_MS, POST_PLAY_RECOMMENDATION_TRAILER_COUNTDOWN_SECONDS, POST_PLAY_RECOMMENDATION_TRANSITION_MS, shouldPrefetchPostPlayRecommendation(), postPlayRecommendationCountdownSeconds(), +4
 - `PostPlayRecommendationTiming.kt`: postPlayRecommendationPrefetchProgress(), shouldShowPostPlayRecommendation()
-- `PrefetchWindowStore.kt`: PrefetchWindowStore
-- `RedirectPinningDataSource.kt`: RedirectPinningDataSource
 - `RewrappableExtractor.kt`: RewrappableExtractor, replaceInnermostExtractor()
 - `SafeMediaSessionPlayer.kt`: SafeMediaSessionPlayer
 - `SkipIntroButton.kt`: SkipIntroButton()
@@ -2587,16 +2992,9 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleLiftRules.kt`: computeSubtitleLiftPx(), SUBTITLE_LIFT_DROP_TIMEOUT_MS, shouldApplySubtitleLiftImmediately(), SubtitleLiftDecision, nextSubtitleLift(), SubtitleTextMetrics, forStyledRenderer(), subtitleBlockWidthPx(), subtitleClearsTitle(), effectiveSubtitleControlsClearancePx()
 - `SubtitleMojibakeSanitizer.kt`: SubtitleMojibakeSanitizer
 - `SubtitleSdhFilter.kt`: SubtitleSdhFilter, SdhFilteringTextOutput
-- `SubtitleSelectionCards.kt`: SubtitleLanguageCard(), SubtitleOptionCard(), OverlayLoadingCard(), OverlayEmptyCard(), OverlaySectionCard()
-- `SubtitleSelectionControls.kt`: StepperRow(), ToggleChip(), ColorChipRow(), overlayCardColors(), overlayCardBorder()
-- `SubtitleSelectionFocus.kt`: StyleFocusKey, OverlayFocusRail, isHdrBrightnessFocusKey(), isAssAlwaysEnabledFocusKey(), styleListIndexForFocusKey(), rememberFocusRequesterMap(), rememberStyleFocusRequesters(), preferredVisibleStartIndex()
-- `SubtitleSelectionItems.kt`: SubtitleLanguageRailItem, SubtitleOptionKind, SubtitleOptionRailItem, buildSubtitleLanguageRailItems(), buildSubtitleOptionRailItems(), selectedSubtitleLanguageKey(), selectedSubtitleOptionId(), subtitleFormatBadge()
 - `SubtitleSelectionOverlay.kt`: SubtitleOffLanguageKey, SubtitleUnknownLanguageKey, SubtitleFocusTag, RailFadeDurationMs, SubtitleSelectionOverlay(), scrollItemIntoView()
-- `SubtitleSelectionRails.kt`: RailFadeIn(), SubtitleLanguageRail(), SubtitleOptionsRail(), RailColumn()
-- `SubtitleSelectionStyleRail.kt`: SubtitleStyleRail()
 - `SubtitleStyleRailCards.kt`: SubtitleFontStyleCard(), SubtitleBackgroundStyleCard(), SubtitleShadowStyleCard()
 - `SubtitleStyleSidePanel.kt`: SubtitleStyleSidePanel()
-- `SubtitleSyncSidePanel.kt`: SubtitleSyncSidePanel()
 - `SubtitleTimingDialog.kt`: SubtitleTimingDialog(), subtitleCueListItemKey(), selectAutoSyncVisibleCues()
 - `TorrentOverlay.kt`: TorrentOverlay()
 - `Vc1VideoFormatHeuristics.kt`: Vc1VideoFormatHeuristics
@@ -2645,84 +3043,32 @@ shared helpers: `docs/HELPERS.md`.
 - `AutoSyncDelayPreflight.kt`: AutoSyncDelayPreflight
 - `AutoSyncExtractorsFactory.kt`: AutoSyncExtractorsFactory
 - `AutoSyncLibassSubtitles.kt`: AutoSyncLibassSubtitles, RetimedAssSubtitleParser
-- `AutoSyncLocalAlignment.kt`: AutoSyncLocalAlignment
-- `AutoSyncModels.kt`: AutoSyncSearchDiagnostics, AutoSyncAnalysisOutcome, AutoSyncResolvedTimeline, ReferenceTrack
 - `AutoSyncNoFitTracker.kt`: AutoSyncNoFitTracker
 - `AutoSyncPlayerContracts.kt`: AutoSyncSubtitleCandidate, AutoSyncPlayerController
 - `AutoSyncPreferences.kt`: AutoSyncPreferences
-- `AutoSyncProgressivePolicy.kt`: AutoSyncSubtitleKey, AutoSyncContentDigest, AutoSyncProgressiveProposal, AutoSyncProposalSignature, AutoSyncUpgradeDecision, AutoSyncFinalStatus, AutoSyncProgressivePolicy
-- `AutoSyncProgressiveSession.kt`: AutoSyncProgressiveMetrics, AutoSyncSessionSummary, AutoSyncProgressiveSession
 - `AutoSyncReferenceConsistency.kt`: AutoSyncReferenceConsistency
-- `AutoSyncReferencePrepare.kt`: prepareIndexedReferences(), prepareIndexedReferencesOnWorker(), filterOutliersAndDeduplicate()
-- `AutoSyncReferenceProfiles.kt`: distinctReferenceTracks(), groupEquivalentReferenceTimelines(), referenceTimingFingerprint(), sameReferenceTiming(), buildReferenceProfile(), orderReferenceProfiles(), isForcedReferenceTrack(), isCommentaryReferenceTrack(), isDescriptiveReferenceTrack(), isDialogueLikeReferenceCue(), +10
-- `AutoSyncReferenceRanking.kt`: evaluatePair(), constantTimelineShiftMs(), reuseShiftEquivalentMatch(), rankReferenceCandidates(), referenceCueRatio(), referenceSuitabilityScore(), cheapReferenceAffinity(), evenlySampleCueStarts(), lowerBoundCueStart()
-- `AutoSyncRetimeActivity.kt`: targetActivityCoverageAtOffsetSegment(), scoreActivityOffsetSegment(), scoreOrCoverageActivityOffsetSegment(), discoverActivityAlignment(), fineActivitySearch(), startAgreement(), buildActivityTimeline(), countShiftedActivityIntersection(), packedActivityWindow(), activityRangeMask(), +7
-- `AutoSyncRetimeDelayOnly.kt`: findDelayOnlyAlignment(), prepareDelayOnlySearchEvidence(), scoreCoarseRangeInto(), findCoarseTieRangeMs(), buildDelayOnlySearchSeedFromScores(), findDelayOnlyAlignmentPrepared(), buildUniformDelayCues(), medianOf(), refineValidatedDelayOffset(), estimateRefinedAffineTransform(), +2
-- `AutoSyncRetimeDp.kt`: finalizeDiscoveredResult(), retimeWithSeed(), computeDpCenters(), fillBandedDp(), relaxGroup(), backtrackDpGroups(), buildRetimeResultFromGroups(), computeGroupCost()
-- `AutoSyncRetimeGroupedReply.kt`: refineGroupedReplyTiming(), hasSupportingSimpleGroup(), hasAmbiguousReferenceGap(), isValidCueInterval(), isValidRetimedCue(), rejectLocalShiftOutliers(), transplantGroupTiming(), groupCost(), lowerBoundReference(), transformTime(), +3
-- `AutoSyncRetimeSparse.kt`: canTrySparseTarget(), findSparseTargetAlignment(), searchSparseTargetAtMaxOffset(), nearestRefIndex(), evaluateSparsePeakCandidate(), lowerBoundLong(), buildDelayOnlyTimeline()
 - `AutoSyncRunPolicy.kt`: AutoSyncCandidateScope, searchAfterSelectedFailed(), decideAutoSyncStart(), AutoSyncStartAction, alternativeCandidates(), usesAlternativeProvider, shouldRestoreOriginalSubtitle()
 - `AutoSyncSampledReferenceAligner.kt`: AutoSyncSampledReferenceAligner
 - `AutoSyncSdhCueFilter.kt`: AutoSyncSdhCueFilter
 - `AutoSyncSidecarBridge.kt`: PreparedAutoSyncSidecar, prepareAutoSyncSidecar(), commitAutoSyncSidecar()
 - `AutoSyncSubtitleCueParser.kt`: AutoSyncSubtitleCueParser
 - `AutoSyncSubtitleHttp.kt`: AutoSyncSubtitleHttp, AutoSyncRawHttpResponse
-- `AutoSyncSubtitleLoading.kt`: loadSelectedSubtitle(), downloadSubtitleTextWithSingle429Retry(), requestSubtitle(), validatedSubtitleBody(), awaitNearCompleteLiveReferences()
 - `AutoSyncSubtitleTextRetimer.kt`: AutoSyncSubtitleTextRetimer
 - `AutoSyncSyncedLabel.kt`: AutoSyncState, AutoSyncVia, AutoSyncSegment, AutoSyncDetails, toAutoSyncDetails(), AutoSyncSyncedSubtitle, AutoSyncedChip(), AutoSyncStatusIndicator()
 - `AutoSyncTimelineRetime.kt`: AutoSyncTimelineRetimer, AutoSyncRetimePhaseTimings, AutoSyncCueGroup, AutoSyncRetimedCue, AutoSyncDelayOnlyAlignment, AutoSyncTimingEdit, AutoSyncTimelineRetimeResult, maxAlignmentShiftMs(), preferTighterFitOnDisagreement()
 - `AutoSyncTimelineTimeMapper.kt`: AutoSyncTimelineTimeMapper
 - `AutomaticSubtitleSync.kt`: AutomaticSubtitleSync
-- `EmbeddedSubtitleCueStore.kt`: EmbeddedSubtitleCueStore
-- `EmbeddedSubtitleCues.kt`: findAndParseCuesNearFileEnd(), findSegment(), findInitialTopLevelPositions(), parseSeekHead(), parseTimestampScaleNs(), parseSubtitleTracks(), parseSubtitleCueTimelines(), sortAndDeduplicateInPlace()
-- `EmbeddedSubtitleEbml.kt`: forEachEbmlChild(), vintLengthInt(), readRawId(), readVintSize(), readUnsignedInline(), buildFallbackTrackLabel(), ticksToMs(), findElementIdOffsets(), elementIdBytes(), forEachChild(), +5
-- `EmbeddedSubtitleFetch.kt`: extractElementFromInitialProbe(), fetchElementAt(), fetchRange(), parseContentRange()
-- `EmbeddedSubtitleMatroska.kt`: loadMatroskaCueIndex()
-- `EmbeddedSubtitleMp4.kt`: loadMp4SampleTableIndex(), findMp4Moov(), parseMp4MoovTextTracks(), parseMp4Container(), addMp4Leaf(), isMp4TextTrack(), buildMp4ReferenceTrack(), isSupportedIndexedMp4SubtitleMime(), isEmptyMp4SubtitleSample(), isQuickTimeContainer(), +10
-- `EmbeddedSubtitlePgs.kt`: buildPgsIndexedTimelinePrimitive(), emitPgsRunCues(), pgsDurationPenalty(), buildDefaultIndexedTimelinePrimitive()
 - `EmbeddedSubtitleTimelineLoader.kt`: EmbeddedSubtitleTimelineLoader, IndexedEmbeddedTimeline
 - `SubtitleLanguageMatching.kt`: SubtitleLanguageMatching
 
-## tv/ui/screens/player/iec
-
-- `DirectOpenProbeLock.kt`: DirectOpenProbeLock
-- `DtsHdFrameDurationEstimator.kt`: DtsHdFrameDurationEstimator
-- `DtsSilence.kt`: DtsSilence
-- `Iec61937Packer.kt`: DtsHdPackResult, Iec61937Packer
-- `IecAudioTimestampClock.kt`: IecAudioTimestampSample, IecClockReading, IecAudioTimestampClock
-- `IecAudioTrack.kt`: HbrPayload, iecPathName(), IecAudioTrack, IEC_MAX_OUTPUT_LATENCY_US, iecOutputLatencyUs(), IecAudioTrackFactory, PlatformIecAudioTrackFactory, FULL_SIZE_OPEN_ATTEMPTS, FULL_SIZE_RETRY_MS, openIecTrackStepped(), +7
-- `IecFallbackStartWatch.kt`: IecFallbackStartWatch
-- `IecFlushSettleGate.kt`: IecFlushSettleGate
-- `IecHeadRateCheck.kt`: IecHeadRateCheck
-- `IecKeepAliveLedger.kt`: IecKeepAliveLedger
-- `IecKeepAliveLevels.kt`: IecKeepAliveLevels
-- `IecOutputRoutePolicy.kt`: IecOutputRoutePolicy
-- `IecOutputStallWatch.kt`: IecOutputStallWatch
-- `IecPassthroughAudioSink.kt`: IecPassthroughAudioSink, OffRateStep, offRateNextStep(), iecKeepAliveFor(), IecSteadyPlan, iecSteadyPlan(), iecSteadyGuard(), iecSteadyFromStart(), isAmlogicBox()
-- `IecPlaybackHeadTracker.kt`: IecPlaybackHeadTracker, IecFlushedHeadGuard
-- `IecStallMargin.kt`: IecStallMargin
-- `IecSteadyHeadClock.kt`: IecSteadyHeadClock
-- `IecTrackRelease.kt`: IecTrackRelease
-- `LiveDirectAudioPlayback.kt`: LiveDirectAudioPlayback
-- `SourceCopyPool.kt`: SourceCopyPool
-- `TrueHdKeepAliveFiller.kt`: TrueHdKeepAliveFiller
-- `TrueHdMatPacker.kt`: TrueHdMatPacker
-- `TrueHdSilence.kt`: TrueHdSilence, TrueHdSilenceFeeder
-
 ## tv/ui/screens/plugin
 
-- `PluginCards.kt`: PluginStreamGroupingCard(), PluginsEnabledCard(), AddRepositoryInline(), ManageFromPhoneCard()
-- `PluginDialogs.kt`: QrCodeOverlay(), ConfirmRepoChangesDialog(), ConfirmScraperEnableDialog()
-- `PluginRepos.kt`: RepositoryCard(), ScraperCard(), EmptyState(), MessageOverlay()
 - `PluginScreen.kt`: PluginScreen(), PluginScreenContent()
 - `PluginUiState.kt`: PluginUiState, PendingRepoChangeInfo, PendingScraperEnableInfo, PluginUiEvent
 - `PluginViewModel.kt`: PluginViewModel
 
 ## tv/ui/screens/profile
 
-- `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), OverlayButton()
-- `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
-- `ProfileSelectionPin.kt`: isProfileSelectKey(), ProfileUnlockDialog(), ProfilePinOverlay()
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
@@ -2732,8 +3078,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverScreen.kt`: DiscoverScreen()
 - `SearchDiscoverSection.kt`: DiscoverSection(), DiscoverGrid()
 - `SearchEvent.kt`: SearchEvent
-- `SearchInputField.kt`: SearchInputField()
-- `SearchRecent.kt`: RecentSearchesSection()
 - `SearchScreen.kt`: SearchScreen()
 - `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), shouldShowDiscoverInSearch(), SearchUiState, DiscoverCatalog
 - `SearchViewModel.kt`: SearchViewModel, resolveDiscoverCatalog()
@@ -2747,19 +3091,13 @@ shared helpers: `docs/HELPERS.md`.
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
 - `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, localizedName()
-- `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()
-- `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
-- `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), nowPlayingActionOptions()
 - `ChannelRowSettings.kt`: ChannelRowDialog()
 - `ContentDiscoverySettingsContent.kt`: ContentDiscoverySettingsContent()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
-- `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
-- `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
-- `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
 - `DebridSettingsViewModel.kt`: DebridSettingsViewModel, DebridSettingsUiState, DebridSettingsEvent
 - `DebugMemberTierCard.kt`: DebugMemberTierCard()
@@ -2771,7 +3109,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor()
-- `LauncherDeviceTools.kt`: LauncherDeviceTools()
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
 - `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutHomeContentSection(), LayoutSidebarSection()
@@ -2780,9 +3117,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
 - `LicensesAttributionsScreen.kt`: LicensesAttributionsScreen()
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
-- `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
-- `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
-- `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
 - `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
@@ -2818,12 +3152,9 @@ shared helpers: `docs/HELPERS.md`.
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
-- `SettingsDetailPane.kt`: SettingsDetailPane()
-- `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionDestination, SettingsSectionSpec, SettingsScreen()
 - `SettingsScrollIndicators.kt`: SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
-- `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
 - `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
 - `SettingsValueRows.kt`: SliderSettingsItem(), ColorSettingsItem()
@@ -2859,17 +3190,8 @@ shared helpers: `docs/HELPERS.md`.
 - `UsenetSourcesCard.kt`: UsenetSourcesCard(), SourceField()
 - `UsenetSourcesViewModel.kt`: UsenetSourcesUiState, UsenetPhoneSetupUiState, ProviderTuneUi, IndexerStatsUi, ProviderStatsUi, UsenetStatsUi, UsenetSourcesViewModel
 - `UsenetStatsCard.kt`: usenetStatsCardItems(), SearchYield, searchYield(), averageResponseMs(), completion(), averageFirstByteMs(), StatsBarSource, StatsBar, statsBars()
-- `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
-
-## tv/ui/screens/setup
-
-- `PreflightChecklist.kt`: PreflightChecklist()
-- `SetupComputerSteps.kt`: SetupComputerStepsDialog()
-- `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
-- `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
-- `SetupSuggestions.kt`: SetupSuggestions()
 
 ## tv/ui/screens/stream
 
@@ -2877,16 +3199,6 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamProviderGrouping.kt`: groupStreamsByProvider(), streamProviderHeader()
 - `StreamResumeProgress.kt`: streamResumeProgress()
 - `StreamScreen.kt`: StreamScreen()
-- `StreamScreenBackdrop.kt`: StreamBackdrop()
-- `StreamScreenBadges.kt`: updateUiStateIfChanged(), scheduleStreamBadgePresentation()
-- `StreamScreenCard.kt`: StreamCard(), PlayerChoiceDialog()
-- `StreamScreenExternal.kt`: getResumePositionMs(), launchExternalPlayer(), launchExternalPlayerPrepared(), abortExternalHandoff(), fetchSubtitlesForExternalPlayer(), buildScrobbleItem(), buildCurrentMediaScrobbleItem()
-- `StreamScreenFilter.kt`: arrangeUsenetOutcomes(), filterByAddon(), viewOf(), scheduleListOrder(), expandFilteredStreamsIfNeeded(), abandonPendingUsenetPlayback()
-- `StreamScreenList.kt`: LoadingState(), ErrorState(), EmptyState(), StreamsList()
-- `StreamScreenPlayback.kt`: rememberPlayedPlugin(), onInternalPlayerLaunching(), isExternalPlayerActive(), isExternalPlayerAutoLaunch(), isAutoNextContinuationAborted(), consumeAbortedAutoNextContinuation(), dismissExternalAutoNextOverlay(), onHostStopped(), prefetchTopUsenet(), stopExternalPlayerTracking(), +7
-- `StreamScreenResolve.kt`: resolveStreamForPlayback(), resolveForPlayback(), resolveAutoPlayStreamForPlayback(), prepareServerStream(), resolveYouTubeStreamForPlayback(), onPlaybackErrorShown(), preparePlayback(), preparePlaybackForStream()
-- `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
-- `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), updateSourceChipsForEmbedded(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
 - `StreamScreenUiState.kt`: StreamScreenUiState, StreamScreenEvent, SharedStream
 - `StreamScreenViewModel.kt`: TAG, STREAM_FILTER_PAGE_SIZE, StreamScreenViewModel, badgeMergeKey(), StreamPlaybackInfo, DebridResolveFailure, playbackUrlFor(), formatSpeed(), formatMB()
 
@@ -2924,7 +3236,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DrawerFocusRequesters.kt`: syncRouteMap(), rememberDrawerItemFocusRequesters()
 - `GenreLabelFormatter.kt`: localizedGenreLabel()
 - `HeroMetadataFormatter.kt`: formatHeroRuntime()
-- `ImeTeardownKeyBypass.kt`: ImeTeardownKeyBypass, imeTeardownKeyBypass()
 - `LanguageUtils.kt`: localizeEpisodeTitle(), LANGUAGE_DISPLAY_OVERRIDES, LANGUAGE_OVERRIDES, LANGUAGE_NAME_ALIASES, resolveLanguageNameAlias(), languageCodeToName()
 - `LayoutDirectionUtils.kt`: isRtlLayout(), towardEnd()
 - `LongPressKeyTracker.kt`: rememberLongPressKeyTracker(), LongPressKeyTracker
@@ -2934,7 +3245,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SmoothDownscaleTransformation.kt`: SmoothDownscaleTransformation
 - `StableHolders.kt`: StableMap, StableList, StableSet, asStable(), StableRef
 - `TextDirectionUtils.kt`: contentTextDirection(), isContentRtl(), contentLayoutDirection(), toAbsoluteAlignment(), keepLtr()
-- `TryRequestFocus.kt`: tryRequestFocus()
 - `TypeLabelFormatter.kt`: formatAddonTypeLabel(), localizedContentType()
 
 ## tv/updater
@@ -2944,28 +3254,6 @@ shared helpers: `docs/HELPERS.md`.
 - `UpdateBannerPolicy.kt`: UpdateBannerPolicy
 - `UpdateChannel.kt`: UpdateChannel
 - `VersionUtils.kt`: SemanticVersion, VersionUtils
-
-## tv/youtube
-
-- `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
-- `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
-- `NuTubeMiniWindow.kt`: NuTubeMiniWindow, NuTubeMiniWindowHost(), NuTubeMiniWindowSettingRow()
-- `NuTubeRepeat.kt`: NuTubeRepeat
-- `NuTubeStart.kt`: NuTubeStart
-- `NuTubeTitleCase.kt`: nuTubeTitleCase()
-- `OneTubeColors.kt`: OneTubeColors
-- `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
-- `YouTubeScreenCards.kt`: ItemCard()
-- `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip(), tabStripEdgeFade()
-- `YouTubeScreenContent.kt`: Content()
-- `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
-- `YouTubeScreenPanels.kt`: SignInPanel(), SuggestionRow(), Message()
-- `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), open(), openChannel(), openSubscribedChannel(), openPlaylistById(), +6
-- `YouTubeViewModelItems.kt`: toItems(), allowed(), toItem(), resolveBlocking(), lookup(), lookupById()
-- `YouTubeViewModelMenu.kt`: openMenu(), loadMenuPlaylists(), menuCreatePlaylist(), menuDeletePlaylist(), closeMenu(), menuToggleSubscribe(), menuTogglePlaylist(), menuRemoveFromThisPlaylist(), menuTogglePinned(), menuBlockChannel(), +1
-- `YouTubeViewModelPlayback.kt`: previewVideo(), prefetchFirstContinueWatching(), prefetchFirstFeedVideo(), playById(), prefetch(), cancelPrefetchLookup(), cancelPreview(), prepareNext(), pickNext(), playNext(), +11
-- `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), fetchDeArrow(), +1
-- `YouTubeVoiceSearch.kt`: rememberYouTubeVoiceSearch()
 
 ## app/src/main/java/com/nuvio/vpn/android
 
