@@ -23,6 +23,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.music.MusicAccountRepository
+import com.nuvio.tv.music.MusicArtistArt
 import com.nuvio.tv.music.MusicCuratedMix
 import com.nuvio.tv.music.MusicCuration
 import com.nuvio.tv.music.MusicCurator
@@ -87,9 +88,12 @@ internal fun musicRowCards(source: String): List<SavedCard> {
             withContext(Dispatchers.Main) { MusicDownloads.init(context) }
             MusicDownloads.state.collect { state ->
                 value = songCards(source, state.completed.map { it.song })
+                value = withContext(Dispatchers.IO) { withArtistArt(value) }
             }
         } else {
             value = withContext(Dispatchers.IO) { loadMusicCards(context, source) }
+            // The row shows first; the artist pictures behind its cards follow.
+            value = withContext(Dispatchers.IO) { withArtistArt(value) }
         }
     }
     return cards
@@ -189,6 +193,44 @@ internal fun musicCardMenu(id: String): Boolean {
     val (songs, index) = queues[key] ?: return false
     com.nuvio.tv.music.MusicItemMenu.openSong(songs.getOrNull(index) ?: return false)
     return true
+}
+
+/**
+ * Each card's backdrop as a big YouTube Music artist picture ([MusicArtistArt]): a song's artist,
+ * a random artist from a mix or playlist; the cover at backdrop size when no artist is known.
+ * Covers are asked for at a size that stays sharp.
+ */
+private suspend fun withArtistArt(cards: List<SavedCard>): List<SavedCard> = cards.map { card ->
+    val queueKey = SavedHomeIds.musicQueueOf(card.id)
+    val artist = when {
+        queueKey == null -> SavedHomeIds.musicPlaylistOf(card.id)?.let { MusicArtistArt.collectionArtist("account:playlist:$it", album = false) }
+        queueKey.startsWith("mix/") -> queues[queueKey]?.first?.let { MusicArtistArt.artistOf(it, random = true, key = queueKey) }
+        else -> queues[queueKey]?.let { (songs, i) -> songs.getOrNull(i)?.artistId }
+    }
+    card.copy(
+        poster = MusicArtistArt.tile(card.poster),
+        background = MusicArtistArt.banner(artist) ?: MusicArtistArt.cover(card.poster)
+    )
+}
+
+private val shuffleSeed = kotlin.random.Random.nextInt()
+
+/** A Shuffle row's random order: new each time the app starts, kept while it runs (so it doesn't reshuffle as pictures load). */
+internal fun rowShuffle(rowId: String) = kotlin.random.Random(shuffleSeed xor rowId.hashCode())
+
+/**
+ * A row set to Shuffle ([rowId]): its cards in a random order, and a song card plays the row in
+ * that order. Mixes and playlists keep their own queues.
+ */
+internal fun shuffledMusicCards(cards: List<SavedCard>, rowId: String): List<SavedCard> {
+    val shuffled = cards.shuffled(rowShuffle(rowId))
+    val keys = shuffled.map { SavedHomeIds.musicQueueOf(it.id)?.takeUnless { k -> k.startsWith("mix/") } }
+    val songs = keys.map { k -> k?.let { queues[it] }?.let { (list, i) -> list.getOrNull(i) } }
+    if (songs.all { it != null }) {
+        val order = songs.filterNotNull()
+        keys.forEachIndexed { i, k -> if (k != null) queues[k] = order to i }
+    }
+    return shuffled
 }
 
 /** OK on a Music card: starts what it stands for in the background, so the Now Playing card shows it. */

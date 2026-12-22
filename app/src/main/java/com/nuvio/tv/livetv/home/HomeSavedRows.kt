@@ -239,7 +239,10 @@ internal fun rememberSavedHomeRows(
         (downloadRows.mapNotNull { row(it, SavedHomeIds.DOWNLOADS_ADDON, dlCards) } +
             recordingRows.mapNotNull { row(it, SavedHomeIds.RECORDINGS_ADDON, recCards) } +
             nuTubeRows.mapNotNull { row(it, SavedHomeIds.NUTUBE_ADDON, nuTubeCards[it.source].orEmpty()) } +
-            musicRows.mapNotNull { row(it, SavedHomeIds.MUSIC_ADDON, musicCards[it.source].orEmpty()) }).toMap() + radioCards + playlistCards
+            musicRows.mapNotNull { r ->
+                val cards = musicCards[r.source].orEmpty()
+                row(r, SavedHomeIds.MUSIC_ADDON, if (r.sort == HomeMusicPlaylistRows.SHUFFLED) shuffledMusicCards(cards, r.id) else cards)
+            }).toMap() + radioCards + playlistCards
     }
     saved.rows = built
 

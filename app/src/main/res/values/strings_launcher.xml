@@ -604,7 +604,7 @@
     <string name="music_pin_removed">Removed %1$s from Your Music.</string>
     <string name="music_pin_open_failed">Couldn\'t open %1$s.</string>
     <string name="home_rows_music_shuffle">Shuffle</string>
-    <string name="home_rows_music_shuffle_hint">Show the row in a random order each time Home loads it. Off keeps the playlist\'s own order.</string>
+    <string name="home_rows_music_shuffle_hint">Show the row in a random order, a new one each time the app starts. Off keeps the row\'s own order.</string>
     <string name="music_menu_add_to_playlist">Add to Playlist</string>
     <string name="music_menu_like">Add to Liked Songs</string>
     <string name="music_menu_unlike">Remove from Liked Songs</string>
