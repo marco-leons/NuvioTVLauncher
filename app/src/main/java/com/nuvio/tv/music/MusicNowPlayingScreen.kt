@@ -110,6 +110,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.core.media.SleepTimer
+import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
@@ -137,6 +139,7 @@ internal fun MusicNowPlayingScreen(
     val downloads by MusicDownloads.state.collectAsState()
     val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
+    val sleepLeft = rememberSleepTimerMinutesLeft()
     val homePins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsState()
     val lyricsViewModel: MusicLyricsViewModel = hiltViewModel()
     val lyricsState by lyricsViewModel.state.collectAsState()
@@ -598,16 +601,16 @@ internal fun MusicNowPlayingScreen(
                                 active = state.repeatMode != RepeatMode.OFF,
                                 onClick = { MusicPlayer.cycleRepeat() }
                             )
-                            // Radio plays on and on: the sleep timer sits here instead (Off, 15, 30, 60, 90 minutes).
+                            // Radio plays on and on: the sleep timer sits here instead, each press the next length.
                             if (RadioStation.isRadio(song)) MusicActionChip(
                                 icon = Icons.Default.Bedtime,
-                                label = state.sleepTimerRemainingMs?.takeIf { state.sleepTimerMinutes != null }
-                                    ?.let { stringResource(R.string.radio_sleep_in, ((it + 59_999L) / 60_000L).toInt()) }
+                                label = sleepLeft?.let { stringResource(R.string.radio_sleep_in, it) }
                                     ?: stringResource(R.string.music_settings_sleep_timer),
-                                active = state.sleepTimerMinutes != null,
+                                active = sleepLeft != null,
                                 onClick = {
-                                    val options = listOf(null, 15, 30, 60, 90)
-                                    MusicPlayer.setSleepTimer(options[(options.indexOf(state.sleepTimerMinutes) + 1) % options.size])
+                                    val options = listOf(null) + SleepTimer.OPTIONS
+                                    val now = SleepTimer.running(context).value?.minutes
+                                    SleepTimer.set(context, options[(options.indexOf(now) + 1) % options.size])
                                 }
                             )
                             if (state.videoAvailable && state.videoSong != null && song?.localUri == null) {
