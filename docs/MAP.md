@@ -178,6 +178,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/media
 
 - `NowPlaying.kt`: NowPlayingSource, NowPlayingInfo, NowPlaying
+- `SleepTimer.kt`: SleepTimer, SleepTimerReceiver, rememberSleepTimerMinutesLeft()
 
 ## tv/core/network
 
@@ -639,6 +640,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GearPanelPins.kt`: GearPanelPins
 - `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
 - `GearPinPages.kt`: GearPin, GearPinIds, GearPage, GearPinsEntryPoint, rememberGearPinsEntryPoint(), rememberGearPages(), rememberGearStations(), rememberGearChannels(), favoriteChannels(), openGearPin()
+- `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `GearSwitches.kt`: GearSwitch, GearSwitches, GearSwitchesEntryPoint, rememberGearSwitches()
 - `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
 - `HeroLandingSlides.kt`: HeroLandingSlides()
@@ -963,6 +965,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherManifestTest.kt`: LauncherManifestTest
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
+
+## app/src/test/java/com/nuvio/tv/core/media
+
+- `SleepTimerTest.kt`: SleepTimerTest
 
 ## app/src/test/java/com/nuvio/tv/core/player
 
@@ -1481,10 +1487,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
-
-## tv/core/media
-
-- `SleepTimer.kt`: SleepTimer, SleepTimerReceiver, rememberSleepTimerMinutesLeft()
 
 ## tv/core/network
 
@@ -2823,7 +2825,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ContinueWatchingNoNextUpSeeds.kt`: NO_NEXT_UP_RECHECK_MS, noNextUpRecheckAt(), isNoNextUpStillConfirmed()
 - `ContinueWatchingReleaseRefresh.kt`: CW_RELEASE_REFRESH_MAX_WAIT_MS, CW_RELEASE_REFRESH_MARGIN_MS, continueWatchingReleaseTimes(), nextContinueWatchingReleaseMs(), hasContinueWatchingReleaseSince(), observeContinueWatchingReleases(), refreshContinueWatchingIfReleased()
 - `ContinueWatchingRewatchClosePolicy.kt`: shouldHoldContinueWatchingDuringRewatchClose()
-- `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `GridHomeContent.kt`: GridHomeContent()
 - `HeroBackdropState.kt`: HeroBackdropState
 - `HomeEpisodeShuffle.kt`: HomeShuffleRefresh, createShuffleHomeState(), applyHomeShuffle()
