@@ -351,6 +351,9 @@
     <string name="gear_panel_now_playing_desc">Shows while something is playing.</string>
     <string name="gear_panel_pinned_apps">Pinned Apps</string>
     <string name="gear_panel_pinned_apps_desc">The apps pinned to the side menu. To pin one, hold OK on it in Apps.</string>
+    <string name="sleep_timer_desc">Pauses music, radio, Live TV, movies and other apps after the chosen time.</string>
+    <string name="sleep_timer_minutes">%1$d minutes</string>
+    <string name="sleep_timer_left">%1$d min left</string>
     <string name="gear_panel_shortcuts">Shortcuts</string>
     <string name="gear_panel_move">Move</string>
     <string name="gear_panel_remove">Remove from Panel</string>

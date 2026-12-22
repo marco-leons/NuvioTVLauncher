@@ -120,6 +120,9 @@
             </intent-filter>
         </service>
 
+        <!-- The sleep timer's alarm (core/media/SleepTimer.kt). -->
+        <receiver android:name=".core.media.SleepTimerReceiver" android:exported="false" />
+
         <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
         <activity
             android:name=".core.launcher.LauncherSafeModeActivity"
