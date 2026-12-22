@@ -31,6 +31,8 @@ class AmbientModeDataStore @Inject constructor(
     private val timeoutMinutesKey = intPreferencesKey("ambient_timeout_minutes")
     private val catalogKeysKey = stringPreferencesKey("ambient_catalog_keys")
     private val showDuringMusicKey = booleanPreferencesKey("ambient_show_during_music")
+    private val usePhotosKey = booleanPreferencesKey("ambient_use_photos")
+    private val photoAlbumKey = stringPreferencesKey("ambient_photo_album")
 
     val settings: Flow<AmbientModeSettings> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
@@ -38,7 +40,9 @@ class AmbientModeDataStore @Inject constructor(
                 enabled = prefs[enabledKey] ?: true,
                 timeoutMinutes = prefs[timeoutMinutesKey] ?: AmbientModeSettings.DEFAULT_TIMEOUT_MINUTES,
                 catalogKeys = decodeKeys(prefs[catalogKeysKey]),
-                showDuringMusic = prefs[showDuringMusicKey] ?: false
+                showDuringMusic = prefs[showDuringMusicKey] ?: false,
+                usePhotos = prefs[usePhotosKey] ?: false,
+                photoAlbumId = prefs[photoAlbumKey]
             )
         }
     }.distinctUntilChanged()
@@ -53,6 +57,14 @@ class AmbientModeDataStore @Inject constructor(
 
     suspend fun setShowDuringMusic(enabled: Boolean) {
         store().edit { it[showDuringMusicKey] = enabled }
+    }
+
+    suspend fun setUsePhotos(enabled: Boolean) {
+        store().edit { it[usePhotosKey] = enabled }
+    }
+
+    suspend fun setPhotoAlbum(albumId: String?) {
+        store().edit { if (albumId == null) it.remove(photoAlbumKey) else it[photoAlbumKey] = albumId }
     }
 
     suspend fun setCatalogKeys(keys: List<String>) {
