@@ -266,6 +266,12 @@ internal fun SideMenuSettingsContent(
                         onToggle = { update { it.copy(sideMenuLine = !it.sideMenuLine) } }
                     )
                     SettingsToggleRow(
+                        title = stringResource(R.string.side_menu_line_above_nutube),
+                        subtitle = stringResource(R.string.side_menu_line_above_nutube_desc),
+                        checked = s.sideMenuNuTubeLine,
+                        onToggle = { update { it.copy(sideMenuNuTubeLine = !it.sideMenuNuTubeLine) } }
+                    )
+                    SettingsToggleRow(
                         title = stringResource(R.string.iptv_side_menu_shrink_the_menu_to_fit),
                         subtitle = stringResource(R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on),
                         checked = s.sideMenuFit,

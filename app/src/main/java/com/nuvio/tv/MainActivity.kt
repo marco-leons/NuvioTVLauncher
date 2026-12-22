@@ -1294,7 +1294,7 @@ open class MainActivity : ComponentActivity() {
                         homeHidden,
                         sideMenuOrder,
                         sideMenuHidden,
-                        sideMenuLine,
+                        sideMenuLine, liveTvSettingsNow.sideMenuNuTubeLine,
                         launcherMenu
                     ) {
                         val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -1315,7 +1315,7 @@ open class MainActivity : ComponentActivity() {
                             pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = "On Demand", icon = Icons.Default.VideoLibrary) else null
                             pages.DOWNLOADS -> if (downloadsInSidebar) DrawerItem(route = Screen.DownloadsPage.route, label = strNavDownloads, icon = Icons.Default.Download) else null
                             // OneTube and Music are ordinary menu pages, so Menu & Features can switch them off and move them.
-                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = liveTvSettingsNow.sideMenuNuTubeLine, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = com.nuvio.tv.radio.RADIO_MENU_ROUTE, label = strNavRadio, icon = com.nuvio.tv.radio.RADIO_MENU_ICON, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null

@@ -37,7 +37,7 @@ internal enum class PlaybackPage(
     SUBTITLES(SettingsCategory.SUBTITLES, R.string.playback_section_subtitles, R.string.settings_subtitles_subtitle),
     SKIP_UP_NEXT(SettingsCategory.SKIP_UP_NEXT, R.string.settings_skip_up_next, R.string.settings_skip_up_next_subtitle),
     PICTURE(SettingsCategory.PICTURE, R.string.settings_picture, R.string.settings_picture_subtitle),
-    ADVANCED(SettingsCategory.PLAYBACK_ADVANCED, R.string.settings_advanced, R.string.settings_playback_advanced_subtitle),
+    ADVANCED(SettingsCategory.PLAYBACK_ADVANCED, R.string.settings_playback_advanced, R.string.settings_playback_advanced_subtitle),
     P2P(SettingsCategory.P2P, R.string.settings_p2p_title, R.string.settings_p2p_subtitle)
 }
 

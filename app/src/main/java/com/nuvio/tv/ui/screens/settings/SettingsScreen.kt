@@ -209,7 +209,7 @@ internal fun settingsSectionSpec(category: SettingsCategory, essentialMode: Bool
     SettingsCategory.SUBTITLES -> SettingsSectionSpec(category, stringResource(R.string.playback_section_subtitles), Icons.Default.Subtitles, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SKIP_UP_NEXT -> SettingsSectionSpec(category, stringResource(R.string.settings_skip_up_next), Icons.Default.FastForward, destination = SettingsSectionDestination.Inline)
     SettingsCategory.PICTURE -> SettingsSectionSpec(category, stringResource(R.string.settings_picture), Icons.Default.VideoSettings, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.PLAYBACK_ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Memory, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PLAYBACK_ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_playback_advanced), Icons.Default.Memory, destination = SettingsSectionDestination.Inline)
     SettingsCategory.P2P -> SettingsSectionSpec(category, stringResource(R.string.settings_p2p_title), Icons.Default.Hub, destination = SettingsSectionDestination.Inline)
     SettingsCategory.TRACKING -> SettingsSectionSpec(category, stringResource(R.string.settings_tracking_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
     SettingsCategory.DEFAULT_LAUNCHER -> SettingsSectionSpec(category, stringResource(R.string.launcher_settings_section_home), Icons.Default.Home, destination = SettingsSectionDestination.Inline)
