@@ -44,6 +44,8 @@ Lcom/nuvio/tv/ui/components/LauncherPanel*;
 HSPLcom/nuvio/tv/ui/components/LauncherPanel*;->**(**)**
 Lcom/nuvio/tv/ui/components/AppMoveMode*;
 HSPLcom/nuvio/tv/ui/components/AppMoveMode*;->**(**)**
+Lcom/nuvio/tv/ui/screens/home/HomeSize*;
+HSPLcom/nuvio/tv/ui/screens/home/HomeSize*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*ModernAppsRow*;
 HSPLcom/nuvio/tv/ui/screens/home/*ModernAppsRow*;->**(**)**
 Lcom/nuvio/tv/ui/screens/home/*AppsRowBackdrop*;

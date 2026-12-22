@@ -44,7 +44,7 @@ class SettingsStructureTest {
     @Test
     fun `each page's sections follow the documented order`() {
         fun sections(page: LayoutPage) = visibleLayoutSections(page, focusedPosterHasOptions = true)
-        assertEquals(listOf(LayoutSection.HOME_LAYOUT, LayoutSection.CLOCK_WEATHER, LayoutSection.NOW_PLAYING), sections(LayoutPage.HEADER))
+        assertEquals(listOf(LayoutSection.HOME_LAYOUT, LayoutSection.HOME_SIZE, LayoutSection.CLOCK_WEATHER, LayoutSection.NOW_PLAYING), sections(LayoutPage.HEADER))
         assertEquals(
             listOf(
                 LayoutSection.POSTER_CARD, LayoutSection.POSTER_INFO, LayoutSection.FOCUSED_POSTER,
