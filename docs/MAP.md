@@ -646,6 +646,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), quickTileColors(), googleHomePanelIntent(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
+- `HomeSize.kt`: HomeSize, HomeSizeScope()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
 - `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), upToHomeTopBar(), HomeTopBarHeader(), ScreensaverClock(), topBarTextStyle(), LauncherClockFormat
@@ -814,7 +815,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `GeneralSettings.kt`: GeneralSettingsContent()
 - `HomeAppsSettingsContent.kt`: HomeAppsSettingsContent()
-- `HomeHeaderSettings.kt`: HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
+- `HomeHeaderSettings.kt`: HomeSizeSection(), HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
 - `HomeRowsSettingsContent.kt`: HomeRowsSettingsContent()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
@@ -1072,6 +1073,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `GearPanelTilesTest.kt`: GearPanelTilesTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
+- `HomeSizeTest.kt`: HomeSizeTest
 - `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
 - `HomeStartupReviewFixesTest.kt`: HomeStartupReviewFixesTest
 - `ModernHeroSceneStateTest.kt`: ModernHeroSceneStateTest
@@ -1378,7 +1380,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
-- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +4
+- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +5
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()

@@ -183,7 +183,7 @@ val LocalSplashBackground = compositionLocalOf { SplashBackground() }
 internal const val SIDEBAR_AUTO_COLLAPSE_DELAY_MS = 3_000L
 internal const val SIDEBAR_FOCUS_RECOVERY_ATTEMPTS = 15
 
-private const val MAX_SUPPORTED_FONT_SCALE = 1.15f
+internal const val MAX_SUPPORTED_FONT_SCALE = 1.15f
 
 data class DrawerItem(
     val route: String,

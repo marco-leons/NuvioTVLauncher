@@ -172,6 +172,7 @@ private fun LayoutSectionContent(
     val onEvent: (LayoutSettingsEvent) -> Unit = viewModel::onEvent
     when (section) {
         LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
+        LayoutSection.HOME_SIZE -> HomeSizeSection()
         LayoutSection.CLOCK_WEATHER -> HomeClockWeatherSection()
         LayoutSection.NOW_PLAYING -> HomeNowPlayingSection()
         LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent, essentialMode)

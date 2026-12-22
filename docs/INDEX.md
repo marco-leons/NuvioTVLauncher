@@ -22,7 +22,7 @@ Read these before grepping; grep only inside the package they point to.
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
 | Settings → Home Button | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
 | Settings menu: groups, pages, order | `ui/screens/settings/SettingsCatalog.kt` (order), `SettingsDetailPane.kt` (page → content), `SettingsSearchCatalogue.kt` (search) |
-| Settings → Home | Header, Continue Watching, Posters `settings/LayoutSettingsScreen.kt` (`LayoutPage`); clock, weather, Now Playing `HomeHeaderSettings.kt`; Apps `HomeAppsSettingsContent.kt`; Rows `HomeRowsSettingsContent.kt` + `ui/screens/addon/CatalogOrderScreen.kt` (the list) |
+| Settings → Home | Header, Continue Watching, Posters `settings/LayoutSettingsScreen.kt` (`LayoutPage`); Home Size, clock, weather, Now Playing `HomeHeaderSettings.kt` (the sizes themselves `ui/screens/home/HomeSize.kt`); Apps `HomeAppsSettingsContent.kt`; Rows `HomeRowsSettingsContent.kt` + `ui/screens/addon/CatalogOrderScreen.kt` (the list) |
 | Settings → Look | Theme `settings/ThemeSettingsScreen.kt`; Side Menu `SideMenuSettingsContent.kt`; Movie & Show Page, Stream List `LayoutDetailSettings.kt`; Ambient Mode `AmbientModeSettings.kt` |
 | Settings → Playback | `settings/PlaybackSettingsModel.kt` (`PlaybackPage`, `PlaybackSection`), `PlaybackSettingsSections.kt` |
 | Settings → Sources | `settings/AddonsSettingsContent.kt`, `MediaServersSettingsScreen.kt`, `DebridSettingsScreen.kt`, `UsenetSourcesCard.kt`, `InfoRatingsSettingsContent.kt` |

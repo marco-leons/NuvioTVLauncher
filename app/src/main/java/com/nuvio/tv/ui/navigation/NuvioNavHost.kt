@@ -567,6 +567,7 @@ private fun PlaybackNavHost(
                     openMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } }
                 )
             ) {
+            com.nuvio.tv.ui.screens.home.HomeSizeScope {
             HomeScreen(
                 onOpenMusic = {
                     // Same options as the side menu, so the menu's Home (and Back) works from Music.
@@ -666,6 +667,7 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.FolderDetail.createRoute(collectionId, folderId))
                 }
             )
+            }
             }
             }
         }
