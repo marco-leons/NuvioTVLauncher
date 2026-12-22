@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -34,7 +35,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
@@ -93,8 +93,8 @@ internal fun RadioActionBar(
         if (onAir != null) {
             BarDivider()
             Column(Modifier.widthIn(max = 300.dp)) {
-                Text(stringResource(R.string.radio_on_air_label), color = MusicPalette.textMuted, fontSize = 10.sp)
-                Text(onAir, color = MusicPalette.text, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.radio_on_air_label), color = MusicPalette.textMuted, style = MaterialTheme.typography.labelSmall)
+                Text(onAir, color = MusicPalette.text, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
             RadioIconButton(
                 icon = Icons.Default.FavoriteBorder,

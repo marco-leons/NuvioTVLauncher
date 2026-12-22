@@ -52,7 +52,7 @@ object RadioLogos {
         if (prefs != null) return
         val store = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = store
-        placeholder = "android.resource://${context.packageName}/drawable/radio_logo_placeholder"
+        placeholder = "android.resource://${context.packageName}/drawable/radio_logo_placeholder" // theme-check: ok: an image URI
         _found.value = store.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
     }
 

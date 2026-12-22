@@ -1270,6 +1270,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val strNavDownloads = stringResource(R.string.iptv_od_downloads)
                     val strNavApps = stringResource(R.string.apps_title)
+                    val strNavRadio = stringResource(R.string.radio_nav_label)
                     // Home first and Settings at the bottom; the pages between in the
                     // order set in Settings → Menu & Features, with a thin line above Live TV's own pages.
                     val drawerItems = remember(
@@ -1316,7 +1317,7 @@ open class MainActivity : ComponentActivity() {
                             // OneTube and Music are ordinary menu pages, so Menu & Features can switch them off and move them.
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
-                            pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = com.nuvio.tv.radio.RADIO_MENU_ROUTE, label = "Radio", icon = com.nuvio.tv.radio.RADIO_MENU_ICON, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = com.nuvio.tv.radio.RADIO_MENU_ROUTE, label = strNavRadio, icon = com.nuvio.tv.radio.RADIO_MENU_ICON, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
                         }
                         buildList {
