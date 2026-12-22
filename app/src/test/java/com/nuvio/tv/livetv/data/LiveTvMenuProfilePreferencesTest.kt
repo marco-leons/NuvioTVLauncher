@@ -119,7 +119,7 @@ class LiveTvMenuProfilePreferencesTest {
             it.copy(
                 showInSidebar = false, onDemandEnabled = false, recordingsInSidebar = false,
                 sideMenuOrder = "HOME,SPORTS", openOn = "SPORTS", sideMenuHidden = "SEARCH",
-                calendarInMenu = true, sideMenuLine = false, sideMenuFit = false
+                calendarInMenu = true, sideMenuLine = false, sideMenuNuTubeLine = false, sideMenuFit = false
             )
         }
         preferences.setSportsShowInSidebar(false)
@@ -136,6 +136,7 @@ class LiveTvMenuProfilePreferencesTest {
         assertEquals("SEARCH", copied.sideMenuHidden)
         assertTrue(copied.calendarInMenu)
         assertFalse(copied.sideMenuLine)
+        assertFalse(copied.sideMenuNuTubeLine)
         assertFalse(copied.sideMenuFit)
         assertFalse(preferences.sportsShowInSidebarNow())
 

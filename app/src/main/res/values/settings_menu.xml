@@ -39,7 +39,7 @@
     <string name="playback_section_default_player_desc">Play in this app or in another one</string>
     <string name="settings_audio_subtitle">Languages, volume and channels</string>
     <string name="settings_audio_channels">Downmix &amp; Channels</string>
-    <string name="settings_audio_downmix_needs_decoder">Downmix needs Decoder Priority set to Prefer app decoders, under Playback, Advanced, Engine &amp; Decoders.</string>
+    <string name="settings_audio_downmix_needs_decoder">Downmix needs Decoder Priority set to Prefer app decoders, under Playback, Advanced Playback, Engine &amp; Decoders.</string>
     <string name="settings_subtitles_subtitle">Languages, looks and timing</string>
     <string name="settings_subtitle_sync">Sync</string>
     <string name="settings_skip_up_next">Skipping &amp; Up Next</string>
@@ -114,4 +114,7 @@
     <string name="settings_updates">Updates</string>
     <string name="settings_about_diagnostics">About &amp; Diagnostics</string>
     <string name="settings_about_diagnostics_subtitle">App information, legal links, and reports for finding problems</string>
+    <string name="settings_playback_advanced">Advanced Playback</string>
+    <string name="side_menu_line_above_nutube">Line Above nuTube</string>
+    <string name="side_menu_line_above_nutube_desc">The thin line above nuTube in the side menu. When off, the pages sit a little closer together.</string>
 </resources>

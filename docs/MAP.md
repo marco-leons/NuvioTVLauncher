@@ -3111,7 +3111,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()
 - `ChannelRowSettings.kt`: ChannelRowDialog()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
-- `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
+- `DebridSettingsScreen.kt`: DebridSettingsContent(), scrollToTopOnUp(), DebridStreamPicker
 - `DebridSettingsViewModel.kt`: DebridSettingsViewModel, DebridSettingsUiState, DebridSettingsEvent
 - `DebugMemberTierCard.kt`: DebugMemberTierCard()
 - `DebugSettingsScreen.kt`: DebugSettingsContent()
