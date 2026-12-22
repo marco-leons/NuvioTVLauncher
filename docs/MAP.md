@@ -116,6 +116,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
+- `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
 
 ## tv/core/audio
@@ -313,6 +314,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
 - `HomeMusicRows.kt`: MusicHomeFeed, musicRowCards(), playMusicCard()
+- `HomeRadioRows.kt`: HomeRadioRows, radioChoices()
 
 ## tv/livetv/lists
 
@@ -488,7 +490,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
-- `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen()
+- `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen(), PlaylistPickerOverlay()
 - `MusicPartyScreen.kt`: MusicPartyScreen()
 - `MusicPartyServer.kt`: PartyPendingRequest, MusicPartyState, MusicPartyManager
 - `MusicPartyService.kt`: MusicPartyService
@@ -520,6 +522,24 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/music/spotifyweb
 
 - `SpotifyWebClient.kt`: SpotifyTrack, SpotifyPlaylist, SpotifySource, SpotifyEntry, SpotifyAccount, SpotifyWebClient
+
+## tv/radio
+
+- `RadioActionBar.kt`: RadioActionBar()
+- `RadioBrowserApi.kt`: RadioCategory, RadioBrowserApi
+- `RadioCountryPicker.kt`: RadioCountryPicker(), flag()
+- `RadioGlow.kt`: RadioGlow
+- `RadioLibrary.kt`: RadioLibrary
+- `RadioLogos.kt`: RadioLogos
+- `RadioMusicHomeRow.kt`: RadioMusicHomeRow()
+- `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo()
+- `RadioOnAirArt.kt`: RadioOnAirArt
+- `RadioPlayback.kt`: RADIO_MENU_ROUTE, RadioPlayback
+- `RadioReconnect.kt`: RadioReconnect
+- `RadioSearchResults.kt`: RADIO_SEARCH_SHOWN, RADIO_SEARCH_SHOWN_ALL, rememberRadioSearch(), radioStationList()
+- `RadioSongLike.kt`: RadioSongLike
+- `RadioStation.kt`: RadioStation
+- `RadioTab.kt`: RadioTab(), toShelfItem()
 
 ## tv/ui/components
 
@@ -1001,6 +1021,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicStreamRecoveryTest.kt`: MusicStreamRecoveryTest
+
+## app/src/test/java/com/nuvio/tv/radio
+
+- `RadioStationTest.kt`: RadioStationTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components/posteroptions
 
@@ -2206,7 +2230,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeLiveRowsViewModel.kt`: HomeLiveRowsViewModel
 - `HomeRowChannels.kt`: homeRowGroup(), homeRowChannelSelections(), rowUser()
 - `HomeRowChoices.kt`: VodRowChoice, SportsRowChoice, HomeRowChoices
-- `HomeRowDialogs.kt`: AddHomeRowDialog(), HomeRowOptionsDialog()
+- `HomeRowDialogs.kt`: Heading(), AddHomeRowDialog(), Choice(), HomeRowOptionsDialog()
 - `HomeRows.kt`: HomeLiveRow, isLiveHomeRowKey(), HomeLiveRows
 - `HomeRowsSetupViewModel.kt`: HomeRowsSetupViewModel
 - `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()
