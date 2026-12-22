@@ -134,7 +134,11 @@ internal fun GearPanelEditor(
                 items(shortcuts, key = { it.id }) { shortcut ->
                     SettingsToggleRow(
                         title = stringResource(shortcut.label),
-                        subtitle = null,
+                        subtitle = when (shortcut) {
+                            GearShortcut.NOW_PLAYING -> stringResource(R.string.gear_panel_now_playing_desc)
+                            GearShortcut.PINNED_APPS -> stringResource(R.string.gear_panel_pinned_apps_desc)
+                            else -> null
+                        },
                         checked = shortcut.id in tiles,
                         onToggle = { GearPanelTiles.toggle(context, shortcut.id) }
                     )

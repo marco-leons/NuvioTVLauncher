@@ -15,6 +15,7 @@
 <string name="now_playing_play">Play</string>
 <string name="now_playing_pause">Pause</string>
 <string name="now_playing_next">Next</string>
+<string name="now_playing_previous">Previous</string>
 <string name="launcher_app_open_failed">That app can\'t be opened</string>
     
 <string name="app_action_info">App Details (Uninstall)</string>
@@ -347,6 +348,9 @@
     <string name="gear_panel_edit_hint">Switch on what you want in the panel. Open a page to pick its settings. In the panel, hold OK on a tile to move it or take it off.</string>
     <string name="gear_panel_edit_page_hint">A tile opens Settings on what you picked.</string>
     <string name="gear_panel_whole_page">The whole page</string>
+    <string name="gear_panel_now_playing_desc">Shows while something is playing.</string>
+    <string name="gear_panel_pinned_apps">Pinned Apps</string>
+    <string name="gear_panel_pinned_apps_desc">The apps pinned to the side menu. To pin one, hold OK on it in Apps.</string>
     <string name="gear_panel_shortcuts">Shortcuts</string>
     <string name="gear_panel_move">Move</string>
     <string name="gear_panel_remove">Remove from Panel</string>

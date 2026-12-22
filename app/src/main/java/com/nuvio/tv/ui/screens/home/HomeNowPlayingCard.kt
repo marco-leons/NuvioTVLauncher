@@ -48,12 +48,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
+import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -134,19 +136,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequest
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Box(
-                    modifier = Modifier.size(26.dp).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.10f)),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val art = now.art
-                    if (art != null) {
-                        Image(bitmap = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    } else if (now.artUrl != null) {
-                        coil3.compose.AsyncImage(model = now.artUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    } else {
-                        Icon(Icons.Default.MusicNote, contentDescription = null, tint = Color.White, modifier = Modifier.size(16.dp))
-                    }
-                }
+                NowPlayingArt(now, 26.dp)
                 Column(modifier = Modifier.widthIn(max = 220.dp)) {
                     Text(
                         text = now.title,
@@ -180,6 +170,24 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequest
             NowPlayingCardButton(onClick = NowPlaying::skipNext, modifier = Modifier.size(30.dp), filled = true) {
                 Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.now_playing_next), tint = Color.White, modifier = Modifier.size(18.dp))
             }
+        }
+    }
+}
+
+/** What's playing's picture, or a note where it has none. */
+@Composable
+internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
+    Box(
+        modifier = Modifier.size(size).clip(RoundedCornerShape(6.dp)).background(Color.White.copy(alpha = 0.10f)),
+        contentAlignment = Alignment.Center
+    ) {
+        val art = now.art
+        if (art != null) {
+            Image(bitmap = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else if (now.artUrl != null) {
+            coil3.compose.AsyncImage(model = now.artUrl, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else {
+            Icon(Icons.Default.MusicNote, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(16.dp))
         }
     }
 }
