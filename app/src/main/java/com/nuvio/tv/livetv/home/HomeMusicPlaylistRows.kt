@@ -127,7 +127,7 @@ internal object HomeMusicPlaylistRows {
         remember(context) { MusicHomePins.init(context) }
         val pins by MusicHomePins.pins.collectAsStateWithLifecycle()
         val pinRows = remember(rows, pins) {
-            rows.filter { it.source == PINS }.associate { it.id to if (it.sort == SHUFFLED) pins.shuffled() else pins }
+            rows.filter { it.source == PINS }.associate { it.id to if (it.sort == SHUFFLED) pins.shuffled(rowShuffle(it.id)) else pins }
         }
         val accountIds = remember(rows) {
             rows.mapNotNull { r -> r.source.takeIf { it.startsWith(ACCOUNT) || it == ACCOUNT_LIKED } }.distinct()
@@ -154,7 +154,7 @@ internal object HomeMusicPlaylistRows {
                 r.id to (when {
                     r.source.startsWith(ACCOUNT) || r.source == ACCOUNT_LIKED -> account[r.source].orEmpty()
                     else -> local.firstOrNull { it.id == r.source.removePrefix(LOCAL) }?.songs.orEmpty().map { it.toSong() }
-                }).let { if (r.sort == SHUFFLED) it.shuffled() else it }
+                }).let { if (r.sort == SHUFFLED) it.shuffled(rowShuffle(r.id)) else it }
             }
         }
         // Behind a highlighted tile: its artist's picture, loaded after the row shows.
