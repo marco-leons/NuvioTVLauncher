@@ -21,7 +21,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -955,8 +954,7 @@ open class MainActivity : ComponentActivity() {
                     var optimisticRoute by remember { mutableStateOf<String?>(null) }
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val actualRoute = navBackStackEntry?.destination?.route
-                    // The Radio menu entry opens Music (on its Radio tab).
-                    val currentRoute = optimisticRoute?.let { if (it == com.nuvio.tv.radio.RADIO_MENU_ROUTE) Screen.Music.route else it } ?: actualRoute
+                    val currentRoute = optimisticRoute?.let { if (it == com.nuvio.tv.radio.RADIO_MENU_ROUTE) Screen.Music.route else it } ?: actualRoute // Radio's entry opens Music
                     startupDestination = startupDestinationForRoute(actualRoute ?: startDestination)
 
                     LaunchedEffect(actualRoute) {
@@ -1318,7 +1316,7 @@ open class MainActivity : ComponentActivity() {
                             // OneTube and Music are ordinary menu pages, so Menu & Features can switch them off and move them.
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
-                            pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = com.nuvio.tv.radio.RADIO_MENU_ROUTE, label = "Radio", icon = Icons.Default.Radio, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = com.nuvio.tv.radio.RADIO_MENU_ROUTE, label = "Radio", icon = com.nuvio.tv.radio.RADIO_MENU_ICON, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
                         }
                         buildList {

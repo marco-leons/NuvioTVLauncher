@@ -534,7 +534,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioMusicHomeRow.kt`: RadioMusicHomeRow()
 - `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo()
 - `RadioOnAirArt.kt`: RadioOnAirArt
-- `RadioPlayback.kt`: RADIO_MENU_ROUTE, RadioPlayback
+- `RadioPlayback.kt`: RADIO_MENU_ROUTE, RADIO_MENU_ICON, RadioPlayback
 - `RadioReconnect.kt`: RadioReconnect
 - `RadioSearchResults.kt`: RADIO_SEARCH_SHOWN, RADIO_SEARCH_SHOWN_ALL, rememberRadioSearch(), radioStationList()
 - `RadioSongLike.kt`: RadioSongLike

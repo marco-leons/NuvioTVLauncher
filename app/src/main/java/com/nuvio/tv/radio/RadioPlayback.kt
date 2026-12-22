@@ -1,6 +1,7 @@
 package com.nuvio.tv.radio
 
 import android.content.Context
+import androidx.compose.material.icons.filled.Radio
 import androidx.media3.common.Metadata
 import androidx.media3.extractor.metadata.icy.IcyInfo
 import com.nuvio.tv.music.MusicPlayer
@@ -11,6 +12,10 @@ import kotlinx.coroutines.launch
 
 /** The side menu's Radio entry. It isn't a page of its own: it opens Music on its Radio tab. */
 const val RADIO_MENU_ROUTE = "radio_menu_entry"
+
+/** The side menu's Radio icon. */
+val RADIO_MENU_ICON: androidx.compose.ui.graphics.vector.ImageVector
+    get() = androidx.compose.material.icons.Icons.Default.Radio
 
 /**
  * Plays radio stations through Music's player, so the notification, the remote's media keys,
