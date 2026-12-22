@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Where what's playing comes from: another app, or Nuvio's own Music, or a OneTube video carried on as audio. */
-enum class NowPlayingSource { EXTERNAL, MUSIC, ONETUBE }
+enum class NowPlayingSource { EXTERNAL, MUSIC, ONETUBE, RADIO }
 
 /** What is playing in the background (Spotify, Plexamp, YouTube Music… or Nuvio's own Music and OneTube). */
 @Immutable
@@ -184,15 +184,17 @@ object NowPlaying {
         if (inAppJob != null) return
         val app = context.applicationContext
         val musicLabel = runCatching { app.getString(com.nuvio.tv.R.string.music_nav_label) }.getOrDefault("Music")
+        val radioLabel = runCatching { app.getString(com.nuvio.tv.R.string.radio_nav_label) }.getOrDefault("Radio")
         inAppJob = mainScope.launch {
             com.nuvio.tv.music.MusicPlayer.state.collect { s ->
                 val song = s.song
                 if (s.isPlaying || s.isBuffering) inAppHeard = true
                 _inApp.value = if (song == null || !inAppHeard) null else {
                     val oneTube = com.nuvio.tv.youtube.OneTubeBackground.owns(song)
+                    val radio = com.nuvio.tv.radio.RadioStation.isRadio(song)
                     NowPlayingInfo(
                         packageName = app.packageName,
-                        appLabel = if (oneTube) "OneTube" else musicLabel,
+                        appLabel = when { oneTube -> "nuTube"; radio -> radioLabel; else -> musicLabel },
                         title = song.title,
                         subtitle = song.artist,
                         art = null,
@@ -201,7 +203,7 @@ object NowPlaying {
                         // A carried-on video is one video, not a queue.
                         canSkipPrevious = !oneTube,
                         canSkipNext = !oneTube,
-                        source = if (oneTube) NowPlayingSource.ONETUBE else NowPlayingSource.MUSIC,
+                        source = when { oneTube -> NowPlayingSource.ONETUBE; radio -> NowPlayingSource.RADIO; else -> NowPlayingSource.MUSIC },
                         videoId = song.videoId
                     )
                 }
@@ -215,11 +217,18 @@ object NowPlaying {
         _inApp.value = null
     }
 
+    /** Opens Music on its Radio tab (the Radio card, or See all on a Home radio row). */
+    fun openRadio() {
+        com.nuvio.tv.music.MusicLaunchRequest.requestRadio()
+        _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
+    }
+
     /** OK on the card for Nuvio's own audio: Music opens its page, a OneTube video opens again where it got to. */
     fun openInApp(info: NowPlayingInfo) {
         when (info.source) {
             NowPlayingSource.ONETUBE -> info.videoId?.let(com.nuvio.tv.youtube.OneTubeBackground::requestReopen)
             NowPlayingSource.MUSIC -> _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
+            NowPlayingSource.RADIO -> openRadio()
             NowPlayingSource.EXTERNAL -> Unit
         }
     }

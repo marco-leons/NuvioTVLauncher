@@ -331,19 +331,21 @@ object SideMenuPages {
     const val DOWNLOADS = "downloads"
     const val YOUTUBE = "youtube"
     const val MUSIC = "music"
+    /** A shortcut to Music's Radio tab. */
+    const val RADIO = "radio"
     /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
-        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC
+        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "OneTube", MUSIC to "Music", APPS to "Apps"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */
@@ -361,7 +363,24 @@ object SideMenuPages {
         return out
     }
 
-    fun hidden(saved: String): Set<String> = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    /** Pages that are off until turned on in Settings. Turning one on saves "+id", so the choice sticks. */
+    private val OFF_BY_DEFAULT = setOf(RADIO)
+
+    fun hidden(saved: String): Set<String> {
+        val tokens = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        return tokens.filterNot { it.startsWith("+") }.toSet() + OFF_BY_DEFAULT.filter { "+$it" !in tokens }
+    }
+
+    /** [saved] with page [id] turned off or on, keeping the other pages' choices. */
+    fun withHidden(saved: String, id: String, off: Boolean): String {
+        val tokens = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() && it != id && it != "+$id" }
+        val mark = when {
+            off -> id
+            id in OFF_BY_DEFAULT -> "+$id"
+            else -> null
+        }
+        return (tokens + listOfNotNull(mark)).joinToString(",")
+    }
 
     /** Live TV's own pages (a thin line goes above the first of them). */
     val LIVE_FAMILY = setOf(LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS)
