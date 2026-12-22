@@ -485,6 +485,7 @@ internal fun settingsSearchCatalogue(
     group(SettingsCategory.AMBIENT) {
         row(R.string.ambient_mode_music_title, R.string.ambient_mode_music_subtitle)
         row(R.string.ambient_mode_timeout, R.string.ambient_mode_timeout_subtitle)
+        row(R.string.ambient_mode_source, R.string.ambient_mode_source_subtitle)
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
         row(R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc)
         row(R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)

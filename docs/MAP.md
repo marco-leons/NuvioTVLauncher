@@ -597,6 +597,10 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
 
+## tv/ui/screens/ambient
+
+- `AmbientPhotos.kt`: AmbientPhotoAlbum, AmbientPhotos
+
 ## tv/ui/screens/apps
 
 - `AppsScreen.kt`: AppsScreen()
@@ -834,7 +838,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MusicSettingsPages.kt`: MusicSettingsPage(), MusicAccountsSettingsContent()
 - `PerformanceSettings.kt`: PerformanceSettingsContent()
-- `PictureBrowserDialog.kt`: PictureBrowserDialog()
+- `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
 - `SettingsDetailPane.kt`: LocalOpenSettingsCategory, SettingsDetailPane()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
