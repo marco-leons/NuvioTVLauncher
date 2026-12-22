@@ -49,6 +49,11 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -59,12 +64,12 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.settings.SettingsSearchResult
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -88,6 +93,7 @@ internal fun HomeQuickSettingsPanel(
     firstFocus: FocusRequester,
     move: AppMoveState,
     onEdit: () -> Unit,
+    onChooseApps: () -> Unit,
     onOpenApps: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     onOpenLibrary: () -> Unit,
@@ -96,7 +102,9 @@ internal fun HomeQuickSettingsPanel(
     modifier: Modifier = Modifier,
     shortcuts: List<GearShortcut> = rememberGearShortcuts(),
     settings: GearPanelSettings? = rememberGearPanelSettings(),
-    pinnedApps: List<DrawerItem> = rememberGearPinnedApps()
+    pinnedApps: List<GearPin> = rememberGearPinnedApps(),
+    recentApps: List<GearPin> = rememberGearRecentApps(),
+    switches: GearSwitches = rememberGearSwitches()
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
@@ -188,6 +196,7 @@ internal fun HomeQuickSettingsPanel(
         when (it) {
             GearShortcut.NOW_PLAYING.id -> nowPlaying != null
             GearShortcut.PINNED_APPS.id -> pinnedApps.isNotEmpty()
+            GearShortcut.RECENT_APPS.id -> recentApps.isNotEmpty()
             else -> true
         }
     }.filter { it in shortcutsById || settings?.byId?.containsKey(it) ?: (it !in GearPanelTiles.standard) }
@@ -210,7 +219,7 @@ internal fun HomeQuickSettingsPanel(
             onDismiss()
         }
         GearShortcut.APPS -> onOpenApps()
-        GearShortcut.PINNED_APPS -> Unit // Its card opens the apps itself.
+        GearShortcut.PINNED_APPS, GearShortcut.RECENT_APPS -> Unit // Their cards open the apps themselves.
         GearShortcut.LAUNCHER_SETTINGS -> {
             // Opens Settings on Home, its first page.
             com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.HOME_HEADER
@@ -242,6 +251,11 @@ internal fun HomeQuickSettingsPanel(
         }
     }
 
+    fun openSetting(setting: SettingsSearchResult) {
+        com.nuvio.tv.launcher.SettingsCategoryLaunch.request(setting)
+        onDismiss(); onOpenNuvioSettings()
+    }
+
     @Composable
     fun tile(id: String): QuickTile {
         shortcutsById[id]?.let { shortcut ->
@@ -254,11 +268,12 @@ internal fun HomeQuickSettingsPanel(
         }
         // Without a name for the moment before the settings are known, so the tiles don't jump.
         val setting = settings?.byId?.get(id)
-        return QuickTile(setting?.let { settings.icon(it.category) } ?: Icons.Default.Settings, setting?.title.orEmpty(), null) {
-            if (setting != null) {
-                com.nuvio.tv.launcher.SettingsCategoryLaunch.request(setting)
-                onDismiss(); onOpenNuvioSettings()
-            }
+        val icon = setting?.let { settings.icon(it.category) } ?: Icons.Default.Settings
+        val switch = setting?.let(switches::find)
+            ?: return QuickTile(icon, setting?.title.orEmpty(), null) { setting?.let(::openSetting) }
+        val on = remember(switch) { switch.on }.collectAsState(initial = null).value
+        return QuickTile(icon, setting.title, on?.let { stringResource(if (it) R.string.gear_panel_on else R.string.gear_panel_off) }.orEmpty(), on = on) {
+            switches.toggle(switch)
         }
     }
 
@@ -298,17 +313,23 @@ internal fun HomeQuickSettingsPanel(
         ) {
             var column = 0
             shown.forEachIndexed { index, id ->
-                val wide = id == GearShortcut.NOW_PLAYING.id || id == GearShortcut.PINNED_APPS.id
+                val apps = when (id) {
+                    GearShortcut.PINNED_APPS.id -> pinnedApps
+                    GearShortcut.RECENT_APPS.id -> recentApps
+                    else -> null
+                }
+                val wide = apps != null || id == GearShortcut.NOW_PLAYING.id
                 // A wide card starts a line of its own: a gap after a tile left alone above it.
                 if (wide && column == 1) { Spacer(Modifier.weight(1f)); column = 0 }
                 key(id) {
                     val focus = Modifier.focusRequester(tileFocus.getOrPut(id) { FocusRequester() })
                         .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                    if (id == GearShortcut.PINNED_APPS.id) {
-                        GearPinnedAppsTile(
-                            apps = pinnedApps,
+                    if (apps != null) {
+                        GearAppsTile(
+                            icon = shortcutsById[id]?.icon?.takeIf { id == GearShortcut.RECENT_APPS.id },
+                            apps = apps,
                             firstModifier = focus,
-                            onOpen = { com.nuvio.tv.launcher.LauncherMenuActions.open(it); onDismiss() },
+                            onOpen = { openGearPin(context, it); onDismiss() },
                             onLongClick = { menuFor = id },
                             moving = move.carrying == id
                         )
@@ -353,6 +374,10 @@ internal fun HomeQuickSettingsPanel(
                 (tileFocus[next] ?: firstFocus).tryRequestFocus()
                 GearPanelTiles.set(context, tileIds - id)
             })
+            if (id == GearShortcut.PINNED_APPS.id) NuvioMenuRow(stringResource(R.string.gear_panel_choose_apps), onClick = { menuFor = null; onChooseApps() })
+            settings?.byId?.get(id)?.takeIf { switches.find(it) != null }?.let { setting ->
+                NuvioMenuRow(stringResource(R.string.gear_panel_open_setting), onClick = { menuFor = null; openSetting(setting) })
+            }
             NuvioMenuRow(stringResource(R.string.gear_panel_edit), onClick = { menuFor = null; onEdit() })
         }
     }
@@ -396,12 +421,23 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
         ?.let { Intent().setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 }.getOrNull()
 
-private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
+/** [on]: a setting the tile switches, and whether it's on. */
+private class QuickTile(
+    val icon: ImageVector,
+    val label: String,
+    val value: String?,
+    val art: Boolean = false,
+    val on: Boolean? = null,
+    val onClick: () -> Unit
+)
 
-/** The panel's buttons: frosted, white with dark text when focused. [filled] off: nothing drawn until it's focused. */
+/**
+ * The panel's buttons: frosted, white with dark text when focused. [filled] off: nothing drawn until it's focused.
+ * [lit]: a switch that's on.
+ */
 @Composable
-internal fun quickTileColors(filled: Boolean = true) = CardDefaults.colors(
-    containerColor = Color.White.copy(alpha = if (filled) 0.10f else 0f),
+internal fun quickTileColors(filled: Boolean = true, lit: Boolean = false) = CardDefaults.colors(
+    containerColor = Color.White.copy(alpha = if (lit) 0.28f else if (filled) 0.10f else 0f),
     contentColor = Color.White,
     focusedContainerColor = Color.White,
     focusedContentColor = Color(0xFF0E2433)
@@ -415,9 +451,12 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier, mo
     Card(
         onClick = tile.onClick,
         onLongClick = onLongClick,
-        modifier = modifier,
+        modifier = if (tile.on == null) modifier else modifier.semantics {
+            role = Role.Switch
+            toggleableState = ToggleableState(tile.on)
+        },
         shape = CardDefaults.shape(shape),
-        colors = quickTileColors(),
+        colors = quickTileColors(lit = tile.on == true),
         border = CardDefaults.border(border = if (moving) movingBorder else Border.None, focusedBorder = if (moving) movingBorder else Border.None),
         scale = CardDefaults.scale(focusedScale = if (moving) 1.08f else 1.03f)
     ) {

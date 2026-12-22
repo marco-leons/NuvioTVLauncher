@@ -261,6 +261,8 @@ class ProfileManager internal constructor(
 
         VpnPlaybackProtection.removeUserProfile(profileId)
         factory.clearProfile(profileId)
+        com.nuvio.tv.core.apps.RecentApps.forget(context, profileId)
+        com.nuvio.tv.ui.screens.home.GearPanelPins.forget(context, profileId)
 
         val suffixWithExtension = "_p${profileId}.preferences_pb"
         val dataStoreDir = File(context.filesDir, "datastore")

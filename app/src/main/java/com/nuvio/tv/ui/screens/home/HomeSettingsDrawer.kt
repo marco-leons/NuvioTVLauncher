@@ -135,6 +135,7 @@ fun HomeSettingsDrawer(
                         firstFocus = first,
                         move = move,
                         onEdit = { editor.lastPage = null; mode = DrawerMode.EDIT },
+                        onChooseApps = { editor.lastPage = null; editor.choosingApps = true; mode = DrawerMode.EDIT },
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,

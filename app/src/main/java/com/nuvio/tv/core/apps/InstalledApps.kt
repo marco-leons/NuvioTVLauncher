@@ -402,7 +402,7 @@ class InstalledAppsRepository @Inject constructor(
             ?: return false
         return runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }.isSuccess
+        }.isSuccess.also { opened -> if (opened) RecentApps.note(context, packageName) }
     }
 
     /**

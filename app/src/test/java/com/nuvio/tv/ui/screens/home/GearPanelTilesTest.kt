@@ -32,4 +32,15 @@ class GearPanelTilesTest {
         assertNull(GearPanelTiles.decode("nope"))
         assertNull(GearPanelTiles.decode(null))
     }
+
+    @Test
+    fun `the cards go on top of a list saved before they existed`() {
+        assertEquals(listOf("now_playing", "pinned_apps", "recent_apps", "apps", "library"), GearPanelTiles.withCardsOnTop(listOf("apps", "pinned_apps", "library")))
+    }
+
+    @Test
+    fun `a card switched on goes on top, below the ones before it`() {
+        assertEquals(listOf("now_playing", "pinned_apps", "recent_apps", "apps"), GearPanelTiles.cardOnTop(listOf("now_playing", "recent_apps", "apps"), "pinned_apps"))
+        assertEquals(listOf("pinned_apps", "apps", "now_playing"), GearPanelTiles.cardOnTop(listOf("apps", "now_playing"), "pinned_apps"))
+    }
 }

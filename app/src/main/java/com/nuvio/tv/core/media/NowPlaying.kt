@@ -325,7 +325,10 @@ object NowPlaying {
                     pending.send()
                 }
             }.isSuccess
-            if (sent) return true
+            if (sent) {
+                com.nuvio.tv.core.apps.RecentApps.note(context, packageName)
+                return true
+            }
         }
         return fallback()
     }

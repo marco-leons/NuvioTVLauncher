@@ -23,11 +23,13 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -50,6 +52,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 @Composable
 internal fun rememberGearNowPlaying(): NowPlayingInfo? {
+    // Home does this too, but may not have been opened yet when the panel opens over another app.
+    val context = LocalContext.current
+    LaunchedEffect(Unit) { NowPlaying.attachInApp(context) }
     val card by NowPlaying.card.collectAsStateWithLifecycle()
     val current by NowPlaying.current.collectAsStateWithLifecycle()
     val heard = remember { mutableSetOf<String>() }

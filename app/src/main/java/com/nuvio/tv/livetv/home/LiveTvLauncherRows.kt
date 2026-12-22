@@ -12,6 +12,7 @@ import androidx.tvprovider.media.tv.PreviewProgram
 import androidx.tvprovider.media.tv.TvContractCompat
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
+import com.nuvio.tv.livetv.parental.ParentalControls
 import com.nuvio.tv.livetv.sports.GameState
 import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsEntryPoint
@@ -402,7 +403,10 @@ object LiveTvLauncherRows {
         when (kind) {
             "channel" -> {
                 val ch = repo.channels.value.firstOrNull { it.key == arg }
-                if (ch == null) {
+                val prefs = entry.liveTvPreferences()
+                // A channel behind the PIN opens the guide, where the PIN is asked for.
+                val locked = ch != null && ParentalControls.isLocked(ch.groupId, ch.group, prefs.settings.first(), prefs.userState.first().lockedGroups)
+                if (ch == null || locked) {
                     navController.navigate(Screen.LiveTv.route) { launchSingleTop = true }
                 } else {
                     sportsEntry.sportsPlayback().play(ch)
