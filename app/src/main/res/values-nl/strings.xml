@@ -331,8 +331,6 @@
     <string name="appearance_font_subtitle">Kies je gewenste lettertype</string>
     <string name="appearance_font_dialog_title">Kies lettertype</string>
 
-    <string name="appearance_title">Weergave</string>
-    <string name="appearance_subtitle">Kies je kleurenthema, lettertype en taal</string>
     <string name="appearance_color_theme">Kleurthema</string>
     <string name="appearance_color_theme_subtitle">Kies de accentkleur die in de hele app wordt gebruikt</string>
     <string name="theme_color_gold">Goud</string>
@@ -376,8 +374,6 @@
     <string name="appearance_startup_splash_subtitle">Toon logo en laadindicator na het kiezen van een profiel</string>
     <string name="appearance_settings_style">Stijl van instellingen</string>
     <string name="appearance_settings_style_subtitle">Kies hoe de instellingenschermen worden weergegeven</string>
-    <string name="appearance_launcher_artwork">Launcher-illustratie</string>
-    <string name="appearance_launcher_artwork_subtitle">Kies hoe Nuvio op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
     <string name="ambient_mode_subtitle">Toon illustraties uit je catalogi wanneer de tv niet wordt gebruikt</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
@@ -411,8 +407,6 @@
     <string name="settings_style_zen_desc">Eenvoudige, vlakke indeling</string>
     <string name="settings_style_horizon">Bovenbalk</string>
     <string name="settings_style_horizon_desc">Navigatietabbladen bovenaan</string>
-    <string name="appearance_font_and_language">Lettertype en taal</string>
-    <string name="appearance_font_and_language_subtitle">Kies het lettertype en de taal die in de hele app worden gebruikt</string>
     <string name="cd_selected">Geselecteerd</string>
 
     <string name="about_title">Over</string>
@@ -474,16 +468,9 @@
     <string name="licenses_attributions_libmpv_body">Gebruikt als Android-afspeelengine. De libmpv-android-wrapper is gelicentieerd onder de MIT-licentie; mpv/libmpv en meegeleverde native componenten behouden hun oorspronkelijke licentievoorwaarden.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Ervaring</string>
     <string name="settings_profiles">Profielen</string>
-    <string name="settings_layout">Indeling</string>
-    <string name="settings_content_discovery">Inhoud &amp; ontdekken</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plug-ins, catalogi en ontdekkingsbronnen</string>
     <string name="settings_content_discovery_addons_list_subtitle">Installeer, verwijder en orden je add-ons</string>
-    <string name="settings_content_discovery_section_sources">Bronnen</string>
-    <string name="settings_content_discovery_section_home">Home</string>
     <string name="settings_content_discovery_plugins_subtitle">Beheer repositories en streamproviders</string>
-    <string name="settings_integration">Integraties</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Verbind trackingproviders en kies welke je bibliotheek en Verder kijken aanstuurt.</string>
@@ -534,7 +521,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Geavanceerd</string>
-    <string name="settings_advanced_subtitle">Prestaties, navigatie, cache en diagnostiek</string>
     <string name="experience_mode_essential">Essentieel</string>
     <string name="experience_mode_advanced">Geavanceerd</string>
     <string name="experience_mode_choose_title">Kies je Nuvio-ervaring</string>
@@ -594,7 +580,6 @@
     <string name="experience_mode_switch_to_essential">Overschakelen naar Essentieel</string>
     <string name="experience_mode_switch_to_essential_subtitle">Verberg geavanceerde instelschermen zonder je opgeslagen waarden te wijzigen.</string>
     <string name="experience_mode_switch_to_advanced">Overschakelen naar Geavanceerd</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Schakel over naar Geavanceerd voor alle instellingen.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Toon alle instellingen voor indeling, plug-ins, integraties, catalogi, collecties en afstemming.</string>
     <string name="experience_mode_confirm_essential_title">Overschakelen naar Essentieel?</string>
     <string name="experience_mode_confirm_advanced_title">Overschakelen naar Geavanceerd?</string>
@@ -613,7 +598,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Prestaties &amp; navigatie</string>
     <string name="advanced_section_diagnostics">Diagnostiek</string>
     <string name="advanced_sentry_reports">Sentry-crashrapporten</string>
     <string name="advanced_sentry_reports_subtitle">Verstuur crash- en ANR-rapporten met veilige context. Standaard ingeschakeld.</string>
@@ -634,8 +618,6 @@
     <string name="sentry_keep_enabled">Aan laten</string>
     <string name="sentry_turn_off">Uitschakelen</string>
     <string name="sentry_turn_on">Inschakelen</string>
-    <string name="advanced_section_cache">Cache</string>
-    <string name="advanced_section_startup">Opstarten &amp; afsluiten</string>
     <string name="advanced_section_network_tests">Netwerktests</string>
     <string name="advanced_fast_horizontal_navigation">Snelle horizontale navigatie</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Verhoog de herhaalsnelheid van de D-pad in rijen terwijl de herhalingsbegrenzing ingeschakeld blijft.</string>
@@ -659,16 +641,10 @@
     <string name="account_stat_library">bibliotheek</string>
     <string name="account_stat_progress">voortgang</string>
     <string name="account_stat_watched">bekeken</string>
-    <string name="settings_integrations_section">Integraties</string>
-    <string name="settings_integrations_section_subtitle">Beheer beschikbare integraties</string>
     <string name="settings_tmdb_subtitle">Instellingen voor metadata-verrijking</string>
     <string name="settings_mdblist_subtitle">Externe beoordelingsproviders</string>
-    <string name="settings_animeskip_subtitle">Tijdstempels voor intro-/outro-overslaan bij anime</string>
-    <string name="settings_debrid_subtitle">Experimentele cloudaccountbronnen</string>
     <string name="settings_usenet_subtitle">Providers, indexers, afspelen en diagnostiek</string>
 
-    <string name="playback_title">Afspeelinstellingen</string>
-    <string name="playback_subtitle">Configureer videoweergave en ondertitelopties</string>
     <string name="cd_decrease">Verlagen</string>
     <string name="cd_increase">Verhogen</string>
     <string name="action_cancel">Annuleren</string>
@@ -725,7 +701,6 @@
     <string name="contributors_hide_kofi_qr">Ko-fi-QR verbergen</string>
     <string name="contributors_profile_unavailable">Link naar GitHub-profiel niet beschikbaar.</string>
     <string name="playback_section_player_title">Speler</string>
-    <string name="playback_section_player_title_desc">Standaardspeler, interne engine en terugval bij fouten.</string>
     <string name="playback_section_stream_selection">Streamselectie</string>
     <string name="playback_section_stream_selection_desc">Hoe een stream wordt gekozen wanneer je op afspelen drukt.</string>
     <string name="playback_section_up_next">Volgende aflevering</string>
@@ -734,8 +709,6 @@
     <string name="playback_section_skip_desc">Sla intro\'s, samenvattingen en aftiteling over.</string>
     <string name="playback_section_interface">Spelerinterface</string>
     <string name="playback_section_interface_desc">Overlays, klok en details tijdens het afspelen.</string>
-    <string name="playback_section_audio_only_desc">Talen, decodering en audio-uitvoer.</string>
-    <string name="playback_section_video_desc">Framerate-afstemming, Dolby Vision en HDR.</string>
     <string name="playback_default_player">Standaardspeler</string>
     <string name="playback_external_player_label">Externe speler</string>
     <string name="playback_afr_mode">Framerate-afstemming</string>
@@ -794,7 +767,6 @@
     <string name="playback_external_send_skip_segments">Tijdstempels van intro en outro versturen</string>
     <string name="playback_external_send_skip_segments_sub">Geef de gevonden tijdstempels voor intro/outro door aan de externe speler voor automatisch overslaan. Werkt alleen in spelers die dit ondersteunen; andere spelers negeren het.</string>
     <string name="playback_section_subtitles">Ondertiteling</string>
-    <string name="playback_section_subtitles_desc">Taal, stijl en weergavemodus.</string>
     <string name="playback_afr_off">Uit</string>
     <string name="playback_afr_off_sub">Wijzig de schermverversingssnelheid niet.</string>
     <string name="playback_afr_on_start">Bij starten</string>
@@ -818,7 +790,6 @@
     <string name="playback_engine_exoplayer_desc">Beste compatibiliteit met de huidige Nuvio-functies.</string>
     <string name="playback_engine_mvplayer_desc">Gebruikt libmpv met de OSD-bediening van Nuvio. Experimenteel.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Puur zwarte balken</string>
     <string name="playback_true_black_letterbox_sub">Teken de balken rond het beeld niet, zodat ze bij HDR puur zwart blijven. Laat dit uit als er een lichte lijn op de balken verschijnt.</string>
     <string name="playback_exo_chapters_title">Hoofdstukken tonen</string>
@@ -850,7 +821,6 @@
     <string name="audio_night_mode_strong_desc">Tot +15 dB, om \'s avonds laat op laag volume te kijken</string>
     <string name="audio_remember_delay_per_device">Audiovertraging per apparaat onthouden</string>
     <string name="audio_remember_delay_per_device_sub">Bewaar en herstel de audiovertraging in de speler voor de huidige audio-uitgang</string>
-    <string name="audio_advanced_section">Geavanceerde audio</string>
     <string name="audio_advanced_warning">Deze instellingen kunnen op sommige apparaten problemen veroorzaken. Wijzig ze alleen als je weet wat je doet.</string>
     <string name="audio_number_of_channels">Aantal kanalen</string>
     <string name="audio_number_of_channels_desc">Stelt de luidsprekerindeling in die voor de FFmpeg-downmix wordt gebruikt.</string>
@@ -953,7 +923,6 @@
     <string name="sub_shadow_opacity">Schaduwdekking</string>
     <string name="sub_shadow_size">Schaduwgrootte</string>
     <string name="sub_reset_appearance">Uiterlijk herstellen</string>
-    <string name="sub_advanced_section">Geavanceerde ondertitelweergave</string>
     <string name="sub_libass">Gebruik libass voor ASS/SSA-ondertitels</string>
     <string name="sub_libass_sub">Geavanceerde ASS/SSA-rendering (stijlen, positionering, animaties)</string>
     <string name="sub_libass_render_scale">Weergaveresolutie van ondertitels</string>
@@ -1025,8 +994,6 @@
     <string name="autoplay_regex_presets">Voorinstellingen</string>
     <string name="autoplay_invalid_regex">Ongeldig regex-patroon</string>
 
-    <string name="layout_title">Indelingsinstellingen</string>
-    <string name="layout_subtitle">Pas de indeling van het startscherm, de zichtbaarheid van inhoud en het postergedrag aan</string>
     <string name="layout_classic">Klassieke weergave</string>
     <string name="layout_grid">Rasterweergave</string>
     <string name="layout_modern">Moderne weergave</string>
@@ -1034,15 +1001,10 @@
     <string name="layout_grid_desc">Blader verticaal door alles met een hero-sectie</string>
     <string name="layout_modern_desc">Vaste hero met één actieve rij voor sneller bladeren</string>
     <string name="layout_section_home">Indeling van het startscherm</string>
-    <string name="layout_section_home_desc">Kies structuur en hero-bron.</string>
     <string name="layout_landscape_posters">Liggende posters</string>
     <string name="layout_landscape_posters_sub">Gebruik overal liggende kaarten.</string>
     <string name="layout_hero_catalogs">Hero-catalogi</string>
     <string name="layout_hero_catalogs_sub">Selecteer één of meer catalogi voor hero-inhoud.</string>
-    <string name="layout_section_content">Inhoud van het startscherm</string>
-    <string name="layout_section_content_desc">Bepaal wat zichtbaar is op het startscherm en bij zoeken.</string>
-    <string name="layout_section_sidebar">Zijbalk &amp; navigatie</string>
-    <string name="layout_section_sidebar_desc">Stijl van de zijbalk en waar Ontdekken verschijnt.</string>
     <string name="layout_section_card_depth_desc">Randlicht en glans op afbeeldingskaarten.</string>
     <string name="layout_section_custom_poster_desc">Gebruik illustraties van een externe posterservice.</string>
     <string name="layout_collapse_sidebar">Zijbalk inklappen</string>
@@ -1078,8 +1040,6 @@
     <string name="layout_catalog_type_sub">Toon type achter catalogusnaam (Film/Serie).</string>
     <string name="layout_hide_unreleased">Niet-uitgebrachte inhoud verbergen</string>
     <string name="layout_hide_unreleased_sub">Verberg films en series die nog niet zijn uitgebracht.</string>
-    <string name="layout_section_detail">Detailpagina</string>
-    <string name="layout_section_detail_desc">Instellingen voor detail- en afleveringsschermen.</string>
     <string name="layout_overall_ratings">Algemene beoordelingen</string>
     <string name="layout_overall_ratings_sub_on">Standaard- en TMDB-beoordelingen worden getoond.</string>
     <string name="layout_overall_ratings_sub_off">Standaard- en TMDB-beoordelingen zijn verborgen. Instellingen van MDBList-providers hebben voorrang op detailpagina\'s.</string>
@@ -1088,10 +1048,7 @@
     <string name="layout_ratings_show">Tonen</string>
     <string name="layout_ratings_hide">Verbergen</string>
     <string name="layout_ratings_hide_unwatched">Onbekeken verbergen</string>
-    <string name="layout_section_streams">Streams</string>
-    <string name="layout_section_streams_desc">Weergave-instellingen voor streamresultaten en bronpanelen in de speler.</string>
     <string name="layout_section_continue_watching">Verder kijken</string>
-    <string name="layout_section_continue_watching_desc">Instellingen voor het gedeelte Verder kijken.</string>
     <string name="layout_cw_enabled">Verder kijken tonen</string>
     <string name="layout_cw_enabled_sub">Toon de rij Verder kijken op het startscherm.</string>
     <string name="layout_use_episode_thumbnails_cw">Afleveringsminiaturen in Verder kijken gebruiken</string>
@@ -1311,7 +1268,6 @@
     <string name="tracking_mdblist_features_title">MDBList-functies</string>
     <string name="tracking_mdblist_features_subtitle">MDBList-specifieke instellingen</string>
 
-    <string name="debrid_title">Verbonden services</string>
     <string name="debrid_subtitle">Verbind accounts voor links en bibliotheektoegang</string>
     <string name="debrid_experimental_notice">Deze integraties zijn experimenteel en kunnen later worden behouden, gewijzigd of verwijderd.</string>
     <string name="debrid_cloud_library">Cloudbibliotheek</string>
@@ -1715,8 +1671,6 @@
     <string name="addon_confirm_total_catalogs">Totaal catalogi: %1$d</string>
     <string name="addon_catalogs_types">Catalogi: %1$d - Typen: %2$s</string>
 
-    <string name="catalog_order_title">Startcatalogi herschikken</string>
-    <string name="catalog_order_subtitle">Dit bepaalt de volgorde van catalogusrijen op het startscherm (Klassieke weergave + Moderne weergave + Rasterweergave).</string>
     <string name="catalog_order_follow_addons">Volgorde van add-ons volgen</string>
     <string name="catalog_order_follow_addons_desc">Catalogi volgen de volgorde van het add-onmanifest. Collecties kunnen nog steeds tussen add-ons worden verplaatst.</string>
     <string name="catalog_order_empty">Nog geen startcatalogi beschikbaar.</string>
@@ -3377,8 +3331,6 @@
         <item quantity="other">%d clips</item>
     </plurals>
 
-    <string name="settings_home_screen_rows">Rijen op startscherm</string>
-    <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
     <string name="music_downloads_channel_name">"Muziek downloaden"</string>
     <string name="music_party_channel_name">"Muziek feest"</string>
 </resources>

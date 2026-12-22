@@ -28,7 +28,6 @@
     <string name="iptv_settings_open_group_favorites_desc">"Seus canais favoritos (o grupo padrão se você não tiver nenhum)"</string>
     <string name="iptv_settings_open_group_default">"Grupo padrão"</string>
     <string name="iptv_settings_open_group_default_desc">"Todos os canais, ou seu primeiro grupo com estrela se Todos os canais estiver oculto"</string>
-    <string name="iptv_settings_playback">Reprodução</string>
     <string name="iptv_settings_small">Pequeno</string>
     <string name="iptv_settings_medium">Médio</string>
     <string name="iptv_settings_large">Grande</string>

@@ -503,12 +503,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicPlaybackService.kt`: MusicPlaybackService
 - `MusicPlayer.kt`: RepeatMode, QueueAddResult, MusicPlayer
 - `MusicQueueStore.kt`: RestoredMusicQueue, MusicQueueStore
-- `MusicScreen.kt`: MusicScreen(), NowPlayingChip()
+- `MusicScreen.kt`: MusicScreen(), MusicOverlayDialog(), NowPlayingChip()
 - `MusicScrobbler.kt`: LastFmConfig, MusicScrobbler
 - `MusicSearchScreen.kt`: MusicSearchScreen()
 - `MusicSecurePreferences.kt`: MusicSecurePreferences
 - `MusicSettings.kt`: MusicAudioQuality, MusicSettings
-- `MusicSettingsScreen.kt`: MusicSettingsScreen()
+- `MusicSettingsScreen.kt`: MusicSettingsScreen(), MusicSettingsList()
 - `MusicShareServer.kt`: MusicShareState, MusicShareServerManager
 - `MusicSourcesScreen.kt`: MusicSourcesScreen(), SourceCard(), SourcePill()
 - `MusicSpotifyApi.kt`: SpotifyTokens, SpotifyProfile, SpotifyPlaylist, SpotifyTrack, SpotifyAuthException, MusicSpotifyApi
@@ -544,6 +544,11 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioSongLike.kt`: RadioSongLike
 - `RadioStation.kt`: RadioStation
 - `RadioTab.kt`: RadioTab(), toShelfItem()
+
+## tv/settings/sharing
+
+- `SyncGroup.kt`: SyncGroup
+- `SyncGroupStrings.kt`: SyncGroupStrings
 
 ## tv/ui/components
 
@@ -794,22 +799,21 @@ shared helpers: `docs/HELPERS.md`.
 - `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), nowPlayingActionOptions()
 - `ButtonMapperScreen.kt`: ButtonMapperSettingsContent()
 - `ButtonMapperViewModel.kt`: ButtonMapperViewModel
+- `CopySettingsSteps.kt`: CopySettingsSteps()
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
-- `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
-- `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +19
+- `LiveTvSettingsParts.kt`: LiveTvPage, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), dnsDescription(), REFRESH_HOURS, +17
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
-- `SettingsDetailPane.kt`: SettingsDetailPane()
-- `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
+- `SettingsDetailPane.kt`: LocalOpenSettingsCategory, SettingsDetailPane()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
@@ -2702,7 +2706,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerScreen.kt`: resolvePostDeleteTargetAddonUrl(), resolveSurvivingPostDeleteAddonUrl(), AddonManagerScreen()
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
-- `CatalogOrderScreen.kt`: CatalogOrderScreen()
+- `CatalogOrderScreen.kt`: CatalogOrderContent()
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem
 - `EssentialAddonSetupScreen.kt`: EssentialAddonSetupScreen()
 
@@ -3085,18 +3089,19 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/settings
 
 - `AboutScreen.kt`: AboutScreen(), AboutSettingsContent()
+- `AddonsSettingsContent.kt`: AddonsSettingsContent()
 - `AdvancedSettingsViewModel.kt`: AdvancedSettingsUiState, AdvancedSettingsEvent, AdvancedSettingsViewModel
-- `AmbientModeSettings.kt`: AmbientModeSettingsCard()
+- `AmbientModeSettings.kt`: AmbientModeSettingsContent()
 - `AmbientModeSettingsViewModel.kt`: AmbientModeSettingsUiState, AmbientModeSettingsViewModel
-- `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
+- `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsRows()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
 - `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, localizedName()
+- `AppLanguageRow.kt`: AppLanguageRow()
 - `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()
 - `ChannelRowSettings.kt`: ChannelRowDialog()
-- `ContentDiscoverySettingsContent.kt`: ContentDiscoverySettingsContent()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
 - `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
 - `DebridSettingsViewModel.kt`: DebridSettingsViewModel, DebridSettingsUiState, DebridSettingsEvent
@@ -3108,12 +3113,17 @@ shared helpers: `docs/HELPERS.md`.
 - `EssentialPlaybackSettingsContent.kt`: EssentialPlaybackSettingsContent()
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
+- `GeneralSettings.kt`: GeneralSettingsContent()
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor()
+- `HomeAppsSettingsContent.kt`: HomeAppsSettingsContent()
+- `HomeHeaderSettings.kt`: HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
+- `HomeRowsSettingsContent.kt`: HomeRowsSettingsContent()
+- `InfoRatingsSettingsContent.kt`: InfoRatingsSettingsContent()
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
-- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutHomeContentSection(), LayoutSidebarSection()
-- `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
-- `LayoutSettingsScreen.kt`: LayoutSettingsScreen(), LayoutSettingsContent()
+- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutPosterInfoSection(), LayoutRowNamesSection(), LayoutSidebarSection()
+- `LayoutSettingsModel.kt`: LayoutPage, LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
+- `LayoutSettingsScreen.kt`: LayoutSettingsContent()
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
 - `LicensesAttributionsScreen.kt`: LicensesAttributionsScreen()
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
@@ -3124,23 +3134,25 @@ shared helpers: `docs/HELPERS.md`.
 - `MdbListLibraryListsDialog.kt`: MdbListLibraryListsDialog()
 - `MdbListTrackerViewModel.kt`: MdbListTrackerUiState, MdbListLibraryListsUiState, MdbListTrackerViewModel
 - `MediaServerSettingsScreen.kt`: MediaServerSettingsContent()
-- `MediaServersSettingsScreen.kt`: MediaServersSettingsContent(), ServerSignInRoute(), ServerSectionLabel(), statusText(), statusLabel(), serverLogoRes()
+- `MediaServersSettingsScreen.kt`: MediaServersSettingsContent(), ServerSignInRoute(), ServerSectionLabel(), statusText(), statusLabel(), serverLogoRes(), MediaServersSettingsPage()
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
+- `MusicSettingsPages.kt`: MusicSettingsPage(), MusicAccountsSettingsContent()
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
-- `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
-- `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
+- `NetworkTests.kt`: NetworkTests, rememberNetworkTests()
+- `PerformanceSettings.kt`: PerformanceSettingsContent()
+- `PlaybackAudioSettings.kt`: PlaybackAudioSection(), PlaybackAudioOutputSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
 - `PlaybackP2pSettings.kt`: P2pSettingsUi, PlaybackP2pSection(), P2pSettingsDialogs(), torrentCacheSummary()
-- `PlaybackPlayerSettings.kt`: PlaybackPlayerSection(), PlaybackSkipSegmentsSection(), PlaybackPlayerInterfaceSection(), PlayerPreferenceDialog(), InternalPlayerEngineDialog()
+- `PlaybackPlayerSettings.kt`: PlaybackPlayerSection(), PlaybackEngineSection(), PlaybackSkipSegmentsSection(), PlaybackPlayerInterfaceSection(), PlayerPreferenceDialog(), InternalPlayerEngineDialog()
 - `PlaybackSeekThumbnailSettings.kt`: PlaybackSeekThumbnailSection()
-- `PlaybackSettingsModel.kt`: PlaybackSection, visiblePlaybackSections(), usesExoPlayerEngine, usesMpvEngine, PlaybackDialog
-- `PlaybackSettingsScreen.kt`: PlaybackSettingsScreen(), PlaybackSettingsContent()
+- `PlaybackSettingsModel.kt`: PlaybackPage, PlaybackSection, visiblePlaybackSections(), usesExoPlayerEngine, usesMpvEngine, PlaybackDialog
+- `PlaybackSettingsScreen.kt`: PlaybackSettingsContent()
 - `PlaybackSettingsSections.kt`: PlaybackSettingsTestTags, PlaybackSettingsSections(), PlaybackSettingsDialogs()
 - `PlaybackSettingsViewModel.kt`: PlaybackSettingsViewModel
-- `PlaybackSubtitleSettings.kt`: SubtitleSettingsTextColors, SubtitleSettingsOutlineColors, PlaybackSubtitlesSection(), subtitleLanguageLabel(), SubtitleSettingsDialogs()
-- `PlaybackVideoSettings.kt`: PlaybackVideoSection(), VideoSettingsDialogs()
+- `PlaybackSubtitleSettings.kt`: SubtitleSettingsTextColors, SubtitleSettingsOutlineColors, PlaybackSubtitlesSection(), PlaybackSubtitleRenderingSection(), subtitleLanguageLabel(), SubtitleSettingsDialogs()
+- `PlaybackVideoSettings.kt`: PlaybackVideoSection(), mpvHardwareDecodeModeLabel(), VideoSettingsDialogs()
 - `PlexSignInDialog.kt`: PlexSignInDialog()
 - `PlexSignInFlow.kt`: PlexSignInStep, PlexCodePhase, PlexSignInState, PlexSignInFlow
 - `ProfileSettingsContent.kt`: ProfileSettingsContent()
@@ -3181,7 +3193,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingSettingsViewModel.kt`: TrackingSettingsUiState, SimklTrackingPreferences, trackingSettingsUiState(), TrackingSettingsViewModel
 - `TraktViewModel.kt`: TraktConnectionMode, TraktUiState, TraktViewModel
 - `TvSetupSection.kt`: PlaybackTvSetupSection(), TvSetupViewModel
-- `UpdateChannelSettings.kt`: UpdateChannelSettings()
+- `UpdateChannelSettings.kt`: UpdatesSettingsContent()
 - `UsenetDiagnosticsCard.kt`: usenetDiagnosticsCardItems(), UsenetDiagnosticsCard()
 - `UsenetFilterDialogs.kt`: UsenetFiltersDialog(), UsenetSortPriorityDialog()
 - `UsenetProviderTuneDialog.kt`: ProviderTuneDialog()

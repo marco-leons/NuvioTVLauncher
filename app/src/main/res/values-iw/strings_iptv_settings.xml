@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_live_tv">"Live TV"</string>
-    <string name="iptv_settings_playlists_tv_guide_and_channel_options">"רשימות השמעה, מדריך שידורים ואפשרויות ערוצים"</string>
-    <string name="iptv_settings_your_playlists_guides_channels_groups_and_parental_controls">"רשימות ההשמעה, המדריכים, הערוצים, הקבוצות ובקרת ההורים שלך"</string>
-    <string name="iptv_settings_setup">"הגדרה"</string>
-    <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"איך המדריך נראה ומתנהג בזמן גלישה"</string>
     <string name="iptv_settings_guide">"מדריך"</string>
-    <string name="iptv_settings_playback">"ניגון"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"סרטים ותוכניות מהספק שלך"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"איך Live TV מופיע בשאר Nuvio"</string>
-    <string name="iptv_settings_integration">"שילוב"</string>
     <string name="iptv_settings_always">"תמיד"</string>
     <string name="iptv_settings_with_player_controls">"עם פקדי הנגן"</string>
     <string name="iptv_settings_never">"אף פעם"</string>
@@ -362,16 +355,12 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"לנקות פוסטרים ומידע תוכניות?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV שוכח כל פוסטר ותיאור תוכנית שמצא. הם יחופשו שוב בתוספים שלך בזמן הגלישה."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"פוסטרים ומידע תוכניות נוקו"</string>
-    <string name="iptv_settings_home_screen_nuvio">"מסך הבית ו-Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"שורת Live TV בדף הבית של Nuvio, והתפריט"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"שורות במסך הבית של הטלוויזיה"</string>
     <string name="iptv_settings_card_shape">"צורת הכרטיס"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"התאימו לשורה של המשגר: רחב ל-Google TV ולרוב המשגרים, גבוה לשורות פוסטרים, ריבוע לשורות ריבועיות. כל כרטיס מציג את הערוץ, מה משודר ועד מתי."</string>
     <string name="iptv_settings_tall">"גבוה"</string>
     <string name="iptv_settings_square">"ריבוע"</string>
     <string name="iptv_settings_wide">"רחב"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"שורה בדף הבית של Nuvio"</string>
-    <string name="iptv_settings_live_tv_row_on_the_home_screen">"שורת Live TV במסך הבית"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"לפרופיל הזה. מוחבאת מעל השורה העליונה: לחצו למעלה כדי להציג אותה."</string>
     <string name="iptv_settings_channels_in_the_row">"ערוצים בשורה"</string>
     <string name="iptv_settings_which_channels_appear_favorites_recently_watched_or_one">"אילו ערוצים מופיעים: מועדפים, נצפו לאחרונה או אחת מהקבוצות שלך"</string>
@@ -693,7 +682,6 @@
     <string name="iptv_settings_delete_recordings_after_on">"הקלטות שהסתיימו וישנות יותר נמחקות אוטומטית"</string>
     <string name="iptv_settings_delete_recordings_after_note">"הקלטות שכבר ישנות יותר נמחקות מיד. הקלטות שסומנו \"שמור לתמיד\" (בתפריט ההקלטה), שנצפו חלקית או שעדיין מוקלטות לעולם לא נמחקות."</string>
     <string name="iptv_settings_recording_keep_days_n">"%1$d ימים"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"תמונה, צליל והשהיה"</string>
     <string name="iptv_settings_recordings_tab_subtitle">"היכן נשמרות ההקלטות, תיקיית הרשת וכמה זמן הן נשמרות"</string>
     <string name="iptv_settings_skip_commercials">הצגת הכפתור \'דילוג על פרסומות\' (BETA)</string>
     <string name="iptv_settings_skip_commercials_summary">מציג כפתור דילוג בהפסקות פרסומות מסומנות בהקלטות שהסתיימו.</string>
@@ -759,7 +747,6 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">כל קבוצה מכל רשימת השמעה, גם משלכם</string>
     <string name="iptv_gear_info_bar_stays_for">סרגל המידע נשאר למשך</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">לאחר החלפת ערוץ או לחיצה על OK</string>
-    <string name="iptv_side_menu_menu_features">\"תפריט ותכונות\"</string>
     <string name="iptv_side_menu_when_the_app_starts">\"כשהאפליקציה מתחילה\"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">\"האפליקציה נפתחת ישר בדף הזה; חזרה פותחת את התפריט כרגיל. נכנס לתוקף בפעם הבאה שהאפליקציה מתחילה.\"</string>
     <string name="iptv_side_menu_pages">\"דפים\"</string>

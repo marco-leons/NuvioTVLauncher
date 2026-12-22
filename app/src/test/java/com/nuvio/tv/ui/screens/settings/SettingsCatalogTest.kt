@@ -20,22 +20,48 @@ class SettingsCatalogTest {
                 SettingsCategory.SEARCH,
                 SettingsCategory.ACCOUNT,
                 SettingsCategory.SHARING,
+                SettingsCategory.HOME_HEADER,
+                SettingsCategory.HOME_APPS,
+                SettingsCategory.HOME_CONTINUE_WATCHING,
+                SettingsCategory.HOME_ROWS,
+                SettingsCategory.HOME_POSTERS,
                 SettingsCategory.APPEARANCE,
-                SettingsCategory.LAYOUT,
                 SettingsCategory.SIDE_MENU,
-                SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.DETAIL_PAGE,
+                SettingsCategory.STREAM_LIST,
+                SettingsCategory.AMBIENT,
                 SettingsCategory.PLAYBACK,
+                SettingsCategory.STREAM_SELECTION,
+                SettingsCategory.AUDIO,
+                SettingsCategory.SUBTITLES,
+                SettingsCategory.SKIP_UP_NEXT,
+                SettingsCategory.PICTURE,
+                SettingsCategory.PLAYBACK_ADVANCED,
+                SettingsCategory.ADDONS,
+                SettingsCategory.MEDIA_SERVERS,
+                SettingsCategory.DEBRID,
+                SettingsCategory.USENET,
+                SettingsCategory.P2P,
+                SettingsCategory.INFO_RATINGS,
+                SettingsCategory.TRACKING,
                 SettingsCategory.LIVE_TV,
+                SettingsCategory.LIVE_CHANNELS,
+                SettingsCategory.LIVE_GUIDE,
+                SettingsCategory.LIVE_WATCHING,
+                SettingsCategory.RECORDINGS,
                 SettingsCategory.ON_DEMAND,
                 SettingsCategory.SPORTS,
-                SettingsCategory.YOUTUBE,
                 SettingsCategory.CALENDAR,
-                SettingsCategory.VPN,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.TRACKING,
+                SettingsCategory.PARENTAL,
+                SettingsCategory.YOUTUBE,
+                SettingsCategory.MUSIC,
+                SettingsCategory.MUSIC_ACCOUNTS,
                 SettingsCategory.DEFAULT_LAUNCHER,
                 SettingsCategory.LAUNCHER_BUTTONS,
-                SettingsCategory.ADVANCED,
+                SettingsCategory.GENERAL,
+                SettingsCategory.VPN,
+                SettingsCategory.PERFORMANCE,
+                SettingsCategory.UPDATES,
                 SettingsCategory.ABOUT,
                 SettingsCategory.DEBUG
             ),
@@ -63,10 +89,16 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `experience never appears in the rail`() {
-        allCombinations().forEach { categories ->
-            assertFalse(SettingsCategory.EXPERIENCE in categories)
-        }
+    fun `essential mode leaves out the pages with only fine tuning`() {
+        val essential = visibleSettingsCategories(true, isEssentialMode = true, isDebugBuild = false)
+        listOf(SettingsCategory.HOME_POSTERS, SettingsCategory.DETAIL_PAGE, SettingsCategory.STREAM_LIST, SettingsCategory.AUDIO, SettingsCategory.P2P, SettingsCategory.PERFORMANCE).forEach { assertFalse(it in essential) }
+        assertTrue(SettingsCategory.HOME_HEADER in essential)
+        assertTrue(SettingsCategory.PLAYBACK in essential)
+    }
+
+    @Test
+    fun `updates is hidden in builds that cannot update themselves`() {
+        assertFalse(SettingsCategory.UPDATES in visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, hasInAppUpdates = false))
     }
 
     @Test
@@ -100,11 +132,14 @@ class SettingsCatalogTest {
         assertEquals(
             listOf(
                 SettingsCategory.ACCOUNT,
+                SettingsCategory.HOME_HEADER,
                 SettingsCategory.APPEARANCE,
-                SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.PLAYBACK,
+                SettingsCategory.ADDONS,
                 SettingsCategory.LIVE_TV,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.DEFAULT_LAUNCHER
+                SettingsCategory.YOUTUBE,
+                SettingsCategory.DEFAULT_LAUNCHER,
+                SettingsCategory.GENERAL
             ),
             dividerBefore
         )
@@ -119,7 +154,7 @@ class SettingsCatalogTest {
             isDebugBuild = false
         )
         assertFalse(categories.startsNewGroup(0))
-        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.CONTENT_DISCOVERY)))
+        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.ADDONS)))
     }
 
     @Test

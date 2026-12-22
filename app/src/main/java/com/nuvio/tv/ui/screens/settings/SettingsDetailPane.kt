@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.runtime.staticCompositionLocalOf
 import com.nuvio.tv.ui.screens.party.PartySettingsContent
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -18,17 +19,18 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.settings.sharing.SharingLaunch
 import com.nuvio.tv.settings.sharing.SharingMessages
 import com.nuvio.tv.settings.sharing.SharingViewModel
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+
+/** Opens another settings page from a row on this one. */
+internal val LocalOpenSettingsCategory = staticCompositionLocalOf<(SettingsCategory) -> Unit> { {} }
 
 @Composable
 internal fun SettingsDetailPane(
@@ -39,19 +41,10 @@ internal fun SettingsDetailPane(
     allowDetailAutofocus: Boolean,
     contentFocusRequesters: Map<SettingsCategory, FocusRequester>,
     experienceModeViewModel: ExperienceModeSettingsViewModel,
-    integrationSection: IntegrationSettingsSection,
-    onSelectIntegrationSection: (IntegrationSettingsSection) -> Unit,
-    integrationHubReturnSection: IntegrationSettingsSection,
-    integrationHubFocusRequester: FocusRequester,
-    integrationDebridFocusRequester: FocusRequester,
-    integrationUsenetFocusRequester: FocusRequester,
-    integrationTmdbFocusRequester: FocusRequester,
-    integrationMdbListFocusRequester: FocusRequester,
-    integrationAnimeSkipFocusRequester: FocusRequester,
+    onOpenCategory: (SettingsCategory) -> Unit,
     onNavigateToManageProfiles: () -> Unit,
     onNavigateToAddons: () -> Unit,
     onNavigateToPlugins: () -> Unit,
-    onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
     isAddonManagementReadOnly: Boolean,
     onNavigateToAuthQrSignIn: () -> Unit,
@@ -60,20 +53,12 @@ internal fun SettingsDetailPane(
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump) {
+    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalOpenSettingsCategory provides onOpenCategory) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
         SettingsCategory.VPN -> VpnSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.VPN]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.EXPERIENCE -> EssentialAdvancedSettingsContent(
-            experienceModeViewModel = experienceModeViewModel,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.EXPERIENCE]
             } else {
                 null
             }
@@ -104,13 +89,42 @@ internal fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.LAYOUT -> LayoutSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LAYOUT]
-            } else {
-                null
-            },
+        SettingsCategory.HOME_HEADER -> LayoutSettingsContent(
+            page = LayoutPage.HEADER,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.HOME_HEADER] else null,
             essentialMode = isEssentialMode
+        )
+        SettingsCategory.HOME_CONTINUE_WATCHING -> LayoutSettingsContent(
+            page = LayoutPage.CONTINUE_WATCHING,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.HOME_CONTINUE_WATCHING] else null,
+            essentialMode = isEssentialMode
+        )
+        SettingsCategory.HOME_POSTERS -> LayoutSettingsContent(
+            page = LayoutPage.POSTERS,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.HOME_POSTERS] else null,
+            essentialMode = isEssentialMode
+        )
+        SettingsCategory.DETAIL_PAGE -> LayoutSettingsContent(
+            page = LayoutPage.DETAIL,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.DETAIL_PAGE] else null,
+            essentialMode = isEssentialMode
+        )
+        SettingsCategory.STREAM_LIST -> LayoutSettingsContent(
+            page = LayoutPage.STREAMS,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.STREAM_LIST] else null,
+            essentialMode = isEssentialMode
+        )
+        SettingsCategory.HOME_APPS -> HomeAppsSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.HOME_APPS] else null
+        )
+        SettingsCategory.HOME_ROWS -> HomeRowsSettingsContent(
+            canReorder = !isAddonManagementReadOnly,
+            essentialMode = isEssentialMode,
+            onNavigateToCollections = onNavigateToCollections,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.HOME_ROWS] else null
+        )
+        SettingsCategory.AMBIENT -> AmbientModeSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.AMBIENT] else null
         )
         SettingsCategory.PLAYBACK -> if (isEssentialMode) {
             EssentialPlaybackSettingsContent(
@@ -122,6 +136,7 @@ internal fun SettingsDetailPane(
             )
         } else {
             PlaybackSettingsContent(
+                page = PlaybackPage.PLAYER,
                 initialFocusRequester = if (allowDetailAutofocus) {
                     contentFocusRequesters[SettingsCategory.PLAYBACK]
                 } else {
@@ -129,6 +144,34 @@ internal fun SettingsDetailPane(
                 }
             )
         }
+        SettingsCategory.STREAM_SELECTION -> PlaybackSettingsContent(
+            page = PlaybackPage.STREAM_SELECTION,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.STREAM_SELECTION] else null
+        )
+        SettingsCategory.AUDIO -> PlaybackSettingsContent(
+            page = PlaybackPage.AUDIO,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.AUDIO] else null
+        )
+        SettingsCategory.SUBTITLES -> PlaybackSettingsContent(
+            page = PlaybackPage.SUBTITLES,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.SUBTITLES] else null
+        )
+        SettingsCategory.SKIP_UP_NEXT -> PlaybackSettingsContent(
+            page = PlaybackPage.SKIP_UP_NEXT,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.SKIP_UP_NEXT] else null
+        )
+        SettingsCategory.PICTURE -> PlaybackSettingsContent(
+            page = PlaybackPage.PICTURE,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.PICTURE] else null
+        )
+        SettingsCategory.PLAYBACK_ADVANCED -> PlaybackSettingsContent(
+            page = PlaybackPage.ADVANCED,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.PLAYBACK_ADVANCED] else null
+        )
+        SettingsCategory.P2P -> PlaybackSettingsContent(
+            page = PlaybackPage.P2P,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.P2P] else null
+        )
         SettingsCategory.YOUTUBE -> YouTubeSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.YOUTUBE]
@@ -150,43 +193,25 @@ internal fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.ADVANCED -> if (isEssentialMode) {
-            EssentialAdvancedSettingsContent(
-                experienceModeViewModel = experienceModeViewModel,
-                initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.ADVANCED]
-                } else {
-                    null
-                }
-            )
-        } else {
-            AdvancedSettingsContent(
-                initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.ADVANCED]
-                } else {
-                    null
-                },
-                experienceModeViewModel = experienceModeViewModel
-            )
-        }
-        SettingsCategory.INTEGRATION -> IntegrationSettingsContent(
-            selectedSection = integrationSection,
-            onSelectSection = onSelectIntegrationSection,
-            hubReturnSection = integrationHubReturnSection,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.INTEGRATION]
-            } else {
-                null
-            },
-            hubFocusRequester = integrationHubFocusRequester,
-            debridFocusRequester = integrationDebridFocusRequester,
-            usenetFocusRequester = integrationUsenetFocusRequester,
-            tmdbFocusRequester = integrationTmdbFocusRequester,
-            mdbListFocusRequester = integrationMdbListFocusRequester,
-            animeSkipFocusRequester = integrationAnimeSkipFocusRequester,
-            autoFocusEnabled = allowDetailAutofocus
+        SettingsCategory.MUSIC -> MusicSettingsPage(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.MUSIC] else null
+        )
+        SettingsCategory.MUSIC_ACCOUNTS -> MusicAccountsSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.MUSIC_ACCOUNTS] else null
+        )
+        SettingsCategory.GENERAL -> GeneralSettingsContent(
+            essentialMode = isEssentialMode,
+            experienceModeViewModel = experienceModeViewModel,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.GENERAL] else null
+        )
+        SettingsCategory.PERFORMANCE -> PerformanceSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.PERFORMANCE] else null
+        )
+        SettingsCategory.UPDATES -> UpdatesSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.UPDATES] else null
         )
         SettingsCategory.ABOUT -> AboutSettingsContent(
+            essentialMode = isEssentialMode,
             onNavigateToSupportersContributors = onNavigateToSupportersContributors,
             onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -195,19 +220,24 @@ internal fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
+        SettingsCategory.ADDONS -> AddonsSettingsContent(
             onNavigateToAddons = onNavigateToAddons,
             onNavigateToPlugins = onNavigateToPlugins,
-            onNavigateToCatalogOrder = onNavigateToCatalogOrder,
-            onNavigateToCollections = onNavigateToCollections,
             showPlugins = AppFeaturePolicy.pluginsEnabled && !isEssentialMode,
-            showCatalogOrder = !isAddonManagementReadOnly && !isEssentialMode,
-            showCollections = !isEssentialMode,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
-            } else {
-                null
-            }
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.ADDONS] else null
+        )
+        SettingsCategory.MEDIA_SERVERS -> MediaServersSettingsPage(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.MEDIA_SERVERS] else null
+        )
+        SettingsCategory.DEBRID -> DebridSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.DEBRID] else null
+        )
+        SettingsCategory.USENET -> UsenetSettingsContent(
+            initialFocusRequester = contentFocusRequesters.getValue(SettingsCategory.USENET)
+        )
+        SettingsCategory.INFO_RATINGS -> InfoRatingsSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.INFO_RATINGS] else null,
+            essentialMode = isEssentialMode
         )
         SettingsCategory.ACCOUNT -> AccountSettingsInline(
             onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
@@ -227,28 +257,40 @@ internal fun SettingsDetailPane(
         )
         SettingsCategory.DEBUG -> DebugSettingsContent()
         SettingsCategory.LIVE_TV -> LiveTvSettingsContent(
-            page = LiveTvPage.HUB,
-            onOpenSharing = { com.nuvio.tv.settings.sharing.SharingLaunch.pending.value = com.nuvio.tv.settings.sharing.SharingLaunch.Mode.SYNC },
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LIVE_TV]
-            } else {
-                null
-            }
+            page = LiveTvPage.SOURCES,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.LIVE_TV] else null
+        )
+        SettingsCategory.LIVE_CHANNELS -> LiveTvSettingsContent(
+            page = LiveTvPage.CHANNELS,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.LIVE_CHANNELS] else null
+        )
+        SettingsCategory.LIVE_GUIDE -> LiveTvSettingsContent(
+            page = LiveTvPage.GUIDE,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.LIVE_GUIDE] else null
+        )
+        SettingsCategory.LIVE_WATCHING -> LiveTvSettingsContent(
+            page = LiveTvPage.WATCHING,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.LIVE_WATCHING] else null
+        )
+        SettingsCategory.RECORDINGS -> LiveTvSettingsContent(
+            page = LiveTvPage.RECORDINGS,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.RECORDINGS] else null
         )
         SettingsCategory.ON_DEMAND -> LiveTvSettingsContent(
             page = LiveTvPage.ON_DEMAND,
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.ON_DEMAND]
-            } else {
-                null
-            }
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.ON_DEMAND] else null
+        )
+        SettingsCategory.PARENTAL -> LiveTvSettingsContent(
+            page = LiveTvPage.PARENTAL,
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.PARENTAL] else null
         )
         SettingsCategory.SIDE_MENU -> SideMenuSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.SIDE_MENU]
             } else {
                 null
-            }
+            },
+            essentialMode = isEssentialMode
         )
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -267,45 +309,6 @@ internal fun SettingsDetailPane(
         )
     }
 }
-}
-
-@Composable
-private fun EssentialAdvancedSettingsContent(
-    experienceModeViewModel: ExperienceModeSettingsViewModel,
-    initialFocusRequester: FocusRequester?
-) {
-    var showConfirmation by remember { mutableStateOf(false) }
-
-    Column(
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        SettingsDetailHeader(
-            title = stringResource(R.string.settings_advanced),
-            subtitle = stringResource(R.string.experience_mode_switch_to_advanced_header_subtitle)
-        )
-        SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
-            SettingsActionRow(
-                title = stringResource(R.string.experience_mode_switch_to_advanced),
-                subtitle = stringResource(R.string.experience_mode_switch_to_advanced_subtitle),
-                value = stringResource(R.string.experience_mode_essential),
-                onClick = { showConfirmation = true },
-                modifier = if (initialFocusRequester != null) {
-                    Modifier.focusRequester(initialFocusRequester)
-                } else {
-                    Modifier
-                }
-            )
-        }
-    }
-
-    if (showConfirmation) {
-        ExperienceModeConfirmationDialog(
-            targetMode = ExperienceMode.ADVANCED,
-            onConfirm = { experienceModeViewModel.setMode(ExperienceMode.ADVANCED) },
-            onDismiss = { showConfirmation = false }
-        )
-    }
 }
 
 /** Account & Profiles. Copy Profiles opens its steps in place of the page. */

@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_live_tv">"Live TV"</string>
-    <string name="iptv_settings_playlists_tv_guide_and_channel_options">"Плейлисти, телегід і параметри каналів"</string>
-    <string name="iptv_settings_your_playlists_guides_channels_groups_and_parental_controls">"Ваші плейлисти, телегіди, канали, групи й батьківський контроль"</string>
-    <string name="iptv_settings_setup">"Налаштування"</string>
-    <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Вигляд і поведінка телегіда під час перегляду"</string>
     <string name="iptv_settings_guide">"Телегід"</string>
-    <string name="iptv_settings_playback">"Відтворення"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Фільми й передачі від вашого провайдера"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Як Live TV з’являється в решті Nuvio"</string>
-    <string name="iptv_settings_integration">"Інтеграція"</string>
     <string name="iptv_settings_always">"Завжди"</string>
     <string name="iptv_settings_with_player_controls">"Разом із керуванням плеєра"</string>
     <string name="iptv_settings_never">"Ніколи"</string>
@@ -362,16 +355,12 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Очистити постери й інформацію про передачі?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV забуде всі знайдені постери й описи передач. Їх буде знайдено знову в доповненнях під час перегляду."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Постери й інформацію про передачі очищено"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Головний екран і Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Рядок Live TV на головній сторінці Nuvio і меню"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Рядки на головному екрані телевізора"</string>
     <string name="iptv_settings_card_shape">"Форма картки"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Підберіть під рядок лаунчера: «Широка» для Google TV і більшості лаунчерів, «Висока» для рядків постерів, «Квадратна» для квадратних рядків. Кожна картка показує канал, що в ефірі й до котрої."</string>
     <string name="iptv_settings_tall">"Висока"</string>
     <string name="iptv_settings_square">"Квадратна"</string>
     <string name="iptv_settings_wide">"Широка"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Рядок на головній сторінці Nuvio"</string>
-    <string name="iptv_settings_live_tv_row_on_the_home_screen">"Рядок Live TV на головному екрані"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Для цього профілю. Захований над верхнім рядком: натисніть «Вгору», щоб показати."</string>
     <string name="iptv_settings_channels_in_the_row">"Канали в рядку"</string>
     <string name="iptv_settings_which_channels_appear_favorites_recently_watched_or_one">"Які канали з’являються: обране, нещодавно переглянуті чи одна з ваших груп"</string>
@@ -693,7 +682,6 @@
     <string name="iptv_settings_delete_recordings_after_on">"Завершені записи, старші за цей термін, видаляються самі"</string>
     <string name="iptv_settings_delete_recordings_after_note">"Записи, які вже старші, видаляються одразу. Записи з позначкою «Зберігати завжди» (у меню запису), переглянуті частково або ще в процесі ніколи не видаляються."</string>
     <string name="iptv_settings_recording_keep_days_n">"%1$d дн."</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Зображення, звук і пауза"</string>
     <string name="iptv_settings_recordings_tab_subtitle">"Де зберігаються записи, мережева тека і як довго їх тримати"</string>
     <string name="iptv_settings_skip_commercials">Показувати кнопку «Пропустити рекламу» (BETA)</string>
     <string name="iptv_settings_skip_commercials_summary">Показує кнопку пропуску позначених рекламних пауз у готових записах.</string>
@@ -760,7 +748,6 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Будь-яка група з будь-якого плейлиста, зокрема ваша</string>
     <string name="iptv_gear_info_bar_stays_for">Інформаційна панель залишається протягом</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Після зміни каналу або натискання OK</string>
-    <string name="iptv_side_menu_menu_features">\"Меню та функції\"</string>
     <string name="iptv_side_menu_when_the_app_starts">\"Коли запускається застосунок\"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">\"Застосунок відкривається одразу на цій сторінці; «Назад» відкриває меню як зазвичай. Набирає чинності наступного запуску застосунку.\"</string>
     <string name="iptv_side_menu_pages">\"Сторінки\"</string>

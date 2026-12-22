@@ -314,8 +314,6 @@
     <string name="appearance_font_subtitle">Изберете предпочитания от вас шрифт</string>
     <string name="appearance_font_dialog_title">Избор на шрифт</string>
     
-    <string name="appearance_title">Външен вид</string>
-    <string name="appearance_subtitle">Изберете цветова тема, шрифт и език</string>
     <string name="appearance_color_theme">Цветна тема</string>
     <string name="appearance_color_theme_subtitle">Изберете акцентния цвят, използван в цялото приложение</string>
     <string name="theme_color_gold">Златно</string>
@@ -359,8 +357,6 @@
     <string name="appearance_startup_splash_subtitle">Показване на лого и индикатор за зареждане след избиране на профил</string>
     <string name="appearance_settings_style">Стил на настройките</string>
     <string name="appearance_settings_style_subtitle">Изберете как да се представят екраните с настройки</string>
-    <string name="appearance_launcher_artwork">Рисунки на стартера</string>
-    <string name="appearance_launcher_artwork_subtitle">Изберете как Nuvio да се показва на началния екран на вашия телевизор</string>
     <string name="ambient_mode_title">Режим на околната среда</string>
     <string name="ambient_mode_subtitle">Показвайте произведения на изкуството от вашите каталози, докато телевизорът е неактивен</string>
     <string name="ambient_mode_enabled_subtitle">Запълване на екрана с фонове след период без дистанционно управление</string>
@@ -394,8 +390,6 @@
     <string name="settings_style_zen_desc">Просто, плоско оформление</string>
     <string name="settings_style_horizon">Горна лента</string>
     <string name="settings_style_horizon_desc">Навигационни раздели в горната част</string>
-    <string name="appearance_font_and_language">Шрифт и език</string>
-    <string name="appearance_font_and_language_subtitle">Изберете шрифта и езиковата променлива, използвани в цялото приложение</string>
     <string name="cd_selected">Избрано</string>
     
     <string name="about_title">Относно</string>
@@ -455,13 +449,8 @@
     <string name="licenses_attributions_libmpv_body">Използва се като енджин за възпроизвеждане в Android. Обвивката libmpv-android е лицензирана под лиценза MIT; mpv/libmpv и включените в пакета нативни компоненти запазват своите лицензионни условия.</string>
 
 <!-- SettingsScreen categories -->
-    <string name="settings_experience">Изживяване</string>
     <string name="settings_profiles">Профили</string>
-    <string name="settings_layout">Оформление</string>
-    <string name="settings_content_discovery">Съдържание и откриване</string>
-    <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление на хранилища и доставчици на стрийминг</string>
-    <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Възпроизвеждане</string>
     <string name="settings_tracking_title">Проследяване</string>
     <string name="settings_tracking_description">Свържете доставчици на проследяване и изберете кой от тях захранва вашата библиотека и „Продължете да гледате“.</string>
@@ -491,7 +480,6 @@
     <string name="trakt_name">Тракт</string>
     <string name="simkl_name">Симкл</string>
     <string name="settings_advanced">Разширени</string>
-    <string name="settings_advanced_subtitle">Производителност, навигация, кеш и диагностика</string>
     <string name="experience_mode_essential">Основно</string>
     <string name="experience_mode_advanced">Разширено</string>
     <string name="experience_mode_choose_title">Изберете вашето Nuvio изживяване</string>
@@ -551,7 +539,6 @@
     <string name="experience_mode_switch_to_essential">Превключване към Essential</string>
     <string name="experience_mode_switch_to_essential_subtitle">Скриване на разширените настройки, без да се променят запазените стойности.</string>
     <string name="experience_mode_switch_to_advanced">Превключване към Разширен режим</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Превключете към „Разширени“ за пълните настройки.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Показване на пълните настройки за оформление, плъгин, интеграция, каталог, колекция и оптимизация.</string>
     <string name="experience_mode_confirm_essential_title">Преминаване към Essential?</string>
     <string name="experience_mode_confirm_advanced_title">Превключване към „Разширено“?</string>
@@ -570,7 +557,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Етернет</string>
     <string name="network_connection_offline">Офлайн</string>
-    <string name="advanced_section_performance">Производителност и навигация</string>
     <string name="advanced_section_diagnostics">Диагностика</string>
     <string name="advanced_sentry_reports">Отчети за сривове на Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Изпращане на отчети за сривове и ANR с безопасен контекст. Включено по подразбиране.</string>
@@ -591,8 +577,6 @@
     <string name="sentry_keep_enabled">Продължи включено</string>
     <string name="sentry_turn_off">Изключване</string>
     <string name="sentry_turn_on">Включване</string>
-    <string name="advanced_section_cache">Кеш</string>
-    <string name="advanced_section_startup">Стартиране и изход</string>
     <string name="advanced_section_network_tests">Мрежови тестове</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">ДВ диагностика</string>
     <string name="advanced_fast_horizontal_navigation">Бърза хоризонтална навигация</string>
@@ -615,15 +599,9 @@
     <string name="account_stat_library">библиотека</string>
     <string name="account_stat_progress">напредък</string>
     <string name="account_stat_watched">гледано</string>
-    <string name="settings_integrations_section">Интеграции</string>
-    <string name="settings_integrations_section_subtitle">Управление на наличните интеграции</string>
     <string name="settings_tmdb_subtitle">Контроли за обогатяване на метаданни</string>
     <string name="settings_mdblist_subtitle">Доставчици на външни оценки</string>
-    <string name="settings_animeskip_subtitle">Времеви маркери за пропускане на интро/аутро на аниме</string>
-    <string name="settings_debrid_subtitle">Експериментални източници за облачни акаунти</string>
     
-    <string name="playback_title">Настройки за възпроизвеждане</string>
-    <string name="playback_subtitle">Конфигуриране на опциите за възпроизвеждане на видео и субтитри</string>
     <string name="cd_decrease">Намаление</string>
     <string name="cd_increase">Увеличение</string>
     <string name="action_cancel">Отказ</string>
@@ -681,7 +659,6 @@
     <string name="contributors_profile_unavailable">Връзката към профила в GitHub не е налична.</string>
     
     <string name="playback_section_player_title">Играч</string>
-    <string name="playback_section_player_title_desc">Плейър по подразбиране, вътрешен енджин и резервно копие при грешка.</string>
     <string name="playback_section_stream_selection">Избор на източник</string>
     <string name="playback_section_stream_selection_desc">Как се избира източник, когато натиснете бутона за възпроизвеждане.</string>
     <string name="playback_section_up_next">Следващото</string>
@@ -690,8 +667,6 @@
     <string name="playback_section_skip_desc">Пропускане на интрота, резюмета и надписи.</string>
     <string name="playback_section_interface">Интерфейс на плейъра</string>
     <string name="playback_section_interface_desc">Наслагвания, часовник и детайли, показвани по време на възпроизвеждане.</string>
-    <string name="playback_section_audio_only_desc">Езици, декодиране и аудио изход.</string>
-    <string name="playback_section_video_desc">Съвпадение на честотата на кадрите, Dolby Vision и HDR.</string>
     <string name="playback_default_player">Плейър по подразбиране</string>
     <string name="playback_external_player_label">Външен плейър</string>
     <string name="playback_afr_mode">Съвпадение на честотата на кадрите</string>
@@ -737,7 +712,6 @@
     <string name="playback_external_send_skip_segments">Изпращане на времеви отметки за увод и завършек</string>
     <string name="playback_external_send_skip_segments_sub">Предаване на времеви отметки за пропускане на интро/аутро към външния плейър за автоматично пропускане. Работи само в плейъри, които го поддържат; другите плейъри го игнорират.</string>
     <string name="playback_section_subtitles">Субтитри</string>
-    <string name="playback_section_subtitles_desc">Език, стил и режим на рендериране.</string>
     <string name="playback_afr_off">Изключено</string>
     <string name="playback_afr_off_sub">Не променяйте честотата на опресняване на дисплея.</string>
     <string name="playback_afr_on_start">При стартиране</string>
@@ -761,7 +735,6 @@
     <string name="playback_engine_exoplayer_desc">Най-добра съвместимост с текущите функции на Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Използва libmpv с Nuvio OSD контроли. Експериментално.</string>
     
-    <string name="video_section">Видео</string>
     <string name="playback_true_black_letterbox">Истински черни ленти</string>
     <string name="playback_true_black_letterbox_sub">Оставете лентите около картината неоцветени, за да остане HDR истински черен. Изключете тази опция, ако върху лентите се появява ярка линия.</string>
     <string name="playback_exo_chapters_title">Показване на глави</string>
@@ -779,7 +752,6 @@
     <string name="audio_skip_silence_sub">Пропускане на тихи части от аудиото по време на възпроизвеждане</string>
     <string name="audio_remember_delay_per_device">Запомняне на аудио забавянето за всяко устройство</string>
     <string name="audio_remember_delay_per_device_sub">Запазване и възстановяване на забавянето на звука в плейъра за текущия маршрут на аудио изхода</string>
-    <string name="audio_advanced_section">Разширено аудио</string>
     <string name="audio_advanced_warning">Тези настройки може да причинят проблеми на някои устройства. Променяйте ги само ако знаете какво правите.</string>
     <string name="audio_number_of_channels">Брой канали</string>
     <string name="audio_number_of_channels_desc">Задава разположението на високоговорителите, използвано за FFmpeg downmixing.</string>
@@ -868,7 +840,6 @@
     <string name="sub_hdr_style_sub">Използвайте различен цвят на текста и по-слаба яркост за субтитри на HDR и Dolby Vision видео</string>
     <string name="sub_hdr_text_color">Цвят на HDR текст</string>
     <string name="sub_hdr_brightness">Яркост на HDR субтитрите</string>
-    <string name="sub_advanced_section">Разширено рендиране на субтитри</string>
     <string name="sub_libass">Използване на libass за субтитри ASS/SSA</string>
     <string name="sub_libass_sub">Разширено ASS/SSA рендиране (стилове, позициониране, анимации)</string>
     <string name="sub_libass_render_scale">Разделителна способност на рендирането на субтитрите</string>
@@ -934,8 +905,6 @@
     <string name="autoplay_regex_presets">Предварителни настройки</string>
     <string name="autoplay_invalid_regex">Невалиден шаблон за регулярни изрази</string>
     
-    <string name="layout_title">Настройки на оформлението</string>
-    <string name="layout_subtitle">Настройка на оформлението на началната страница, видимостта на съдържанието и поведението на плаката</string>
     <string name="layout_classic">Класически изглед</string>
     <string name="layout_grid">Изглед на мрежа</string>
     <string name="layout_modern">Модерен изглед</string>
@@ -943,15 +912,10 @@
     <string name="layout_grid_desc">Преглед на всичко във вертикална мрежа с главна секция</string>
     <string name="layout_modern_desc">Поправен е герой с един активен ред за по-бързо сърфиране</string>
     <string name="layout_section_home">Начален план</string>
-    <string name="layout_section_home_desc">Изберете структура и източник на героя.</string>
     <string name="layout_landscape_posters">Режим на пейзажен плакат</string>
     <string name="layout_landscape_posters_sub">Използвайте пейзажни картички навсякъде.</string>
     <string name="layout_hero_catalogs">Каталози на герои</string>
     <string name="layout_hero_catalogs_sub">Изберете един или повече каталога за геройско съдържание.</string>
-    <string name="layout_section_content">Начално съдържание</string>
-    <string name="layout_section_content_desc">Контролирайте какво се показва на началната страница и в търсенето.</string>
-    <string name="layout_section_sidebar">Странична лента и навигация</string>
-    <string name="layout_section_sidebar_desc">Стил на страничната лента и къде се показва Discover.</string>
     <string name="layout_section_card_depth_desc">Осветление и блясък по ръбовете на картите с изображения.</string>
     <string name="layout_section_custom_poster_desc">Използвайте илюстрации от външна услуга за плакати.</string>
     <string name="layout_collapse_sidebar">Свиване на страничната лента</string>
@@ -984,8 +948,6 @@
     <string name="layout_catalog_type_sub">Показване на суфикса на типа до името на каталога (филм/сериал).</string>
     <string name="layout_hide_unreleased">Скриване на неиздадено съдържание</string>
     <string name="layout_hide_unreleased_sub">Скриване на филми и предавания, които все още не са издадени.</string>
-    <string name="layout_section_detail">Страница с подробности</string>
-    <string name="layout_section_detail_desc">Настройки за екраните с подробности и епизоди.</string>
     <string name="layout_overall_ratings">Общи оценки</string>
     <string name="layout_overall_ratings_sub_on">Показват се стандартни и TMDB оценки.</string>
     <string name="layout_overall_ratings_sub_off">Стандартните и TMDB оценките са скрити. Настройките на доставчика на MDBList имат приоритет на страниците с подробности.</string>
@@ -994,10 +956,7 @@
     <string name="layout_ratings_show">Покажи</string>
     <string name="layout_ratings_hide">Скриване</string>
     <string name="layout_ratings_hide_unwatched">Скриване на негледаните</string>
-    <string name="layout_section_streams">Източници</string>
-    <string name="layout_section_streams_desc">Настройки за показване на резултати от стрийминг и панели с изходни данни на плейъра.</string>
     <string name="layout_section_continue_watching">Продължи гледането</string>
-    <string name="layout_section_continue_watching_desc">Настройки за секцията „Продължи гледането“.</string>
     <string name="layout_cw_enabled">Показване на „Продължи гледането“</string>
     <string name="layout_cw_enabled_sub">Показване на реда „Продължи гледането“ на началния екран.</string>
     <string name="layout_use_episode_thumbnails_cw">Използване на миниатюри на епизоди в „Продължи гледането“</string>
@@ -1187,7 +1146,6 @@
     <string name="tracking_mdblist_features_title">Функции на MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Настройки, специфични за MDBList</string>
     
-    <string name="debrid_title">Свързани услуги</string>
     <string name="debrid_subtitle">Свързване на акаунти за достъп до връзки и библиотеки</string>
     <string name="debrid_experimental_notice">Тези интеграции са експериментални и могат да бъдат запазени, променени или премахнати по-късно.</string>
     <string name="debrid_cloud_library">Облачна библиотека</string>
@@ -1580,8 +1538,6 @@
     <string name="addon_confirm_total_catalogs">Общо каталози: %1$d</string>
     <string name="addon_catalogs_types">Каталози: %1$d - Типове: %2$s</string>
     
-    <string name="catalog_order_title">Пренареждане на начални каталози</string>
-    <string name="catalog_order_subtitle">Това контролира реда на редовете в каталога на началната страница (Класически + Модерни + Мрежа).</string>
     <string name="catalog_order_follow_addons">Следвайте реда на добавките</string>
     <string name="catalog_order_follow_addons_desc">Каталозите следват реда на манифеста на добавките. Колекциите все още могат да се местят между добавките.</string>
     <string name="catalog_order_empty">Все още няма налични каталози за дома.</string>
@@ -3132,6 +3088,4 @@
     <string name="autosync_label_synced">Автоматично синхронизирано</string>
     <string name="stream_resume_from_time">Възобновяване от %1$s</string>
     <string name="stream_resume_from_percent">Възобновяване от %1$d%%</string>
-    <string name="settings_home_screen_rows">Редове на началния екран</string>
-    <string name="settings_home_screen_rows_subtitle">Изберете реда на редовете на началния екран</string>
 </resources>

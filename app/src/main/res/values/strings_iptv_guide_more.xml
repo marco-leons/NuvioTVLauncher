@@ -11,7 +11,7 @@
     <string name="iptv_gx_rec_cant_play">That recording can\'t be played</string>
     <string name="iptv_gx_fav_added">Added %1$d to Favorites</string>
     <string name="iptv_gx_fav_removed">Removed %1$d from Favorites</string>
-    <string name="iptv_gx_empty_no_sources">Add an M3U playlist, Xtream login or XMLTV guide in Settings › Live TV.</string>
+    <string name="iptv_gx_empty_no_sources">Add an M3U playlist, Xtream login or XMLTV guide in Settings › Playlists &amp; Guides.</string>
     <string name="iptv_gx_empty_open_settings">Press OK to open Live TV settings</string>
     <string name="iptv_gx_loading">Loading…</string>
     <string name="iptv_gx_empty_loading">Large playlists and guides can take several minutes the first time. It keeps going if you leave this screen, and next time it opens straight away.</string>

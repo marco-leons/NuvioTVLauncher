@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_live_tv">"Live TV"</string>
-    <string name="iptv_settings_playlists_tv_guide_and_channel_options">"Playlist, panduan TV, dan opsi saluran"</string>
-    <string name="iptv_settings_your_playlists_guides_channels_groups_and_parental_controls">"Playlist, panduan, saluran, grup, dan kontrol orang tua Anda"</string>
-    <string name="iptv_settings_setup">"Penyiapan"</string>
-    <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"Tampilan dan perilaku panduan saat Anda menjelajah"</string>
     <string name="iptv_settings_guide">"Panduan"</string>
-    <string name="iptv_settings_playback">"Pemutaran"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Film dan acara dari penyedia Anda"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Cara Live TV tampil di bagian lain Nuvio"</string>
-    <string name="iptv_settings_integration">"Integrasi"</string>
     <string name="iptv_settings_always">"Selalu"</string>
     <string name="iptv_settings_with_player_controls">"Dengan kontrol pemutar"</string>
     <string name="iptv_settings_never">"Tidak pernah"</string>
@@ -362,16 +355,12 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Hapus poster dan info acara?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV melupakan setiap poster dan deskripsi acara yang ditemukannya. Semuanya dicari lagi dari addon saat Anda menjelajah."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Poster dan info acara dihapus"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Layar Utama &amp; Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Baris Live TV di beranda Nuvio, dan menunya"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Baris di Layar Utama TV Anda"</string>
     <string name="iptv_settings_card_shape">"Bentuk Kartu"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Sesuaikan dengan baris launcher: Lebar untuk Google TV dan sebagian besar launcher, Tinggi untuk baris poster, Persegi untuk baris persegi. Setiap kartu menampilkan saluran, acara yang tayang, dan sampai kapan."</string>
     <string name="iptv_settings_tall">"Tinggi"</string>
     <string name="iptv_settings_square">"Persegi"</string>
     <string name="iptv_settings_wide">"Lebar"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Baris di Beranda Nuvio"</string>
-    <string name="iptv_settings_live_tv_row_on_the_home_screen">"Baris Live TV di Layar Utama"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Untuk profil ini. Tersembunyi di atas baris teratas: tekan Atas untuk menampilkannya."</string>
     <string name="iptv_settings_channels_in_the_row">"Saluran di Baris"</string>
     <string name="iptv_settings_which_channels_appear_favorites_recently_watched_or_one">"Saluran yang muncul: Favorit, Baru Ditonton, atau salah satu grup Anda"</string>
@@ -693,7 +682,6 @@
     <string name="iptv_settings_delete_recordings_after_on">"Rekaman selesai yang lebih lama dari ini dihapus otomatis"</string>
     <string name="iptv_settings_delete_recordings_after_note">"Rekaman yang sudah lebih lama dari ini langsung dihapus. Rekaman bertanda Simpan Selamanya (di menu rekaman), yang sudah ditonton sebagian, atau masih merekam tidak pernah dihapus."</string>
     <string name="iptv_settings_recording_keep_days_n">"%1$d hari"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Gambar, suara, dan jeda"</string>
     <string name="iptv_settings_recordings_tab_subtitle">"Tempat rekaman disimpan, folder jaringan, dan berapa lama disimpan"</string>
     <string name="iptv_settings_skip_commercials">Tampilkan tombol Lewati iklan (BETA)</string>
     <string name="iptv_settings_skip_commercials_summary">Menampilkan tombol lewati saat jeda iklan yang ditandai di rekaman yang selesai.</string>
@@ -757,7 +745,6 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Grup apa pun dari playlist mana pun, termasuk buatanmu</string>
     <string name="iptv_gear_info_bar_stays_for">Bar info tampil selama</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Setelah ganti channel atau menekan OK</string>
-    <string name="iptv_side_menu_menu_features">\"Menu &amp; Fitur\"</string>
     <string name="iptv_side_menu_when_the_app_starts">\"Saat Aplikasi Dimulai\"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">\"Aplikasi langsung terbuka di halaman ini; Kembali membuka menu seperti biasa. Berlaku saat aplikasi dimulai berikutnya.\"</string>
     <string name="iptv_side_menu_pages">\"Halaman\"</string>

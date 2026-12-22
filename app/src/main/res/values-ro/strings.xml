@@ -325,8 +325,6 @@
     <string name="appearance_font_subtitle">Alege fontul preferat</string>
     <string name="appearance_font_dialog_title">Alege fontul</string>
 
-    <string name="appearance_title">Aspect</string>
-    <string name="appearance_subtitle">Alege tema de culori, fontul și limba</string>
     <string name="appearance_color_theme">Temă de culori</string>
     <string name="appearance_color_theme_subtitle">Alege culoarea de accent folosită în aplicație</string>
     <string name="theme_color_gold">Auriu</string>
@@ -370,8 +368,6 @@
     <string name="appearance_startup_splash_subtitle">Afișează logo-ul și indicatorul de încărcare după alegerea unui profil</string>
     <string name="appearance_settings_style">Stil setări</string>
     <string name="appearance_settings_style_subtitle">Alege cum sunt afișate ecranele de setări</string>
-    <string name="appearance_launcher_artwork">Grafică launcher</string>
-    <string name="appearance_launcher_artwork_subtitle">Alege cum apare Nuvio pe ecranul principal al TV-ului</string>
     <string name="ambient_mode_title">Mod ambiental</string>
     <string name="ambient_mode_subtitle">Afișează imagini din cataloagele tale când TV-ul este inactiv</string>
     <string name="ambient_mode_enabled_subtitle">Umple ecranul cu fundaluri după o perioadă fără activitate pe telecomandă</string>
@@ -406,8 +402,6 @@
     <string name="settings_style_zen_desc">Aranjament simplu, plat</string>
     <string name="settings_style_horizon">Bară sus</string>
     <string name="settings_style_horizon_desc">File de navigare în partea de sus</string>
-    <string name="appearance_font_and_language">Font și limbă</string>
-    <string name="appearance_font_and_language_subtitle">Alege fontul și limba folosite în aplicație</string>
     <string name="cd_selected">Selectat</string>
 
     <string name="about_title">Despre</string>
@@ -469,13 +463,8 @@
     <string name="licenses_attributions_libmpv_body">Folosit ca motor de redare Android. Wrapper-ul libmpv-android este licențiat sub licența MIT; mpv/libmpv și componentele native incluse își păstrează termenii de licență originali.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Experiență</string>
     <string name="settings_profiles">Profiluri</string>
-    <string name="settings_layout">Aranjament</string>
-    <string name="settings_content_discovery">Conținut &amp; Descoperire</string>
-    <string name="settings_content_discovery_subtitle">Addon-uri, plugin-uri, cataloage și surse de descoperire</string>
     <string name="settings_content_discovery_plugins_subtitle">Gestionează repository-uri și furnizori de stream-uri</string>
-    <string name="settings_integration">Integrări</string>
     <string name="settings_playback">Redare</string>
     <string name="settings_tracking_title">Urmărire</string>
     <string name="settings_tracking_description">Conectează servicii de urmărire și alege care dintre ele alimentează Biblioteca și Continuă vizionarea.</string>
@@ -526,7 +515,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Avansat</string>
-    <string name="settings_advanced_subtitle">Performanță, navigare, cache și diagnosticare</string>
     <string name="experience_mode_essential">Esențial</string>
     <string name="experience_mode_advanced">Avansat</string>
     <string name="experience_mode_choose_title">Alege experiența Nuvio</string>
@@ -586,7 +574,6 @@
     <string name="experience_mode_switch_to_essential">Treci la modul Esențial</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ascunde setările avansate fără să îți modifice valorile salvate.</string>
     <string name="experience_mode_switch_to_advanced">Treci la modul Avansat</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Treci la modul Avansat pentru toate setările disponibile.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Afișează toate setările de aranjament, plugin-uri, integrări, cataloage, colecții și reglaje.</string>
     <string name="experience_mode_confirm_essential_title">Treci la modul Esențial?</string>
     <string name="experience_mode_confirm_advanced_title">Treci la modul Avansat?</string>
@@ -605,7 +592,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Performanță și navigare</string>
     <string name="advanced_section_diagnostics">Diagnosticare</string>
     <string name="advanced_sentry_reports">Rapoarte de eroare Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Trimite rapoarte de blocare și ANR cu date sigure. Activat implicit.</string>
@@ -626,8 +612,6 @@
     <string name="sentry_keep_enabled">Păstrează pornit</string>
     <string name="sentry_turn_off">Oprește</string>
     <string name="sentry_turn_on">Pornește</string>
-    <string name="advanced_section_cache">Cache</string>
-    <string name="advanced_section_startup">Pornire și ieșire</string>
     <string name="advanced_section_network_tests">Teste de rețea</string>
     <string name="advanced_fast_horizontal_navigation">Navigare orizontală rapidă</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Crește viteza de repetare a tastelor D-pad în rânduri, păstrând limitarea activă.</string>
@@ -651,16 +635,10 @@
     <string name="account_stat_library">bibliotecă</string>
     <string name="account_stat_progress">progres</string>
     <string name="account_stat_watched">vizionate</string>
-    <string name="settings_integrations_section">Integrări</string>
-    <string name="settings_integrations_section_subtitle">Administrează integrările disponibile</string>
     <string name="settings_tmdb_subtitle">Detalii și imagini în plus de pe TMDB</string>
     <string name="settings_mdblist_subtitle">Furnizori externi de note</string>
-    <string name="settings_animeskip_subtitle">Marcaje pentru omiterea intro-ului și outro-ului la anime</string>
-    <string name="settings_debrid_subtitle">Surse experimentale din conturi cloud</string>
     <string name="settings_usenet_subtitle">Furnizori, indexeri, redare și diagnosticare</string>
 
-    <string name="playback_title">Setări de redare</string>
-    <string name="playback_subtitle">Configurează opțiunile pentru redarea video și subtitrări</string>
     <string name="cd_decrease">Scade</string>
     <string name="cd_increase">Crește</string>
     <string name="action_cancel">Anulează</string>
@@ -718,7 +696,6 @@
     <string name="contributors_profile_unavailable">Linkul profilului GitHub nu este disponibil.</string>
 
     <string name="playback_section_player_title">Player</string>
-    <string name="playback_section_player_title_desc">Player implicit, motor intern și comutare la eroare.</string>
     <string name="playback_section_stream_selection">Selectare stream</string>
     <string name="playback_section_stream_selection_desc">Cum este ales un stream când apeși Redă.</string>
     <string name="playback_section_up_next">Urmează</string>
@@ -727,8 +704,6 @@
     <string name="playback_section_skip_desc">Omite intro-uri, recapitulări și generice.</string>
     <string name="playback_section_interface">Interfață player</string>
     <string name="playback_section_interface_desc">Meniuri pe ecran, ceas și detalii afișate în timpul redării.</string>
-    <string name="playback_section_audio_only_desc">Limbi, decodare și ieșire audio.</string>
-    <string name="playback_section_video_desc">Potrivire rată de cadre, Dolby Vision și HDR.</string>
     <string name="playback_default_player">Player implicit</string>
     <string name="playback_external_player_label">Player extern</string>
     <string name="playback_afr_mode">Potrivire rată de cadre</string>
@@ -786,7 +761,6 @@
     <string name="playback_external_send_skip_segments">Trimite marcajele de intro și outro</string>
     <string name="playback_external_send_skip_segments_sub">Trimite marcajele de omitere intro/outro către playerul extern pentru omitere automată. Funcționează doar în playerele care suportă asta; celelalte le ignoră.</string>
     <string name="playback_section_subtitles">Subtitrări</string>
-    <string name="playback_section_subtitles_desc">Limbă, aspect și mod de afișare.</string>
     <string name="playback_afr_off">Oprit</string>
     <string name="playback_afr_off_sub">Nu schimba rata de refresh a ecranului.</string>
     <string name="playback_afr_on_start">La pornire</string>
@@ -810,7 +784,6 @@
     <string name="playback_engine_exoplayer_desc">Cea mai bună compatibilitate cu funcțiile actuale Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Folosește libmpv cu controalele OSD Nuvio. Experimental.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Bare negre reale</string>
     <string name="playback_true_black_letterbox_sub">Lasă barele din jurul imaginii nevopsite pentru ca HDR să păstreze negrul real. Ține opțiunea oprită dacă apare o linie luminoasă pe bare.</string>
     <string name="playback_exo_chapters_title">Afișează capitolele</string>
@@ -841,7 +814,6 @@
     <string name="audio_night_mode_strong_desc">Până la +15 dB, pentru vizionare târzie la volum mic</string>
     <string name="audio_remember_delay_per_device">Ține minte întârzierea audio pentru fiecare dispozitiv</string>
     <string name="audio_remember_delay_per_device_sub">Salvează și aplică automat întârzierea audio pentru ieșirea audio folosită acum</string>
-    <string name="audio_advanced_section">Audio avansat</string>
     <string name="audio_advanced_warning">Aceste setări pot cauza probleme pe unele dispozitive. Modifică-le doar dacă știi ce faci.</string>
     <string name="audio_number_of_channels">Număr de canale</string>
     <string name="audio_number_of_channels_desc">Stabilește configurația boxelor folosită pentru downmix FFmpeg.</string>
@@ -943,7 +915,6 @@
     <string name="sub_shadow_opacity">Opacitate umbră</string>
     <string name="sub_shadow_size">Dimensiune umbră</string>
     <string name="sub_reset_appearance">Resetează aspectul</string>
-    <string name="sub_advanced_section">Afișare avansată subtitrări</string>
     <string name="sub_libass">Folosește libass pentru subtitrări ASS/SSA</string>
     <string name="sub_libass_sub">Afișare avansată ASS/SSA (stiluri, poziționare, animații)</string>
     <string name="sub_libass_mode">Mod afișare libass</string>
@@ -1017,8 +988,6 @@
     <string name="autoplay_regex_presets">Presetări</string>
     <string name="autoplay_invalid_regex">Model Regex invalid</string>
 
-    <string name="layout_title">Setări aranjament</string>
-    <string name="layout_subtitle">Ajustează aranjamentul paginii Acasă, vizibilitatea conținutului și afișarea posterelor</string>
     <string name="layout_classic">Vedere clasică</string>
     <string name="layout_grid">Vedere grilă</string>
     <string name="layout_modern">Vedere modernă</string>
@@ -1026,15 +995,10 @@
     <string name="layout_grid_desc">Răsfoiește totul într-o grilă verticală cu secțiune principală</string>
     <string name="layout_modern_desc">Secțiune principală fixă cu un singur rând activ pentru navigare mai rapidă</string>
     <string name="layout_section_home">Aranjament Acasă</string>
-    <string name="layout_section_home_desc">Alege structura și sursa secțiunii principale.</string>
     <string name="layout_landscape_posters">Mod postere orizontale</string>
     <string name="layout_landscape_posters_sub">Folosește carduri orizontale peste tot.</string>
     <string name="layout_hero_catalogs">Cataloage secțiune principală</string>
     <string name="layout_hero_catalogs_sub">Selectează unul sau mai multe cataloage pentru secțiunea principală.</string>
-    <string name="layout_section_content">Conținut Acasă</string>
-    <string name="layout_section_content_desc">Controlează ce apare pe Acasă și în Căutare.</string>
-    <string name="layout_section_sidebar">Bară laterală și navigare</string>
-    <string name="layout_section_sidebar_desc">Stilul barei laterale și unde apare Descoperă.</string>
     <string name="layout_section_card_depth_desc">Lumină de contur și luciu pe cardurile cu imagini.</string>
     <string name="layout_section_custom_poster_desc">Folosește grafică de la un serviciu extern de postere.</string>
     <string name="layout_collapse_sidebar">Restrânge bara laterală</string>
@@ -1068,8 +1032,6 @@
     <string name="layout_catalog_type_sub">Afișează sufixul tipului lângă numele catalogului (Film/Serial).</string>
     <string name="layout_hide_unreleased">Ascunde conținutul nelansat</string>
     <string name="layout_hide_unreleased_sub">Ascunde filmele și serialele care nu au fost lansate încă.</string>
-    <string name="layout_section_detail">Pagina de detalii</string>
-    <string name="layout_section_detail_desc">Setări pentru ecranele de detalii și episoade.</string>
     <string name="layout_overall_ratings">Note generale</string>
     <string name="layout_overall_ratings_sub_on">Notele standard și TMDB sunt afișate.</string>
     <string name="layout_overall_ratings_sub_off">Notele standard și TMDB sunt ascunse. Setările furnizorului MDBList au prioritate pe paginile de detalii.</string>
@@ -1078,10 +1040,7 @@
     <string name="layout_ratings_show">Afișează</string>
     <string name="layout_ratings_hide">Ascunde</string>
     <string name="layout_ratings_hide_unwatched">Ascunde cele nevăzute</string>
-    <string name="layout_section_streams">Stream-uri</string>
-    <string name="layout_section_streams_desc">Setări de afișare pentru rezultatele de stream-uri și panourile de surse din player.</string>
     <string name="layout_section_continue_watching">Continuă vizionarea</string>
-    <string name="layout_section_continue_watching_desc">Setări pentru secțiunea Continuă vizionarea.</string>
     <string name="layout_cw_enabled">Afișează Continuă vizionarea</string>
     <string name="layout_cw_enabled_sub">Afișează rândul Continuă vizionarea pe ecranul Acasă.</string>
     <string name="layout_use_episode_thumbnails_cw">Folosește miniaturi de episoade în Continuă vizionarea</string>
@@ -1297,7 +1256,6 @@
     <string name="tracking_mdblist_features_title">Funcții MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Setări specifice MDBList</string>
 
-    <string name="debrid_title">Servicii conectate</string>
     <string name="debrid_subtitle">Conectează conturi pentru linkuri și acces la bibliotecă</string>
     <string name="debrid_experimental_notice">Aceste integrări sunt experimentale și pot fi păstrate, modificate sau eliminate ulterior.</string>
     <string name="debrid_cloud_library">Bibliotecă cloud</string>
@@ -1701,8 +1659,6 @@
     <string name="addon_confirm_total_catalogs">Total cataloage: %1$d</string>
     <string name="addon_catalogs_types">Cataloage: %1$d - Tipuri: %2$s</string>
 
-    <string name="catalog_order_title">Reordonează cataloagele de pe Acasă</string>
-    <string name="catalog_order_subtitle">Aceasta controlează ordinea rândurilor de cataloage pe Acasă (Clasic + Modern + Grilă).</string>
     <string name="catalog_order_follow_addons">Urmează ordinea addon-urilor</string>
     <string name="catalog_order_follow_addons_desc">Cataloagele urmează ordinea din manifestul addon-urilor. Colecțiile pot fi mutate în continuare între addon-uri.</string>
     <string name="catalog_order_empty">Nu există încă cataloage disponibile pentru Acasă.</string>
@@ -2352,8 +2308,6 @@
     <string name="update_open_settings">Deschide Setările</string>
     <string name="update_install">Instalează</string>
     <string name="update_ignore">Ignoră</string>
-    <string name="settings_home_screen_rows">Rândurile ecranului de pornire</string>
-    <string name="settings_home_screen_rows_subtitle">Alege ordinea rândurilor de pe ecranul de pornire</string>
 
     <!-- Update flow errors -->
     <string name="update_error_check_failed">Verificarea actualizărilor a eșuat</string>

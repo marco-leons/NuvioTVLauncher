@@ -100,7 +100,7 @@ object LauncherSetupWizardPrefs {
     val openRequests = MutableStateFlow(0)
     @Volatile private var startAtWelcome = false
 
-    /** Settings → Launcher → Home Button: the whole setup again, from its first screen. */
+    /** Settings → Home Button: the whole setup again, from its first screen. */
     fun openFromStart(context: Context) {
         runCatching {
             context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit().putBoolean(KEY_DONE, false).apply()
@@ -141,7 +141,7 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
     val context = LocalContext.current
     // After a restart (or coming back from Settings) skip the first screen when setup is already under way:
     // either it was started before, or some of the system state is already in place.
-    // Opened from Settings → Launcher → Home Button: from the first screen, and Back there closes it.
+    // Opened from Settings → Home Button: from the first screen, and Back there closes it.
     val fromSettings = remember { LauncherSetupWizardPrefs.takeStartAtWelcome() }
     var stage by remember {
         val underWay = !fromSettings && (

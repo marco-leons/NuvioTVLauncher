@@ -157,8 +157,6 @@
     <string name="appearance_font_dialog_title">Pasirinkite šriftą</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Išvaizda</string>
-    <string name="appearance_subtitle">Pasirinkite spalvų temą, šriftą ir kalbą</string>
     <string name="cd_selected">Pasirinkta</string>
 
     <!-- AboutScreen -->
@@ -174,8 +172,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Profiliai</string>
-    <string name="settings_layout">Išdėstymas</string>
-    <string name="settings_integration">Integracijos</string>
     <string name="settings_playback">Atkūrimas</string>
     <string name="settings_debug">Derinimas (Debug)</string>
     <string name="account_stat_addons">priedai</string>
@@ -183,15 +179,10 @@
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">pažanga</string>
     <string name="account_stat_watched">žiūrėta</string>
-    <string name="settings_integrations_section">Integracijos</string>
-    <string name="settings_integrations_section_subtitle">Tvarkykite galimas integracijas</string>
     <string name="settings_tmdb_subtitle">Metaduomenų praturtinimo valdikliai</string>
     <string name="settings_mdblist_subtitle">Išoriniai įvertinimų teikėjai</string>
-    <string name="settings_animeskip_subtitle">„Anime Skip“ intro/outro praleidimo laiko žymos</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Atkūrimo nustatymai</string>
-    <string name="playback_subtitle">Konfigūruoti vaizdo atkūrimo ir subtitrų parinktis</string>
     <string name="cd_decrease">Sumažinti</string>
     <string name="cd_increase">Padidinti</string>
     <string name="action_cancel">Atšaukti</string>
@@ -228,7 +219,6 @@
     <string name="playback_player_external">Išorinis</string>
     <string name="playback_player_ask">Klausti kiekvieną kartą</string>
     <string name="playback_section_subtitles">Subtitrai</string>
-    <string name="playback_section_subtitles_desc">Kalba, stilius ir atvaizdavimo režimas.</string>
     <string name="playback_afr_off">Išjungta</string>
     <string name="playback_afr_off_sub">Nekeisti ekrano atnaujinimo dažnio.</string>
     <string name="playback_afr_on_start">Pradžioje</string>
@@ -250,7 +240,6 @@
     <string name="audio_preferred_lang">Pageidaujama garso kalba</string>
     <string name="audio_skip_silence">Praleisti tylą</string>
     <string name="audio_skip_silence_sub">Praleisti tylias garso dalis atkūrimo metu</string>
-    <string name="audio_advanced_section">Išplėstiniai garso nustatymai</string>
     <string name="audio_advanced_warning">Šie nustatymai kai kuriuose įrenginiuose gali sukelti problemų. Keiskite tik jei žinote, ką darote.</string>
     <string name="audio_decoder_device_only">Tik įrenginio dekoderiai</string>
     <string name="audio_decoder_prefer_device">Teikti pirmenybę įrenginio dekoderiams</string>
@@ -281,7 +270,6 @@
     <string name="sub_outline">Kontūras (Outline)</string>
     <string name="sub_outline_sub">Pridėti kontūrą aplink subtitrus geresniam matomumui</string>
     <string name="sub_outline_color">Kontūro spalva</string>
-    <string name="sub_advanced_section">Išplėstinis subtitrų atvaizdavimas</string>
     <string name="sub_libass">Naudoti „libass“ ASS/SSA subtitrams</string>
     <string name="sub_libass_sub">Išplėstinis ASS/SSA atvaizdavimas (stiliai, pozicionavimas, animacijos)</string>
 
@@ -331,8 +319,6 @@
     <string name="autoplay_invalid_regex">Neteisingas „Regex“ šablonas</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Išdėstymo nustatymai</string>
-    <string name="layout_subtitle">Reguliuoti pradinio ekrano išdėstymą, turinio matomumą ir plakatų elgesį</string>
     <string name="layout_classic">Klasikinis rodinys</string>
     <string name="layout_grid">Tinklelio rodinys</string>
     <string name="layout_modern">Modernus rodinys</string>
@@ -340,13 +326,10 @@
     <string name="layout_grid_desc">Naršykite viską vertikaliame tinklelyje su pagrindine (hero) dalimi</string>
     <string name="layout_modern_desc">Fiksuota pagrindinė (hero) dalis su viena aktyvia eilute greitesniam naršymui</string>
     <string name="layout_section_home">Pradinio ekrano išdėstymas</string>
-    <string name="layout_section_home_desc">Pasirinkite struktūrą ir pagrindinės dalies šaltinį.</string>
     <string name="layout_landscape_posters">Gulsčių plakatų režimas</string>
     <string name="layout_landscape_posters_sub">Visur naudoti gulsčias korteles.</string>
     <string name="layout_hero_catalogs">Pagrindinės dalies (Hero) katalogai</string>
     <string name="layout_hero_catalogs_sub">Pasirinkite vieną ar daugiau katalogų pagrindiniam turiniui.</string>
-    <string name="layout_section_content">Pradinio ekrano turinys</string>
-    <string name="layout_section_content_desc">Valdyti, kas rodoma pradiniame ekrane ir paieškoje.</string>
     <string name="layout_collapse_sidebar">Suskleisti šoninę juostą</string>
     <string name="layout_collapse_sidebar_sub">Slėpti šoninę juostą pagal numatytuosius nustatymus; rodyti, kai fokusuojama.</string>
     <string name="layout_modern_sidebar">Moderni šoninė juosta</string>
@@ -365,8 +348,6 @@
     <string name="layout_catalog_type_sub">Rodyti tipo galūnę šalia katalogo pavadinimo (Filmas/Serialas).</string>
     <string name="layout_hide_unreleased">Slėpti neišleistą turinį</string>
     <string name="layout_hide_unreleased_sub">Slėpti filmus ir laidas, kurios dar nebuvo išleistos.</string>
-    <string name="layout_section_detail">Išsamios informacijos puslapis</string>
-    <string name="layout_section_detail_desc">Išsamios informacijos ir serijų ekranų nustatymai.</string>
     <string name="layout_blur_unwatched">Sulieti nežiūrėtas serijas</string>
     <string name="layout_blur_unwatched_sub">Sulieti serijų miniatiūras, kol jos neperžiūrėtos, kad būtų išvengta spoilerių.</string>
     <string name="layout_trailer_button">Rodyti anonso mygtuką</string>
@@ -567,8 +548,6 @@
     <string name="addon_confirm_confirm">Patvirtinti</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Keisti pradinio ekrano katalogų tvarką</string>
-    <string name="catalog_order_subtitle">Valdo katalogų eiliškumą pradiniame ekrane (Klasikinis + Modernus + Tinklelis).</string>
     <string name="catalog_order_empty">Kol kas pradinio ekrano katalogų nėra.</string>
     <string name="catalog_order_disabled_on_home">Išjungta pradiniame ekrane</string>
     <string name="catalog_order_enable">Įjungti</string>
@@ -1075,8 +1054,6 @@
     <string name="appearance_startup_splash_subtitle">Pasirinkus profilį rodyti logotipą ir įkėlimo indikatorių</string>
     <string name="appearance_settings_style">Nustatymų stilius</string>
     <string name="appearance_settings_style_subtitle">Pasirinkite nustatymų ekranų išvaizdą</string>
-    <string name="appearance_launcher_artwork">Paleidyklės iliustracija</string>
-    <string name="appearance_launcher_artwork_subtitle">Pasirinkite, kaip „Nuvio“ atrodys televizoriaus pradžios ekrane</string>
     <string name="ambient_mode_title">Aplinkos režimas</string>
     <string name="ambient_mode_subtitle">Nenaudojant televizoriaus rodyti katalogų iliustracijas</string>
     <string name="ambient_mode_enabled_subtitle">Kurį laiką nenaudojant pulto užpildyti ekraną fono vaizdais</string>
@@ -1106,8 +1083,6 @@
     <string name="settings_style_zen_desc">Paprastas, plokščias išdėstymas</string>
     <string name="settings_style_horizon">Viršutinė juosta</string>
     <string name="settings_style_horizon_desc">Naršymo skirtukai viršuje</string>
-    <string name="appearance_font_and_language">Šriftas ir kalba</string>
-    <string name="appearance_font_and_language_subtitle">Pasirinkite visoje programoje naudojamą šriftą ir kalbą</string>
     <string name="about_update_banner_title">Automatinis atnaujinimo pranešimas</string>
     <string name="about_update_banner_subtitle">Rodyti pranešimą, kai yra nauja versija</string>
     <string name="about_update_auto_install_title">Automatiškai įdiegti atnaujinimus</string>
@@ -1154,9 +1129,6 @@
     <string name="licenses_attributions_exoplayer_body">Naudojamas kaip „Android“ atkūrimo variklis. Licencijuotas pagal „Apache License“, 2.0 versiją.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Naudojamas kaip „Android“ atkūrimo variklis. „libmpv-android“ sąsaja licencijuota pagal MIT licenciją; mpv/libmpv ir kartu pateikti savieji komponentai išlaiko originalias licencijos sąlygas.</string>
-    <string name="settings_experience">Naudojimo režimas</string>
-    <string name="settings_content_discovery">Turinys ir atradimas</string>
-    <string name="settings_content_discovery_subtitle">Priedai, įskiepiai, katalogai ir atradimo šaltiniai</string>
     <string name="settings_content_discovery_plugins_subtitle">Tvarkyti repozitorijas ir srautų teikėjus</string>
     <string name="settings_tracking_title">Stebėjimas</string>
     <string name="settings_tracking_description">Prijunkite stebėjimo paslaugas ir pasirinkite, kuri naudojama bibliotekai ir „Tęsti žiūrėjimą“.</string>
@@ -1186,7 +1158,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Išplėstiniai</string>
-    <string name="settings_advanced_subtitle">Našumas, naršymas, podėlis ir diagnostika</string>
     <string name="experience_mode_essential">Pagrindinis</string>
     <string name="experience_mode_advanced">Išplėstinis</string>
     <string name="experience_mode_choose_title">Pasirinkite „Nuvio“ naudojimo režimą</string>
@@ -1245,7 +1216,6 @@
     <string name="experience_mode_switch_to_essential">Įjungti pagrindinį režimą</string>
     <string name="experience_mode_switch_to_essential_subtitle">Slėpti išplėstinius nustatymus nekeičiant išsaugotų reikšmių.</string>
     <string name="experience_mode_switch_to_advanced">Įjungti išplėstinį režimą</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Įjunkite išplėstinį režimą, kad matytumėte visus nustatymus.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Rodyti visus išdėstymo, įskiepių, integracijų, katalogų, kolekcijų ir derinimo nustatymus.</string>
     <string name="experience_mode_confirm_essential_title">Įjungti pagrindinį režimą?</string>
     <string name="experience_mode_confirm_advanced_title">Įjungti išplėstinį režimą?</string>
@@ -1264,7 +1234,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Neprisijungta</string>
-    <string name="advanced_section_performance">Našumas ir naršymas</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
     <string name="advanced_sentry_reports">„Sentry“ strigčių ataskaitos</string>
     <string name="advanced_sentry_reports_subtitle">Siųsti strigčių ir ANR ataskaitas su saugiu kontekstu. Pagal numatytuosius nustatymus įjungta.</string>
@@ -1285,8 +1254,6 @@
     <string name="sentry_keep_enabled">Palikti įjungtą</string>
     <string name="sentry_turn_off">Išjungti</string>
     <string name="sentry_turn_on">Įjungti</string>
-    <string name="advanced_section_cache">Podėlis</string>
-    <string name="advanced_section_startup">Paleidimas ir išėjimas</string>
     <string name="advanced_section_network_tests">Tinklo testai</string>
     <plurals name="ambient_mode_timeout_minutes">
         <item quantity="one">%1$d minutė</item>
@@ -1312,7 +1279,6 @@
     <string name="advanced_remember_last_profile">Prisiminti paskutinį profilį</string>
     <string name="advanced_remember_last_profile_subtitle">Paleidžiant prisiminti paskutinį pasirinktą profilį</string>
     <string name="confirm_exit_toast">Norėdami išeiti, dar kartą paspauskite grįžimo mygtuką</string>
-    <string name="settings_debrid_subtitle">Eksperimentiniai debesijos paskyrų šaltiniai</string>
     <string name="action_switch">Perjungti</string>
     <string name="action_apply">Taikyti</string>
     <string name="sub_opacity">Nepermatomumas</string>
@@ -1349,7 +1315,6 @@
     <string name="sponsors_channel_unavailable">Paramos teikėjo kanalas nepasiekiamas.</string>
     <string name="sponsors_open_channel">Atidaryti paramos teikėjo kanalą</string>
     <string name="playback_section_player_title">Grotuvas</string>
-    <string name="playback_section_player_title_desc">Numatytasis grotuvas, vidinis variklis ir atsarginis pasirinkimas įvykus klaidai.</string>
     <string name="playback_section_stream_selection">Srauto pasirinkimas</string>
     <string name="playback_section_stream_selection_desc">Kaip pasirenkamas srautas paspaudus paleidimo mygtuką.</string>
     <string name="playback_section_up_next">Toliau</string>
@@ -1358,8 +1323,6 @@
     <string name="playback_section_skip_desc">Praleisti įžangas, santraukas ir titrus.</string>
     <string name="playback_section_interface">Grotuvo sąsaja</string>
     <string name="playback_section_interface_desc">Atkūrimo metu rodomos perdangos, laikrodis ir informacija.</string>
-    <string name="playback_section_audio_only_desc">Kalbos, dekodavimas ir garso išvestis.</string>
-    <string name="playback_section_video_desc">Kadrų dažnio derinimas, „Dolby Vision“ ir HDR.</string>
     <string name="playback_default_player">Numatytasis grotuvas</string>
     <string name="playback_external_player_label">Išorinis grotuvas</string>
     <string name="playback_afr_mode">Kadrų dažnio derinimas</string>
@@ -1404,7 +1367,6 @@
     <string name="playback_afr_capability_disable_both_button">Išjungti abu</string>
     <string name="playback_engine_exoplayer_desc">Geriausias suderinamumas su dabartinėmis „Nuvio“ funkcijomis.</string>
     <string name="playback_engine_mvplayer_desc">Naudoja libmpv su „Nuvio“ ekraniniais valdikliais. Eksperimentinis.</string>
-    <string name="video_section">Vaizdas</string>
     <string name="playback_true_black_letterbox">Visiškai juodos juostos</string>
     <string name="playback_true_black_letterbox_sub">Palikti juostas aplink vaizdą neužpildytas, kad HDR juoda spalva išliktų tikrai juoda. Jei juostose matoma šviesi linija, šią funkciją išjunkite.</string>
     <string name="playback_exo_chapters_title">Rodyti skyrius</string>
@@ -1494,8 +1456,6 @@
     <string name="autoplay_next_episode_fallback_sub">Automatiškai pasirinkti pirmą prieinamą srautą, jei peržiūros grupė nerandama. Išjungus rodomas srauto pasirinkimo langas.</string>
     <string name="autoplay_reuse_binge_group">Pakartotinai naudoti peržiūros grupę</string>
     <string name="autoplay_reuse_binge_group_sub">Prisiminti paskutinę peržiūros grupę ir naudoti ją vėlesniuose seansuose („Tęsti žiūrėjimą“, informacijoje ir kt.).</string>
-    <string name="layout_section_sidebar">Šoninė juosta ir navigacija</string>
-    <string name="layout_section_sidebar_desc">Šoninės juostos stilius ir „Atrasti“ vieta.</string>
     <string name="layout_section_card_depth_desc">Vaizdo kortelių kraštų šviesa ir blizgesys.</string>
     <string name="layout_section_custom_poster_desc">Naudoti vaizdus iš išorinės plakatų paslaugos.</string>
     <string name="layout_hide_floating_pill">Slėpti slankųjį indikatorių</string>
@@ -1518,10 +1478,7 @@
     <string name="layout_ratings_show">Rodyti</string>
     <string name="layout_ratings_hide">Slėpti</string>
     <string name="layout_ratings_hide_unwatched">Slėpti nežiūrėtų</string>
-    <string name="layout_section_streams">Srautai</string>
-    <string name="layout_section_streams_desc">Srautų rezultatų ir grotuvo šaltinių skydelių rodymo nustatymai.</string>
     <string name="layout_section_continue_watching">Tęsti žiūrėjimą</string>
-    <string name="layout_section_continue_watching_desc">„Tęsti žiūrėjimą“ skilties nustatymai.</string>
     <string name="layout_cw_enabled">Rodyti „Tęsti žiūrėjimą“</string>
     <string name="layout_cw_enabled_sub">Rodyti „Tęsti žiūrėjimą“ eilutę pradiniame ekrane.</string>
     <string name="layout_use_episode_thumbnails_cw">Naudoti serijų miniatiūras skiltyje „Tęsti žiūrėjimą“</string>
@@ -1654,7 +1611,6 @@
     <string name="mdblist_library_lists_summary">Rodoma %1$d iš %2$d</string>
     <string name="tracking_mdblist_features_title">MDBList funkcijos</string>
     <string name="tracking_mdblist_features_subtitle">MDBList nustatymai</string>
-    <string name="debrid_title">Prijungtos paslaugos</string>
     <string name="debrid_subtitle">Prijunkite paskyras, kad galėtumėte naudoti nuorodas ir biblioteką</string>
     <string name="debrid_experimental_notice">Šios integracijos yra eksperimentinės ir vėliau gali būti išsaugotos, pakeistos arba pašalintos.</string>
     <string name="debrid_cloud_library">Debesijos biblioteka</string>
@@ -3076,6 +3032,4 @@
     <string name="autosync_label_synced">Sinchronizuota automatiškai</string>
     <string name="stream_resume_from_time">Tęsti nuo %1$s</string>
     <string name="stream_resume_from_percent">Tęsti nuo %1$d%%</string>
-    <string name="settings_home_screen_rows">Pradžios ekrano eilutės</string>
-    <string name="settings_home_screen_rows_subtitle">Pasirinkite eilučių tvarką pradžios ekrane</string>
 </resources>

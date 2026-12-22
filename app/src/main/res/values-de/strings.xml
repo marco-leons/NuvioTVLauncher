@@ -319,8 +319,6 @@
     <string name="appearance_font_dialog_title">Schriftart auswählen</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Darstellung</string>
-    <string name="appearance_subtitle">Wählen Sie Ihr Farbschema, Ihre Schriftart und Ihre Sprache aus</string>
     <string name="appearance_color_theme">Farbthema</string>
     <string name="appearance_color_theme_subtitle">Wählen Sie die Akzentfarbe für die App</string>
     <string name="theme_color_crimson">Purpurrot</string>
@@ -334,8 +332,6 @@
     <string name="appearance_amoled_mode_subtitle">Reines Schwarz für App-Hintergründe verwenden</string>
     <string name="appearance_amoled_surfaces_mode">Oberflächen in komplett Schwarz</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Stellen außerdem Karten, Paneele und Behälter komplett schwarz dar</string>
-    <string name="appearance_font_and_language">Schriftart und Farbe</string>
-    <string name="appearance_font_and_language_subtitle">Schriftart für die gesamte App auswählen</string>
     <string name="cd_selected">Ausgewählt</string>
 
     <!-- Über den Bildschirm -->
@@ -373,13 +369,9 @@
     <string name="licenses_attributions_libmpv_body">Used as an Android playback engine. The libmpv-android wrapper is licensed under the MIT license; mpv/libmpv and bundled native components retain their upstream license terms.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">App-Erlebnis</string>
     <string name="settings_profiles">Profile</string>
-    <string name="settings_layout">Layout</string>
-    <string name="settings_integration">Integrationen</string>
     <string name="settings_playback">Wiedergabe</string>
 <string name="settings_advanced">Erweitert</string>
-<string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
     <string name="experience_mode_essential">Standard</string>
     <string name="experience_mode_advanced">Fortgeschritten</string>
     <string name="experience_mode_choose_title">Wähle dein Nuvio-Erlebnis</string>
@@ -438,7 +430,6 @@
     <string name="experience_mode_switch_to_essential">Switch to Essential</string>
     <string name="experience_mode_switch_to_essential_subtitle">Hide advanced setup surfaces without changing your saved values.</string>
     <string name="experience_mode_switch_to_advanced">Switch to Advanced</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Switch to Advanced for the full settings surface.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Show full layout, plug-in, integration, catalog, collection, and tuning settings.</string>
     <string name="experience_mode_confirm_essential_title">Switch to Essential?</string>
     <string name="experience_mode_confirm_advanced_title">Switch to Advanced?</string>
@@ -457,9 +448,7 @@
     <string name="network_connection_wifi">WLAN</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Performance &amp; navigation</string>
     <string name="advanced_section_diagnostics">Diagnostics</string>
-    <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Increase D-pad repeat speed in rows while keeping repeat throttling enabled.</string>
     <string name="advanced_nuvio_focus_scroll">Nuvio Focus Scrolling</string>
@@ -477,15 +466,10 @@
     <string name="account_stat_library">Bibliothek</string>
     <string name="account_stat_progress">Fortschritt</string>
     <string name="account_stat_watched">angesehen</string>
-    <string name="settings_integrations_section">Integrationen</string>
-    <string name="settings_integrations_section_subtitle">Verwalten Sie verfügbare Integrationen</string>
     <string name="settings_tmdb_subtitle">Steuerelemente zur Anreicherung von Metadaten</string>
     <string name="settings_mdblist_subtitle">Externe Bewertungsanbieter</string>
-    <string name="settings_animeskip_subtitle">Zeitstempel zum Überspringen von Anime-Intro/Outro</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Wiedergabeeinstellungen</string>
-    <string name="playback_subtitle">Optionen für die Videowiedergabe und Untertitel konfigurieren</string>
     <string name="cd_decrease">Verringern</string>
     <string name="cd_increase">Erhöhen</string>
     <string name="action_cancel">Abbrechen</string>
@@ -546,7 +530,6 @@
     <string name="playback_auto_switch_internal_player_on_error">Auto-switch engine on startup error</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">If stream startup fails, switch between ExoPlayer and libmpv automatically.</string>
     <string name="playback_section_subtitles">Untertitel</string>
-    <string name="playback_section_subtitles_desc">Sprache, Stil und Wiedergabemodus.</string>
     <string name="playback_afr_off">Aus</string>
     <string name="playback_afr_off_sub">Bildfrequenz nicht umschalten.</string>
     <string name="playback_afr_on_start">Beim Start</string>
@@ -584,7 +567,6 @@
     <string name="audio_skip_silence_sub">Stille Passagen während der Wiedergabe überspringen</string>
     <string name="audio_remember_delay_per_device">Audio-Verzögerung pro Gerät merken</string>
     <string name="audio_remember_delay_per_device_sub">Save and restore the in-player audio delay for the current audio output route</string>
-    <string name="audio_advanced_section">Erweiterte Audioeinstellungen</string>
     <string name="audio_advanced_warning">Diese Einstellungen können auf einigen Geräten zu Problemen führen. Ändern Sie sie nur, wenn Sie wissen, was Sie tun.</string>
     <string name="audio_decoder_device_only">Nur Gerätedecoder</string>
     <string name="audio_decoder_prefer_device">Gerätedecoder bevorzugen</string>
@@ -627,7 +609,6 @@
     <string name="sub_outline">Umrandung</string>
     <string name="sub_outline_sub">Umrandung um Untertiteltext für bessere Sichtbarkeit hinzufügen</string>
     <string name="sub_outline_color">Umrandungs-Farbe</string>
-    <string name="sub_advanced_section">Erweiterte Untertitel-Darstellung</string>
     <string name="sub_libass">libass für ASS/SSA-Untertitel verwenden</string>
     <string name="sub_libass_sub">Experimentell: Erweiterte ASS/SSA-Wiedergabe (Stile, Position, Animation)</string>
 
@@ -682,8 +663,6 @@
     <string name="autoplay_invalid_regex">Ungültiges Regex-Muster</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Layout-Einstellungen</string>
-    <string name="layout_subtitle">Anpassen des Startseiten-Layouts, der Sichtbarkeit von Inhalten und des Verhaltens von Postern</string>
     <string name="layout_classic">Klassische Ansicht</string>
     <string name="layout_grid">Rasteransicht</string>
     <string name="layout_modern">Moderne Ansicht</string>
@@ -691,13 +670,10 @@
     <string name="layout_grid_desc">Durchsuchen Sie alles in einem vertikalen Raster mit einem Hero-Bereich</string>
     <string name="layout_modern_desc">Feste Hero-Sektion mit einer einzigen aktiven Zeile für schnelleres Durchsuchen</string>
     <string name="layout_section_home">Startseite-Layout</string>
-    <string name="layout_section_home_desc">Wählen Sie Struktur und Hero-Quelle aus.</string>
     <string name="layout_landscape_posters">Poster im Querformat</string>
     <string name="layout_landscape_posters_sub">Wechseln Sie zwischen Hoch-/Querformat-Postern für die moderne Ansicht.</string>
     <string name="layout_hero_catalogs">Hero-Kataloge</string>
     <string name="layout_hero_catalogs_sub">Wählen Sie einen oder mehrere Kataloge für Hero-Inhalte aus.</string>
-    <string name="layout_section_content">Startseite-Inhalt</string>
-    <string name="layout_section_content_desc">Steuern Sie, was auf der Startseite und in der Suche angezeigt wird.</string>
     <string name="layout_collapse_sidebar">Seitenleiste ausblenden</string>
     <string name="layout_collapse_sidebar_sub">Seitenleiste standardmäßig ausblenden; bei Fokus anzeigen.</string>
     <string name="layout_modern_sidebar">Moderne Seitenleiste</string>
@@ -728,10 +704,7 @@
     <string name="layout_hide_unreleased_sub">Noch nicht veröffentlichte Filme und Serien ausblenden.</string>
 	<string name="layout_hide_calendar">Kalender ausblenden</string>
 	<string name="layout_hide_calendar_sub">Entferne den Kalender aus der Seitenleiste.</string>
-    <string name="layout_section_detail">Detailseite</string>
-    <string name="layout_section_detail_desc">Einstellungen für die Detail- und Episodenbildschirme.</string>
     <string name="layout_section_continue_watching">Continue Watching</string>
-    <string name="layout_section_continue_watching_desc">Settings for the Continue Watching section.</string>
     <string name="layout_use_episode_thumbnails_cw">Use Episode Thumbnails in Continue Watching</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Use episode thumbnails as default image. When disabled, uses backdrop.</string>
 	<string name="layout_use_episode_thumbnails_calendar">Vorschaubilder im Kalender verwenden</string>
@@ -1025,8 +998,6 @@
     <string name="addon_pending_collections_replace">%1$d Sammlung(en) werden bisherige Sammlungen ersetzen</string>
 
     <!-- Katalogbestellungsbildschirm -->
-    <string name="catalog_order_title">Kataloge auf der Startseite neu anordnen</string>
-    <string name="catalog_order_subtitle">Hiermit wird die Reihenfolge der Katalogzeilen auf der Startseite (klassisch + modern + Raster) gesteuert. </string>
     <string name="catalog_order_follow_addons">Add-On Reihenfolge berücksichtigen</string>
     <string name="catalog_order_follow_addons_desc">Kataloge folgen Add-On Reihenfolge. Sammlungen können weiterhin zwischen Add-Ons bewegt werden.</string>
     <string name="catalog_order_empty">Es sind noch keine Home-Kataloge verfügbar.</string>
@@ -2104,8 +2075,6 @@
     <string name="trakt_comments_error_request_failed">Trakt comments request failed</string>
     <string name="trakt_library_error_fetch_list_items">Failed to fetch list items</string>
 
-    <string name="settings_home_screen_rows">Startbildschirm-Reihen</string>
-    <string name="settings_home_screen_rows_subtitle">Lege die Reihenfolge der Reihen auf deinem Startbildschirm fest</string>
     <string name="music_downloads_channel_name">"Musik-Downloads"</string>
     <string name="music_party_channel_name">"Musikparty"</string>
     <string name="about_update_optimize_install_subtitle">"Schnellerer erster Start nach einem Update, aber die App wird während der Installation etwa eine Minute lang geschlossen. Deaktivieren Sie diese Option, um stattdessen den Installationsbildschirm von Android zu verwenden"</string>

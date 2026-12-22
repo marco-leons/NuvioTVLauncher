@@ -256,8 +256,6 @@
     <string name="appearance_font_dialog_title">Выберите шрифт</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Внешний вид</string>
-    <string name="appearance_subtitle">Выберите цветовую тему, шрифт и язык</string>
     <string name="cd_selected">Выбрано</string>
 
     <!-- AboutScreen -->
@@ -283,11 +281,7 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Профили</string>
-    <string name="settings_layout">Интерфейс</string>
-    <string name="settings_content_discovery">Контент и поиск</string>
-    <string name="settings_content_discovery_subtitle">Аддоны, плагины, каталоги и источники поиска контента</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление репозиториями и провайдерами потоков</string>
-    <string name="settings_integration">Интеграции</string>
     <string name="settings_playback">Воспроизведение</string>
     <string name="settings_tracking_title">Отслеживание</string>
     <string name="settings_tracking_description">Подключите сервисы отслеживания и выберите, какой из них будет использоваться для Библиотеки и раздела «Продолжить просмотр».</string>
@@ -316,7 +310,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Дополнительно</string>
-    <string name="settings_advanced_subtitle">Запуск диагностики скорости сети</string>
     <string name="network_speed_test_run">Запустить тест скорости</string>
     <string name="network_speed_test_running">Тест скорости выполняется</string>
     <string name="network_speed_test_subtitle">Измерьте скорость скачивания и задержку</string>
@@ -336,15 +329,10 @@
     <string name="account_stat_library">библиотека</string>
     <string name="account_stat_progress">прогресс</string>
     <string name="account_stat_watched">просмотрено</string>
-    <string name="settings_integrations_section">Интеграции</string>
-    <string name="settings_integrations_section_subtitle">Управление доступными интеграциями</string>
     <string name="settings_tmdb_subtitle">Настройки обогащения метаданными</string>
     <string name="settings_mdblist_subtitle">Провайдеры внешних рейтингов</string>
-    <string name="settings_animeskip_subtitle">Таймкоды пропуска интро/аутро для аниме</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Настройки воспроизведения</string>
-    <string name="playback_subtitle">Настройка опций видео и субтитров</string>
     <string name="cd_decrease">Уменьшить</string>
     <string name="cd_increase">Увеличить</string>
     <string name="action_cancel">Отмена</string>
@@ -412,7 +400,6 @@
     <string name="playback_auto_switch_internal_player_on_error">Авто-переключение движка при ошибке запуска</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Если запуск потока не удался, автоматически переключаться между ExoPlayer и libmpv.</string>
     <string name="playback_section_subtitles">Субтитры</string>
-    <string name="playback_section_subtitles_desc">Язык, стиль и режим рендеринга.</string>
     <string name="playback_afr_off">Выкл</string>
     <string name="playback_afr_off_sub">Не изменять частоту обновления экрана.</string>
     <string name="playback_afr_on_start">При старте</string>
@@ -438,7 +425,6 @@
     <string name="audio_preferred_lang">Предпочитаемый язык аудио</string>
     <string name="audio_skip_silence">Пропуск тишины</string>
     <string name="audio_skip_silence_sub">Пропускать тихие участки аудио во время воспроизведения</string>
-    <string name="audio_advanced_section">Расширенные настройки аудио</string>
     <string name="audio_advanced_warning">Эти настройки могут вызвать проблемы на некоторых устройствах. Меняйте их, только если знаете, что делаете.</string>
     <string name="audio_decoder_device_only">Только декодеры устройства</string>
     <string name="audio_decoder_prefer_device">Предпочитать декодеры устройства</string>
@@ -485,7 +471,6 @@
     <string name="sub_outline">Обводка</string>
     <string name="sub_outline_sub">Добавить обводку вокруг текста субтитров для лучшей видимости</string>
     <string name="sub_outline_color">Цвет обводки</string>
-    <string name="sub_advanced_section">Расширенный рендеринг субтитров</string>
     <string name="sub_libass">Использовать libass для субтитров ASS/SSA</string>
     <string name="sub_libass_sub">Экспериментально: расширенный рендеринг ASS/SSA (стили, позиционирование, анимации)</string>
 
@@ -541,8 +526,6 @@
     <string name="autoplay_invalid_regex">Неверный Regex паттерн</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Настройки интерфейса</string>
-    <string name="layout_subtitle">Настройка макета главного экрана, видимости контента и поведения постеров</string>
     <string name="layout_classic">Классический вид</string>
     <string name="layout_grid">Вид сетки</string>
     <string name="layout_modern">Современный вид</string>
@@ -550,13 +533,10 @@
     <string name="layout_grid_desc">Просмотр всего в вертикальной сетке с главным блоком</string>
     <string name="layout_modern_desc">Фиксированный главный блок с одной активной строкой для быстрого просмотра</string>
     <string name="layout_section_home">Макет главного экрана</string>
-    <string name="layout_section_home_desc">Выберите структуру и источник для главного блока.</string>
     <string name="layout_landscape_posters">Альбомные постеры</string>
     <string name="layout_landscape_posters_sub">Переключение между портретными и альбомными карточками для Современного вида.</string>
     <string name="layout_hero_catalogs">Каталоги главного блока (Hero)</string>
     <string name="layout_hero_catalogs_sub">Выберите один или несколько каталогов для контента главного блока.</string>
-    <string name="layout_section_content">Контент главного экрана</string>
-    <string name="layout_section_content_desc">Управление тем, что отображается на главном экране и в поиске.</string>
     <string name="layout_collapse_sidebar">Сворачивать боковую панель</string>
     <string name="layout_collapse_sidebar_sub">Скрывать боковую панель по умолчанию; показывать при фокусе.</string>
     <string name="layout_hide_floating_pill">Скрыть плавающий индикатор</string>
@@ -579,8 +559,6 @@
     <string name="layout_catalog_type_sub">Показывать суффикс типа рядом с названием каталога (Фильм/Сериал).</string>
     <string name="layout_hide_unreleased">Скрыть невышедший контент</string>
     <string name="layout_hide_unreleased_sub">Скрыть фильмы и сериалы, которые еще не вышли.</string>
-    <string name="layout_section_detail">Страница деталей</string>
-    <string name="layout_section_detail_desc">Настройки для страниц деталей и эпизодов.</string>
     <string name="layout_overall_ratings">Общие рейтинги</string>
     <string name="layout_overall_ratings_sub_on">Показываются стандартные рейтинги и рейтинги TMDB.</string>
     <string name="layout_overall_ratings_sub_off">Стандартные рейтинги и рейтинги TMDB скрыты. На страницах с описанием приоритет имеют настройки провайдера MDBList.</string>
@@ -589,8 +567,6 @@
     <string name="layout_ratings_show">Показывать</string>
     <string name="layout_ratings_hide">Скрывать</string>
     <string name="layout_ratings_hide_unwatched">Скрывать для непросмотренных</string>
-    <string name="layout_section_streams">Потоки</string>
-    <string name="layout_section_streams_desc">Настройки отображения результатов поиска потоков и панелей источников в плеере.</string>
     <string name="layout_blur_unwatched">Размытие непросмотренных эпизодов</string>
     <string name="layout_blur_unwatched_sub">Размывать превью эпизодов до их просмотра во избежание спойлеров.</string>
     <string name="layout_episode_options_overlay">Оверлей параметров эпизода</string>
@@ -905,8 +881,6 @@
     <string name="addon_confirm_confirm">Подтвердить</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Порядок каталогов на главном экране</string>
-    <string name="catalog_order_subtitle">Это управляет порядком строк каталогов на Главном экране (Классический + Современный + Сетка).</string>
     <string name="catalog_order_empty">Пока нет каталогов для главного экрана.</string>
     <string name="catalog_order_disabled_on_home">Отключено на главном экране</string>
     <string name="catalog_order_enable">Включить</string>
@@ -1680,8 +1654,6 @@
     <string name="appearance_amoled_surfaces_mode_subtitle">Также делать карточки, панели и контейнеры чисто чёрными</string>
     <string name="appearance_settings_style">Стиль настроек</string>
     <string name="appearance_settings_style_subtitle">Выберите, как отображаются экраны настроек</string>
-    <string name="appearance_launcher_artwork">Оформление значка на главном экране</string>
-    <string name="appearance_launcher_artwork_subtitle">Выберите, как Nuvio отображается на главном экране телевизора</string>
     <string name="appearance_app_icon_and_banner">Значок приложения и баннер</string>
     <string name="appearance_app_icon_and_banner_subtitle">Изменить значок приложения и баннер</string>
     <string name="appearance_app_icon_picker_title">Выберите значок приложения и баннер</string>
@@ -1701,8 +1673,6 @@
     <string name="settings_style_zen_desc">Простой, плоский макет</string>
     <string name="settings_style_horizon">Верхняя панель</string>
     <string name="settings_style_horizon_desc">Вкладки навигации сверху</string>
-    <string name="appearance_font_and_language">Шрифт и язык</string>
-    <string name="appearance_font_and_language_subtitle">Выберите шрифт и локаль для всего приложения</string>
     <string name="about_licenses_attributions">Лицензии и указание авторства</string>
     <string name="about_licenses_attributions_subtitle">Источники данных, благодарности и лицензии Android</string>
     <string name="licenses_attributions_title">Лицензии и указание авторства</string>
@@ -1732,7 +1702,6 @@
     <string name="licenses_attributions_exoplayer_body">Используется как движок воспроизведения Android. Лицензировано под Apache License, Version 2.0.</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Используется как движок воспроизведения Android. Обёртка libmpv-android лицензирована под MIT; mpv/libmpv и встроенные нативные компоненты сохраняют условия своих лицензий.</string>
-    <string name="settings_experience">Режим работы</string>
     <string name="experience_mode_essential">Базовый</string>
     <string name="experience_mode_advanced">Расширенный</string>
     <string name="experience_mode_choose_title">Выберите свой режим Nuvio</string>
@@ -1792,13 +1761,11 @@
     <string name="experience_mode_switch_to_essential">Переключиться на Базовый</string>
     <string name="experience_mode_switch_to_essential_subtitle">Скрыть расширенные настройки без изменения сохранённых значений.</string>
     <string name="experience_mode_switch_to_advanced">Переключиться на Расширенный</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Переключитесь на Расширенный для полного набора настроек.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Показать полные настройки: интерфейс, плагины, интеграции, каталоги, коллекции и тонкую настройку.</string>
     <string name="experience_mode_confirm_essential_title">Переключиться на Базовый?</string>
     <string name="experience_mode_confirm_advanced_title">Переключиться на Расширенный?</string>
     <string name="experience_mode_confirm_essential_subtitle">Расширенные настройки будут скрыты, но сохранённые значения не изменятся. Можно переключиться обратно в любое время.</string>
     <string name="experience_mode_confirm_advanced_subtitle">Откроет полный набор настроек, включая расширенную конфигурацию, каталоги, коллекции и элементы тонкой настройки.</string>
-    <string name="advanced_section_performance">Производительность и навигация</string>
     <string name="advanced_section_diagnostics">Диагностика</string>
     <string name="advanced_sentry_reports">Отчёты о сбоях Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Отправлять отчёты о сбоях и зависаниях (ANR) с безопасным контекстом. Включено по умолчанию.</string>
@@ -1819,7 +1786,6 @@
     <string name="sentry_keep_enabled">Оставить включённым</string>
     <string name="sentry_turn_off">Отключить</string>
     <string name="sentry_turn_on">Включить</string>
-    <string name="advanced_section_cache">Кэш</string>
     <string name="advanced_fast_horizontal_navigation">Быстрая горизонтальная навигация</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Увеличить скорость повторения D-pad в строках при сохранении дросселирования повторений.</string>
     <string name="advanced_nuvio_focus_scroll">Прокрутка фокуса Nuvio</string>
@@ -1834,7 +1800,6 @@
     <string name="advanced_remember_last_profile">Запомнить последний профиль</string>
     <string name="advanced_remember_last_profile_subtitle">Запоминать последний выбранный профиль при запуске</string>
     <string name="confirm_exit_toast">Нажмите «Назад» ещё раз для выхода</string>
-    <string name="settings_debrid_subtitle">Экспериментальные облачные источники аккаунтов</string>
     <string name="action_apply">Применить</string>
     <string name="sub_opacity">Прозрачность</string>
     <string name="sponsors_tab">Спонсоры</string>
@@ -1867,7 +1832,6 @@
     <string name="playback_afr_capability_disable_button">Отключить AFR</string>
     <string name="playback_afr_capability_disable_resolution_button">Отключить подбор разрешения</string>
     <string name="playback_afr_capability_disable_both_button">Отключить оба</string>
-    <string name="video_section">Видео</string>
     <string name="audio_remember_delay_per_device">Запоминать задержку аудио для каждого устройства</string>
     <string name="audio_remember_delay_per_device_sub">Сохранять и восстанавливать задержку аудио для текущего маршрута вывода</string>
     <string name="audio_number_of_channels">Количество каналов</string>
@@ -1908,7 +1872,6 @@
     <string name="layout_discover_location_in_sidebar">Показать в боковой панели</string>
     <string name="layout_discover_location_in_sidebar_desc">Навигатор получает отдельный элемент в боковой панели.</string>
     <string name="layout_section_continue_watching">Продолжить просмотр</string>
-    <string name="layout_section_continue_watching_desc">Настройки раздела «Продолжить просмотр».</string>
     <string name="layout_cw_enabled">Показывать «Продолжить просмотр»</string>
     <string name="layout_cw_enabled_sub">Показывать ряд «Продолжить просмотр» на главном экране.</string>
     <string name="layout_use_episode_thumbnails_cw">Использовать миниатюры эпизодов в «Продолжить просмотр»</string>
@@ -1930,7 +1893,6 @@
     <string name="layout_cw_sort_split_upcoming_desc">Переносить ещё не вышедшие эпизоды в отдельный ряд «Скоро»</string>
     <string name="upcoming_section_title">Скоро</string>
     <!-- Batch 5: debrid settings -->
-    <string name="debrid_title">Подключённые сервисы</string>
     <string name="debrid_subtitle">Подключите аккаунты для доступа к ссылкам и библиотеке</string>
     <string name="debrid_experimental_notice">Эти интеграции экспериментальные и могут быть сохранены, изменены или удалены позже.</string>
     <string name="debrid_cloud_library">Облачная библиотека</string>
@@ -2844,8 +2806,6 @@
     <string name="stream_test_video_bitrate">Средний битрейт видео: %1$s</string>
     <string name="stream_test_error_connection">Ошибка соединения. Возможно, ссылка на последний воспроизведённый поток устарела или недоступна. Воспроизведите видео заново и повторите попытку.</string>
 
-    <string name="settings_home_screen_rows">Ряды главного экрана</string>
-    <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
     <string name="music_downloads_channel_name">"Загрузка музыки"</string>
     <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
     <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>

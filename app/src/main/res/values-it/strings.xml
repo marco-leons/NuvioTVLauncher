@@ -320,8 +320,6 @@
 <string name="appearance_font_subtitle">Scegli il tuo font preferito</string>
 <string name="appearance_font_dialog_title">Scegli Font</string>
 
-<string name="appearance_title">Aspetto</string>
-<string name="appearance_subtitle">Scegli tema colori, font e lingua</string>
 <string name="appearance_color_theme">Tema Colore</string>
 <string name="appearance_color_theme_subtitle">Scegli il colore d\'accento usato nell\'app</string>
 <string name="theme_color_gold">Oro</string>
@@ -342,8 +340,6 @@
 <string name="appearance_amoled_surfaces_mode_subtitle">Rendi nero assoluto anche schede, pannelli e contenitori</string>
 <string name="appearance_settings_style">Stile impostazioni</string>
 <string name="appearance_settings_style_subtitle">Scegli come vengono mostrate le schermate delle impostazioni</string>
-<string name="appearance_launcher_artwork">Grafica launcher</string>
-<string name="appearance_launcher_artwork_subtitle">Scegli come appare Nuvio nella home della tua TV</string>
 <string name="appearance_app_icon_and_banner">Icona e banner dell\'app</string>
 <string name="appearance_app_icon_and_banner_subtitle">Cambia icona e banner dell\'app</string>
 <string name="appearance_app_icon_picker_title">Scegli icona e banner dell\'app</string>
@@ -363,8 +359,6 @@
 <string name="settings_style_zen_desc">Layout semplice e piatto</string>
 <string name="settings_style_horizon">Barra superiore</string>
 <string name="settings_style_horizon_desc">Schede di navigazione in alto</string>
-<string name="appearance_font_and_language">Carattere e Lingua</string>
-<string name="appearance_font_and_language_subtitle">Scegli il font e la lingua locale usati nell\'app</string>
 <string name="cd_selected">Selezionato</string>
 
 <string name="about_title">Informazioni</string>
@@ -417,13 +411,8 @@
 <string name="licenses_attributions_libmpv_body">Utilizzato come motore di riproduzione Android. Il wrapper libmpv-android è distribuito sotto licenza MIT; mpv/libmpv e i componenti nativi inclusi mantengono i termini di licenza originali.</string>
 
     <!-- SettingsScreen categories -->
-<string name="settings_experience">Esperienza</string>
 <string name="settings_profiles">Profili</string>
-<string name="settings_layout">Aspetto</string>
-<string name="settings_content_discovery">Contenuti e scoperta</string>
-<string name="settings_content_discovery_subtitle">Add-on, plugin, cataloghi e sorgenti di scoperta</string>
 <string name="settings_content_discovery_plugins_subtitle">Gestisci repository e provider di stream</string>
-<string name="settings_integration">Integrazioni</string>
 <string name="settings_playback">Riproduzione</string>
 <string name="settings_tracking_title">Tracciamento</string>
 <string name="settings_tracking_description">Collega i provider di tracciamento e scegli quale gestisce la tua Libreria e Continua a guardare.</string>
@@ -452,7 +441,6 @@
 <string name="trakt_name">Trakt</string>
 <string name="simkl_name">Simkl</string>
 <string name="settings_advanced">Avanzate</string>
-<string name="settings_advanced_subtitle">Esegui diagnostica velocità di rete</string>
 <string name="experience_mode_essential">Essenziale</string>
 <string name="experience_mode_advanced">Avanzata</string>
 <string name="experience_mode_choose_title">Scegli la tua esperienza Nuvio</string>
@@ -512,7 +500,6 @@
 <string name="experience_mode_switch_to_essential">Passa a Essenziale</string>
 <string name="experience_mode_switch_to_essential_subtitle">Nasconde le opzioni di configurazione avanzata senza modificare i valori salvati.</string>
 <string name="experience_mode_switch_to_advanced">Passa ad Avanzata</string>
-<string name="experience_mode_switch_to_advanced_header_subtitle">Passa ad Avanzata per visualizzare tutte le impostazioni.</string>
 <string name="experience_mode_switch_to_advanced_subtitle">Mostra tutte le impostazioni di layout, plug-in, integrazioni, cataloghi, collezioni e ottimizzazione.</string>
 <string name="experience_mode_confirm_essential_title">Passare a Essenziale?</string>
 <string name="experience_mode_confirm_advanced_title">Passare ad Avanzata?</string>
@@ -531,7 +518,6 @@
 <string name="network_connection_wifi">Wi‑Fi</string>
 <string name="network_connection_ethernet">Ethernet</string>
 <string name="network_connection_offline">Offline</string>
-<string name="advanced_section_performance">Prestazioni e navigazione</string>
 <string name="advanced_section_diagnostics">Diagnostica</string>
 <string name="advanced_sentry_reports">Segnalazioni di crash Sentry</string>
 <string name="advanced_sentry_reports_subtitle">Invia segnalazioni di crash e ANR con contesto sicuro. Attivo per impostazione predefinita.</string>
@@ -552,7 +538,6 @@
 <string name="sentry_keep_enabled">Mantieni attivo</string>
 <string name="sentry_turn_off">Disattiva</string>
 <string name="sentry_turn_on">Attiva</string>
-<string name="advanced_section_cache">Cache</string>
 <string name="advanced_section_dv_diagnostics" translatable="false">Diagnostica DV</string>
 <string name="advanced_fast_horizontal_navigation">Navigazione Orizzontale Rapida</string>
 <string name="advanced_fast_horizontal_navigation_subtitle">Aumenta la velocità di ripetizione del D-pad nelle righe mantenendo il throttling attivo.</string>
@@ -574,15 +559,9 @@
 <string name="account_stat_library">libreria</string>
 <string name="account_stat_progress">progresso</string>
 <string name="account_stat_watched">guardato</string>
-<string name="settings_integrations_section">Integrazioni</string>
-<string name="settings_integrations_section_subtitle">Gestisci le integrazioni disponibili</string>
 <string name="settings_tmdb_subtitle">Controlli per l\'arricchimento dei metadati</string>
 <string name="settings_mdblist_subtitle">Provider esterni per le valutazioni</string>
-<string name="settings_animeskip_subtitle">Salta inizio/fine Anime</string>
-<string name="settings_debrid_subtitle">Collega account per link e libreria cloud</string>
 
-<string name="playback_title">Impostazioni di riproduzione</string>
-<string name="playback_subtitle">Configura le opzioni di riproduzione video e dei sottotitoli</string>
 <string name="cd_decrease">Diminuisci</string>
 <string name="cd_increase">Aumenta</string>
 <string name="action_cancel">Annulla</string>
@@ -671,7 +650,6 @@
 <string name="playback_external_send_skip_segments">Invia i timestamp di intro e outro</string>
 <string name="playback_external_send_skip_segments_sub">Passa al player esterno i timestamp risolti per saltare intro/outro e attivare l\'auto-skip. Funziona solo nei player che lo supportano; gli altri lo ignorano.</string>
 <string name="playback_section_subtitles">Sottotitoli</string>
-<string name="playback_section_subtitles_desc">Lingua, stile e modalità di rendering.</string>
 <string name="playback_afr_off">Disattivato</string>
 <string name="playback_afr_off_sub">Non modificare la frequenza di aggiornamento del display.</string>
 <string name="playback_afr_on_start">All\'inizio</string>
@@ -695,7 +673,6 @@
 <string name="playback_engine_exoplayer_desc">Migliore compatibilità con le attuali funzioni di Nuvio.</string>
 <string name="playback_engine_mvplayer_desc">Usa libmpv con i controlli OSD di Nuvio. Sperimentale.</string>
 
-<string name="video_section">Video</string>
 <string name="audio_autoplay_trailers">Riproduzione automatica trailer</string>
 <string name="audio_autoplay_trailers_sub">Riproduci automaticamente i trailer nella schermata dei dettagli dopo un periodo di inattività</string>
 <string name="audio_trailer_delay">Ritardo trailer</string>
@@ -709,7 +686,6 @@
 <string name="audio_skip_silence_sub">Salta le porzioni di audio silenziose durante la riproduzione</string>
 <string name="audio_remember_delay_per_device">Ricorda ritardo audio per dispositivo</string>
 <string name="audio_remember_delay_per_device_sub">Salva e ripristina il ritardo audio nel player per l\'attuale uscita audio</string>
-<string name="audio_advanced_section">Audio avanzato</string>
 <string name="audio_advanced_warning">Queste impostazioni potrebbero causare problemi su alcuni dispositivi. Modificale solo se sai cosa stai facendo.</string>
 <string name="audio_number_of_channels">Numero di canali</string>
 <string name="audio_number_of_channels_desc">Imposta il layout degli altoparlanti utilizzato per il downmix di FFmpeg.</string>
@@ -792,7 +768,6 @@
 <string name="sub_outline">Contorno</string>
 <string name="sub_outline_sub">Aggiungi un contorno al testo dei sottotitoli per una migliore visibilità</string>
 <string name="sub_outline_color">Colore del contorno</string>
-<string name="sub_advanced_section">Rendering avanzato sottotitoli</string>
 <string name="sub_libass">Usa libass per sottotitoli ASS/SSA</string>
 <string name="sub_libass_sub">Sperimentale: rendering ASS/SSA avanzato (stili, posizionamento, animazioni)</string>
 
@@ -853,8 +828,6 @@
 <string name="autoplay_regex_presets">Preset</string>
 <string name="autoplay_invalid_regex">Pattern regex non valido</string>
 
-<string name="layout_title">Impostazioni Layout</string>
-<string name="layout_subtitle">Regola il layout della home, la visibilità dei contenuti e il comportamento delle locandine</string>
 <string name="layout_classic">Vista Classica</string>
 <string name="layout_grid">Vista Griglia</string>
 <string name="layout_modern">Vista Moderna</string>
@@ -862,13 +835,10 @@
 <string name="layout_grid_desc">Sfoglia tutto in una griglia verticale con una sezione hero</string>
 <string name="layout_modern_desc">Hero fisso con una singola riga attiva per una navigazione più rapida</string>
 <string name="layout_section_home">Layout Home</string>
-<string name="layout_section_home_desc">Scegli la struttura e la sorgente hero.</string>
 <string name="layout_landscape_posters">Locandine Orizzontali</string>
 <string name="layout_landscape_posters_sub">Passa tra schede verticali e orizzontali per la vista Moderna.</string>
 <string name="layout_hero_catalogs">Cataloghi Hero</string>
 <string name="layout_hero_catalogs_sub">Seleziona uno o più cataloghi per i contenuti hero.</string>
-<string name="layout_section_content">Contenuto Home</string>
-<string name="layout_section_content_desc">Controlla cosa appare nella home e nella ricerca.</string>
 <string name="layout_collapse_sidebar">Riduci barra laterale</string>
 <string name="layout_collapse_sidebar_sub">Nascondi la barra laterale per impostazione predefinita; mostrala quando è a fuoco.</string>
 <string name="layout_modern_sidebar">Barra laterale Moderna</string>
@@ -897,8 +867,6 @@
 <string name="layout_catalog_type_sub">Mostra il suffisso del tipo accanto al nome del catalogo (Film/Serie).</string>
 <string name="layout_hide_unreleased">Nascondi Contenuti non disponibili</string>
 <string name="layout_hide_unreleased_sub">Nascondi Film e Serie TV che non sono ancora stati resi pubblici.</string>
-<string name="layout_section_detail">Pagina Dettagli</string>
-<string name="layout_section_detail_desc">Impostazioni per le schermate dei dettagli e degli episodi.</string>
 <string name="layout_overall_ratings">Valutazioni generali</string>
 <string name="layout_overall_ratings_sub_on">Le valutazioni standard e TMDB vengono mostrate.</string>
 <string name="layout_overall_ratings_sub_off">Le valutazioni standard e TMDB sono nascoste. Le impostazioni del provider MDBList hanno priorità nelle pagine dei dettagli.</string>
@@ -907,10 +875,7 @@
 <string name="layout_ratings_show">Mostra</string>
 <string name="layout_ratings_hide">Nascondi</string>
 <string name="layout_ratings_hide_unwatched">Nascondi non guardati</string>
-<string name="layout_section_streams">Flussi</string>
-<string name="layout_section_streams_desc">Impostazioni di visualizzazione per i risultati dei flussi e i pannelli sorgente del player.</string>
 <string name="layout_section_continue_watching">Continua a guardare</string>
-<string name="layout_section_continue_watching_desc">Impostazioni per la sezione \"Continua a guardare\".</string>
 <string name="layout_cw_enabled">Mostra Continua a guardare</string>
 <string name="layout_cw_enabled_sub">Mostra la riga Continua a guardare nella schermata home.</string>
 <string name="layout_use_episode_thumbnails_cw">Usa miniature episodi in \"Continua a guardare\"</string>
@@ -1027,7 +992,6 @@
 <string name="mdblist_not_set">Non impostata</string>
 <string name="mdblist_invalid_api_key">Chiave API MDBList non valida</string>
 
-<string name="debrid_title">Servizi collegati</string>
 <string name="debrid_subtitle">Collega account per link e libreria cloud</string>
 <string name="debrid_experimental_notice">Queste integrazioni sono sperimentali e potrebbero essere mantenute, modificate o rimosse in futuro.</string>
 <string name="debrid_cloud_library">Libreria cloud</string>
@@ -1416,8 +1380,6 @@
 <string name="addon_confirm_total_catalogs">Totale cataloghi: %1$d</string>
 <string name="addon_catalogs_types">Cataloghi: %1$d - Tipi: %2$s</string>
 
-<string name="catalog_order_title">Riordina cataloghi home</string>
-<string name="catalog_order_subtitle">Controlla l\'ordine delle righe dei cataloghi nella Home (Classica + Moderna + Griglia).</string>
 <string name="catalog_order_follow_addons">Segui l\'ordine degli addon</string>
 <string name="catalog_order_follow_addons_desc">I cataloghi seguono l\'ordine del manifest degli addon. Le collezioni possono comunque essere spostate tra gli addon.</string>
 <string name="catalog_order_empty">Nessun catalogo home ancora disponibile.</string>
@@ -2943,10 +2905,8 @@
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>
     <string name="licenses_attributions_haze_body">Usato per gli effetti di sfocatura dello sfondo. Creato da Chris Banes. Distribuito con licenza Apache 2.0.</string>
     <string name="tracking_simkl_anime_id_tvdb">Preferisci TVDB</string>
-    <string name="advanced_section_startup">Avvio e uscita</string>
     <string name="advanced_section_network_tests">Test di rete</string>
     <string name="playback_section_player_title">Lettore</string>
-    <string name="playback_section_player_title_desc">Lettore predefinito, motore interno e ripiego in caso di errore.</string>
     <string name="playback_section_stream_selection">Selezione del flusso</string>
     <string name="playback_section_stream_selection_desc">Come viene scelto un flusso quando premi Riproduci.</string>
     <string name="playback_section_up_next">In arrivo</string>
@@ -2955,8 +2915,6 @@
     <string name="playback_section_skip_desc">Salta sigle iniziali, riepiloghi e titoli di coda.</string>
     <string name="playback_section_interface">Interfaccia del lettore</string>
     <string name="playback_section_interface_desc">Sovrapposizioni, orologio e dettagli mostrati durante la riproduzione.</string>
-    <string name="playback_section_audio_only_desc">Lingue, decodifica e uscita audio.</string>
-    <string name="playback_section_video_desc">Corrispondenza della frequenza dei fotogrammi, Dolby Vision e HDR.</string>
     <string name="playback_default_player">Lettore predefinito</string>
     <string name="playback_external_player_label">Lettore esterno</string>
     <string name="playback_afr_mode">Corrispondenza della frequenza dei fotogrammi</string>
@@ -2976,8 +2934,6 @@
     <string name="audio_mpv_hi10p_gnext_sw_subtitle">Usa la decodifica software G-NEXT quando i dettagli del flusso indicano H.264 Hi10P. È disattivata per impostazione predefinita; attivala solo se la riproduzione Hi10P si blocca o non riesce.</string>
     <string name="autoplay_preload_next_episode">Precarica le sorgenti del prossimo episodio</string>
     <string name="autoplay_preload_next_episode_sub">Avvia la ricerca delle sorgenti in background prima che compaia il pulsante per l\'episodio successivo.</string>
-    <string name="layout_section_sidebar">Barra laterale e navigazione</string>
-    <string name="layout_section_sidebar_desc">Stile della barra laterale e posizione della sezione Scopri.</string>
     <string name="layout_section_card_depth_desc">Effetti di luce sul bordo e brillantezza delle schede.</string>
     <string name="layout_section_custom_poster_desc">Usa le immagini di un servizio esterno di locandine.</string>
     <string name="layout_hide_floating_pill">Nascondi l\'indicatore di navigazione</string>
@@ -3129,8 +3085,6 @@
     <string name="autosync_label_synced">Sincronizzato automaticamente</string>
     <string name="stream_resume_from_time">Riprendi da %1$s</string>
     <string name="stream_resume_from_percent">Riprendi dal %1$d%%</string>
-    <string name="settings_home_screen_rows">Righe della schermata Home</string>
-    <string name="settings_home_screen_rows_subtitle">Scegli l\'ordine delle righe nella schermata Home</string>
 
     <string name="episodes_cd_rewatched">Rivisto</string>
     <string name="episodes_mark_rewatched">Segna come rivisto</string>

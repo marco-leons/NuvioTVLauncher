@@ -83,7 +83,7 @@ fun DebridSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.debrid_title),
+            title = stringResource(R.string.settings_debrid_cloud),
             subtitle = stringResource(R.string.debrid_subtitle)
         )
 

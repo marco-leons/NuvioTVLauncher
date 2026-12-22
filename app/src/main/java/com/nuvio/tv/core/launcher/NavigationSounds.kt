@@ -9,7 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * A system click when the D-pad moves focus (Settings → Launcher, off by default). Compose consumes a
+ * A system click when the D-pad moves focus (Settings → General, off by default). Compose consumes a
  * D-pad press only when it moves focus, so a consumed press clicks and one at a row's edge stays silent.
  * Silent on the player screens, where the D-pad seeks or changes channel.
  */

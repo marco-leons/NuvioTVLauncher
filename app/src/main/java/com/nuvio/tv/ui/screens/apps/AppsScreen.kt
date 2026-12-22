@@ -50,7 +50,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
     val gridState = rememberLazyGridState()
-    // The Home Apps row's size and orientation (Settings → Launcher): as wide as a poster and, when portrait, as tall
+    // The Home Apps row's size and orientation (Settings → Home → Apps): as wide as a poster and, when portrait, as tall
     // as one, so the tiles here match Home's rather than being small banners.
     val landscape = com.nuvio.tv.core.apps.rememberAppsRowLandscape()
     val tileWidth = com.nuvio.tv.core.apps.rememberAppsRowSize().widthDp.dp * (if (landscape) 1.5f else 1f)

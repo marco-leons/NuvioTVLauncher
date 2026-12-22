@@ -192,8 +192,6 @@
     <string name="appearance_font_dialog_title">Välj typsnitt</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Utseende</string>
-    <string name="appearance_subtitle">Välj ditt färgtema, typsnitt och språk</string>
     <string name="cd_selected">Vald</string>
 
     <!-- AboutScreen -->
@@ -255,16 +253,11 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Används som uppspelningsmotor på Android. Gränssnittet libmpv-android är licensierat under MIT-licensen. För mpv/libmpv och de medföljande inbyggda komponenterna gäller respektive projekts licensvillkor.</string>
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Användarupplevelse</string>
 
     <!-- SettingsScreen categories -->
 
     <string name="settings_profiles">Profiler</string>
-    <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Innehåll och upptäckt</string>
-    <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
     <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
-    <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
     <string name="settings_tracking_description">Anslut tjänster för visningshistorik och välj vilken som ska användas för Bibliotek och Fortsätt titta.</string>
@@ -320,17 +313,11 @@
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">pågående</string>
     <string name="account_stat_watched">sedd</string>
-    <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_integrations_section_subtitle">Hantera tillgängliga integrationer</string>
     <string name="settings_tmdb_subtitle">Metadataberikning</string>
     <string name="settings_mdblist_subtitle">Externa betygskällor</string>
-    <string name="settings_animeskip_subtitle">Tidsstämplar för att hoppa över anime-intro/outro</string>
-    <string name="settings_debrid_subtitle">Experimentella källor från molnkonton</string>
     <string name="settings_usenet_subtitle">Leverantörer, indexerare, uppspelning och diagnostik</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Uppspelningsinställningar</string>
-    <string name="playback_subtitle">Konfigurera videouppspelning och undertextalternativ</string>
     <string name="cd_decrease">Minska</string>
     <string name="cd_increase">Öka</string>
     <string name="action_cancel">Avbryt</string>
@@ -388,7 +375,6 @@
     <string name="contributors_hide_kofi_qr">Dölj QR-koden för Ko-fi</string>
     <string name="contributors_profile_unavailable">GitHub-profillänk ej tillgänglig.</string>
     <string name="playback_section_player_title">Spelare</string>
-    <string name="playback_section_player_title_desc">Standardspelare, intern uppspelningsmotor och reservlösning vid fel.</string>
     <string name="playback_section_stream_selection">Val av ström</string>
     <string name="playback_section_stream_selection_desc">Hur strömmen väljs när du trycker på Spela upp.</string>
     <string name="playback_section_up_next">Härnäst</string>
@@ -397,8 +383,6 @@
     <string name="playback_section_skip_desc">Hoppa över intron, sammanfattningar och eftertexter.</string>
     <string name="playback_section_interface">Spelargränssnitt</string>
     <string name="playback_section_interface_desc">Överlägg, klocka och information som visas under uppspelning.</string>
-    <string name="playback_section_audio_only_desc">Språk, avkodning och ljudutgång.</string>
-    <string name="playback_section_video_desc">Anpassning av bildfrekvens, Dolby Vision och HDR.</string>
     <string name="playback_default_player">Standardspelare</string>
     <string name="playback_external_player_label">Extern spelare</string>
     <string name="playback_afr_mode">Anpassa bildfrekvensen</string>
@@ -437,7 +421,6 @@
     <string name="playback_player_external">Extern</string>
     <string name="playback_player_ask">Fråga varje gång</string>
     <string name="playback_section_subtitles">Undertexter</string>
-    <string name="playback_section_subtitles_desc">Språk, stil och renderingsläge.</string>
     <string name="playback_afr_off">Av</string>
     <string name="playback_afr_off_sub">Ändra inte skärmens uppdateringsfrekvens.</string>
     <string name="playback_afr_on_start">Vid start</string>
@@ -472,7 +455,6 @@
     <string name="audio_night_mode_strong_desc">Upp till +15 dB för låg lyssningsvolym sent på kvällen</string>
     <string name="audio_remember_delay_per_device">Kom ihåg ljudfördröjningen per enhet</string>
     <string name="audio_remember_delay_per_device_sub">Spara och återställ spelarens ljudfördröjning för den aktuella ljudutgången</string>
-    <string name="audio_advanced_section">Avancerat ljud</string>
     <string name="audio_advanced_warning">Dessa inställningar kan orsaka problem på vissa enheter. Ändra bara om du vet vad du gör.</string>
     <string name="audio_number_of_channels">Antal kanaler</string>
     <string name="audio_number_of_channels_desc">Anger högtalarkonfigurationen för nedmixning med FFmpeg.</string>
@@ -564,7 +546,6 @@
     <string name="sub_shadow_opacity">Skuggans opacitet</string>
     <string name="sub_shadow_size">Skuggstorlek</string>
     <string name="sub_reset_appearance">Återställ utseendet</string>
-    <string name="sub_advanced_section">Avancerad undertextrendering</string>
     <string name="sub_libass">Använd libass för ASS/SSA-undertexter</string>
     <string name="sub_libass_sub">Avancerad rendering av ASS- och SSA-undertexter med stöd för stilar, placering och animeringar</string>
     <string name="sub_libass_mode">Libass-renderingsläge</string>
@@ -639,8 +620,6 @@
     <string name="autoplay_invalid_regex">Ogiltigt regex-mönster</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Layoutinställningar</string>
-    <string name="layout_subtitle">Ändra startsidans layout, vilket innehåll som visas och hur omslagsbilderna fungerar</string>
     <string name="layout_classic">Klassisk vy</string>
     <string name="layout_grid">Rutnätsvy</string>
     <string name="layout_modern">Modern vy</string>
@@ -648,15 +627,10 @@
     <string name="layout_grid_desc">Bläddra i ett lodrätt rutnät med en karusell högst upp</string>
     <string name="layout_modern_desc">Fast karusell med en enda aktiv rad för snabbare navigering</string>
     <string name="layout_section_home">Startsidans layout</string>
-    <string name="layout_section_home_desc">Välj layout och källa för karusellen.</string>
     <string name="layout_landscape_posters">Liggande affischer</string>
     <string name="layout_landscape_posters_sub">Använd liggande kort överallt.</string>
     <string name="layout_hero_catalogs">Karusellkataloger</string>
     <string name="layout_hero_catalogs_sub">Välj en eller flera kataloger för karusellinnehåll.</string>
-    <string name="layout_section_content">Innehåll på startsidan</string>
-    <string name="layout_section_content_desc">Välj vad som visas på startsidan och i Sök.</string>
-    <string name="layout_section_sidebar">Sidopanel och navigering</string>
-    <string name="layout_section_sidebar_desc">Sidopanelens utseende och var Upptäck visas.</string>
     <string name="layout_section_card_depth_desc">Kantljus och glans på bildkort.</string>
     <string name="layout_section_custom_poster_desc">Använd bilder från en extern omslagstjänst.</string>
     <string name="layout_collapse_sidebar">Fäll ihop sidofält</string>
@@ -686,8 +660,6 @@
     <string name="layout_catalog_type_sub">Visa typen (film eller serie) efter katalognamnet.</string>
     <string name="layout_hide_unreleased">Dölj osläppt innehåll</string>
     <string name="layout_hide_unreleased_sub">Dölj filmer och serier som inte har släppts ännu.</string>
-    <string name="layout_section_detail">Detaljsida</string>
-    <string name="layout_section_detail_desc">Inställningar för detalj- och avsnittsskärmar.</string>
     <string name="layout_overall_ratings">Övergripande betyg</string>
     <string name="layout_overall_ratings_sub_on">Standardbetyg och betyg från TMDB visas.</string>
     <string name="layout_overall_ratings_sub_off">Standardbetyg och betyg från TMDB döljs. På detaljsidorna har inställningarna för betygskällor i MDBList företräde.</string>
@@ -696,10 +668,7 @@
     <string name="layout_ratings_show">Visa</string>
     <string name="layout_ratings_hide">Dölj</string>
     <string name="layout_ratings_hide_unwatched">Dölj för osedda avsnitt</string>
-    <string name="layout_section_streams">Strömmar</string>
-    <string name="layout_section_streams_desc">Anpassa hur strömmar visas i sökresultaten och i spelarens källväljare.</string>
     <string name="layout_section_continue_watching">Fortsätt titta</string>
-    <string name="layout_section_continue_watching_desc">Inställningar för Fortsätt titta.</string>
     <string name="layout_cw_enabled">Visa Fortsätt titta</string>
     <string name="layout_cw_enabled_sub">Visa raden Fortsätt titta på startsidan.</string>
     <string name="layout_use_episode_thumbnails_cw">Använd avsnittsbilder i Fortsätt titta</string>
@@ -886,7 +855,6 @@
     <string name="mdblist_library_lists_summary">%1$d av %2$d visas</string>
     <string name="tracking_mdblist_features_title">MDBList-funktioner</string>
     <string name="tracking_mdblist_features_subtitle">Inställningar för MDBList</string>
-    <string name="debrid_title">Anslutna tjänster</string>
     <string name="debrid_subtitle">Anslut konton för att komma åt länkar och bibliotek</string>
     <string name="debrid_experimental_notice">De här integrationerna är på försök och kan komma att behållas, ändras eller tas bort.</string>
     <string name="debrid_cloud_library">Molnbibliotek</string>
@@ -1217,8 +1185,6 @@
     <string name="addon_pending_collections_replace">Dina nuvarande samlingar kommer att ersättas. Antal nya samlingar: %1$d</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Ordna om katalogerna på startsidan</string>
-    <string name="catalog_order_subtitle">Bestäm i vilken ordning katalograderna visas på startsidan i klassisk layout, modern layout och rutnätslayout.</string>
     <string name="catalog_order_follow_addons">Följ tilläggens ordning</string>
     <string name="catalog_order_follow_addons_desc">Katalogerna följer ordningen i tilläggens manifest. Samlingar kan fortfarande flyttas mellan tillägg.</string>
     <string name="catalog_order_empty">Det finns ännu inga kataloger för startsidan.</string>
@@ -2193,7 +2159,6 @@
 
     <!-- Missing: Network speed -->
     <string name="settings_advanced">Avancerat</string>
-    <string name="settings_advanced_subtitle">Prestanda, navigering, cache och diagnostik</string>
     <string name="experience_mode_essential">Grundläge</string>
     <string name="experience_mode_advanced">Avancerat läge</string>
     <string name="experience_mode_choose_title">Välj hur du vill använda Nuvio</string>
@@ -2253,7 +2218,6 @@
     <string name="experience_mode_switch_to_essential">Byt till grundläge</string>
     <string name="experience_mode_switch_to_essential_subtitle">Dölj avancerade inställningar utan att påverka dina sparade val.</string>
     <string name="experience_mode_switch_to_advanced">Byt till avancerat läge</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Byt till avancerat läge för att visa alla inställningar.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Visa alla inställningar för layout, insticksmoduler, integrationer, kataloger, samlingar och finjustering.</string>
     <string name="experience_mode_confirm_essential_title">Byta till grundläge?</string>
     <string name="experience_mode_confirm_advanced_title">Byta till avancerat läge?</string>
@@ -2272,7 +2236,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Prestanda och navigering</string>
     <string name="advanced_section_diagnostics">Diagnostik</string>
     <string name="advanced_sentry_reports">Kraschrapporter till Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Skicka rapporter om krascher och appar som inte svarar, med begränsade diagnostikuppgifter. Aktiverat som standard.</string>
@@ -2293,8 +2256,6 @@
     <string name="sentry_keep_enabled">Behåll aktiverat</string>
     <string name="sentry_turn_off">Stäng av</string>
     <string name="sentry_turn_on">Aktivera</string>
-    <string name="advanced_section_cache">Cache</string>
-    <string name="advanced_section_startup">Start och avslut</string>
     <string name="advanced_section_network_tests">Nätverkstester</string>
     <string name="advanced_fast_horizontal_navigation">Snabb navigering i sidled</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Öka upprepningshastigheten när du håller ned en riktningsknapp i en rad. Hastighetsbegränsningen gäller fortfarande.</string>
@@ -2503,8 +2464,6 @@
     <string name="appearance_startup_splash_subtitle">Visa logotyp och laddningsindikator när en profil har valts</string>
     <string name="appearance_settings_style">Inställningarnas utseende</string>
     <string name="appearance_settings_style_subtitle">Välj hur inställningarna ska visas</string>
-    <string name="appearance_launcher_artwork">Appens ikon och banner</string>
-    <string name="appearance_launcher_artwork_subtitle">Välj hur Nuvio ska visas på TV:ns startskärm</string>
     <string name="ambient_mode_title">Viloläge med bilder</string>
     <string name="ambient_mode_subtitle">Visa bilder från dina kataloger när TV:n inte används</string>
     <string name="ambient_mode_enabled_subtitle">Visa bakgrundsbilder i helskärm när fjärrkontrollen inte har använts på ett tag</string>
@@ -2538,8 +2497,6 @@
     <string name="settings_style_zen_desc">Enkel, platt layout</string>
     <string name="settings_style_horizon">Övre menyrad</string>
     <string name="settings_style_horizon_desc">Navigeringsflikar högst upp</string>
-    <string name="appearance_font_and_language">Typsnitt och språk</string>
-    <string name="appearance_font_and_language_subtitle">Välj teckensnitt och språk som används i hela appen</string>
 
     <!-- Advanced settings (Continue Watching cache) -->
     <string name="advanced_clear_cw_cache">Rensa cache för Fortsätt titta</string>
@@ -2581,7 +2538,6 @@
     <string name="playback_afr_capability_disable_both_button">Inaktivera båda</string>
     <string name="playback_engine_exoplayer_desc">Bästa kompatibilitet med nuvarande Nuvio-funktioner.</string>
     <string name="playback_engine_mvplayer_desc">Använder libmpv med Nuvios OSD-kontroller. Experimentellt.</string>
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Helsvarta kanter</string>
     <string name="playback_true_black_letterbox_sub">Låt fälten runt bilden vara omålade så att svärtan bevaras i HDR. Låt inställningen vara avstängd om en ljus linje syns i fälten.</string>
     <string name="playback_exo_chapters_title">Visa kapitel</string>
@@ -3550,7 +3506,6 @@
     <string name="library_server_title_unsupported">Titlar från medieservern kan inte läggas till i det här biblioteket. Aktivera Använd metadata från tillägg för servern om du vill spara dem här.</string>
     <string name="library_source_servers">Servrar</string>
     <string name="library_servers_empty_title">Inga bibliotek har valts</string>
-    <string name="library_servers_empty_message">Välj vilka bibliotek som ska visas under Inställningar → Innehåll och upptäckt → Medieservrar.</string>
     <string name="library_server_load_failed">Det gick inte att läsa in %1$s</string>
     <string name="plex_add_description">Logga in med en kod på plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Länka den här tv:n till ditt Plex-konto. Ditt Plex-lösenord anges aldrig här.</string>
@@ -3872,8 +3827,6 @@
     <string name="usenet_ranking_condition_field">Villkorsfält</string>
     <string name="usenet_ranking_condition_operator">Jämförelseoperator</string>
 
-    <string name="settings_home_screen_rows">Rader på startskärmen</string>
-    <string name="settings_home_screen_rows_subtitle">Välj ordningen på raderna på startskärmen</string>
     <!-- usenet_sources.xml -->
     <string name="usenet_sources_title">Inbyggda Usenet-källor</string>
     <string name="usenet_builtin_enabled">Sök med inbyggda indexeringstjänster</string>

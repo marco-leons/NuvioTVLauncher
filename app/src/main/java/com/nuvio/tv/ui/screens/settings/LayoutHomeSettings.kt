@@ -139,10 +139,26 @@ internal fun LayoutHomeLayoutSection(
             }
         }
     }
+
+    // Grid only shows descriptions in the hero carousel, Classic also in expanded cards.
+    if (
+        uiState.selectedLayout == HomeLayout.MODERN ||
+        uiState.heroSectionEnabled ||
+        (uiState.selectedLayout == HomeLayout.CLASSIC && uiState.focusedPosterBackdropExpandEnabled)
+    ) {
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_hero_description_auto_scroll),
+            subtitle = stringResource(R.string.layout_hero_description_auto_scroll_sub),
+            checked = uiState.heroDescriptionAutoScrollEnabled,
+            onToggle = {
+                onEvent(LayoutSettingsEvent.SetHeroDescriptionAutoScrollEnabled(!uiState.heroDescriptionAutoScrollEnabled))
+            }
+        )
+    }
 }
 
 @Composable
-internal fun LayoutHomeContentSection(
+internal fun LayoutPosterInfoSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
@@ -161,19 +177,7 @@ internal fun LayoutHomeContentSection(
             checked = uiState.posterLabelsEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetPosterLabelsEnabled(!uiState.posterLabelsEnabled)) }
         )
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_addon_name),
-            subtitle = stringResource(R.string.layout_addon_name_sub),
-            checked = uiState.catalogAddonNameEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetCatalogAddonNameEnabled(!uiState.catalogAddonNameEnabled)) }
-        )
     }
-    SettingsToggleRow(
-        title = stringResource(R.string.layout_catalog_type),
-        subtitle = stringResource(R.string.layout_catalog_type_sub),
-        checked = uiState.catalogTypeSuffixEnabled,
-        onToggle = { onEvent(LayoutSettingsEvent.SetCatalogTypeSuffixEnabled(!uiState.catalogTypeSuffixEnabled)) }
-    )
     SettingsToggleRow(
         title = stringResource(R.string.layout_hide_unreleased),
         subtitle = stringResource(R.string.layout_hide_unreleased_sub),
@@ -199,21 +203,28 @@ internal fun LayoutHomeContentSection(
             onEvent(LayoutSettingsEvent.SetHomeImdbRatingsVisibility(visibility))
         }
     )
-    // Grid only shows descriptions in the hero carousel, Classic also in expanded cards.
-    if (
-        uiState.selectedLayout == HomeLayout.MODERN ||
-        uiState.heroSectionEnabled ||
-        (uiState.selectedLayout == HomeLayout.CLASSIC && uiState.focusedPosterBackdropExpandEnabled)
-    ) {
+}
+
+/** What the add-on rows' titles say, on the Rows page. */
+@Composable
+internal fun LayoutRowNamesSection(
+    uiState: LayoutSettingsUiState,
+    onEvent: (LayoutSettingsEvent) -> Unit
+) {
+    if (uiState.selectedLayout != HomeLayout.MODERN) {
         SettingsToggleRow(
-            title = stringResource(R.string.layout_hero_description_auto_scroll),
-            subtitle = stringResource(R.string.layout_hero_description_auto_scroll_sub),
-            checked = uiState.heroDescriptionAutoScrollEnabled,
-            onToggle = {
-                onEvent(LayoutSettingsEvent.SetHeroDescriptionAutoScrollEnabled(!uiState.heroDescriptionAutoScrollEnabled))
-            }
+            title = stringResource(R.string.layout_addon_name),
+            subtitle = stringResource(R.string.layout_addon_name_sub),
+            checked = uiState.catalogAddonNameEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetCatalogAddonNameEnabled(!uiState.catalogAddonNameEnabled)) }
         )
     }
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_catalog_type),
+        subtitle = stringResource(R.string.layout_catalog_type_sub),
+        checked = uiState.catalogTypeSuffixEnabled,
+        onToggle = { onEvent(LayoutSettingsEvent.SetCatalogTypeSuffixEnabled(!uiState.catalogTypeSuffixEnabled)) }
+    )
 }
 
 @Composable
@@ -257,8 +268,6 @@ internal fun LayoutSidebarSection(
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
     }
-    // Where Discover goes, and whether the Calendar is in the menu, are set in
-    // Settings → Menu & Features (with the rest of the menu).
 }
 
 @Composable

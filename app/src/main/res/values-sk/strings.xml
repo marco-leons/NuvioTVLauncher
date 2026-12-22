@@ -331,8 +331,6 @@
     <string name="appearance_font_dialog_title">Vyberte písmo</string>
 
     
-    <string name="appearance_title">Vzhľad</string>
-    <string name="appearance_subtitle">Vyberte farebnú tému, písmo a jazyk</string>
     <string name="appearance_color_theme">Farebná téma</string>
     <string name="appearance_color_theme_subtitle">Vyberte akcentovú farbu používanú v celej aplikácii</string>
     <string name="theme_color_crimson">Karmínová</string>
@@ -346,8 +344,6 @@
     <string name="appearance_amoled_mode_subtitle">Použiť čistú čiernu pre pozadie aplikácie</string>
     <string name="appearance_amoled_surfaces_mode">Čisto čierne povrchy</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Tiež nastaviť karty, panely a kontajnery na čistú čiernu</string>
-    <string name="appearance_font_and_language">Písmo a jazyk</string>
-    <string name="appearance_font_and_language_subtitle">Vyberte písmo a miestne nastavenie používané v celej aplikácii</string>
     <string name="cd_selected">Vybrané</string>
 
     
@@ -385,13 +381,9 @@
     <string name="licenses_attributions_libmpv_body">Používaný ako Android engine prehrávania. Wrapper libmpv-android je licencovaný pod MIT licenciou; mpv/libmpv a pribalené natívne komponenty si zachovávajú svoje upstream licenčné podmienky.</string>
 
     
-    <string name="settings_experience">Skúsenosť</string>
     <string name="settings_profiles">Profily</string>
-    <string name="settings_layout">Rozloženie</string>
-    <string name="settings_integration">Integrácie</string>
     <string name="settings_playback">Prehrávanie</string>
     <string name="settings_advanced">Pokročilé</string>
-    <string name="settings_advanced_subtitle">Výkon, navigácia, cache a diagnostika</string>
     <string name="experience_mode_essential">Základná</string>
     <string name="experience_mode_advanced">Pokročilá</string>
     <string name="experience_mode_choose_title">Vyberte svoju skúsenosť s Nuvio</string>
@@ -450,7 +442,6 @@
     <string name="experience_mode_switch_to_essential">Prepnúť na Základnú</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skryť pokročilé nastavenia bez zmeny uložených hodnôt.</string>
     <string name="experience_mode_switch_to_advanced">Prepnúť na Pokročilú</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Prepnite na Pokročilú pre úplné nastavenia.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Zobraziť úplné rozloženie, pluginy, integrácie, katalóg, kolekcie a nastavenia ladenia.</string>
     <string name="experience_mode_confirm_essential_title">Prepnúť na Základnú?</string>
     <string name="experience_mode_confirm_advanced_title">Prepnúť na Pokročilú?</string>
@@ -469,9 +460,7 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Výkon a navigácia</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Rýchla horizontálna navigácia</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zvýšiť rýchlosť opakovania D-padu v radoch pri zachovaní obmedzovania opakovania.</string>
     <string name="advanced_nuvio_focus_scroll">Nuvio rolovanie zamerania</string>
@@ -489,16 +478,10 @@
     <string name="account_stat_library">knižnica</string>
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">videné</string>
-    <string name="settings_integrations_section">Integrácie</string>
-    <string name="settings_integrations_section_subtitle">Spravujte dostupné integrácie</string>
     <string name="settings_tmdb_subtitle">Ovládanie obohatenia metadát</string>
     <string name="settings_mdblist_subtitle">Externí poskytovatelia hodnotení</string>
-    <string name="settings_animeskip_subtitle">Časové značky preskočenia intra/outra anime</string>
-    <string name="settings_debrid_subtitle">Experimentálne cloudové zdroje účtov</string>
 
     
-    <string name="playback_title">Nastavenia prehrávania</string>
-    <string name="playback_subtitle">Konfigurácia videa a titulkov</string>
     <string name="cd_decrease">Znížiť</string>
     <string name="cd_increase">Zvýšiť</string>
     <string name="action_cancel">Zrušiť</string>
@@ -559,7 +542,6 @@
     <string name="playback_auto_switch_internal_player_on_error">Automaticky prepnúť engine pri chybe spustenia</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Ak spustenie streamu zlyhá, automaticky prepnúť medzi ExoPlayer a libmpv.</string>
     <string name="playback_section_subtitles">Titulky</string>
-    <string name="playback_section_subtitles_desc">Jazyk, štýl a režim renderovania.</string>
     <string name="playback_afr_off">Vypnuté</string>
     <string name="playback_afr_off_sub">Nemeniť obnovovaciu frekvenciu displeja.</string>
     <string name="playback_afr_on_start">Pri spustení</string>
@@ -597,7 +579,6 @@
     <string name="audio_skip_silence_sub">Preskočiť tiché časti audia počas prehrávania</string>
     <string name="audio_remember_delay_per_device">Zapamätať oneskorenie audia pre zariadenie</string>
     <string name="audio_remember_delay_per_device_sub">Uložiť a obnoviť oneskorenie audia v prehrávači pre aktuálnu výstupnú audio trasu</string>
-    <string name="audio_advanced_section">Pokročilé audio</string>
     <string name="audio_advanced_warning">Tieto nastavenia môžu na niektorých zariadeniach spôsobiť problémy. Meňte ich len vtedy, ak viete, čo robíte.</string>
     <string name="audio_number_of_channels">Počet kanálov</string>
     <string name="audio_number_of_channels_desc">Nastavuje rozloženie reproduktorov používané pre FFmpeg downmix.</string>
@@ -643,7 +624,6 @@
     <string name="sub_outline">Obrys</string>
     <string name="sub_outline_sub">Pridať obrys okolo textu titulkov pre lepšiu viditeľnosť</string>
     <string name="sub_outline_color">Farba obrysu</string>
-    <string name="sub_advanced_section">Pokročilé renderovanie titulkov</string>
     <string name="sub_libass">Použiť libass pre ASS/SSA titulky</string>
     <string name="sub_libass_sub">Experimentálne: pokročilé ASS/SSA renderovanie (štýly, pozícia, animácie)</string>
 
@@ -700,8 +680,6 @@
     <string name="autoplay_invalid_regex">Neplatný regex vzor</string>
 
         
-    <string name="layout_title">Nastavenia rozloženia</string>
-    <string name="layout_subtitle">Upravte domáce rozloženie, viditeľnosť obsahu a správanie posterov</string>
     <string name="layout_classic">Klasické zobrazenie</string>
     <string name="layout_grid">Mriežkové zobrazenie</string>
     <string name="layout_modern">Moderné zobrazenie</string>
@@ -709,13 +687,10 @@
     <string name="layout_grid_desc">Prehliadajte všetko vo vertikálnej mriežke s hero sekciou</string>
     <string name="layout_modern_desc">Fixný hero s jedným aktívnym riadkom pre rýchlejšie prehliadanie</string>
     <string name="layout_section_home">Domáce rozloženie</string>
-    <string name="layout_section_home_desc">Vyberte štruktúru a zdroj hero obsahu.</string>
     <string name="layout_landscape_posters">Na šírku</string>
     <string name="layout_landscape_posters_sub">Prepínať medzi portrétnymi a landscape kartami v modernom zobrazení.</string>
     <string name="layout_hero_catalogs">Hero katalógy</string>
     <string name="layout_hero_catalogs_sub">Vyberte jeden alebo viac katalógov pre hero obsah.</string>
-    <string name="layout_section_content">Obsah domovskej obrazovky</string>
-    <string name="layout_section_content_desc">Ovládajte, čo sa zobrazuje na domovskej obrazovke a v hľadaní.</string>
     <string name="layout_collapse_sidebar">Skryť bočný panel</string>
     <string name="layout_collapse_sidebar_sub">Skryť bočný panel predvolene; zobraziť pri zameraní.</string>
     <string name="layout_modern_sidebar">Moderný bočný panel</string>
@@ -744,10 +719,7 @@
     <string name="layout_catalog_type_sub">Zobraziť typ (Film/Seriál) vedľa názvu katalógu.</string>
     <string name="layout_hide_unreleased">Skryť nevydaný obsah</string>
     <string name="layout_hide_unreleased_sub">Skryť filmy a seriály, ktoré ešte neboli vydané.</string>
-    <string name="layout_section_detail">Detailná stránka</string>
-    <string name="layout_section_detail_desc">Nastavenia pre detailnú a epizódovú obrazovku.</string>
     <string name="layout_section_continue_watching">Pokračovať v sledovaní</string>
-    <string name="layout_section_continue_watching_desc">Nastavenia pre sekciu Pokračovať v sledovaní.</string>
     <string name="layout_use_episode_thumbnails_cw">Použiť miniatúry epizód v Pokračovať v sledovaní</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Použiť miniatúry epizód ako predvolený obrázok. Keď je zakázané, použije sa pozadie.</string>
     <string name="layout_blur_unwatched">Rozmazať nevidené epizódy</string>
@@ -818,7 +790,6 @@
     <string name="mdblist_not_set">Nenastavené</string>
     <string name="mdblist_invalid_api_key">Neplatný MDBList API kľúč</string>
 
-      <string name="debrid_title">Pripojené služby</string>
     <string name="debrid_subtitle">Pripojte účty pre odkazy a prístup do knižnice</string>
     <string name="debrid_experimental_notice">Tieto integrácie sú experimentálne a môžu byť neskôr zachované, zmenené alebo odstránené.</string>
     <string name="debrid_cloud_library">Cloudová knižnica</string>
@@ -1125,8 +1096,6 @@
     <string name="addon_pending_collections_replace">%1$d kolekcií nahradí aktuálne kolekcie</string>
 
     
-    <string name="catalog_order_title">Zmeniť poradie katalógov</string>
-    <string name="catalog_order_subtitle">Ovláda poradie katalógov na domovskej obrazovke (Klasické + Moderné + Mriežka).</string>
     <string name="catalog_order_follow_addons">Sledovať poradie doplnkov</string>
     <string name="catalog_order_follow_addons_desc">Katalógy sledujú poradie manifestu doplnkov. Kolekcie je stále možné presúvať medzi doplnkami.</string>
     <string name="catalog_order_empty">Zatiaľ nie sú dostupné žiadne katalógy.</string>
@@ -2229,8 +2198,6 @@
 <string name="licenses_attributions_premiumize_body">Nuvio sa pripája k Premiumize na overenie účtu, prístup do cloudovej knižnice, kontrolu vyrovnávacej pamäte a funkcie cloudového prehrávania. Nuvio nie je spojený s Premiumize a nie je ním podporovaný.</string>
 <string name="licenses_attributions_torbox_title">TorBox</string>
 <string name="licenses_attributions_torbox_body">Nuvio sa pripája k TorBox na overenie účtu, prístup do cloudovej knižnice, kontrolu vyrovnávacej pamäte a funkcie cloudového prehrávania. Nuvio nie je spojený s TorBox a nie je ním podporovaný.</string>
-<string name="settings_content_discovery">Obsah a objavovanie</string>
-<string name="settings_content_discovery_subtitle">Doplnky, pluginy, katalógy a zdroje objavovania</string>
 <string name="settings_content_discovery_plugins_subtitle">Spravovať repozitáre a poskytovateľov streamov</string>
 <string name="external_auto_next_loading">Načítavanie ďalšej epizódy…</string>
 <string name="advanced_sentry_reports">Hlásenia o pádoch (Sentry)</string>
@@ -2256,7 +2223,6 @@
 <string name="playback_external_forward_subtitles_sub">Načítaj titulky v tvojom preferovanom jazyku z doplnkov a posielaj ich do externého prehrávača.</string>
 <string name="playback_external_send_skip_segments">Posielaj časové značky úvodu a záveru</string>
 <string name="playback_external_send_skip_segments_sub">Posielaj vyriešené časové značky preskakovania úvodu/záveru do externého prehrávača na automatické preskakovanie. Funguje iba v prehrávačoch, ktoré to podporujú; ostatné prehrávače to ignorujú.</string>
-<string name="video_section">Video</string>
 <string name="audio_force_optical_passthrough">Vynútiť transkódovanie do AC-3 (optika/SPDIF)</string>
 <string name="audio_force_optical_passthrough_sub">Transkóduje viackanálové formáty (TrueHD, DTS, AAC atď.) do Dolby Digital 5.1 v reálnom čase pre optické/SPDIF pripojenia.</string>
 <string name="dv7_handling_title">Spracovanie Dolby Vision</string>
@@ -2291,8 +2257,6 @@
 <string name="dv7_libdovi_mode_3_sub">Konvertovať streamy Profile 5 (DV5) na Profile 8.1. Rovnaká konverzia, akú používa prepínač Konvertovať DV5 na DV8.1.</string>
 <string name="dv7_libdovi_mode_4_title">Režim 4 — 8.4 (statický)</string>
 <string name="dv7_libdovi_mode_4_sub">Konvertovať na statický profil 8.4.</string>
-<string name="layout_section_streams">Streamy</string>
-<string name="layout_section_streams_desc">Nastavenia zobrazenia pre výsledky streamov a panely zdrojov prehrávača.</string>
 <string name="layout_cw_sort_split_upcoming">Oddelený riadok Neodvysielané</string>
 <string name="layout_cw_sort_split_upcoming_desc">Presunie neodvysielané epizódy do samostatného riadka Neodvysielané</string>
 <string name="upcoming_section_title">Neodvysielané</string>
@@ -2864,8 +2828,6 @@
     <string name="player_post_play_trailer">Trailer</string>
     <string name="auth_qr_manual_instruction">Alebo prejdite na %1$s a zadajte</string>
 
-    <string name="appearance_launcher_artwork">Obrázok spúšťača</string>
-    <string name="appearance_launcher_artwork_subtitle">Vyberte, ako sa Nuvio zobrazí na domovskej obrazovke TV</string>
     <string name="appearance_app_icon_and_banner">Ikona aplikácie a banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Zmeniť ikonu aplikácie a banner</string>
     <string name="appearance_app_icon_picker_title">Vybrať ikonu aplikácie a banner</string>
@@ -3016,10 +2978,8 @@
     <string name="diag_value_disk_cache_not_used">Vypnuté - nepoužíva sa pre tento stream</string>
     <string name="diag_value_disk_cache_usage">%1$s prečítané, %2$s uvoľnené</string>
 
-    <string name="advanced_section_startup">Spustenie a ukončenie</string>
     <string name="advanced_section_network_tests">Testy siete</string>
     <string name="playback_section_player_title">Prehrávač</string>
-    <string name="playback_section_player_title_desc">Predvolený prehrávač, interné jadro a záložná možnosť pri chybe.</string>
     <string name="playback_section_stream_selection">Výber streamu</string>
     <string name="playback_section_stream_selection_desc">Spôsob výberu streamu po stlačení tlačidla prehrávania.</string>
     <string name="playback_section_up_next">Nasleduje</string>
@@ -3028,8 +2988,6 @@
     <string name="playback_section_skip_desc">Preskakovanie úvodov, zhrnutí a záverečných titulkov.</string>
     <string name="playback_section_interface">Rozhranie prehrávača</string>
     <string name="playback_section_interface_desc">Informačné vrstvy, hodiny a podrobnosti zobrazené počas prehrávania.</string>
-    <string name="playback_section_audio_only_desc">Jazyky, dekódovanie a zvukový výstup.</string>
-    <string name="playback_section_video_desc">Prispôsobenie snímkovej frekvencie, Dolby Vision a HDR.</string>
     <string name="playback_default_player">Predvolený prehrávač</string>
     <string name="playback_external_player_label">Externý prehrávač</string>
     <string name="playback_afr_mode">Prispôsobenie snímkovej frekvencie</string>
@@ -3043,8 +3001,6 @@
     <string name="playback_true_black_letterbox_sub">Ponechá pruhy okolo obrazu nevykreslené, aby zostala čierna v HDR skutočne čierna. Ponechajte vypnuté, ak sa na pruhoch zobrazuje svetlý pruh.</string>
     <string name="autoplay_preload_next_episode">Prednačítať zdroje ďalšej epizódy</string>
     <string name="autoplay_preload_next_episode_sub">Spustiť vyhľadávanie zdrojov na pozadí predtým, ako sa zobrazí tlačidlo ďalšej epizódy.</string>
-    <string name="layout_section_sidebar">Bočný panel a navigácia</string>
-    <string name="layout_section_sidebar_desc">Štýl bočného panela a umiestnenie záložky Objaviť.</string>
     <string name="layout_section_card_depth_desc">Svetlo okrajov a odlesk na kartách obrázkov.</string>
     <string name="layout_section_custom_poster_desc">Použiť plagáty z externej služby.</string>
     <string name="layout_trailer_play_in_background">Prehrať na pozadí</string>
@@ -3261,8 +3217,6 @@
     <string name="web_subtitle_font_added">Pridané do vášho televízora</string>
     <string name="web_subtitle_font_error">Nepodarilo sa importovať toto písmo. Vyberte platný súbor .ttf alebo .otf menší ako 10 MB.</string>
     <string name="web_subtitle_font_connection_error">Chyba pripojenia</string>
-    <string name="settings_home_screen_rows">Riadky domovskej obrazovky</string>
-    <string name="settings_home_screen_rows_subtitle">Vyberte poradie riadkov na domovskej obrazovke</string>
 
     <string name="about_update_optimize_install_title">Optimalizovať aktualizácie počas inštalácie</string>
     <string name="about_update_optimize_install_subtitle">Rýchlejšie prvé spustenie po aktualizácii, ale aplikácia sa počas inštalácie na približne minútu zatvorí. Vypnite, ak chcete radšej použiť inštalačnú obrazovku systému Android</string>
@@ -3393,8 +3347,6 @@
 
     <string name="cd_in_library">V knižnici</string>
     <string name="settings_content_discovery_addons_list_subtitle">Inštalovať, odstraňovať a zoraďovať doplnky</string>
-    <string name="settings_content_discovery_section_sources">Zdroje</string>
-    <string name="settings_content_discovery_section_home">Domov</string>
     <string name="layout_show_library_badge">Zobrazovať odznak „V knižnici“</string>
     <string name="layout_show_library_badge_sub">Označiť plagáty titulov vo vašej knižnici odznakom záložky.</string>
     <string name="player_play_without_audio">Napriek tomu prehrať bez zvuku</string>

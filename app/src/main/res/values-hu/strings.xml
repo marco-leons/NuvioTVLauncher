@@ -330,8 +330,6 @@
     <string name="appearance_font_subtitle">Válaszd ki a kívánt betűtípust</string>
     <string name="appearance_font_dialog_title">Betűtípus kiválasztása</string>
 
-    <string name="appearance_title">Megjelenés</string>
-    <string name="appearance_subtitle">Válaszd ki a színtémát, a betűtípust és a nyelvet</string>
     <string name="appearance_color_theme">Színtéma</string>
     <string name="appearance_color_theme_subtitle">Válaszd ki az alkalmazásban használt kiemelő színt</string>
     <string name="theme_color_gold">Arany</string>
@@ -375,8 +373,6 @@
     <string name="appearance_startup_splash_subtitle">Logó és töltésjelző megjelenítése a profil kiválasztása után</string>
     <string name="appearance_settings_style">Beállítások stílusa</string>
     <string name="appearance_settings_style_subtitle">Válaszd ki, hogyan jelenjenek meg a beállítási képernyők</string>
-    <string name="appearance_launcher_artwork">Megjelenés a TV kezdőképernyőjén</string>
-    <string name="appearance_launcher_artwork_subtitle">Válaszd ki, hogyan jelenjen meg a Nuvio a TV kezdőképernyőjén</string>
     <string name="ambient_mode_title">Ambient mód</string>
     <string name="ambient_mode_subtitle">Borítóképek megjelenítése a katalógusaidból, amíg a TV tétlen</string>
     <string name="ambient_mode_enabled_subtitle">Háttérképek töltik ki a képernyőt, ha egy ideig nem használod a távirányítót</string>
@@ -410,8 +406,6 @@
     <string name="settings_style_zen_desc">Egyszerű, lapos elrendezés</string>
     <string name="settings_style_horizon">Felső sáv</string>
     <string name="settings_style_horizon_desc">Navigációs fülek felül</string>
-    <string name="appearance_font_and_language">Betűtípus és nyelv</string>
-    <string name="appearance_font_and_language_subtitle">Válaszd ki az alkalmazásban használt betűtípust és nyelvet</string>
     <string name="cd_selected">Kiválasztva</string>
 
     <string name="about_title">Névjegy</string>
@@ -473,16 +467,9 @@
     <string name="licenses_attributions_libmpv_body">Android lejátszó motorként használva. A libmpv-android burkoló MIT licenc alatt áll; az mpv/libmpv és a mellékelt natív összetevők megtartják saját upstream licencfeltételeiket.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Felhasználói élmény</string>
     <string name="settings_profiles">Profilok</string>
-    <string name="settings_layout">Elrendezés</string>
-    <string name="settings_content_discovery">Tartalom és felfedezés</string>
-    <string name="settings_content_discovery_subtitle">Kiegészítők, bővítmények, katalógusok és felfedezési források</string>
     <string name="settings_content_discovery_addons_list_subtitle">Kiegészítők telepítése, eltávolítása és sorrendjük beállítása</string>
-    <string name="settings_content_discovery_section_sources">Források</string>
-    <string name="settings_content_discovery_section_home">Kezdőlap</string>
     <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
-    <string name="settings_integration">Integrációk</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
     <string name="settings_tracking_description">Követési szolgáltatások csatlakoztatása, valamint a Könyvtár és a Nézés folytatása forrásának kiválasztása</string>
@@ -533,7 +520,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Haladó</string>
-    <string name="settings_advanced_subtitle">Teljesítmény, navigáció, gyorsítótár és diagnosztika</string>
     <string name="experience_mode_essential">Alapvető</string>
     <string name="experience_mode_advanced">Haladó</string>
     <string name="experience_mode_choose_title">Válaszd ki a Nuvio élményt</string>
@@ -593,7 +579,6 @@
     <string name="experience_mode_switch_to_essential">Váltás Alapvető módra</string>
     <string name="experience_mode_switch_to_essential_subtitle">Speciális beállítások elrejtése anélkül, hogy a mentett értékek megváltoznának.</string>
     <string name="experience_mode_switch_to_advanced">Váltás Haladó módra</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Válts Haladó módra a teljes beállítási felülethez.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Teljes elrendezés, bővítmény, integráció, katalógus, gyűjtemény és finomhangolási beállítások megjelenítése.</string>
     <string name="experience_mode_confirm_essential_title">Váltasz Alapvető módra?</string>
     <string name="experience_mode_confirm_advanced_title">Váltasz Haladó módra?</string>
@@ -612,7 +597,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Nem elérhető</string>
-    <string name="advanced_section_performance">Teljesítmény és navigáció</string>
     <string name="advanced_section_diagnostics">Diagnosztika</string>
     <string name="advanced_sentry_reports">Sentry-összeomlási jelentések</string>
     <string name="advanced_sentry_reports_subtitle">Összeomlás- és lefagyásjelentések (ANR) küldése, csak biztonságos környezeti adatokkal. Alapértelmezés szerint be van kapcsolva.</string>
@@ -633,8 +617,6 @@
     <string name="sentry_keep_enabled">Maradjon bekapcsolva</string>
     <string name="sentry_turn_off">Kikapcsolás</string>
     <string name="sentry_turn_on">Bekapcsolás</string>
-    <string name="advanced_section_cache">Gyorsítótár</string>
-    <string name="advanced_section_startup">Indítás és kilépés</string>
     <string name="advanced_section_network_tests">Hálózati tesztek</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Gyors vízszintes navigáció</string>
@@ -659,16 +641,10 @@
     <string name="account_stat_library">könyvtár</string>
     <string name="account_stat_progress">folyamatban</string>
     <string name="account_stat_watched">megtekintett</string>
-    <string name="settings_integrations_section">Integrációk</string>
-    <string name="settings_integrations_section_subtitle">Elérhető integrációk kezelése</string>
     <string name="settings_tmdb_subtitle">Metaadat-bővítés beállításai</string>
     <string name="settings_mdblist_subtitle">Külső értékelési szolgáltatók</string>
-    <string name="settings_animeskip_subtitle">Anime intró/outró átugrási időbélyegek</string>
-    <string name="settings_debrid_subtitle">Kísérleti felhőfiók források</string>
     <string name="settings_usenet_subtitle">Szolgáltatók, indexelők, lejátszás és diagnosztika</string>
 
-    <string name="playback_title">Lejátszási beállítások</string>
-    <string name="playback_subtitle">Videólejátszás és feliratok konfigurálása</string>
     <string name="cd_decrease">Csökkentés</string>
     <string name="cd_increase">Növelés</string>
     <string name="action_cancel">Mégse</string>
@@ -725,7 +701,6 @@
     <string name="contributors_hide_kofi_qr">Ko-fi QR-kód elrejtése</string>
     <string name="contributors_profile_unavailable">A GitHub profil linkje nem érhető el.</string>
     <string name="playback_section_player_title">Lejátszó</string>
-    <string name="playback_section_player_title_desc">Alapértelmezett lejátszó, belső lejátszómotor és váltás hiba esetén.</string>
     <string name="playback_section_stream_selection">Stream-választás</string>
     <string name="playback_section_stream_selection_desc">Melyik stream induljon el, amikor megnyomod a Lejátszás gombot.</string>
     <string name="playback_section_up_next">Következő</string>
@@ -734,8 +709,6 @@
     <string name="playback_section_skip_desc">Intrók, összefoglalók és stáblisták átugrása.</string>
     <string name="playback_section_interface">Lejátszó felülete</string>
     <string name="playback_section_interface_desc">Lejátszás közben látható képernyőrétegek, óra és tartalomadatok.</string>
-    <string name="playback_section_audio_only_desc">Nyelvek, dekódolás és hangkimenet.</string>
-    <string name="playback_section_video_desc">Képfrissítés illesztése, Dolby Vision és HDR.</string>
     <string name="playback_default_player">Alapértelmezett lejátszó</string>
     <string name="playback_external_player_label">Külső lejátszó</string>
     <string name="playback_afr_mode">Képfrissítés illesztése</string>
@@ -794,7 +767,6 @@
     <string name="playback_external_send_skip_segments">Intró- és outró-időbélyegek küldése</string>
     <string name="playback_external_send_skip_segments_sub">Átadja az intrók és stáblisták átugrásához szükséges időbélyegeket a külső lejátszónak. Csak az ezt támogató lejátszókban működik; a többi figyelmen kívül hagyja.</string>
     <string name="playback_section_subtitles">Feliratok</string>
-    <string name="playback_section_subtitles_desc">Nyelv, stílus és megjelenítési mód.</string>
     <string name="playback_afr_off">Ki</string>
     <string name="playback_afr_off_sub">Ne változtassa meg a kijelző képfrissítési gyakoriságát.</string>
     <string name="playback_afr_on_start">Indításkor</string>
@@ -818,7 +790,6 @@
     <string name="playback_engine_exoplayer_desc">Legjobb kompatibilitás a jelenlegi Nuvio funkciókkal.</string>
     <string name="playback_engine_mvplayer_desc">Libmpv-t használ a Nuvio OSD vezérlőivel. Kísérleti funkció.</string>
 
-    <string name="video_section">Videó</string>
     <string name="playback_true_black_letterbox">Valódi fekete sávok</string>
     <string name="playback_true_black_letterbox_sub">A kép körüli sávok HDR-ben is feketék maradnak. Kapcsold ki, ha világos csík jelenik meg rajtuk.</string>
     <string name="playback_exo_chapters_title">Fejezetek megjelenítése</string>
@@ -850,7 +821,6 @@
     <string name="audio_night_mode_strong_desc">Legfeljebb +15 dB, késő esti nézéshez alacsony hangerőn</string>
     <string name="audio_remember_delay_per_device">Hangkésleltetés megjegyzése eszközönként</string>
     <string name="audio_remember_delay_per_device_sub">Menti és visszaállítja a lejátszón belüli hangkésleltetést az aktuális hangkimenethez</string>
-    <string name="audio_advanced_section">Speciális hangbeállítások</string>
     <string name="audio_advanced_warning">Ezek a beállítások problémákat okozhatnak bizonyos eszközökön. Csak akkor módosítsd, ha tudod, mit csinálsz.</string>
     <string name="audio_number_of_channels">Csatornák száma</string>
     <string name="audio_number_of_channels_desc">Beállítja az FFmpeg lekeveréshez használt hangszóró elrendezést.</string>
@@ -967,7 +937,6 @@
     <string name="sub_shadow_opacity">Árnyék átlátszatlansága</string>
     <string name="sub_shadow_size">Árnyék mérete</string>
     <string name="sub_reset_appearance">Megjelenés visszaállítása</string>
-    <string name="sub_advanced_section">Speciális felirat-megjelenítés</string>
     <string name="sub_libass">A libass használata ASS/SSA feliratokhoz</string>
     <string name="sub_libass_sub">Fejlett ASS/SSA megjelenítés (stílusok, pozicionálás, animációk)</string>
     <string name="sub_libass_render_scale">Feliratok renderelési felbontása</string>
@@ -1039,8 +1008,6 @@
     <string name="autoplay_regex_presets">Előbeállítások</string>
     <string name="autoplay_invalid_regex">Érvénytelen regex-minta</string>
 
-    <string name="layout_title">Elrendezés beállításai</string>
-    <string name="layout_subtitle">Kezdőlap elrendezésének, a tartalom láthatóságának és a poszterek viselkedésének beállítása</string>
     <string name="layout_classic">Klasszikus nézet</string>
     <string name="layout_grid">Rácsnézet</string>
     <string name="layout_modern">Modern nézet</string>
@@ -1048,15 +1015,10 @@
     <string name="layout_grid_desc">Minden tartalom függőleges rácsban, kiemelt (hero) szekcióval</string>
     <string name="layout_modern_desc">Rögzített kiemelt rész egyetlen aktív sorral a gyorsabb böngészésért</string>
     <string name="layout_section_home">Kezdőlap elrendezése</string>
-    <string name="layout_section_home_desc">Válaszd ki a felépítést és a kiemelt tartalom forrását.</string>
     <string name="layout_landscape_posters">Fekvő poszterek</string>
     <string name="layout_landscape_posters_sub">Fekvő kártyák használata mindenütt.</string>
     <string name="layout_hero_catalogs">Kiemelt katalógusok</string>
     <string name="layout_hero_catalogs_sub">Válassz egy vagy több katalógust a kiemelt tartalomhoz.</string>
-    <string name="layout_section_content">Kezdőlap tartalma</string>
-    <string name="layout_section_content_desc">A kezdőlapon és a keresőben megjelenő tartalmak vezérlése.</string>
-    <string name="layout_section_sidebar">Oldalsáv és navigáció</string>
-    <string name="layout_section_sidebar_desc">Az oldalsáv stílusa és a Felfedezés helye.</string>
     <string name="layout_section_card_depth_desc">Szegélyfény és csillogás a tartalomképeken.</string>
     <string name="layout_section_custom_poster_desc">Külső szolgáltatástól származó poszterek használata.</string>
     <string name="layout_collapse_sidebar">Oldalsáv összecsukása</string>
@@ -1092,8 +1054,6 @@
     <string name="layout_catalog_type_sub">Típusjelölés megjelenítése a katalógus neve mellett (Film/Sorozat).</string>
     <string name="layout_hide_unreleased">Még meg nem jelent tartalmak elrejtése</string>
     <string name="layout_hide_unreleased_sub">A még meg nem jelent filmek és sorozatok elrejtése.</string>
-    <string name="layout_section_detail">Adatlap</string>
-    <string name="layout_section_detail_desc">Az adatlap és az epizódok képernyőjének beállításai</string>
     <string name="layout_overall_ratings">Általános értékelések</string>
     <string name="layout_overall_ratings_sub_on">A normál és a TMDB-értékelések láthatók.</string>
     <string name="layout_overall_ratings_sub_off">A normál és a TMDB-értékelések rejtve vannak. Az adatlapon az MDBList szolgáltatóbeállításai élveznek elsőbbséget.</string>
@@ -1102,10 +1062,7 @@
     <string name="layout_ratings_show">Megjelenítés</string>
     <string name="layout_ratings_hide">Elrejtés</string>
     <string name="layout_ratings_hide_unwatched">Nem látottak elrejtése</string>
-    <string name="layout_section_streams">Streamek</string>
-    <string name="layout_section_streams_desc">A stream találatok és a lejátszó forráspanelek megjelenítési beállításai.</string>
     <string name="layout_section_continue_watching">Nézés folytatása</string>
-    <string name="layout_section_continue_watching_desc">A Nézés folytatása sor beállításai</string>
     <string name="layout_cw_enabled">Nézés folytatása sor megjelenítése</string>
     <string name="layout_cw_enabled_sub">A Nézés folytatása sor megjelenítése a kezdőlapon.</string>
     <string name="layout_use_episode_thumbnails_cw">Epizód miniatűrök használata a folytatásnál</string>
@@ -1325,7 +1282,6 @@
     <string name="tracking_mdblist_features_title">MDBList-funkciók</string>
     <string name="tracking_mdblist_features_subtitle">MDBList-specifikus beállítások</string>
 
-    <string name="debrid_title">Csatlakoztatott szolgáltatások</string>
     <string name="debrid_subtitle">Fiókok csatlakoztatása linkekhez és könyvtár-hozzáféréshez</string>
     <string name="debrid_experimental_notice">Ezek az integrációk kísérleti jellegűek; a későbbiekben megmaradhatnak, módosulhatnak vagy megszűnhetnek.</string>
     <string name="debrid_cloud_library">Felhőkönyvtár</string>
@@ -1729,8 +1685,6 @@
     <string name="addon_confirm_total_catalogs">Összes katalógus: %1$d</string>
     <string name="addon_catalogs_types">Katalógusok: %1$d – Típusok: %2$s</string>
 
-    <string name="catalog_order_title">A kezdőlap katalógusainak sorrendje</string>
-    <string name="catalog_order_subtitle">A kezdőlap katalógusainak sorrendjét módosítja (Klasszikus + Modern + Rács).</string>
     <string name="catalog_order_follow_addons">Kiegészítők sorrendjének követése</string>
     <string name="catalog_order_follow_addons_desc">A katalógusok a kiegészítők manifest sorrendjét követik. A gyűjtemények továbbra is mozgathatók a kiegészítők között.</string>
     <string name="catalog_order_empty">Még nincsenek elérhető katalógusok.</string>
@@ -3374,6 +3328,4 @@
         <item quantity="other">%d klip</item>
     </plurals>
 
-    <string name="settings_home_screen_rows">Kezdőképernyő sorai</string>
-    <string name="settings_home_screen_rows_subtitle">Válaszd ki a sorok sorrendjét a kezdőképernyőn</string>
 </resources>

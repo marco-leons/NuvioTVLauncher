@@ -9,16 +9,11 @@ import android.view.KeyEvent
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -53,63 +48,26 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 
+/** Skip times for anime from Anime-Skip, next to Skip Intro in Skipping & Up Next. */
 @Composable
-fun AnimeSkipSettingsContent(
-    viewModel: AnimeSkipSettingsViewModel = hiltViewModel(),
-    initialFocusRequester: FocusRequester? = null
-) {
+internal fun AnimeSkipSettingsRows(viewModel: AnimeSkipSettingsViewModel = hiltViewModel()) {
     val clientId by viewModel.clientId.collectAsStateWithLifecycle()
     val enabled by viewModel.enabled.collectAsStateWithLifecycle()
     var showDialog by remember { mutableStateOf(false) }
 
-    Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        SettingsDetailHeader(
-            title = stringResource(R.string.animeskip_title),
-            subtitle = stringResource(R.string.animeskip_subtitle)
-        )
-
-        SettingsGroupCard(
-            modifier = Modifier.fillMaxWidth().weight(1f)
-        ) {
-            val animeSkipListState = rememberLazyListState()
-            Box(modifier = Modifier.fillMaxSize()) {
-            LazyColumn(
-                state = animeSkipListState,
-                modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(10.dp)
-            ) {
-                item(key = "animeskip_enabled") {
-                    SettingsToggleRow(
-                        title = stringResource(R.string.animeskip_enable_title),
-                        subtitle = stringResource(R.string.animeskip_enable_subtitle),
-                        checked = enabled,
-                        onToggle = { viewModel.setEnabled(!enabled) },
-                        modifier = Modifier
-                            .padding(top = NuvioTheme.spacing.xxs)
-                            .then(
-                                if (initialFocusRequester != null) {
-                            Modifier.focusRequester(initialFocusRequester)
-                        } else {
-                            Modifier
-                        })
-                    )
-                }
-                item(key = "animeskip_client_id") {
-                    SettingsActionRow(
-                        title = stringResource(R.string.animeskip_client_id_title),
-                        subtitle = stringResource(R.string.animeskip_client_id_subtitle),
-                        value = maskClientId(clientId, stringResource(R.string.mdblist_not_set)),
-                        onClick = { showDialog = true },
-                        enabled = enabled,
-                        modifier = Modifier
-                    )
-                }
-            }
-            SettingsVerticalScrollIndicators(state = animeSkipListState)
-            }
-        }
-    }
+    SettingsToggleRow(
+        title = stringResource(R.string.animeskip_enable_title),
+        subtitle = stringResource(R.string.animeskip_enable_subtitle),
+        checked = enabled,
+        onToggle = { viewModel.setEnabled(!enabled) }
+    )
+    SettingsActionRow(
+        title = stringResource(R.string.animeskip_client_id_title),
+        subtitle = stringResource(R.string.animeskip_client_id_subtitle),
+        value = maskClientId(clientId, stringResource(R.string.mdblist_not_set)),
+        onClick = { showDialog = true },
+        enabled = enabled
+    )
 
     if (showDialog) {
         AnimeSkipClientIdDialog(

@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_live_tv">"TV en direct"</string>
-    <string name="iptv_settings_playlists_tv_guide_and_channel_options">"Playlists, guide TV et options des chaînes"</string>
-    <string name="iptv_settings_your_playlists_guides_channels_groups_and_parental_controls">"Vos playlists, guides, chaînes, groupes et contrôle parental"</string>
-    <string name="iptv_settings_setup">"Configuration"</string>
-    <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"L’apparence et le comportement du guide pendant la navigation"</string>
     <string name="iptv_settings_guide">"Guide"</string>
-    <string name="iptv_settings_playback">"Lecture"</string>
     <string name="iptv_settings_on_demand">"À la demande"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"Films et séries de votre fournisseur"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Comment la TV en direct apparaît dans le reste de Nuvio"</string>
-    <string name="iptv_settings_integration">"Intégration"</string>
     <string name="iptv_settings_always">"Toujours"</string>
     <string name="iptv_settings_with_player_controls">"Avec les commandes du lecteur"</string>
     <string name="iptv_settings_never">"Jamais"</string>
@@ -362,16 +355,12 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"Effacer les affiches et infos des programmes ?"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"La TV en direct oublie toutes les affiches et descriptions trouvées. Elles sont recherchées à nouveau dans vos addons pendant la navigation."</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"Affiches et infos des programmes effacées"</string>
-    <string name="iptv_settings_home_screen_nuvio">"Écran d’accueil et Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"La rangée TV en direct sur l’accueil de Nuvio, et le menu"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"Rangées sur l’écran d’accueil du téléviseur"</string>
     <string name="iptv_settings_card_shape">"Forme des cartes"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"Adaptez à la rangée de votre launcher : Large pour Google TV et la plupart des launchers, Haute pour les rangées d’affiches, Carrée pour les rangées carrées. Chaque carte montre la chaîne, le programme et jusqu’à quand."</string>
     <string name="iptv_settings_tall">"Haute"</string>
     <string name="iptv_settings_square">"Carrée"</string>
     <string name="iptv_settings_wide">"Large"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Rangée sur l’accueil de Nuvio"</string>
-    <string name="iptv_settings_live_tv_row_on_the_home_screen">"Rangée TV en direct sur l’accueil"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"Pour ce profil. Rangée au-dessus de votre première rangée : appuyez sur Haut pour l’afficher."</string>
     <string name="iptv_settings_channels_in_the_row">"Chaînes de la rangée"</string>
     <string name="iptv_settings_which_channels_appear_favorites_recently_watched_or_one">"Les chaînes affichées : Favoris, Regardées récemment ou un de vos groupes"</string>
@@ -693,7 +682,6 @@
     <string name="iptv_settings_delete_recordings_after_on">"Les enregistrements terminés plus anciens sont supprimés automatiquement"</string>
     <string name="iptv_settings_delete_recordings_after_note">"Les enregistrements déjà plus anciens sont supprimés tout de suite. Ceux marqués Garder pour toujours (dans le menu d\'un enregistrement), en partie regardés ou en cours ne sont jamais supprimés."</string>
     <string name="iptv_settings_recording_keep_days_n">"%1$d jours"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"Image, son et pause"</string>
     <string name="iptv_settings_recordings_tab_subtitle">"Où les enregistrements sont stockés, le dossier réseau et leur durée de conservation"</string>
     <string name="iptv_settings_skip_commercials">Afficher le bouton Passer les pubs (BETA)</string>
     <string name="iptv_settings_skip_commercials_summary">Affiche un bouton pour passer les coupures pub repérées dans les enregistrements terminés.</string>
@@ -759,7 +747,6 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">N\'importe quel groupe de n\'importe quelle playlist, les vôtres aussi</string>
     <string name="iptv_gear_info_bar_stays_for">La barre d\'infos reste pendant</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Après un changement de chaîne ou une pression sur OK</string>
-    <string name="iptv_side_menu_menu_features">\"Menu et fonctionnalités\"</string>
     <string name="iptv_side_menu_when_the_app_starts">\"Au démarrage de l\'appli\"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">\"L\'appli s\'ouvre directement sur cette page ; Retour ouvre le menu comme d\'habitude. Prend effet au prochain démarrage de l\'appli.\"</string>
     <string name="iptv_side_menu_pages">\"Pages\"</string>

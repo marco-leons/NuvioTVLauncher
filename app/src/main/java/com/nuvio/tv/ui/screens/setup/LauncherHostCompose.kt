@@ -45,7 +45,7 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
         LauncherSetup.checkOverrideLost(activity)
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
     }
-    // Settings → Launcher → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
+    // Settings → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
     // Only requests made after this point: an activity restart must not replay an old one.
     val handledRequests = remember { LauncherSetupWizardPrefs.openRequests.value }
     val openRequest by LauncherSetupWizardPrefs.openRequests.collectAsState()

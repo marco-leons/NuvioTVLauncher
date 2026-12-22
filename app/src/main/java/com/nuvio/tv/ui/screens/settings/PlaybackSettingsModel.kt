@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.material.icons.filled.Animation
+import androidx.compose.material.icons.filled.Speaker
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
@@ -21,29 +25,53 @@ import com.nuvio.tv.data.local.PlayerSettings
 
 internal typealias PlaybackSettingsUpdate = (suspend PlaybackSettingsViewModel.() -> Unit) -> Unit
 
+/** The settings pages made of [PlaybackSection]s. A page with one section shows it as is; more of them fold. */
+internal enum class PlaybackPage(
+    val category: SettingsCategory,
+    @param:StringRes val title: Int,
+    @param:StringRes val description: Int
+) {
+    PLAYER(SettingsCategory.PLAYBACK, R.string.playback_section_player_title, R.string.settings_player_subtitle),
+    STREAM_SELECTION(SettingsCategory.STREAM_SELECTION, R.string.playback_section_stream_selection, R.string.playback_section_stream_selection_desc),
+    AUDIO(SettingsCategory.AUDIO, R.string.audio_section, R.string.settings_audio_subtitle),
+    SUBTITLES(SettingsCategory.SUBTITLES, R.string.playback_section_subtitles, R.string.settings_subtitles_subtitle),
+    SKIP_UP_NEXT(SettingsCategory.SKIP_UP_NEXT, R.string.settings_skip_up_next, R.string.settings_skip_up_next_subtitle),
+    PICTURE(SettingsCategory.PICTURE, R.string.settings_picture, R.string.settings_picture_subtitle),
+    ADVANCED(SettingsCategory.PLAYBACK_ADVANCED, R.string.settings_advanced, R.string.settings_playback_advanced_subtitle),
+    P2P(SettingsCategory.P2P, R.string.settings_p2p_title, R.string.settings_p2p_subtitle)
+}
+
 internal enum class PlaybackSection(
+    val page: PlaybackPage,
     @param:StringRes val title: Int,
     @param:StringRes val description: Int,
     val icon: ImageVector
 ) {
     // Checks this TV and suggests settings (own version of Nuvio Arc's device assessment).
-    TV_SETUP(R.string.tv_setup_title, R.string.tv_setup_desc, Icons.Default.Tv),
-    PLAYER(R.string.playback_section_player_title, R.string.playback_section_player_title_desc, Icons.Default.SmartDisplay),
-    STREAM_SELECTION(R.string.playback_section_stream_selection, R.string.playback_section_stream_selection_desc, Icons.AutoMirrored.Filled.PlaylistPlay),
-    UP_NEXT(R.string.playback_section_up_next, R.string.playback_section_up_next_desc, Icons.Default.QueuePlayNext),
-    SKIP_SEGMENTS(R.string.playback_section_skip, R.string.playback_section_skip_desc, Icons.Default.FastForward),
-    PLAYER_INTERFACE(R.string.playback_section_interface, R.string.playback_section_interface_desc, Icons.Default.Layers),
-    SEEK_THUMBNAILS(R.string.playback_section_seek_thumbnails, R.string.playback_section_seek_thumbnails_desc, Icons.Default.Image),
-    AUDIO(R.string.audio_section, R.string.playback_section_audio_only_desc, Icons.AutoMirrored.Filled.VolumeUp),
-    SUBTITLES(R.string.playback_section_subtitles, R.string.playback_section_subtitles_desc, Icons.Default.Subtitles),
-    VIDEO(R.string.video_section, R.string.playback_section_video_desc, Icons.Default.VideoSettings),
-    BUFFER_NETWORK(R.string.playback_section_buffer_network, R.string.playback_section_buffer_network_desc, Icons.Default.NetworkCheck),
-    P2P(R.string.settings_p2p_title, R.string.settings_p2p_subtitle, Icons.Default.Hub)
+    TV_SETUP(PlaybackPage.PLAYER, R.string.tv_setup_title, R.string.tv_setup_desc, Icons.Default.Tv),
+    PLAYER(PlaybackPage.PLAYER, R.string.playback_default_player, R.string.playback_section_default_player_desc, Icons.Default.SmartDisplay),
+    PLAYER_INTERFACE(PlaybackPage.PLAYER, R.string.playback_section_interface, R.string.playback_section_interface_desc, Icons.Default.Layers),
+    SEEK_THUMBNAILS(PlaybackPage.PLAYER, R.string.playback_section_seek_thumbnails, R.string.playback_section_seek_thumbnails_desc, Icons.Default.Image),
+    STREAM_SELECTION(PlaybackPage.STREAM_SELECTION, R.string.playback_section_stream_selection, R.string.playback_section_stream_selection_desc, Icons.AutoMirrored.Filled.PlaylistPlay),
+    AUDIO(PlaybackPage.AUDIO, R.string.audio_section, R.string.settings_audio_subtitle, Icons.AutoMirrored.Filled.VolumeUp),
+    SUBTITLES(PlaybackPage.SUBTITLES, R.string.playback_section_subtitles, R.string.settings_subtitles_subtitle, Icons.Default.Subtitles),
+    SKIP_SEGMENTS(PlaybackPage.SKIP_UP_NEXT, R.string.playback_section_skip, R.string.playback_section_skip_desc, Icons.Default.FastForward),
+    ANIME_SKIP(PlaybackPage.SKIP_UP_NEXT, R.string.animeskip_title, R.string.animeskip_subtitle, Icons.Default.Animation),
+    UP_NEXT(PlaybackPage.SKIP_UP_NEXT, R.string.playback_section_up_next, R.string.playback_section_up_next_desc, Icons.Default.QueuePlayNext),
+    VIDEO(PlaybackPage.PICTURE, R.string.settings_picture, R.string.settings_picture_subtitle, Icons.Default.VideoSettings),
+    ENGINE(PlaybackPage.ADVANCED, R.string.playback_section_engine, R.string.playback_section_engine_desc, Icons.Default.Memory),
+    AUDIO_OUTPUT(PlaybackPage.ADVANCED, R.string.playback_section_audio_output, R.string.playback_section_audio_output_desc, Icons.Default.Speaker),
+    SUBTITLE_RENDERING(PlaybackPage.ADVANCED, R.string.playback_section_subtitle_rendering, R.string.playback_section_subtitle_rendering_desc, Icons.Default.ClosedCaption),
+    BUFFER_NETWORK(PlaybackPage.ADVANCED, R.string.playback_section_buffer_network, R.string.playback_section_buffer_network_desc, Icons.Default.NetworkCheck),
+    P2P(PlaybackPage.P2P, R.string.settings_p2p_title, R.string.settings_p2p_subtitle, Icons.Default.Hub)
 }
 
-internal fun visiblePlaybackSections(settings: PlayerSettings): List<PlaybackSection> =
+internal fun visiblePlaybackSections(page: PlaybackPage, settings: PlayerSettings): List<PlaybackSection> =
     PlaybackSection.entries.filter { section ->
-        section != PlaybackSection.BUFFER_NETWORK || settings.usesExoPlayerEngine
+        section.page == page && when (section) {
+            PlaybackSection.BUFFER_NETWORK, PlaybackSection.AUDIO_OUTPUT -> settings.usesExoPlayerEngine
+            else -> true
+        }
     }
 
 internal val PlayerSettings.usesExoPlayerEngine: Boolean

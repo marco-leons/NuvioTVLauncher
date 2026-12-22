@@ -99,7 +99,7 @@ internal object HomeWeather {
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** "auto", "c" or "f" (Settings → Launcher → Weather Units). */
+    /** "auto", "c" or "f" (Settings → Home → Header → Weather Units). */
     fun units(context: Context): String = prefs(context).getString(KEY_UNITS, null) ?: "auto"
 
     fun setUnits(context: Context, units: String) {

@@ -1,16 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_settings_live_tv">"Live TV"</string>
-    <string name="iptv_settings_playlists_tv_guide_and_channel_options">"播放清單、電視節目指南和頻道選項"</string>
-    <string name="iptv_settings_your_playlists_guides_channels_groups_and_parental_controls">"你的播放清單、節目指南、頻道、分組和家長控制"</string>
-    <string name="iptv_settings_setup">"設定"</string>
-    <string name="iptv_settings_how_the_guide_looks_and_behaves_while_you">"瀏覽時節目指南的外觀和行為"</string>
     <string name="iptv_settings_guide">"節目指南"</string>
-    <string name="iptv_settings_playback">"播放"</string>
     <string name="iptv_settings_on_demand">"On Demand"</string>
     <string name="iptv_settings_movies_and_shows_from_your_provider">"來自供應商的電影和節目"</string>
-    <string name="iptv_settings_how_live_tv_shows_up_in_the_rest">"Live TV 在 Nuvio 其他部分中的顯示方式"</string>
-    <string name="iptv_settings_integration">"整合"</string>
     <string name="iptv_settings_always">"始終"</string>
     <string name="iptv_settings_with_player_controls">"隨播放器控制元件顯示"</string>
     <string name="iptv_settings_never">"從不"</string>
@@ -362,16 +355,12 @@
     <string name="iptv_settings_clear_posters_and_show_info_2">"清除海報和節目資訊？"</string>
     <string name="iptv_settings_live_tv_forgets_every_poster_and_show_description">"Live TV 將清除找到的所有海報和節目簡介。瀏覽時會從外掛重新查詢。"</string>
     <string name="iptv_settings_posters_and_show_info_cleared">"海報和節目資訊已清除"</string>
-    <string name="iptv_settings_home_screen_nuvio">"主螢幕和 Nuvio"</string>
-    <string name="iptv_settings_the_live_tv_row_inside_nuvio_s_home">"Nuvio 主頁中的 Live TV 行，以及選單"</string>
     <string name="iptv_settings_rows_on_your_tv_s_home_screen">"電視主螢幕上的行"</string>
     <string name="iptv_settings_card_shape">"卡片形狀"</string>
     <string name="iptv_settings_match_your_launcher_s_row_wide_for_google">"與啟動器的行一致：Google TV 和大多數啟動器用寬，海報行用高，方形行用方形。每張卡片顯示頻道、正在播出的節目和結束時間。"</string>
     <string name="iptv_settings_tall">"高"</string>
     <string name="iptv_settings_square">"方形"</string>
     <string name="iptv_settings_wide">"寬"</string>
-    <string name="iptv_settings_row_inside_nuvio_s_home_page">"Nuvio 主頁中的行"</string>
-    <string name="iptv_settings_live_tv_row_on_the_home_screen">"主螢幕上的 Live TV 行"</string>
     <string name="iptv_settings_for_this_profile_tucked_above_your_top_row">"僅限此個人資料。藏在最上方一行之上：按上即可顯示。"</string>
     <string name="iptv_settings_channels_in_the_row">"行中的頻道"</string>
     <string name="iptv_settings_which_channels_appear_favorites_recently_watched_or_one">"顯示哪些頻道：收藏、最近觀看或你的某個分組"</string>
@@ -693,7 +682,6 @@
     <string name="iptv_settings_delete_recordings_after_on">"超過此時間的已完成錄影會自動刪除"</string>
     <string name="iptv_settings_delete_recordings_after_note">"已經超過此時間的錄影會立即刪除。標記為「永久保留」（在錄影選單中）、看了一部分或仍在錄製的錄影永遠不會被刪除。"</string>
     <string name="iptv_settings_recording_keep_days_n">"%1$d 天"</string>
-    <string name="iptv_settings_picture_sound_and_pausing">"畫面、聲音和暫停"</string>
     <string name="iptv_settings_recordings_tab_subtitle">"錄製的儲存位置、網路資料夾以及保留時間"</string>
     <string name="iptv_settings_skip_commercials">顯示「跳過廣告」按鈕 (BETA)</string>
     <string name="iptv_settings_skip_commercials_summary">在已完成的錄影中，於標記的廣告時段顯示跳過按鈕。</string>
@@ -757,7 +745,6 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">任何播放清單中的分組，也包括你自己的</string>
     <string name="iptv_gear_info_bar_stays_for">資訊條保留</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">切換頻道或按 OK 之後</string>
-    <string name="iptv_side_menu_menu_features">選單與功能</string>
     <string name="iptv_side_menu_when_the_app_starts">應用程式啟動時</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">應用程式會直接開啟此頁面；按返回會照常開啟選單。下次啟動應用程式時生效。</string>
     <string name="iptv_side_menu_pages">頁面</string>

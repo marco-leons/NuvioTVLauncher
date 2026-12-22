@@ -1,6 +1,13 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.runtime.Composable
@@ -16,15 +23,36 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.updater.UpdateChannel
 import com.nuvio.tv.updater.UpdateViewModel
 
+/** Settings → System → Updates: stable or beta, automatic updates, and checking for one now. */
 @Composable
-internal fun UpdateChannelSettings(
-    initialFocusRequester: FocusRequester?,
-    modifier: Modifier = Modifier
-) {
+internal fun UpdatesSettingsContent(initialFocusRequester: FocusRequester?) {
+    Column(
+        modifier = Modifier.fillMaxSize(),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+        SettingsDetailHeader(
+            title = stringResource(R.string.settings_updates),
+            subtitle = stringResource(R.string.about_version, BuildConfig.VERSION_NAME)
+        )
+        SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
+            Column(
+                modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
+            ) {
+                UpdateRows(initialFocusRequester)
+            }
+        }
+    }
+}
+
+@Composable
+private fun UpdateRows(initialFocusRequester: FocusRequester?) {
     val context = LocalContext.current
     val viewModel: UpdateViewModel = hiltViewModel(context as ComponentActivity)
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -39,10 +67,7 @@ internal fun UpdateChannelSettings(
         subtitle = stringResource(R.string.about_update_channel_subtitle),
         value = channelName,
         onClick = { showChannelDialog = true },
-        modifier = modifier.then(
-            if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester)
-            else Modifier
-        )
+        modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
     )
 
     SettingsToggleRow(

@@ -2,6 +2,23 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.FiberManualRecord
+import androidx.compose.material.icons.filled.Tv
+import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Folder
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Storage
+import androidx.compose.material.icons.filled.CloudDownload
+import androidx.compose.material.icons.filled.Dns
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Hub
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.VideoSettings
+import androidx.compose.material.icons.filled.FastForward
+import androidx.compose.material.icons.filled.Subtitles
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -37,17 +54,21 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ViewList
+import androidx.compose.material.icons.filled.Wallpaper
+import androidx.compose.material.icons.filled.Reorder
+import androidx.compose.material.icons.filled.PhotoLibrary
+import androidx.compose.material.icons.filled.History
+import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.Dashboard
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.filled.BugReport
-import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Menu
@@ -56,6 +77,10 @@ import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Speed
+import androidx.compose.material.icons.filled.SystemUpdate
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.Link
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material.icons.filled.Sync
@@ -102,6 +127,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import kotlinx.coroutines.Job
@@ -157,32 +183,57 @@ private sealed interface ExperienceModeLoadState {
 }
 
 @Composable
-private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec = when (category) {
+private fun settingsSectionSpec(category: SettingsCategory, essentialMode: Boolean): SettingsSectionSpec = when (category) {
     SettingsCategory.SEARCH -> SettingsSectionSpec(category, stringResource(R.string.main_settings_search_title), Icons.Default.Search, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ACCOUNT -> SettingsSectionSpec(category, stringResource(R.string.settings_account_profiles_title), Icons.Default.Person, destination = SettingsSectionDestination.Inline)
     SettingsCategory.PROFILES -> SettingsSectionSpec(category, stringResource(R.string.settings_profiles), Icons.Default.People, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SHARING -> SettingsSectionSpec(category, stringResource(R.string.settings_sync_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
     SettingsCategory.WATCH_PARTY -> SettingsSectionSpec(category, stringResource(R.string.party_title), Icons.Rounded.Groups, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integration), Icons.Default.Link, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.settings_theme), Icons.Default.Palette, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.HOME_HEADER -> SettingsSectionSpec(category, stringResource(R.string.settings_home_header), Icons.Default.Dashboard, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.HOME_APPS -> SettingsSectionSpec(category, stringResource(R.string.settings_home_apps), Icons.Default.Apps, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.HOME_CONTINUE_WATCHING -> SettingsSectionSpec(category, stringResource(R.string.layout_section_continue_watching), Icons.Default.History, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.HOME_ROWS -> SettingsSectionSpec(category, stringResource(R.string.settings_home_rows), Icons.Default.Reorder, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.HOME_POSTERS -> SettingsSectionSpec(category, stringResource(R.string.settings_home_posters), Icons.Default.PhotoLibrary, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.DETAIL_PAGE -> SettingsSectionSpec(category, stringResource(R.string.settings_detail_page), Icons.Default.Description, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.STREAM_LIST -> SettingsSectionSpec(category, stringResource(R.string.settings_stream_list), Icons.AutoMirrored.Filled.ViewList, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.AMBIENT -> SettingsSectionSpec(category, stringResource(R.string.ambient_mode_title), Icons.Default.Wallpaper, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.ADDONS -> SettingsSectionSpec(category, stringResource(R.string.settings_addons_plugins), Icons.Default.Extension, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.MEDIA_SERVERS -> SettingsSectionSpec(category, stringResource(R.string.settings_media_servers), Icons.Default.Dns, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.DEBRID -> SettingsSectionSpec(category, stringResource(R.string.settings_debrid_cloud), Icons.Default.CloudDownload, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.USENET -> SettingsSectionSpec(category, stringResource(R.string.usenet_title), Icons.Default.Storage, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.INFO_RATINGS -> SettingsSectionSpec(category, stringResource(R.string.settings_info_ratings), Icons.Default.Star, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(if (essentialMode) R.string.settings_playback else R.string.playback_section_player_title), Icons.Rounded.PlayArrow, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.STREAM_SELECTION -> SettingsSectionSpec(category, stringResource(R.string.playback_section_stream_selection), Icons.AutoMirrored.Filled.PlaylistPlay, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.AUDIO -> SettingsSectionSpec(category, stringResource(R.string.audio_section), Icons.AutoMirrored.Filled.VolumeUp, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.SUBTITLES -> SettingsSectionSpec(category, stringResource(R.string.playback_section_subtitles), Icons.Default.Subtitles, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.SKIP_UP_NEXT -> SettingsSectionSpec(category, stringResource(R.string.settings_skip_up_next), Icons.Default.FastForward, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PICTURE -> SettingsSectionSpec(category, stringResource(R.string.settings_picture), Icons.Default.VideoSettings, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PLAYBACK_ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Memory, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.P2P -> SettingsSectionSpec(category, stringResource(R.string.settings_p2p_title), Icons.Default.Hub, destination = SettingsSectionDestination.Inline)
     SettingsCategory.TRACKING -> SettingsSectionSpec(category, stringResource(R.string.settings_tracking_title), Icons.Default.Sync, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.DEFAULT_LAUNCHER -> SettingsSectionSpec(category, stringResource(R.string.settings_default_launcher), Icons.Default.Home, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.DEFAULT_LAUNCHER -> SettingsSectionSpec(category, stringResource(R.string.launcher_settings_section_home), Icons.Default.Home, destination = SettingsSectionDestination.Inline)
     SettingsCategory.YOUTUBE -> SettingsSectionSpec(category, "nuTube", Icons.Default.PlayCircle, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.LAUNCHER_BUTTONS -> SettingsSectionSpec(category, stringResource(R.string.settings_remote_buttons), Icons.Default.SettingsRemote, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.VPN -> SettingsSectionSpec(category, stringResource(com.nuvio.vpn.android.R.string.vpn_profiles_title), Icons.Default.Shield, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.ADVANCED -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced), Icons.Default.Build, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.ABOUT -> SettingsSectionSpec(category, stringResource(R.string.about_title), Icons.Default.Info, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.settings_music), Icons.Default.MusicNote, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.MUSIC_ACCOUNTS -> SettingsSectionSpec(category, stringResource(R.string.settings_music_accounts), Icons.Default.Link, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LAUNCHER_BUTTONS -> SettingsSectionSpec(category, stringResource(R.string.settings_button_mapper), Icons.Default.SettingsRemote, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.VPN -> SettingsSectionSpec(category, stringResource(R.string.settings_network_vpn), Icons.Default.Shield, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.GENERAL -> SettingsSectionSpec(category, stringResource(R.string.settings_advanced_general), Icons.Default.Tune, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PERFORMANCE -> SettingsSectionSpec(category, stringResource(R.string.settings_performance), Icons.Default.Speed, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.UPDATES -> SettingsSectionSpec(category, stringResource(R.string.settings_updates), Icons.Default.SystemUpdate, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.ABOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_about_diagnostics), Icons.Default.Info, destination = SettingsSectionDestination.Inline)
     SettingsCategory.DEBUG -> SettingsSectionSpec(category, stringResource(R.string.settings_debug), Icons.Default.BugReport, destination = SettingsSectionDestination.Inline)
     // Live TV fork
-    SettingsCategory.LIVE_TV -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_live_tv), Icons.Default.LiveTv, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LIVE_TV -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_playlists_guides), Icons.Default.LiveTv, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LIVE_CHANNELS -> SettingsSectionSpec(category, stringResource(R.string.settings_live_channels), Icons.Default.Folder, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LIVE_GUIDE -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_guide), Icons.Default.GridView, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.LIVE_WATCHING -> SettingsSectionSpec(category, stringResource(R.string.settings_live_watching), Icons.Default.Tv, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.RECORDINGS -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_recordings), Icons.Default.FiberManualRecord, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.PARENTAL -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_parental_controls), Icons.Default.Lock, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie, destination = SettingsSectionDestination.Inline)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, "Menu & Features", Icons.Default.Menu, destination = SettingsSectionDestination.Inline)
+    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(R.string.settings_side_menu), Icons.Default.Menu, destination = SettingsSectionDestination.Inline)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange, destination = SettingsSectionDestination.Inline)
-    SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune, destination = SettingsSectionDestination.Inline)
 }
 
 @Composable
@@ -191,7 +242,6 @@ fun SettingsScreen(
     onNavigateToSportsTeams: () -> Unit = {},
     onNavigateToAddons: () -> Unit = {},
     onNavigateToPlugins: () -> Unit = {},
-    onNavigateToCatalogOrder: () -> Unit = {},
     onNavigateToCollections: () -> Unit = {},
     onNavigateToAuthQrSignIn: () -> Unit = {},
     onNavigateToManageProfiles: () -> Unit = {},
@@ -231,10 +281,11 @@ fun SettingsScreen(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             isWatchPartyAvailable = isWatchPartyAvailable,
-            isMobileView = mobileSettingsView
-        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && it != SettingsCategory.SIDE_MENU } // A phone has no launcher role or remote buttons
+            isMobileView = mobileSettingsView,
+            hasInAppUpdates = AppFeaturePolicy.inAppUpdatesEnabled
+        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && it != SettingsCategory.SIDE_MENU && it != SettingsCategory.HOME_APPS } // A phone has no launcher role or remote buttons
     }
-    val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
+    val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category, isEssentialMode) }
 
     val isRtl = isRtlLayout()
     val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
@@ -260,15 +311,29 @@ fun SettingsScreen(
         mapOf(
             SettingsCategory.SEARCH to FocusRequester(),
             SettingsCategory.APPEARANCE to FocusRequester(),
-            SettingsCategory.EXPERIENCE to FocusRequester(),
             SettingsCategory.PROFILES to FocusRequester(),
             SettingsCategory.SHARING to FocusRequester(),
             SettingsCategory.WATCH_PARTY to FocusRequester(),
-            SettingsCategory.LAYOUT to FocusRequester(),
-            SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
-            SettingsCategory.INTEGRATION to FocusRequester(),
+            SettingsCategory.HOME_HEADER to FocusRequester(),
+            SettingsCategory.HOME_APPS to FocusRequester(),
+            SettingsCategory.HOME_CONTINUE_WATCHING to FocusRequester(),
+            SettingsCategory.HOME_ROWS to FocusRequester(),
+            SettingsCategory.HOME_POSTERS to FocusRequester(),
+            SettingsCategory.DETAIL_PAGE to FocusRequester(),
+            SettingsCategory.STREAM_LIST to FocusRequester(),
+            SettingsCategory.AMBIENT to FocusRequester(),
+            SettingsCategory.ADDONS to FocusRequester(),
+            SettingsCategory.MEDIA_SERVERS to FocusRequester(),
+            SettingsCategory.DEBRID to FocusRequester(),
+            SettingsCategory.USENET to FocusRequester(),
+            SettingsCategory.INFO_RATINGS to FocusRequester(),
             SettingsCategory.TRACKING to FocusRequester(),
             SettingsCategory.LIVE_TV to FocusRequester(),
+            SettingsCategory.LIVE_CHANNELS to FocusRequester(),
+            SettingsCategory.LIVE_GUIDE to FocusRequester(),
+            SettingsCategory.LIVE_WATCHING to FocusRequester(),
+            SettingsCategory.RECORDINGS to FocusRequester(),
+            SettingsCategory.PARENTAL to FocusRequester(),
             SettingsCategory.ON_DEMAND to FocusRequester(),
             SettingsCategory.SPORTS to FocusRequester(),
             SettingsCategory.VPN to FocusRequester(),
@@ -277,21 +342,24 @@ fun SettingsScreen(
             SettingsCategory.LAUNCHER_BUTTONS to FocusRequester(),
             SettingsCategory.YOUTUBE to FocusRequester(),
             SettingsCategory.PLAYBACK to FocusRequester(),
+            SettingsCategory.STREAM_SELECTION to FocusRequester(),
+            SettingsCategory.AUDIO to FocusRequester(),
+            SettingsCategory.SUBTITLES to FocusRequester(),
+            SettingsCategory.SKIP_UP_NEXT to FocusRequester(),
+            SettingsCategory.PICTURE to FocusRequester(),
+            SettingsCategory.PLAYBACK_ADVANCED to FocusRequester(),
+            SettingsCategory.P2P to FocusRequester(),
             SettingsCategory.DEFAULT_LAUNCHER to FocusRequester(),
-            SettingsCategory.ADVANCED to FocusRequester(),
+            SettingsCategory.MUSIC to FocusRequester(),
+            SettingsCategory.MUSIC_ACCOUNTS to FocusRequester(),
+            SettingsCategory.GENERAL to FocusRequester(),
+            SettingsCategory.PERFORMANCE to FocusRequester(),
+            SettingsCategory.UPDATES to FocusRequester(),
             SettingsCategory.ABOUT to FocusRequester(),
             SettingsCategory.ACCOUNT to FocusRequester()
         )
     }
     val railContainerFocusRequester = remember { FocusRequester() }
-    val integrationHubFocusRequester = remember { FocusRequester() }
-    val integrationDebridFocusRequester = remember { FocusRequester() }
-    val integrationUsenetFocusRequester = remember { FocusRequester() }
-    val integrationTmdbFocusRequester = remember { FocusRequester() }
-    val integrationMdbListFocusRequester = remember { FocusRequester() }
-    val integrationAnimeSkipFocusRequester = remember { FocusRequester() }
-    var integrationSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
-    var integrationHubReturnSection by remember { mutableStateOf(IntegrationSettingsSection.Hub) }
     var pendingContentFocusCategory by remember { mutableStateOf<SettingsCategory?>(null) }
     var pendingContentFocusRequestId by remember { mutableLongStateOf(0L) }
     // Saveable so it survives a trip out to one of the screens a category opens. The pane bounces
@@ -301,14 +369,18 @@ fun SettingsScreen(
     var settingsQuery by rememberSaveable { mutableStateOf("") }
     var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
     var returnToSearch by remember { mutableStateOf(false) }
+    val openCategory: (SettingsCategory) -> Unit = { category ->
+        searchJump = null
+        returnToSearch = false
+        allowDetailAutofocus = true
+        selectedCategory = category
+        pendingContentFocusCategory = category
+        pendingContentFocusRequestId += 1L
+    }
     val openSearchResult: (SettingsSearchResult) -> Unit = { result ->
         searchJump = result.destination?.let { SettingsSearchJump(it, result.title) }
         returnToSearch = true
         allowDetailAutofocus = true
-        if (result.category == SettingsCategory.INTEGRATION) {
-            integrationSection = IntegrationSettingsSection.Hub
-            integrationHubReturnSection = IntegrationSettingsSection.Hub
-        }
         selectedCategory = result.category
         pendingContentFocusCategory = result.category.takeIf { searchJump == null }
         pendingContentFocusRequestId += 1L
@@ -437,7 +509,7 @@ fun SettingsScreen(
 
     // Back inside the options pane returns to the category rail before it leaves settings, the
     // way back inside a row returns to the start of that row. Anything the pane declares itself,
-    // such as the integrations sub sections, composes later and so is asked first.
+    // such as one media server's page, composes later and so is asked first.
     BackHandler(enabled = detailHasFocus) {
         // Cleared up front rather than after the request. The rail reports its own focus a frame
         // later, and until it does a second quick press would be consumed here again instead of
@@ -599,10 +671,6 @@ fun SettingsScreen(
                         else -> Unit
                     }
                 } else {
-                    if (section.category == SettingsCategory.INTEGRATION) {
-                        integrationSection = IntegrationSettingsSection.Hub
-                        integrationHubReturnSection = IntegrationSettingsSection.Hub
-                    }
                     allowDetailAutofocus = true
                     selectedCategory = section.category
                     pendingContentFocusCategory = section.category
@@ -618,10 +686,6 @@ fun SettingsScreen(
                 } else if (selectedCategory != category) {
                     searchJump = null
                     returnToSearch = false
-                    if (category == SettingsCategory.INTEGRATION) {
-                        integrationSection = IntegrationSettingsSection.Hub
-                        integrationHubReturnSection = IntegrationSettingsSection.Hub
-                    }
                     allowDetailAutofocus = false
                     selectedCategory = category
                 }
@@ -829,24 +893,10 @@ fun SettingsScreen(
                                 allowDetailAutofocus = allowDetailAutofocus,
                                 contentFocusRequesters = contentFocusRequesters,
                                 experienceModeViewModel = experienceModeViewModel,
-                                integrationSection = integrationSection,
-                                onSelectIntegrationSection = { section ->
-                                    if (section != IntegrationSettingsSection.Hub) {
-                                        integrationHubReturnSection = section
-                                    }
-                                    integrationSection = section
-                                },
-                                integrationHubReturnSection = integrationHubReturnSection,
-                                integrationHubFocusRequester = integrationHubFocusRequester,
-                                integrationDebridFocusRequester = integrationDebridFocusRequester,
-                                integrationUsenetFocusRequester = integrationUsenetFocusRequester,
-                                integrationTmdbFocusRequester = integrationTmdbFocusRequester,
-                                integrationMdbListFocusRequester = integrationMdbListFocusRequester,
-                                integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+                                onOpenCategory = openCategory,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                                 onNavigateToAddons = onNavigateToAddons,
                                 onNavigateToPlugins = onNavigateToPlugins,
-                                onNavigateToCatalogOrder = onNavigateToCatalogOrder,
                                 onNavigateToCollections = onNavigateToCollections,
                                 onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                                 onNavigateToSupportersContributors = onNavigateToSupportersContributors,
@@ -1003,24 +1053,10 @@ fun SettingsScreen(
                         allowDetailAutofocus = allowDetailAutofocus,
                         contentFocusRequesters = contentFocusRequesters,
                         experienceModeViewModel = experienceModeViewModel,
-                        integrationSection = integrationSection,
-                        onSelectIntegrationSection = { section ->
-                            if (section != IntegrationSettingsSection.Hub) {
-                                integrationHubReturnSection = section
-                            }
-                            integrationSection = section
-                        },
-                        integrationHubReturnSection = integrationHubReturnSection,
-                        integrationHubFocusRequester = integrationHubFocusRequester,
-                        integrationDebridFocusRequester = integrationDebridFocusRequester,
-                        integrationUsenetFocusRequester = integrationUsenetFocusRequester,
-                        integrationTmdbFocusRequester = integrationTmdbFocusRequester,
-                        integrationMdbListFocusRequester = integrationMdbListFocusRequester,
-                        integrationAnimeSkipFocusRequester = integrationAnimeSkipFocusRequester,
+                        onOpenCategory = openCategory,
                                 onNavigateToManageProfiles = onNavigateToManageProfiles,
                         onNavigateToAddons = onNavigateToAddons,
                         onNavigateToPlugins = onNavigateToPlugins,
-                        onNavigateToCatalogOrder = onNavigateToCatalogOrder,
                         onNavigateToCollections = onNavigateToCollections,
                         onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                         onNavigateToSupportersContributors = onNavigateToSupportersContributors,

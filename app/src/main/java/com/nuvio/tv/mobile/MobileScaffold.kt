@@ -249,9 +249,9 @@ private fun Modifier.androidx_verticalScroll(): Modifier =
 
 /** Pages pushed from a menu that have no back button of their own; the phone floats one over their top-left corner. */
 private val routesNeedingBack = setOf(
-    "live_tv_settings", "recordings", "tmdb_settings", "theme_settings", "playback_settings", "about",
-    "supporters_contributors", "licenses_attributions", "addon_manager", "catalog_order", "plugins", "layout_selection",
-    "layout_settings", "account", "manage_profiles", "auth_sign_in", "auth_qr_sign_in", "sync_code_generate",
+    "live_tv_settings", "recordings", "tmdb_settings", "theme_settings", "about",
+    "supporters_contributors", "licenses_attributions", "addon_manager", "plugins", "layout_selection",
+    "account", "manage_profiles", "auth_sign_in", "auth_qr_sign_in", "sync_code_generate",
     "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
 )
 

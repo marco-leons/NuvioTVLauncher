@@ -16,7 +16,6 @@
     <string name="music_mx_open">Open</string>
     <string name="music_mx_setup">Setup</string>
     <string name="music_mx_off">Off</string>
-    <string name="music_mx_on">On</string>
     <string name="music_mx_gapless">Gapless</string>
     <string name="music_mx_fade">Fade %1$ds</string>
     <string name="music_mx_eq_detail">Seven-band EQ · Music profile</string>
@@ -24,7 +23,6 @@
     <string name="music_mx_h_playback">Playback</string>
     <string name="music_mx_h_sound">Sound</string>
     <string name="music_mx_h_downloads">Downloads</string>
-    <string name="music_mx_h_home">Home</string>
     <string name="music_mx_h_timer">Timer</string>
     <string name="music_mx_quality_detail">%1$s · applies to new downloads.</string>
     <string name="music_mx_folder_title">Save Copies to a Folder</string>

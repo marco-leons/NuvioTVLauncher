@@ -33,6 +33,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -46,6 +47,7 @@ import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.LauncherNowPlayingSettings
 import com.nuvio.tv.livetv.calendar.refresh
 
 /** One page's row in Menu & Features: a switch, or a choice when [value] is set. */
@@ -57,7 +59,12 @@ private data class PageRow(val title: String, val subtitle: String, val on: Bool
  * menu, and the page the app opens on. Settings is always there, at the bottom.
  */
 @Composable
-fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
+internal fun SideMenuSettingsContent(
+    initialFocusRequester: FocusRequester? = null,
+    essentialMode: Boolean = false,
+    layoutViewModel: LayoutSettingsViewModel = hiltViewModel()
+) {
+    val layoutState by layoutViewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val musicLabel = stringResource(R.string.music_nav_label)
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
@@ -74,6 +81,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val scope = rememberCoroutineScope()
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
+    val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsStateWithLifecycle()
 
     val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Pinned apps sit among the pages.
     val order = com.nuvio.tv.launcher.LauncherMenuOrder.orderWithApps(s.sideMenuOrder, pinnedPages.pinned)
@@ -108,7 +116,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             }
         }
         SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
-        SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.APPS -> PageRow("Apps", context.getString(R.string.side_menu_apps_desc), id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             "Discover", "Browse by genre, network and more", discover != DiscoverLocation.OFF,
@@ -141,7 +149,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     mode == "OFF" -> "Off: no On Demand page, no On Demand in Search or in the stream list"
                     mode == "NO_MENU" -> "Not in the menu. Your provider's movies and series still show in Search and in the stream list"
                     onDemandHas -> "Your provider's movies and series: the page, in Search and in the stream list"
-                    else -> "Your provider's movies and series. Shows up once they're imported (Settings → Live TV → On Demand)"
+                    else -> "Your provider's movies and series. Shows up once they're imported (Settings → Playlists & Guides)"
                 },
                 mode != "OFF",
                 value = when (mode) { "OFF" -> "Off"; "NO_MENU" -> "Off the menu only"; else -> "On" }
@@ -193,7 +201,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val first = initialFocusRequester ?: remember { FocusRequester() }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = stringResource(R.string.iptv_side_menu_menu_features),
+            title = stringResource(R.string.settings_side_menu),
             subtitle = stringResource(R.string.iptv_side_menu_what_s_in_the_app_its_order_in)
         )
         LazyColumn(
@@ -250,6 +258,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
             }
             item(key = "look") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_how_the_menu_looks)) {
+                    if (!essentialMode) LayoutSidebarSection(layoutState, layoutViewModel::onEvent)
                     SettingsToggleRow(
                         title = stringResource(R.string.iptv_side_menu_line_above_live_tv),
                         subtitle = stringResource(R.string.iptv_side_menu_the_thin_line_between_nuvio_s_pages_and),
@@ -262,7 +271,13 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         checked = s.sideMenuFit,
                         onToggle = { update { it.copy(sideMenuFit = !it.sideMenuFit) } }
                     )
-                }
+                    SettingsToggleRow(
+                        title = stringResource(R.string.launcher_settings_playing_in_menu),
+                        subtitle = stringResource(R.string.launcher_settings_playing_in_menu_desc),
+                        checked = playingInMenu,
+                        onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
+                    )
+                            }
             }
             item(key = "reset") {
                 SettingsGroupCard {

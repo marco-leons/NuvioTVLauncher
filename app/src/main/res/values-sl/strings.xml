@@ -293,8 +293,6 @@
     <string name="appearance_font_subtitle">Izberite želeno pisavo</string>
     <string name="appearance_font_dialog_title">Izberite pisavo</string>
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Videz</string>
-    <string name="appearance_subtitle">Izberite barvno temo in jezik</string>
 	<string name="appearance_color_theme">Barvna tema</string>
     <string name="appearance_color_theme_subtitle">Izberite poudarjeno barvo, ki se uporablja v celotni aplikaciji</string>
     <string name="theme_color_crimson">Škrlatna</string>
@@ -308,8 +306,6 @@
     <string name="appearance_amoled_mode_subtitle">Uporabi čisto črno za ozadja aplikacije</string>
     <string name="appearance_amoled_surfaces_mode">Čisto črne površine</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Naredi tudi kartice, plošče in vsebnike čisto črne</string>
-    <string name="appearance_font_and_language">Pisava in jezik</string>
-    <string name="appearance_font_and_language_subtitle">Izberite pisavo in področne nastavitve, ki se uporabljajo v celotni aplikaciji</string>
 	<string name="cd_selected">Izbrano</string>
     <!-- AboutScreen -->
     <string name="about_title">O aplikaciji</string>
@@ -345,13 +341,9 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Uporablja se kot mehanizem za predvajanje v sistemu Android. Ovoj libmpv-android je licenciran pod licenco MIT; mpv/libmpv in priložene izvorne komponente ohranjajo svoje izvirne licenčne pogoje.</string>
 	<!-- SettingsScreen categories -->
-    <string name="settings_experience">Uporabniška izkušnja</string>
     <string name="settings_profiles">Profili</string>
-    <string name="settings_layout">Postavitev</string>
-    <string name="settings_integration">Integracija</string>
     <string name="settings_playback">Predvajanje</string>
     <string name="settings_advanced">Napredno</string>
-    <string name="settings_advanced_subtitle">Zmogljivost, navigacija, predpomnilnik in diagnostika</string>
     <string name="experience_mode_essential">Osnovno</string>
     <string name="experience_mode_advanced">Napredno</string>
     <string name="experience_mode_choose_title">Izberite svojo izkušnjo Nuvio</string>
@@ -410,7 +402,6 @@
     <string name="experience_mode_switch_to_essential">Preklopi na Osnovno</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skrijte napredne nastavitve brez spreminjanja shranjenih vrednosti.</string>
     <string name="experience_mode_switch_to_advanced">Preklopi na Napredno</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Preklopite na Napredno za popoln nabor nastavitev.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Prikažite celotno postavitev ter nastavitve vtičnikov, integracij, kataloga, zbirk in prilagajanja.</string>
     <string name="experience_mode_confirm_essential_title">Preklopim na Osnovno?</string>
     <string name="experience_mode_confirm_advanced_title">Preklopim na Napredno?</string>
@@ -429,9 +420,7 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Brez povezave</string>
-    <string name="advanced_section_performance">Zmogljivost in navigacija</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
-    <string name="advanced_section_cache">Predpomnilnik</string>
     <string name="advanced_fast_horizontal_navigation">Hitra vodoravna navigacija</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Povečajte hitrost ponavljanja D-pad v vrsticah, hkrati pa obdržite omogočeno omejevanje ponavljanja.</string>
     <string name="advanced_nuvio_focus_scroll">Drsenje s poudarkom Nuvio</string>
@@ -449,14 +438,9 @@
     <string name="account_stat_library">knjižnica</string>
     <string name="account_stat_progress">napredek</string>
     <string name="account_stat_watched">ogledano</string>
-	<string name="settings_integrations_section">Integracije</string>
-    <string name="settings_integrations_section_subtitle">Izberite nastavitve za TMDB ali MDBList</string>
     <string name="settings_tmdb_subtitle">Kontrole za obogatitev metapodatkov</string>
     <string name="settings_mdblist_subtitle">Zunanji ponudniki ocen</string>
-    <string name="settings_animeskip_subtitle">Časovni žigi za preskok anime uvoda/odjave</string>
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Nastavitve predvajanja</string>
-    <string name="playback_subtitle">Konfigurirajte možnosti predvajanja videa in podnapisov</string>
     <string name="cd_decrease">Zmanjšaj</string>
     <string name="cd_increase">Povečaj</string>
     <string name="action_cancel">Prekliči</string>
@@ -513,7 +497,6 @@
     <string name="playback_auto_switch_internal_player_on_error">Samodejno preklopi predvajalnik ob napaki pri zagonu</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Če zagon vira ne uspe, samodejno preklopi med ExoPlayer in libmpv.</string>
     <string name="playback_section_subtitles">Podnapisi</string>
-    <string name="playback_section_subtitles_desc">Jezik, slog in način izrisa.</string>
     <string name="playback_afr_off">Izklopljeno</string>
     <string name="playback_afr_off_sub">Ne spreminjaj hitrosti osveževanja zaslona.</string>
     <string name="playback_afr_on_start">Ob zagonu</string>
@@ -550,7 +533,6 @@
     <string name="audio_skip_silence_sub">Preskoči tihe dele zvoka med predvajanjem</string>
 	<string name="audio_remember_delay_per_device">Zapomni si zamik zvoka za vsako napravo</string>
     <string name="audio_remember_delay_per_device_sub">Shrani in obnovi zamik zvoka v predvajalniku za trenutni zvočni izhod</string>																					   
-	<string name="audio_advanced_section">Napredni zvok</string>
     <string name="audio_advanced_warning">Te nastavitve lahko povzročijo težave na nekaterih napravah. Spremenite samo, če veste, kaj počnete.</string>
     <string name="audio_decoder_device_only">Samo dekoderji naprave</string>
     <string name="audio_decoder_prefer_device">Preferiraj dekoderje naprave</string>
@@ -593,7 +575,6 @@
     <string name="sub_outline">Obroba</string>
     <string name="sub_outline_sub">Dodaj obrobo okoli besedila podnapisov za boljšo vidljivost</string>
     <string name="sub_outline_color">Barva obrobe</string>
-    <string name="sub_advanced_section">Napredno izrisovanje podnapisov</string>
     <string name="sub_libass">Uporabi libass za ASS/SSA podnapise</string>
     <string name="sub_libass_sub">Napredno upodabljanje ASS/SSA (slogi, pozicioniranje, animacije)</string>
     <!-- PlaybackAutoPlaySettings -->
@@ -646,8 +627,6 @@
     <string name="autoplay_regex_presets">Prednastavitve</string>
     <string name="autoplay_invalid_regex">Neveljaven regularni izraz</string>
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Nastavitve postavitve</string>
-    <string name="layout_subtitle">Prilagodite postavitev domačega zaslona, vidnost vsebine in obnašanje plakatov</string>
     <string name="layout_classic">Klasični pogled</string>
     <string name="layout_grid">Mrežni pogled</string>
     <string name="layout_modern">Moderni pogled</string>
@@ -655,13 +634,10 @@
     <string name="layout_grid_desc">Brskajte po vsem v navpični mreži z glavno vsebino</string>
     <string name="layout_modern_desc">Fiksna glavna vsebina z eno aktivno vrstico za hitrejše brskanje</string>
     <string name="layout_section_home">Postavitev domačega zaslona</string>
-    <string name="layout_section_home_desc">Izberite strukturo in vir za glavno vsebino.</string>
     <string name="layout_landscape_posters">Vodoravni plakati (Landscape)</string>
     <string name="layout_landscape_posters_sub">Preklopite med pokončnimi in ležečimi karticami za Moderni pogled.</string>
     <string name="layout_hero_catalogs">Katalogi za glavno vsebino</string>
     <string name="layout_hero_catalogs_sub">Izberite enega ali več katalogov za glavno vsebino.</string>
-    <string name="layout_section_content">Vsebina domačega zaslona</string>
-    <string name="layout_section_content_desc">Nadzirajte, kaj se prikaže na domačem zaslonu in v iskanju.</string>
     <string name="layout_collapse_sidebar">Strni stransko vrstico</string>
     <string name="layout_collapse_sidebar_sub">Skrij stransko vrstico privzeto; prikaži ob fokusu.</string>
     <string name="layout_modern_sidebar">Moderna stranska vrstica</string>
@@ -690,10 +666,7 @@
     <string name="layout_catalog_type_sub">Prikaži pripono vrste ob imenu kataloga (Film/Serija).</string>
     <string name="layout_hide_unreleased">Skrij neizdano vsebino</string>
     <string name="layout_hide_unreleased_sub">Skrij filme in serije, ki še niso bili izdani.</string>
-    <string name="layout_section_detail">Stran s podrobnostmi</string>
-    <string name="layout_section_detail_desc">Nastavitve za zaslone s podrobnostmi in epizodami.</string>
     <string name="layout_section_continue_watching">Nadaljuj z ogledom</string>
-    <string name="layout_section_continue_watching_desc">Nastavitve za razdelek Nadaljuj z ogledom.</string>
     <string name="layout_use_episode_thumbnails_cw">Uporabi sličice epizod v Nadaljuj z ogledom</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Uporabi sličice epizod kot privzeto sliko. Ko je onemogočeno, uporabi ozadje.</string>
     <string name="layout_blur_unwatched">Zamegli neogledane epizode</string>
@@ -975,8 +948,6 @@
     <string name="addon_pending_collections_updated">Zbirke so posodobljene</string>
     <string name="addon_pending_collections_replace">Trenutne zbirke bodo zamenjane z naslednjim številom novih: %1$d</string>														   
 	<!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Prerazporedi domače kataloge</string>
-    <string name="catalog_order_subtitle">To nadzira vrstni red katalogov na domačem zaslonu (Klasični + Moderni + Mrežni).</string>
     <string name="catalog_order_empty">Domači katalogi še niso na voljo.</string>
     <string name="catalog_order_follow_addons_desc">Katalogi sledijo vrstnemu redu v manifestu dodatkov. Zbirke je še vedno mogoče premikati med dodatki.</string>
     <string name="catalog_order_disabled_on_home">Onemogočeno na domačem zaslonu</string>			   
@@ -1978,6 +1949,4 @@
     <string name="trakt_comments_error_request_failed">Zahteva za komentarje Trakt ni uspela</string>
     <string name="trakt_library_error_fetch_list_items">Pridobivanje elementov seznama ni uspelo</string>
 
-    <string name="settings_home_screen_rows">Vrstice začetnega zaslona</string>
-    <string name="settings_home_screen_rows_subtitle">Izberite vrstni red vrstic na začetnem zaslonu</string>
 </resources>

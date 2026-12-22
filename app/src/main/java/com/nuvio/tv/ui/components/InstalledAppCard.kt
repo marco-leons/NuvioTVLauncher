@@ -91,7 +91,7 @@ fun InstalledAppCard(
     cornerRadius: Dp = PosterCardDefaults.Style.cornerRadius,
     focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
     focusedScale: Float = PosterCardDefaults.Style.focusedScale,
-    /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
+    /** The Apps page and gear panel: their own tile shape (Settings → Home → Apps), not the Home row's. */
     menu: Boolean = false,
     /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
     bannerAspect: Float? = null,

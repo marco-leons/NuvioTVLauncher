@@ -161,7 +161,6 @@
     
     
     
-<string name="settings_default_launcher">Launcher</string>
     
     
     
@@ -174,7 +173,6 @@
 <string name="settings_open_home_settings">System Home Settings</string>
     
     
-<string name="settings_remote_buttons">Remote &amp; Buttons</string>
     
 <string name="settings_remote_buttons_subtitle">Customize remote buttons, Home actions, and app shortcuts in Nuvio and globally.</string>
     
@@ -185,7 +183,7 @@
     
 <string name="setup_flow_title">Make Nuvio Your Home Screen</string>
     
-<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
+<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Home Button.</string>
 <string name="setup_compile_title">Getting things set up for you…</string>
 <string name="setup_compile_body">This should only take a minute.</string>
 <string name="preflight_button">Pre-Flight Checklist</string>
@@ -260,7 +258,7 @@
 <string name="setup_finish_skip_hint">That is fine. It happens by itself the first time this TV goes to standby.</string>
 <string name="setup_finish_working">Optimizing… This Takes About a Minute</string>
 <string name="setup_suggest_title">Suggested Settings for This TV</string>
-<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Set up for this TV.</string>
+<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Player → Set up for this TV.</string>
 <string name="setup_suggest_apply">Apply Suggestions</string>
 <string name="setup_suggest_keep">Keep My Settings</string>
 <string name="launcher_tool_check_home">Check the Home Button</string>
@@ -269,10 +267,10 @@
 <string name="launcher_tool_restore_desc">Home opens the launcher your TV came with again. Do this before uninstalling Nuvio.</string>
 <string name="launcher_tool_disable_stock">Turn Off the TV\'s Own Launcher</string>
 <string name="launcher_tool_disable_stock_desc">Home then has only Nuvio to open. If Home ever shows a black screen, turn it back on here.</string>
-<string name="launcher_tool_disable_stock_confirm">Turn off the TV\'s own launcher? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_disable_stock_confirm">Turn off the TV\'s own launcher? If Home ever shows a black screen, turn it back on from Settings → Home Button → Troubleshooting.</string>
 <string name="launcher_tool_uninstall_stock">Remove the TV\'s Own Launcher</string>
 <string name="launcher_tool_uninstall_stock_desc">Like turning it off, but it stays off after a restart (a Chromecast turns it back on). Riskier for the same reason.</string>
-<string name="launcher_tool_uninstall_stock_confirm">Remove the TV\'s own launcher for this user? If Home ever shows a black screen, turn it back on from Settings → Launcher → Troubleshooting.</string>
+<string name="launcher_tool_uninstall_stock_confirm">Remove the TV\'s own launcher for this user? If Home ever shows a black screen, turn it back on from Settings → Home Button → Troubleshooting.</string>
 <string name="launcher_tool_enable_stock">Turn the TV\'s Own Launcher Back On</string>
 <string name="launcher_tool_enable_stock_desc">Undoes both of the above. Use this if Home shows a black screen.</string>
 <string name="launcher_tool_working">Working…</string>
@@ -283,7 +281,7 @@
     
 <string name="top_bar_settings">Settings</string>
     
-<string name="wizard_later">You can do any of this later in Settings → Launcher.</string>
+<string name="wizard_later">You can do any of this later in Settings → Home Button.</string>
     
 <string name="wizard_make_home">Make This the Home App</string>
     
@@ -372,12 +370,10 @@
         <item quantity="other">%1$d hours</item>
     </plurals>
 
-    <string name="launcher_settings_subtitle">The Home button, app tiles and Now Playing.</string>
 <string name="launcher_settings_section_home">Home Button</string>
 <string name="launcher_settings_home_button">Home Button</string>
 <string name="launcher_settings_home_works">Opens Nuvio</string>
 <string name="launcher_settings_home_not_set">Not set up</string>
-<string name="launcher_settings_section_apps">App Tiles</string>
 <string name="launcher_settings_apps_row_shown">Show Apps Row on Home</string>
 <string name="launcher_settings_tile_style">Apps Home Row Style</string>
 <string name="launcher_settings_tile_pill">Pill</string>

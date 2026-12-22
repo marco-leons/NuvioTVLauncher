@@ -4,18 +4,9 @@ import android.content.Context
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -26,7 +17,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -41,72 +31,21 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import java.text.DateFormat
 import java.util.Date
 
-/**
- * Live TV settings are one place in Settings with a row of tabs across the top of it (Setup,
- * Guide, Playback, Recordings, Integration): [HUB] is that tabbed page. [ALL] is the old single
- * long list, kept for the guide's long-press menu. The others are the tabs themselves.
- */
+/** The Live TV pages of Settings, all drawn by [LiveTvSettingsContent]. */
 internal enum class LiveTvPage(
     @androidx.annotation.StringRes val title: Int,
-    @androidx.annotation.StringRes val subtitle: Int,
-    @androidx.annotation.StringRes val tab: Int = 0
+    @androidx.annotation.StringRes val subtitle: Int
 ) {
-    HUB(R.string.iptv_settings_live_tv, R.string.iptv_settings_playlists_tv_guide_and_channel_options),
-    MAIN(R.string.iptv_settings_live_tv, R.string.iptv_settings_your_playlists_guides_channels_groups_and_parental_controls, R.string.iptv_settings_setup),
-    GUIDE(R.string.iptv_settings_live_tv, R.string.iptv_settings_how_the_guide_looks_and_behaves_while_you, R.string.iptv_settings_guide),
-    PLAYBACK(R.string.iptv_settings_live_tv, R.string.iptv_settings_picture_sound_and_pausing, R.string.iptv_settings_playback),
-    RECORDINGS(R.string.iptv_settings_live_tv, R.string.iptv_settings_recordings_tab_subtitle, R.string.iptv_settings_recordings),
-    ON_DEMAND(R.string.iptv_settings_on_demand, R.string.iptv_settings_movies_and_shows_from_your_provider, R.string.iptv_settings_on_demand),
-    INTEGRATION(R.string.iptv_settings_live_tv, R.string.iptv_settings_how_live_tv_shows_up_in_the_rest, R.string.iptv_settings_integration)
+    SOURCES(R.string.iptv_settings_playlists_guides, R.string.settings_live_sources_subtitle),
+    CHANNELS(R.string.settings_live_channels, R.string.settings_live_channels_subtitle),
+    GUIDE(R.string.iptv_settings_guide, R.string.settings_live_guide_subtitle),
+    WATCHING(R.string.settings_live_watching, R.string.settings_live_watching_subtitle),
+    RECORDINGS(R.string.iptv_settings_recordings, R.string.iptv_settings_recordings_tab_subtitle),
+    ON_DEMAND(R.string.iptv_settings_on_demand, R.string.iptv_settings_movies_and_shows_from_your_provider),
+    PARENTAL(R.string.iptv_settings_parental_controls, R.string.settings_live_parental_subtitle),
+    /** Opened from System, About & Diagnostics. */
+    REPORTS(R.string.settings_live_reports, R.string.settings_live_reports_subtitle)
 }
-
-private val LIVE_TABS = listOf(LiveTvPage.MAIN, LiveTvPage.GUIDE, LiveTvPage.PLAYBACK, LiveTvPage.RECORDINGS, LiveTvPage.INTEGRATION)
-
-/** The row of tabs across the top of Live TV settings; moving onto one shows it. */
-@Composable
-@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: (LiveTvPage) -> Unit) {
-    val context = LocalContext.current
-    // Coming up from the page below lands on the tab you're on, not whichever one is nearest.
-    // Only the tab you're on can take focus from outside the row; once focus is in the row, all can.
-    var rowHasFocus by remember { mutableStateOf(false) }
-    androidx.compose.foundation.layout.Row(
-        Modifier.fillMaxWidth()
-            .horizontalScroll(androidx.compose.foundation.rememberScrollState())
-            .onFocusChanged { rowHasFocus = it.hasFocus }
-            .focusGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        LIVE_TABS.forEach { tab ->
-            var focused by remember { mutableStateOf(false) }
-            val on = tab == selected
-            val shape = androidx.compose.foundation.shape.RoundedCornerShape(50)
-            Text(
-                context.getString(tab.tab),
-                color = if (focused) NuvioTheme.colors.OnSecondary else if (on) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
-                style = MaterialTheme.typography.labelLarge,
-                modifier = Modifier
-                    .then(if (on && first != null) Modifier.focusRequester(first) else Modifier)
-                    .focusProperties { canFocus = on || rowHasFocus }
-                    .clip(shape)
-                    .background(
-                        when {
-                            focused -> NuvioTheme.colors.Secondary
-                            on -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.14f)
-                            else -> androidx.compose.ui.graphics.Color.White.copy(alpha = 0.06f)
-                        }
-                    )
-                    .onFocusChanged { focused = it.isFocused; if (it.isFocused) onSelect(tab) }
-                    .clickable { onSelect(tab) }
-                    .padding(horizontal = 18.dp, vertical = 9.dp)
-            )
-        }
-    }
-}
-
-
-/** On the sub-tabs the sections sit open (there are only a few per tab), not folded. */
-internal val LocalLiveFlat = androidx.compose.runtime.compositionLocalOf { false }
 
 /** Match Frame Rate's choices, worded as in Nuvio's own Playback settings. */
 internal fun frameRateModes(context: Context) = listOf(
@@ -207,59 +146,38 @@ internal fun sourceStatus(context: Context, enabled: Boolean, updated: Long, err
     return parts.joinToString(" · ")
 }
 
-/**
- * One folding section of Live TV settings, in Nuvio's own settings style: a header row with the
- * section's icon, name and a one-line summary; OK opens or closes it.
- */
+/** One section of a Live TV settings page: its icon, name and a one-line summary over its rows. */
 @Composable
 internal fun LiveSection(
     title: String,
     summary: String,
     icon: androidx.compose.ui.graphics.vector.ImageVector,
-    open: Boolean,
-    onToggle: () -> Unit,
-    modifier: Modifier = Modifier,
-    /** Flat tabs: the first section takes the focus coming in (its first row). */
+    /** The page's first section takes the focus coming in (its first row). */
     focusFirst: FocusRequester? = null,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
-    if (LocalLiveFlat.current) {
-        // A sub-tab: sections sit open under a plain heading (nothing to fold, only a few per tab).
-        Column(
-            if (focusFirst != null) Modifier.focusRequester(focusFirst).focusGroup() else Modifier
-        ) {
-            SettingsGroupCard {
-                androidx.compose.foundation.layout.Row(
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.xxs),
-                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(14.dp)
-                ) {
-                    androidx.tv.material3.Icon(
-                        imageVector = icon,
-                        contentDescription = null,
-                        tint = NuvioTheme.colors.TextSecondary,
-                        modifier = Modifier.size(20.dp)
-                    )
-                    Column {
-                        Text(text = title, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-                        Text(text = summary, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-                    }
+    Column(
+        if (focusFirst != null) Modifier.focusRequester(focusFirst).focusGroup() else Modifier
+    ) {
+        SettingsGroupCard {
+            androidx.compose.foundation.layout.Row(
+                modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.xxs),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                androidx.tv.material3.Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = NuvioTheme.colors.TextSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Column {
+                    Text(text = title, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+                    Text(text = summary, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
                 }
-                content()
             }
+            content()
         }
-        return
-    }
-    SettingsGroupCard {
-        SettingsActionRow(
-            title = title,
-            subtitle = summary,
-            leadingIcon = icon,
-            trailingIcon = if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
-            onClick = onToggle,
-            modifier = modifier
-        )
-        if (open) content()
     }
 }
 

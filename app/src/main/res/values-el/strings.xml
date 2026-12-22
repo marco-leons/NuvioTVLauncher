@@ -337,8 +337,6 @@
   <string name="appearance_font_subtitle">Επιλέξτε την αγαπημένη σας γραμματοσειρά</string>
   <string name="appearance_font_dialog_title">Επιλογή γραμματοσειράς</string>
   <!-- ThemeSettingsScreen -->
-  <string name="appearance_title">Εμφάνιση</string>
-  <string name="appearance_subtitle">Επιλέξτε χρωματικό θέμα, γραμματοσειρά και γλώσσα</string>
   <string name="appearance_color_theme">Χρωματικό θέμα</string>
   <string name="appearance_color_theme_subtitle">Επιλέξτε το χρώμα έμφασης που χρησιμοποιείται στην εφαρμογή</string>
   <string name="theme_color_crimson">Βυσσινί</string>
@@ -380,8 +378,6 @@
   <string name="appearance_amoled_surfaces_mode_subtitle">Κάνει επίσης κάρτες, πάνελ και κοντέινερ καθαρά μαύρα</string>
   <string name="appearance_startup_splash">Οθόνη εκκίνησης</string>
   <string name="appearance_startup_splash_subtitle">Εμφάνιση λογοτύπου και ένδειξης φόρτωσης μετά την επιλογή προφίλ</string>
-  <string name="appearance_font_and_language">Γραμματοσειρά και γλώσσα</string>
-  <string name="appearance_font_and_language_subtitle">Επιλέξτε γραμματοσειρά και τοπική ρύθμιση που θα χρησιμοποιούνται στην εφαρμογή</string>
   <string name="cd_selected">Επιλεγμένο</string>
   <!-- AboutScreen -->
   <string name="about_title">Σχετικά</string>
@@ -437,13 +433,9 @@
   <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
   <string name="licenses_attributions_libmpv_body">Χρησιμοποιείται ως μηχανή αναπαραγωγής Android. Το wrapper libmpv-android διατίθεται υπό την άδεια MIT· το mpv/libmpv και τα ενσωματωμένα native στοιχεία διατηρούν τους αρχικούς όρους άδειας.</string>
   <!-- SettingsScreen categories -->
-  <string name="settings_experience">Εμπειρία</string>
   <string name="settings_profiles">Προφίλ</string>
-  <string name="settings_layout">Διάταξη</string>
-  <string name="settings_integration">Ενσωματώσεις</string>
   <string name="settings_playback">Αναπαραγωγή</string>
   <string name="settings_advanced">Για προχωρημένους</string>
-  <string name="settings_advanced_subtitle">Εκτέλεση διαγνωστικών ταχύτητας δικτύου</string>
   <string name="experience_mode_essential">Βασική</string>
   <string name="experience_mode_advanced">Προχωρημένη</string>
   <string name="experience_mode_choose_title">Επιλέξτε την εμπειρία Nuvio σας</string>
@@ -502,7 +494,6 @@
   <string name="experience_mode_switch_to_essential">Μετάβαση σε Βασική</string>
   <string name="experience_mode_switch_to_essential_subtitle">Απόκρυψη προχωρημένων επιλογών ρύθμισης χωρίς αλλαγή των αποθηκευμένων τιμών σας.</string>
   <string name="experience_mode_switch_to_advanced">Μετάβαση σε Προχωρημένη</string>
-  <string name="experience_mode_switch_to_advanced_header_subtitle">Μεταβείτε στην Προχωρημένη για πλήρεις ρυθμίσεις.</string>
   <string name="experience_mode_switch_to_advanced_subtitle">Εμφάνιση πλήρων ρυθμίσεων για διάταξη, πρόσθετα, ενσωματώσεις, καταλόγους, συλλογές και βελτιστοποίηση.</string>
   <string name="experience_mode_confirm_essential_title">Μετάβαση σε Βασική;</string>
   <string name="experience_mode_confirm_advanced_title">Μετάβαση σε Προχωρημένη;</string>
@@ -521,9 +512,7 @@
   <string name="network_connection_wifi">Wi-Fi</string>
   <string name="network_connection_ethernet">Ethernet</string>
   <string name="network_connection_offline">Εκτός σύνδεσης</string>
-  <string name="advanced_section_performance">Απόδοση &amp; πλοήγηση</string>
   <string name="advanced_section_diagnostics">Διαγνωστικά</string>
-  <string name="advanced_section_cache">Προσωρινή μνήμη</string>
   <string name="advanced_fast_horizontal_navigation">Γρήγορη οριζόντια πλοήγηση</string>
   <string name="advanced_fast_horizontal_navigation_subtitle">Αύξηση ταχύτητας επανάληψης D-pad στις σειρές, διατηρώντας ενεργό το throttling επανάληψης.</string>
   <string name="advanced_nuvio_focus_scroll">Κύλιση εστίασης Nuvio</string>
@@ -546,16 +535,10 @@
   <string name="account_stat_library">βιβλιοθήκη</string>
   <string name="account_stat_progress">πρόοδος</string>
   <string name="account_stat_watched">προβληθέντα</string>
-  <string name="settings_integrations_section">Ενσωματώσεις</string>
-  <string name="settings_integrations_section_subtitle">Διαχειριστείτε τις διαθέσιμες ενσωματώσεις</string>
   <string name="settings_tmdb_subtitle">Έλεγχοι εμπλουτισμού μεταδεδομένων</string>
   <string name="settings_mdblist_subtitle">Εξωτερικοί πάροχοι βαθμολογιών</string>
-  <string name="settings_animeskip_subtitle">Χρονοσημάνσεις παράλειψης εισαγωγής/επιλόγου anime</string>
-  <string name="settings_debrid_subtitle">Πειραματικές πηγές cloud λογαριασμού</string>
   <!-- PlaybackSettingsScreen -->
   <string name="settings_usenet_subtitle">Πάροχοι, indexers, αναπαραγωγή και διαγνωστικά</string>
-  <string name="playback_title">Ρυθμίσεις αναπαραγωγής</string>
-  <string name="playback_subtitle">Διαμόρφωση αναπαραγωγής βίντεο και επιλογών υποτίτλων</string>
   <string name="cd_decrease">Μείωση</string>
   <string name="cd_increase">Αύξηση</string>
   <string name="action_cancel">Ακύρωση</string>
@@ -614,7 +597,6 @@
   <string name="supporters_since_unknown">Υποστηρίζει με υπερηφάνεια το Nuvio</string>
   <!-- PlaybackSettingsSections -->
   <string name="playback_section_player_title">Πρόγραμμα αναπαραγωγής</string>
-  <string name="playback_section_player_title_desc">Προεπιλεγμένο πρόγραμμα αναπαραγωγής, εσωτερική μηχανή και εφεδρική εναλλαγή σε περίπτωση σφάλματος.</string>
   <string name="playback_section_stream_selection">Επιλογή ροής</string>
   <string name="playback_section_stream_selection_desc">Πώς επιλέγεται μια ροή όταν πατάτε αναπαραγωγή.</string>
   <string name="playback_section_up_next">Επόμενο</string>
@@ -623,8 +605,6 @@
   <string name="playback_section_skip_desc">Παράλειψη εισαγωγών, ανασκοπήσεων και τίτλων.</string>
   <string name="playback_section_interface">Διεπαφή προγράμματος αναπαραγωγής</string>
   <string name="playback_section_interface_desc">Επικαλύψεις, ρολόι και λεπτομέρειες που εμφανίζονται κατά την αναπαραγωγή.</string>
-  <string name="playback_section_audio_only_desc">Γλώσσες, αποκωδικοποίηση και έξοδος ήχου.</string>
-  <string name="playback_section_video_desc">Ταίριασμα ρυθμού καρέ, Dolby Vision και HDR.</string>
   <string name="playback_default_player">Προεπιλεγμένο πρόγραμμα αναπαραγωγής</string>
   <string name="playback_external_player_label">Εξωτερικό πρόγραμμα αναπαραγωγής</string>
   <string name="playback_afr_mode">Ταίριασμα ρυθμού καρέ</string>
@@ -678,7 +658,6 @@
   <string name="playback_release_decoder_on_background">Απελευθέρωση αποκωδικοποιητή στο παρασκήνιο</string>
   <string name="playback_release_decoder_on_background_sub">Ελευθερώνει τον αποκωδικοποιητή βίντεο όταν το Nuvio πηγαίνει στο παρασκήνιο. Ενεργοποιήστε το αν η αναπαραγωγή αποτυγχάνει με σφάλμα αποκωδικοποιητή μετά την επιστροφή στην εφαρμογή. Το πρόγραμμα αναπαραγωγής φορτώνει ξανά κατά την επιστροφή, ακόμη και μετά την προφύλαξη οθόνης</string>
   <string name="playback_section_subtitles">Υπότιτλοι</string>
-  <string name="playback_section_subtitles_desc">Γλώσσα, στυλ και τρόπος απόδοσης.</string>
   <string name="playback_afr_off">Απενεργοποιημένο</string>
   <string name="playback_afr_off_sub">Να μην αλλάζει ο ρυθμός ανανέωσης οθόνης.</string>
   <string name="playback_afr_on_start">Κατά την έναρξη</string>
@@ -732,7 +711,6 @@
   <string name="audio_night_mode_strong_desc">Έως +15 dB, για προβολή αργά το βράδυ σε χαμηλή ένταση</string>
   <string name="audio_remember_delay_per_device">Απομνημόνευση καθυστέρησης ήχου ανά συσκευή</string>
   <string name="audio_remember_delay_per_device_sub">Αποθήκευση και επαναφορά της καθυστέρησης ήχου του προγράμματος αναπαραγωγής για την τρέχουσα έξοδο ήχου</string>
-  <string name="audio_advanced_section">Για προχωρημένους ήχος</string>
   <string name="audio_advanced_warning">Αυτές οι ρυθμίσεις μπορεί να προκαλέσουν προβλήματα σε ορισμένες συσκευές. Αλλάξτε μόνο αν ξέρετε τι κάνετε.</string>
   <string name="audio_number_of_channels">Αριθμός καναλιών</string>
   <string name="audio_number_of_channels_desc">Ορίζει τη διάταξη ηχείων που χρησιμοποιείται για downmix FFmpeg.</string>
@@ -809,7 +787,6 @@
   <string name="sub_shadow_opacity">Αδιαφάνεια σκιάς</string>
   <string name="sub_shadow_size">Μέγεθος σκιάς</string>
   <string name="sub_reset_appearance">Επαναφορά εμφάνισης</string>
-  <string name="sub_advanced_section">Προχωρημένη απόδοση υποτίτλων</string>
   <string name="sub_libass">Χρήση libass για υποτίτλους ASS/SSA</string>
   <string name="sub_libass_sub">Προχωρημένη απόδοση ASS/SSA (στυλ, τοποθέτηση, κινούμενα σχέδια)</string>
   <string name="sub_libass_render_scale">Ανάλυση απόδοσης υποτίτλων</string>
@@ -884,8 +861,6 @@
   <string name="autoplay_regex_presets">Προκαθορισμένα</string>
   <string name="autoplay_invalid_regex">Μη έγκυρο μοτίβο κανονικής έκφρασης</string>
   <!-- LayoutSettingsScreen -->
-  <string name="layout_title">Ρυθμίσεις διάταξης</string>
-  <string name="layout_subtitle">Προσαρμογή διάταξης αρχικής οθόνης, ορατότητας περιεχομένου και συμπεριφοράς αφισών</string>
   <string name="layout_classic">Κλασική προβολή</string>
   <string name="layout_grid">Προβολή πλέγματος</string>
   <string name="layout_modern">Μοντέρνα προβολή</string>
@@ -893,15 +868,10 @@
   <string name="layout_grid_desc">Περιήγηση σε κάθετα πλέγμα με ηρωική ενότητα</string>
   <string name="layout_modern_desc">Σταθερή ηρωική ενότητα με μία ενεργή σειρά για γρηγορότερη περιήγηση</string>
   <string name="layout_section_home">Διάταξη αρχικής οθόνης</string>
-  <string name="layout_section_home_desc">Επιλογή δομής και πηγής ηρωικής ενότητας.</string>
   <string name="layout_landscape_posters">Οριζόντιες αφίσες</string>
   <string name="layout_landscape_posters_sub">Εναλλαγή μεταξύ πορτρέτου και οριζόντιων καρτών για τη μοντέρνα προβολή.</string>
   <string name="layout_hero_catalogs">Καταλόγοι ηρωικής ενότητας</string>
   <string name="layout_hero_catalogs_sub">Επιλογή ενός ή περισσότερων καταλόγων για περιεχόμενο ηρωικής ενότητας.</string>
-  <string name="layout_section_content">Περιεχόμενο αρχικής οθόνης</string>
-  <string name="layout_section_content_desc">Έλεγχος τι εμφανίζεται στην αρχική οθόνη και στην αναζήτηση.</string>
-  <string name="layout_section_sidebar">Πλευρική μπάρα &amp; πλοήγηση</string>
-  <string name="layout_section_sidebar_desc">Στυλ πλευρικής μπάρας και πού εμφανίζεται η Ανακάλυψη.</string>
   <string name="layout_section_card_depth_desc">Φωτισμός άκρων και λάμψη στις κάρτες εικόνων.</string>
   <string name="layout_section_custom_poster_desc">Χρήση εικόνων από εξωτερική υπηρεσία αφισών.</string>
   <string name="layout_collapse_sidebar">Σύμπτυξη πλευρικής μπάρας</string>
@@ -935,8 +905,6 @@
   <string name="layout_catalog_type_sub">Εμφάνιση επιθέματος τύπου δίπλα στο όνομα καταλόγου (Ταινία/Σειρά).</string>
   <string name="layout_hide_unreleased">Απόκρυψη μη κυκλοφορημένου περιεχομένου</string>
   <string name="layout_hide_unreleased_sub">Απόκρυψη ταινιών και σειρών που δεν έχουν κυκλοφορήσει ακόμα.</string>
-  <string name="layout_section_detail">Σελίδα λεπτομερειών</string>
-  <string name="layout_section_detail_desc">Ρυθμίσεις για την οθόνη λεπτομερειών και επεισοδίων.</string>
   <string name="layout_overall_ratings">Συνολικές βαθμολογίες</string>
   <string name="layout_overall_ratings_sub_on">Οι τυπικές βαθμολογίες και οι βαθμολογίες TMDB εμφανίζονται.</string>
   <string name="layout_overall_ratings_sub_off">Οι τυπικές βαθμολογίες και οι βαθμολογίες TMDB είναι κρυμμένες. Οι ρυθμίσεις παρόχου MDBList έχουν προτεραιότητα στις σελίδες λεπτομερειών.</string>
@@ -946,7 +914,6 @@
   <string name="layout_ratings_hide">Απόκρυψη</string>
   <string name="layout_ratings_hide_unwatched">Απόκρυψη μη προβληθέντων</string>
   <string name="layout_section_continue_watching">Συνέχεια παρακολούθησης</string>
-  <string name="layout_section_continue_watching_desc">Ρυθμίσεις για την ενότητα Συνέχεια παρακολούθησης.</string>
   <string name="layout_cw_enabled">Εμφάνιση Συνέχειας παρακολούθησης</string>
   <string name="layout_cw_enabled_sub">Εμφάνιση της σειράς Συνέχεια παρακολούθησης στην αρχική οθόνη.</string>
   <string name="layout_use_episode_thumbnails_cw">Χρήση μικρογραφιών επεισοδίων στη Συνέχεια παρακολούθησης</string>
@@ -1159,7 +1126,6 @@
   <string name="mdblist_library_lists_summary">%1$d από %2$d ορατές</string>
   <string name="tracking_mdblist_features_title">Δυνατότητες MDBList</string>
   <string name="tracking_mdblist_features_subtitle">Ρυθμίσεις ειδικά για το MDBList</string>
-  <string name="debrid_title">Συνδεδεμένες υπηρεσίες</string>
   <string name="debrid_subtitle">Συνδέστε λογαριασμούς για συνδέσμους και πρόσβαση στη βιβλιοθήκη</string>
   <string name="debrid_experimental_notice">Η υποστήριξη Debrid είναι πειραματική και μπορεί να διατηρηθεί, να αλλάξει ή να αφαιρεθεί αργότερα.</string>
   <string name="debrid_cloud_library">Βιβλιοθήκη cloud</string>
@@ -1561,8 +1527,6 @@
   <string name="addon_pending_collections_updated">Οι συλλογές ενημερώθηκαν</string>
   <string name="addon_pending_collections_replace">%1$d συλλογές θα αντικαταστήσουν τις τρέχουσες συλλογές</string>
   <!-- CatalogOrderScreen -->
-  <string name="catalog_order_title">Αναδιάταξη καταλόγων αρχικής οθόνης</string>
-  <string name="catalog_order_subtitle">Ελέγχει τη σειρά των γραμμών καταλόγων στην Αρχική (Classic + Modern + Grid).</string>
   <string name="catalog_order_follow_addons">Ακολουθεί τη σειρά πρόσθετων</string>
   <string name="catalog_order_follow_addons_desc">Οι κατάλογοι ακολουθούν τη σειρά manifest των πρόσθετων. Οι συλλογές μπορούν ακόμη να μετακινηθούν μεταξύ πρόσθετων.</string>
   <string name="catalog_order_empty">Δεν υπάρχουν ακόμα διαθέσιμοι κατάλογοι αρχικής οθόνης.</string>
@@ -2788,7 +2752,6 @@
   <!-- Missing Greek locale parity -->
   <string name="playback_external_forward_subtitles">Προώθηση υποτίτλων στο εξωτερικό πρόγραμμα αναπαραγωγής</string>
   <string name="playback_external_forward_subtitles_sub">Ανάκτηση υποτίτλων στην προτιμώμενη γλώσσα σας από πρόσθετα και αποστολή τους στο εξωτερικό πρόγραμμα αναπαραγωγής.</string>
-  <string name="video_section">Βίντεο</string>
   <string name="dv7_handling_title">Χειρισμός Dolby Vision Profile 7</string>
   <string name="dv7_handling_dialog_subtitle">Επιλέξτε πώς θα γίνεται επεξεργασία των ροών DV Profile 7 κατά την αναπαραγωγή.</string>
   <string name="dv7_mode_auto">Αυτόματο (προτείνεται)</string>
@@ -2803,8 +2766,6 @@
   <string name="audio_dv5_to_dv81_sub">Σηματοδοτεί τις ροές Profile 5 ως Profile 8.1 για έξοδο συμβατή με HDR10. Βοηθά σε συσκευές χωρίς native αποκωδικοποιητή DV5.</string>
   <string name="audio_dv7_preserve_mapping_title">Διατήρηση χαρτογράφησης DV (DV7 σε DV8.1)</string>
   <string name="audio_dv7_preserve_mapping_sub">Διατηρεί το αρχικό tone-mapping του δημιουργού με κόστος ελαφρώς μεγαλύτερη επεξεργασία ανά καρέ.</string>
-  <string name="layout_section_streams">Ροές</string>
-  <string name="layout_section_streams_desc">Ρυθμίσεις εμφάνισης για αποτελέσματα ροών και πάνελ πηγών του προγράμματος αναπαραγωγής.</string>
   <string name="debrid_stream_sort_original">Αρχική σειρά</string>
   <string name="debrid_stream_sort_best_quality">Καλύτερη ποιότητα πρώτα</string>
   <string name="debrid_stream_sort_largest">Μεγαλύτερα πρώτα</string>
@@ -3057,7 +3018,6 @@
   <string name="diag_section_outcome">Έκβαση</string>
   <string name="web_debrid_intro_title">Προσαρμογή ροών Debrid</string>
   <string name="action_switch">Εναλλαγή</string>
-  <string name="settings_content_discovery">Περιεχόμενο &amp; Ανακάλυψη</string>
   <string name="web_debrid_max_size_gb">Μέγιστο μέγεθος (GB)</string>
   <string name="stream_test_error_prefix">Σφάλμα: %1$s</string>
   <string name="web_debrid_status_load_error">Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων Debrid</string>
@@ -3095,7 +3055,6 @@
   <string name="web_debrid_per_resolution">Ανά ανάλυση</string>
   <string name="licenses_attributions_premiumize_body">Το Nuvio συνδέεται με το Premiumize για έλεγχο ταυτότητας λογαριασμού, πρόσβαση στη βιβλιοθήκη cloud, ελέγχους προσωρινής μνήμης cache και λειτουργίες αναπαραγωγής στο cloud. Το Nuvio δεν συνδέεται ούτε υποστηρίζεται επίσημα από το Premiumize.</string>
   <string name="web_stream_badge_importing">Εισαγωγή…</string>
-  <string name="settings_content_discovery_subtitle">Πρόσθετα, plugins, κατάλογοι και πηγές ανακάλυψης</string>
   <string name="diag_label_last_convert">Τελευταία μετατροπή</string>
   <string name="diag_label_custom_buffers">Προσαρμοσμένα buffer</string>
   <string name="diag_label_rebuffers">Επαναφορτίσεις buffer</string>
@@ -3127,7 +3086,6 @@
   <string name="diag_label_dv_bridge">Γέφυρα DV</string>
   <string name="settings_stream_badge_position_dialog_description">Επιλέξτε πού εμφανίζονται τα σήματα των ροών στις κάρτες ροών.</string>
   <string name="diag_label_custom_network_cache">Προσαρμοσμένο δίκτυο/προσωρινή μνήμη</string>
-  <string name="advanced_section_startup">Εκκίνηση &amp; έξοδος</string>
   <string name="advanced_section_network_tests">Δοκιμές δικτύου</string>
   <string name="advanced_section_dv_diagnostics">Διαγνωστικά DV</string>
   <string name="web_debrid_intro_copy">Προσαρμόστε τις ετικέτες ροών, τα φίλτρα και την ταξινόμηση που χρησιμοποιούνται για τα αποτελέσματα άμεσου Debrid.</string>
@@ -3160,8 +3118,6 @@
   <string name="account_sign_out_confirm_subtitle">Θα χρειαστεί να συνδεθείτε ξανά για να συγχρονίσετε τη βιβλιοθήκη, την πρόοδο παρακολούθησης, τα πρόσθετα και τα plugins σε αυτήν τη συσκευή.</string>
   <string name="appearance_settings_style">Στυλ ρυθμίσεων</string>
   <string name="appearance_settings_style_subtitle">Επιλέξτε πώς εμφανίζονται οι οθόνες ρυθμίσεων</string>
-  <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>
-  <string name="appearance_launcher_artwork_subtitle">Επιλέξτε πώς εμφανίζεται το Nuvio στην αρχική οθόνη του TV σας</string>
   <string name="ambient_mode_title">Λειτουργία περιβάλλοντος</string>
   <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας όταν η τηλεόραση είναι σε αδράνεια</string>
   <string name="ambient_mode_enabled_subtitle">Γέμισμα της οθόνης με εικόνες φόντου μετά από περίοδο χωρίς είσοδο από το τηλεχειριστήριο</string>
@@ -3262,8 +3218,6 @@
   <string name="autosync_status_failed">Απέτυχε</string>
   <string name="stream_resume_from_time">Συνέχεια από %1$s</string>
   <string name="stream_resume_from_percent">Συνέχεια από %1$d%%</string>
-    <string name="settings_home_screen_rows">Σειρές αρχικής οθόνης</string>
-    <string name="settings_home_screen_rows_subtitle">Επιλέξτε τη σειρά των σειρών στην αρχική οθόνη</string>
   <string name="player_disc_titles">Τίτλοι δίσκου</string>
   <string name="player_disc_title_feature">Ταινία · %1$d λεπτά</string>
   <string name="player_disc_title_extra">Έξτρα · %1$d λεπτά</string>

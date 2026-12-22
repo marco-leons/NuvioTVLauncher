@@ -41,6 +41,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -59,6 +60,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.youtube.YouTubeSettings
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.poster.CustomPosterScreen
 import com.nuvio.tv.domain.model.CardDepthStyle
@@ -80,8 +82,12 @@ import com.nuvio.tv.ui.components.cardDepthVisual
 @Composable
 internal fun LayoutContinueWatchingSection(
     uiState: LayoutSettingsUiState,
-    onEvent: (LayoutSettingsEvent) -> Unit
+    onEvent: (LayoutSettingsEvent) -> Unit,
+    /** Essential mode has only the two switches for what shows. */
+    essentialMode: Boolean = false
 ) {
+    val context = LocalContext.current
+    var nuTubeOnHome by remember { mutableStateOf(YouTubeSettings.continueWatchingOnHome(context)) }
     var showSortModeDialog by rememberSaveable { mutableStateOf(false) }
     var showClickActionDialog by rememberSaveable { mutableStateOf(false) }
 
@@ -91,8 +97,17 @@ internal fun LayoutContinueWatchingSection(
         checked = uiState.continueWatchingEnabled,
         onToggle = { onEvent(LayoutSettingsEvent.SetContinueWatchingEnabled(!uiState.continueWatchingEnabled)) }
     )
+    SettingsToggleRow(
+        title = stringResource(R.string.youtube_settings_continue_watching_on_home),
+        subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
+        checked = nuTubeOnHome,
+        onToggle = {
+            nuTubeOnHome = !nuTubeOnHome
+            YouTubeSettings.setContinueWatchingOnHome(context, nuTubeOnHome)
+        }
+    )
 
-    if (uiState.continueWatchingEnabled) {
+    if (uiState.continueWatchingEnabled && !essentialMode) {
         val firstStyleFocusRequester = remember { FocusRequester() }
         Row(
             modifier = Modifier

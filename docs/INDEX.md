@@ -18,9 +18,17 @@ Read these before grepping; grep only inside the package they point to.
 | Radio station logos, country picker | `radio/RadioLogos.kt` (sharper logos from station sites), `radio/RadioCountryPicker.kt` |
 | Radio (tab in Music, side menu entry, Home rows) | `radio/*` (Radio Browser API, favourites, `RadioTab`, `RadioPlayback` into `MusicPlayer`, `RadioSongLike` likes the song on air); Home rows `livetv/home/HomeRadioRows.kt` |
 | Music playlist rows and Your Music on Home (Add a row › nuTube & Music) | `livetv/home/HomeMusicPlaylistRows.kt` (local playlists from `MusicLibrary`, account ones from `MusicAccountRepository.playlists()`); Music's own Home rows `livetv/home/HomeMusicRows.kt` (`MusicHomeFeed`); Pin to Home and the pins `music/MusicHomePins.kt`; hold OK menu (Music and Home) `music/MusicItemMenu.kt` |
-| Top bar clock, weather, gear panel and its notifications | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `HomeNotifications.kt` (the panel's Notifications section); clock and weather on/off `LauncherClockVisibility.kt`, in Settings `settings/LauncherClockWeatherSettings.kt`; wiring `LauncherHomeOverlays.kt` |
+| Top bar clock, weather, gear panel and its notifications | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `HomeNotifications.kt` (the panel's Notifications section); clock and weather on/off `LauncherClockVisibility.kt`, in Settings `settings/HomeHeaderSettings.kt`; wiring `LauncherHomeOverlays.kt` |
 | Top bar Now Playing / sports score card | `ui/screens/home/HomeTopBarPlayingSlot.kt`, `HomeSportsCard.kt`; no alerts for the game being watched `core/launcher/LauncherWatchedGameAlerts.kt` (switch hooked into Sports settings) |
-| Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
+| Settings → Home Button | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
+| Settings menu: groups, pages, order | `ui/screens/settings/SettingsCatalog.kt` (order), `SettingsDetailPane.kt` (page → content), `SettingsSearchCatalogue.kt` (search) |
+| Settings → Home | Header, Continue Watching, Posters `settings/LayoutSettingsScreen.kt` (`LayoutPage`); clock, weather, Now Playing `HomeHeaderSettings.kt`; Apps `HomeAppsSettingsContent.kt`; Rows `HomeRowsSettingsContent.kt` + `ui/screens/addon/CatalogOrderScreen.kt` (the list) |
+| Settings → Look | Theme `settings/ThemeSettingsScreen.kt`; Side Menu `SideMenuSettingsContent.kt`; Movie & Show Page, Stream List `LayoutDetailSettings.kt`; Ambient Mode `AmbientModeSettings.kt` |
+| Settings → Playback | `settings/PlaybackSettingsModel.kt` (`PlaybackPage`, `PlaybackSection`), `PlaybackSettingsSections.kt` |
+| Settings → Sources | `settings/AddonsSettingsContent.kt`, `MediaServersSettingsScreen.kt`, `DebridSettingsScreen.kt`, `UsenetSourcesCard.kt`, `InfoRatingsSettingsContent.kt` |
+| Settings → Live TV | `settings/LiveTvSettingsContent.kt`, one `LiveTvPage` (in `LiveTvSettingsParts.kt`) per page |
+| Settings → Music, Music Accounts | `music/MusicSettingsScreen.kt` (`MusicSettingsList`, also the player's own settings), `settings/MusicSettingsPages.kt`; standard radio country `radio/RadioLibrary.kt` |
+| Settings → System | `settings/GeneralSettings.kt`, `VpnSettingsContent.kt` + `NetworkTests.kt`, `PerformanceSettings.kt`, `UpdateChannelSettings.kt`, `AboutScreen.kt` |
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainSidebarLegacy.kt` (`LegacySidebarButton`), `MainSidebarModern.kt`, `MainSidebarParts.kt`, `ModernSidebarBlurPanel.kt` |
 | Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
 | Home rows, layouts, Home landing | `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
@@ -89,7 +97,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |
 | `ui/screens/profile/ProfileSelectionScreen` | `ProfileSelection`: Grid, Editor, Pin |
 | `ui/screens/settings/LiveTvSettingsContent` | `LiveTvSettings`: Dialogs, Parts, Sync |
-| `ui/screens/settings/SettingsScreen` | `SettingsDetailPane`, `SettingsIntegrations` |
+| `ui/screens/settings/SettingsScreen` | `SettingsDetailPane` |
 | `ui/screens/settings/DebridSettingsScreen` | `DebridSettings`: Dialogs, Rules, Auth |
 | `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards. View model: Browse, Rows, Menu, Items, Playback |
 | `music/MusicLibraryScreen` | `MusicLibrary`: Rail, Tiles, Playlist |

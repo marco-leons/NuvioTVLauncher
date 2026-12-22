@@ -17,6 +17,7 @@ object RadioLibrary {
     private const val KEY_FAVORITES = "favorites"
     private const val KEY_RECENTS = "recents"
     private const val KEY_COUNTRY = "country"
+    private const val KEY_STANDARD_COUNTRY = "standard_country"
     private const val KEY_PICKED_COUNTRIES = "picked_countries"
     private const val MAX_PICKED_COUNTRIES = 12
     private const val MAX_RECENTS = 30
@@ -29,9 +30,17 @@ object RadioLibrary {
     private val _recents = MutableStateFlow<List<RadioStation>>(emptyList())
     val recents: StateFlow<List<RadioStation>> = _recents.asStateFlow()
 
-    /** The country (ISO 3166-1 code) whose popular stations Radio and Home show. Starts as the device's. */
+    /** The country (ISO 3166-1 code) the Radio tab is showing. Starts as the device's. */
     private val _country = MutableStateFlow(Locale.getDefault().country)
     val country: StateFlow<String> = _country.asStateFlow()
+
+    /** The country set in Settings for the Radio tab to open on. Null: the one picked last. */
+    private val _standardCountry = MutableStateFlow<String?>(null)
+    val standardCountry: StateFlow<String?> = _standardCountry.asStateFlow()
+
+    /** The country whose popular stations Home and the Music page show: the standard one, else the one picked last. */
+    private val _homeCountry = MutableStateFlow(_country.value)
+    val homeCountry: StateFlow<String> = _homeCountry.asStateFlow()
 
     /** Countries picked before, the latest first; the country picker lists them at the top. */
     private val _pickedCountries = MutableStateFlow<List<String>>(emptyList())
@@ -43,13 +52,29 @@ object RadioLibrary {
         prefs = store
         _favorites.value = RadioStation.listFromJson(store.getString(KEY_FAVORITES, null) ?: "[]")
         _recents.value = RadioStation.listFromJson(store.getString(KEY_RECENTS, null) ?: "[]")
-        store.getString(KEY_COUNTRY, null)?.let { _country.value = it }
+        _standardCountry.value = store.getString(KEY_STANDARD_COUNTRY, null)
+        openStandardCountry()
         _pickedCountries.value = store.getString(KEY_PICKED_COUNTRIES, null)
             ?.split(',')?.filter { it.isNotBlank() }.orEmpty()
     }
 
+    /** Back to the standard country (or the one picked last): another one picked in the tab is only for that visit. */
+    fun openStandardCountry() {
+        val code = _standardCountry.value ?: prefs?.getString(KEY_COUNTRY, null) ?: Locale.getDefault().country
+        _country.value = code
+        _homeCountry.value = code
+    }
+
+    fun setStandardCountry(code: String?) {
+        _standardCountry.value = code
+        prefs?.edit()?.putString(KEY_STANDARD_COUNTRY, code)?.apply()
+        openStandardCountry()
+    }
+
+    /** Picks [code] in the Radio tab. Home follows it, unless there is a standard country. */
     fun setCountry(code: String) {
         _country.value = code
+        if (_standardCountry.value == null) _homeCountry.value = code
         val picked = (listOf(code) + _pickedCountries.value.filter { it != code }).take(MAX_PICKED_COUNTRIES)
         _pickedCountries.value = picked
         prefs?.edit()

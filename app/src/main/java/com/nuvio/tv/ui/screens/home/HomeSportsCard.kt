@@ -74,7 +74,7 @@ internal interface HomeSportsEntryPoint {
     fun sportsRepository(): SportsRepository
 }
 
-/** The Settings → Launcher switch (on by default) and the games dismissed with a held OK. */
+/** The Settings → Home → Header switch (on by default) and the games dismissed with a held OK. */
 object HomeSportsScores {
     private const val PREFS = "launcher_home_sports"
     private const val KEY_ON = "card_on_home"

@@ -1,6 +1,5 @@
 @file:OptIn(ExperimentalTvMaterial3Api::class)
 
-
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.core.network.NetworkConnectionKind
@@ -11,28 +10,20 @@ import com.nuvio.tv.ui.util.keepLtr
 
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.SignalWifiOff
@@ -41,7 +32,6 @@ import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Wifi
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -51,8 +41,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -66,9 +54,9 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.data.local.Dv7HandlingMode
-import com.nuvio.tv.data.local.InternalPlayerEngine
-import com.nuvio.tv.domain.model.ExperienceMode
+import com.nuvio.tv.core.player.LastPlaybackDiagnostics
+import kotlinx.coroutines.CoroutineScope
+import androidx.compose.foundation.lazy.LazyListScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
@@ -78,20 +66,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-
-@dagger.hilt.EntryPoint
-@dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
-private interface ClearCwCacheEntryPoint {
-    fun cwEnrichmentCache(): com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
-    fun calendarRepository(): com.nuvio.tv.core.calendar.CalendarRepository
-    fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
-}
-
-@dagger.hilt.EntryPoint
-@dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
-private interface ProfileManagerEntryPoint {
-    fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
-}
 
 private enum class NetworkTestState { Idle, TestingLatency, TestingDownload, Done, Error }
 
@@ -186,85 +160,48 @@ private suspend fun fetchFastComUrls(context: android.content.Context): List<Str
     (0 until targets.length()).map { targets.getJSONObject(it).getString("url") }
 }
 
-@Composable
-fun AdvancedSettingsContent(
-    initialFocusRequester: FocusRequester? = null,
-    viewModel: AdvancedSettingsViewModel = hiltViewModel(),
-    experienceModeViewModel: ExperienceModeSettingsViewModel = hiltViewModel()
-) {
-    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
-    val context = LocalContext.current
-    var connectionType by remember { mutableStateOf(getConnectionType(context)) }
-    var testState by remember { mutableStateOf(NetworkTestState.Idle) }
-    var latencyMs by remember { mutableStateOf<Long?>(null) }
-    var downloadMbps by remember { mutableStateOf<Double?>(null) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+/** The speed test and the stream test, kept for as long as the page is open so scrolling doesn't stop them. */
+internal class NetworkTests(private val context: android.content.Context, private val scope: CoroutineScope) {
+    private var connectionType by mutableStateOf(getConnectionType(context))
+    private var testState by mutableStateOf(NetworkTestState.Idle)
+    private var latencyMs by mutableStateOf<Long?>(null)
+    private var downloadMbps by mutableStateOf<Double?>(null)
+    private var errorMessage by mutableStateOf<String?>(null)
 
-    val scope = rememberCoroutineScope()
-    val unknownError = stringResource(R.string.error_unknown)
+    // The stream test uses the last stream played.
+    private var lastStreamUrl by mutableStateOf<String?>(null)
+    private var lastHeadersMap = emptyMap<String, String>()
+    private var estimatedBitrate by mutableStateOf<Long?>(null)
+    private var streamTestState by mutableStateOf("Idle")
+    private var streamBaselineSpeed by mutableStateOf<Double?>(null)
+    private var streamParallel1Speed by mutableStateOf<Double?>(null)
+    private var streamParallel4Speed by mutableStateOf<Double?>(null)
+    private var streamParallel8Speed by mutableStateOf<Double?>(null)
+    private var streamParallel16Speed by mutableStateOf<Double?>(null)
+    private var streamErrorMessage by mutableStateOf<String?>(null)
 
-    // DV Diagnostics: reuse the playback settings store for the conversion-mode
-    // override and the last-playback diagnostics card.
-    val playbackVm: PlaybackSettingsViewModel = hiltViewModel()
-    val dvPlayerSettings by playbackVm.playerSettings.collectAsStateWithLifecycle(
-        initialValue = com.nuvio.tv.data.local.PlayerSettings()
-    )
-    val dvDiagnostics by playbackVm.lastPlaybackDiagnostics.collectAsStateWithLifecycle(
-        initialValue = com.nuvio.tv.core.player.LastPlaybackDiagnostics.EMPTY
-    )
-
-    // Stream Speed Test States
-    var streamTestState by remember { mutableStateOf("Idle") }
-    var streamBaselineSpeed by remember { mutableStateOf<Double?>(null) }
-    var streamParallel1Speed by remember { mutableStateOf<Double?>(null) }
-    var streamParallel4Speed by remember { mutableStateOf<Double?>(null) }
-    var streamParallel8Speed by remember { mutableStateOf<Double?>(null) }
-    var streamParallel16Speed by remember { mutableStateOf<Double?>(null) }
-    var streamErrorMessage by remember { mutableStateOf<String?>(null) }
-
-    val lastStreamUrl = dvDiagnostics.streamUrl
-    val lastHeadersJson = dvDiagnostics.headersJson
-
-    val lastHeadersMap = remember(lastHeadersJson) {
-        if (!lastHeadersJson.isNullOrBlank()) {
+    suspend fun useLastPlayback(playback: LastPlaybackDiagnostics) {
+        val url = playback.streamUrl
+        lastStreamUrl = url
+        lastHeadersMap = playback.headersJson?.takeIf { it.isNotBlank() }?.let { headers ->
             runCatching {
-                val json = org.json.JSONObject(lastHeadersJson)
-                val map = mutableMapOf<String, String>()
-                val keys = json.keys()
-                while (keys.hasNext()) {
-                    val key = keys.next()
-                    map[key] = json.getString(key)
-                }
-                map
-            }.getOrDefault(emptyMap())
-        } else {
-            emptyMap()
-        }
-    }
-
-    var estimatedBitrate by remember { mutableStateOf<Long?>(null) }
-
-    LaunchedEffect(dvDiagnostics) {
-        val formatBitrate = dvDiagnostics.videoBitrate.takeIf { it > 0 }?.toLong()
-        if (formatBitrate != null) {
-            estimatedBitrate = formatBitrate
-        } else if (!lastStreamUrl.isNullOrBlank() && dvDiagnostics.durationMs > 0) {
-            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-                val size = com.nuvio.tv.core.network.StreamSpeedTester.getStreamContentLength(lastStreamUrl, lastHeadersMap)
-                if (size > 0) {
-                    val durationSecs = dvDiagnostics.durationMs / 1000.0
-                    if (durationSecs > 0) {
-                        estimatedBitrate = ((size * 8.0) / durationSecs).toLong()
-                    }
-                }
+                val json = JSONObject(headers)
+                json.keys().asSequence().associateWith { json.getString(it) }
+            }.getOrNull()
+        }.orEmpty()
+        val formatBitrate = playback.videoBitrate.takeIf { it > 0 }?.toLong()
+        estimatedBitrate = when {
+            formatBitrate != null -> formatBitrate
+            url.isNullOrBlank() || playback.durationMs <= 0 -> null
+            else -> withContext(Dispatchers.IO) {
+                val size = com.nuvio.tv.core.network.StreamSpeedTester.getStreamContentLength(url, lastHeadersMap)
+                if (size > 0) ((size * 8.0) / (playback.durationMs / 1000.0)).toLong() else null
             }
-        } else {
-            estimatedBitrate = null
         }
     }
 
-    fun runStreamDiagnostics() {
-        if (lastStreamUrl.isNullOrBlank()) return
+    private fun runStreamDiagnostics() {
+        val url = lastStreamUrl?.takeIf { it.isNotBlank() } ?: return
         scope.launch {
             streamBaselineSpeed = null
             streamParallel1Speed = null
@@ -276,7 +213,7 @@ fun AdvancedSettingsContent(
             try {
                 streamTestState = "Baseline"
                 val baseline = com.nuvio.tv.core.network.StreamSpeedTester.runBaselineTest(
-                    lastStreamUrl,
+                    url,
                     lastHeadersMap
                 )
                 streamBaselineSpeed = baseline
@@ -292,7 +229,7 @@ fun AdvancedSettingsContent(
 
                 streamTestState = "Parallel1"
                 streamParallel1Speed = com.nuvio.tv.core.network.StreamSpeedTester.runParallelChunkTest(
-                    lastStreamUrl,
+                    url,
                     lastHeadersMap,
                     chunkSizeBytes = measureChunkBytes,
                     parallelConnections = 1
@@ -300,7 +237,7 @@ fun AdvancedSettingsContent(
 
                 streamTestState = "Parallel4"
                 streamParallel4Speed = com.nuvio.tv.core.network.StreamSpeedTester.runParallelChunkTest(
-                    lastStreamUrl,
+                    url,
                     lastHeadersMap,
                     chunkSizeBytes = measureChunkBytes,
                     parallelConnections = 4
@@ -308,7 +245,7 @@ fun AdvancedSettingsContent(
 
                 streamTestState = "Parallel8"
                 streamParallel8Speed = com.nuvio.tv.core.network.StreamSpeedTester.runParallelChunkTest(
-                    lastStreamUrl,
+                    url,
                     lastHeadersMap,
                     chunkSizeBytes = measureChunkBytes,
                     parallelConnections = 8
@@ -316,7 +253,7 @@ fun AdvancedSettingsContent(
 
                 streamTestState = "Parallel16"
                 streamParallel16Speed = com.nuvio.tv.core.network.StreamSpeedTester.runParallelChunkTest(
-                    lastStreamUrl,
+                    url,
                     lastHeadersMap,
                     chunkSizeBytes = measureChunkBytes,
                     parallelConnections = 16
@@ -324,13 +261,13 @@ fun AdvancedSettingsContent(
 
                 streamTestState = "Done"
             } catch (e: java.lang.Exception) {
-                streamErrorMessage = e.localizedMessage ?: unknownError
+                streamErrorMessage = e.localizedMessage ?: context.getString(R.string.error_unknown)
                 streamTestState = "Error"
             }
         }
     }
 
-    fun runSpeedTest() {
+    private fun runSpeedTest() {
         scope.launch {
             connectionType = getConnectionType(context)
             testState = NetworkTestState.TestingLatency
@@ -399,197 +336,20 @@ fun AdvancedSettingsContent(
                 testState = NetworkTestState.Done
 
             } catch (e: Exception) {
-                errorMessage = e.localizedMessage ?: unknownError
+                errorMessage = e.localizedMessage ?: context.getString(R.string.error_unknown)
                 testState = NetworkTestState.Error
             }
         }
     }
 
-    val networkListState = rememberLazyListState()
-    var showExperienceModeConfirmation by remember { mutableStateOf(false) }
-    var showSentryDialog by remember { mutableStateOf(false) }
-    Box(modifier = Modifier.fillMaxSize()) {
-    LazyColumn(
-        state = networkListState,
-        modifier = Modifier.fillMaxSize(),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-        item(key = "header") {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.Top,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                SettingsDetailHeader(
-                    modifier = Modifier.weight(1f),
-                    title = stringResource(R.string.settings_advanced),
-                    subtitle = stringResource(R.string.settings_advanced_subtitle)
-                )
-                AnimatedVisibility(
-                    visible = testState != NetworkTestState.Idle,
-                    enter = fadeIn(),
-                    exit = fadeOut()
-                ) {
-                    ConnectionStatusBadge(type = connectionType)
-                }
-            }
-        }
-
-        item(key = "experience_mode_settings") {
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.experience_mode_group_title)
-            ) {
-                SettingsActionRow(
-                    title = stringResource(R.string.experience_mode_switch_to_essential),
-                    subtitle = stringResource(R.string.experience_mode_switch_to_essential_subtitle),
-                    value = stringResource(R.string.experience_mode_advanced),
-                    onClick = { showExperienceModeConfirmation = true },
-                    modifier = if (initialFocusRequester != null) {
-                        Modifier.focusRequester(initialFocusRequester)
-                    } else {
-                        Modifier
-                    }
-                )
-            }
-        }
-
-        item(key = "performance_settings") {
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.advanced_section_performance)
-            ) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_fast_horizontal_navigation),
-                    subtitle = stringResource(R.string.advanced_fast_horizontal_navigation_subtitle),
-                    checked = uiState.fastHorizontalNavigationEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetFastHorizontalNavigationEnabled(
-                                !uiState.fastHorizontalNavigationEnabled
-                            )
-                        )
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_nuvio_focus_scroll),
-                    subtitle = stringResource(R.string.advanced_nuvio_focus_scroll_subtitle),
-                    checked = uiState.smoothBringIntoViewEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetSmoothBringIntoViewEnabled(
-                                !uiState.smoothBringIntoViewEnabled
-                            )
-                        )
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_rgb565),
-                    subtitle = stringResource(R.string.advanced_rgb565_subtitle),
-                    checked = uiState.rgb565Enabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetRgb565Enabled(
-                                !uiState.rgb565Enabled
-                            )
-                        )
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_hardware_bitmaps),
-                    subtitle = stringResource(R.string.advanced_hardware_bitmaps_subtitle),
-                    checked = uiState.hardwareBitmapsEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetHardwareBitmapsEnabled(
-                                !uiState.hardwareBitmapsEnabled
-                            )
-                        )
-                    }
-                )
-            }
-        }
-
-        item(key = "startup_settings") {
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.advanced_section_startup)
-            ) {
-                val profileManager = remember {
-                    dagger.hilt.android.EntryPointAccessors.fromApplication(
-                        context.applicationContext,
-                        ProfileManagerEntryPoint::class.java
-                    ).profileManager()
-                }
-                val startupSplashEnabled by profileManager.startupSplashEnabled.collectAsState()
-                SettingsToggleRow(
-                    title = stringResource(R.string.appearance_startup_splash),
-                    subtitle = stringResource(R.string.appearance_startup_splash_subtitle),
-                    checked = startupSplashEnabled,
-                    onToggle = {
-                        scope.launch {
-                            profileManager.setStartupSplashEnabled(!startupSplashEnabled)
-                        }
-                    }
-                )
-                val rememberLastProfileEnabled by profileManager.rememberLastProfileEnabled.collectAsState()
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_remember_last_profile),
-                    subtitle = stringResource(R.string.advanced_remember_last_profile_subtitle),
-                    checked = rememberLastProfileEnabled,
-                    onToggle = {
-                        scope.launch {
-                            profileManager.setRememberLastProfileEnabled(!rememberLastProfileEnabled)
-                        }
-                    }
-                )
-
-            }
-        }
-
-        item(key = "playback_issue_reports") {
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.advanced_section_diagnostics)
-            ) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_sentry_reports),
-                    subtitle = stringResource(R.string.advanced_sentry_reports_subtitle),
-                    checked = uiState.sentryEnabled,
-                    onToggle = { showSentryDialog = true }
-                )
-                if (com.nuvio.tv.data.repository.playbackReportsAvailable) SettingsToggleRow(
-                    title = stringResource(R.string.advanced_playback_issue_reports),
-                    subtitle = stringResource(R.string.advanced_playback_issue_reports_subtitle),
-                    checked = uiState.playbackIssueReportsEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetPlaybackIssueReportsEnabled(
-                                !uiState.playbackIssueReportsEnabled
-                            )
-                        )
-                    }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.advanced_player_stats_hud),
-                    subtitle = stringResource(R.string.advanced_player_stats_hud_subtitle),
-                    checked = uiState.playerStatsHudEnabled,
-                    onToggle = {
-                        viewModel.onEvent(
-                            AdvancedSettingsEvent.SetPlayerStatsHudEnabled(
-                                !uiState.playerStatsHudEnabled
-                            )
-                        )
-                    }
-                )
-            }
-        }
-
+    /** The tests and their results, as cards for a settings page's list. */
+    fun items(list: LazyListScope) = with(list) {
         item(key = "network_tests") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_network_tests)
             ) {
+                val streamUrl = lastStreamUrl
                 val isRunning = testState == NetworkTestState.TestingLatency ||
                         testState == NetworkTestState.TestingDownload
                 SettingsActionRow(
@@ -607,10 +367,10 @@ fun AdvancedSettingsContent(
                     onClick = { if (!isRunning) runSpeedTest() }
                 )
                 val isStreamRunning = streamTestState != "Idle" && streamTestState != "Done" && streamTestState != "Error"
-                val hasStream = !lastStreamUrl.isNullOrBlank()
+                val hasStream = !streamUrl.isNullOrBlank()
                 // A link served from this device, such as a built-in Usenet
                 // session, closes with its playback: there is no server to test.
-                val localStream = hasStream && android.net.Uri.parse(lastStreamUrl).host in
+                val localStream = hasStream && android.net.Uri.parse(streamUrl).host in
                     setOf("127.0.0.1", "localhost", "::1", "[::1]")
                 SettingsActionRow(
                     title = stringResource(
@@ -620,7 +380,7 @@ fun AdvancedSettingsContent(
                     subtitle = if (localStream) {
                         stringResource(R.string.stream_test_local_stream)
                     } else if (hasStream) {
-                        stringResource(R.string.stream_test_server_label, lastStreamUrl.let { android.net.Uri.parse(it).host } ?: stringResource(R.string.stream_quality_unknown))
+                        stringResource(R.string.stream_test_server_label, streamUrl.let { android.net.Uri.parse(it).host } ?: stringResource(R.string.stream_quality_unknown))
                     } else {
                         stringResource(R.string.stream_test_no_stream)
                     },
@@ -647,11 +407,18 @@ fun AdvancedSettingsContent(
                         modifier = Modifier.padding(NuvioTheme.spacing.xs),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
                     ) {
-                        Text(
-                            text = stringResource(R.string.network_results_title),
-                            style = MaterialTheme.typography.titleSmall,
-                            color = NuvioTheme.colors.TextSecondary
-                        )
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = stringResource(R.string.network_results_title),
+                                style = MaterialTheme.typography.titleSmall,
+                                color = NuvioTheme.colors.TextSecondary
+                            )
+                            ConnectionStatusBadge(type = connectionType)
+                        }
 
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -760,117 +527,18 @@ fun AdvancedSettingsContent(
                 }
             }
         }
-
-        item(key = "clear_cw_cache") {
-            SettingsGroupCard(
-                modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.advanced_section_cache)
-            ) {
-                var cleared by remember { mutableStateOf(false) }
-                SettingsActionRow(
-                    title = stringResource(R.string.advanced_clear_cw_cache),
-                    subtitle = if (cleared) {
-                        stringResource(R.string.advanced_clear_cw_cache_done)
-                    } else {
-                        stringResource(R.string.advanced_clear_cw_cache_subtitle)
-                    },
-                    onClick = {
-                        if (!cleared) {
-                            val entryPoint = dagger.hilt.android.EntryPointAccessors
-                                .fromApplication(
-                                    context.applicationContext,
-                                    ClearCwCacheEntryPoint::class.java
-                                )
-                            // The profile the user cleared from, before any switch can land.
-                            val profileId = entryPoint.profileManager().activeProfileId.value
-                            scope.launch {
-                                entryPoint.cwEnrichmentCache().clearAll(profileId)
-                                entryPoint.calendarRepository().expireAll()
-                                cleared = true
-                            }
-                        }
-                    }
-                )
-            }
-        }
-
-        if (dvPlayerSettings.internalPlayerEngine == InternalPlayerEngine.EXOPLAYER ||
-            dvPlayerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO) {
-            item(key = "dv_conversion_mode") {
-                val overrideEnabled = dvPlayerSettings.dv7HandlingMode == Dv7HandlingMode.DV81_LIBDOVI
-                var showModeDialog by remember { mutableStateOf(false) }
-                val modeOptions = listOf(
-                    SettingsPickerOption(
-                        -1,
-                        stringResource(R.string.dv7_libdovi_mode_none_title),
-                        stringResource(R.string.dv7_libdovi_mode_none_sub)
-                    ),
-                    SettingsPickerOption(0, stringResource(R.string.dv7_libdovi_mode_0_title), stringResource(R.string.dv7_libdovi_mode_0_sub)),
-                    SettingsPickerOption(1, stringResource(R.string.dv7_libdovi_mode_1_title), stringResource(R.string.dv7_libdovi_mode_1_sub)),
-                    SettingsPickerOption(2, stringResource(R.string.dv7_libdovi_mode_2_title), stringResource(R.string.dv7_libdovi_mode_2_sub)),
-                    SettingsPickerOption(3, stringResource(R.string.dv7_libdovi_mode_3_title), stringResource(R.string.dv7_libdovi_mode_3_sub)),
-                    SettingsPickerOption(4, stringResource(R.string.dv7_libdovi_mode_4_title), stringResource(R.string.dv7_libdovi_mode_4_sub))
-                )
-                val effectiveOverride = if (overrideEnabled) dvPlayerSettings.dv7LibdoviModeOverride else -1
-                val currentLabel = modeOptions.firstOrNull { it.value == effectiveOverride }?.title
-                    ?: modeOptions.first().title
-                SettingsGroupCard(
-                    modifier = Modifier.fillMaxWidth(),
-                    title = stringResource(R.string.advanced_section_dv_diagnostics)
-                ) {
-                    SettingsActionRow(
-                        title = stringResource(R.string.dv7_libdovi_mode_row_title),
-                        subtitle = stringResource(R.string.dv7_libdovi_mode_caption),
-                        value = currentLabel,
-                        onClick = { showModeDialog = true },
-                        enabled = overrideEnabled
-                    )
-                }
-                if (showModeDialog) {
-                    SettingsSingleChoiceDialog(
-                        title = stringResource(R.string.dv7_libdovi_mode_row_title),
-                        subtitle = stringResource(R.string.dv7_libdovi_mode_caption),
-                        options = modeOptions,
-                        selectedValue = effectiveOverride,
-                        onOptionSelected = { value ->
-                            scope.launch { playbackVm.setDv7LibdoviModeOverride(value) }
-                            showModeDialog = false
-                        },
-                        onDismiss = { showModeDialog = false },
-                        width = 460.dp,
-                        maxHeight = 360.dp
-                    )
-                }
-            }
-
-            diagnosticsCardItems(
-                diagnostics = dvDiagnostics,
-                dvCurrentlyEnabled = dvPlayerSettings.dv7HandlingMode != Dv7HandlingMode.OFF
-            )
-        }
     }
-        SettingsVerticalScrollIndicators(state = networkListState)
-    }
+}
 
-    if (showExperienceModeConfirmation) {
-        ExperienceModeConfirmationDialog(
-            targetMode = ExperienceMode.ESSENTIAL,
-            onConfirm = { experienceModeViewModel.setMode(ExperienceMode.ESSENTIAL) },
-            onDismiss = { showExperienceModeConfirmation = false }
-        )
-    }
-
-    if (showSentryDialog) {
-        SentrySettingsDialog(
-            enabled = uiState.sentryEnabled,
-            onConfirm = {
-                viewModel.onEvent(
-                    AdvancedSettingsEvent.SetSentryEnabled(!uiState.sentryEnabled)
-                )
-            },
-            onDismiss = { showSentryDialog = false }
-        )
-    }
+/** Remembers a page's [NetworkTests], set to the last stream played. */
+@Composable
+internal fun rememberNetworkTests(playbackViewModel: PlaybackSettingsViewModel = hiltViewModel()): NetworkTests {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val tests = remember { NetworkTests(context, scope) }
+    val lastPlayback by playbackViewModel.lastPlaybackDiagnostics.collectAsStateWithLifecycle(initialValue = LastPlaybackDiagnostics.EMPTY)
+    LaunchedEffect(lastPlayback) { tests.useLastPlayback(lastPlayback) }
+    return tests
 }
 
 @Composable

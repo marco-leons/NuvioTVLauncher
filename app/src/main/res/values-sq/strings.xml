@@ -300,8 +300,6 @@
     <string name="appearance_font">Shkronjat e aplikacionit</string>
     <string name="appearance_font_subtitle">Zgjidh fontin e preferuar</string>
     <string name="appearance_font_dialog_title">Zgjidh fontin</string>
-    <string name="appearance_title">Pamja</string>
-    <string name="appearance_subtitle">Zgjidh temën e ngjyrave, fontin dhe gjuhën</string>
     <string name="appearance_color_theme">Tema e ngjyrave</string>
     <string name="appearance_color_theme_subtitle">Zgjidh ngjyrën e theksit që përdoret në të gjithë aplikacionin</string>
     <string name="theme_color_gold">Ari</string>
@@ -328,8 +326,6 @@
     <string name="settings_style_zen_desc">Paraqitje e thjeshtë dhe e sheshtë</string>
     <string name="settings_style_horizon">Shiriti i sipërm</string>
     <string name="settings_style_horizon_desc">Skedat e navigimit në krye</string>
-    <string name="appearance_font_and_language">Fonti dhe gjuha</string>
-    <string name="appearance_font_and_language_subtitle">Zgjidh llojin e shkronjave dhe lokalizimin që përdoret në të gjithë aplikacionin</string>
     <string name="cd_selected">Zgjedhur</string>
     <string name="about_title">Rreth aplikacionit</string>
     <string name="about_subtitle">Informacione për aplikacionin, përditësime dhe lidhje ligjore</string>
@@ -373,13 +369,8 @@
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Përdoret si motor riprodhimi në Android. Mbështjellësi libmpv-android licencohet sipas licencës MIT; mpv/libmpv dhe komponentët native të përfshirë ruajnë kushtet e licencave të tyre burimore.</string>
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Përvoja</string>
     <string name="settings_profiles">Profilet</string>
-    <string name="settings_layout">Paraqitja</string>
-    <string name="settings_content_discovery">Përmbajtja dhe zbulimi</string>
-    <string name="settings_content_discovery_subtitle">Shtesa, shtojca, katalogë dhe burime zbulimi</string>
     <string name="settings_content_discovery_plugins_subtitle">Menaxho depot dhe ofruesit e transmetimeve</string>
-    <string name="settings_integration">Integrimet</string>
     <string name="settings_playback">Riprodhimi</string>
     <string name="settings_tracking_title">Gjurmimi</string>
     <string name="settings_tracking_description">Lidh ofruesit e gjurmimit dhe zgjidh cili prej tyre furnizon Bibliotekën dhe Vazhdo shikimin.</string>
@@ -408,7 +399,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Të avancuara</string>
-    <string name="settings_advanced_subtitle">Performanca, navigimi, cache-i dhe diagnostikimi</string>
     <string name="experience_mode_essential">Bazë</string>
     <string name="experience_mode_advanced">Të avancuara</string>
     <string name="experience_mode_choose_title">Zgjidh përvojën tënde në Nuvio</string>
@@ -468,7 +458,6 @@
     <string name="experience_mode_switch_to_essential">Kalo në modalitetin Bazë</string>
     <string name="experience_mode_switch_to_essential_subtitle">Fshih sipërfaqet e konfigurimit të avancuar pa ndryshuar vlerat e ruajtura.</string>
     <string name="experience_mode_switch_to_advanced">Kalo në modalitetin e avancuar</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Kalo në modalitetin e avancuar për të gjitha cilësimet.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Shfaq paraqitjen e plotë, shtojcat, integrimet, katalogët, koleksionet dhe cilësimet e imta.</string>
     <string name="experience_mode_confirm_essential_title">Të kalosh në modalitetin Bazë?</string>
     <string name="experience_mode_confirm_advanced_title">Të kalosh në modalitetin e avancuar?</string>
@@ -487,7 +476,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Jashtë linje</string>
-    <string name="advanced_section_performance">Performanca dhe navigimi</string>
     <string name="advanced_section_diagnostics">Diagnostikimi</string>
     <string name="advanced_sentry_reports">Raportet e dështimeve Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Dërgo raporte për dështime dhe ANR me kontekst të sigurt. Aktivizuar si parazgjedhje.</string>
@@ -506,7 +494,6 @@
     <string name="sentry_keep_enabled">Mbaje aktiv</string>
     <string name="sentry_turn_off">Çaktivizo</string>
     <string name="sentry_turn_on">Aktivizo</string>
-    <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navigim i shpejtë horizontal</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Rrit shpejtësinë e përsëritjes së D-pad-it në rreshta duke mbajtur aktiv kufizimin e përsëritjes.</string>
@@ -525,14 +512,8 @@
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">progresi</string>
     <string name="account_stat_watched">shikuar</string>
-    <string name="settings_integrations_section">Integrimet</string>
-    <string name="settings_integrations_section_subtitle">Menaxho integrimet e disponueshme</string>
     <string name="settings_tmdb_subtitle">Kontrollet e pasurimit të metadata-ve</string>
     <string name="settings_mdblist_subtitle">Ofrues të jashtëm vlerësimesh</string>
-    <string name="settings_animeskip_subtitle">Kohëshënues për kapërcimin e hyrjes/daljes së animeve</string>
-    <string name="settings_debrid_subtitle">Burime eksperimentale të llogarive cloud</string>
-    <string name="playback_title">Cilësimet e riprodhimit</string>
-    <string name="playback_subtitle">Konfiguro riprodhimin e videos dhe opsionet e titrave</string>
     <string name="cd_decrease">Zvogëlo</string>
     <string name="cd_increase">Rrit</string>
     <string name="action_cancel">Anulo</string>
@@ -599,7 +580,6 @@
     <string name="playback_external_send_skip_segments">Dërgo kohëshënuesit e hyrjes dhe daljes</string>
     <string name="playback_external_send_skip_segments_sub">Dërgo kohëshënuesit e përcaktuar për kapërcimin e hyrjes/daljes te luajtësi i jashtëm për kapërcim automatik. Funksionon vetëm në luajtësit që e mbështesin; luajtësit e tjerë e shpërfillin.</string>
     <string name="playback_section_subtitles">Titrat</string>
-    <string name="playback_section_subtitles_desc">Gjuha, stili dhe mënyra e renderimit.</string>
     <string name="playback_afr_off">Joaktiv</string>
     <string name="playback_afr_off_sub">Mos e ndrysho shpejtësinë e rifreskimit të ekranit.</string>
     <string name="playback_afr_on_start">Në nisje</string>
@@ -622,7 +602,6 @@
     <string name="playback_player_auto_desc">ExoPlayer për filma dhe seriale · MPV për anime</string>
     <string name="playback_engine_exoplayer_desc">Përputhshmëria më e mirë me veçoritë aktuale të Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Përdor libmpv me kontrollet OSD të Nuvio. Eksperimentale.</string>
-    <string name="video_section">Video</string>
     <string name="audio_autoplay_trailers">Luaj automatikisht trailerat</string>
     <string name="audio_autoplay_trailers_sub">Luaj automatikisht trailerat në ekranin e detajeve pas një periudhe pasiviteti</string>
     <string name="audio_trailer_delay">Vonesa e trailerit</string>
@@ -636,7 +615,6 @@
     <string name="audio_skip_silence_sub">Kapërce pjesët e heshtura të audios gjatë riprodhimit</string>
     <string name="audio_remember_delay_per_device">Mbaj mend vonesën e audios për çdo pajisje</string>
     <string name="audio_remember_delay_per_device_sub">Ruaj dhe rikthe vonesën e audios në luajtës për rrugën aktuale të daljes së audios</string>
-    <string name="audio_advanced_section">Audio e avancuar</string>
     <string name="audio_advanced_warning">Këto cilësime mund të shkaktojnë probleme në disa pajisje. Ndryshoji vetëm nëse e di çfarë po bën.</string>
     <string name="audio_number_of_channels">Numri i kanaleve</string>
     <string name="audio_number_of_channels_desc">Cakton paraqitjen e altoparlantëve që përdoret për downmix nga FFmpeg.</string>
@@ -718,7 +696,6 @@
     <string name="sub_outline">Konturi</string>
     <string name="sub_outline_sub">Shto kontur rreth tekstit të titrave për dukshmëri më të mirë</string>
     <string name="sub_outline_color">Ngjyra e konturit</string>
-    <string name="sub_advanced_section">Renderim i avancuar i titrave</string>
     <string name="sub_libass">Përdor libass për titrat ASS/SSA</string>
     <string name="sub_libass_sub">Eksperimentale: renderim i avancuar ASS/SSA (stile, pozicionim, animacione)</string>
     <string name="autoplay_reuse_last_link">Ripërdor lidhjen e fundit</string>
@@ -773,8 +750,6 @@
     <string name="autoplay_regex_matches">Përputhet me emrin/titullin/përshkrimin/shtesën/URL-në e transmetimit. Shembull: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Paracaktimet</string>
     <string name="autoplay_invalid_regex">Model regex i pavlefshëm</string>
-    <string name="layout_title">Cilësimet e paraqitjes</string>
-    <string name="layout_subtitle">Rregullo paraqitjen e faqes kryesore, dukshmërinë e përmbajtjes dhe sjelljen e posterëve</string>
     <string name="layout_classic">Pamja klasike</string>
     <string name="layout_grid">Pamja me rrjetë</string>
     <string name="layout_modern">Pamja moderne</string>
@@ -782,13 +757,10 @@
     <string name="layout_grid_desc">Shfleto gjithçka në një rrjetë vertikale me një seksion hero</string>
     <string name="layout_modern_desc">Hero i fiksuar me një rresht aktiv për shfletim më të shpejtë</string>
     <string name="layout_section_home">Paraqitja e faqes kryesore</string>
-    <string name="layout_section_home_desc">Zgjidh strukturën dhe burimin e hero-s.</string>
     <string name="layout_landscape_posters">Postera horizontalë</string>
     <string name="layout_landscape_posters_sub">Kalo midis kartave vertikale dhe horizontale për pamjen Moderne.</string>
     <string name="layout_hero_catalogs">Katalogët e hero-s</string>
     <string name="layout_hero_catalogs_sub">Zgjidh një ose më shumë katalogë për përmbajtjen e hero-s.</string>
-    <string name="layout_section_content">Përmbajtja e faqes kryesore</string>
-    <string name="layout_section_content_desc">Kontrollo çfarë shfaqet në faqen kryesore dhe kërkim.</string>
     <string name="layout_collapse_sidebar">Palos shiritin anësor</string>
     <string name="layout_collapse_sidebar_sub">Fshih shiritin anësor si parazgjedhje; shfaqe kur merr fokusin.</string>
     <string name="layout_modern_sidebar">Shiriti anësor modern</string>
@@ -817,8 +789,6 @@
     <string name="layout_catalog_type_sub">Shfaq prapashtesën e llojit pranë emrit të katalogut (Film/Serial).</string>
     <string name="layout_hide_unreleased">Fshih përmbajtjen e papublikuar</string>
     <string name="layout_hide_unreleased_sub">Fshih filmat dhe serialet që ende nuk janë publikuar.</string>
-    <string name="layout_section_detail">Faqja e detajeve</string>
-    <string name="layout_section_detail_desc">Cilësimet për ekranet e detajeve dhe episodeve.</string>
     <string name="layout_overall_ratings">Vlerësimet e përgjithshme</string>
     <string name="layout_overall_ratings_sub_on">Shfaqen vlerësimet standarde dhe TMDB.</string>
     <string name="layout_overall_ratings_sub_off">Vlerësimet standarde dhe TMDB fshihen. Cilësimet e ofruesit MDBList kanë përparësi në faqet e detajeve.</string>
@@ -827,10 +797,7 @@
     <string name="layout_ratings_show">Shfaq</string>
     <string name="layout_ratings_hide">Fshih</string>
     <string name="layout_ratings_hide_unwatched">Fshih të pashikuarat</string>
-    <string name="layout_section_streams">Transmetimet</string>
-    <string name="layout_section_streams_desc">Cilësimet e shfaqjes për rezultatet e transmetimit dhe panelet e burimeve të luajtësit.</string>
     <string name="layout_section_continue_watching">Vazhdo shikimin</string>
-    <string name="layout_section_continue_watching_desc">Cilësimet për seksionin Vazhdo shikimin.</string>
     <string name="layout_cw_enabled">Shfaq Vazhdo shikimin</string>
     <string name="layout_cw_enabled_sub">Shfaq rreshtin Vazhdo shikimin në faqen kryesore.</string>
     <string name="layout_use_episode_thumbnails_cw">Përdor miniaturat e episodeve në Vazhdo shikimin</string>
@@ -932,7 +899,6 @@
     <string name="mdblist_dialog_placeholder">Shkruaj çelësin API të MDBList</string>
     <string name="mdblist_not_set">Nuk është caktuar</string>
     <string name="mdblist_invalid_api_key">Çelës API i pavlefshëm i MDBList</string>
-    <string name="debrid_title">Shërbimet e lidhura</string>
     <string name="debrid_subtitle">Lidh llogaritë për lidhje dhe qasje në bibliotekë</string>
     <string name="debrid_experimental_notice">Këto integrime janë eksperimentale dhe mund të ruhen, ndryshohen ose hiqen më vonë.</string>
     <string name="debrid_cloud_library">Biblioteka cloud</string>
@@ -1286,8 +1252,6 @@
     <string name="addon_confirm_total_addons">Shtesa gjithsej: %1$d</string>
     <string name="addon_confirm_total_catalogs">Katalogë gjithsej: %1$d</string>
     <string name="addon_catalogs_types">Katalogë: %1$d - Lloje: %2$s</string>
-    <string name="catalog_order_title">Riorganizo katalogët e Faqes kryesore</string>
-    <string name="catalog_order_subtitle">Kjo kontrollon renditjen e rreshtave të katalogëve në Faqen kryesore (Klasike + Moderne + Rrjetë).</string>
     <string name="catalog_order_follow_addons">Ndiq renditjen e shtesave</string>
     <string name="catalog_order_follow_addons_desc">Katalogët ndjekin renditjen e manifestit të shtesës. Koleksionet mund të zhvendosen ende midis shtesave.</string>
     <string name="catalog_order_empty">Ende nuk ka katalogë të faqes kryesore.</string>
@@ -2622,6 +2586,4 @@
     <string name="stream_test_error_prefix">Gabim: %1$s</string>
     <string name="stream_test_video_bitrate">Bitrate mesatar i videos: %1$s</string>
     <string name="stream_test_error_connection">Lidhja dështoi. Lidhja e transmetimit të luajtur së fundi mund të ketë skaduar ose të jetë e paarritshme. Ju lutemi luajeni videon përsëri dhe provoni sërish.</string>
-    <string name="settings_home_screen_rows">Rreshtat e ekranit kryesor</string>
-    <string name="settings_home_screen_rows_subtitle">Zgjidhni renditjen e rreshtave në ekranin kryesor</string>
 </resources>

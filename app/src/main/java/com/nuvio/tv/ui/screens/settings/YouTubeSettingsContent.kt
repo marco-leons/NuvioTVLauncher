@@ -87,7 +87,6 @@ internal fun YouTubeSettingsContent(
     var compatibility by remember { mutableStateOf(YouTubeSettings.compatibilityMode(context)) }
     var contentRegion by remember { mutableStateOf(YouTubeSettings.contentRegion(context)) }
     var showContentRegion by remember { mutableStateOf(false) }
-    var continueWatchingHome by remember { mutableStateOf(YouTubeSettings.continueWatchingOnHome(context)) }
     var cardSize by remember { mutableStateOf(YouTubeSettings.cardSizeDp(context)) }
     var pickingCardSize by remember { mutableStateOf(false) }
 
@@ -352,15 +351,6 @@ internal fun YouTubeSettingsContent(
         }
 
         SettingsGroupCard(title = stringResource(R.string.onetube_settings_header)) {
-            SettingsToggleRow(
-                title = stringResource(R.string.youtube_settings_continue_watching_on_home),
-                subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
-                checked = continueWatchingHome,
-                onToggle = {
-                    continueWatchingHome = !continueWatchingHome
-                    YouTubeSettings.setContinueWatchingOnHome(context, continueWatchingHome)
-                }
-            )
             SettingsActionRow(
                 title = stringResource(R.string.nutube_card_size),
                 subtitle = stringResource(R.string.nutube_card_size_desc),

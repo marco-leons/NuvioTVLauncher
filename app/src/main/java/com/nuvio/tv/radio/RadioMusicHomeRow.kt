@@ -23,7 +23,7 @@ internal fun RadioMusicHomeRow(onPlayed: () -> Unit) {
     remember(context) { RadioLogos.init(context) }
     val favorites by RadioLibrary.favorites.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
-    val countryCode by RadioLibrary.country.collectAsState()
+    val countryCode by RadioLibrary.homeCountry.collectAsState()
     val logos by RadioLogos.found.collectAsState()
     val yours = (favorites + recents).distinctBy { it.id }
     val popular by produceState(initialValue = emptyList<RadioStation>(), countryCode, yours.isEmpty()) {

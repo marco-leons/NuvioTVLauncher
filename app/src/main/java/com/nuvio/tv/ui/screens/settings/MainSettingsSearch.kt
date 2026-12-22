@@ -37,7 +37,6 @@ import kotlinx.coroutines.flow.first
 internal data class SettingsSearchDestination(
     val category: SettingsCategory,
     val section: String? = null,
-    val livePage: LiveTvPage? = null,
 )
 
 internal data class SettingsSearchResult(

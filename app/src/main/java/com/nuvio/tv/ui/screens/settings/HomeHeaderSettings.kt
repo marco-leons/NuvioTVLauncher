@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -19,7 +20,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
@@ -27,15 +27,16 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.LauncherNowPlayingSettings
 import com.nuvio.tv.ui.screens.home.HomeWeather
 import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import kotlinx.coroutines.launch
 
-/** Settings → Launcher → Clock & Weather: what shows on Home and in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
+/** Settings → Home → Header → Clock & Weather: what shows on Home, 12/24-hour, °C/°F and where the weather is for. */
 @Composable
-internal fun LauncherClockWeatherSettings() {
+internal fun HomeClockWeatherSection() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val clockMode by LauncherClockFormat.mode.collectAsState()
@@ -45,33 +46,9 @@ internal fun LauncherClockWeatherSettings() {
     var typed by remember { mutableStateOf("") }
     var notFound by remember { mutableStateOf(false) }
 
-    val hidden = rememberHiddenClockSpots()
-    SettingsSectionLabel(stringResource(R.string.launcher_settings_section_clock_weather))
-    listOf(
+    ClockSpotToggles(
         Triple(LauncherClockVisibility.Spot.HOME_CLOCK, R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc),
-        Triple(LauncherClockVisibility.Spot.HOME_WEATHER, R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc),
-        Triple(LauncherClockVisibility.Spot.AMBIENT_CLOCK, R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc),
-        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
-    ).forEach { (spot, label, description) ->
-        SettingsToggleRow(
-            title = stringResource(label),
-            subtitle = stringResource(description),
-            checked = spot !in hidden,
-            onToggle = { LauncherClockVisibility.setShown(context, spot, spot in hidden) }
-        )
-    }
-    // Off by default: Notifications keep their own button. On, the button goes and the gear panel lists them.
-    SettingsToggleRow(
-        title = stringResource(R.string.launcher_settings_notifications_in_gear),
-        subtitle = stringResource(R.string.launcher_settings_notifications_in_gear_desc),
-        checked = LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden,
-        onToggle = {
-            LauncherClockVisibility.setShown(
-                context,
-                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON,
-                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden
-            )
-        }
+        Triple(LauncherClockVisibility.Spot.HOME_WEATHER, R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc)
     )
     PageChoice(
         label = stringResource(R.string.launcher_settings_clock_format),
@@ -147,15 +124,57 @@ internal fun LauncherClockWeatherSettings() {
                 }
             }),
             colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
-                cursorColor = Color.White,
-                focusedBorderColor = Color.White,
-                unfocusedBorderColor = Color.Gray,
-                focusedLabelColor = Color.White,
-                unfocusedLabelColor = Color.Gray
+                focusedTextColor = NuvioTheme.colors.TextPrimary,
+                unfocusedTextColor = NuvioTheme.colors.TextPrimary,
+                cursorColor = NuvioTheme.colors.TextPrimary,
+                focusedBorderColor = NuvioTheme.colors.TextPrimary,
+                unfocusedBorderColor = NuvioTheme.colors.TextSecondary,
+                focusedLabelColor = NuvioTheme.colors.TextPrimary,
+                unfocusedLabelColor = NuvioTheme.colors.TextSecondary
             ),
             modifier = Modifier.fillMaxWidth().focusRequester(focus)
         )
     }
+}
+
+/** The clock and weather in Ambient Mode, on its page. */
+@Composable
+internal fun AmbientClockSection() = ClockSpotToggles(
+    Triple(LauncherClockVisibility.Spot.AMBIENT_CLOCK, R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc),
+    Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
+)
+
+@Composable
+private fun ClockSpotToggles(vararg spots: Triple<LauncherClockVisibility.Spot, Int, Int>) {
+    val hidden = rememberHiddenClockSpots()
+    val context = LocalContext.current
+    spots.forEach { (spot, label, description) ->
+        SettingsToggleRow(
+            title = stringResource(label),
+            subtitle = stringResource(description),
+            checked = spot !in hidden,
+            onToggle = { LauncherClockVisibility.setShown(context, spot, spot in hidden) }
+        )
+    }
+}
+
+/** Settings → Home → Header → Now Playing: the cards in Home's top bar. */
+@Composable
+internal fun HomeNowPlayingSection() {
+    val context = LocalContext.current
+    val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
+    val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
+
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_now_playing_card),
+        subtitle = stringResource(R.string.launcher_settings_now_playing_card_desc),
+        checked = nowPlayingCard,
+        onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) }
+    )
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_sports_scores),
+        subtitle = stringResource(R.string.launcher_settings_sports_scores_desc),
+        checked = sportsScores,
+        onToggle = { com.nuvio.tv.ui.screens.home.HomeSportsScores.setEnabled(context, !sportsScores) }
+    )
 }

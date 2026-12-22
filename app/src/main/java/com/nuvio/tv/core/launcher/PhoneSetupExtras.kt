@@ -88,7 +88,7 @@ internal object PhoneSetupChecks {
             }
             "This TV plays " + (if (com.nuvio.tv.core.player.PlaybackDeviceSupport.decodes4k) "up to 4K" else "up to 1080p") +
                 (if (formats.isNotEmpty()) ", with " + formats.joinToString(", ") else "") +
-                ". Best quality picks streams this TV can play. Settings → Playback → Set up for this TV has the full check."
+                ". Best quality picks streams this TV can play. Settings → Playback → Player → Set up for this TV has the full check."
         }.getOrNull()
         val speed = withTimeoutOrNull(30_000) {
             runCatching { com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context) }.getOrNull()

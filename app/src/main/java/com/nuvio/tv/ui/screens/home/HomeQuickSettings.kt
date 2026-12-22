@@ -166,7 +166,7 @@ internal fun HomeQuickSettingsPanel(
             now = System.currentTimeMillis()
         }
     }
-    // Home's weather switch (Settings → Launcher) covers the weather here too.
+    // Home's weather switch (Settings → Home → Header) covers the weather here too.
     val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in rememberHiddenClockSpots()
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
     val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
@@ -208,8 +208,8 @@ internal fun HomeQuickSettingsPanel(
         val tiles = listOf(
             QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onClick = onOpenApps),
             QuickTile(Icons.Default.Home, stringResource(R.string.home_drawer_nuvio_settings), null) {
-                // Opens Settings on its Launcher section.
-                com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DEFAULT_LAUNCHER
+                // Opens Settings on Home, its first page.
+                com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.HOME_HEADER
                 onDismiss(); onOpenNuvioSettings()
             },
             QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {
@@ -223,7 +223,7 @@ internal fun HomeQuickSettingsPanel(
                 val saver = ambient
                 onDismiss()
                 if (saver != null && saver.enabled) saver.show() else {
-                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.APPEARANCE
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.AMBIENT
                     onOpenNuvioSettings()
                 }
             },

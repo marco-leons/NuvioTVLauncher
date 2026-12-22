@@ -239,6 +239,25 @@ internal fun PlaybackStreamSelectionSection(
             onClick = { onOpenDialog(PlaybackDialog.REUSE_LAST_LINK_CACHE) }
         )
     }
+
+    OtherFiltersRows()
+}
+
+/** The debrid and Usenet filters work on their own results, so they stay on their pages; these lead there. */
+@Composable
+private fun OtherFiltersRows() {
+    val open = LocalOpenSettingsCategory.current
+    SettingsSectionLabel(text = stringResource(R.string.settings_more_filters))
+    SettingsActionRow(
+        title = stringResource(R.string.settings_debrid_filters),
+        subtitle = stringResource(R.string.settings_debrid_filters_desc),
+        onClick = { open(SettingsCategory.DEBRID) }
+    )
+    SettingsActionRow(
+        title = stringResource(R.string.settings_usenet_filters),
+        subtitle = stringResource(R.string.settings_usenet_filters_desc),
+        onClick = { open(SettingsCategory.USENET) }
+    )
 }
 
 @Composable

@@ -3,7 +3,7 @@ package com.nuvio.tv.ui.screens.settings
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.widget.Toast
-import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,22 +33,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 
 @Composable
-fun LayoutSettingsScreen(
-    viewModel: LayoutSettingsViewModel = hiltViewModel(),
-    onBackPress: () -> Unit
-) {
-    BackHandler { onBackPress() }
-
-    SettingsStandaloneScaffold(
-        title = stringResource(R.string.layout_title),
-        subtitle = stringResource(R.string.layout_subtitle)
-    ) {
-        LayoutSettingsContent(viewModel = viewModel)
-    }
-}
-
-@Composable
-fun LayoutSettingsContent(
+internal fun LayoutSettingsContent(
+    page: LayoutPage,
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
     essentialMode: Boolean = false
@@ -58,12 +44,13 @@ fun LayoutSettingsContent(
     val customPosterQrState by viewModel.customPosterQrState.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val sections = visibleLayoutSections(
-        essentialMode = essentialMode,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions()
-    ).let { l -> if (com.nuvio.tv.mobile.rememberIsMobileView()) l.filter { it != LayoutSection.SIDEBAR } else l } // A phone has no sidebar
+        page = page,
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions(),
+        isMobileView = com.nuvio.tv.mobile.rememberIsMobileView()
+    )
     val jump = LocalSettingsSearchJump.current
-    var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
-        mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeIf { essentialMode }))
+    var expandedSections by rememberSaveable(page, jump?.destination?.section) {
+        mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name))
     }
     val customPosterQrFocusRequester = remember { FocusRequester() }
     val streamBadgeQrFocusRequester = remember { FocusRequester() }
@@ -78,10 +65,8 @@ fun LayoutSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.layout_title),
-            subtitle = stringResource(
-                if (essentialMode) R.string.layout_selection_subtitle else R.string.layout_subtitle
-            )
+            title = stringResource(page.title),
+            subtitle = stringResource(page.description)
         )
 
         Box(
@@ -99,6 +84,28 @@ fun LayoutSettingsContent(
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
                         items(items = sections, key = { it.name }) { section ->
+                            val content = @Composable {
+                                LayoutSectionContent(
+                                    section = section,
+                                    uiState = uiState,
+                                    streamBadgeUiState = streamBadgeUiState,
+                                    viewModel = viewModel,
+                                    essentialMode = essentialMode,
+                                    customPosterQrFocusRequester = customPosterQrFocusRequester,
+                                    streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
+                                )
+                            }
+                            if (sections.size == 1) {
+                                // The page's only section: nothing to fold away.
+                                Column(
+                                    modifier = Modifier
+                                        .then(if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
+                                        .focusGroup()
+                                        .testTag(LayoutSettingsTestTags.section(section)),
+                                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                                ) { content() }
+                                return@items
+                            }
                             val expanded = section.name in expandedSections
                             SettingsCollapsibleSection(
                                 title = stringResource(section.title),
@@ -114,16 +121,7 @@ fun LayoutSettingsContent(
                                 },
                                 focusRequester = if (section == sections.first()) initialFocusRequester else null,
                                 modifier = Modifier.testTag(LayoutSettingsTestTags.section(section))
-                            ) {
-                                LayoutSectionContent(
-                                    section = section,
-                                    uiState = uiState,
-                                    streamBadgeUiState = streamBadgeUiState,
-                                    viewModel = viewModel,
-                                    customPosterQrFocusRequester = customPosterQrFocusRequester,
-                                    streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
-                                )
-                            }
+                            ) { content() }
                         }
                     }
                     SettingsVerticalScrollIndicators(state = listState)
@@ -167,15 +165,17 @@ private fun LayoutSectionContent(
     uiState: LayoutSettingsUiState,
     streamBadgeUiState: StreamBadgeSettingsUiState,
     viewModel: LayoutSettingsViewModel,
+    essentialMode: Boolean,
     customPosterQrFocusRequester: FocusRequester,
     streamBadgeQrFocusRequester: FocusRequester
 ) {
     val onEvent: (LayoutSettingsEvent) -> Unit = viewModel::onEvent
     when (section) {
         LayoutSection.HOME_LAYOUT -> LayoutHomeLayoutSection(uiState, onEvent)
-        LayoutSection.HOME_CONTENT -> LayoutHomeContentSection(uiState, onEvent)
-        LayoutSection.SIDEBAR -> LayoutSidebarSection(uiState, onEvent)
-        LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent)
+        LayoutSection.CLOCK_WEATHER -> HomeClockWeatherSection()
+        LayoutSection.NOW_PLAYING -> HomeNowPlayingSection()
+        LayoutSection.CONTINUE_WATCHING -> LayoutContinueWatchingSection(uiState, onEvent, essentialMode)
+        LayoutSection.POSTER_INFO -> LayoutPosterInfoSection(uiState, onEvent)
         LayoutSection.FOCUSED_POSTER -> LayoutFocusedPosterSection(uiState, onEvent)
         LayoutSection.POSTER_CARD -> LayoutPosterCardSection(uiState, onEvent)
         LayoutSection.CARD_DEPTH -> LayoutCardDepthSection(uiState, onEvent)

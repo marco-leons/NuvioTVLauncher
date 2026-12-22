@@ -1,12 +1,19 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -15,8 +22,10 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AmbientModeSettings
 
+/** Settings → Look → Ambient Mode. */
 @Composable
-internal fun AmbientModeSettingsCard(
+internal fun AmbientModeSettingsContent(
+    initialFocusRequester: FocusRequester? = null,
     viewModel: AmbientModeSettingsViewModel = hiltViewModel()
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
@@ -25,16 +34,21 @@ internal fun AmbientModeSettingsCard(
     var showCatalogsDialog by remember { mutableStateOf(false) }
     val selectedCatalogs = settings.catalogKeys.filter { key -> uiState.catalogs.any { it.key == key } }
 
-    SettingsGroupCard(
-        modifier = Modifier.fillMaxWidth(),
+    Column(
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+    SettingsDetailHeader(
         title = stringResource(R.string.ambient_mode_title),
         subtitle = stringResource(R.string.ambient_mode_subtitle)
-    ) {
+    )
+    SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
         SettingsToggleRow(
             title = stringResource(R.string.ambient_mode_title),
             subtitle = stringResource(R.string.ambient_mode_enabled_subtitle),
             checked = settings.enabled,
-            onToggle = { viewModel.setEnabled(!settings.enabled) }
+            onToggle = { viewModel.setEnabled(!settings.enabled) },
+            modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
         if (settings.enabled) {
             SettingsToggleRow(
@@ -64,7 +78,10 @@ internal fun AmbientModeSettingsCard(
                 enabled = uiState.catalogs.isNotEmpty(),
                 onClick = { showCatalogsDialog = true }
             )
+            // The clock and weather are the TV's top bar's.
+            if (!com.nuvio.tv.mobile.rememberIsMobileView()) AmbientClockSection()
         }
+    }
     }
 
     if (showTimeoutDialog) {

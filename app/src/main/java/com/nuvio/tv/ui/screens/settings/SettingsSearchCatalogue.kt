@@ -20,23 +20,19 @@ internal fun settingsSearchCatalogue(
         category: SettingsCategory,
         section: String? = null,
         label: String? = null,
-        livePage: LiveTvPage? = null,
         items: SettingsSearchGroup.() -> Unit,
     ) {
         val categoryTitle = categories[category] ?: return
         val breadcrumb = listOfNotNull(categoryTitle, label).distinct().joinToString(" › ")
-        val destination = SettingsSearchDestination(category, section, livePage)
+        val destination = SettingsSearchDestination(category, section)
         SettingsSearchGroup(destination, breadcrumb, string) { add(it) }.items()
     }
 
-    fun live(category: SettingsCategory, page: LiveTvPage, key: String, items: SettingsSearchGroup.() -> Unit) =
-        group(category, key, page.tab.takeIf { it != 0 }?.let(string), page, items)
-
     fun playback(section: PlaybackSection, items: SettingsSearchGroup.() -> Unit) =
-        group(SettingsCategory.PLAYBACK, section.name, string(section.title), items = items)
+        group(section.page.category, section.name, string(section.title), items = items)
 
     fun layout(section: LayoutSection, items: SettingsSearchGroup.() -> Unit) =
-        group(SettingsCategory.LAYOUT, section.name, string(section.title), items = items)
+        group(section.page.category, section.name, string(section.title), items = items)
 
     group(SettingsCategory.ACCOUNT) {
         row(R.string.account_sign_out)
@@ -60,7 +56,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_delete_saved_setup, R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing)
         row(R.string.iptv_settings_import_from_google_drive_2, R.string.iptv_settings_bring_your_google_drive_backup_over_to_this)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.MAIN, "sources") {
+    group(SettingsCategory.LIVE_TV) {
         row(R.string.iptv_settings_add_from_your_phone, R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist)
         row(R.string.iptv_settings_add_m3u_playlist, R.string.iptv_settings_a_channel_list_from_the_m3u_link_your)
         row(R.string.iptv_settings_add_xtream_codes_login, R.string.iptv_settings_sign_in_with_the_server_username_and_password)
@@ -73,7 +69,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_show_update_banners, R.string.iptv_settings_show_playlist_epg_and_on_demand_update_progress)
         row(R.string.iptv_settings_dns, R.string.iptv_settings_dns_subtitle)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.MAIN, "channels") {
+    group(SettingsCategory.LIVE_CHANNELS) {
         row(R.string.iptv_settings_channel_name_cleanup, R.string.iptv_settings_words_to_take_off_the_start_or_end)
         row(R.string.iptv_settings_also_clean_group_names, R.string.iptv_settings_take_the_same_words_off_group_names_too)
         row(R.string.iptv_settings_clean_vod_group_names, R.string.iptv_settings_clean_vod_group_names_description)
@@ -82,7 +78,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_hidden_groups, R.string.iptv_settings_groups_you_hid_select_one_to_show_it)
         row(R.string.iptv_settings_my_groups, R.string.iptv_settings_groups_you_created_select_one_to_delete_it)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.MAIN, "groups") {
+    group(SettingsCategory.LIVE_CHANNELS) {
         row(R.string.iptv_settings_show_favorites, R.string.iptv_settings_the_group_of_channels_you_ve_marked_as)
         row(R.string.iptv_settings_show_recently_watched, R.string.iptv_settings_the_group_of_channels_you_watched_last)
         row(R.string.iptv_settings_show_all_channels, R.string.iptv_settings_the_group_with_every_channel_in_it)
@@ -93,7 +89,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_channel_order, R.string.iptv_settings_how_channels_are_sorted_in_every_group_favorites)
         row(R.string.iptv_settings_number_channels_1_2_3_in_each_group, R.string.iptv_settings_replaces_the_playlist_s_numbers_with_each_channel)
     }
-    live(SettingsCategory.ON_DEMAND, LiveTvPage.ON_DEMAND, "on_demand") {
+    group(SettingsCategory.ON_DEMAND) {
         row(R.string.iptv_settings_update_movies_series_now)
         row(R.string.iptv_settings_default_sort_order, R.string.iptv_settings_how_each_group_is_sorted_unless_you_pick)
         row(R.string.iptv_settings_merge_duplicates, R.string.iptv_settings_shows_each_movie_or_series_once_even_when)
@@ -101,7 +97,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_play_straight_from_my_provider, R.string.iptv_settings_play_on_a_title_opened_from_on_demand)
         row(R.string.iptv_settings_use_posters_from_my_addons, R.string.iptv_settings_your_addons_posters_where_they_have_the_title)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.GUIDE, "layout") {
+    group(SettingsCategory.LIVE_GUIDE) {
         row(R.string.iptv_settings_show_info_panel, R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster)
         row(R.string.iptv_settings_show_preview_window, R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in)
         row(R.string.iptv_settings_smaller_info_panel_preview, R.string.iptv_settings_shrinks_the_top_of_the_guide_to_about)
@@ -129,7 +125,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_frame_rate_on_the_info_bar, R.string.iptv_settings_shows_how_smooth_the_channel_is_25_30)
         row(R.string.iptv_settings_24_hour_clock, R.string.iptv_settings_times_like_20_30_instead_of_8_30)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.PLAYBACK, "watching") {
+    group(SettingsCategory.LIVE_WATCHING) {
         row(R.string.iptv_settings_open_live_tv_on, R.string.iptv_settings_open_live_tv_on_summary)
         row(R.string.iptv_settings_play_last_channel_in_the_preview, R.string.iptv_settings_opening_live_tv_starts_the_channel_you_watched)
         row(R.string.iptv_settings_start_in_full_screen, R.string.iptv_settings_the_first_time_you_open_live_tv_after)
@@ -146,7 +142,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_play_bar_background, R.string.iptv_settings_how_dark_the_play_bar_is_standard_or)
         row(R.string.iptv_settings_info_bar_stays_for, R.string.iptv_settings_how_long_the_show_info_stays_on_screen)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.PLAYBACK, "picture") {
+    group(SettingsCategory.LIVE_WATCHING) {
         row(R.string.iptv_settings_show_clock, R.string.iptv_settings_a_clock_in_the_corner_while_you_watch)
         row(R.string.iptv_settings_captions_on_by_default, R.string.iptv_settings_turns_captions_on_when_a_channel_has_them)
         row(R.string.iptv_audio_sync_settings, R.string.iptv_audio_sync_settings_hint)
@@ -160,28 +156,21 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_reconnect_automatically, R.string.iptv_settings_tries_the_stream_again_by_itself_if_it)
         row(R.string.iptv_settings_switch_to_a_backup_channel, R.string.iptv_settings_backup_channel_description)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.GUIDE, "listings") {
+    group(SettingsCategory.LIVE_GUIDE) {
         row(R.string.iptv_settings_days_ahead, R.string.iptv_settings_how_far_into_the_future_the_guide_keeps)
         row(R.string.iptv_settings_past_shows_kept, R.string.iptv_settings_how_far_back_the_guide_keeps_shows_for)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "nuvio") {
-        row(R.string.iptv_settings_card_shape, R.string.iptv_settings_match_your_launcher_s_row_wide_for_google)
-        row(R.string.iptv_settings_live_tv_row_on_the_home_screen, R.string.iptv_settings_for_this_profile_tucked_above_your_top_row)
-        row(R.string.iptv_settings_hide_channels_with_no_listings, R.string.iptv_settings_leaves_out_channels_showing_only_programming_or_no)
-    }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.INTEGRATION, "search_streams") {
+    group(SettingsCategory.ON_DEMAND) {
         row(R.string.iptv_settings_preview_channels_behind_search, R.string.iptv_settings_ok_on_a_channel_plays_it_behind_the)
         row(R.string.iptv_settings_movies_series_2, R.string.iptv_settings_titles_from_your_nuvio_addons)
         row(R.string.iptv_settings_on_demand_in_streams, R.string.iptv_settings_your_provider_s_copy_offered_with_your_addon)
         row(R.string.iptv_settings_on_demand_tab_position, R.string.iptv_settings_where_its_tab_goes_in_the_stream_list)
         row(R.string.iptv_settings_let_auto_play_pick_on_demand, R.string.iptv_settings_only_when_its_tab_is_first_and_auto)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.MAIN, "parental") {
-    }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.GUIDE, "reminders") {
+    group(SettingsCategory.LIVE_GUIDE) {
         row(R.string.iptv_settings_upcoming_reminders, R.string.iptv_settings_set_from_a_show_s_info_in_the)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.RECORDINGS, "recordings") {
+    group(SettingsCategory.RECORDINGS) {
         row(R.string.iptv_settings_save_recordings_to)
         row(R.string.iptv_settings_network_folder, R.string.iptv_settings_network_folder_row_subtitle)
         row(R.string.iptv_settings_skip_commercials, R.string.iptv_settings_skip_commercials_summary)
@@ -192,15 +181,83 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_when_storage_runs_low)
         row(R.string.iptv_recording_optimization, R.string.iptv_recording_optimization_note)
     }
-    live(SettingsCategory.LIVE_TV, LiveTvPage.MAIN, "help") {
-        row(R.string.iptv_settings_crash_report, R.string.iptv_settings_the_last_time_the_app_crashed_froze_or)
-        row(R.string.iptv_settings_start_up_report, R.string.iptv_settings_what_live_tv_did_while_loading_this_time)
+    group(SettingsCategory.ABOUT) {
+        row(R.string.settings_live_reports, R.string.settings_live_reports_subtitle)
+        if (!essentialMode) {
+            row(R.string.advanced_sentry_reports, R.string.advanced_sentry_reports_subtitle)
+            row(R.string.advanced_player_stats_hud, R.string.advanced_player_stats_hud_subtitle)
+        }
+        row(R.string.about_privacy_policy, R.string.about_privacy_policy_subtitle)
+        row(R.string.about_licenses_attributions, R.string.about_licenses_attributions_subtitle)
     }
     group(SettingsCategory.APPEARANCE) {
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)
         row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle)
         row(R.string.appearance_font, R.string.appearance_font_subtitle)
+    }
+    group(SettingsCategory.GENERAL) {
+        if (essentialMode) row(R.string.experience_mode_switch_to_advanced, R.string.experience_mode_switch_to_advanced_subtitle)
+        else row(R.string.experience_mode_switch_to_essential, R.string.experience_mode_switch_to_essential_subtitle)
         row(R.string.appearance_language, R.string.appearance_language_subtitle)
+        if (SettingsCategory.DEFAULT_LAUNCHER in categories) { // Not on a phone
+            row(R.string.launcher_settings_navigation_sounds, R.string.launcher_settings_navigation_sounds_desc)
+            row(R.string.launcher_settings_notifications_in_gear, R.string.launcher_settings_notifications_in_gear_desc)
+        }
+        if (!essentialMode) {
+            row(R.string.appearance_startup_splash, R.string.appearance_startup_splash_subtitle)
+            row(R.string.advanced_remember_last_profile, R.string.advanced_remember_last_profile_subtitle)
+        }
+    }
+    group(SettingsCategory.PERFORMANCE) {
+        row(R.string.advanced_fast_horizontal_navigation, R.string.advanced_fast_horizontal_navigation_subtitle)
+        row(R.string.advanced_nuvio_focus_scroll, R.string.advanced_nuvio_focus_scroll_subtitle)
+        row(R.string.advanced_rgb565, R.string.advanced_rgb565_subtitle)
+        row(R.string.advanced_hardware_bitmaps, R.string.advanced_hardware_bitmaps_subtitle)
+        row(R.string.advanced_clear_cw_cache, R.string.advanced_clear_cw_cache_subtitle)
+    }
+    group(SettingsCategory.UPDATES) {
+        row(R.string.about_update_channel_title, R.string.about_update_channel_subtitle)
+        row(R.string.about_update_banner_title, R.string.about_update_banner_subtitle)
+        row(R.string.about_check_updates, R.string.about_check_updates_subtitle)
+    }
+    group(SettingsCategory.DEFAULT_LAUNCHER) {
+        row(R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc)
+    }
+    group(SettingsCategory.MUSIC) {
+        row(R.string.music_settings_audio_quality)
+        row(R.string.music_settings_autoplay, R.string.music_settings_detail_radio)
+        row(R.string.music_settings_keep_playing, R.string.music_settings_detail_keep_playing)
+        row(R.string.music_settings_hide_explicit, R.string.music_settings_detail_hide_explicit)
+        row(R.string.music_settings_track_transition, R.string.music_settings_detail_gapless)
+        row(R.string.music_settings_skip_silence, R.string.music_settings_detail_skip_silence)
+        row(R.string.music_settings_playback_speed, R.string.music_settings_detail_lyrics_speed)
+        row(R.string.music_settings_equalizer, R.string.music_mx_eq_detail)
+        row(R.string.settings_radio_country, R.string.settings_radio_country_desc)
+        row(R.string.music_settings_download_quality)
+        row(R.string.music_settings_wifi_only)
+        row(R.string.music_mx_folder_title)
+        row(R.string.music_settings_pin_library, R.string.settings_music_pin_library_desc)
+        row(R.string.settings_music_reset_rows, R.string.music_settings_reset_rows_detail)
+        row(R.string.music_settings_sleep_timer, R.string.music_settings_pauses_after)
+    }
+    group(SettingsCategory.MUSIC_ACCOUNTS) {
+        row(R.string.music_account_title, R.string.settings_music_youtube_desc)
+        row(R.string.settings_music_spotify, R.string.settings_music_spotify_desc)
+        row(R.string.music_integrations_lastfm, R.string.settings_music_lastfm_desc)
+        row(R.string.settings_music_gemini, R.string.settings_music_gemini_desc)
+        row(R.string.music_integrations_navidrome, R.string.music_integrations_navidrome_help)
+        row(R.string.settings_music_emby, R.string.settings_music_emby_desc)
+        row(R.string.music_integrations_webdav, R.string.music_integrations_webdav_help)
+        row(R.string.settings_music_sources, R.string.settings_music_sources_desc)
+    }
+    group(SettingsCategory.ADDONS) {
+        row(R.string.addon_title, R.string.settings_content_discovery_addons_list_subtitle)
+        if (!essentialMode) row(R.string.plugin_title, R.string.settings_content_discovery_plugins_subtitle)
+    }
+    group(SettingsCategory.INFO_RATINGS) {
+        row(R.string.settings_info_tmdb, R.string.settings_tmdb_subtitle)
+        row(R.string.settings_info_mdblist, R.string.settings_mdblist_subtitle)
+        if (!essentialMode) row(R.string.layout_prefer_external_meta, R.string.layout_prefer_external_meta_sub)
     }
     group(SettingsCategory.VPN) {
         row(VpnR.string.vpn_wireguard_title, VpnR.string.vpn_wireguard_detail)
@@ -208,6 +265,8 @@ internal fun settingsSearchCatalogue(
         row(VpnR.string.vpn_scope_title)
         row(VpnR.string.vpn_apply_title)
         row(VpnR.string.vpn_allow_lan, VpnR.string.vpn_allow_lan_detail)
+        row(R.string.network_speed_test_run, R.string.network_speed_test_subtitle)
+        row(R.string.stream_test_card_title)
     }
     group(SettingsCategory.SPORTS) {
         row("Channel Checks", "Checks channel availability, resolution and FPS.")
@@ -262,14 +321,15 @@ internal fun settingsSearchCatalogue(
     } else {
         playback(PlaybackSection.PLAYER) {
             row(R.string.playback_default_player)
-            row(R.string.playback_internal_player_engine)
-            row(R.string.playback_auto_switch_internal_player_on_error)
-            row(R.string.playback_release_decoder_on_background, R.string.playback_release_decoder_on_background_sub)
             row(R.string.playback_external_forward_subtitles, R.string.playback_external_forward_subtitles_sub)
             row(R.string.playback_external_send_skip_segments, R.string.playback_external_send_skip_segments_sub)
         }
         playback(PlaybackSection.SKIP_SEGMENTS) {
             row(R.string.playback_skip_intro, R.string.playback_skip_intro_sub)
+        }
+        playback(PlaybackSection.ANIME_SKIP) {
+            row(R.string.animeskip_enable_title, R.string.animeskip_enable_subtitle)
+            row(R.string.animeskip_client_id_title, R.string.animeskip_client_id_subtitle)
         }
         playback(PlaybackSection.PLAYER_INTERFACE) {
             row(R.string.playback_loading_overlay, R.string.playback_loading_overlay_sub)
@@ -286,11 +346,8 @@ internal fun settingsSearchCatalogue(
             row(R.string.audio_skip_silence, R.string.audio_skip_silence_sub)
             row(R.string.audio_night_mode, R.string.audio_night_mode_sub)
             row(R.string.audio_remember_delay_per_device, R.string.audio_remember_delay_per_device_sub)
-            row(R.string.audio_decoder_priority)
             row(R.string.audio_enable_downmix_title, R.string.audio_enable_downmix_subtitle)
             row(R.string.audio_number_of_channels)
-            row(R.string.audio_tunneled, R.string.audio_tunneled_sub)
-            row(R.string.audio_force_optical_passthrough, R.string.audio_force_optical_passthrough_sub)
         }
         playback(PlaybackSection.SUBTITLES) {
             row(R.string.sub_preferred_lang)
@@ -301,7 +358,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.sub_appearance, R.string.sub_appearance_desc)
             row(R.string.sub_hdr_style, R.string.sub_hdr_style_sub)
             row(R.string.sub_hdr_dim_player_controls, R.string.sub_hdr_dim_player_controls_sub)
-            row(R.string.sub_libass, R.string.sub_libass_sub)
         }
         playback(PlaybackSection.SEEK_THUMBNAILS) {
             row(R.string.iptv_thumbs_title, R.string.iptv_thumbs_subtitle)
@@ -318,8 +374,21 @@ internal fun settingsSearchCatalogue(
             row(R.string.audio_zero_dovi_l5_title, R.string.audio_zero_dovi_l5_sub)
             row(R.string.audio_strip_hdr10plus_title, R.string.audio_strip_hdr10plus_sub)
             row(R.string.playback_true_black_letterbox, R.string.playback_true_black_letterbox_sub)
+        }
+        playback(PlaybackSection.ENGINE) {
+            row(R.string.playback_internal_player_engine)
+            row(R.string.playback_auto_switch_internal_player_on_error)
+            row(R.string.playback_release_decoder_on_background, R.string.playback_release_decoder_on_background_sub)
+            row(R.string.audio_decoder_priority)
             row(R.string.audio_mpv_hwdec_title)
             row(R.string.audio_mpv_hi10p_gnext_sw_title, R.string.audio_mpv_hi10p_gnext_sw_subtitle)
+        }
+        playback(PlaybackSection.AUDIO_OUTPUT) {
+            row(R.string.audio_tunneled, R.string.audio_tunneled_sub)
+            row(R.string.audio_force_optical_passthrough, R.string.audio_force_optical_passthrough_sub)
+        }
+        playback(PlaybackSection.SUBTITLE_RENDERING) {
+            row(R.string.sub_libass, R.string.sub_libass_sub)
         }
         playback(PlaybackSection.BUFFER_NETWORK) {
             row(R.string.playback_net_nuvio_performance_mode, R.string.playback_net_nuvio_performance_mode_sub)
@@ -345,6 +414,13 @@ internal fun settingsSearchCatalogue(
             row(R.string.autoplay_reuse_binge_group, R.string.autoplay_reuse_binge_group_sub)
             row(R.string.autoplay_post_play_recommendations, R.string.autoplay_post_play_recommendations_sub)
         }
+        playback(PlaybackSection.P2P) {
+            row(R.string.p2p_consent_enable)
+            row(R.string.settings_p2p_hide_stats_title, R.string.settings_p2p_hide_stats_subtitle)
+            row(R.string.settings_p2p_profile_title)
+            row(R.string.settings_p2p_cache_size_title, R.string.settings_p2p_cache_size_description)
+            row(R.string.settings_p2p_clear_cache_title)
+        }
         playback(PlaybackSection.TV_SETUP) {
             row(R.string.tv_setup_apply_title)
         }
@@ -353,23 +429,60 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
             row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
-    }
-    if (!essentialMode) layout(LayoutSection.HOME_CONTENT) {
-            row(R.string.layout_poster_labels, R.string.layout_modern_poster_labels_sub)
-            row(R.string.layout_addon_name, R.string.layout_addon_name_sub)
-            row(R.string.layout_catalog_type, R.string.layout_catalog_type_sub)
-            row(R.string.layout_hide_unreleased, R.string.layout_hide_unreleased_sub)
-            row(R.string.layout_overall_ratings)
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
     }
-    if (!essentialMode) layout(LayoutSection.SIDEBAR) {
+    layout(LayoutSection.CLOCK_WEATHER) {
+            row(R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc)
+            row(R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc)
+            row(R.string.launcher_settings_clock_format, R.string.launcher_settings_clock_format_desc)
+            row(R.string.launcher_settings_weather_units)
+            row(R.string.launcher_settings_weather_location, R.string.launcher_settings_weather_location_desc)
+    }
+    layout(LayoutSection.NOW_PLAYING) {
+            row(R.string.launcher_settings_now_playing_card, R.string.launcher_settings_now_playing_card_desc)
+            row(R.string.launcher_settings_sports_scores, R.string.launcher_settings_sports_scores_desc)
+    }
+    group(SettingsCategory.HOME_APPS) {
+        row(R.string.launcher_settings_apps_row_shown, R.string.launcher_settings_apps_row_shown_desc)
+        row(R.string.launcher_settings_tile_style, R.string.launcher_settings_tile_style_desc)
+        row(R.string.launcher_settings_menu_tile_style, R.string.launcher_settings_menu_tile_style_desc)
+        row(R.string.launcher_settings_row_size, R.string.launcher_settings_row_size_desc)
+        row(R.string.launcher_settings_row_orientation, R.string.launcher_settings_row_orientation_desc)
+        row(R.string.launcher_settings_app_background)
+        row(R.string.appearance_icon_pack_row_title, R.string.launcher_settings_icon_pack_desc)
+        row(R.string.launcher_settings_playing_dots, R.string.launcher_settings_playing_dots_desc)
+    }
+    group(SettingsCategory.HOME_ROWS) {
+        if (!essentialMode) row(R.string.iptv_settings_rows_on_your_tv_s_home_screen, R.string.iptv_settings_tv_home_rows_summary)
+        if (!essentialMode) row(R.string.home_rows_add_button, R.string.settings_home_rows_add_desc)
+        row(R.string.settings_home_live_row, R.string.iptv_settings_for_this_profile_tucked_above_your_top_row)
+        if (!essentialMode) {
+            row(R.string.collections_card_title, R.string.collections_card_subtitle)
+            row(R.string.settings_home_row_names, R.string.settings_home_row_names_desc)
+        }
+    }
+    if (!essentialMode) layout(LayoutSection.POSTER_INFO) {
+            row(R.string.layout_poster_labels, R.string.layout_modern_poster_labels_sub)
+            row(R.string.layout_hide_unreleased, R.string.layout_hide_unreleased_sub)
+            row(R.string.layout_overall_ratings)
+    }
+    if (!essentialMode) group(SettingsCategory.SIDE_MENU) {
             row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
             row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
             row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
+            row(R.string.launcher_settings_playing_in_menu, R.string.launcher_settings_playing_in_menu_desc)
+    }
+    group(SettingsCategory.AMBIENT) {
+        row(R.string.ambient_mode_music_title, R.string.ambient_mode_music_subtitle)
+        row(R.string.ambient_mode_timeout, R.string.ambient_mode_timeout_subtitle)
+        row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
+        row(R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc)
+        row(R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
     }
     if (!essentialMode) layout(LayoutSection.CONTINUE_WATCHING) {
             row(R.string.layout_cw_enabled, R.string.layout_cw_enabled_sub)
+            row(R.string.youtube_settings_continue_watching_on_home, R.string.youtube_settings_continue_watching_on_home_desc)
             row(R.string.layout_next_up_furthest_episode, R.string.layout_next_up_furthest_episode_sub)
             row(R.string.layout_show_unaired_next_up, R.string.layout_show_unaired_next_up_sub)
             row(R.string.layout_cw_click_action, R.string.layout_cw_click_action_sub)
@@ -391,7 +504,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_trailer_4k, R.string.layout_trailer_4k_sub)
             row(R.string.layout_trailer_subtitles, R.string.layout_trailer_subtitles_sub)
             row(R.string.layout_trailer_button, R.string.layout_trailer_button_sub)
-            row(R.string.layout_prefer_external_meta, R.string.layout_prefer_external_meta_sub)
             row(R.string.layout_show_full_release_date, R.string.layout_show_full_release_date_sub)
     }
     if (!essentialMode) layout(LayoutSection.STREAMS) {

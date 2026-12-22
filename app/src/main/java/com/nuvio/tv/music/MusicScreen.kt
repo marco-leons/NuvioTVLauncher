@@ -128,6 +128,13 @@ fun MusicScreen(
             viewModel.selectTab(MusicTab.RADIO)
         }
     }
+    // Opening the Radio tab starts it on the standard country again.
+    LaunchedEffect(state.tab) {
+        if (state.tab == MusicTab.RADIO) {
+            com.nuvio.tv.radio.RadioLibrary.init(context)
+            com.nuvio.tv.radio.RadioLibrary.openStandardCountry()
+        }
+    }
     var musicVideo by remember { mutableStateOf<MusicVideoRequest?>(null) }
     var musicVideoMinimized by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
@@ -820,8 +827,9 @@ private fun MusicTextTheme(content: @Composable () -> Unit) {
     }
 }
 
+/** A full-screen Music panel over the page, in Music's font. */
 @Composable
-private fun MusicOverlayDialog(
+internal fun MusicOverlayDialog(
     onDismiss: () -> Unit,
     content: @Composable () -> Unit
 ) {

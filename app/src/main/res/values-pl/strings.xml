@@ -120,12 +120,8 @@
     <string name="appearance_font_dialog_title">Wybierz czcionkę</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Wygląd</string>
-    <string name="appearance_subtitle">Wybierz motyw kolorystyczny i język</string>
     <string name="appearance_color_theme">Motyw kolorystyczny</string>
     <string name="appearance_color_theme_subtitle">Wybierz kolor akcentu używany w aplikacji</string>
-    <string name="appearance_font_and_language">Czcionka i język</string>
-    <string name="appearance_font_and_language_subtitle">Wybierz krój pisma i ustawienia regionalne używane w aplikacji</string>
     <string name="cd_selected">Zaznaczono</string>
 
     <!-- AboutScreen -->
@@ -141,8 +137,6 @@
 
     <!-- SettingsScreen categories -->
     <string name="settings_profiles">Profile</string>
-    <string name="settings_layout">Układ</string>
-    <string name="settings_integration">Integracje</string>
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_debug">Debug</string>
     <string name="account_stat_addons">dodatki</string>
@@ -150,15 +144,10 @@
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">postęp</string>
     <string name="account_stat_watched">obejrzane</string>
-    <string name="settings_integrations_section">Integracje</string>
-    <string name="settings_integrations_section_subtitle">Zarządzaj dostępnymi integracjami</string>
     <string name="settings_tmdb_subtitle">Kontrolki wzbogacania metadanych</string>
     <string name="settings_mdblist_subtitle">Zewnętrzni dostawcy ocen</string>
-    <string name="settings_debrid_subtitle">Eksperymentalne źródła z kont chmurowych</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Ustawienia odtwarzania</string>
-    <string name="playback_subtitle">Konfiguruj odtwarzanie wideo i napisy</string>
     <string name="cd_decrease">Zmniejsz</string>
     <string name="cd_increase">Zwiększ</string>
     <string name="action_cancel">Anuluj</string>
@@ -183,9 +172,7 @@
     <string name="playback_player_external">Zewnętrzny</string>
     <string name="playback_player_ask">Pytaj za każdym razem</string>
     <string name="playback_section_subtitles">Napisy</string>
-    <string name="playback_section_subtitles_desc">Język, styl i tryb renderowania.</string>
     <string name="playback_section_player_title">Odtwarzacz</string>
-    <string name="playback_section_player_title_desc">Domyślny odtwarzacz, silnik wbudowany i awaryjne przełączanie.</string>
     <string name="playback_section_stream_selection">Wybór strumienia</string>
     <string name="playback_section_stream_selection_desc">Sposób wyboru strumienia po naciśnięciu odtwarzania.</string>
     <string name="playback_section_up_next">Następny</string>
@@ -194,8 +181,6 @@
     <string name="playback_section_skip_desc">Pomijanie intro, podsumowań i napisów końcowych.</string>
     <string name="playback_section_interface">Interfejs odtwarzacza</string>
     <string name="playback_section_interface_desc">Nakładki, zegar i szczegóły wyświetlane podczas odtwarzania.</string>
-    <string name="playback_section_audio_only_desc">Języki, dekodowanie i wyjście audio.</string>
-    <string name="playback_section_video_desc">Dopasowanie częstotliwości klatek, Dolby Vision i HDR.</string>
     <string name="playback_default_player">Domyślny odtwarzacz</string>
     <string name="playback_external_player_label">Zewnętrzny odtwarzacz</string>
     <string name="playback_afr_mode">Dopasowanie częstotliwości klatek</string>
@@ -239,7 +224,6 @@
     <string name="audio_preferred_lang">Preferowany język audio</string>
     <string name="audio_skip_silence">Pomijaj ciszę</string>
     <string name="audio_skip_silence_sub">Pomijaj ciche fragmenty podczas odtwarzania</string>
-    <string name="audio_advanced_section">Zaawansowane audio</string>
     <string name="audio_advanced_warning">Te ustawienia mogą powodować problemy na niektórych urządzeniach. Zmieniaj tylko jeśli wiesz co robisz.</string>
     <string name="audio_decoder_device_only">Tylko dekodery urządzenia</string>
     <string name="audio_decoder_prefer_device">Preferuj dekodery urządzenia</string>
@@ -319,7 +303,6 @@
     <string name="sub_shadow_opacity">Krycie cienia</string>
     <string name="sub_shadow_size">Rozmiar cienia</string>
     <string name="sub_reset_appearance">Resetuj wygląd</string>
-    <string name="sub_advanced_section">Zaawansowane renderowanie napisów</string>
     <string name="sub_libass">Używaj libass dla napisów ASS/SSA</string>
     <string name="sub_libass_sub">Zaawansowane renderowanie ASS/SSA (style, pozycjonowanie, animacje)</string>
     <string name="sub_libass_render_scale">Rozdzielczość renderowania napisów</string>
@@ -392,8 +375,6 @@
     <string name="autoplay_selected_count">%1$d wybranych</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Ustawienia układu</string>
-    <string name="layout_subtitle">Dostosuj układ strony głównej, widoczność treści i zachowanie kart</string>
     <string name="layout_classic">Klasyczny</string>
     <string name="layout_grid">Siatka</string>
     <string name="layout_modern">Nowoczesny</string>
@@ -401,13 +382,10 @@
     <string name="layout_grid_desc">Przeglądaj wszystko w siatce z sekcją hero</string>
     <string name="layout_modern_desc">Stały hero z jednym aktywnym rzędem dla szybszego przeglądania</string>
     <string name="layout_section_home">Układ strony głównej</string>
-    <string name="layout_section_home_desc">Wybierz strukturę i źródło hero.</string>
     <string name="layout_landscape_posters">Tryb poziomy dla plakatów</string>
     <string name="layout_landscape_posters_sub">Używaj poziomych kart wszędzie.</string>
     <string name="layout_hero_catalogs">Katalogi hero</string>
     <string name="layout_hero_catalogs_sub">Wybierz jeden lub więcej katalogów dla treści hero.</string>
-    <string name="layout_section_content">Zawartość strony głównej</string>
-    <string name="layout_section_content_desc">Kontroluj co pojawia się na stronie głównej i w wyszukiwarce.</string>
     <string name="layout_collapse_sidebar">Zwiń pasek boczny</string>
     <string name="layout_collapse_sidebar_sub">Ukryj pasek boczny domyślnie; pokaż po skupieniu.</string>
     <string name="layout_hide_calendar">Ukryj kalendarz</string>
@@ -429,10 +407,7 @@
     <string name="layout_addon_name_sub">Pokaż nazwę źródła pod tytułami katalogów.</string>
     <string name="layout_catalog_type">Pokaż typ katalogu</string>
     <string name="layout_catalog_type_sub">Pokaż sufiks typu obok nazwy katalogu (Film/Serial).</string>
-    <string name="layout_section_detail">Strona szczegółów</string>
-    <string name="layout_section_detail_desc">Ustawienia dla ekranów szczegółów i odcinków.</string>
     <string name="layout_section_continue_watching">Kontynuuj oglądanie</string>
-    <string name="layout_section_continue_watching_desc">Ustawienia sekcji Kontynuuj oglądanie.</string>
     <string name="layout_cw_enabled">Pokaż Kontynuuj oglądanie</string>
     <string name="layout_cw_enabled_sub">Pokaż rząd Kontynuuj oglądanie na ekranie głównym.</string>
     <string name="layout_use_episode_thumbnails_cw">Używaj miniatur odcinków w Kontynuuj oglądanie</string>
@@ -483,8 +458,6 @@
     <string name="layout_trailer_muted_sub_expanded">Wycisz audio zwiastuna w rozszerzonych kartach.</string>
     <string name="layout_trailer_continue_in_details">Kontynuuj zwiastun w szczegółach</string>
     <string name="layout_trailer_continue_in_details_sub">Zwiastun gra dalej po otwarciu strony szczegółów.</string>
-    <string name="layout_section_sidebar">Pasek boczny i nawigacja</string>
-    <string name="layout_section_sidebar_desc">Styl paska bocznego i lokalizacja sekcji Odkrywaj.</string>
     <string name="layout_section_card_depth_desc">Efekt krawędzi światła i połysku na kartach obrazów.</string>
     <string name="layout_section_custom_poster_desc">Używaj grafik z zewnętrznej usługi plakatów.</string>
     <string name="layout_section_card_style">Karta plakatu</string>
@@ -609,7 +582,6 @@
     <string name="animeskip_dialog_subtitle">Utwórz własny Client ID na anime-skip.com/account/settings</string>
     <string name="animeskip_dialog_placeholder">Wprowadź Client ID</string>
     <string name="animeskip_invalid_client_id">Nieprawidłowy Client ID</string>
-    <string name="settings_animeskip_subtitle">Znaczniki czasu czołówek i napisów końcowych anime</string>
 
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">Wzbogacanie TMDB</string>
@@ -748,8 +720,6 @@
     <string name="addon_confirm_confirm">Potwierdź</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Zmień kolejność katalogów</string>
-    <string name="catalog_order_subtitle">Kontroluje kolejność wierszy katalogów na ekranie głównym.</string>
     <string name="catalog_order_follow_addons">Zachowaj kolejność dodatków</string>
     <string name="catalog_order_follow_addons_desc">Katalogi ułożone według kolejności z manifestów dodatków. Kolekcje nadal można przesuwać między dodatkami.</string>
     <string name="catalog_order_empty">Brak dostępnych katalogów.</string>
@@ -1275,7 +1245,6 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
     <string name="settings_advanced">Zaawansowane</string>
-    <string name="settings_advanced_subtitle">Uruchom diagnostykę prędkości sieci</string>
 
     <string name="addon_error_invalid_url">Wprowadź prawidłowy URL dodatku</string>
     <string name="addon_error_invalid_scheme">URL dodatku musi zaczynać się od http lub https</string>
@@ -1703,10 +1672,7 @@
     <string name="advanced_clear_cw_cache">Wyczyść pamięć podręczną Kontynuuj oglądanie</string>
     <string name="advanced_clear_cw_cache_done">Pamięć podręczna wyczyszczona</string>
     <string name="advanced_clear_cw_cache_subtitle">Usuń zapisane miniatury, tytuły i dane wzbogacania dla Kontynuuj oglądanie oraz sprawdź ponownie harmonogramy kalendarza</string>
-    <string name="advanced_section_performance">Wydajność i nawigacja</string>
     <string name="advanced_section_diagnostics">Diagnostyka</string>
-    <string name="advanced_section_cache">Pamięć podręczna</string>
-    <string name="advanced_section_startup">Uruchamianie i zamykanie</string>
     <string name="advanced_section_network_tests">Testy sieci</string>
     <string name="advanced_fast_horizontal_navigation">Szybka nawigacja pozioma</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zwiększ prędkość powtarzania D-pad w wierszach przy zachowaniu ograniczania powtórzeń.</string>
@@ -1751,8 +1717,6 @@
     <string name="appearance_app_icon_picker_subtitle">Każdy styl zawiera pasującą ikonę kwadratową i baner TV</string>
     <string name="appearance_app_icon_picker_title">Wybierz ikonę i baner</string>
     <string name="appearance_app_icon_rose_gold">Rose Gold</string>
-    <string name="appearance_launcher_artwork">Grafika launchera</string>
-    <string name="appearance_launcher_artwork_subtitle">Wybierz jak Nuvio wygląda na ekranie głównym TV</string>
     <string name="ambient_mode_title">Tryb Ambient</string>
     <string name="ambient_mode_subtitle">Wyświetlaj grafiki z katalogów gdy TV jest nieaktywny</string>
     <string name="ambient_mode_enabled_subtitle">Wypełnij ekran tłami po okresie bez użycia pilota</string>
@@ -1998,7 +1962,6 @@
     <string name="experience_mode_essential">Podstawowy</string>
     <string name="experience_mode_group_title">Tryb doświadczenia</string>
     <string name="experience_mode_switch_to_advanced">Przełącz na Zaawansowany</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Przełącz na Zaawansowany, aby uzyskać pełny panel ustawień.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Pokaż pełny układ, wtyczki, integracje, katalogi, kolekcje i ustawienia dostrajania.</string>
     <string name="experience_mode_switch_to_essential">Przełącz na Podstawowy</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ukryj zaawansowane opcje bez zmiany zapisanych wartości.</string>
@@ -2027,7 +1990,6 @@
     <string name="plugin_repo_removed">Repozytorium usunięte</string>
     <string name="plugin_url_or_short_code_placeholder">URL lub krótki kod</string>
     <string name="qr_login_preparing">Przygotowywanie logowania QR...</string>
-    <string name="settings_experience">Doświadczenie</string>
     <string name="sponsors_channel_unavailable">Kanał sponsora niedostępny.</string>
     <string name="sponsors_detail_copy">Sponsorzy pomagają rozwijać Nuvio wspierając różne obszary rozwoju.</string>
     <string name="sponsors_empty">Nie znaleziono jeszcze sponsorów.</string>
@@ -2413,7 +2375,6 @@
     <string name="profile_pin_lock_removed_for_profile">Blokada PIN usunięta dla %1$s.</string>
 
     <!-- Debrid -->
-    <string name="debrid_title">Debrid</string>
     <string name="debrid_subtitle">Eksperymentalne źródła z kont chmurowych</string>
     <string name="debrid_experimental_notice">Obsługa Debrid jest eksperymentalna i może zostać zachowana, zmieniona lub usunięta w przyszłości.</string>
     <string name="debrid_enable_title">Włącz źródła</string>
@@ -2499,7 +2460,6 @@
     <string name="audio_dv5_to_dv81_sub">Sygnalizuj strumienie Profile 5 jako Profile 8.1 dla wyjścia kompatybilnego z HDR10. Pomaga na urządzeniach bez natywnego dekodera DV5.</string>
     <string name="audio_dv7_preserve_mapping_title">Zachowaj mapowanie DV (DV7 na DV8.1)</string>
     <string name="audio_dv7_preserve_mapping_sub">Zachowuje oryginalne mapowanie tonalne zamierzone przez twórcę kosztem nieco większego przetwarzania na klatkę.</string>
-    <string name="video_section">Wideo</string>
 
     <string name="cloud_library_error_disabled">Biblioteka w chmurze jest wyłączona.</string>
     <string name="cloud_library_error_provider_unavailable">Biblioteka w chmurze nie jest dostępna dla %1$s.</string>
@@ -2618,8 +2578,6 @@
     <string name="update_error_download_failed">Pobieranie nie powiodło się</string>
 
     <!-- Streams / Layout -->
-    <string name="layout_section_streams">Źródła</string>
-    <string name="layout_section_streams_desc">Ustawienia wyświetlania wyników źródeł i paneli odtwarzacza.</string>
 
     <!-- Stream badges / Fusion -->
     <string name="settings_stream_badges_section">Styl Fusion</string>
@@ -2810,11 +2768,7 @@
     <string name="collections_editor_tmdb_collection_fallback">Kolekcja TMDB %1$d</string>
 
     <!-- Content & Discovery -->
-    <string name="settings_content_discovery">Treści i odkrywanie</string>
-    <string name="settings_content_discovery_subtitle">Dodatki, wtyczki, katalogi i źródła odkrywania</string>
     <string name="settings_content_discovery_addons_list_subtitle">Instaluj, usuwaj i ustawiaj kolejność dodatków</string>
-    <string name="settings_content_discovery_section_sources">Źródła</string>
-    <string name="settings_content_discovery_section_home">Ekran główny</string>
     <string name="settings_content_discovery_plugins_subtitle">Zarządzaj repozytoriami i dostawcami strumieni</string>
 
     <!-- DV7 Diagnostics -->
@@ -3428,8 +3382,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Sterowanie zwiastunem</string>
     <string name="cd_seek_bar">Pasek przewijania</string>
-    <string name="settings_home_screen_rows">Rzędy ekranu głównego</string>
-    <string name="settings_home_screen_rows_subtitle">Wybierz kolejność rzędów na ekranie głównym</string>
     <string name="music_downloads_channel_name">"Pobieranie muzyki"</string>
     <string name="music_party_channel_name">"Impreza muzyczna"</string>
 

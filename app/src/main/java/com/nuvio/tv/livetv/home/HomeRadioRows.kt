@@ -110,7 +110,7 @@ internal object HomeRadioRows {
         val glows by RadioGlow.glows.collectAsStateWithLifecycle()
         val favorites by RadioLibrary.favorites.collectAsStateWithLifecycle()
         val recents by RadioLibrary.recents.collectAsStateWithLifecycle()
-        val country by RadioLibrary.country.collectAsStateWithLifecycle()
+        val country by RadioLibrary.homeCountry.collectAsStateWithLifecycle()
         val wantsPopular = rows.any { it.source == SOURCE_POPULAR }
         val popular by produceState(initialValue = emptyList<RadioStation>(), wantsPopular, country) {
             if (wantsPopular) value = runCatching { RadioBrowserApi.popular(country) }.getOrDefault(emptyList())
