@@ -792,7 +792,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/settings
 
+- `AddonsSettingsContent.kt`: AddonsSettingsContent()
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
+- `AppLanguageRow.kt`: AppLanguageRow()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
@@ -804,13 +806,20 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
+- `GeneralSettings.kt`: GeneralSettingsContent()
+- `HomeAppsSettingsContent.kt`: HomeAppsSettingsContent()
+- `HomeHeaderSettings.kt`: HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
+- `HomeRowsSettingsContent.kt`: HomeRowsSettingsContent()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
+- `InfoRatingsSettingsContent.kt`: InfoRatingsSettingsContent()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
 - `LiveTvSettingsParts.kt`: LiveTvPage, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), dnsDescription(), REFRESH_HOURS, +17
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
+- `MusicSettingsPages.kt`: MusicSettingsPage(), MusicAccountsSettingsContent()
+- `PerformanceSettings.kt`: PerformanceSettingsContent()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
 - `SettingsDetailPane.kt`: LocalOpenSettingsCategory, SettingsDetailPane()
@@ -1032,6 +1041,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/radio
 
+- `RadioLibraryTest.kt`: RadioLibraryTest
 - `RadioStationTest.kt`: RadioStationTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components/posteroptions
@@ -3089,14 +3099,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/settings
 
 - `AboutScreen.kt`: AboutScreen(), AboutSettingsContent()
-- `AddonsSettingsContent.kt`: AddonsSettingsContent()
 - `AdvancedSettingsViewModel.kt`: AdvancedSettingsUiState, AdvancedSettingsEvent, AdvancedSettingsViewModel
 - `AmbientModeSettings.kt`: AmbientModeSettingsContent()
 - `AmbientModeSettingsViewModel.kt`: AmbientModeSettingsUiState, AmbientModeSettingsViewModel
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsRows()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
 - `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, localizedName()
-- `AppLanguageRow.kt`: AppLanguageRow()
 - `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
@@ -3113,12 +3121,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EssentialPlaybackSettingsContent.kt`: EssentialPlaybackSettingsContent()
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
-- `GeneralSettings.kt`: GeneralSettingsContent()
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor()
-- `HomeAppsSettingsContent.kt`: HomeAppsSettingsContent()
-- `HomeHeaderSettings.kt`: HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
-- `HomeRowsSettingsContent.kt`: HomeRowsSettingsContent()
-- `InfoRatingsSettingsContent.kt`: InfoRatingsSettingsContent()
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
 - `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutPosterInfoSection(), LayoutRowNamesSection(), LayoutSidebarSection()
@@ -3137,10 +3140,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersSettingsScreen.kt`: MediaServersSettingsContent(), ServerSignInRoute(), ServerSectionLabel(), statusText(), statusLabel(), serverLogoRes(), MediaServersSettingsPage()
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
-- `MusicSettingsPages.kt`: MusicSettingsPage(), MusicAccountsSettingsContent()
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkTests.kt`: NetworkTests, rememberNetworkTests()
-- `PerformanceSettings.kt`: PerformanceSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), PlaybackAudioOutputSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
