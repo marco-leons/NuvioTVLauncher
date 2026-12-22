@@ -116,6 +116,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
+- `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
 
 ## tv/core/audio
