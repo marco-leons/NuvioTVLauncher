@@ -3,7 +3,6 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -58,7 +57,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -1035,28 +1033,6 @@ private fun MusicNavigationPill(
             selected = false,
             modifier = Modifier.focusProperties { right = rightFocus },
             onClick = onOpenIntegrations
-        )
-    }
-}
-
-@Composable
-private fun MusicBrand(modifier: Modifier = Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Image(
-            painter = painterResource(R.drawable.app_logo_mark),
-            contentDescription = null,
-            modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-        )
-        Spacer(Modifier.width(9.dp))
-        Text(
-            text = "Nuvio One Music",
-            color = MusicPalette.text,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.2.sp,
-            maxLines = 1
         )
     }
 }

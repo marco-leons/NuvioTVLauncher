@@ -194,7 +194,7 @@ object NowPlaying {
                     val radio = com.nuvio.tv.radio.RadioStation.isRadio(song)
                     NowPlayingInfo(
                         packageName = app.packageName,
-                        appLabel = when { oneTube -> "OneTube"; radio -> radioLabel; else -> musicLabel },
+                        appLabel = when { oneTube -> "nuTube"; radio -> radioLabel; else -> musicLabel },
                         title = song.title,
                         subtitle = song.artist,
                         art = null,

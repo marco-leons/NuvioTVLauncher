@@ -345,7 +345,7 @@ object SideMenuPages {
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "OneTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */

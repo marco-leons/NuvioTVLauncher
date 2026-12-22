@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -34,7 +35,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -80,7 +80,7 @@ internal fun RadioCountryPicker(
                 .padding(22.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Text(stringResource(R.string.radio_country_pick_title), color = MusicPalette.text, fontSize = 22.sp, fontWeight = FontWeight.Bold)
+            Text(stringResource(R.string.radio_country_pick_title), color = MusicPalette.text, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
             MusicTextField(
                 label = stringResource(R.string.radio_country_filter_label),
                 value = filter,
@@ -112,7 +112,7 @@ internal fun RadioCountryPicker(
 @Composable
 private fun CountryTile(country: RadioCategory, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
-    val scale by animateFloatAsState(if (focused) 1.08f else 1f, tween(140), label = "countryTileScale")
+    val scale by animateFloatAsState(if (focused) 1.08f else 1f, tween(140), label = "countryTileScale") // theme-check: ok: animation label, not shown
     val shape = RoundedCornerShape(16.dp)
     Column(
         modifier
@@ -143,9 +143,9 @@ private fun CountryTile(country: RadioCategory, selected: Boolean, onClick: () -
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Text(flag(country.key), fontSize = 34.sp)
-        Text(code3(country.key), color = MusicPalette.text, fontSize = 16.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
-        Text("${country.stationCount}", color = MusicPalette.textMuted, fontSize = 12.sp)
+        Text(flag(country.key), style = MaterialTheme.typography.headlineLarge)
+        Text(code3(country.key), color = MusicPalette.text, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+        Text("${country.stationCount}", color = MusicPalette.textMuted, style = MaterialTheme.typography.bodySmall)
     }
 }
 

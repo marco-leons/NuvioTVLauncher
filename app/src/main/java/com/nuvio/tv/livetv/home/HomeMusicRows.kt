@@ -1,379 +1,214 @@
 package com.nuvio.tv.livetv.home
 
 import android.content.Context
-import androidx.compose.foundation.lazy.LazyListScope
+import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.QueueMusic
+import androidx.compose.material.icons.filled.Repeat
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
-import androidx.compose.runtime.remember
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringResource
-import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import com.nuvio.tv.core.media.NowPlaying
-import com.nuvio.tv.domain.model.CatalogRow
-import com.nuvio.tv.domain.model.ContentType
-import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.music.MusicAccountRepository
-import com.nuvio.tv.music.MusicArtistArt
-import com.nuvio.tv.music.StoredPlaylist
-import com.nuvio.tv.music.MusicHomePin
-import com.nuvio.tv.music.MusicHomePins
-import com.nuvio.tv.music.MusicItemMenu
+import com.nuvio.tv.music.MusicCuratedMix
+import com.nuvio.tv.music.MusicCuration
+import com.nuvio.tv.music.MusicCurator
+import com.nuvio.tv.music.MusicDownloads
+import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import com.nuvio.tv.music.MusicLibrary
 import com.nuvio.tv.music.MusicPlayer
+import java.util.concurrent.ConcurrentHashMap
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/**
- * Home's Music playlist rows, added from Add a row: Liked Songs or one of your Music playlists
- * (made on this TV or imported), or the signed-in YouTube Music account's liked songs or one of
- * its playlists, the songs as square cards. OK plays the playlist from that song, hold OK likes
- * the song (or takes the like off).
- * Or Your Music ([PINS]): the songs, stations, albums, artists and playlists pinned in Music; OK plays
- * one, hold OK unpins it. See all opens Music.
- */
-internal object HomeMusicRows {
-    const val ADDON = "nuvio-music"
-    /** [HomeLiveRow.source]: a Music playlist on this TV. */
-    const val LOCAL = "playlist:"
-    /** [HomeLiveRow.source]: a playlist on the YouTube Music account. */
-    const val ACCOUNT = "account:"
-    /** [HomeLiveRow.source]: Liked Songs on this TV. */
+/** The Music rows Home can show. Each [Feed.source] is one row, read only while a row asks for it. */
+object MusicHomeFeed {
+    const val PLAYLISTS = "playlists"
+    const val RECENT = "recent"
     const val LIKED = "liked"
-    /** [HomeLiveRow.source]: Liked Music on the YouTube Music account. */
-    const val ACCOUNT_LIKED = "liked:account"
-    /** [HomeLiveRow.source]: Your Music, what you pinned in Music ([MusicHomePins]). */
-    const val PINS = "pins"
-    /** [HomeLiveRow.sort]: the row in a random order (otherwise the playlist's own, "yours"). */
-    const val SHUFFLED = "random"
-    private const val CARD = "nuviomusic:"
+    const val QUICK_PICKS = "quick_picks"
+    const val DAILY_MIXES = "daily_mixes"
+    const val ON_REPEAT = "on_repeat"
+    const val FORGOTTEN = "forgotten"
+    const val DISCOVER = "discover"
+    const val DOWNLOADED = "downloaded"
+    const val YT_MIXES = "yt_mixes"
 
-    /** Each playlist row's songs, by row id, as last shown. */
-    @Volatile
-    private var lists: Map<String, List<Song>> = emptyMap()
+    class Feed(val source: String, val icon: ImageVector, @StringRes val title: Int, @StringRes val hint: Int)
 
-    /** Your Music rows' pins, by row id, as last shown. */
-    @Volatile
-    private var pinLists: Map<String, List<MusicHomePin>> = emptyMap()
+    /** In the order the "Add a row" list shows them. */
+    val ALL = listOf(
+        Feed(PLAYLISTS, Icons.Default.QueueMusic, R.string.home_rows_music_playlists_title, R.string.home_rows_pick_music_hint),
+        Feed(RECENT, Icons.Default.History, R.string.home_rows_music_recent_title, R.string.home_rows_pick_music_recent_hint),
+        Feed(LIKED, Icons.Default.Favorite, R.string.home_rows_music_liked_title, R.string.home_rows_pick_music_liked_hint),
+        Feed(QUICK_PICKS, Icons.Default.Bolt, R.string.home_rows_music_quick_title, R.string.home_rows_pick_music_quick_hint),
+        Feed(DAILY_MIXES, Icons.Default.Shuffle, R.string.home_rows_music_mixes_title, R.string.home_rows_pick_music_mixes_hint),
+        Feed(ON_REPEAT, Icons.Default.Repeat, R.string.home_rows_music_repeat_title, R.string.home_rows_pick_music_repeat_hint),
+        Feed(FORGOTTEN, Icons.Default.Restore, R.string.home_rows_music_forgotten_title, R.string.home_rows_pick_music_forgotten_hint),
+        Feed(DISCOVER, Icons.Default.Explore, R.string.home_rows_music_discover_title, R.string.home_rows_pick_music_discover_hint),
+        Feed(DOWNLOADED, Icons.Default.Download, R.string.home_rows_music_downloaded_title, R.string.home_rows_pick_music_downloaded_hint),
+        Feed(YT_MIXES, Icons.Default.AutoAwesome, R.string.home_rows_music_ytmixes_title, R.string.home_rows_pick_music_ytmixes_hint)
+    )
 
-    @Volatile
-    private var appContext: Context? = null
+    private fun feed(source: String) = ALL.firstOrNull { it.source == source } ?: ALL.first()
 
-    fun isCard(id: String): Boolean = id.startsWith(CARD)
+    @StringRes fun titleRes(source: String): Int = feed(source).title
+    @StringRes fun hintRes(source: String): Int = feed(source).hint
+}
 
-    /**
-     * By the song's place in the playlist (a song's id can have a ':' and a playlist can hold it
-     * twice), then a hash of what's on it, so a card whose place now holds something else is a new card.
-     */
-    private fun cardId(rowId: String, index: Int, key: String) = "$CARD$rowId:$index:${Integer.toHexString(key.hashCode())}"
+private const val ROW_LIMIT = 30
 
-    private fun songKey(song: Song) = "song:" + song.videoId
+/** What a song or mix card plays: its card key, then the row's songs and where this card sits in them. */
+private val queues = ConcurrentHashMap<String, Pair<List<Song>, Int>>()
 
-    private fun find(id: String): Pair<List<Song>, Int>? {
-        if (!isCard(id)) return null
-        val parts = id.removePrefix(CARD).split(':', limit = 3)
-        val songs = lists[parts[0]] ?: return null
-        val index = parts.getOrNull(1)?.toIntOrNull()?.takeIf { it in songs.indices } ?: return null
-        return songs to index
-    }
-
-    private fun findPin(id: String): MusicHomePin? {
-        if (!isCard(id)) return null
-        val parts = id.removePrefix(CARD).split(':', limit = 3)
-        return pinLists[parts[0]]?.getOrNull(parts.getOrNull(1)?.toIntOrNull() ?: -1)
-    }
-
-    /** OK on a card: plays the playlist from that song, or the pin. False for any other card. */
-    fun open(id: String): Boolean {
-        if (!isCard(id)) return false
-        findPin(id)?.let { pin -> appContext?.let { MusicHomePins.play(it, pin) }; return true }
-        val (songs, index) = find(id) ?: return true
-        val context = appContext ?: return true
-        MusicPlayer.init(context)
-        MusicPlayer.playQueue(songs, index)
-        return true
-    }
-
-    /** Hold OK on a card: the song's or pin's menu (playlist, like, pin to Home, as fits). */
-    fun longPress(id: String): Boolean {
-        if (!isCard(id)) return false
-        findPin(id)?.let { MusicItemMenu.openPin(it); return true }
-        val (songs, index) = find(id) ?: return true
-        MusicItemMenu.openSong(songs[index])
-        return true
-    }
-
-    fun seeAll(addonId: String): Boolean {
-        if (addonId != ADDON) return false
-        NowPlaying.openMusic()
-        return true
-    }
-
-    /** The playlist's name when it was added; shown until you rename the row. */
-    fun title(context: Context, row: HomeLiveRow): String =
-        if (row.source == PINS) context.getString(R.string.home_rows_music_pins_title)
-        else row.label.ifBlank { context.getString(R.string.music_screen_playlist) }
-
-    /** The cards of the playlist rows in [rows] (by row id); a row with no songs is left out. */
-    @Composable
-    fun rememberRows(rows: List<HomeLiveRow>, names: Map<String, String>): Map<String, CatalogRow> {
-        val context = LocalContext.current
-        remember(context) { MusicLibrary.init(context) }
-        val local by MusicLibrary.playlists.collectAsStateWithLifecycle()
-        val liked by MusicLibrary.liked.collectAsStateWithLifecycle()
-        remember(context) { MusicHomePins.init(context) }
-        val pins by MusicHomePins.pins.collectAsStateWithLifecycle()
-        val pinRows = remember(rows, pins) {
-            rows.filter { it.source == PINS }.associate { it.id to if (it.sort == SHUFFLED) pins.shuffled() else pins }
-        }
-        val accountIds = remember(rows) {
-            rows.mapNotNull { r -> r.source.takeIf { it.startsWith(ACCOUNT) || it == ACCOUNT_LIKED } }.distinct()
-        }
-        // The account's playlists are read once each time Home shows them (they aren't kept on the TV).
-        val account by produceState(initialValue = emptyMap<String, List<Song>>(), accountIds) {
-            if (accountIds.isEmpty()) return@produceState
-            value = withContext(Dispatchers.IO) {
-                MusicAccountRepository.init(context)
-                if (!MusicAccountRepository.isSignedIn()) return@withContext emptyMap()
-                accountIds.associateWith { source ->
-                    if (source == ACCOUNT_LIKED) return@associateWith MusicAccountRepository.library().getOrNull()?.liked.orEmpty()
-                    val id = source.removePrefix(ACCOUNT)
-                    MusicAccountRepository.playlistSongs(id).getOrNull().orEmpty().ifEmpty {
-                        // A private playlist may only open by the card that listed it: list them, then try again.
-                        MusicAccountRepository.playlists()
-                        MusicAccountRepository.playlistSongs(id).getOrNull().orEmpty()
-                    }
-                }
+/** One Music row's cards (square covers). Empty while there's nothing to show, so the row stays hidden. */
+@Composable
+@androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+internal fun musicRowCards(source: String): List<SavedCard> {
+    val context = LocalContext.current.applicationContext
+    val cards by produceState(emptyList<SavedCard>(), source) {
+        if (source == MusicHomeFeed.DOWNLOADED) {
+            // Downloads fill in as the store reads its index, so follow it instead of reading once.
+            withContext(Dispatchers.Main) { MusicDownloads.init(context) }
+            MusicDownloads.state.collect { state ->
+                value = songCards(source, state.completed.map { it.song })
             }
-        }
-        val songsByRow = remember(rows, local, liked, account) {
-            rows.associate { r ->
-                r.id to (when {
-                    r.source == LIKED -> liked.map { it.toSong() }
-                    r.source.startsWith(ACCOUNT) || r.source == ACCOUNT_LIKED -> account[r.source].orEmpty()
-                    else -> local.firstOrNull { it.id == r.source.removePrefix(LOCAL) }?.songs.orEmpty().map { it.toSong() }
-                }).let { if (r.sort == SHUFFLED) it.shuffled() else it }
-            }
-        }
-        // Behind a highlighted tile: its artist's picture, loaded after the row shows.
-        val art by produceState(initialValue = emptyMap<String, String>(), songsByRow, pinRows, local) {
-            value = withContext(Dispatchers.IO) { loadArt(songsByRow, pinRows, local) }
-        }
-        SideEffect {
-            lists = songsByRow
-            pinLists = pinRows
-            appContext = context.applicationContext
-        }
-        return remember(rows, names, songsByRow, pinRows, art) {
-            rows.mapNotNull { r ->
-                val songs = songsByRow[r.id].orEmpty()
-                val rowPins = pinRows[r.id]
-                if (songs.isEmpty() && rowPins.isNullOrEmpty()) return@mapNotNull null
-                val wide = r.shape == HomeLiveRow.SHAPE_LANDSCAPE
-                val name = names[r.id] ?: r.title
-                r.id to CatalogRow(
-                    addonId = ADDON,
-                    addonName = name,
-                    addonBaseUrl = ADDON,
-                    catalogId = "music:${r.id}",
-                    catalogName = name,
-                    type = ContentType.MOVIE,
-                    items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.key, p.title, p.subtitle, p.imageUrl, art, wide) }
-                        ?: songs.mapIndexed { i, s -> card(r.id, i, songKey(s), s.title, s.artist, s.thumbnailUrl, art, wide) },
-                    isLoading = false,
-                    hasMore = false
-                )
-            }.toMap()
+        } else {
+            value = withContext(Dispatchers.IO) { loadMusicCards(context, source) }
         }
     }
+    return cards
+}
 
-    /** Most artist pictures looked up for one row, so a long playlist doesn't fire hundreds of requests. */
-    private const val MAX_ART = 30
+private fun loadMusicCards(context: Context, source: String): List<SavedCard> {
+    MusicLibrary.init(context)
+    return when (source) {
+        MusicHomeFeed.PLAYLISTS -> playlistCards(context)
+        MusicHomeFeed.YT_MIXES -> ytMixCards(context)
+        MusicHomeFeed.DAILY_MIXES -> mixCards(MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
+        else -> songCards(source, songsFor(context, source))
+    }
+}
 
-    /**
-     * Each card's artist picture, by what's on it (a pin's key or the song), so it follows the
-     * item when the row changes and not its place: the song's artist, the album's, the artist pinned,
-     * or a random artist from a playlist. Stations are left to their own logo.
-     */
-    private suspend fun loadArt(
-        songsByRow: Map<String, List<Song>>,
-        pinRows: Map<String, List<MusicHomePin>>,
-        local: List<StoredPlaylist>
-    ): Map<String, String> {
-        val art = HashMap<String, String>()
-        for (pins in pinRows.values) pins.forEach { pin ->
-            val artist = when (pin.kind) {
-                MusicHomePin.KIND_SONG -> pin.song?.artistId
-                MusicHomePin.KIND_ARTIST -> pin.id
-                MusicHomePin.KIND_COLLECTION -> MusicArtistArt.collectionArtist(pin.id, album = pin.id.startsWith("MPRE"))
-                MusicHomePin.KIND_PLAYLIST -> MusicArtistArt.artistOf(
-                    local.firstOrNull { it.id == pin.id }?.songs.orEmpty().map { it.toSong() }, random = true, key = pin.key
-                )
+/** The songs of a track row. Quick Picks to Discover Weekly come from the last picks Music worked out. */
+private fun songsFor(context: Context, source: String): List<Song> {
+    fun picks(read: (MusicCuration) -> List<Song>?): List<Song>? = MusicCurator.loadCached(context)?.let(read)
+    val songs: List<Song>? = when (source) {
+        MusicHomeFeed.RECENT -> MusicLibrary.recents.value.map { it.toSong() }
+        MusicHomeFeed.LIKED -> MusicLibrary.liked.value.map { it.toSong() }
+        MusicHomeFeed.QUICK_PICKS -> picks { it.quickPicks }
+        MusicHomeFeed.ON_REPEAT -> picks { it.onRepeat }
+        MusicHomeFeed.FORGOTTEN -> picks { it.forgotten }
+        MusicHomeFeed.DISCOVER -> picks { it.discoverWeekly?.tracks }
+        else -> null
+    }
+    return songs.orEmpty()
+}
+
+private fun art(song: Song): String? =
+    song.thumbnailUrl?.takeIf { it.isNotBlank() }
+        ?: "https://i.ytimg.com/vi/${song.videoId}/hqdefault.jpg".takeIf { song.isYouTubeTrack() }
+
+private fun squareCard(id: String, name: String, art: String?, by: String?) = SavedCard(
+    id = id,
+    name = name,
+    series = false,
+    poster = art,
+    wide = art,
+    background = art,
+    description = by,
+    releaseInfo = by,
+    shape = PosterShape.SQUARE
+)
+
+/** A card per song; OK on one plays the row from that song. */
+private fun songCards(source: String, songs: List<Song>): List<SavedCard> {
+    val list = songs.filter { it.videoId.isNotBlank() }.distinctBy { it.videoId }.take(ROW_LIMIT)
+    return list.mapIndexed { index, song ->
+        val key = "$source/${song.videoId}"
+        queues[key] = list to index
+        squareCard(SavedHomeIds.musicQueue(key), song.title, art(song), song.artist.ifBlank { null })
+    }
+}
+
+/** A card per Daily Mix; OK plays the mix from its first song. */
+private fun mixCards(mixes: List<MusicCuratedMix>): List<SavedCard> =
+    mixes.filter { it.tracks.isNotEmpty() }.take(ROW_LIMIT).map { mix ->
+        val key = "mix/${mix.id}"
+        queues[key] = mix.tracks to 0
+        squareCard(
+            SavedHomeIds.musicQueue(key),
+            mix.name,
+            mix.tracks.firstNotNullOfOrNull { art(it) },
+            mix.artists.take(3).joinToString(", ").ifBlank { null }
+        )
+    }
+
+/** Your YouTube Music playlists. Empty when Music isn't signed in. */
+private fun playlistCards(context: Context): List<SavedCard> {
+    MusicAccountRepository.init(context)
+    if (!MusicAccountRepository.isSignedIn()) return emptyList()
+    return MusicAccountRepository.library().getOrNull()?.playlists.orEmpty().map { p ->
+        squareCard(SavedHomeIds.musicPlaylist(p.id), p.title, p.thumbnailUrl, null)
+    }
+}
+
+/** The mixes and playlists YouTube Music made for the account (its Music home), each opened as a queue. */
+private fun ytMixCards(context: Context): List<SavedCard> {
+    MusicAccountRepository.init(context)
+    if (!MusicAccountRepository.isSignedIn()) return emptyList()
+    return MusicAccountRepository.home().getOrNull().orEmpty()
+        .flatMap { it.items }
+        .filter { !it.browseId.isNullOrBlank() }
+        .distinctBy { it.browseId }
+        .take(ROW_LIMIT)
+        .mapNotNull { item ->
+            val key = item.browseId ?: return@mapNotNull null
+            squareCard(SavedHomeIds.musicGroup(key), item.title, item.thumbnailUrl, item.subtitle.ifBlank { null })
+        }
+}
+
+/** Hold OK on a song card: the song's menu ([MusicItemMenu]). False for the rest (mixes, playlists, shelves). */
+internal fun musicCardMenu(id: String): Boolean {
+    val key = SavedHomeIds.musicQueueOf(id)?.takeUnless { it.startsWith("mix/") } ?: return false
+    val (songs, index) = queues[key] ?: return false
+    com.nuvio.tv.music.MusicItemMenu.openSong(songs.getOrNull(index) ?: return false)
+    return true
+}
+
+/** OK on a Music card: starts what it stands for in the background, so the Now Playing card shows it. */
+internal fun playMusicCard(context: Context, scope: CoroutineScope, id: String) {
+    scope.launch {
+        val app = context.applicationContext
+        val queued = SavedHomeIds.musicQueueOf(id)?.let { queues[it] }
+        val (songs, start) = queued ?: withContext(Dispatchers.IO) {
+            MusicAccountRepository.init(app)
+            val playlist = SavedHomeIds.musicPlaylistOf(id)
+            val group = SavedHomeIds.musicGroupOf(id)
+            val loaded = when {
+                playlist != null -> MusicAccountRepository.playlistSongs(playlist)
+                group != null -> MusicAccountRepository.groupSongs(group)
                 else -> null
             }
-            MusicArtistArt.banner(artist)?.let { art[pin.key] = it }
+            loaded?.getOrNull().orEmpty() to 0
         }
-        for ((rowId, songs) in songsByRow) {
-            if (rowId in pinRows) continue
-            songs.filter { !it.artistId.isNullOrBlank() }.take(MAX_ART).forEach { song ->
-                MusicArtistArt.banner(song.artistId)?.let { art[songKey(song)] = it }
-            }
-        }
-        return art
-    }
-
-    private fun card(
-        rowId: String, index: Int, key: String, title: String, subtitle: String, image: String?, art: Map<String, String>, wide: Boolean
-    ) = MetaPreview(
-        id = cardId(rowId, index, key),
-        type = ContentType.MOVIE,
-        name = title,
-        // Music thumbnails come small (60-120 px); ask YouTube for a sharp one.
-        poster = MusicArtistArt.tile(image),
-        posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
-        background = art[key] ?: MusicArtistArt.cover(image),
-        logo = null,
-        description = subtitle.ifBlank { null },
-        releaseInfo = subtitle.ifBlank { null },
-        imdbRating = null,
-        genres = emptyList()
-    )
-}
-
-/** A Music row's options: Shuffle (a random order each time Home loads it) or the playlist's own order. */
-internal fun LazyListScope.musicRowOptions(row: HomeLiveRow, save: (HomeLiveRow) -> Unit) {
-    item(key = "music_order") {
-        SettingsToggleRow(
-            title = stringResource(R.string.home_rows_music_shuffle),
-            subtitle = stringResource(R.string.home_rows_music_shuffle_hint),
-            checked = row.sort == HomeMusicRows.SHUFFLED,
-            onToggle = { save(row.copy(sort = if (row.sort == HomeMusicRows.SHUFFLED) "yours" else HomeMusicRows.SHUFFLED)) }
-        )
-    }
-}
-
-/** A playlist Add a row can offer: [source] is the row's source, [count] null when not known. */
-internal data class MusicPlaylistChoice(val source: String, val name: String, val count: Int?, val fromAccount: Boolean)
-
-/** Holds Add a row's playlist list, and whether its first choice has taken the focus yet. */
-internal class MusicPlaylistChoices(val choices: List<MusicPlaylistChoice>, val loading: Boolean) {
-    var focusTaken = false
-}
-
-/** Liked Songs and your Music playlists, then the YouTube Music account's (read once [wanted] turns true). */
-@Composable
-internal fun rememberMusicPlaylistChoices(wanted: Boolean): MusicPlaylistChoices {
-    val context = LocalContext.current
-    remember(context) { MusicLibrary.init(context) }
-    val local by MusicLibrary.playlists.collectAsStateWithLifecycle()
-    val liked by MusicLibrary.liked.collectAsStateWithLifecycle()
-    val likedName = stringResource(R.string.music_p2_liked_songs)
-    val account by produceState<List<MusicPlaylistChoice>?>(initialValue = null, wanted) {
-        if (!wanted) return@produceState
-        value = withContext(Dispatchers.IO) {
-            MusicAccountRepository.init(context)
-            if (!MusicAccountRepository.isSignedIn()) return@withContext emptyList()
-            listOf(MusicPlaylistChoice(HomeMusicRows.ACCOUNT_LIKED, likedName, null, fromAccount = true)) +
-                MusicAccountRepository.playlists().getOrDefault(emptyList()).map {
-                    MusicPlaylistChoice(HomeMusicRows.ACCOUNT + it.id, it.title, it.count, fromAccount = true)
-                }
-        }
-    }
-    return remember(local, liked, account) {
-        val likedChoice = MusicPlaylistChoice(HomeMusicRows.LIKED, likedName, liked.size, fromAccount = false)
-        MusicPlaylistChoices(
-            choices = listOfNotNull(likedChoice.takeIf { liked.isNotEmpty() }) + local.map { MusicPlaylistChoice(HomeMusicRows.LOCAL + it.id, it.name, it.songs.size, fromAccount = false) } +
-                account.orEmpty(),
-            loading = account == null
-        )
-    }
-}
-
-/**
- * Add a row's Music choices (Choice and Heading are the Add a row list's own): A Playlist opens
- * the playlist list, Your Music adds the row of what you pinned.
- */
-internal fun LazyListScope.musicChoices(
-    position: Int,
-    count: Int,
-    requester: (String) -> FocusRequester,
-    onFocused: (Int, Int) -> Unit,
-    onAdd: (HomeLiveRow) -> Unit,
-    onOpen: () -> Unit
-) {
-    item(key = "h_music") { Heading(stringResource(R.string.home_rows_section_music)) }
-    item(key = "music_playlist") {
-        Choice(
-            icon = Icons.Default.LibraryMusic,
-            title = stringResource(R.string.home_rows_pick_music_playlist),
-            subtitle = stringResource(R.string.home_rows_pick_music_playlist_hint),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("music_playlist")),
-            onFocused = { onFocused(position, count) },
-            onClick = onOpen
-        )
-    }
-    item(key = "music_pins") {
-        val title = stringResource(R.string.home_rows_music_pins_title)
-        Choice(
-            icon = Icons.Default.PushPin,
-            title = title,
-            subtitle = stringResource(R.string.home_rows_pick_music_pins_hint),
-            modifier = Modifier.focusRequester(requester("music_pins")),
-            onFocused = { onFocused(position + 1, count) },
-            onClick = { onAdd(HomeLiveRow.music(HomeMusicRows.PINS, title)) }
-        )
-    }
-}
-
-/** Add a row's playlist list: your Music playlists, then the account's under its own heading. */
-internal fun LazyListScope.musicPlaylistChoices(
-    state: MusicPlaylistChoices,
-    first: FocusRequester,
-    onFocused: (Int, Int) -> Unit,
-    onPick: (MusicPlaylistChoice) -> Unit
-) {
-    val choices = state.choices
-    if (choices.isEmpty()) {
-        emptyNote { stringResource(if (state.loading) R.string.home_rows_pick_music_loading else R.string.home_rows_pick_music_none) }
-        return
-    }
-    var accountHeading = false
-    choices.forEachIndexed { i, c ->
-        if (c.fromAccount && !accountHeading) {
-            accountHeading = true
-            item(key = "h_account") { Heading(stringResource(R.string.music_home_from_account)) }
-        }
-        item(key = c.source) {
-            if (i == 0) {
-                // The account's playlists can arrive after the list opened empty: take the focus then.
-                LaunchedEffect(Unit) {
-                    if (!state.focusTaken) runCatching { first.requestFocus() }
-                    state.focusTaken = true
-                }
-            }
-            Choice(
-                icon = null,
-                title = c.name,
-                subtitle = null,
-                value = c.count?.let { pluralStringResource(R.plurals.home_rows_music_songs_count, it, it) },
-                modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
-                onFocused = { onFocused(i + 1, choices.size) },
-                onClick = { onPick(c) }
-            )
-        }
+        if (songs.isEmpty()) return@launch
+        MusicPlayer.init(app)
+        MusicPlayer.playQueue(songs, start)
     }
 }

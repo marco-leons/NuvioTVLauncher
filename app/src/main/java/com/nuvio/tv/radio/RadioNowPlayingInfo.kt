@@ -1,5 +1,7 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -12,12 +14,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
@@ -42,7 +42,7 @@ internal fun RadioNowPlayingInfo(song: Song?, modifier: Modifier = Modifier) {
         stringResource(R.string.radio_info_station) to (station?.name ?: song?.title ?: dash),
         stringResource(R.string.radio_info_on_air) to (onAir?.takeIf { it.songId == song?.videoId }?.text ?: dash),
         stringResource(R.string.radio_info_country) to (station?.let { s ->
-            "${flag(s.countryCode)} ${s.country}".trim()
+            "${flag(s.countryCode)} ${s.place}".trim()
         }?.ifBlank { null } ?: dash),
         stringResource(R.string.radio_info_genres) to (station?.tags?.take(4)?.joinToString(", ")?.ifBlank { null } ?: dash),
         stringResource(R.string.radio_info_quality) to quality.ifBlank { dash },
@@ -56,16 +56,15 @@ internal fun RadioNowPlayingInfo(song: Song?, modifier: Modifier = Modifier) {
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = label.uppercase(),
-                            color = Color.White.copy(alpha = 0.38f),
-                            fontSize = 8.sp,
-                            letterSpacing = 1.2.sp,
+                            color = NuvioTheme.colors.TextTertiary,
+                            style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold
                         )
                         Spacer(Modifier.height(2.dp))
                         Text(
                             text = value,
-                            color = Color.White.copy(alpha = 0.82f),
-                            fontSize = 11.sp,
+                            color = NuvioTheme.colors.TextSecondary,
+                            style = MaterialTheme.typography.bodySmall,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis
                         )

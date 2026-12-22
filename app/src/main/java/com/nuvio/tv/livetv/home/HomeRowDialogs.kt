@@ -176,7 +176,7 @@ fun AddHomeRowDialog(
                         state = musicPlaylists,
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
-                        onPick = { add(HomeLiveRow.music(it.source, it.name)) }
+                        onPick = { add(HomeLiveRow.musicPlaylist(it.source, it.name)) }
                     )
                 }
             }
@@ -297,8 +297,11 @@ private val MAIN_INDEX = mapOf(
     "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
     "sports_all" to 6, "sports_one" to 7,
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
-    "downloads" to 13, "recordings" to 14, "music_playlist" to 20, "music_pins" to 21
-)
+    "downloads" to 13, "recordings" to 14
+) + NuTubeHomeRows.ALL.mapIndexed { i, f -> "nutube_${f.source}" to 16 + i } +
+    MusicHomeFeed.ALL.mapIndexed { i, f -> "music_${f.source}" to 16 + NuTubeHomeRows.ALL.size + i } +
+    // One playlist's songs and Your Music sit right after Music's own rows.
+    listOf("music_playlist", "music_pins").mapIndexed { i, k -> k to 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size + i }
 
 private fun LazyListScope.mainChoices(
     favorites: Int,
@@ -307,7 +310,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 16
+    val count = 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
@@ -428,8 +431,35 @@ private fun LazyListScope.mainChoices(
             onClick = { onAdd(HomeLiveRow.recordings()) }
         )
     }
-    radioChoices(firstPosition = 12, count = count, onFocused = onFocused, onAdd = onAdd)
-    musicChoices(15, count, requester, onFocused, onAdd) { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
+    item(key = "h_apps") { Heading(stringResource(R.string.home_rows_section_nutube_music)) }
+    NuTubeHomeRows.ALL.forEachIndexed { i, feed ->
+        item(key = "nutube_${feed.source}") {
+            Choice(
+                icon = feed.icon,
+                title = stringResource(feed.title),
+                subtitle = stringResource(feed.hint),
+                modifier = Modifier.focusRequester(requester("nutube_${feed.source}")),
+                onFocused = { onFocused(12 + i, count) },
+                onClick = { onAdd(HomeLiveRow.nuTube(feed.source)) }
+            )
+        }
+    }
+    MusicHomeFeed.ALL.forEachIndexed { i, feed ->
+        item(key = "music_${feed.source}") {
+            Choice(
+                icon = feed.icon,
+                title = stringResource(feed.title),
+                subtitle = stringResource(feed.hint),
+                modifier = Modifier.focusRequester(requester("music_${feed.source}")),
+                onFocused = { onFocused(12 + NuTubeHomeRows.ALL.size + i, count) },
+                onClick = { onAdd(HomeLiveRow.music(feed.source)) }
+            )
+        }
+    }
+    musicChoices(12 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size, count, requester, onFocused, onAdd) {
+        onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist")
+    }
+    radioChoices(firstPosition = 14 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size, count = count, onFocused = onFocused, onAdd = onAdd)
 }
 
 internal fun LazyListScope.emptyNote(text: @Composable () -> String) {
@@ -722,7 +752,7 @@ fun HomeRowOptionsDialog(
             }
             if (vod || saved) {
                 // On Demand, Downloaded and Recordings rows are Nuvio's own poster rows: OK works as on Home.
-                if (row.kind == HomeLiveRow.KIND_MUSIC) musicRowOptions(row, ::save)
+                if (row.kind == HomeLiveRow.KIND_MUSIC_PLAYLIST) musicRowOptions(row, ::save)
             } else if (sports) {
                 item(key = "soon") {
                     SettingsToggleRow(
@@ -735,7 +765,7 @@ fun HomeRowOptionsDialog(
                 item(key = "ok") {
                     SettingsActionRow(
                         title = stringResource(R.string.home_rows_option_ok),
-                        subtitle = stringResource(if (row.playsGame) R.string.home_rows_option_ok_plays_game_hint else R.string.home_rows_option_ok_page_hint),
+                        subtitle = stringResource(if (row.playsGame) com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok_plays_game_hint, R.string.home_rows_option_hold_page_touch) else com.nuvio.tv.mobile.touchHint(R.string.home_rows_option_ok_page_hint, R.string.home_rows_option_hold_play_touch)),
                         value = stringResource(if (row.playsGame) R.string.home_rows_option_ok_plays_game else R.string.home_rows_option_ok_page),
                         onClick = { choosing = "ok_game" }
                     )

@@ -25,9 +25,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
@@ -189,8 +187,7 @@ internal fun MusicPinButton(pin: MusicHomePin, modifier: Modifier = Modifier) {
         Text(
             text = stringResource(if (pinned) R.string.music_pin_on_home else R.string.music_pin_to_home),
             color = tint,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.SemiBold
+            style = androidx.tv.material3.MaterialTheme.typography.titleSmall
         )
     }
 }
