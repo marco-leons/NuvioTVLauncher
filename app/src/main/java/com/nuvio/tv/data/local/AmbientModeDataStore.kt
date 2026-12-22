@@ -23,6 +23,11 @@ class AmbientModeDataStore @Inject constructor(
 ) {
     companion object {
         const val FEATURE = "ambient_mode_settings"
+        private const val USE_PHOTOS = "ambient_use_photos"
+        private const val PHOTO_ALBUM = "ambient_photo_album"
+
+        /** Never synced: the pictures are on one device, so another must not be switched to them. */
+        val LOCAL_ONLY_KEYS = setOf(USE_PHOTOS, PHOTO_ALBUM)
     }
 
     private fun store() = factory.get(profileManager.activeProfileId.value, FEATURE)
@@ -31,8 +36,8 @@ class AmbientModeDataStore @Inject constructor(
     private val timeoutMinutesKey = intPreferencesKey("ambient_timeout_minutes")
     private val catalogKeysKey = stringPreferencesKey("ambient_catalog_keys")
     private val showDuringMusicKey = booleanPreferencesKey("ambient_show_during_music")
-    private val usePhotosKey = booleanPreferencesKey("ambient_use_photos")
-    private val photoAlbumKey = stringPreferencesKey("ambient_photo_album")
+    private val usePhotosKey = booleanPreferencesKey(USE_PHOTOS)
+    private val photoAlbumKey = stringPreferencesKey(PHOTO_ALBUM)
 
     val settings: Flow<AmbientModeSettings> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
