@@ -9,5 +9,7 @@ data class AmbientSlide(
     /** What the Home hero landing opens on Play (the standby screen ignores these). */
     val itemId: String = "",
     val apiType: String = "",
-    val rating: String? = null
+    val rating: String? = null,
+    /** One of the viewer's own pictures: no title, and an upright one is shown whole. */
+    val isPhoto: Boolean = false
 )

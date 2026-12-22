@@ -101,6 +101,26 @@ class ProfileSettingsPluginSyncTest {
     }
 
     @Test
+    fun `ambient photos stay on the device that has them`() = runTest(dispatcher) {
+        val harness = harness()
+        val profileManager = mockk<ProfileManager>()
+        every { profileManager.activeProfileId } returns harness.activeProfileId
+        val ambient = AmbientModeDataStore(harness.factory, profileManager)
+        ambient.setTimeoutMinutes(1)
+        harness.service.pushCurrentProfileToRemote().getOrThrow()
+        ambient.setTimeoutMinutes(2)
+        ambient.setUsePhotos(true)
+        ambient.setPhotoAlbum("42")
+
+        assertTrue(harness.service.pullCurrentProfileFromRemote().getOrThrow())
+
+        val restored = ambient.settings.first()
+        assertEquals(1, restored.timeoutMinutes)
+        assertTrue(restored.usePhotos)
+        assertEquals("42", restored.photoAlbumId)
+    }
+
+    @Test
     fun `explicitly disabled grouping restores over an enabled local setting`() = runTest(dispatcher) {
         val harness = harness()
         harness.plugins.setGroupStreamsByRepository(false)

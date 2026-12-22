@@ -159,7 +159,12 @@ fun AmbientSlideshow(
         Image(
             bitmap = loaded.backdrop,
             contentDescription = null,
-            contentScale = ContentScale.Crop,
+            // Filling the screen with an upright photo would cut most of it away.
+            contentScale = if (loaded.slide.isPhoto && loaded.backdrop.height > loaded.backdrop.width) {
+                ContentScale.Fit
+            } else {
+                ContentScale.Crop
+            },
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {
@@ -167,6 +172,7 @@ fun AmbientSlideshow(
                     applyAmbientMotion(motion, motionProgress.value)
                 }
         )
+        if (loaded.slide.isPhoto) return@Box
         Box(
             modifier = Modifier
                 .fillMaxSize()
