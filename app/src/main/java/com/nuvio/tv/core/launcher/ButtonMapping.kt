@@ -298,10 +298,13 @@ data class ButtonMapping(
     fun isHomeButton(): Boolean = keyCode == KeyEvent.KEYCODE_HOME
 
     fun matchesFactoryHomeDefaults(): Boolean =
+        hasFactoryHomeTaps() && longAction == ButtonAction.OpenQuickSettings
+
+    /** One and two presses of Home do what they do out of the box, whatever holding it does. */
+    fun hasFactoryHomeTaps(): Boolean =
         keyCode == KeyEvent.KEYCODE_HOME &&
             singleAction == ButtonAction.GoToTopOfHome &&
             doubleAction == ButtonAction.OpenProfileSwitcher &&
-            longAction == ButtonAction.None &&
             enabled
 
     companion object {
@@ -310,7 +313,7 @@ data class ButtonMapping(
             displayName = "Home",
             singleAction = ButtonAction.GoToTopOfHome,
             doubleAction = ButtonAction.OpenProfileSwitcher,
-            longAction = ButtonAction.None,
+            longAction = ButtonAction.OpenQuickSettings,
             enabled = true,
             scope = ButtonMappingScope.FOREGROUND_AND_GLOBAL
         )
@@ -320,7 +323,7 @@ data class ButtonMapping(
                 return when (pressType) {
                     ButtonPressType.SINGLE_PRESS -> ButtonAction.GoToTopOfHome
                     ButtonPressType.DOUBLE_PRESS -> ButtonAction.OpenProfileSwitcher
-                    ButtonPressType.LONG_PRESS -> ButtonAction.None
+                    ButtonPressType.LONG_PRESS -> ButtonAction.OpenQuickSettings
                 }
             }
             return ButtonAction.None

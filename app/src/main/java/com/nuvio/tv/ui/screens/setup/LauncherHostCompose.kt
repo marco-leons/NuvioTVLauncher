@@ -147,6 +147,7 @@ fun LauncherNavigationEffects(
         }
         com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
     }
+    LauncherGearPanel(host, navController, layoutChosen, actualRoute, homeRequestNonce)
     val mappedRoute by host.pendingMappedRouteRequest.collectAsStateWithLifecycle()
     val mappedRouteNonce by host.pendingMappedRouteNonce.collectAsStateWithLifecycle()
     LaunchedEffect(mappedRoute, mappedRouteNonce, layoutChosen) {
@@ -168,6 +169,44 @@ fun LauncherNavigationEffects(
         requestHomeScrollToTop(navController)
         pendingHomeScrollReset = false
     }
+}
+
+/**
+ * The gear panel over whatever screen is showing (holding Home), which stays as it is underneath. On Home itself
+ * Home's own panel opens. Pressing Home ([homeRequestNonce]) or going to another screen closes it.
+ */
+@Composable
+private fun LauncherGearPanel(
+    host: LauncherHost,
+    navController: NavHostController,
+    layoutChosen: Boolean?,
+    actualRoute: String?,
+    homeRequestNonce: Int,
+) {
+    val requested by host.pendingGearPanel.collectAsStateWithLifecycle()
+    var showing by remember(actualRoute, homeRequestNonce) { mutableStateOf(false) }
+    LaunchedEffect(requested, layoutChosen) {
+        if (!requested || layoutChosen != true) return@LaunchedEffect
+        host.pendingGearPanel.value = false
+        if (navController.currentDestination?.route == Screen.Home.route) {
+            com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
+        } else {
+            showing = true
+        }
+    }
+    if (!showing) return
+    com.nuvio.tv.ui.screens.home.HomeSettingsDrawer(
+        onDismiss = { showing = false },
+        onOpenNuvioSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
+        onOpenLibrary = {
+            navController.navigate(Screen.Library.route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        },
+        onOpenWatchParty = { navController.navigate(Screen.WatchParty.createRoute()) }
+    )
 }
 
 /**

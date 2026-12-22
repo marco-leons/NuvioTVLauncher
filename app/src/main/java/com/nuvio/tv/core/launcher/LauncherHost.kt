@@ -67,8 +67,11 @@ class LauncherHost(
     /** Bumped when the remote's Settings button asks for the gear panel (opened once Home is showing). */
     internal val pendingQuickSettingsNonce = MutableStateFlow(0)
 
+    /** Set when a mapped button (holding Home, unless changed) asks for the gear panel over the screen showing. */
+    internal val pendingGearPanel = MutableStateFlow(false)
+
     /** Single vs. double tap detection for Home pressed while the launcher is in front. */
-    private val homeKeyGesture = HomeKeyGesture()
+    private val homeKeyGesture = HomeKeyGesture.shared
 
     /**
      * True while this app is the device's launcher: the system's Home app, or the accessibility
@@ -221,7 +224,7 @@ class LauncherHost(
     private fun customHomeMapper(): ButtonKeyEventHandler? {
         val mapper = builtMapper() ?: return null
         val mapping = mapper.repository.activeMappingFor(KeyEvent.KEYCODE_HOME, isGlobal = false) ?: return null
-        return if (mapping.matchesFactoryHomeDefaults()) null else mapper
+        return if (mapping.hasFactoryHomeTaps()) null else mapper
     }
 
     /** What a mapped button asks the launcher to do while it is in front. */
@@ -273,7 +276,7 @@ class LauncherHost(
                 true
             }
             ButtonAction.OpenQuickSettings -> {
-                pendingQuickSettingsNonce.value += 1
+                pendingGearPanel.value = true
                 true
             }
             ButtonAction.OpenNowPlaying -> {

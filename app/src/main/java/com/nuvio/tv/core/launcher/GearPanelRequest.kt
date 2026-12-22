@@ -14,7 +14,7 @@ object GearPanelRequest {
     val pending: StateFlow<Opens?> = _pending.asStateFlow()
 
     fun openApps() { _pending.value = Opens.APPS }
-    /** The remote's Settings button (see LauncherAccessibilityService): the panel itself, as Google TV's quick settings. */
+    /** The panel itself, as Google TV's quick settings: the remote's Settings button, or Home held on Home. */
     fun openMenu() { _pending.value = Opens.MENU }
     fun consume() { _pending.value = null }
 }

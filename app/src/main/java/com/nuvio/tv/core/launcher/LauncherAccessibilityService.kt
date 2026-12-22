@@ -117,7 +117,8 @@ class LauncherAccessibilityService : AccessibilityService() {
      * Button Mapper, for every app: a remote button the user gave actions to (or that is being taught in
      * Settings) is taken here, so Android TV can't act on it first. Only buttons that can be mapped at all
      * reach the mapper (never the D-pad, Back, volume or power), and nothing is built until one of them is pressed.
-     * Home is only taken when the user changed what it does; otherwise it keeps the handling below.
+     * Home is taken inside Nuvio (holding it opens the gear panel), and in other apps only when the user changed
+     * what it does; otherwise it keeps the handling below.
      */
     private fun mappedKeyHandled(event: KeyEvent): Boolean {
         val code = event.keyCode
@@ -130,7 +131,16 @@ class LauncherAccessibilityService : AccessibilityService() {
             return mapper.onKeyEvent(event = event, source = source, accessibilityEnabled = true, nativeHomeActive = LauncherSetup.isDefaultHome(this))
         }
         val mapping = mapper.repository.activeMappingFor(code, isGlobal = !foreground) ?: return false
-        if (code == KeyEvent.KEYCODE_HOME && mapping.matchesFactoryHomeDefaults()) return false
+        if (code == KeyEvent.KEYCODE_HOME && mapping.hasFactoryHomeTaps()) {
+            if (mapping.longAction == ButtonAction.None) return false
+            // Out of the box only holding Home needs the mapper: it opens the gear panel, inside Nuvio and while Home is Nuvio's.
+            if (mapping.matchesFactoryHomeDefaults()) {
+                val homeIsOurs = LauncherSetup.isDefaultHome(this) || LauncherSetup.accessibilityFallbackAllowed(this)
+                if (!foreground || !homeIsOurs) return false
+                // As for any Home press: the TV's own launcher can still come up over Nuvio.
+                if (delivery.acceptKeyRelease(event.eventTime, event.action == KeyEvent.ACTION_UP, event.isCanceled)) scheduleHomeRecheck()
+            }
+        }
         val handled = mapper.onKeyEvent(event = event, source = source, accessibilityEnabled = true, nativeHomeActive = LauncherSetup.isDefaultHome(this))
         if (handled && code == KeyEvent.KEYCODE_HOME) delivery.onLaunch(SystemClock.uptimeMillis())
         return handled
