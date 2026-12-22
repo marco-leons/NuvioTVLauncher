@@ -9,6 +9,8 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.SettingsEthernet
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -41,6 +43,10 @@ import java.util.Locale
 
 /** The gear panel's own tiles, in their standard order. [id] is what [GearPanelTiles] saves: don't change it. */
 internal enum class GearShortcut(val id: String, @param:StringRes val label: Int, val icon: ImageVector) {
+    /** Two tiles wide, and only there while something plays: see [GearNowPlayingTile]. */
+    NOW_PLAYING("now_playing", R.string.launcher_settings_section_now_playing, Icons.Default.MusicNote),
+    /** Two tiles wide, and only there with an app pinned to the side menu: see [GearPinnedAppsTile]. */
+    PINNED_APPS("pinned_apps", R.string.gear_panel_pinned_apps, Icons.Default.PushPin),
     APPS("apps", R.string.apps_title, Icons.Default.Apps),
     LAUNCHER_SETTINGS("launcher_settings", R.string.home_drawer_nuvio_settings, Icons.Default.Home),
     LIBRARY("library", R.string.quick_settings_library, Icons.Default.VideoLibrary),

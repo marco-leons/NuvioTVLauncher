@@ -145,7 +145,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebuggingStatus.kt`: TvFamily, DebuggingStatus
 - `DeviceCommands.kt`: DeviceAction, DeviceCommands
 - `FireTvHomeCover.kt`: FireTvHomeCover
-- `GearPanelRequest.kt`: GearPanelTarget, GearPanelRequest
+- `GearPanelRequest.kt`: GearPanelRequest
 - `HomeCapabilityPolicy.kt`: HomeMechanism, NativeHomeRestriction, HomeCapabilityPolicy, HomeFallbackPolicy
 - `HomeForegroundDelivery.kt`: HomeForegroundDelivery
 - `HomeKeyGesture.kt`: HomeKeyPress, HomeKeyGesture
@@ -630,18 +630,19 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
-- `GearPanelActivity.kt`: GearPanelActivity
+- `GearNowPlayingTile.kt`: rememberGearNowPlaying(), wideTileFrame(), GearNowPlayingTile()
 - `GearPanelEditor.kt`: GearPanelEditorState, GearPanelEditor()
 - `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
+- `GearPinnedAppsTile.kt`: rememberGearPinnedApps(), GearPinnedAppsTile()
 - `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
 - `HeroLandingSlides.kt`: HeroLandingSlides()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
 - `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeMusicPill.kt`: HomeMusicPill()
 - `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification()
-- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardButton()
+- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingArt(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
-- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), googleHomePanelIntent(), activeAudioOutputName()
+- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), quickTileColors(), googleHomePanelIntent(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
@@ -949,7 +950,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeCapabilityPolicyTest.kt`: HomeCapabilityPolicyTest
 - `HomeFallbackPolicyTest.kt`: HomeFallbackPolicyTest
 - `HomeForegroundDeliveryTest.kt`: HomeForegroundDeliveryTest
-- `HomeHoldOverOtherAppTest.kt`: HomeHoldOverOtherAppTest
 - `HomeKeyGestureTest.kt`: HomeKeyGestureTest
 - `LauncherCapabilitiesTest.kt`: LauncherCapabilitiesTest
 - `LauncherHomeRequestTest.kt`: LauncherHomeRequestTest

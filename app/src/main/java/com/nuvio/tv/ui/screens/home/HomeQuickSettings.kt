@@ -38,6 +38,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -58,6 +59,9 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.core.launcher.ButtonAction
+import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -91,7 +95,8 @@ internal fun HomeQuickSettingsPanel(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     shortcuts: List<GearShortcut> = rememberGearShortcuts(),
-    settings: GearPanelSettings? = rememberGearPanelSettings()
+    settings: GearPanelSettings? = rememberGearPanelSettings(),
+    pinnedApps: List<DrawerItem> = rememberGearPinnedApps()
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
@@ -178,13 +183,34 @@ internal fun HomeQuickSettingsPanel(
     val tileIds = GearPanelTiles.tiles(context).collectAsState().value.orEmpty()
     val shortcutsById = shortcuts.associateBy { it.id }
     // A tile this TV or profile doesn't have stays in the saved list but isn't shown.
-    val shown = tileIds.filter { it in shortcutsById || settings?.byId?.containsKey(it) ?: (it !in GearPanelTiles.standard) }
+    val nowPlaying = rememberGearNowPlaying()
+    val shown = tileIds.filter {
+        when (it) {
+            GearShortcut.NOW_PLAYING.id -> nowPlaying != null
+            GearShortcut.PINNED_APPS.id -> pinnedApps.isNotEmpty()
+            else -> true
+        }
+    }.filter { it in shortcutsById || settings?.byId?.containsKey(it) ?: (it !in GearPanelTiles.standard) }
     val tileFocus = remember { mutableMapOf<String, FocusRequester>() }
     var menuFor by remember { mutableStateOf<String?>(null) }
-    LaunchedEffect(tileIds) { move.carrying?.let { tileFocus[it]?.tryRequestFocus() } }
+    LaunchedEffect(tileIds, move.carrying) { move.carrying?.let { tileFocus[it]?.tryRequestFocus() } }
+
+    // The audio ended, and its card went with the highlight on it.
+    var panelFocused by remember { mutableStateOf(false) }
+    LaunchedEffect(nowPlaying == null) {
+        if (nowPlaying != null) return@LaunchedEffect
+        repeat(2) { withFrameNanos { } }
+        if (!panelFocused) firstFocus.tryRequestFocus()
+    }
 
     fun openShortcut(shortcut: GearShortcut) = when (shortcut) {
+        // Button Mapper's own action: it also brings Nuvio to the front when the panel is open over another app.
+        GearShortcut.NOW_PLAYING -> {
+            ButtonKeyEventHandler.fromContext(context)?.actionExecutor?.execute(ButtonAction.OpenNowPlaying)
+            onDismiss()
+        }
         GearShortcut.APPS -> onOpenApps()
+        GearShortcut.PINNED_APPS -> Unit // Its card opens the apps itself.
         GearShortcut.LAUNCHER_SETTINGS -> {
             // Opens Settings on Home, its first page.
             com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.HOME_HEADER
@@ -237,7 +263,7 @@ internal fun HomeQuickSettingsPanel(
     }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.onFocusChanged { panelFocused = it.hasFocus }.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the date (the same reading as under Home's clock).
@@ -270,19 +296,37 @@ internal fun HomeQuickSettingsPanel(
             verticalArrangement = Arrangement.spacedBy(8.dp),
             maxItemsInEachRow = 2
         ) {
+            var column = 0
             shown.forEachIndexed { index, id ->
+                val wide = id == GearShortcut.NOW_PLAYING.id || id == GearShortcut.PINNED_APPS.id
+                // A wide card starts a line of its own: a gap after a tile left alone above it.
+                if (wide && column == 1) { Spacer(Modifier.weight(1f)); column = 0 }
                 key(id) {
-                    QuickSettingsTile(
-                        tile(id),
-                        Modifier.weight(1f)
-                            .focusRequester(tileFocus.getOrPut(id) { FocusRequester() })
-                            .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
-                        moving = move.carrying == id,
-                        onLongClick = { menuFor = id }
-                    )
+                    val focus = Modifier.focusRequester(tileFocus.getOrPut(id) { FocusRequester() })
+                        .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                    if (id == GearShortcut.PINNED_APPS.id) {
+                        GearPinnedAppsTile(
+                            apps = pinnedApps,
+                            firstModifier = focus,
+                            onOpen = { com.nuvio.tv.launcher.LauncherMenuActions.open(it); onDismiss() },
+                            onLongClick = { menuFor = id },
+                            moving = move.carrying == id
+                        )
+                    } else if (wide) nowPlaying?.let {
+                        GearNowPlayingTile(
+                            now = it,
+                            songModifier = focus,
+                            onOpen = { openShortcut(GearShortcut.NOW_PLAYING) },
+                            onLongClick = { menuFor = id },
+                            moving = move.carrying == id
+                        )
+                    } else {
+                        QuickSettingsTile(tile(id), Modifier.weight(1f).then(focus), moving = move.carrying == id, onLongClick = { menuFor = id })
+                    }
                 }
+                if (!wide) column = 1 - column
             }
-            if (shown.size % 2 == 1) Spacer(Modifier.weight(1f))
+            if (column == 1) Spacer(Modifier.weight(1f))
         }
         if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
     }
@@ -354,6 +398,15 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
 
 private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
+/** The panel's buttons: frosted, white with dark text when focused. [filled] off: nothing drawn until it's focused. */
+@Composable
+internal fun quickTileColors(filled: Boolean = true) = CardDefaults.colors(
+    containerColor = Color.White.copy(alpha = if (filled) 0.10f else 0f),
+    contentColor = Color.White,
+    focusedContainerColor = Color.White,
+    focusedContentColor = Color(0xFF0E2433)
+)
+
 /** Google TV's Quick Settings look: rounded frosted tiles that turn white with dark text when focused. */
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier, moving: Boolean = false, onLongClick: () -> Unit) {
@@ -364,12 +417,7 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier, mo
         onLongClick = onLongClick,
         modifier = modifier,
         shape = CardDefaults.shape(shape),
-        colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.10f),
-            contentColor = Color.White,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color(0xFF0E2433)
-        ),
+        colors = quickTileColors(),
         border = CardDefaults.border(border = if (moving) movingBorder else Border.None, focusedBorder = if (moving) movingBorder else Border.None),
         scale = CardDefaults.scale(focusedScale = if (moving) 1.08f else 1.03f)
     ) {
@@ -440,12 +488,7 @@ private fun PanelButton(icon: ImageVector, label: String, modifier: Modifier = M
             onClick = onClick,
             modifier = modifier.onFocusChanged { focused = it.hasFocus },
             shape = CardDefaults.shape(CircleShape),
-            colors = CardDefaults.colors(
-                containerColor = Color.White.copy(alpha = 0.10f),
-                contentColor = Color.White,
-                focusedContainerColor = Color.White,
-                focusedContentColor = Color(0xFF0E2433)
-            ),
+            colors = quickTileColors(),
             border = CardDefaults.border(focusedBorder = Border.None),
             scale = CardDefaults.scale(focusedScale = 1.05f)
         ) {
