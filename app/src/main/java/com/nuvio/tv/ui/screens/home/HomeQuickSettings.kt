@@ -212,6 +212,7 @@ internal fun HomeQuickSettingsPanel(
         if (!panelFocused) firstFocus.tryRequestFocus()
     }
 
+    var sleepTimerOpen by remember { mutableStateOf(false) }
     fun openShortcut(shortcut: GearShortcut) = when (shortcut) {
         // Button Mapper's own action: it also brings Nuvio to the front when the panel is open over another app.
         GearShortcut.NOW_PLAYING -> {
@@ -226,6 +227,7 @@ internal fun HomeQuickSettingsPanel(
             onDismiss(); onOpenNuvioSettings()
         }
         GearShortcut.LIBRARY -> { onDismiss(); onOpenLibrary() }
+        GearShortcut.SLEEP_TIMER -> sleepTimerOpen = true
         GearShortcut.WATCH_PARTY -> { onDismiss(); onOpenWatchParty() }
         // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
         GearShortcut.SCREENSAVER -> {
@@ -262,7 +264,11 @@ internal fun HomeQuickSettingsPanel(
             return QuickTile(
                 shortcut.icon,
                 stringResource(shortcut.label),
-                audioOutput.takeIf { shortcut == GearShortcut.AUDIO_OUTPUT },
+                when (shortcut) {
+                    GearShortcut.AUDIO_OUTPUT -> audioOutput
+                    GearShortcut.SLEEP_TIMER -> sleepTimerTileValue()
+                    else -> null
+                },
                 art = shortcut == GearShortcut.SCREENSAVER
             ) { openShortcut(shortcut) }
         }
@@ -351,6 +357,8 @@ internal fun HomeQuickSettingsPanel(
         }
         if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
     }
+
+    if (sleepTimerOpen) GearSleepTimerMenu(onDismiss = { sleepTimerOpen = false }, onHome = onDismiss)
 
     menuFor?.let { id ->
         val first = remember { FocusRequester() }

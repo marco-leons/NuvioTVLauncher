@@ -6,6 +6,7 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
@@ -53,6 +54,7 @@ internal enum class GearShortcut(val id: String, @param:StringRes val label: Int
     APPS("apps", R.string.apps_title, Icons.Default.Apps),
     LAUNCHER_SETTINGS("launcher_settings", R.string.home_drawer_nuvio_settings, Icons.Default.Home),
     LIBRARY("library", R.string.quick_settings_library, Icons.Default.VideoLibrary),
+    SLEEP_TIMER("sleep_timer", R.string.music_settings_sleep_timer, Icons.Default.Bedtime),
     WATCH_PARTY("watch_party", R.string.party_title, Icons.Rounded.Groups),
     SCREENSAVER("screensaver", R.string.quick_settings_screensaver, Icons.Default.Wallpaper),
     NETWORK("network", R.string.quick_settings_network, Icons.Default.SettingsEthernet),

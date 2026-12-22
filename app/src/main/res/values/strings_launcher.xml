@@ -358,6 +358,9 @@
     <string name="gear_panel_on">On</string>
     <string name="gear_panel_off">Off</string>
     <string name="gear_panel_open_setting">Open in Settings</string>
+    <string name="sleep_timer_desc">Pauses music, radio, Live TV, movies and other apps after the chosen time.</string>
+    <string name="sleep_timer_minutes">%1$d minutes</string>
+    <string name="sleep_timer_left">%1$d min left</string>
     <string name="gear_panel_shortcuts">Shortcuts</string>
     <string name="gear_panel_move">Move</string>
     <string name="gear_panel_remove">Remove from Panel</string>
