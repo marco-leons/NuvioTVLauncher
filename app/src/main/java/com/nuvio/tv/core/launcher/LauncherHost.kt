@@ -70,6 +70,9 @@ class LauncherHost(
     /** Set when a mapped button (holding Home, unless changed) asks for the gear panel over the screen showing. */
     internal val pendingGearPanel = MutableStateFlow(false)
 
+    /** The gear panel over another app asked for the screensaver: it starts once Nuvio is in front. */
+    private var pendingScreensaver = false
+
     /** Single vs. double tap detection for Home pressed while the launcher is in front. */
     private val homeKeyGesture = HomeKeyGesture.shared
 
@@ -109,6 +112,11 @@ class LauncherHost(
                 .onFailure { LauncherSetup.recordRoleRequestResult(activity, launchFailed = true) }
         }
         HomeForegroundDelivery.attach(this, ::handleHomeKeyPress)
+        if (pendingScreensaver) {
+            pendingScreensaver = false
+            // Not at once: coming back to the front (and to Home) ends a screensaver.
+            activity.window?.decorView?.postDelayed({ ambient().show() }, SCREENSAVER_DELAY_MS)
+        }
         // After the first frame, so the Button Mapper is never built on the way to the launcher showing.
         activity.window?.decorView?.post {
             if (activity.isFinishing || activity.isDestroyed) return@post
@@ -305,6 +313,15 @@ class LauncherHost(
             ambient().dismiss()
             pendingQuickSettingsNonce.value += 1
         }
+        val target = intent?.getStringExtra(LauncherHomeRequest.EXTRA_GEAR_PANEL_TARGET) ?: return
+        intent.removeExtra(LauncherHomeRequest.EXTRA_GEAR_PANEL_TARGET)
+        when (GearPanelTarget.entries.firstOrNull { it.name == target }) {
+            GearPanelTarget.SETTINGS -> openMappedRoute(Screen.Settings.route)
+            GearPanelTarget.LIBRARY -> openMappedRoute(Screen.Library.route)
+            GearPanelTarget.WATCH_PARTY -> openMappedRoute(Screen.WatchParty.createRoute())
+            GearPanelTarget.SCREENSAVER -> { openMappedRoute(Screen.Home.route); pendingScreensaver = true }
+            null -> Unit
+        }
     }
 
     private fun refreshHomeRole() {
@@ -334,5 +351,9 @@ class LauncherHost(
             fromNewIntent = fromNewIntent
         )
         applyHomeKeyPress(press, LauncherHomeRequest.isProfileSelectionRequested(intent))
+    }
+
+    private companion object {
+        const val SCREENSAVER_DELAY_MS = 500L
     }
 }
