@@ -80,3 +80,5 @@ Lcom/nuvio/tv/radio/RadioLibrary*;
 HSPLcom/nuvio/tv/radio/RadioLibrary*;->**(**)**
 Lcom/nuvio/tv/radio/RadioStation*;
 HSPLcom/nuvio/tv/radio/RadioStation*;->**(**)**
+Lcom/nuvio/tv/core/media/EarlierMedia*;
+HSPLcom/nuvio/tv/core/media/EarlierMedia*;->**(**)**

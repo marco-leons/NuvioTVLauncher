@@ -98,6 +98,7 @@ object SleepTimer {
         if (late > LATE_MS) return
         Log.i(TAG, "Time is up: pausing everything")
         _fired.tryEmit(Unit)
+        NowPlaying.dropResume()
         MusicPlayer.pauseForVideo()
         pauseOthers(context)
     }
