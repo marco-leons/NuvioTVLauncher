@@ -474,6 +474,7 @@ class HomeProfileSwitchIsolationTest {
             mockk<SimklSyncRepository>(relaxed = true) { every { state } returns MutableStateFlow(SimklSyncState()) },
             mockk(relaxed = true),
             mockk<ServerCatalog>(relaxed = true) { every { addons } returns MutableStateFlow(emptyList()) },
+            mockk(relaxed = true),
             mockk<CalendarRepository>(relaxed = true) {
                 every { premieres } returns flowOf(emptyList())
                 every { premiereRefreshIds } returns flowOf(emptySet())
