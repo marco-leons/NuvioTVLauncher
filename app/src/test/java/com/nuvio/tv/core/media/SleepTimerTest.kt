@@ -6,7 +6,6 @@ import android.media.AudioManager
 import android.os.Looper
 import android.os.SystemClock
 import android.view.KeyEvent
-import androidx.test.core.app.ApplicationProvider
 import java.time.Duration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -19,13 +18,14 @@ import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.RuntimeEnvironment
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class SleepTimerTest {
-    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val context: Context = RuntimeEnvironment.getApplication()
     private val scope = CoroutineScope(Dispatchers.Main.immediate)
     private var fired = 0
 
