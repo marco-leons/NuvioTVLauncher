@@ -59,7 +59,6 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalFocusManager
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -78,7 +77,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.ModalNavigationDrawer
 import androidx.tv.material3.Text
 import androidx.tv.material3.rememberDrawerState
-import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
@@ -278,6 +276,7 @@ internal fun LegacySidebarScaffold(
                         }
                 ) {
                     val isExpanded = drawerValue == DrawerValue.Open
+                    val menuLogoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
                     val itemWidth by animateDpAsState(
                         targetValue = if (isExpanded) openDrawerItemWidth else NuvioTheme.sizes.avatars.md,
                         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
@@ -336,13 +335,10 @@ internal fun LegacySidebarScaffold(
                                         )
                                     }
                                 }
-                            } else {
-                                BrandWordmark(
-                                    contentDescription = stringResource(R.string.app_name),
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .height(42.dp)
-                                )
+                            } else if (menuLogoShown) {
+                                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                    com.nuvio.tv.launcher.MenuLogo()
+                                }
                             }
                         }
                     } else if (showProfileSelector && activeProfileName.isNotEmpty()) {
@@ -419,7 +415,11 @@ internal fun LegacySidebarScaffold(
                         modifier = Modifier
                             .align(Alignment.TopStart)
                             .fillMaxSize()
-                            .padding(top = 92.dp, bottom = 8.dp)
+                            .padding(
+                                // With the logo off and no profile at the top, the pages start there.
+                                top = if (menuLogoShown || (showProfileSelector && activeProfileName.isNotEmpty())) 92.dp else 30.dp,
+                                bottom = 8.dp
+                            )
                     ) {
                         // Shrinks a little to fit when the pages don't (Settings → Menu & Features).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current

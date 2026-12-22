@@ -429,6 +429,8 @@
 <string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
 <string name="launcher_settings_playing_dots">Show a Dot on the App Playing Audio</string>
 <string name="launcher_settings_playing_in_menu">Playing App in Side Menu</string>
+<string name="launcher_settings_menu_logo">Logo in Side Menu</string>
+<string name="launcher_settings_menu_logo_desc">Shows the launcher logo at the top of the side menu, in the color picked under App Icon &amp; Banner. A profile shown there takes its place.</string>
 <string name="launcher_safe_mode_title">Nuvio Safe Mode</string>
 <string name="launcher_safe_mode_body">Nuvio closed several times right after opening, so it has stopped here instead. Try again, or clear the Live TV guide (it downloads again) and try again. The crash report shows what went wrong.</string>
 <string name="launcher_safe_mode_try_again">Try Again</string>

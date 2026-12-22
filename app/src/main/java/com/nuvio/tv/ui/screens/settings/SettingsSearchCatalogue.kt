@@ -473,6 +473,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
             row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
             row(R.string.launcher_settings_playing_in_menu, R.string.launcher_settings_playing_in_menu_desc)
+            row(R.string.launcher_settings_menu_logo, R.string.launcher_settings_menu_logo_desc)
     }
     group(SettingsCategory.AMBIENT) {
         row(R.string.ambient_mode_music_title, R.string.ambient_mode_music_subtitle)
