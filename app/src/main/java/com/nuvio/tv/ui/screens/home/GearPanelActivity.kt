@@ -26,6 +26,7 @@ import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.resolveAppTheme
 import com.nuvio.tv.domain.model.resolveCustomThemeColors
+import com.nuvio.tv.launcher.LauncherMenuActions
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -54,6 +55,8 @@ class GearPanelActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Nuvio's own screen, which does this too, may not have been opened yet since the TV started.
+        LauncherMenuActions.attach(this)
         val themeFlow = combine(
             themeDataStore.themeSelection,
             memberAccessRepository.access,
