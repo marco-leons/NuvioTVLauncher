@@ -10,6 +10,8 @@ import com.nuvio.vpn.android.R as VpnR
 internal fun settingsSearchCatalogue(
     categories: Map<SettingsCategory, String>,
     essentialMode: Boolean,
+    /** The same strings in English, for [SettingsSearchResult.stableTitle]; without it they're [string]'s. */
+    englishString: ((Int) -> String)? = null,
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
@@ -25,7 +27,7 @@ internal fun settingsSearchCatalogue(
         val categoryTitle = categories[category] ?: return
         val breadcrumb = listOfNotNull(categoryTitle, label).distinct().joinToString(" › ")
         val destination = SettingsSearchDestination(category, section)
-        SettingsSearchGroup(destination, breadcrumb, string) { add(it) }.items()
+        SettingsSearchGroup(destination, breadcrumb, string, englishString ?: string) { add(it) }.items()
     }
 
     fun playback(section: PlaybackSection, items: SettingsSearchGroup.() -> Unit) =
@@ -520,12 +522,13 @@ private class SettingsSearchGroup(
     private val destination: SettingsSearchDestination,
     private val breadcrumb: String,
     private val string: (Int) -> String,
+    private val englishString: (Int) -> String,
     private val add: (SettingsSearchResult) -> Unit,
 ) {
     fun row(@StringRes title: Int, @StringRes description: Int? = null) =
-        row(string(title), description?.let(string).orEmpty())
+        row(string(title), description?.let(string).orEmpty(), englishString(title))
 
-    fun row(title: String, description: String = "") {
-        add(SettingsSearchResult(destination.category, title, breadcrumb, description, destination))
+    fun row(title: String, description: String = "", englishTitle: String = title) {
+        add(SettingsSearchResult(destination.category, title, breadcrumb, description, destination, englishTitle))
     }
 }

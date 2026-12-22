@@ -54,11 +54,11 @@ import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-private enum class DrawerMode { MENU, APPS }
+private enum class DrawerMode { MENU, APPS, EDIT }
 
 /**
  * The gear at the top right of Home: a side panel with Apps (the installed apps, opened right in the
- * panel), the launcher's settings and Android's own settings. Home closes it.
+ * panel), the launcher's settings and Android's own settings, and Edit Panel to choose its tiles. Home closes it.
  */
 @Composable
 fun HomeSettingsDrawer(
@@ -78,7 +78,15 @@ fun HomeSettingsDrawer(
     val move = rememberAppMoveState()
     val first = remember { FocusRequester() }
 
-    val handleBack = { if (mode == DrawerMode.APPS) mode = DrawerMode.MENU else onDismiss() }
+    val editor = remember { GearPanelEditorState() }
+
+    val handleBack = {
+        when (mode) {
+            DrawerMode.MENU -> onDismiss()
+            DrawerMode.APPS -> mode = DrawerMode.MENU
+            DrawerMode.EDIT -> if (!editor.back()) mode = DrawerMode.MENU
+        }
+    }
 
     Dialog(
         onDismissRequest = handleBack,
@@ -94,7 +102,7 @@ fun HomeSettingsDrawer(
                 .background(Color.Black.copy(alpha = 0.65f))
                 // Home always means "go to the launcher's home page": close the panel, let the press through.
                 .onPreviewKeyEvent { event ->
-                    // An app is being carried: the app list takes the keys (Back and OK drop it).
+                    // An app or a tile is being carried: its list takes the keys (Back and OK drop it).
                     if (move.carrying != null) return@onPreviewKeyEvent false
                     val native = event.nativeKeyEvent
                     // Back steps back one level (the app list goes back to the menu, the menu closes).
@@ -125,12 +133,15 @@ fun HomeSettingsDrawer(
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
+                        move = move,
+                        onEdit = { editor.lastPage = null; mode = DrawerMode.EDIT },
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
                         onOpenWatchParty = onOpenWatchParty,
                         onDismiss = onDismiss
                     )
+                    DrawerMode.EDIT -> GearPanelEditor(editor)
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             stringResource(R.string.apps_title),

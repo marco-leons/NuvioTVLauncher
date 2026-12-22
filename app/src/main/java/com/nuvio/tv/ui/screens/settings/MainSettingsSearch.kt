@@ -45,6 +45,8 @@ internal data class SettingsSearchResult(
     val breadcrumb: String,
     val description: String = "",
     val destination: SettingsSearchDestination? = null,
+    /** The title in English whatever the app's language, for saving which setting it is. */
+    val stableTitle: String = title,
 )
 
 internal class SettingsSearchJump(val destination: SettingsSearchDestination, val title: String) {
@@ -110,7 +112,7 @@ internal fun MainSettingsSearch(
 ) {
     val context = LocalContext.current
     val catalogue = remember(context, categories, essentialMode) {
-        settingsSearchCatalogue(categories, essentialMode, context::getString)
+        settingsSearchCatalogue(categories, essentialMode, string = context::getString)
     }
     val results = remember(catalogue, query) { findSettings(catalogue, query) }
     val list = rememberLazyListState()
