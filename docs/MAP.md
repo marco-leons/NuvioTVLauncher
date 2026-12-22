@@ -630,6 +630,8 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
+- `GearPanelEditor.kt`: GearPanelEditorState, GearPanelEditor()
+- `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
 - `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
 - `HeroLandingSlides.kt`: HeroLandingSlides()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
@@ -638,7 +640,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification()
 - `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
-- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
+- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), googleHomePanelIntent(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
@@ -1063,6 +1065,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `GearPanelTilesTest.kt`: GearPanelTilesTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
 - `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
 - `HomeStartupReviewFixesTest.kt`: HomeStartupReviewFixesTest
@@ -3111,7 +3114,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()
 - `ChannelRowSettings.kt`: ChannelRowDialog()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
-- `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
+- `DebridSettingsScreen.kt`: DebridSettingsContent(), scrollToTopOnUp(), DebridStreamPicker
 - `DebridSettingsViewModel.kt`: DebridSettingsViewModel, DebridSettingsUiState, DebridSettingsEvent
 - `DebugMemberTierCard.kt`: DebugMemberTierCard()
 - `DebugSettingsScreen.kt`: DebugSettingsContent()
@@ -3166,7 +3169,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
-- `SettingsScreen.kt`: SettingsSectionDestination, SettingsSectionSpec, SettingsScreen()
+- `SettingsScreen.kt`: SettingsSectionDestination, SettingsSectionSpec, settingsSectionSpec(), SettingsScreen()
 - `SettingsScrollIndicators.kt`: SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
 - `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()

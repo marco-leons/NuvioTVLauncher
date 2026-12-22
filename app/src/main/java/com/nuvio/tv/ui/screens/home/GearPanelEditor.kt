@@ -1,0 +1,175 @@
+package com.nuvio.tv.ui.screens.home
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Restore
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.TextInputDialog
+import com.nuvio.tv.ui.components.NuvioMenuHeading
+import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
+import com.nuvio.tv.ui.screens.settings.SettingsNote
+import com.nuvio.tv.ui.screens.settings.SettingsSearchResult
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
+import com.nuvio.tv.ui.screens.settings.findSettings
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.tryRequestFocus
+
+/** Where Edit Panel is: its list of pages, one page's settings, or what a search found. */
+@Stable
+internal class GearPanelEditorState {
+    var page by mutableStateOf<SettingsCategory?>(null)
+    var query by mutableStateOf("")
+    /** The page last opened, which gets the highlight back. */
+    var lastPage: SettingsCategory? = null
+
+    /** Back: up one level, or false when it's already at the top. */
+    fun back(): Boolean = when {
+        page != null -> { page = null; true }
+        query.isNotEmpty() -> { query = ""; true }
+        else -> false
+    }
+}
+
+/** The gear panel's Edit Panel: switch on any of its own tiles, a whole settings page or a single setting. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+@Composable
+internal fun GearPanelEditor(
+    state: GearPanelEditorState,
+    modifier: Modifier = Modifier,
+    shortcuts: List<GearShortcut> = rememberGearShortcuts(),
+    settings: GearPanelSettings? = rememberGearPanelSettings()
+) {
+    val context = LocalContext.current
+    val tiles = GearPanelTiles.tiles(context).collectAsState().value.orEmpty()
+    val topList = rememberLazyListState()
+    val focus = remember { FocusRequester() }
+    var typing by remember { mutableStateOf(false) }
+
+    val page = settings?.pages?.firstOrNull { it.category == state.page }
+    LaunchedEffect(page?.category, state.query, settings != null) {
+        // A page opens on its first row; back in the list, on the page that was open.
+        repeat(20) {
+            withFrameNanos { }
+            if (focus.tryRequestFocus()) return@LaunchedEffect
+        }
+    }
+
+    fun LazyListScope.settingRows(results: List<SettingsSearchResult>, focusFirst: Boolean, subtitle: (SettingsSearchResult) -> String) {
+        items(results, key = { it.gearTileId }) { result ->
+            SettingsToggleRow(
+                title = result.title,
+                subtitle = subtitle(result),
+                checked = result.gearTileId in tiles,
+                onToggle = { GearPanelTiles.toggle(context, result.gearTileId) },
+                modifier = if (focusFirst && result == results.first()) Modifier.focusRequester(focus) else Modifier
+            )
+        }
+    }
+
+    Column(modifier.fillMaxSize().padding(NuvioTheme.spacing.lg), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Text(
+            page?.title ?: stringResource(R.string.gear_panel_edit),
+            style = MaterialTheme.typography.headlineSmall,
+            color = NuvioTheme.colors.TextPrimary
+        )
+        Text(
+            stringResource(if (page != null) R.string.gear_panel_edit_page_hint else R.string.gear_panel_edit_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = NuvioTheme.colors.TextSecondary
+        )
+        val spacing = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+        val padding = PaddingValues(vertical = NuvioTheme.spacing.sm)
+        if (page != null) {
+            val wholePage = stringResource(R.string.gear_panel_whole_page)
+            // The page itself comes first in the catalogue, then its settings.
+            val rows = remember(settings, page.category) { settings.all.filter { it.category == page.category }.distinctBy { it.gearTileId } }
+            LazyColumn(contentPadding = padding, verticalArrangement = spacing) {
+                settingRows(rows, focusFirst = true) { if (it.destination == null) wholePage else it.description }
+            }
+        } else {
+            val found = remember(settings, state.query) { findSettings(settings?.all.orEmpty(), state.query).distinctBy { it.gearTileId } }
+            LazyColumn(state = topList, contentPadding = padding, verticalArrangement = spacing) {
+                item(key = "search") {
+                    SettingsActionRow(
+                        title = stringResource(R.string.main_settings_search_title),
+                        subtitle = state.query.ifEmpty { null },
+                        leadingIcon = Icons.Default.Search,
+                        onClick = { typing = true },
+                        modifier = if (state.lastPage == null || state.query.isNotEmpty()) Modifier.focusRequester(focus) else Modifier
+                    )
+                }
+                if (state.query.isNotEmpty()) {
+                    if (found.isEmpty()) item(key = "empty") { SettingsNote(stringResource(R.string.main_settings_search_empty)) }
+                    settingRows(found, focusFirst = false) { it.breadcrumb }
+                    return@LazyColumn
+                }
+                item(key = "shortcuts") { NuvioMenuHeading(stringResource(R.string.gear_panel_shortcuts)) }
+                items(shortcuts, key = { it.id }) { shortcut ->
+                    SettingsToggleRow(
+                        title = stringResource(shortcut.label),
+                        subtitle = null,
+                        checked = shortcut.id in tiles,
+                        onToggle = { GearPanelTiles.toggle(context, shortcut.id) }
+                    )
+                }
+                settings?.pages.orEmpty().groupBy { it.category.group }.forEach { (group, pages) ->
+                    group.title?.let { title -> item(key = group.name) { NuvioMenuHeading(stringResource(title)) } }
+                    items(pages, key = { "page_" + it.category.name }) { spec ->
+                        SettingsActionRow(
+                            title = spec.title,
+                            subtitle = null,
+                            leadingIcon = spec.icon,
+                            onClick = { state.lastPage = spec.category; state.page = spec.category },
+                            modifier = if (state.lastPage == spec.category) Modifier.focusRequester(focus) else Modifier
+                        )
+                    }
+                }
+                item(key = "reset") {
+                    SettingsActionRow(
+                        title = stringResource(R.string.gear_panel_reset),
+                        subtitle = stringResource(R.string.gear_panel_reset_desc),
+                        leadingIcon = Icons.Default.Restore,
+                        onClick = { GearPanelTiles.set(context, GearPanelTiles.standard) }
+                    )
+                }
+            }
+        }
+    }
+    if (typing) {
+        TextInputDialog(
+            title = stringResource(R.string.main_settings_search_title),
+            initial = state.query,
+            hint = stringResource(R.string.main_settings_search_hint),
+            confirmLabel = stringResource(R.string.main_settings_search_submit),
+            onDismiss = { typing = false },
+            onConfirm = { typing = false; state.query = it.trim() }
+        )
+    }
+}
