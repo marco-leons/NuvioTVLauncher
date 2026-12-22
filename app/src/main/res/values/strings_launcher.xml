@@ -435,6 +435,8 @@
 <string name="launcher_settings_navigation_sounds_desc">A soft click each time the highlight moves. Silent while something is playing.</string>
 <string name="launcher_settings_section_now_playing">Now Playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
+<string name="launcher_settings_resume_after_video">Resume Music After a Video</string>
+<string name="launcher_settings_resume_after_video_desc">Music or radio that a video interrupted plays again when you leave the video, in Spotify and other apps too. When off, it waits on Home\'s Now Playing card until you press play.</string>
 <string name="launcher_settings_sports_scores">Sports Scores on Home</string>
 <string name="launcher_settings_sports_scores_desc">Your followed teams\' games and scores in the notification bar.</string>
 <string name="launcher_home_sports_live">Live</string>

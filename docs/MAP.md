@@ -1476,6 +1476,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
 
+## tv/core/media
+
+- `EarlierMedia.kt`: EarlierMedia
+
 ## tv/core/network
 
 - `BackendRateLimit.kt`: BackendRateLimitCoordinator, BackendRateLimitPluginConfig, BackendRateLimitPlugin, isRetryableBackendResponse(), shouldApplyBackendCooldown(), isSafeBackendRetryRequest(), retryAfterDelayMillis(), backendRetryDelayMillis()

@@ -163,6 +163,7 @@ private fun ClockSpotToggles(vararg spots: Triple<LauncherClockVisibility.Spot, 
 internal fun HomeNowPlayingSection() {
     val context = LocalContext.current
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
+    val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
 
     SettingsToggleRow(
@@ -170,6 +171,12 @@ internal fun HomeNowPlayingSection() {
         subtitle = stringResource(R.string.launcher_settings_now_playing_card_desc),
         checked = nowPlayingCard,
         onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) }
+    )
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_resume_after_video),
+        subtitle = stringResource(R.string.launcher_settings_resume_after_video_desc),
+        checked = resumeAfterVideo,
+        onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
     )
     SettingsToggleRow(
         title = stringResource(R.string.launcher_settings_sports_scores),
