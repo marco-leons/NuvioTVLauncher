@@ -14,7 +14,8 @@ Read these before grepping; grep only inside the package they point to.
 | Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` (stages; order set in `MainActivity` via `LauncherSetupGate`: sign-in first); QR first screen `PhoneSetupWelcome.kt` (phone signs in first: `SetupPhoneSignIn.kt`), its `PreflightChecklist.kt`; TV-step fallback `SetupComputerSteps.kt`; end `SetupSuggestions.kt`, then `SetupFinish.kt` (optimize now or at standby: `core/launcher/LauncherIdleCompile.kt`); launcher tools in Settings `settings/LauncherDeviceTools.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
-| Radio Home backdrops, shared main colour | `radio/RadioGlow.kt` (glow in the logo's colour), `core/apps/MainColour.kt` |
+| Radio backdrops (Home, Now Playing), shared main colour | `radio/RadioGlow.kt` (one picture per logo colour), `radio/RadioNotesBackdrop.kt` (draws the glow, curved staff and notes), `radio/RadioNowPlayingBackdrop.kt`, `core/apps/MainColour.kt` |
+| Songs and stations without a picture | `music/MusicNoteTile.kt`, `res/drawable/music_note_tile_*.xml` |
 | Radio station logos, country picker | `radio/RadioLogos.kt` (sharper logos from station sites), `radio/RadioCountryPicker.kt` |
 | Radio (tab in Music, side menu entry, Home rows) | `radio/*` (Radio Browser API, favourites, `RadioTab`, `RadioPlayback` into `MusicPlayer`, `RadioSongLike` likes the song on air); Home rows `livetv/home/HomeRadioRows.kt` |
 | Music playlist rows and Your Music on Home (Add a row › nuTube & Music) | `livetv/home/HomeMusicPlaylistRows.kt` (local playlists from `MusicLibrary`, account ones from `MusicAccountRepository.playlists()`); Music's own Home rows `livetv/home/HomeMusicRows.kt` (`MusicHomeFeed`); Pin to Home and the pins `music/MusicHomePins.kt`; hold OK menu (Music and Home) `music/MusicItemMenu.kt` |

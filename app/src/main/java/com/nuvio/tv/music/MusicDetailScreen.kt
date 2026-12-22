@@ -306,9 +306,9 @@ private fun MusicDetailHeader(
         ) {
             MusicArtwork(
                 url = state.thumbnailUrl,
+                name = state.title,
                 modifier = Modifier.size(236.dp),
                 cornerRadius = if (state.type == BrowseType.ARTIST) 118.dp else 16.dp,
-                iconSize = 54.dp,
                 artworkPx = 1080
             )
             Column(Modifier.weight(1f)) {

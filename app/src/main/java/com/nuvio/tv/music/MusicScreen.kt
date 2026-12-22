@@ -1181,9 +1181,9 @@ internal fun NowPlayingChip(
     ) {
         MusicArtwork(
             url = playback.song?.thumbnailUrl,
+            name = playback.song?.title,
             modifier = Modifier.size(23.dp),
             cornerRadius = 12.dp,
-            iconSize = 10.dp,
             artworkPx = 180
         )
         Spacer(Modifier.width(6.dp))

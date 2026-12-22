@@ -32,7 +32,10 @@ import com.nuvio.tv.music.MusicHomePin
 import com.nuvio.tv.music.MusicHomePins
 import com.nuvio.tv.music.MusicItemMenu
 import com.nuvio.tv.music.MusicLibrary
+import com.nuvio.tv.music.MusicNoteTile
 import com.nuvio.tv.music.MusicPlayer
+import com.nuvio.tv.radio.RadioGlow
+import com.nuvio.tv.radio.RadioStation
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
@@ -122,7 +125,11 @@ internal object HomeMusicPlaylistRows {
     @Composable
     fun rememberRows(rows: List<HomeLiveRow>, names: Map<String, String>): Map<String, CatalogRow> {
         val context = LocalContext.current
-        remember(context) { MusicLibrary.init(context) }
+        remember(context) {
+            MusicLibrary.init(context)
+            RadioGlow.init(context)
+            appContext = context.applicationContext
+        }
         val local by MusicLibrary.playlists.collectAsStateWithLifecycle()
         remember(context) { MusicHomePins.init(context) }
         val pins by MusicHomePins.pins.collectAsStateWithLifecycle()
@@ -159,12 +166,12 @@ internal object HomeMusicPlaylistRows {
         }
         // Behind a highlighted tile: its artist's picture, loaded after the row shows.
         val art by produceState(initialValue = emptyMap<String, String>(), songsByRow, pinRows, local) {
-            value = withContext(Dispatchers.IO) { loadArt(songsByRow, pinRows, local) }
+            value = withContext(Dispatchers.IO) { tileArt(songsByRow, pinRows) }
+            value = value + withContext(Dispatchers.IO) { loadArt(songsByRow, pinRows, local) }
         }
         SideEffect {
             lists = songsByRow
             pinLists = pinRows
-            appContext = context.applicationContext
         }
         return remember(rows, names, songsByRow, pinRows, art) {
             rows.mapNotNull { r ->
@@ -195,7 +202,7 @@ internal object HomeMusicPlaylistRows {
     /**
      * Each card's artist picture, by what's on it (a pin's key or the song), so it follows the
      * item when the row changes and not its place: the song's artist, the album's, the artist pinned,
-     * or a random artist from a playlist. Stations are left to their own logo.
+     * or a random artist from a playlist. A station's is the notes and glow in its logo's colour.
      */
     private suspend fun loadArt(
         songsByRow: Map<String, List<Song>>,
@@ -213,7 +220,10 @@ internal object HomeMusicPlaylistRows {
                 )
                 else -> null
             }
-            MusicArtistArt.banner(artist)?.let { art[pin.key] = it }
+            val banner = if (pin.kind == MusicHomePin.KIND_STATION) {
+                RadioGlow.glowOf(RadioStation(pin.id, pin.title, pin.streamUrl.orEmpty(), pin.imageUrl), pin.imageUrl.orEmpty())
+            } else MusicArtistArt.banner(artist)
+            banner?.let { art[pin.key] = it }
         }
         for ((rowId, songs) in songsByRow) {
             if (rowId in pinRows) continue
@@ -224,6 +234,15 @@ internal object HomeMusicPlaylistRows {
         return art
     }
 
+    /** What's behind the cards without a picture: the glow of their tile, which would otherwise be blown up there. */
+    private fun tileArt(songsByRow: Map<String, List<Song>>, pinRows: Map<String, List<MusicHomePin>>): Map<String, String> {
+        val pins = pinRows.values.flatten().filterNot { hasPicture(it.imageUrl) }.map { it.key to it.title }
+        val songs = songsByRow.values.flatten().filterNot { hasPicture(it.thumbnailUrl) }.map { songKey(it) to it.title }
+        return (pins + songs).mapNotNull { (key, title) -> RadioGlow.glowForTile(title)?.let { key to it } }.toMap()
+    }
+
+    private fun hasPicture(url: String?) = !url.isNullOrBlank() && !MusicNoteTile.isTile(url)
+
     private fun card(
         rowId: String, index: Int, key: String, title: String, subtitle: String, image: String?, art: Map<String, String>, wide: Boolean
     ) = MetaPreview(
@@ -231,9 +250,9 @@ internal object HomeMusicPlaylistRows {
         type = ContentType.MOVIE,
         name = title,
         // Music thumbnails come small (60-120 px); ask YouTube for a sharp one.
-        poster = MusicArtistArt.tile(image),
+        poster = if (hasPicture(image)) MusicArtistArt.tile(image) else appContext?.let { MusicNoteTile.uri(it, title) },
         posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
-        background = art[key] ?: MusicArtistArt.cover(image),
+        background = art[key] ?: MusicArtistArt.cover(image)?.takeIf { hasPicture(it) },
         logo = null,
         description = subtitle.ifBlank { null },
         releaseInfo = subtitle.ifBlank { null },

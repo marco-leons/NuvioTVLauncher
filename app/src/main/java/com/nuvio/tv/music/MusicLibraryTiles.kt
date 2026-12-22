@@ -79,9 +79,9 @@ internal fun LibraryHero(model: LibraryHeroModel) {
     ) {
         MusicArtwork(
             url = model.artworkUrl,
+            name = model.title,
             modifier = Modifier.size(144.dp),
             cornerRadius = 14.dp,
-            iconSize = 44.dp,
             artworkPx = 720
         )
         Column(Modifier.weight(1f)) {
@@ -211,9 +211,9 @@ private fun LibraryTileCard(
         } else {
             MusicArtwork(
                 url = item.artworkUrl,
+                name = item.title,
                 modifier = Modifier.fillMaxWidth().aspectRatio(1f),
                 cornerRadius = 12.dp,
-                iconSize = 28.dp,
                 artworkPx = 480
             )
         }
