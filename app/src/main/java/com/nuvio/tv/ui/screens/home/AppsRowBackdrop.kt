@@ -25,6 +25,8 @@ import androidx.compose.ui.layout.ContentScale
 import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.core.apps.mainColour
+import com.nuvio.tv.ui.components.dimGlow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
@@ -142,8 +144,27 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                 mainColourOf("${current.app.packageName}:${current.app.iconKey}") { current.loadImage(current.app) }
             } else null
         }
+        val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
         ReportCovering(alpha) // The glow's base colour is opaque
-        ColourGlow(tint, Modifier.fillMaxSize(), alpha = { alpha.value })
+        Box(
+            Modifier
+                .fillMaxSize()
+                .graphicsLayer {
+                    this.alpha = alpha.value
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                }
+        ) {
+            // Another app's colour fades in over the last one's, as the hero's film and series pictures do.
+            androidx.compose.animation.Crossfade(
+                targetState = tint,
+                animationSpec = tween(com.nuvio.tv.ui.theme.NuvioMotion.tokens.durations.overlay),
+                label = "appColourGlow" // theme-check: ok: animation debug label
+            ) { c ->
+                val a = c ?: colors.Secondary
+                val b = c?.let { androidx.compose.ui.graphics.lerp(it, Color.Black, 0.4f) } ?: colors.SecondaryVariant // theme-check: ok: darker shade of the app colour
+                Box(Modifier.fillMaxSize().dimGlow(a, b))
+            }
+        }
         return
     }
     val picture by produceState<Bitmap?>(initialValue = null, ownName, wallpaperName) {
@@ -185,4 +206,17 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                 )
         )
     }
+}
+
+/** Main colours already worked out, by package and icon; [Color.Unspecified] for art that has none. */
+private val mainColours = java.util.concurrent.ConcurrentHashMap<String, Color>()
+
+/** The main colour of the art [load] gives, worked out once per [key]. Null for grey art, or art that didn't load. */
+private suspend fun mainColourOf(key: String, load: suspend () -> Bitmap?): Color? {
+    val colour = mainColours[key] ?: run {
+        val art = load() ?: return null
+        val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { mainColour(art) }
+        (found ?: Color.Unspecified).also { mainColours[key] = it }
+    }
+    return colour.takeIf { it != Color.Unspecified }
 }

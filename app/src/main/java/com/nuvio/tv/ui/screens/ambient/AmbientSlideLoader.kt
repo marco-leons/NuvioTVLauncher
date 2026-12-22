@@ -21,6 +21,7 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.firstOrNull
 import java.time.LocalDate
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -72,7 +73,7 @@ class AmbientSlideLoader @Inject constructor(
             skip = 0,
             skipStep = entry.catalog.skipStep(),
             supportsSkip = entry.catalog.supportsExtra("skip")
-        ).first { it !is NetworkResult.Loading }
+        ).firstOrNull { it !is NetworkResult.Loading }
         val row = (result as? NetworkResult.Success)?.data ?: return emptyList()
         val visible = if (hideUnreleased) row.filterReleasedItems(LocalDate.now()) else row
         return visible.items.take(ITEMS_PER_CATALOG)
@@ -92,7 +93,10 @@ class AmbientSlideLoader @Inject constructor(
             title = name,
             backdropUrl = backdrop,
             logoUrl = logo?.takeIf { it.isNotBlank() },
-            genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) }
+            genres = genres.take(MAX_GENRES).map { localizedGenreLabel(context, it) },
+            itemId = id,
+            apiType = apiType,
+            rating = imdbRating?.let { String.format("%.1f", it) }
         )
     }
 }
