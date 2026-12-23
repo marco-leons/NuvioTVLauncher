@@ -2,6 +2,7 @@ package com.nuvio.tv.radio
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.graphics.BitmapFactory
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.music.MusicNoteTile
 import kotlinx.coroutines.CoroutineScope
@@ -27,7 +28,11 @@ import java.util.concurrent.TimeUnit
  * isn't a picture TVs can show counts as no logo. A station with no logo at all gets a [MusicNoteTile].
  */
 object RadioLogos {
-    private const val PREFS_NAME = "nuvio_radio_logos"
+    private const val PREFS_NAME = "nuvio_radio_logos_2"
+    /** The checks made before pictures were really read: "works" there can still be a blank card. */
+    private const val OLD_PREFS_NAME = "nuvio_radio_logos"
+    /** A smaller picture is a blank tracking dot, not a logo. */
+    private const val MIN_LOGO_PX = 16
     /** Saved for a station whose site had nothing better, so it isn't read again. */
     private const val NONE = ""
     private const val MAX_PAGE_BYTES = 512L * 1024
@@ -53,6 +58,7 @@ object RadioLogos {
         if (prefs != null) return
         val store = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         prefs = store
+        context.applicationContext.deleteSharedPreferences(OLD_PREFS_NAME)
         appContext = context.applicationContext
         _found.value = store.all.mapNotNull { (k, v) -> (v as? String)?.let { k to it } }.toMap()
     }
@@ -111,15 +117,15 @@ object RadioLogos {
         prefs?.edit()?.putString(key, value)?.apply()
     }
 
-    /** False when [url] is dead or isn't a picture Android can draw (an SVG, a web page). */
+    /** False when [url] is dead or isn't a picture Android can draw (an SVG, a web page), whatever the server calls it. */
     private fun showsAsPicture(url: String): Boolean {
         val request = Request.Builder().url(url)
             .header("User-Agent", "NuvioTVLauncher/${BuildConfig.VERSION_NAME}")
             .build()
         return http.newCall(request).execute().use { response ->
-            val type = response.header("Content-Type").orEmpty().lowercase()
-            response.isSuccessful && (type.isEmpty() || (type.startsWith("image/") && "svg" !in type) ||
-                type.startsWith("application/octet-stream"))
+            val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            if (response.isSuccessful) response.body?.byteStream()?.let { BitmapFactory.decodeStream(it, null, size) }
+            size.outWidth >= MIN_LOGO_PX && size.outHeight >= MIN_LOGO_PX
         }
     }
 
@@ -132,7 +138,7 @@ object RadioLogos {
             val body = response.body ?: return null
             body.source().apply { request(MAX_PAGE_BYTES) }.buffer.clone().readUtf8() to response.request.url.toString()
         }
-        return bestLogo(html, base)
+        return bestLogo(html, base)?.takeIf(::showsAsPicture)
     }
 
     /** The largest logo [html] names, as an absolute http(s) link. */

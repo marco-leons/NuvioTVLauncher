@@ -250,7 +250,9 @@ internal object HomeMusicPlaylistRows {
         type = ContentType.MOVIE,
         name = title,
         // Music thumbnails come small (60-120 px); ask YouTube for a sharp one.
-        poster = if (hasPicture(image)) MusicArtistArt.tile(image) else appContext?.let { MusicNoteTile.uri(it, title) },
+        poster = MusicArtistArt.tile(image).takeIf(::hasPicture) ?: appContext?.let { MusicNoteTile.uri(it, title) },
+        // Shown when that picture doesn't load.
+        rawPosterUrl = appContext?.let { MusicNoteTile.uri(it, title) },
         posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
         background = art[key] ?: MusicArtistArt.cover(image)?.takeIf { hasPicture(it) },
         logo = null,

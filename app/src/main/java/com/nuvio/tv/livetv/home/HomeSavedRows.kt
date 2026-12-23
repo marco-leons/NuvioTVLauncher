@@ -112,6 +112,8 @@ internal data class SavedCard(
     val poster: String?,
     /** Wide artwork (a backdrop or an episode still), for a row set to wide cards. */
     val wide: String? = null,
+    /** Shown when [poster] doesn't load. */
+    val fallbackPoster: String? = null,
     val background: String? = null,
     val logo: String? = null,
     val description: String? = null,
@@ -126,6 +128,7 @@ internal data class SavedCard(
         type = if (series) ContentType.SERIES else ContentType.MOVIE,
         name = name,
         poster = if (wideRow) wide ?: poster else poster,
+        rawPosterUrl = fallbackPoster,
         posterShape = shape ?: if (wideRow) PosterShape.LANDSCAPE else PosterShape.POSTER,
         background = background,
         logo = logo,

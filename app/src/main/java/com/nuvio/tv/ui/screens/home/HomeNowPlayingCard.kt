@@ -184,7 +184,7 @@ internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
         val tile = painterResource(com.nuvio.tv.music.MusicNoteTile.drawable(now.title))
         if (art != null) {
             Image(bitmap = art, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-        } else if (now.artUrl != null) {
+        } else if (now.artUrl != null && !com.nuvio.tv.music.MusicNoteTile.isTile(now.artUrl)) {
             coil3.compose.AsyncImage(model = now.artUrl, error = tile, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
             Image(tile, contentDescription = null, modifier = Modifier.fillMaxSize())

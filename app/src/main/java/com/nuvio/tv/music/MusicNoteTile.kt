@@ -20,9 +20,12 @@ internal object MusicNoteTile {
 
     fun drawable(name: String?): Int = tiles[musicAuroraIndex(name)]
 
-    /** The tile as an image link, for cards that are drawn from one. By name: ids change between builds. */
+    /**
+     * The tile as an image link, for cards that are drawn from one. By number, the only kind Coil 3 loads. Numbers
+     * change between builds, so where a link may have been saved, check [isTile] and take the tile afresh.
+     */
     fun uri(context: Context, name: String?): String =
-        "android.resource://${context.packageName}/drawable/${context.resources.getResourceEntryName(drawable(name))}" // theme-check: ok: an image URI
+        "android.resource://${context.packageName}/${drawable(name)}" // theme-check: ok: an image URI
 
     fun isTile(url: String?): Boolean = url?.startsWith("android.resource:") == true
 }

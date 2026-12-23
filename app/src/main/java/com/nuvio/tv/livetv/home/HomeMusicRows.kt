@@ -213,6 +213,7 @@ private suspend fun withArtistArt(context: Context, cards: List<SavedCard>): Lis
     }
     card.copy(
         poster = MusicArtistArt.tile(card.poster) ?: MusicNoteTile.uri(context, card.name),
+        fallbackPoster = MusicNoteTile.uri(context, card.name),
         background = MusicArtistArt.banner(artist) ?: MusicArtistArt.cover(card.poster) ?: RadioGlow.glowForTile(card.name)
     )
 }
