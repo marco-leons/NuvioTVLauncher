@@ -221,7 +221,9 @@ internal fun rememberSavedHomeRows(
     val nuTubeRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_NUTUBE } }
     val musicRows = remember(rows) { rows.filter { it.kind == HomeLiveRow.KIND_MUSIC } }
     val nuTubeCards = nuTubeRows.map { it.source }.distinct().associateWith { nuTubeHomeCards(it) }
-    val musicCards = musicRows.map { it.source }.distinct().associateWith { musicRowCards(it) }
+    // A row set to Shuffle gets its own random pick; the rest share their source's cards.
+    val musicCards = musicRows.map { it.source to it.id.takeIf { _ -> it.sort == HomeMusicPlaylistRows.SHUFFLED } }
+        .distinct().associateWith { (source, shuffle) -> musicRowCards(source, shuffle) }
 
     val built = remember(downloadRows, recordingRows, nuTubeRows, musicRows, names, dlCards, recCards, nuTubeCards, musicCards, radioCards, playlistCards) {
         fun row(r: HomeLiveRow, addon: String, cards: List<SavedCard>): Pair<String, CatalogRow>? {
@@ -243,8 +245,8 @@ internal fun rememberSavedHomeRows(
             recordingRows.mapNotNull { row(it, SavedHomeIds.RECORDINGS_ADDON, recCards) } +
             nuTubeRows.mapNotNull { row(it, SavedHomeIds.NUTUBE_ADDON, nuTubeCards[it.source].orEmpty()) } +
             musicRows.mapNotNull { r ->
-                val cards = musicCards[r.source].orEmpty()
-                row(r, SavedHomeIds.MUSIC_ADDON, if (r.sort == HomeMusicPlaylistRows.SHUFFLED) shuffledMusicCards(cards, r.id) else cards)
+                val shuffle = r.id.takeIf { r.sort == HomeMusicPlaylistRows.SHUFFLED }
+                row(r, SavedHomeIds.MUSIC_ADDON, musicCards[r.source to shuffle].orEmpty())
             }).toMap() + radioCards + playlistCards
     }
     saved.rows = built

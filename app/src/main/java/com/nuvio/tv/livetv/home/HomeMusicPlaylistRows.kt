@@ -110,9 +110,9 @@ internal object HomeMusicPlaylistRows {
     /** Hold OK on a card: the song's or pin's menu (playlist, like, pin to Home, as fits). */
     fun longPress(id: String): Boolean {
         if (!isCard(id)) return false
-        findPin(id)?.let { MusicItemMenu.openPin(it); return true }
+        findPin(id)?.let { MusicItemMenu.openPin(it, fromHome = true); return true }
         val (songs, index) = find(id) ?: return true
-        MusicItemMenu.openSong(songs[index])
+        MusicItemMenu.openSong(songs[index], fromHome = true)
         return true
     }
 
@@ -188,13 +188,18 @@ internal object HomeMusicPlaylistRows {
                     catalogName = name,
                     type = ContentType.MOVIE,
                     items = rowPins?.mapIndexed { i, p -> card(r.id, i, p.key, p.title, p.subtitle, p.imageUrl, art, wide) }
-                        ?: songs.mapIndexed { i, s -> card(r.id, i, songKey(s), s.title, s.artist, s.thumbnailUrl, art, wide) },
+                        // Shuffle shows a random pick from the whole playlist; playing goes on through all of it.
+                        ?: songs.let { if (r.sort == SHUFFLED) it.take(SHUFFLE_CARDS) else it }
+                            .mapIndexed { i, s -> card(r.id, i, songKey(s), s.title, s.artist, s.thumbnailUrl, art, wide) },
                     isLoading = false,
                     hasMore = false
                 )
             }.toMap()
         }
     }
+
+    /** Cards a Shuffle row shows, picked at random from the whole playlist. */
+    private const val SHUFFLE_CARDS = 30
 
     /** Most artist pictures looked up for one row, so a long playlist doesn't fire hundreds of requests. */
     private const val MAX_ART = 30

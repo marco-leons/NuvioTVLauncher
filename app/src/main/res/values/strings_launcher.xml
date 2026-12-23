@@ -671,10 +671,10 @@
     </plurals>
     <string name="home_rows_music_pins_title">Your Music</string>
     <string name="home_rows_pick_music_pins_hint">The songs, albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK for its options</string>
-    <string name="music_pin_to_home">Pin to Home</string>
-    <string name="music_pin_on_home">On Home</string>
-    <string name="music_pin_home_chip">Home</string>
-    <string name="music_pin_added">Pinned %1$s to Your Music on Home.</string>
+    <string name="music_pin_to_home">Pin to Your Music</string>
+    <string name="music_pin_on_home">In Your Music</string>
+    <string name="music_pin_home_chip">Your Music</string>
+    <string name="music_pin_added">Pinned %1$s to Your Music.</string>
     <string name="music_pin_removed">Removed %1$s from Your Music.</string>
     <string name="music_pin_open_failed">Couldn\'t open %1$s.</string>
     <string name="home_rows_music_shuffle">Shuffle</string>
@@ -685,6 +685,8 @@
     <string name="music_menu_unpin">Remove from Your Music</string>
     <string name="music_menu_on_air_like">Add the Song on Air to Liked Songs</string>
     <string name="music_menu_on_air_to_playlist">Add the Song on Air to a Playlist</string>
+    <string name="music_menu_open_in_music">Open in Music</string>
+    <string name="music_menu_open_in_radio">Open in Radio</string>
     <string name="launcher_settings_sync_part">Launcher, nuTube and Music</string>
     <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, Home Size, Now Playing, and nuTube\'s, Music\'s and radio\'s settings. Sign-ins stay on each TV.</string>
 </resources>

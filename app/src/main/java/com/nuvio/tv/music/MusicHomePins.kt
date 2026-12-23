@@ -162,7 +162,7 @@ object MusicHomePins {
     }
 }
 
-/** The Pin to Home button on an album, playlist or Now Playing; shows whether it's pinned. */
+/** The Pin to Your Music button on an album, playlist or Now Playing; shows whether it's pinned. */
 @Composable
 internal fun MusicPinButton(pin: MusicHomePin, modifier: Modifier = Modifier) {
     val context = LocalContext.current

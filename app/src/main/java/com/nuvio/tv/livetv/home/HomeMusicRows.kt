@@ -80,22 +80,25 @@ private const val ROW_LIMIT = 30
 /** What a song or mix card plays: its card key, then the row's songs and where this card sits in them. */
 private val queues = ConcurrentHashMap<String, Pair<List<Song>, Int>>()
 
-/** One Music row's cards (square covers). Empty while there's nothing to show, so the row stays hidden. */
+/**
+ * One Music row's cards (square covers). Empty while there's nothing to show, so the row stays hidden.
+ * [shuffle] is the row id of a row set to Shuffle: its cards are a random pick from all of the source.
+ */
 @Composable
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-internal fun musicRowCards(source: String): List<SavedCard> {
+internal fun musicRowCards(source: String, shuffle: String? = null): List<SavedCard> {
     val context = LocalContext.current.applicationContext
     remember(context) { RadioGlow.init(context) }
-    val cards by produceState(emptyList<SavedCard>(), source) {
+    val cards by produceState(emptyList<SavedCard>(), source, shuffle) {
         if (source == MusicHomeFeed.DOWNLOADED) {
             // Downloads fill in as the store reads its index, so follow it instead of reading once.
             withContext(Dispatchers.Main) { MusicDownloads.init(context) }
             MusicDownloads.state.collect { state ->
-                value = songCards(source, state.completed.map { it.song })
+                value = songCards(source, state.completed.map { it.song }, shuffle)
                 value = withContext(Dispatchers.IO) { withArtistArt(context, value) }
             }
         } else {
-            value = withContext(Dispatchers.IO) { loadMusicCards(context, source) }
+            value = withContext(Dispatchers.IO) { loadMusicCards(context, source, shuffle) }
             // The row shows first; the artist pictures behind its cards follow.
             value = withContext(Dispatchers.IO) { withArtistArt(context, value) }
         }
@@ -103,13 +106,14 @@ internal fun musicRowCards(source: String): List<SavedCard> {
     return cards
 }
 
-private fun loadMusicCards(context: Context, source: String): List<SavedCard> {
+private fun loadMusicCards(context: Context, source: String, shuffle: String?): List<SavedCard> {
     MusicLibrary.init(context)
+    fun <T> List<T>.ordered() = if (shuffle == null) this else shuffled(rowShuffle(shuffle))
     return when (source) {
-        MusicHomeFeed.PLAYLISTS -> playlistCards(context)
-        MusicHomeFeed.YT_MIXES -> ytMixCards(context)
-        MusicHomeFeed.DAILY_MIXES -> mixCards(MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
-        else -> songCards(source, songsFor(context, source))
+        MusicHomeFeed.PLAYLISTS -> playlistCards(context).ordered()
+        MusicHomeFeed.YT_MIXES -> ytMixCards(context).ordered()
+        MusicHomeFeed.DAILY_MIXES -> mixCards(MusicCurator.loadCached(context)?.dailyMixes.orEmpty()).ordered()
+        else -> songCards(source, songsFor(context, source), shuffle)
     }
 }
 
@@ -144,12 +148,18 @@ private fun squareCard(id: String, name: String, art: String?, by: String?) = Sa
     shape = PosterShape.SQUARE
 )
 
-/** A card per song; OK on one plays the row from that song. */
-private fun songCards(source: String, songs: List<Song>): List<SavedCard> {
-    val list = songs.filter { it.videoId.isNotBlank() }.distinctBy { it.videoId }.take(ROW_LIMIT)
-    return list.mapIndexed { index, song ->
-        val key = "$source/${song.videoId}"
-        queues[key] = list to index
+/**
+ * A card per song; OK on one plays the row from that song. With [shuffle] (a Shuffle row's id) the
+ * cards are a random pick from all the songs, and playing goes on through all of them in that order.
+ */
+private fun songCards(source: String, songs: List<Song>, shuffle: String? = null): List<SavedCard> {
+    val all = songs.filter { it.videoId.isNotBlank() }.distinctBy { it.videoId }
+    val queue = if (shuffle == null) all.take(ROW_LIMIT) else all.shuffled(rowShuffle(shuffle))
+    // A Shuffle row's cards have keys of their own, so the same source unshuffled keeps its order.
+    val prefix = if (shuffle == null) source else "$source~$shuffle"
+    return queue.take(ROW_LIMIT).mapIndexed { index, song ->
+        val key = "$prefix/${song.videoId}"
+        queues[key] = queue to index
         squareCard(SavedHomeIds.musicQueue(key), song.title, art(song), song.artist.ifBlank { null })
     }
 }
@@ -195,7 +205,7 @@ private fun ytMixCards(context: Context): List<SavedCard> {
 internal fun musicCardMenu(id: String): Boolean {
     val key = SavedHomeIds.musicQueueOf(id)?.takeUnless { it.startsWith("mix/") } ?: return false
     val (songs, index) = queues[key] ?: return false
-    com.nuvio.tv.music.MusicItemMenu.openSong(songs.getOrNull(index) ?: return false)
+    com.nuvio.tv.music.MusicItemMenu.openSong(songs.getOrNull(index) ?: return false, fromHome = true)
     return true
 }
 
@@ -222,21 +232,6 @@ private val shuffleSeed = kotlin.random.Random.nextInt()
 
 /** A Shuffle row's random order: new each time the app starts, kept while it runs (so it doesn't reshuffle as pictures load). */
 internal fun rowShuffle(rowId: String) = kotlin.random.Random(shuffleSeed xor rowId.hashCode())
-
-/**
- * A row set to Shuffle ([rowId]): its cards in a random order, and a song card plays the row in
- * that order. Mixes and playlists keep their own queues.
- */
-internal fun shuffledMusicCards(cards: List<SavedCard>, rowId: String): List<SavedCard> {
-    val shuffled = cards.shuffled(rowShuffle(rowId))
-    val keys = shuffled.map { SavedHomeIds.musicQueueOf(it.id)?.takeUnless { k -> k.startsWith("mix/") } }
-    val songs = keys.map { k -> k?.let { queues[it] }?.let { (list, i) -> list.getOrNull(i) } }
-    if (songs.all { it != null }) {
-        val order = songs.filterNotNull()
-        keys.forEachIndexed { i, k -> if (k != null) queues[k] = order to i }
-    }
-    return shuffled
-}
 
 /** OK on a Music card: starts what it stands for in the background, so the Now Playing card shows it. */
 internal fun playMusicCard(context: Context, scope: CoroutineScope, id: String) {

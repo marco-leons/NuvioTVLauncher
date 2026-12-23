@@ -383,6 +383,8 @@ private fun MusicCuratedMixesRow(
                         browseId = mix.id,
                         isVideo = false
                     ),
+                    // A mix Music made here can't be pinned or opened again, and its cover song isn't the mix.
+                    onLongClick = {},
                     onClick = { onPlay(mix) }
                 )
             }

@@ -83,7 +83,7 @@ internal object HomeRadioRows {
     fun longPress(id: String): Boolean {
         if (!isCard(id)) return false
         val (stations, index) = find(id) ?: return true
-        com.nuvio.tv.music.MusicItemMenu.openStation(stations[index])
+        com.nuvio.tv.music.MusicItemMenu.openStation(stations[index], fromHome = true)
         return true
     }
 

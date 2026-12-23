@@ -39,13 +39,16 @@ sealed interface MusicMenuTarget {
 
 /**
  * Hold OK on a song, station, album, artist or playlist, in Music or on Home: a small menu with
- * what fits it. Songs: Add to Playlist, Like, Pin to Home. Stations: Favorite, Collections, Pin to Home, and for
- * the station playing, the song on air to Liked Songs or a playlist. The rest: Pin to Home.
+ * what fits it. Songs: Add to Playlist, Like, Pin to Your Music. Stations: Favorite, Collections, Pin to Your Music,
+ * and for the station playing, the song on air to Liked Songs or a playlist. The rest: Pin to Your Music.
+ * Opened from Home, a song also gets Open in Music and a station Open in Radio.
  * [MusicItemMenuHost] draws it once for the whole app.
  */
 object MusicItemMenu {
     internal val target = MutableStateFlow<MusicMenuTarget?>(null)
     internal val collectionsFor = MutableStateFlow<RadioStation?>(null)
+    /** The menu was opened on Home, so it offers to open Music or Radio. */
+    internal val fromHome = MutableStateFlow(false)
 
     /** The collections menu for [station] on its own (the player's collection button). */
     fun openCollections(station: RadioStation) {
@@ -53,28 +56,40 @@ object MusicItemMenu {
         collectionsFor.value = station
     }
 
-    fun openSong(song: Song) {
-        if (RadioStation.isRadio(song)) RadioLibrary.find(song.videoId.removePrefix(RadioStation.ID_PREFIX))?.let(::openStation)
-        else if (song.videoId.isNotBlank()) target.value = MusicMenuTarget.ForSong(song)
+    fun openSong(song: Song, fromHome: Boolean = false) {
+        if (RadioStation.isRadio(song)) RadioLibrary.find(song.videoId.removePrefix(RadioStation.ID_PREFIX))?.let { openStation(it, fromHome) }
+        else if (song.videoId.isNotBlank()) show(MusicMenuTarget.ForSong(song), fromHome)
     }
 
-    fun openStation(station: RadioStation) {
-        target.value = MusicMenuTarget.ForStation(station)
+    fun openStation(station: RadioStation, fromHome: Boolean = false) {
+        show(MusicMenuTarget.ForStation(station), fromHome)
     }
 
-    fun openPin(pin: MusicHomePin) {
-        target.value = when (pin.kind) {
+    fun openPin(pin: MusicHomePin, fromHome: Boolean = false) {
+        show(when (pin.kind) {
             MusicHomePin.KIND_SONG -> pin.song?.let { MusicMenuTarget.ForSong(it.toSong()) }
             MusicHomePin.KIND_STATION -> pin.streamUrl?.let { MusicMenuTarget.ForStation(RadioStation(pin.id, pin.title, it, pin.imageUrl)) }
             else -> MusicMenuTarget.ForPin(pin)
-        }
+        }, fromHome)
+    }
+
+    private fun show(menu: MusicMenuTarget?, home: Boolean) {
+        fromHome.value = home
+        target.value = menu
     }
 
     /** A search result's album, artist or playlist. */
     fun open(item: BrowseItem) = open(ShelfItem(item.title, item.subtitle, item.thumbnailUrl, videoId = null, browseId = item.browseId))
 
-    /** A Music card: a song by its video id, or an album, artist or playlist by its browse id. */
+    /**
+     * A Music card: an album, playlist or mix by its browse id (even when it carries a preview song),
+     * a song by its video id, or an artist by its browse id.
+     */
     fun open(item: ShelfItem) {
+        collectionId(item.browseId)?.let { id ->
+            show(MusicMenuTarget.ForPin(MusicHomePin(MusicHomePin.KIND_COLLECTION, id, item.title, item.subtitle, item.thumbnailUrl)), false)
+            return
+        }
         val videoId = item.videoId
         if (videoId != null) {
             openSong(Song(videoId = videoId, title = item.title, artist = item.subtitle, thumbnailUrl = item.thumbnailUrl, isVideo = item.isVideo))
@@ -82,6 +97,7 @@ object MusicItemMenu {
         }
         val id = item.browseId?.takeIf { it.isNotBlank() && !it.startsWith("account:group:") } ?: return
         val local = MusicLibrary.playlists.value.firstOrNull { it.id == id }
+        fromHome.value = false
         target.value = MusicMenuTarget.ForPin(
             when {
                 local != null -> MusicHomePin.of(local)
@@ -89,6 +105,16 @@ object MusicItemMenu {
                 else -> MusicHomePin(MusicHomePin.KIND_COLLECTION, id, item.title, item.subtitle, item.thumbnailUrl)
             }
         )
+    }
+}
+
+/** A YouTube Music album, playlist or mix id, as Music opens it ("VL" in front of a bare playlist id); null for the rest. */
+private fun collectionId(browseId: String?): String? {
+    val id = browseId ?: return null
+    return when {
+        id.startsWith("account:playlist:") || id.startsWith("VL") || id.startsWith("MPRE") -> id
+        id.startsWith("PL") || id.startsWith("OLAK5uy_") || id.startsWith("RD") -> "VL$id"
+        else -> null
     }
 }
 
@@ -107,6 +133,7 @@ fun MusicItemMenuHost() {
     val pins by MusicHomePins.pins.collectAsState()
     val liked by MusicLibrary.liked.collectAsState()
     val favorites by RadioLibrary.favorites.collectAsState()
+    val fromHome by MusicItemMenu.fromHome.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     var picking by remember(current) { mutableStateOf(false) }
@@ -192,6 +219,16 @@ fun MusicItemMenuHost() {
             onClick = { close(); MusicHomePins.toggle(context, pin) },
             modifier = firstMod()
         )
+        if (fromHome && current !is MusicMenuTarget.ForPin) {
+            NuvioMenuRow(
+                stringResource(if (onAir) R.string.music_menu_open_in_radio else R.string.music_menu_open_in_music),
+                onClick = {
+                    close()
+                    if (onAir) com.nuvio.tv.core.media.NowPlaying.openRadio() else com.nuvio.tv.core.media.NowPlaying.openMusic()
+                },
+                modifier = firstMod()
+            )
+        }
     }
 }
 
