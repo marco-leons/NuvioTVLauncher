@@ -205,7 +205,9 @@ private fun ytMixCards(context: Context): List<SavedCard> {
 internal fun musicCardMenu(id: String): Boolean {
     val key = SavedHomeIds.musicQueueOf(id)?.takeUnless { it.startsWith("mix/") } ?: return false
     val (songs, index) = queues[key] ?: return false
-    com.nuvio.tv.music.MusicItemMenu.openSong(songs.getOrNull(index) ?: return false, fromHome = true)
+    com.nuvio.tv.music.MusicItemMenu.openSong(songs.getOrNull(index) ?: return false, fromHome = true) {
+        MusicPlayer.playQueue(songs, index)
+    }
     return true
 }
 

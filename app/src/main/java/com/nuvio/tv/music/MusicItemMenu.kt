@@ -49,6 +49,8 @@ object MusicItemMenu {
     internal val collectionsFor = MutableStateFlow<RadioStation?>(null)
     /** The menu was opened on Home, so it offers to open Music or Radio. */
     internal val fromHome = MutableStateFlow(false)
+    /** What OK does on the Home card the menu was opened on (plays its row from there); Open in Music uses it. */
+    private var homePlay: (() -> Unit)? = null
 
     /** The collections menu for [station] on its own (the player's collection button). */
     fun openCollections(station: RadioStation) {
@@ -56,9 +58,17 @@ object MusicItemMenu {
         collectionsFor.value = station
     }
 
-    fun openSong(song: Song, fromHome: Boolean = false) {
+    /** [play] is what OK does on the Home card it was opened on, so Open in Music plays the song in its row. */
+    fun openSong(song: Song, fromHome: Boolean = false, play: (() -> Unit)? = null) {
         if (RadioStation.isRadio(song)) RadioLibrary.find(song.videoId.removePrefix(RadioStation.ID_PREFIX))?.let { openStation(it, fromHome) }
-        else if (song.videoId.isNotBlank()) show(MusicMenuTarget.ForSong(song), fromHome)
+        else if (song.videoId.isNotBlank()) { show(MusicMenuTarget.ForSong(song), fromHome); homePlay = play }
+    }
+
+    /** Open in Music: plays [song] unless it's already playing, then opens Music's Now Playing. */
+    internal fun openInMusic(context: android.content.Context, song: Song) {
+        MusicPlayer.init(context)
+        if (MusicPlayer.state.value.song?.videoId != song.videoId) homePlay?.invoke() ?: MusicPlayer.playQueue(listOf(song), 0)
+        com.nuvio.tv.core.media.NowPlaying.openMusicPlayer()
     }
 
     fun openStation(station: RadioStation, fromHome: Boolean = false) {
@@ -75,6 +85,7 @@ object MusicItemMenu {
 
     private fun show(menu: MusicMenuTarget?, home: Boolean) {
         fromHome.value = home
+        homePlay = null
         target.value = menu
     }
 
@@ -224,7 +235,7 @@ fun MusicItemMenuHost() {
                 stringResource(if (onAir) R.string.music_menu_open_in_radio else R.string.music_menu_open_in_music),
                 onClick = {
                     close()
-                    if (onAir) com.nuvio.tv.core.media.NowPlaying.openRadio() else com.nuvio.tv.core.media.NowPlaying.openMusic()
+                    if (onAir) com.nuvio.tv.core.media.NowPlaying.openRadio() else song?.let { MusicItemMenu.openInMusic(context, it) }
                 },
                 modifier = firstMod()
             )

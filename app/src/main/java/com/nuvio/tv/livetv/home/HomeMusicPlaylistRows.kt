@@ -112,7 +112,7 @@ internal object HomeMusicPlaylistRows {
         if (!isCard(id)) return false
         findPin(id)?.let { MusicItemMenu.openPin(it, fromHome = true); return true }
         val (songs, index) = find(id) ?: return true
-        MusicItemMenu.openSong(songs[index], fromHome = true)
+        MusicItemMenu.openSong(songs[index], fromHome = true) { open(id) }
         return true
     }
 

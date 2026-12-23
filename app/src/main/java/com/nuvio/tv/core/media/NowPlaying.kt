@@ -315,20 +315,22 @@ object NowPlaying {
         _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
     }
 
+    /** Opens Music on Now Playing; Back from there goes to the Music page. */
+    fun openMusicPlayer() {
+        com.nuvio.tv.music.MusicLaunchRequest.requestNowPlaying()
+        openMusic()
+    }
+
     /** Opens Music (See all on a Home playlist row). */
     fun openMusic() {
         _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
     }
 
-    /** OK on the card for Nuvio's own audio (Home and the gear panel): Music opens its page, a station opens Now Playing, a OneTube video opens again where it got to. */
+    /** OK on the card for Nuvio's own audio (Home and the gear panel): a song or station opens Music's Now Playing (Back goes to the Music page), a OneTube video opens again where it got to. */
     fun openInApp(info: NowPlayingInfo) {
         when (info.source) {
             NowPlayingSource.ONETUBE -> info.videoId?.let(com.nuvio.tv.youtube.OneTubeBackground::requestReopen)
-            NowPlayingSource.MUSIC -> openMusic()
-            NowPlayingSource.RADIO -> {
-                com.nuvio.tv.music.MusicLaunchRequest.requestNowPlaying()
-                openMusic()
-            }
+            NowPlayingSource.MUSIC, NowPlayingSource.RADIO -> openMusicPlayer()
             NowPlayingSource.EXTERNAL -> Unit
         }
     }
