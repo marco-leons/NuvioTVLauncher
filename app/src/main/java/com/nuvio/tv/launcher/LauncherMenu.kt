@@ -54,15 +54,16 @@ object LauncherNowPlayingSettings {
     private const val KEY_CARD = "card_on_home"
     private const val KEY_DOTS = "playing_dots"
     private const val KEY_RESUME = "resume_after_video"
-    private const val KEY_PIN_HOURS = "pin_hours"
-    private const val DEFAULT_PIN_HOURS = 4
+    private const val KEY_EARLIER_HOURS = "earlier_hours"
+    private const val DEFAULT_EARLIER_HOURS = 4
+    val EARLIER_HOURS = listOf(1, 2, 4, 8)
 
     @Volatile private var loaded = false
     private val _inMenu = MutableStateFlow(true)
     private val _card = MutableStateFlow(true)
     private val _dots = MutableStateFlow(true)
-    private val _resume = MutableStateFlow(true)
-    private val _pinHours = MutableStateFlow(DEFAULT_PIN_HOURS)
+    private val _resume = MutableStateFlow(false)
+    private val _earlierHours = MutableStateFlow(DEFAULT_EARLIER_HOURS)
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -74,8 +75,8 @@ object LauncherNowPlayingSettings {
             _inMenu.value = p.getBoolean(KEY_IN_MENU, true)
             _card.value = p.getBoolean(KEY_CARD, true)
             _dots.value = p.getBoolean(KEY_DOTS, true)
-            _resume.value = p.getBoolean(KEY_RESUME, true)
-            _pinHours.value = p.getInt(KEY_PIN_HOURS, DEFAULT_PIN_HOURS)
+            _resume.value = p.getBoolean(KEY_RESUME, false)
+            _earlierHours.value = p.getInt(KEY_EARLIER_HOURS, DEFAULT_EARLIER_HOURS)
             loaded = true
         }
     }
@@ -92,18 +93,18 @@ object LauncherNowPlayingSettings {
     /** The small dot on whatever is playing in the side menu (an app, Music or OneTube). */
     fun playingDots(context: Context): StateFlow<Boolean> { load(context); return _dots.asStateFlow() }
 
-    /** Pinned audio a video interrupted starts again by itself after the video (off: it waits, paused, on the card). */
+    /** The audio a video interrupted starts again by itself after the video (off: it waits, paused, on the card). */
     fun resumeAfterVideo(context: Context): StateFlow<Boolean> { load(context); return _resume.asStateFlow() }
 
     fun setResumeAfterVideo(context: Context, on: Boolean) {
         load(context); _resume.value = on; prefs(context).edit().putBoolean(KEY_RESUME, on).apply()
     }
 
-    /** How long a pin on Now Playing lasts, in hours (NowPlayingPin.HOURS). */
-    fun pinHours(context: Context): StateFlow<Int> { load(context); return _pinHours.asStateFlow() }
+    /** How long the audio from before a video waits on the card, in hours ([EARLIER_HOURS]). */
+    fun earlierHours(context: Context): StateFlow<Int> { load(context); return _earlierHours.asStateFlow() }
 
-    fun setPinHours(context: Context, hours: Int) {
-        load(context); _pinHours.value = hours; prefs(context).edit().putInt(KEY_PIN_HOURS, hours).apply()
+    fun setEarlierHours(context: Context, hours: Int) {
+        load(context); _earlierHours.value = hours; prefs(context).edit().putInt(KEY_EARLIER_HOURS, hours).apply()
     }
 
     fun setPlayingDots(context: Context, on: Boolean) {

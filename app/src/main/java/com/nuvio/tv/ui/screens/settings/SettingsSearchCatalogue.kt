@@ -444,7 +444,7 @@ internal fun settingsSearchCatalogue(
     layout(LayoutSection.NOW_PLAYING) {
             row(R.string.launcher_settings_now_playing_card, R.string.launcher_settings_now_playing_card_desc)
             row(R.string.launcher_settings_resume_after_video, R.string.launcher_settings_resume_after_video_desc)
-            row(R.string.launcher_settings_pin_hours, R.string.launcher_settings_pin_hours_desc)
+            row(R.string.launcher_settings_earlier_hours, R.string.launcher_settings_earlier_hours_desc)
             row(R.string.launcher_settings_sports_scores, R.string.launcher_settings_sports_scores_desc)
     }
     group(SettingsCategory.HOME_APPS) {
