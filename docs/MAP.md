@@ -179,6 +179,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `EarlierMedia.kt`: EarlierMedia
 - `NowPlaying.kt`: NowPlayingSource, NowPlayingInfo, NowPlaying
+- `NowPlayingLike.kt`: NowPlayingHeart, rememberNowPlayingHeart(), NowPlayingLike
 - `SleepTimer.kt`: SleepTimer, SleepTimerReceiver, rememberSleepTimerMinutesLeft()
 
 ## tv/core/network
@@ -488,6 +489,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLibraryRail.kt`: LibraryRailAccount(), LibraryFilterRow(), RailNewPlaylistButton()
 - `MusicLibraryScreen.kt`: MusicLibraryScreen()
 - `MusicLibraryTiles.kt`: LibraryHeroModel, LibraryHero(), LibraryTile, LibraryTileGrid(), LibrarySectionHeader(), LibraryHint(), DownloadsLibraryRow(), LibraryActionButton()
+- `MusicLikes.kt`: MusicLikes
 - `MusicListeningStore.kt`: MusicTrackListen, MusicArtistListen, MusicListeningStore
 - `MusicLocalScreen.kt`: MusicLocalScreen()
 - `MusicLosslessOutput.kt`: MusicLosslessOutput
@@ -990,6 +992,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `EarlierMediaTest.kt`: EarlierMediaTest
 - `NowPlayingAfterVideoTest.kt`: NowPlayingAfterVideoTest
+- `NowPlayingLikeTest.kt`: NowPlayingLikeTest
 - `SleepTimerTest.kt`: SleepTimerTest
 
 ## app/src/test/java/com/nuvio/tv/core/player
@@ -1518,10 +1521,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
-
-## tv/core/media
-
-- `NowPlayingLike.kt`: NowPlayingHeart, rememberNowPlayingHeart(), NowPlayingLike
 
 ## tv/core/network
 
@@ -2641,10 +2640,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
-
-## tv/music
-
-- `MusicLikes.kt`: MusicLikes
 
 ## tv/settings/sharing
 
