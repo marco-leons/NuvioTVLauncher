@@ -310,16 +310,33 @@ internal fun rememberMusicPlaylistChoices(wanted: Boolean): MusicPlaylistChoices
     }
 }
 
-/**
- * Add a row's playlist choices, after Music's own rows (Choice is the Add a row list's own):
- * A Playlist opens the playlist list, Your Music adds the row of what you pinned.
- */
-internal fun LazyListScope.musicChoices(
+/** Add a row's "Music: Your Music" (Choice is the Add a row list's own): the row of what you pinned. */
+internal fun LazyListScope.musicPinsChoice(
     position: Int,
     count: Int,
     requester: (String) -> FocusRequester,
     onFocused: (Int, Int) -> Unit,
-    onAdd: (HomeLiveRow) -> Unit,
+    onAdd: (HomeLiveRow) -> Unit
+) {
+    item(key = "music_pins") {
+        val title = stringResource(R.string.home_rows_music_pins_title)
+        Choice(
+            icon = Icons.Default.PushPin,
+            title = stringResource(R.string.home_rows_pick_music_pins),
+            subtitle = stringResource(R.string.home_rows_pick_music_pins_hint),
+            modifier = Modifier.focusRequester(requester("music_pins")),
+            onFocused = { onFocused(position, count) },
+            onClick = { onAdd(HomeLiveRow.musicPlaylist(HomeMusicPlaylistRows.PINS, title)) }
+        )
+    }
+}
+
+/** Add a row's "Music: A Playlist": opens the playlist list. */
+internal fun LazyListScope.musicPlaylistChoice(
+    position: Int,
+    count: Int,
+    requester: (String) -> FocusRequester,
+    onFocused: (Int, Int) -> Unit,
     onOpen: () -> Unit
 ) {
     item(key = "music_playlist") {
@@ -331,17 +348,6 @@ internal fun LazyListScope.musicChoices(
             modifier = Modifier.focusRequester(requester("music_playlist")),
             onFocused = { onFocused(position, count) },
             onClick = onOpen
-        )
-    }
-    item(key = "music_pins") {
-        val title = stringResource(R.string.home_rows_music_pins_title)
-        Choice(
-            icon = Icons.Default.PushPin,
-            title = title,
-            subtitle = stringResource(R.string.home_rows_pick_music_pins_hint),
-            modifier = Modifier.focusRequester(requester("music_pins")),
-            onFocused = { onFocused(position + 1, count) },
-            onClick = { onAdd(HomeLiveRow.musicPlaylist(HomeMusicPlaylistRows.PINS, title)) }
         )
     }
 }

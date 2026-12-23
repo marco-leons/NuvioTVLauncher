@@ -27,6 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -162,6 +164,8 @@ private fun MusicHomeFeed(
                 )
             }
         }
+        // Your Music (what you pinned) is the first row whenever it has something.
+        item(key = "your-music") { MusicYourMusicRow() }
         val curation = state.curation
         homeRows.visibleRows().forEach { row ->
             when (row) {
@@ -380,6 +384,40 @@ private fun MusicCuratedMixesRow(
                         isVideo = false
                     ),
                     onClick = { onPlay(mix) }
+                )
+            }
+        }
+    }
+}
+
+/** The songs, albums, artists, playlists and stations pinned to Your Music; nothing when empty. */
+@Composable
+private fun MusicYourMusicRow() {
+    val context = LocalContext.current
+    val pins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsStateWithLifecycle()
+    if (pins.isEmpty()) return
+    Column(Modifier.fillMaxWidth()) {
+        MusicSectionHeader(title = stringResource(R.string.home_rows_music_pins_title))
+        Spacer(Modifier.height(10.dp))
+        val first = remember { androidx.compose.ui.focus.FocusRequester() }
+        LazyRow(
+            modifier = Modifier.musicRowEntry(first),
+            contentPadding = PaddingValues(horizontal = 27.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            itemsIndexed(pins, key = { _, pin -> pin.key }) { index, pin ->
+                MusicCard(
+                    modifier = Modifier.musicFirstTile(first, index),
+                    item = ShelfItem(
+                        title = pin.title,
+                        subtitle = pin.subtitle,
+                        thumbnailUrl = MusicArtistArt.tile(pin.imageUrl),
+                        videoId = null,
+                        browseId = null,
+                        isVideo = false
+                    ),
+                    onLongClick = { MusicItemMenu.openPin(pin) },
+                    onClick = { MusicHomePins.play(context, pin) }
                 )
             }
         }

@@ -634,7 +634,8 @@
     <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one for its options</string>
     <string name="home_rows_pick_radio_popular_hint">The most played stations in the country picked in Music\'s Radio tab. Hold OK on one for its options</string>
     <string name="home_rows_radio_desc">Radio stations. OK plays one, hold OK for its options</string>
-    <string name="home_rows_pick_music_playlist">A Playlist</string>
+    <string name="home_rows_pick_music_playlist">Music: A Playlist</string>
+    <string name="home_rows_pick_music_pins">Music: Your Music</string>
     <string name="home_rows_pick_music_playlist_title">Pick a Playlist</string>
     <string name="home_rows_pick_music_playlist_hint">Liked Songs or one of your playlists, on this TV or on YouTube Music, its songs as a row. OK plays from that song; hold OK for its options</string>
     <string name="home_rows_pick_music_loading">Loading your playlists…</string>
