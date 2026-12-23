@@ -253,7 +253,7 @@ internal fun MusicArtwork(
     val (first, second) = musicAuroraColors(url)
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
     // the 60-120px shelf hint, otherwise the hero and Now Playing upscale a thumbnail.
-    val imageUrl = url?.artworkAt(artworkPx)
+    val imageUrl = url?.takeUnless(MusicNoteTile::isTile)?.artworkAt(artworkPx)
     Box(
         modifier
             .clip(shape)
