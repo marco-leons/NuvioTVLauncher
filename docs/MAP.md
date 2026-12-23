@@ -319,7 +319,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
 - `HomeMusicPlaylistRows.kt`: HomeMusicPlaylistRows, musicRowOptions(), MusicPlaylistChoice, MusicPlaylistChoices, rememberMusicPlaylistChoices(), musicPinsChoice(), musicPlaylistChoice(), musicPlaylistChoices()
-- `HomeMusicRows.kt`: MusicHomeFeed, musicRowCards(), musicCardMenu(), rowShuffle(), shuffledMusicCards(), playMusicCard()
+- `HomeMusicRows.kt`: MusicHomeFeed, musicRowCards(), musicCardMenu(), rowShuffle(), playMusicCard()
 - `HomeRadioRows.kt`: HomeRadioRows, radioChoices()
 
 ## tv/livetv/lists
