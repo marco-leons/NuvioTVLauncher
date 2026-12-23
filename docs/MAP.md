@@ -1046,6 +1046,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
+- `MusicNoteTileTest.kt`: MusicNoteTileTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicStreamRecoveryTest.kt`: MusicStreamRecoveryTest
 

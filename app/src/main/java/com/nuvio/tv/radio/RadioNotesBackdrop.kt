@@ -53,10 +53,10 @@ internal object RadioNotesBackdrop {
 
         val light = blend(colour, Color.WHITE, 0.55f)
         // A second, fainter staff crossing behind the first gives it depth.
-        for (line in -2..2) canvas.drawPath(linePath { t -> echoY(t, line.toFloat()) }, linePaint(light, 0.22f, 1.5f))
-        for (line in -2..2) canvas.drawPath(linePath { t -> staffY(t, line.toFloat()) }, linePaint(light, 0.7f, 2.2f))
-        farNotes.forEach { drawNote(canvas, it, light, 0.48f, ::echoY) }
-        notes.forEach { drawNote(canvas, it, light, 0.65f + 0.35f * ((it.at - 0.4f) / 0.25f).coerceIn(0f, 1f), ::staffY) }
+        for (line in -2..2) canvas.drawPath(linePath { t -> echoY(t, line.toFloat()) }, linePaint(light, 0.16f, 1.5f))
+        for (line in -2..2) canvas.drawPath(linePath { t -> staffY(t, line.toFloat()) }, linePaint(light, 0.58f, 2.2f))
+        farNotes.forEach { drawNote(canvas, it, light, 0.36f, ::echoY) }
+        notes.forEach { drawNote(canvas, it, light, 0.45f + 0.45f * ((it.at - 0.4f) / 0.25f).coerceIn(0f, 1f), ::staffY) }
         return bitmap
     }
 
