@@ -70,7 +70,7 @@ internal fun Modifier.wideTileFrame(moving: Boolean): Modifier = fillMaxWidth()
     .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.10f), WIDE_TILE_SHAPE)
     .then(if (moving) Modifier.border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), WIDE_TILE_SHAPE) else Modifier)
 
-/** The gear panel's Now Playing: the song (OK opens its player), previous, play/pause, next and pin. Two tiles wide. */
+/** The gear panel's Now Playing: the song (OK opens its player), previous, play/pause and next. Two tiles wide. */
 @Composable
 internal fun GearNowPlayingTile(
     now: NowPlayingInfo,
@@ -128,10 +128,6 @@ internal fun GearNowPlayingTile(
             onLongClick
         )
         if (now.canSkipNext) ControlButton(Icons.Default.SkipNext, R.string.now_playing_next, NowPlaying::skipNext, onLongClick)
-        if (now.canPin) {
-            val pinned = rememberNowPlayingPinned(now)
-            ControlButton(nowPlayingPinIcon(pinned), nowPlayingPinLabel(pinned), { NowPlaying.togglePin(now) }, onLongClick)
-        }
     }
 }
 

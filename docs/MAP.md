@@ -118,7 +118,6 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
-- `RecentApps.kt`: RecentApps
 
 ## tv/core/audio
 
@@ -179,7 +178,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `EarlierMedia.kt`: EarlierMedia
 - `NowPlaying.kt`: NowPlayingSource, NowPlayingInfo, NowPlaying
-- `NowPlayingPin.kt`: NowPlayingPin
 - `SleepTimer.kt`: SleepTimer, SleepTimerReceiver, rememberSleepTimerMinutesLeft()
 
 ## tv/core/network
@@ -456,7 +454,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicAccountScreen.kt`: MusicAccountScreen()
 - `MusicAddons.kt`: MusicAddonConfig, MusicAddonOption, MusicAddonSetting, MusicAddonManifest, MusicAddonTrack, MusicAddonStream, MusicAddonSearchHit, resolvedMimeType(), MusicAddonClient, MusicAddonRegistry, +1
 - `MusicArtistArt.kt`: MusicArtistArt
-- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), musicAuroraIndex(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, +16
+- `MusicComponents.kt`: MusicPalette, MusicSans, MusicDisplay, musicAuroraColors(), MusicVinyl(), MusicAuroraBackground(), withoutMusicServiceBrand(), MusicTag(), MusicScreenPadding, MusicCardWidth, +15
 - `MusicCurator.kt`: MusicCuratedMix, MusicCuratedFeed, MusicRelease, MusicRelatedArtist, MusicCuration, MusicCurator
 - `MusicDetailScreen.kt`: MusicDetailScreen()
 - `MusicDiscoverScreen.kt`: MusicDiscoverScreen()
@@ -499,7 +497,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicNavidrome.kt`: NavidromeConfig, NavidromeAlbum, NavidromePlaylist, NavidromeAlbumDetail, NavidromePlaylistDetail, MusicNavidrome, MusicNavidromeSync
 - `MusicNavidromeScreen.kt`: MusicNavidromeScreen()
 - `MusicNavidromeSetup.kt`: NavidromeSetupState, MusicNavidromeSetup
-- `MusicNoteTile.kt`: MusicNoteTile
 - `MusicNowPlayingScreen.kt`: MusicNowPlayingScreen(), PlaylistPickerOverlay()
 - `MusicPartyScreen.kt`: MusicPartyScreen()
 - `MusicPartyServer.kt`: PartyPendingRequest, MusicPartyState, MusicPartyManager
@@ -542,8 +539,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioLibrary.kt`: RadioLibrary
 - `RadioLogos.kt`: RadioLogos
 - `RadioMusicHomeRow.kt`: RadioMusicHomeRow()
-- `RadioNotesBackdrop.kt`: RadioNotesBackdrop
-- `RadioNowPlayingBackdrop.kt`: RadioNowPlayingBackdrop()
 - `RadioNowPlayingInfo.kt`: RadioNowPlayingInfo()
 - `RadioOnAirArt.kt`: RadioOnAirArt
 - `RadioPlayback.kt`: RADIO_MENU_ROUTE, RADIO_MENU_ICON, RadioPlayback
@@ -590,7 +585,6 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavPlayerRoute.kt`: playerDestination()
 - `NuvioNavStreamRoute.kt`: streamDestination()
-- `PartyNavigation.kt`: openPartyMedia(), openParty()
 
 ## tv/ui/screens/account
 
@@ -601,10 +595,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
-
-## tv/ui/screens/ambient
-
-- `AmbientPhotos.kt`: AmbientPhotoAlbum, AmbientPhotos
 
 ## tv/ui/screens/apps
 
@@ -643,28 +633,22 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
-- `GearAppsTile.kt`: rememberGearPinnedApps(), rememberGearRecentApps(), GearAppsTile()
-- `GearNotifications.kt`: GearNotifications, rememberGearNotifications(), GearNotificationsPicker()
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), wideTileFrame(), GearNowPlayingTile()
 - `GearPanelActivity.kt`: GearPanelActivity
 - `GearPanelEditor.kt`: GearPanelEditorState, GearPanelEditor()
-- `GearPanelFocus.kt`: GearPanelFocus, nextStop(), nextOnLine(), LocalGearPanelFocus, gearStop()
-- `GearPanelPins.kt`: GearPanelPins
 - `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
-- `GearPinPages.kt`: GearPin, GearPinIds, GearPage, GearPinsEntryPoint, rememberGearPinsEntryPoint(), rememberGearPages(), rememberGearStations(), rememberGearChannels(), favoriteChannels(), openGearPin()
+- `GearPinnedAppsTile.kt`: rememberGearPinnedApps(), GearPinnedAppsTile()
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
-- `GearSwitches.kt`: GearSwitch, GearSwitches, GearSwitchesEntryPoint, rememberGearSwitches()
 - `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
 - `HeroLandingSlides.kt`: HeroLandingSlides()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
 - `HomeCatalogPrefetcher.kt`: HOME_EAGER_CATALOG_COUNT, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
 - `HomeMusicPill.kt`: HomeMusicPill()
 - `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification()
-- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingCardBody(), rememberNowPlayingPinned(), nowPlayingPinIcon(), nowPlayingPinLabel(), NowPlayingArt(), NowPlayingCardButton(), shrinkToHeight()
+- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingArt(), NowPlayingCardButton()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), quickTileColors(), googleHomePanelIntent(), activeAudioOutputName()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
-- `HomeSize.kt`: HomeSize, HomeSizeScope()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
 - `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), upToHomeTopBar(), HomeTopBarHeader(), ScreensaverClock(), topBarTextStyle(), LauncherClockFormat
@@ -695,11 +679,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
 - `LibrarySelectors.kt`: LibraryViewModeRow(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
-
-## tv/ui/screens/party
-
-- `PartyDrawerContent.kt`: PartyDrawerContent()
-- `PartyJoin.kt`: PartyJoinState, rememberPartyJoinState(), PartyJoinKeypad()
 
 ## tv/ui/screens/player
 
@@ -838,7 +817,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `GeneralSettings.kt`: GeneralSettingsContent()
 - `HomeAppsSettingsContent.kt`: HomeAppsSettingsContent()
-- `HomeHeaderSettings.kt`: HomeSizeSection(), HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
+- `HomeHeaderSettings.kt`: HomeClockWeatherSection(), AmbientClockSection(), HomeNowPlayingSection()
 - `HomeRowsSettingsContent.kt`: HomeRowsSettingsContent()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
@@ -850,11 +829,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MusicSettingsPages.kt`: MusicSettingsPage(), MusicAccountsSettingsContent()
 - `PerformanceSettings.kt`: PerformanceSettingsContent()
-- `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
+- `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
 - `SettingsDetailPane.kt`: LocalOpenSettingsCategory, SettingsDetailPane()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
-- `SettingsTabs.kt`: SettingsTab, SettingsPageHeader, LocalSettingsPageHeader, SettingsGroupHeader()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
 - `YouTubeTabOrderEditor.kt`: TabOrderEditor()
@@ -1074,7 +1052,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
-- `MusicNoteTileTest.kt`: MusicNoteTileTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicStreamRecoveryTest.kt`: MusicStreamRecoveryTest
 
@@ -1102,23 +1079,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
-- `GearPanelFocusTest.kt`: GearPanelFocusTest
-- `GearPanelPinsTest.kt`: GearPanelPinsTest
 - `GearPanelTilesTest.kt`: GearPanelTilesTest
-- `GearPinPagesTest.kt`: GearPinPagesTest
-- `GearSwitchesTest.kt`: GearSwitchesTest
-- `HomeNowPlayingCardTest.kt`: HomeNowPlayingCardTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
-- `HomeSizeTest.kt`: HomeSizeTest
 - `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
 - `HomeStartupReviewFixesTest.kt`: HomeStartupReviewFixesTest
 - `ModernHeroSceneStateTest.kt`: ModernHeroSceneStateTest
 - `ModernHomeHeroBackdropSlotTest.kt`: ModernHomeHeroBackdropSlotTest
 - `ModernHomeStoresTest.kt`: ModernHomeStoresTest
-
-## app/src/test/java/com/nuvio/tv/ui/screens/party
-
-- `PartyJoinStateTest.kt`: PartyJoinStateTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
@@ -1420,7 +1387,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
-- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +5
+- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, DrawerItem, +4
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
@@ -2895,7 +2862,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PartyDetails.kt`: CodeSection(), MembersSection(), HostSettings(), HostOnlyNote(), PartyActions(), ConfirmDialog()
 - `PartyEffects.kt`: PartyEffects()
 - `PartyPanel.kt`: PartyPanel(), PartyStatusPill()
-- `PartyScreen.kt`: PartyScreen(), JoinedContent()
+- `PartyScreen.kt`: PartyScreen()
 - `PartySettingsContent.kt`: PartySettingsContent()
 - `PartyUi.kt`: PartyPresenceState, PartyAvatar(), AvatarStack(), OpenSeat(), SeatsHero(), PulsingDot(), PartyNote(), ExperimentalNote(), presenceState(), behindMs(), +4
 - `PartyViewModel.kt`: PartyViewModel
@@ -3213,7 +3180,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
-- `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup(), menuItems(), menuItemOf(), tabsWith()
+- `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionDestination, SettingsSectionSpec, settingsSectionSpec(), SettingsScreen()

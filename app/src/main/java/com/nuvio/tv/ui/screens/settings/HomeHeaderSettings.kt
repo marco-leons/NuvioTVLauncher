@@ -7,7 +7,6 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
@@ -29,7 +28,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.core.media.NowPlayingPin
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
 import com.nuvio.tv.ui.screens.home.HomeSize
 import com.nuvio.tv.ui.screens.home.HomeWeather
@@ -191,7 +189,7 @@ internal fun HomeNowPlayingSection() {
     val context = LocalContext.current
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
     val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
-    val pinHours by remember { LauncherNowPlayingSettings.pinHours(context) }.collectAsState()
+    val earlierHours by remember { LauncherNowPlayingSettings.earlierHours(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
 
     SettingsToggleRow(
@@ -207,16 +205,13 @@ internal fun HomeNowPlayingSection() {
         onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
     )
     PageChoice(
-        label = stringResource(R.string.launcher_settings_pin_hours),
-        icon = Icons.Default.PushPin,
-        description = stringResource(R.string.launcher_settings_pin_hours_desc),
-        options = NowPlayingPin.HOURS,
-        selected = pinHours,
-        optionLabel = {
-            if (it == NowPlayingPin.UNTIL_UNPINNED) stringResource(R.string.launcher_settings_pin_until_unpinned)
-            else pluralStringResource(R.plurals.launcher_settings_pin_hours_value, it, it)
-        },
-        onSelect = { LauncherNowPlayingSettings.setPinHours(context, it) }
+        label = stringResource(R.string.launcher_settings_earlier_hours),
+        icon = Icons.Default.Schedule,
+        description = stringResource(R.string.launcher_settings_earlier_hours_desc),
+        options = LauncherNowPlayingSettings.EARLIER_HOURS,
+        selected = earlierHours,
+        optionLabel = { pluralStringResource(R.plurals.launcher_settings_earlier_hours_value, it, it) },
+        onSelect = { LauncherNowPlayingSettings.setEarlierHours(context, it) }
     )
     SettingsToggleRow(
         title = stringResource(R.string.launcher_settings_sports_scores),

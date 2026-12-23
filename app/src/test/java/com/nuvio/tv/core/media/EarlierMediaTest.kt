@@ -8,7 +8,7 @@ import org.junit.Test
 
 class EarlierMediaTest {
     private var now = 0L
-    private val media = EarlierMedia { now }.apply { pinned = SPOTIFY }
+    private val media = EarlierMedia(canReturn = { it != ONETUBE }, clock = { now })
 
     private fun home(vararg playing: String) = media.update(Scene(playing.toSet(), nuvioShown = true, watching = false))
     private fun film(vararg playing: String) = media.update(Scene(playing.toSet(), nuvioShown = true, watching = true))
@@ -49,42 +49,15 @@ class EarlierMediaTest {
     }
 
     @Test
-    fun `new music that keeps playing on Home takes over`() {
+    fun `new music that keeps playing on Home replaces the old`() {
         home(SPOTIFY)
         otherApp(PLEXAMP)
         home(PLEXAMP)
         assertNull(media.settle())
         assertNull(media.earlier)
-        home()
-        assertEquals(Pending.NONE, media.pending)
-    }
-
-    @Test
-    fun `without a pin nothing comes back`() {
-        media.pinned = null
-        home(SPOTIFY)
+        assertEquals(PLEXAMP, media.background)
         film()
-        home()
-        assertNull(media.earlier)
-        assertEquals(Pending.NONE, media.pending)
-    }
-
-    @Test
-    fun `only the pinned audio comes back`() {
-        home(PLEXAMP)
-        film()
-        home()
-        assertEquals(Pending.NONE, media.pending)
-    }
-
-    @Test
-    fun `unpinned during the film, it does not come back`() {
-        home(SPOTIFY)
-        film()
-        media.pinned = null
-        home()
-        assertNull(media.earlier)
-        assertEquals(Pending.NONE, media.pending)
+        assertEquals(PLEXAMP, media.earlier)
     }
 
     @Test
@@ -164,10 +137,18 @@ class EarlierMediaTest {
         assertEquals(SPOTIFY, media.settle())
     }
 
+    @Test
+    fun `a OneTube video carried on as audio is not something to return to`() {
+        home(ONETUBE)
+        film()
+        assertNull(media.earlier)
+    }
+
     private companion object {
         const val SPOTIFY = "EXTERNAL/spotify"
         const val YOUTUBE = "EXTERNAL/youtube"
         const val PLEXAMP = "EXTERNAL/plexamp"
+        const val ONETUBE = "ONETUBE/nuvio"
         const val HOUR = 3_600_000L
     }
 }

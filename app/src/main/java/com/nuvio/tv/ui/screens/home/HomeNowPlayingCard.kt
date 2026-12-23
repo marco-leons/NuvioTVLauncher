@@ -24,9 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.SkipNext
-import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -65,7 +63,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
-import com.nuvio.tv.core.media.NowPlayingPin
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -73,7 +70,7 @@ import kotlin.math.roundToInt
 /**
  * The stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
  * the background (another app such as Spotify, Nuvio's own Music, or a OneTube video carried on as audio). One card:
- * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, next, and a pin that brings it back after a video.
+ * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, and next.
  * Holding OK on the song stops the audio and closes the card.
  *
  * On a hold, the card stays on screen until OK is let go: if it vanished while OK was still down, the highlight would
@@ -177,28 +174,8 @@ internal fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusReques
                 Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.now_playing_next), tint = Color.White, modifier = Modifier.size(18.dp))
             }
         }
-        if (now.canPin) {
-            val pinned = rememberNowPlayingPinned(now)
-            NowPlayingCardButton(onClick = { NowPlaying.togglePin(now) }, modifier = Modifier.size(30.dp), filled = true) {
-                Icon(
-                    nowPlayingPinIcon(pinned),
-                    contentDescription = stringResource(nowPlayingPinLabel(pinned)),
-                    tint = Color.White,
-                    modifier = Modifier.size(16.dp)
-                )
-            }
-        }
     }
 }
-
-/** Whether what's playing is pinned, so it continues after a video. */
-@Composable
-internal fun rememberNowPlayingPinned(now: NowPlayingInfo): Boolean =
-    NowPlayingPin.key.collectAsStateWithLifecycle().value == now.key
-
-internal fun nowPlayingPinIcon(pinned: Boolean) = if (pinned) Icons.Filled.PushPin else Icons.Outlined.PushPin
-
-internal fun nowPlayingPinLabel(pinned: Boolean) = if (pinned) R.string.now_playing_unpin else R.string.now_playing_pin
 
 /** What's playing's picture, or a music note tile where it has none. */
 @Composable

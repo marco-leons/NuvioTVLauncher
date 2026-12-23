@@ -27,7 +27,6 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
-import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -52,13 +51,7 @@ data class NowPlayingInfo(
     val artUrl: String? = null,
     /** [NowPlayingSource.ONETUBE]: the video. */
     val videoId: String? = null
-) {
-    /** Names this audio, whatever song it is at. */
-    internal val key: String get() = "$source/$packageName"
-
-    /** A OneTube video carried on as audio can't: it opens as a video again instead. */
-    val canPin: Boolean get() = source != NowPlayingSource.ONETUBE
-}
+)
 
 /**
  * The stock Android TV home shows a "Now playing" card for media playing in another app. A Home app can
@@ -88,15 +81,17 @@ object NowPlaying {
     /** Nuvio's own audio started playing more recently than the other app's. */
     private var preferInApp = false
 
-    /** Pinned audio a video interrupted: it comes back on the card, and starts again by itself, after the video. */
-    private val tracker = EarlierMedia(clock = android.os.SystemClock::elapsedRealtime)
+    /** The audio a video interrupted: it comes back on the card, and can start again by itself, after the video. */
+    private val tracker = EarlierMedia(
+        canReturn = { !it.startsWith(NowPlayingSource.ONETUBE.name) },
+        clock = android.os.SystemClock::elapsedRealtime
+    )
     /** The interrupted audio's key while Nuvio is on screen; over another app, that app's own player counts. */
     private val _earlier = MutableStateFlow<String?>(null)
     private var settleJob: Job? = null
     private var settling = EarlierMedia.Pending.NONE
-    /** What the pinned audio last showed, for when its app was closed meanwhile. */
-    private var pinnedInfo: NowPlayingInfo? = null
-    private var pinJob: Job? = null
+    /** What the tracked audio last showed, for when its app was closed meanwhile. */
+    private var backgroundInfo: NowPlayingInfo? = null
     private var watching = false
     private var choosing = false
 
@@ -115,8 +110,8 @@ object NowPlaying {
         when {
             appPlaying && !extPlaying -> app
             extPlaying && !appPlaying -> ext
-            !appPlaying && earlier != null && earlier == app?.key -> app
-            !appPlaying && earlier != null && earlier == ext?.key -> ext
+            !appPlaying && earlier != null && earlier == app?.key() -> app
+            !appPlaying && earlier != null && earlier == ext?.key() -> ext
             preferInApp -> app ?: ext
             else -> ext ?: app
         }
@@ -126,8 +121,8 @@ object NowPlaying {
      * What Home's Now playing card shows: background audio only. It comes in when audio starts playing in the
      * background (Nuvio's own, or another app's heard while Nuvio is on screen, not a video watched in that app),
      * stays while paused so it can be resumed, and goes after [PAUSED_KEEP_MS] paused, or at once when something
-     * else starts: a film, show, Live TV or OneTube video in Nuvio, or a video in another app. Pinned audio
-     * is back after that video, and stays while paused for as long as it is pinned.
+     * else starts: a film, show, Live TV or OneTube video in Nuvio, or a video in another app. After that video it is
+     * back, paused, for as long as Settings says ([earlierKeepMs]).
      */
     private val _card = MutableStateFlow<NowPlayingInfo?>(null)
     val card: StateFlow<NowPlayingInfo?> get() = _card
@@ -173,34 +168,10 @@ object NowPlaying {
         track()
     }
 
-    /** The pin button: the audio on the card continues after a video, or no longer does. */
-    fun togglePin(info: NowPlayingInfo) {
-        val context = appContext ?: return
-        NowPlayingPin.set(context, info.key.takeIf { it != NowPlayingPin.current(context) })
-    }
-
-    /** Follows the pin: set, taken off, or its time up. */
-    private fun followPin(context: Context) {
-        if (pinJob != null) return
-        NowPlayingPin.current(context)
-        pinJob = mainScope.launch {
-            combine(NowPlayingPin.key, com.nuvio.tv.launcher.LauncherNowPlayingSettings.pinHours(context)) { key, _ -> key }
-                .collectLatest { key ->
-                    refresh()
-                    updateCard()
-                    if (key == null) return@collectLatest
-                    delay(NowPlayingPin.remainingMs(context) ?: return@collectLatest)
-                    refresh()
-                    updateCard()
-                }
-        }
-    }
-
     /** Tells [tracker] what is going on, and does what it is waiting for once nothing has changed for a moment. */
     private fun track() {
         val playing = sessions.filter { it.playbackState?.state.isPlayingState() }.map { externalKey(it.packageName) }.toMutableSet()
-        _inApp.value?.takeIf { it.isPlaying }?.let { playing += it.key }
-        tracker.pinned = appContext?.let(NowPlayingPin::current)
+        _inApp.value?.takeIf { it.isPlaying }?.let { playing += it.key() }
         tracker.update(EarlierMedia.Scene(playing, appOnScreen, watching, choosing))
         _earlier.value = tracker.earlier?.takeIf { appOnScreen }
         if (tracker.pending == settling) return
@@ -218,12 +189,14 @@ object NowPlaying {
     private fun resumeEarlier(key: String) {
         val context = appContext ?: return
         if (!com.nuvio.tv.launcher.LauncherNowPlayingSettings.resumeAfterVideo(context).value) return
-        if (_inApp.value?.key == key) {
+        if (_inApp.value?.key() == key) {
             com.nuvio.tv.music.MusicPlayer.toggle()
         } else {
             sessions.firstOrNull { externalKey(it.packageName) == key }?.transportControls?.play()
         }
     }
+
+    private fun NowPlayingInfo.key() = "$source/$packageName"
 
     private fun externalKey(packageName: String) = "${NowPlayingSource.EXTERNAL}/$packageName"
 
@@ -236,7 +209,7 @@ object NowPlaying {
 
     private fun updateCard() {
         val now = current.value
-        val key = now?.key
+        val key = now?.key()
         if (dismissed != null && (key != dismissed || now?.isPlaying != true)) dismissed = null
         when {
             now == null -> follow(null)
@@ -250,22 +223,30 @@ object NowPlaying {
                 if (now.source != NowPlayingSource.EXTERNAL || appOnScreen) follow(key) else if (followed != key) follow(null)
                 if (followed == key) { pausedExpiry?.cancel(); pausedExpiry = null }
             }
-            key == tracker.pinned && appOnScreen && !ownPlayer -> {
+            key == _earlier.value && !ownPlayer -> {
                 follow(key)
-                pausedExpiry?.cancel()
-                pausedExpiry = null
+                if (pausedExpiry == null) expireAfter(earlierKeepMs())
             }
             followed != key -> Unit
             // Paused because a film, show, Live TV or OneTube video started: it goes at once.
             ownPlayer -> follow(null)
-            pausedExpiry == null -> pausedExpiry = mainScope.launch {
-                delay(PAUSED_KEEP_MS)
-                pausedExpiry = null
-                follow(null)
-                updateCard()
-            }
+            pausedExpiry == null -> expireAfter(PAUSED_KEEP_MS)
         }
         _card.value = now?.takeIf { key != null && key == followed }
+    }
+
+    private fun earlierKeepMs(): Long = appContext
+        ?.let { com.nuvio.tv.launcher.LauncherNowPlayingSettings.earlierHours(it).value * 3_600_000L } ?: PAUSED_KEEP_MS
+
+    private fun expireAfter(ms: Long) {
+        pausedExpiry = mainScope.launch {
+            delay(ms)
+            pausedExpiry = null
+            tracker.forget()
+            refresh()
+            follow(null)
+            updateCard()
+        }
     }
 
     init {
@@ -288,7 +269,6 @@ object NowPlaying {
         if (inAppJob != null) return
         val app = context.applicationContext
         appContext = app
-        followPin(app)
         val musicLabel = runCatching { app.getString(com.nuvio.tv.R.string.music_nav_label) }.getOrDefault("Music")
         val radioLabel = runCatching { app.getString(com.nuvio.tv.R.string.radio_nav_label) }.getOrDefault("Radio")
         inAppJob = mainScope.launch {
@@ -367,7 +347,6 @@ object NowPlaying {
             runCatching {
                 msm.addOnActiveSessionsChangedListener(sessionsListener, listener, main)
                 appContext = ctx
-                followPin(ctx)
                 manager = msm
                 onSessionsChanged(msm.getActiveSessions(listener))
             }.onFailure { Log.w(TAG, "Media sessions not available", it) }
@@ -408,8 +387,8 @@ object NowPlaying {
      */
     fun stopPlaying(context: Context) {
         val now = _card.value ?: return
-        dismissed = now.key
-        if (now.key == tracker.pinned) NowPlayingPin.set(context, null)
+        dismissed = now.key()
+        tracker.forget()
         if (now.source == NowPlayingSource.EXTERNAL) {
             val c = shown?.takeIf { it.packageName == now.packageName }
             val actions = c?.playbackState?.actions ?: 0L
@@ -483,17 +462,17 @@ object NowPlaying {
         // the first paused one, which the stock home also keeps showing so it can be resumed.
         val live = sessions.filter { it.playbackState?.state.isShowableState() }
         val playing = live.firstOrNull { it.playbackState?.state.isPlayingState() }
-        val earlier = _earlier.value?.takeIf { it == pinnedInfo?.key }
+        val earlier = _earlier.value?.takeIf { it == backgroundInfo?.key() }
         if (playing == null && earlier != null) {
             shown = sessions.firstOrNull { externalKey(it.packageName) == earlier }
             _external.value = shown?.let(::infoFor)
-                ?: pinnedInfo?.copy(isPlaying = false, canSkipPrevious = false, canSkipNext = false)
+                ?: backgroundInfo?.copy(isPlaying = false, canSkipPrevious = false, canSkipNext = false)
             return
         }
         val pick = playing ?: live.firstOrNull()
         shown = pick
         val info = pick?.let(::infoFor)
-        if (info != null && info.key == tracker.pinned) pinnedInfo = info
+        if (info != null && info.key() == tracker.background) backgroundInfo = info
         _external.value = info
     }
 
