@@ -58,6 +58,9 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_delete_saved_setup, R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing)
         row(R.string.iptv_settings_import_from_google_drive_2, R.string.iptv_settings_bring_your_google_drive_backup_over_to_this)
     }
+    group(SettingsCategory.WATCH_PARTY) {
+        row(R.string.party_join_title, R.string.party_join_description)
+    }
     group(SettingsCategory.LIVE_TV) {
         row(R.string.iptv_settings_add_from_your_phone, R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist)
         row(R.string.iptv_settings_add_m3u_playlist, R.string.iptv_settings_a_channel_list_from_the_m3u_link_your)

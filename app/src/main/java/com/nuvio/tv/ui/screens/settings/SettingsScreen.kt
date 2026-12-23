@@ -305,7 +305,6 @@ fun SettingsScreen(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             isWatchPartyAvailable = isWatchPartyAvailable,
-            isMobileView = mobileSettingsView,
             hasInAppUpdates = AppFeaturePolicy.inAppUpdatesEnabled
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && it != SettingsCategory.SIDE_MENU && it != SettingsCategory.HOME_APPS } // A phone has no launcher role or remote buttons
     }
