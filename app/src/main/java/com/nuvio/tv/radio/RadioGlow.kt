@@ -21,6 +21,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
 /**
@@ -60,6 +61,9 @@ object RadioGlow {
         dir = File(context.applicationContext.cacheDir, "radio_glow").apply { mkdirs() }
     }
 
+    /** Station id -> the colour its picture was made in. */
+    private val stationColours = ConcurrentHashMap<String, Int>()
+
     /** Makes the pictures of [stations] not done yet, from the logo [logoFor] gives each. */
     fun prefetch(stations: List<RadioStation>, logoFor: (RadioStation) -> String) {
         val todo = synchronized(asked) { stations.filter { asked.add(it.id) } }
@@ -72,8 +76,16 @@ object RadioGlow {
         val folder = dir ?: return@withContext null
         val colour = savedColour(logo) ?: permits.withPermit { runCatching { colourOf(logo) }.getOrNull() } ?: tileColour(station.name)
         val link = runCatching { fileLink(folder, colour) }.getOrNull() ?: return@withContext null
+        stationColours[station.id] = colour
         _glows.update { it + (station.id to link) }
         link
+    }
+
+    /** [station]'s picture for Now Playing: the same glow, with the notes softer behind the text there. */
+    suspend fun playerGlowOf(station: RadioStation, logo: String): String? = withContext(Dispatchers.IO) {
+        glowOf(station, logo) ?: return@withContext null
+        val folder = dir ?: return@withContext null
+        stationColours[station.id]?.let { runCatching { fileLink(folder, it, player = true) }.getOrNull() }
     }
 
     /** The picture for a song with no cover, in its tile's colour. Null before [init]. Call off the main thread. */
@@ -103,11 +115,11 @@ object RadioGlow {
 
     /** The picture for [colour], made once. One at a time: two stations can share a colour. */
     @Synchronized
-    private fun fileLink(folder: File, colour: Int): String {
-        // The 3 is the drawing's version: raise it when the drawing changes, or TVs keep the old pictures.
-        val file = File(folder, "notes3_%08x.jpg".format(colour))
+    private fun fileLink(folder: File, colour: Int, player: Boolean = false): String {
+        // The 4 is the drawing's version: raise it when the drawing changes, or TVs keep the old pictures.
+        val file = File(folder, "%s4_%08x.jpg".format(if (player) "player" else "notes", colour))
         if (!file.exists()) {
-            val bitmap = RadioNotesBackdrop.draw(colour)
+            val bitmap = RadioNotesBackdrop.draw(colour, player)
             val tmp = File(folder, file.name + ".tmp")
             tmp.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 92, it) }
             bitmap.recycle()

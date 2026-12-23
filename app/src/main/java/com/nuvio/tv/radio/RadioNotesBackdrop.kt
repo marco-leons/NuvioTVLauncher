@@ -7,6 +7,8 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
@@ -42,7 +44,8 @@ internal object RadioNotesBackdrop {
     /** Small, faint ones on the staff behind. */
     private val farNotes = listOf(Note(0.56f, 0f, 8f), Note(0.69f, 1f, 10f, beamed = true), Note(0.85f, -1f, 10f))
 
-    fun draw(colour: Int): Bitmap {
+    /** The picture in [colour]. For the [player] the staffs and notes are softer behind its text, which starts at 0.47 along. */
+    fun draw(colour: Int, player: Boolean = false): Bitmap {
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
         canvas.drawColor(BASE)
@@ -52,12 +55,20 @@ internal object RadioNotesBackdrop {
         canvas.drawRect(0f, 0f, W, H, glow)
 
         val light = blend(colour, Color.WHITE, 0.55f)
+        val layer = canvas.saveLayer(null, null)
         // A second, fainter staff crossing behind the first gives it depth.
         for (line in -2..2) canvas.drawPath(linePath { t -> echoY(t, line.toFloat()) }, linePaint(light, 0.16f, 1.5f))
         for (line in -2..2) canvas.drawPath(linePath { t -> staffY(t, line.toFloat()) }, linePaint(light, 0.58f, 2.2f))
         farNotes.forEach { drawNote(canvas, it, light, 0.36f, ::echoY) }
         notes.forEach { drawNote(canvas, it, light, 0.45f + 0.45f * ((it.at - 0.4f) / 0.25f).coerceIn(0f, 1f), ::staffY) }
+        if (player) canvas.drawRect(0f, 0f, W, H, softerBehindText)
+        canvas.restoreToCount(layer)
         return bitmap
+    }
+
+    private val softerBehindText = Paint().apply {
+        shader = LinearGradient(W * 0.41f, 0f, W * 0.48f, 0f, Color.BLACK, alpha(Color.BLACK, 0.35f), Shader.TileMode.CLAMP)
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
     }
 
     private fun wave(t: Float, turns: Float, phase: Float) = sin(2 * PI.toFloat() * (t * turns + phase))
