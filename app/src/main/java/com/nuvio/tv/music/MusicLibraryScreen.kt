@@ -21,6 +21,7 @@ import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.runtime.Composable
@@ -42,13 +43,17 @@ import com.nuvio.tv.R
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.radio.RadioCollections
+import com.nuvio.tv.radio.radioCollectionsHero
+import com.nuvio.tv.radio.radioCollectionsLibrary
 
 private enum class LibraryFilter(@androidx.annotation.StringRes val labelRes: Int) {
     RECENTS(R.string.music_section_recently_played),
     LIKED(R.string.music_p2_liked_songs),
     PLAYLISTS(R.string.music_section_playlists),
     ARTISTS(R.string.music_library_followed_artists),
-    DOWNLOADS(R.string.music_downloads_title)
+    DOWNLOADS(R.string.music_downloads_title),
+    RADIO_COLLECTIONS(R.string.radio_collections_library)
 }
 
 @Composable
@@ -73,6 +78,7 @@ internal fun MusicLibraryScreen(
     onOpenPlaylist: (StoredPlaylist) -> Unit,
     onOpenDownloads: () -> Unit,
     onPlayDownloaded: (List<Song>, Int) -> Unit,
+    onPlayedRadio: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val playback by MusicPlayer.state.collectAsState()
@@ -80,12 +86,17 @@ internal fun MusicLibraryScreen(
     var filter by remember { mutableStateOf(LibraryFilter.RECENTS) }
     val firstFilterFocus = remember { FocusRequester() }
     val contentState = rememberLazyListState()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val radioCollections by remember(context) { RadioCollections.init(context); RadioCollections.all }.collectAsState()
+    var openCollectionId by remember { mutableStateOf<String?>(null) }
+    val openCollection = radioCollections.firstOrNull { it.id == openCollectionId }
 
     val downloadedSongs = remember(downloads.completed) { downloads.completed.map { it.song } }
     val likedCount = liked.size + accountLiked.size
     val playlistCount = playlists.size + accountPlaylists.size
 
     LaunchedEffect(filter) {
+        openCollectionId = null
         runCatching { contentState.animateScrollToItem(0) }
     }
 
@@ -169,6 +180,16 @@ internal fun MusicLibraryScreen(
                 selected = filter == LibraryFilter.DOWNLOADS,
                 onSelect = { filter = LibraryFilter.DOWNLOADS }
             )
+            if (radioCollections.isNotEmpty() || filter == LibraryFilter.RADIO_COLLECTIONS) {
+                Spacer(Modifier.height(6.dp))
+                LibraryFilterRow(
+                    icon = Icons.Default.Radio,
+                    label = stringResource(LibraryFilter.RADIO_COLLECTIONS.labelRes),
+                    count = radioCollections.size,
+                    selected = filter == LibraryFilter.RADIO_COLLECTIONS,
+                    onSelect = { filter = LibraryFilter.RADIO_COLLECTIONS }
+                )
+            }
 
             Spacer(Modifier.weight(1f))
 
@@ -272,6 +293,8 @@ internal fun MusicLibraryScreen(
                             onPrimary = null
                         )
                     }
+                    LibraryFilter.RADIO_COLLECTIONS ->
+                        radioCollectionsHero(radioCollections, openCollection, { openCollectionId = it }, onPlayedRadio)
                     LibraryFilter.DOWNLOADS -> {
                         LibraryHeroModel(
                             badge = stringResource(R.string.music_p2_offline),
@@ -526,6 +549,9 @@ internal fun MusicLibraryScreen(
                         }
                     }
                 }
+
+                LibraryFilter.RADIO_COLLECTIONS ->
+                    radioCollectionsLibrary(radioCollections, openCollection, { openCollectionId = it }, onPlayedRadio)
 
                 LibraryFilter.DOWNLOADS -> {
                     item(key = "downloads-card") {

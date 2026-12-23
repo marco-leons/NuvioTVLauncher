@@ -101,21 +101,7 @@ internal fun RadioCollectionsMenu(station: RadioStation, onClose: () -> Unit) {
     var managing by remember { mutableStateOf<RadioCollection?>(null) }
 
     if (creating || naming != null) {
-        val editing = naming
-        TextInputDialog(
-            title = stringResource(if (editing == null) R.string.radio_collection_new else R.string.radio_collection_rename),
-            initial = editing?.name ?: stringResource(R.string.radio_collection_default_name, collections.size + 1),
-            hint = stringResource(R.string.radio_collection_name_hint),
-            confirmLabel = stringResource(R.string.radio_collection_save),
-            onDismiss = { creating = false; naming = null },
-            onConfirm = { name ->
-                if (name.isNotBlank()) {
-                    if (editing == null) RadioCollections.create(name, station) else RadioCollections.rename(editing.id, name)
-                }
-                creating = false
-                naming = null
-            }
-        )
+        RadioCollectionNameDialog(naming, station, onDone = { creating = false; naming = null })
         return
     }
     val manage = managing
@@ -144,4 +130,23 @@ internal fun RadioCollectionsMenu(station: RadioStation, onClose: () -> Unit) {
         }
         NuvioMenuRow(stringResource(R.string.radio_collection_new), onClick = { creating = true })
     }
+}
+
+/** Names a new collection (with [station] in it), or renames [editing]. */
+@Composable
+internal fun RadioCollectionNameDialog(editing: RadioCollection?, station: RadioStation?, onDone: () -> Unit) {
+    val count = RadioCollections.all.collectAsState().value.size
+    TextInputDialog(
+        title = stringResource(if (editing == null) R.string.radio_collection_new else R.string.radio_collection_rename),
+        initial = editing?.name ?: stringResource(R.string.radio_collection_default_name, count + 1),
+        hint = stringResource(R.string.radio_collection_name_hint),
+        confirmLabel = stringResource(R.string.radio_collection_save),
+        onDismiss = onDone,
+        onConfirm = { name ->
+            if (name.isNotBlank()) {
+                if (editing == null) RadioCollections.create(name, station) else RadioCollections.rename(editing.id, name)
+            }
+            onDone()
+        }
+    )
 }

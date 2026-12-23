@@ -158,7 +158,7 @@ private fun BarDivider() {
 
 /** A round icon-only button, white when focused, accent when on. */
 @Composable
-private fun RadioIconButton(icon: ImageVector, description: String, active: Boolean, onClick: () -> Unit) {
+internal fun RadioIconButton(icon: ImageVector, description: String, active: Boolean, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
     Box(
         Modifier
