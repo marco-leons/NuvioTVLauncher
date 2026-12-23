@@ -12,6 +12,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
+import com.nuvio.tv.core.party.ActiveParty
+import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.ui.navigation.Screen
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 @InstallIn(SingletonComponent::class)
 internal interface LauncherHostEntryPoint {
     fun buttonMapperProvider(): Lazy<ButtonKeyEventHandler>
+    fun partyRepository(): PartyRepository
 }
 
 /**
@@ -69,6 +72,9 @@ class LauncherHost(
 
     /** Set when a mapped button (holding Home, unless changed) asks for the gear panel over the screen showing. */
     internal val pendingGearPanel = MutableStateFlow(false)
+
+    /** The party to watch with, asked for by the gear panel over another app. */
+    internal val pendingParty = MutableStateFlow<ActiveParty?>(null)
 
     /** The gear panel over another app asked for the screensaver: it starts once Nuvio is in front. */
     private var pendingScreensaver = false
@@ -318,7 +324,9 @@ class LauncherHost(
         when (GearPanelTarget.entries.firstOrNull { it.name == target }) {
             GearPanelTarget.SETTINGS -> openMappedRoute(Screen.Settings.route)
             GearPanelTarget.LIBRARY -> openMappedRoute(Screen.Library.route)
-            GearPanelTarget.WATCH_PARTY -> openMappedRoute(Screen.WatchParty.createRoute())
+            GearPanelTarget.WATCH_PARTY ->
+                pendingParty.value = EntryPointAccessors.fromApplication(activity.applicationContext, LauncherHostEntryPoint::class.java)
+                    .partyRepository().state.value.party
             GearPanelTarget.SCREENSAVER -> { openMappedRoute(Screen.Home.route); pendingScreensaver = true }
             null -> Unit
         }
