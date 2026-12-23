@@ -1,4 +1,4 @@
-@file:OptIn(androidx.tv.material3.ExperimentalTvMaterial3Api::class, androidx.compose.foundation.ExperimentalFoundationApi::class)
+@file:OptIn(androidx.tv.material3.ExperimentalTvMaterial3Api::class)
 
 package com.nuvio.tv.ui.screens.home
 
@@ -8,12 +8,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
@@ -26,14 +23,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
@@ -124,7 +118,6 @@ internal fun GearAppsTile(
                                 app,
                                 if (line == 0 && column == 0) firstModifier else Modifier,
                                 buttonWidth,
-                                nameOnRight = column < APPS_PER_LINE / 2,
                                 onClick = { onOpen(app.id) },
                                 onLongClick = onLongClick
                             )
@@ -136,41 +129,19 @@ internal fun GearAppsTile(
     }
 }
 
-/** One app. With the highlight its name comes out over its neighbours, so nothing on the line moves. */
 @Composable
-private fun AppButton(app: GearPin, modifier: Modifier, width: Dp, nameOnRight: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Box(Modifier.zIndex(if (focused) 1f else 0f).size(width, 48.dp).gearStop()) {
-        Card(
-            onClick = onClick,
-            onLongClick = onLongClick,
-            modifier = modifier
-                .wrapContentWidth(if (nameOnRight) Alignment.Start else Alignment.End, unbounded = true)
-                .onFocusChanged { focused = it.hasFocus },
-            shape = CardDefaults.shape(RoundedCornerShape(12.dp)),
-            colors = quickTileColors(),
-            border = CardDefaults.border(focusedBorder = Border.None),
-            scale = CardDefaults.scale(focusedScale = 1f)
-        ) {
-            Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-                if (focused && !nameOnRight) AppName(app.label, Modifier.padding(start = 12.dp))
-                Box(Modifier.width(width), contentAlignment = Alignment.Center) { PinIcon(app) }
-                if (focused && nameOnRight) AppName(app.label, Modifier.padding(end = 12.dp))
-            }
-        }
+private fun AppButton(app: GearPin, modifier: Modifier, width: Dp, onClick: () -> Unit, onLongClick: () -> Unit) {
+    Card(
+        onClick = onClick,
+        onLongClick = onLongClick,
+        modifier = modifier.gearStop().size(width, 48.dp),
+        shape = CardDefaults.shape(RoundedCornerShape(12.dp)),
+        colors = quickTileColors(),
+        border = CardDefaults.border(focusedBorder = Border.None),
+        scale = CardDefaults.scale(focusedScale = 1f)
+    ) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { PinIcon(app) }
     }
-}
-
-@Composable
-private fun AppName(name: String, modifier: Modifier) {
-    Text(
-        name,
-        style = MaterialTheme.typography.titleSmall,
-        color = LocalContentColor.current,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier.widthIn(max = 130.dp)
-    )
 }
 
 @Composable
