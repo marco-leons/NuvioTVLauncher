@@ -633,10 +633,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
-- `GearAppsTile.kt`: rememberSideMenuPins(), rememberGearPinnedApps(), rememberGearRecentApps(), GearAppsTile()
+- `GearAppsTile.kt`: rememberGearPinnedApps(), rememberGearRecentApps(), GearAppsTile()
+- `GearNotifications.kt`: GearNotifications, rememberGearNotifications(), GearNotificationsPicker()
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), wideTileFrame(), GearNowPlayingTile()
 - `GearPanelActivity.kt`: GearPanelActivity
 - `GearPanelEditor.kt`: GearPanelEditorState, GearPanelEditor()
+- `GearPanelFocus.kt`: GearPanelFocus, nextStop(), nextOnLine(), LocalGearPanelFocus, gearStop()
 - `GearPanelPins.kt`: GearPanelPins
 - `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
 - `GearPinPages.kt`: GearPin, GearPinIds, GearPage, GearPinsEntryPoint, rememberGearPinsEntryPoint(), rememberGearPages(), rememberGearStations(), rememberGearChannels(), favoriteChannels(), openGearPin()
@@ -1080,6 +1082,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `GearPanelFocusTest.kt`: GearPanelFocusTest
+- `GearPanelPinsTest.kt`: GearPanelPinsTest
 - `GearPanelTilesTest.kt`: GearPanelTilesTest
 - `GearPinPagesTest.kt`: GearPinPagesTest
 - `GearSwitchesTest.kt`: GearSwitchesTest
