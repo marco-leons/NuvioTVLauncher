@@ -136,6 +136,10 @@ fun AddHomeRowDialog(
         Box(Modifier.fillMaxWidth().height(430.dp)) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
                 val picked = pending
+                // Music rows: Shuffle can be set here, above the card shape (and changed later in the row's options).
+                if (picked != null && (picked.kind == HomeLiveRow.KIND_MUSIC || picked.kind == HomeLiveRow.KIND_MUSIC_PLAYLIST)) {
+                    musicRowOptions(picked) { pending = it }
+                }
                 if (picked != null) shapeChoices(
                     recommended = recommendedShape(picked),
                     requester = ::requester,
@@ -292,6 +296,10 @@ internal fun Choice(
     )
 }
 
+/** Music: Your Music first, then Your Playlists, A Playlist, and the rest of Music's own rows. */
+private val MUSIC_ORDER: List<String> = listOf("music_pins", "music_${MusicHomeFeed.ALL.first().source}", "music_playlist") +
+    MusicHomeFeed.ALL.drop(1).map { "music_${it.source}" }
+
 /** Where each first-list choice sits in the list (headings included). */
 private val MAIN_INDEX = mapOf(
     "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
@@ -299,9 +307,7 @@ private val MAIN_INDEX = mapOf(
     "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
     "downloads" to 13, "recordings" to 14
 ) + NuTubeHomeRows.ALL.mapIndexed { i, f -> "nutube_${f.source}" to 16 + i } +
-    MusicHomeFeed.ALL.mapIndexed { i, f -> "music_${f.source}" to 16 + NuTubeHomeRows.ALL.size + i } +
-    // One playlist's songs and Your Music sit right after Music's own rows.
-    listOf("music_playlist", "music_pins").mapIndexed { i, k -> k to 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size + i }
+    MUSIC_ORDER.mapIndexed { i, k -> k to 16 + NuTubeHomeRows.ALL.size + i }.toMap()
 
 private fun LazyListScope.mainChoices(
     favorites: Int,
@@ -444,20 +450,22 @@ private fun LazyListScope.mainChoices(
             )
         }
     }
+    val musicAt = 12 + NuTubeHomeRows.ALL.size
+    musicPinsChoice(musicAt, count, requester, onFocused, onAdd)
     MusicHomeFeed.ALL.forEachIndexed { i, feed ->
+        // A Playlist sits right below Your Playlists (the first of Music's own rows).
+        val at = musicAt + 1 + i + if (i == 0) 0 else 1
         item(key = "music_${feed.source}") {
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
                 subtitle = stringResource(feed.hint),
                 modifier = Modifier.focusRequester(requester("music_${feed.source}")),
-                onFocused = { onFocused(12 + NuTubeHomeRows.ALL.size + i, count) },
+                onFocused = { onFocused(at, count) },
                 onClick = { onAdd(HomeLiveRow.music(feed.source)) }
             )
         }
-    }
-    musicChoices(12 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size, count, requester, onFocused, onAdd) {
-        onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist")
+        if (i == 0) musicPlaylistChoice(musicAt + 2, count, requester, onFocused) { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
     }
     radioChoices(firstPosition = 14 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size, count = count, onFocused = onFocused, onAdd = onAdd)
 }
