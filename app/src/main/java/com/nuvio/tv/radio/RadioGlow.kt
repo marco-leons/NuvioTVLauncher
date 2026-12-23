@@ -1,6 +1,7 @@
 package com.nuvio.tv.radio
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import androidx.compose.ui.graphics.toArgb
@@ -26,10 +27,14 @@ import java.util.concurrent.TimeUnit
  * What's behind a radio station, on Home when it's highlighted and in Now Playing: a glow in the main colour
  * of its logo (not white, black or grey), as the Apps row does for apps, with music notes on curved lines over
  * it ([RadioNotesBackdrop]). A station with no logo glows in its [com.nuvio.tv.music.MusicNoteTile]'s colour,
- * and a logo with no main colour gets a plain dark glow. The pictures are kept in the cache folder, one per colour.
+ * and a logo with no main colour gets a plain dark glow. The pictures are kept in the cache folder, one per colour,
+ * and each logo's colour is saved, so a logo is downloaded for it only once.
  */
 object RadioGlow {
     private const val NEUTRAL = 0xFF2A2D34.toInt()
+    private const val PREFS_NAME = "nuvio_radio_glow_colours"
+    /** Logos are opened at about this size: plenty for [mainColour], which looks at 24 by 24 points. */
+    private const val SAMPLE_PX = 96
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val permits = Semaphore(3)
@@ -39,6 +44,9 @@ object RadioGlow {
         .readTimeout(8, TimeUnit.SECONDS)
         .build()
 
+    /** Logo link -> its main colour. */
+    private var colours: SharedPreferences? = null
+
     @Volatile
     private var dir: File? = null
 
@@ -47,7 +55,9 @@ object RadioGlow {
     val glows: StateFlow<Map<String, String>> = _glows.asStateFlow()
 
     fun init(context: Context) {
-        if (dir == null) dir = File(context.applicationContext.cacheDir, "radio_glow").apply { mkdirs() }
+        if (dir != null) return
+        colours = context.applicationContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
+        dir = File(context.applicationContext.cacheDir, "radio_glow").apply { mkdirs() }
     }
 
     /** Makes the pictures of [stations] not done yet, from the logo [logoFor] gives each. */
@@ -60,7 +70,7 @@ object RadioGlow {
     suspend fun glowOf(station: RadioStation, logo: String): String? = withContext(Dispatchers.IO) {
         _glows.value[station.id]?.let { return@withContext it }
         val folder = dir ?: return@withContext null
-        val colour = permits.withPermit { runCatching { colourOf(logo) }.getOrNull() } ?: tileColour(station.name)
+        val colour = savedColour(logo) ?: permits.withPermit { runCatching { colourOf(logo) }.getOrNull() } ?: tileColour(station.name)
         val link = runCatching { fileLink(folder, colour) }.getOrNull() ?: return@withContext null
         _glows.update { it + (station.id to link) }
         link
@@ -71,15 +81,24 @@ object RadioGlow {
 
     private fun tileColour(name: String): Int = musicAuroraColors(name).first.toArgb()
 
-    /** The main colour of the picture at [logo]; [NEUTRAL] when it has none, null when there's no picture. */
+    private fun savedColour(logo: String): Int? = colours?.takeIf { it.contains(logo) }?.getInt(logo, NEUTRAL)
+
+    /** The main colour of the picture at [logo], saved for next time; [NEUTRAL] when it has none, null when there's no picture. */
     private fun colourOf(logo: String): Int? {
         if (!logo.startsWith("http")) return null
         val bytes = http.newCall(Request.Builder().url(logo).build()).execute().use { response ->
             if (!response.isSuccessful) return null
             response.body?.bytes()
         } ?: return null
-        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-        return (mainColour(bitmap)?.toArgb() ?: NEUTRAL).also { bitmap.recycle() }
+        val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+        options.inSampleSize = (minOf(options.outWidth, options.outHeight) / SAMPLE_PX).coerceAtLeast(1)
+        options.inJustDecodeBounds = false
+        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options) ?: return null
+        val colour = mainColour(bitmap)?.toArgb() ?: NEUTRAL
+        bitmap.recycle()
+        colours?.edit()?.putInt(logo, colour)?.apply()
+        return colour
     }
 
     /** The picture for [colour], made once. One at a time: two stations can share a colour. */
