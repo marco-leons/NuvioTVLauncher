@@ -309,7 +309,7 @@ object NowPlaying {
         _inApp.value = null
     }
 
-    /** Opens Music on its Radio tab (the Radio card, or See all on a Home radio row). */
+    /** Opens Music on its Radio tab (See all on a Home radio row). */
     fun openRadio() {
         com.nuvio.tv.music.MusicLaunchRequest.requestRadio()
         _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
@@ -320,12 +320,15 @@ object NowPlaying {
         _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
     }
 
-    /** OK on the card for Nuvio's own audio: Music opens its page, a OneTube video opens again where it got to. */
+    /** OK on the card for Nuvio's own audio (Home and the gear panel): Music opens its page, a station opens Now Playing, a OneTube video opens again where it got to. */
     fun openInApp(info: NowPlayingInfo) {
         when (info.source) {
             NowPlayingSource.ONETUBE -> info.videoId?.let(com.nuvio.tv.youtube.OneTubeBackground::requestReopen)
             NowPlayingSource.MUSIC -> openMusic()
-            NowPlayingSource.RADIO -> openRadio()
+            NowPlayingSource.RADIO -> {
+                com.nuvio.tv.music.MusicLaunchRequest.requestNowPlaying()
+                openMusic()
+            }
             NowPlayingSource.EXTERNAL -> Unit
         }
     }

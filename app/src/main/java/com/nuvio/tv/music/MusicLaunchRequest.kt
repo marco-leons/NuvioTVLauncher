@@ -6,14 +6,14 @@ package com.nuvio.tv.music
  * The Music page reads it once when it starts. Fork file; MusicScreen makes the one call.
  */
 object MusicLaunchRequest {
-    @Volatile
-    private var openNowPlaying = false
+    /** Now Playing was asked for. Watched, so it also works while Music is open (the gear panel over Music). */
+    val nowPlaying = kotlinx.coroutines.flow.MutableStateFlow(false)
 
     fun requestNowPlaying() {
-        openNowPlaying = true
+        nowPlaying.value = true
     }
 
-    /** The side menu's Radio entry (or the Radio Now Playing card) asked for the Radio tab. Watched, so it also works while Music is open. */
+    /** The side menu's Radio entry (or See all on a Home radio row) asked for the Radio tab. Watched, so it also works while Music is open. */
     val radio = kotlinx.coroutines.flow.MutableStateFlow(false)
 
     fun requestRadio() {
@@ -22,8 +22,8 @@ object MusicLaunchRequest {
 
     /** True once if Now Playing was asked for, then it is cleared. */
     fun consumeNowPlaying(): Boolean {
-        val asked = openNowPlaying
-        openNowPlaying = false
+        val asked = nowPlaying.value
+        nowPlaying.value = false
         return asked
     }
 }

@@ -121,6 +121,8 @@ fun MusicScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showNowPlaying by remember { mutableStateOf(MusicLaunchRequest.consumeNowPlaying()) }
+    val nowPlayingAsked by MusicLaunchRequest.nowPlaying.collectAsState()
+    LaunchedEffect(nowPlayingAsked) { if (MusicLaunchRequest.consumeNowPlaying()) showNowPlaying = true }
     // The side menu's Radio entry opens Music on its Radio tab.
     val radioAsked by MusicLaunchRequest.radio.collectAsState()
     LaunchedEffect(radioAsked) {
