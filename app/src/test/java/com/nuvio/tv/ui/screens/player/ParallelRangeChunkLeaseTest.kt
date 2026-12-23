@@ -370,6 +370,23 @@ class ParallelRangeChunkLeaseTest {
         assertAllMemoryReturned()
     }
 
+    @Test
+    fun `a buffer handed back while the pools are emptied is still freed`() {
+        val sizes = listOf(CHUNK, CHUNK * 2)
+        fun handBack(size: Long) = call(
+            ParallelRangeDataSource.Companion, "releaseSessionBuffer", pooledBuffer(memory.allocate(16)), size, 4
+        )
+        sizes.forEach { handBack(it) }
+        // Once both pools are empty, but before the emptying ends, a cancelled download hands back one more for each.
+        ParallelRangeDataSource.freeChunk = { allocation ->
+            memory.free(allocation)
+            if (memory.freed.get() == sizes.size) sizes.forEach { handBack(it) }
+        }
+        call(ParallelRangeDataSource.Companion, "clearGlobalPool")
+        sizes.forEach { ParallelRangeDataSource.drainIdleBuffers(it) }
+        assertEquals("every chunk freed exactly once", memory.allocated.get(), memory.freed.get())
+    }
+
     private companion object {
         const val CHUNK = 64L * 1024L
         const val POISON: Byte = 0x5A
