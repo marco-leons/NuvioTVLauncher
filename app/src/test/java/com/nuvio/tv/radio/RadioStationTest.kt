@@ -60,4 +60,26 @@ class RadioStationTest {
         assertFalse(RadioStation.isRadio(song.copy(videoId = "dQw4w9WgXcQ")))
         assertFalse(RadioStation.isRadio(null))
     }
+
+    @Test
+    fun `a music note tile kept with a pinned station is not its logo`() {
+        val station = RadioStation("tile-test", "A", "https://a.example/s", "android.resource://com.nuvio.tv/drawable/radio_logo_placeholder")
+        assertEquals("https://a.example/logo.png", RadioLogos.logoFor(station, mapOf("tile-test" to "https://a.example/logo.png")))
+        assertEquals("", RadioLogos.logoFor(station, emptyMap())) // the tile itself needs a Context
+    }
+
+    @Test
+    fun `a sharp logo comes first, then the blurry one, then the tile`() {
+        val sharp = "https://a.example/apple-touch-icon.png"
+        val blurry = RadioStation("s", "A", "https://a.example/s", "https://a.example/favicon.ico")
+        assertEquals(sharp, RadioLogos.logoFor(blurry, mapOf("s" to sharp)))
+        assertEquals(blurry.logoUrl, RadioLogos.logoFor(blurry, mapOf("s" to "")))
+        // A logo the check couldn't read gives way to the site's, but is still tried before the tile.
+        val unread = blurry.copy(logoUrl = "https://a.example/logo.svg")
+        val check = RadioLogos.OWN + "s" to RadioLogos.UNREADABLE
+        assertEquals(sharp, RadioLogos.logoFor(unread, mapOf(check, "s" to sharp)))
+        assertEquals(unread.logoUrl, RadioLogos.logoFor(unread, mapOf(check, "s" to "")))
+        // A blank dot is no logo.
+        assertEquals("", RadioLogos.logoFor(unread, mapOf(RadioLogos.OWN + "s" to RadioLogos.DOT)))
+    }
 }

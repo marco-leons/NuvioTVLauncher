@@ -26,6 +26,7 @@ import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioGlow
 import com.nuvio.tv.radio.RadioLogos
 import com.nuvio.tv.radio.RadioOnAirArt
+import com.nuvio.tv.music.MusicNoteTile
 import com.nuvio.tv.music.MusicPlayer
 import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.radio.RadioStation
@@ -174,6 +175,8 @@ internal object HomeRadioRows {
                             type = ContentType.MOVIE,
                             name = s.name,
                             poster = live?.cover ?: RadioLogos.logoFor(s, logos),
+                            // Shown when that picture doesn't load.
+                            rawPosterUrl = MusicNoteTile.uri(context, s.name),
                             posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
                             // The artist's picture while its song plays, else a glow in the logo's colour.
                             background = live?.backdrop ?: glows[s.id],

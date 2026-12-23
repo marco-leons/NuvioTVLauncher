@@ -3,12 +3,9 @@ package com.nuvio.tv.radio
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Canvas
-import android.graphics.Paint
-import android.graphics.RadialGradient
-import android.graphics.Shader
 import androidx.compose.ui.graphics.toArgb
 import com.nuvio.tv.core.apps.mainColour
+import com.nuvio.tv.music.musicAuroraColors
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -19,15 +16,18 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.TimeUnit
 
 /**
- * Home's backdrop for a highlighted radio station: a soft glow in the main colour of its logo (not white,
- * black or grey), as the Apps row does for apps, instead of the logo blown up. A logo with no main colour
- * gets a plain dark glow. The glows are small pictures in the cache folder, one per colour.
+ * What's behind a radio station, on Home when it's highlighted and in Now Playing: a glow in the main colour
+ * of its logo (not white, black or grey), as the Apps row does for apps, with music notes on curved lines over
+ * it ([RadioNotesBackdrop]). A station with no logo glows in its [com.nuvio.tv.music.MusicNoteTile]'s colour,
+ * and a logo with no main colour gets a plain dark glow. The pictures are kept in the cache folder, one per colour.
  */
 object RadioGlow {
     private const val NEUTRAL = 0xFF2A2D34.toInt()
@@ -43,7 +43,7 @@ object RadioGlow {
     @Volatile
     private var dir: File? = null
 
-    /** Station id -> its glow picture (a file link). */
+    /** Station id -> its picture (a file link). */
     private val _glows = MutableStateFlow<Map<String, String>>(emptyMap())
     val glows: StateFlow<Map<String, String>> = _glows.asStateFlow()
 
@@ -51,19 +51,39 @@ object RadioGlow {
         if (dir == null) dir = File(context.applicationContext.cacheDir, "radio_glow").apply { mkdirs() }
     }
 
-    /** Works out the glows of [stations] not done yet, from the logo [logoFor] gives each. */
+    /** Station id -> the colour its picture was made in. */
+    private val stationColours = ConcurrentHashMap<String, Int>()
+
+    /** Makes the pictures of [stations] not done yet, from the logo [logoFor] gives each. */
     fun prefetch(stations: List<RadioStation>, logoFor: (RadioStation) -> String) {
-        val folder = dir ?: return
         val todo = synchronized(asked) { stations.filter { asked.add(it.id) } }
-        todo.forEach { station ->
-            scope.launch {
-                val colour = permits.withPermit { runCatching { colourOf(logoFor(station)) }.getOrNull() } ?: NEUTRAL
-                val file = runCatching { glowFile(folder, colour) }.getOrNull() ?: return@launch
-                _glows.update { it + (station.id to file.toURI().toString()) }
-            }
-        }
+        todo.forEach { station -> scope.launch { glowOf(station, logoFor(station)) } }
     }
 
+    /** [station]'s picture (a file link), made now if it isn't there yet; null when it can't be. */
+    suspend fun glowOf(station: RadioStation, logo: String): String? = withContext(Dispatchers.IO) {
+        _glows.value[station.id]?.let { return@withContext it }
+        val folder = dir ?: return@withContext null
+        val colour = permits.withPermit { runCatching { colourOf(logo) }.getOrNull() } ?: tileColour(station.name)
+        val link = runCatching { fileLink(folder, colour) }.getOrNull() ?: return@withContext null
+        stationColours[station.id] = colour
+        _glows.update { it + (station.id to link) }
+        link
+    }
+
+    /** [station]'s picture for Now Playing: the same glow, with the notes softer behind the text there. */
+    suspend fun playerGlowOf(station: RadioStation, logo: String): String? = withContext(Dispatchers.IO) {
+        glowOf(station, logo) ?: return@withContext null
+        val folder = dir ?: return@withContext null
+        stationColours[station.id]?.let { runCatching { fileLink(folder, it, player = true) }.getOrNull() }
+    }
+
+    /** The picture for a song with no cover, in its tile's colour. Null before [init]. Call off the main thread. */
+    fun glowForTile(name: String): String? = dir?.let { runCatching { fileLink(it, tileColour(name)) }.getOrNull() }
+
+    private fun tileColour(name: String): Int = musicAuroraColors(name).first.toArgb()
+
+    /** The main colour of the picture at [logo]; [NEUTRAL] when it has none, null when there's no picture. */
     private fun colourOf(logo: String): Int? {
         if (!logo.startsWith("http")) return null
         val bytes = http.newCall(Request.Builder().url(logo).build()).execute().use { response ->
@@ -71,32 +91,21 @@ object RadioGlow {
             response.body?.bytes()
         } ?: return null
         val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size) ?: return null
-        return mainColour(bitmap)?.toArgb().also { bitmap.recycle() }
+        return (mainColour(bitmap)?.toArgb() ?: NEUTRAL).also { bitmap.recycle() }
     }
 
-    /** A 320x180 glow of [colour] fading to near black, made once per colour. */
-    private fun glowFile(folder: File, colour: Int): File {
-        val file = File(folder, "%08x.png".format(colour))
-        if (file.exists()) return file
-        val w = 320
-        val h = 180
-        val bitmap = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(bitmap)
-        canvas.drawColor(0xFF0B0B0F.toInt())
-        val dimmed = blend(colour, 0xFF0B0B0F.toInt(), 0.35f)
-        val paint = Paint().apply {
-            shader = RadialGradient(w * 0.72f, h * 0.3f, w * 0.75f, intArrayOf(dimmed, 0xFF0B0B0F.toInt()), null, Shader.TileMode.CLAMP)
+    /** The picture for [colour], made once. One at a time: two stations can share a colour. */
+    @Synchronized
+    private fun fileLink(folder: File, colour: Int, player: Boolean = false): String {
+        // The 4 is the drawing's version: raise it when the drawing changes, or TVs keep the old pictures.
+        val file = File(folder, "%s4_%08x.jpg".format(if (player) "player" else "notes", colour))
+        if (!file.exists()) {
+            val bitmap = RadioNotesBackdrop.draw(colour, player)
+            val tmp = File(folder, file.name + ".tmp")
+            tmp.outputStream().use { bitmap.compress(Bitmap.CompressFormat.JPEG, 92, it) }
+            bitmap.recycle()
+            tmp.renameTo(file)
         }
-        canvas.drawRect(0f, 0f, w.toFloat(), h.toFloat(), paint)
-        val tmp = File(folder, file.name + ".tmp")
-        tmp.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
-        bitmap.recycle()
-        tmp.renameTo(file)
-        return file
-    }
-
-    private fun blend(a: Int, b: Int, towardB: Float): Int {
-        fun ch(shift: Int) = (((a shr shift) and 0xFF) * (1 - towardB) + ((b shr shift) and 0xFF) * towardB).toInt()
-        return (0xFF shl 24) or (ch(16) shl 16) or (ch(8) shl 8) or ch(0)
+        return file.toURI().toString()
     }
 }
