@@ -673,4 +673,5 @@
         <item quantity="one">%d настройка</item>
         <item quantity="other">%d настройки</item>
     </plurals>
+    <string name="sharing_group_sync">Синхронизиране с другите ви устройства</string>
 </resources>

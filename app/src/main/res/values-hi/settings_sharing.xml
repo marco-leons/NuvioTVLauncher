@@ -673,4 +673,5 @@
         <item quantity="one">%d सेटिंग</item>
         <item quantity="other">%d सेटिंग</item>
     </plurals>
+    <string name="sharing_group_sync">अपने अन्य डिवाइस से सिंक करें</string>
 </resources>

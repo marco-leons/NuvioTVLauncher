@@ -22,14 +22,13 @@ internal class SharingViewModel @Inject constructor(
     private val accountSettings: com.nuvio.tv.core.sync.ProfileSettingsSyncService,
 ) : ViewModel(), SharingValues {
     val rules=SharingPolicy.state
-    val authState=auth.authState
-    fun syncs(group:SyncGroup)=cloudSync.syncs(group)
+    fun syncs(part:com.nuvio.tv.livetv.sync.SyncPart)=cloudSync.syncs(part)
     /** Not a [run]: that holds a transaction, and the sync this starts must be able to read the settings. */
-    fun setGroup(group:SyncGroup,on:Boolean) { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+    fun setPart(part:com.nuvio.tv.livetv.sync.SyncPart,on:Boolean) { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
         try {
-            cloudSync.setGroup(group,on)
+            cloudSync.setPart(part,on)
             // Switched on again: take the account's copy before a change here is saved over it.
-            if(on && group.followsAccount) accountSettings.requestForegroundPull(force=true)
+            if(on && SharingCatalog.fields.any {it.syncPart==part && it.coreFeature!=null}) accountSettings.requestForegroundPull(force=true)
         } catch(e:IllegalStateException) { mutableMessage.value=e.message }
     } }
     private val mutableProfiles=MutableStateFlow<List<SharingProfile>>(emptyList())

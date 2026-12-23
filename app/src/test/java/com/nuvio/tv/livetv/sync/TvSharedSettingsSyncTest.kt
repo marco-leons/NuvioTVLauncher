@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
 import com.nuvio.tv.settings.sharing.SharingPolicy
-import com.nuvio.tv.settings.sharing.SyncGroup
 import android.content.Context
 import android.os.Looper
 import com.nuvio.tv.domain.model.AppIconOption
@@ -102,7 +101,7 @@ class TvSharedSettingsSyncTest {
         assertEquals(9, kept.getJSONObject("mobile_setting_v1_player_size").getInt("v"))
         SharingPolicy.install(null) { true }
         try {
-            parts.set(checkNotNull(SyncGroup.ofKey("seek_thumbs_enabled")), false)
+            parts.set(SyncPart.BEHAVIOR, false)
             assertFalse(parts.strip(source).has("seek_thumbs_enabled"))
             assertTrue(parts.keep(parts.strip(source), source).getJSONObject("seek_thumbs_enabled").getBoolean("v"))
         } finally { SharingPolicy.install(null) { true } }

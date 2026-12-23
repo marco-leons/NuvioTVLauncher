@@ -802,4 +802,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"בחרו קודם דף אחר בפתיחת האפליקציה ב\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"סדר התפריט הוחזר\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"מחפש שוב את התוכניות שלכם\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"את סנכרון Google Drive צריך להגדיר מי שבונה את האפליקציה."</string>
+    <string name="iptv_settings_not_available_in_this_build">"לא זמין בגרסה הזו"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"היכנסו ל-Nuvio כדי להשתמש בזה"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"היכנסו לחשבון Nuvio (הגדרות ← חשבון) והגדרת Live TV תלך איתכם לכל טלוויזיה שתיכנסו בה. אין עוד מה להגדיר."</string>
+    <string name="iptv_settings_signed_in">"מחובר"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"הפסקת סנכרון בטלוויזיה הזו (העותק השמור נשאר)"</string>
+    <string name="iptv_settings_sync_behavior">"התנהגות ואפשרויות"</string>
+    <string name="iptv_settings_sync_behavior_description">"כל כמה זמן רשימות ומדריכים מתרעננים, אפשרויות הקלטה וצפייה חוזרת, מיון, מקורות חיפוש ובחירות לוח השנה. לא המראה, ולכן משותף גם עם הטלפון."</string>
+    <string name="iptv_settings_sync_calendar_description">"תוכניות במעקב ומוסתרות."</string>
+    <string name="iptv_settings_sync_favorites">"מועדפים וקבוצות"</string>
+    <string name="iptv_settings_sync_favorites_description">"ערוצים מועדפים, ערוצים מוסתרים וסדר הקבוצות."</string>
+    <string name="iptv_settings_sync_home_rows">"שורות בדף הבית"</string>
+    <string name="iptv_settings_sync_home_rows_description">"שורות טלוויזיה חיה, ספורט ותוכן לפי דרישה שהוספת לדף הבית. משותפות גם עם הטלפון שלך."</string>
+    <string name="iptv_settings_sync_logins">"רשימות השמעה ופרטי התחברות"</string>
+    <string name="iptv_settings_sync_logins_description">"קישורי IPTV, שמות משתמש וסיסמאות. נשמרים מוצפנים."</string>
+    <string name="iptv_settings_sync_look">"מראה ופריסה"</string>
+    <string name="iptv_settings_sync_look_description">"ערכות נושא, תפריט, סגנונות כרטיסים ואפשרויות נוספות, זהים בטלוויזיות שלך. כבו כדי שכל טלוויזיה תהיה עצמאית."</string>
+    <string name="iptv_settings_sync_sports_description">"קבוצות וליגות שעוקבים אחריהן, ובחירת ליגות."</string>
+    <string name="iptv_settings_sync_vpn_description">"תצורות VPN, הפרופיל הנבחר והיקף ההגנה האוטומטית."</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"ההתחברות ל-Nuvio שההגדרה הזו עוקבת אחריה"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"כיבוי סנכרון ההגדרה"</string>
+    <string name="iptv_settings_what_to_sync">"מה לסנכרן"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"רשימות ההשמעה (כולל פרטי ההתחברות), המדריכים, המועדפים, בחירות הספורט ולוח השנה והגדרות Live TV נשמרים ונשארים זהים בכל מכשיר שתיכנסו בו. אחרי ההפעלה בוחרים מה נכלל."</string>
 </resources>

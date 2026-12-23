@@ -674,4 +674,5 @@
         <item quantity="few">%d setări</item>
         <item quantity="other">%d de setări</item>
     </plurals>
+    <string name="sharing_group_sync">Sincronizează cu celelalte dispozitive ale tale</string>
 </resources>

@@ -674,4 +674,5 @@
         <item quantity="many">%d paramètres</item>
         <item quantity="other">%d paramètres</item>
     </plurals>
+    <string name="sharing_group_sync">Synchroniser vers vos autres appareils</string>
 </resources>

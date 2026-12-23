@@ -672,4 +672,5 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d pengaturan</item>
     </plurals>
+    <string name="sharing_group_sync">Sinkronkan ke perangkat lain Anda</string>
 </resources>

@@ -796,4 +796,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Vælg først en anden side under Åbn appen på\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Menurækkefølge gendannet\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Slår dine programmer op igen\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive-synkronisering skal sættes op af den, der bygger denne app.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"Ikke tilgængelig i denne build\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Log ind på Nuvio for at bruge den\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Log ind på din Nuvio-konto (Indstillinger → Konto), og din Live TV-opsætning følger dig til hvert tv, du logger ind på. Intet andet at sætte op.\"</string>
+    <string name="iptv_settings_signed_in">\"Logget ind\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"Stop synkronisering på dette tv (den gemte kopi forbliver gemt)\"</string>
+    <string name="iptv_settings_sync_behavior">\"Adfærd og indstillinger\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"Valg for afspilning og forhåndsvisning ved søgning, guideopdatering, optagelse, sortering, søgning og Kalender. Valg, der afhænger af hver enhed, bliver på den. Kompatible indstillinger deles med din telefon.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"Serier, du følger, og skjulte serier.\"</string>
+    <string name="iptv_settings_sync_favorites">\"Favoritter og grupper\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"Favoritkanaler, skjulte kanaler og grupperækkefølge.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"Rækker på Hjem\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Live TV-, Sport- og On Demand-rækker, du har føjet til Hjem. Deles også med din telefon.\"</string>
+    <string name="iptv_settings_sync_logins">\"Playlister og logins\"</string>
+    <string name="iptv_settings_sync_logins_description">\"Dine IPTV-links, brugernavne og adgangskoder. Gemt krypteret.\"</string>
+    <string name="iptv_settings_sync_look">\"Udseende og layout\"</string>
+    <string name="iptv_settings_sync_look_description">\"Temaer, menu, kortstile og andre indstillinger, holdt ens på dine tv. Slå fra for at lade hvert tv beholde sit eget.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"Hold og ligaer, du følger, og din ligaliste.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"VPN-konfigurationer, valgt profil og omfang for automatisk beskyttelse.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Nuvio-loginnet, denne opsætning følger\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Slå opsætningssynkronisering fra\"</string>
+    <string name="iptv_settings_what_to_sync">\"Hvad der skal synkroniseres\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Dine playlister (inklusive deres logins), guider, favoritter, Sports- og Calendar-valg og Live TV-indstillinger gemmes og holdes ens på hver enhed, du logger ind på. Når den er til, vælger du, hvad der inkluderes.\"</string>
 </resources>

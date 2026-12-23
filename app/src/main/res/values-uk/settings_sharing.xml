@@ -675,4 +675,5 @@
         <item quantity="many">%d налаштувань</item>
         <item quantity="other">%d налаштування</item>
     </plurals>
+    <string name="sharing_group_sync">Синхронізувати з вашими іншими пристроями</string>
 </resources>

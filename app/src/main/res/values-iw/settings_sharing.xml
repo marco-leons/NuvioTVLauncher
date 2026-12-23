@@ -674,4 +674,5 @@
         <item quantity="two">%d הגדרות</item>
         <item quantity="other">%d הגדרות</item>
     </plurals>
+    <string name="sharing_group_sync">סנכרון למכשירים האחרים שלך</string>
 </resources>

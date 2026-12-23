@@ -800,4 +800,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">請先在“開啟應用程式時顯示”中選擇其他頁面</string>
     <string name="iptv_side_menu_notice_order_reset">選單順序已恢復</string>
     <string name="iptv_side_menu_notice_shows_again">正在重新查詢你的節目</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google Drive 同步需要由構建此應用的人進行設定。"</string>
+    <string name="iptv_settings_not_available_in_this_build">"此版本不可用"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"登入 Nuvio 後即可使用"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"登入你的 Nuvio 賬戶（設定 → 賬戶），你的 Live TV 設定就會跟隨你到每臺登入的電視。無需其他設定。"</string>
+    <string name="iptv_settings_signed_in">"已登入"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"在這臺電視上停止同步（已儲存的副本仍保留）"</string>
+    <string name="iptv_settings_sync_behavior">"行為和選項"</string>
+    <string name="iptv_settings_sync_behavior_description">"列表和節目指南的重新整理頻率、錄製和回看選項、排序、搜尋來源和日曆選擇。不包括外觀，因此也會與手機共享。"</string>
+    <string name="iptv_settings_sync_calendar_description">"關注和隱藏的節目。"</string>
+    <string name="iptv_settings_sync_favorites">"收藏和分組"</string>
+    <string name="iptv_settings_sync_favorites_description">"收藏頻道、隱藏頻道和分組順序。"</string>
+    <string name="iptv_settings_sync_home_rows">"首頁列"</string>
+    <string name="iptv_settings_sync_home_rows_description">"你新增到首頁的直播電視、體育和隨選列。也會同步到你的手機。"</string>
+    <string name="iptv_settings_sync_logins">"播放清單和登入資訊"</string>
+    <string name="iptv_settings_sync_logins_description">"你的 IPTV 連結、使用者名稱和密碼。加密儲存。"</string>
+    <string name="iptv_settings_sync_look">"外觀和佈局"</string>
+    <string name="iptv_settings_sync_look_description">"主題、選單、卡片樣式和其他選項，在你的電視上保持一致。關閉則每臺電視各自獨立。"</string>
+    <string name="iptv_settings_sync_sports_description">"關注的球隊和聯賽，以及“選擇聯賽”。"</string>
+    <string name="iptv_settings_sync_vpn_description">"VPN 配置、所選配置檔案和自動保護範圍。"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"此設定跟隨的 Nuvio 登入"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"關閉設定同步"</string>
+    <string name="iptv_settings_what_to_sync">"同步內容"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"你的播放清單（包括登入資訊）、節目指南、收藏、體育和日曆選擇以及 Live TV 設定都會儲存，並在你登入的每臺裝置上保持一致。開啟後可以選擇包含哪些內容。"</string>
 </resources>

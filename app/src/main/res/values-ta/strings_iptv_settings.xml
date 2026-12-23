@@ -798,4 +798,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"முதலில் செயலி திறக்கும் பக்கத்தில் வேறு பக்கத்தைத் தேர்ந்தெடுக்கவும்\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"மெனு வரிசை மீண்டும் வைக்கப்பட்டது\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"உங்கள் நிகழ்ச்சிகளை மீண்டும் தேடுகிறது\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive ஒத்திசைவை இந்தச் செயலியை உருவாக்குபவர் அமைக்க வேண்டும்.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"இந்தப் பதிப்பில் கிடைக்கவில்லை\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"அதைப் பயன்படுத்த Nuvio-இல் உள்நுழையவும்\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"உங்கள் Nuvio கணக்கில் உள்நுழையவும் (அமைப்புகள் → கணக்கு) மற்றும் உங்கள் Live TV அமைப்பு நீங்கள் உள்நுழையும் ஒவ்வொரு TV-க்கும் உங்களைப் பின்தொடரும். வேறு எதையும் அமைக்க வேண்டாம்.\"</string>
+    <string name="iptv_settings_signed_in">\"உள்நுழைந்துள்ளது\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"இந்த TV-இல் ஒத்திசைவதை நிறுத்தவும் (சேமிக்கப்பட்ட நகல் சேமிக்கப்பட்டிருக்கும்)\"</string>
+    <string name="iptv_settings_sync_behavior">\"நடத்தை மற்றும் விருப்பங்கள்\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"இயக்கம் மற்றும் நகர்வு முன்னோட்டத் தேர்வுகள், வழிகாட்டி புதுப்பிப்பு, பதிவு, வரிசைப்படுத்துதல், தேடல் மற்றும் நாட்காட்டி. ஒவ்வொரு சாதனத்தையும் சார்ந்த தேர்வுகள் அதிலேயே இருக்கும். பொருந்தக்கூடிய விருப்பங்கள் உங்கள் தொலைபேசியுடன் பகிரப்படும்.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"பின்தொடரும் மற்றும் மறைக்கப்பட்ட நிகழ்ச்சிகள்.\"</string>
+    <string name="iptv_settings_sync_favorites">\"பிடித்தவை மற்றும் குழுக்கள்\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"பிடித்த சேனல்கள், மறைக்கப்பட்ட சேனல்கள் மற்றும் குழு வரிசை.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"முகப்பு வரிசைகள்\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"நீங்கள் முகப்பில் சேர்த்த Live TV, விளையாட்டு மற்றும் On Demand வரிசைகள். உங்கள் தொலைபேசியுடனும் பகிரப்படும்.\"</string>
+    <string name="iptv_settings_sync_logins">\"பிளேலிஸ்ட்டுகள் மற்றும் உள்நுழைவுகள்\"</string>
+    <string name="iptv_settings_sync_logins_description">\"உங்கள் IPTV இணைப்புகள், பயனர்பெயர்கள் மற்றும் கடவுச்சொற்கள். குறியாக்கம் செய்து சேமிக்கப்படும்.\"</string>
+    <string name="iptv_settings_sync_look">\"தோற்றம் மற்றும் தளவமைப்பு\"</string>
+    <string name="iptv_settings_sync_look_description">\"தீம்கள், மெனு, கார்டு பாணிகள் மற்றும் பிற விருப்பங்கள், உங்கள் TV-களில் ஒரே மாதிரியாக வைக்கப்படும். ஒவ்வொரு TV-யும் தனியாக இருக்க முடக்கவும்.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"பின்தொடரும் அணிகள் மற்றும் லீக்குகள், மற்றும் உங்கள் லீக் பட்டியல்.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"VPN உள்ளமைவுகள், தேர்ந்தெடுக்கப்பட்ட சுயவிவரம் மற்றும் தானியங்கு பாதுகாப்பு வரம்பு.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"இந்த அமைப்பு பின்பற்றும் Nuvio உள்நுழைவு\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"அமைப்பு ஒத்திசைவை முடக்கவும்\"</string>
+    <string name="iptv_settings_what_to_sync">\"எதை ஒத்திசைக்க வேண்டும்\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"உங்கள் பிளேலிஸ்ட்கள் (அவற்றின் உள்நுழைவுகள் உட்பட), வழிகாட்டிகள், பிடித்தவை, விளையாட்டு மற்றும் காலண்டர் தேர்வுகள் மற்றும் Live TV அமைப்புகள் சேமிக்கப்பட்டு, நீங்கள் உள்நுழையும் ஒவ்வொரு சாதனத்திலும் ஒரே மாதிரியாக வைக்கப்படும். அது இயக்கப்பட்டவுடன், என்ன சேர்க்கப்படும் என்பதை நீங்கள் தேர்ந்தெடுக்கிறீர்கள்.\"</string>
 </resources>

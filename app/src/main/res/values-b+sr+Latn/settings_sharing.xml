@@ -674,4 +674,5 @@
         <item quantity="few">%d podešavanja</item>
         <item quantity="other">%d podešavanja</item>
     </plurals>
+    <string name="sharing_group_sync">Sinhronizujte na svoje druge uređaje</string>
 </resources>

@@ -673,4 +673,5 @@
         <item quantity="one">%d அமைப்பு</item>
         <item quantity="other">%d அமைப்புகள்</item>
     </plurals>
+    <string name="sharing_group_sync">உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
 </resources>

@@ -803,4 +803,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">«Сначала выберите другую страницу в «Открывать приложение на»»</string>
     <string name="iptv_side_menu_notice_order_reset">«Порядок меню возвращён»</string>
     <string name="iptv_side_menu_notice_shows_again">«Ищу ваши шоу снова»</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Синхронизацию с Google Диском должен настроить тот, кто собирает это приложение."</string>
+    <string name="iptv_settings_not_available_in_this_build">"Недоступно в этой сборке"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Войдите в Nuvio, чтобы пользоваться этим"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Войдите в аккаунт Nuvio (Настройки → Аккаунт), и настройки прямого эфира будут на каждом телевизоре, где вы вошли. Больше ничего настраивать не нужно."</string>
+    <string name="iptv_settings_signed_in">"Вход выполнен"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Остановить синхронизацию на этом телевизоре (сохранённая копия останется)"</string>
+    <string name="iptv_settings_sync_behavior">"Поведение и параметры"</string>
+    <string name="iptv_settings_sync_behavior_description">"Частота обновления списков и телегидов, параметры записи и catch-up, сортировка, источники поиска и выбор в Календаре. Без внешнего вида, поэтому синхронизируется и с телефоном."</string>
+    <string name="iptv_settings_sync_calendar_description">"Отслеживаемые и скрытые сериалы."</string>
+    <string name="iptv_settings_sync_favorites">"Избранное и группы"</string>
+    <string name="iptv_settings_sync_favorites_description">"Избранные каналы, скрытые каналы и порядок групп."</string>
+    <string name="iptv_settings_sync_home_rows">"Ряды на главной"</string>
+    <string name="iptv_settings_sync_home_rows_description">"Ряды ТВ в эфире, Спорта и По запросу, добавленные на главную. Также доступны на телефоне."</string>
+    <string name="iptv_settings_sync_logins">"Плейлисты и логины"</string>
+    <string name="iptv_settings_sync_logins_description">"Ваши IPTV-ссылки, имена пользователей и пароли. Хранятся в зашифрованном виде."</string>
+    <string name="iptv_settings_sync_look">"Внешний вид и раскладка"</string>
+    <string name="iptv_settings_sync_look_description">"Темы, меню, стили карточек и другие параметры, одинаковые на ваших телевизорах. Выключите, чтобы у каждого телевизора были свои."</string>
+    <string name="iptv_settings_sync_sports_description">"Отслеживаемые команды и лиги, а также «Выбрать лиги»."</string>
+    <string name="iptv_settings_sync_vpn_description">"Конфигурации VPN, выбранный профиль и область автоматической защиты."</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"Вход Nuvio, к которому привязаны эти настройки"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"Выключить синхронизацию настроек"</string>
+    <string name="iptv_settings_what_to_sync">"Что синхронизировать"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Ваши плейлисты (вместе с логинами), телегиды, избранное, выбор в Спорте и Календаре и настройки прямого эфира сохраняются и одинаковы на всех устройствах, где вы вошли. После включения вы выбираете, что синхронизировать."</string>
 </resources>

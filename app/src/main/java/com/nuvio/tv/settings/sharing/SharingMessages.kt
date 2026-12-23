@@ -28,7 +28,7 @@ internal object SharingMessages {
     const val COPIED = "Settings copied. Other settings and watch history were kept."
     fun of(message: String): Int = known[message] ?: R.string.sharing_err_not_saved
 
-    /** The Setup Sync part an entry for this setting belongs to. */
+    /** The Setup Sync switch a setting follows until it gets its own choice. */
     fun partOf(field: SharingField): SyncPart? = SharingTransfer.legacyWire(field)?.let { SyncParts.partOf(it) }
 }
 

@@ -673,4 +673,5 @@
         <item quantity="one">%dটি সেটিংস</item>
         <item quantity="other">%dটি সেটিংস</item>
     </plurals>
+    <string name="sharing_group_sync">আপনার অন্য ডিভাইসে সিঙ্ক করুন</string>
 </resources>

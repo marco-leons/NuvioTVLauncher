@@ -673,4 +673,5 @@
         <item quantity="one">%d indstilling</item>
         <item quantity="other">%d indstillinger</item>
     </plurals>
+    <string name="sharing_group_sync">Synkroniser til dine andre enheder</string>
 </resources>

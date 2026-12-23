@@ -805,4 +805,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"اختر صفحة أخرى في «فتح التطبيق على» أولًا\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"تمت إعادة ترتيب القائمة\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"جارٍ البحث عن عروضك مجددًا\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"يجب أن يُعدّ مزامنة Google Drive من يبني هذا التطبيق."</string>
+    <string name="iptv_settings_not_available_in_this_build">"غير متاح في هذا الإصدار"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"سجّل الدخول إلى Nuvio لاستخدامها"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"سجّل الدخول إلى حساب Nuvio (الإعدادات ← الحساب) وسيتبعك إعداد Live TV إلى كل تلفاز تسجّل الدخول عليه. لا شيء آخر لإعداده."</string>
+    <string name="iptv_settings_signed_in">"تم تسجيل الدخول"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"إيقاف المزامنة على هذا التلفاز (تبقى النسخة المحفوظة)"</string>
+    <string name="iptv_settings_sync_behavior">"السلوك والخيارات"</string>
+    <string name="iptv_settings_sync_behavior_description">"كم مرة تتحدث القوائم والأدلة، وخيارات التسجيل وإعادة المشاهدة، والفرز، ومصادر البحث، واختيارات التقويم. ليس المظهر، لذا يُشارك مع هاتفك أيضًا."</string>
+    <string name="iptv_settings_sync_calendar_description">"البرامج المتابَعة والمخفية."</string>
+    <string name="iptv_settings_sync_favorites">"المفضلة والمجموعات"</string>
+    <string name="iptv_settings_sync_favorites_description">"القنوات المفضلة والمخفية وترتيب المجموعات."</string>
+    <string name="iptv_settings_sync_home_rows">"صفوف الرئيسية"</string>
+    <string name="iptv_settings_sync_home_rows_description">"صفوف البث المباشر والرياضة وحسب الطلب التي أضفتها إلى الرئيسية. تُشارك مع هاتفك أيضًا."</string>
+    <string name="iptv_settings_sync_logins">"قوائم التشغيل وبيانات الدخول"</string>
+    <string name="iptv_settings_sync_logins_description">"روابط IPTV وأسماء المستخدمين وكلمات المرور. مخزنة مشفّرة."</string>
+    <string name="iptv_settings_sync_look">"المظهر والتخطيط"</string>
+    <string name="iptv_settings_sync_look_description">"السمات والقائمة وأنماط البطاقات وخيارات أخرى، متطابقة على أجهزة التلفاز. أوقفها ليحتفظ كل تلفاز بمظهره."</string>
+    <string name="iptv_settings_sync_sports_description">"الفرق والدوريات المتابَعة، واختيار الدوريات."</string>
+    <string name="iptv_settings_sync_vpn_description">"إعدادات VPN والملف المختار ونطاق الحماية التلقائية."</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"تسجيل دخول Nuvio الذي يتبعه هذا الإعداد"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"إيقاف مزامنة الإعداد"</string>
+    <string name="iptv_settings_what_to_sync">"ما يُزامَن"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"تُحفظ قوائم التشغيل (مع بيانات الدخول) والأدلة والمفضلة واختيارات الرياضة والتقويم وإعدادات Live TV وتبقى متطابقة على كل جهاز تسجّل الدخول عليه. بعد تفعيلها، تختار ما يُضمَّن."</string>
 </resources>

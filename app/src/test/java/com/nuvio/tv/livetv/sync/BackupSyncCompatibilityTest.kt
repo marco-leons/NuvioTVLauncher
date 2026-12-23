@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
 import com.nuvio.tv.settings.sharing.SharingPolicy
-import com.nuvio.tv.settings.sharing.SyncGroup
 import android.content.Context
 import android.content.ContextWrapper
 import com.nuvio.tv.core.profile.ProfileManager
@@ -103,7 +102,7 @@ class BackupSyncCompatibilityTest {
         assertEquals(SyncPart.BEHAVIOR, SyncParts.partOf(PlaybackSettingsBackup.ENABLED))
         SharingPolicy.install(null) { true }
         try {
-            parts.set(SyncGroup.LOGINS, false)
+            parts.set(SyncPart.LOGINS, false)
             val saved = JSONObject().put(key, entry("saved"))
             assertFalse(parts.strip(saved).has(key))
             assertEquals("saved", parts.keep(JSONObject(), saved).getJSONObject(key).getString("v"))

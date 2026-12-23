@@ -677,4 +677,5 @@
         <item quantity="many">%d إعدادًا</item>
         <item quantity="other">%d إعداد</item>
     </plurals>
+    <string name="sharing_group_sync">المزامنة مع أجهزتك الأخرى</string>
 </resources>

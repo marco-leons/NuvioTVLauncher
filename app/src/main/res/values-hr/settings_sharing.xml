@@ -674,4 +674,5 @@
         <item quantity="few">%d postavke</item>
         <item quantity="other">%d postavki</item>
     </plurals>
+    <string name="sharing_group_sync">Sinkroniziraj na tvoje druge uređaje</string>
 </resources>

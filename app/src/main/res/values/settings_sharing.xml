@@ -9,39 +9,6 @@
     <!-- Sync -->
     <string name="settings_sync_title">Sync</string>
     <string name="sync_page_subtitle">Choose what stays the same on all your devices.</string>
-    <string name="sync_this_tv">Sync This TV</string>
-    <string name="sync_this_tv_off">Off. Your playlists, Live TV and launcher setup stay on this TV.</string>
-    <string name="sync_sign_in_note">Sign in under Account &amp; Profiles to keep your setup the same on every device.</string>
-    <string name="sync_topics_label">What to Sync</string>
-    <string name="sync_topics_note">Anything you turn off keeps its own setup on this TV.</string>
-    <string name="sync_topics_account_note">These sync with your Nuvio account. Turn one off to keep this TV\'s own setup.</string>
-    <string name="sync_topic_look">Look</string>
-    <string name="sync_topic_look_description">Theme, colors, font, language, posters and stream badges.</string>
-    <string name="sync_topic_home">Home &amp; Menu</string>
-    <string name="sync_topic_home_description">Home layout and rows, Continue Watching, the side menu and trailers.</string>
-    <string name="sync_topic_playback">Playback</string>
-    <string name="sync_topic_playback_description">Player, audio, subtitles, skipping and autoplay.</string>
-    <string name="sync_topic_live_tv">Live TV &amp; On Demand</string>
-    <string name="sync_topic_live_tv_description">Favorites, groups, channel names, the guide and recordings.</string>
-    <string name="sync_topic_sports">Sports &amp; Calendar</string>
-    <string name="sync_topic_sports_description">Teams, leagues, score options and followed shows.</string>
-    <string name="sync_topic_services">Integrations</string>
-    <string name="sync_topic_services_description">TMDB, MDBList, debrid and Usenet options.</string>
-    <string name="sync_topic_launcher">Launcher, nuTube &amp; Music</string>
-    <string name="sync_topic_launcher_description">App tiles and their order, clock, Home cards, and nuTube and Music settings. Sign-ins stay on each TV.</string>
-    <string name="sync_topic_logins">Playlists &amp; Logins</string>
-    <string name="sync_topic_logins_description">Your IPTV links, usernames and passwords. Stored encrypted.</string>
-    <string name="sync_topic_vpn">VPN &amp; Network</string>
-    <string name="sync_topic_vpn_description">VPN profiles and what they protect.</string>
-    <string name="sync_topic_app">App &amp; Privacy</string>
-    <string name="sync_topic_app_description">Parental controls, updates and crash reports.</string>
-    <plurals name="sync_topic_exceptions">
-        <item quantity="one">%d setting is chosen separately.</item>
-        <item quantity="other">%d settings are chosen separately.</item>
-    </plurals>
-    <string name="sync_single_settings">Single Settings</string>
-    <string name="sync_single_settings_summary">Sync or keep back one setting, or use it for all profiles.</string>
-    <string name="sync_single_settings_subtitle">A setting follows its topic until you choose something else here.</string>
     <string name="sharing_subtitle">Choose which profiles use each setting and which settings go to your other devices.</string>
     <string name="sharing_copy_subtitle">Copy chosen settings to other profiles once. You check them before anything changes.</string>
     <string name="sharing_back">Back</string>
@@ -729,4 +696,8 @@
         <item quantity="one">%d setting</item>
         <item quantity="other">%d settings</item>
     </plurals>
+    <string name="sharing_group_sync">Sync to Your Other Devices</string>
+    <string name="sharing_more">More</string>
+    <string name="sharing_section_choices">Choices for Each Setting</string>
+    <string name="sharing_section_choices_summary">Which settings profiles share, and which ones sync</string>
 </resources>

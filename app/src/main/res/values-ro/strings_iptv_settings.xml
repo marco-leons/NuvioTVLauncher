@@ -797,4 +797,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">„Alege mai întâi altă pagină la Deschide aplicația pe”</string>
     <string name="iptv_side_menu_notice_order_reset">„Ordinea meniului a fost pusă înapoi”</string>
     <string name="iptv_side_menu_notice_shows_again">„Îți caut din nou emisiunile”</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Sincronizarea cu Google Drive trebuie configurată de cel care construiește această aplicație.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"Indisponibil în această versiune\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Conectează-te la Nuvio ca să îl folosești\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Conectează-te la contul tău Nuvio (Setări → Cont) și configurarea Live TV te urmează pe fiecare televizor pe care te conectezi. Nu mai trebuie configurat nimic.\"</string>
+    <string name="iptv_settings_signed_in">\"Conectat\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"Oprește sincronizarea pe acest televizor (copia salvată rămâne salvată)\"</string>
+    <string name="iptv_settings_sync_behavior">\"Comportament și opțiuni\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"Alegerile de redare și previzualizare la derulare, reîmprospătarea ghidului, înregistrare, sortare, căutare și Calendar. Alegerile care depind de fiecare dispozitiv rămân pe el. Opțiunile compatibile sunt partajate cu telefonul tău.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"Emisiuni urmărite și ascunse.\"</string>
+    <string name="iptv_settings_sync_favorites">\"Favorite și grupuri\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"Canale favorite, canale ascunse și ordinea grupurilor.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"Rânduri Acasă\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Rândurile Live TV, Sports și On Demand pe care le-ai adăugat pe Acasă. Partajate și cu telefonul tău.\"</string>
+    <string name="iptv_settings_sync_logins">\"Playlisturi și autentificări\"</string>
+    <string name="iptv_settings_sync_logins_description">\"Linkurile tale IPTV, numele de utilizator și parolele. Stocate criptat.\"</string>
+    <string name="iptv_settings_sync_look">\"Aspect și aranjament\"</string>
+    <string name="iptv_settings_sync_look_description">\"Teme, meniu, stiluri de carduri și alte opțiuni, menținute la fel pe televizoarele tale. Dezactivează ca fiecare televizor să rămână cu ale sale.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"Echipe și ligi urmărite și lista ta de ligi.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"Configurații VPN, profilul selectat și domeniul protecției automate.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Autentificarea Nuvio pe care o urmează această configurare\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Dezactivează sincronizarea configurării\"</string>
+    <string name="iptv_settings_what_to_sync">\"Ce se sincronizează\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Playlisturile tale (inclusiv autentificările lor), ghidurile, favoritele, alegerile Sports și Calendar și setările Live TV sunt salvate și menținute la fel pe fiecare dispozitiv pe care te conectezi. După ce îl activezi, alegi ce este inclus.\"</string>
 </resources>

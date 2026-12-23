@@ -675,4 +675,5 @@
         <item quantity="many">%d ustawień</item>
         <item quantity="other">%d ustawienia</item>
     </plurals>
+    <string name="sharing_group_sync">Synchronizuj z innymi urządzeniami</string>
 </resources>

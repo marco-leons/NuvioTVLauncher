@@ -800,4 +800,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"まず「アプリを開くページ」で別のページを選んでください\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"メニューの順序を戻しました\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"番組をもう一度調べています\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Google ドライブ同期は、このアプリをビルドする人が設定する必要があります。"</string>
+    <string name="iptv_settings_not_available_in_this_build">"このビルドでは利用できません"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Nuvio にログインすると使えます"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Nuvio アカウントにログインすると（設定 → アカウント）、ログインしたすべてのテレビで Live TV の設定が引き継がれます。他に設定は不要です。"</string>
+    <string name="iptv_settings_signed_in">"ログイン済み"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"このテレビで同期を停止します（保存したコピーは残ります）"</string>
+    <string name="iptv_settings_sync_behavior">"動作とオプション"</string>
+    <string name="iptv_settings_sync_behavior_description">"リストと番組表の更新頻度、録画とキャッチアップのオプション、並び順、検索ソース、カレンダーの選択。見た目は含まないため、スマホとも共有されます。"</string>
+    <string name="iptv_settings_sync_calendar_description">"フォロー中と非表示の番組。"</string>
+    <string name="iptv_settings_sync_favorites">"お気に入りとグループ"</string>
+    <string name="iptv_settings_sync_favorites_description">"お気に入りのチャンネル、非表示のチャンネル、グループの順序。"</string>
+    <string name="iptv_settings_sync_home_rows">"ホームの行"</string>
+    <string name="iptv_settings_sync_home_rows_description">"ホームに追加したライブTV、スポーツ、オンデマンドの行。スマホとも共有されます。"</string>
+    <string name="iptv_settings_sync_logins">"プレイリストとログイン情報"</string>
+    <string name="iptv_settings_sync_logins_description">"IPTV のリンク、ユーザー名、パスワード。暗号化して保存されます。"</string>
+    <string name="iptv_settings_sync_look">"見た目とレイアウト"</string>
+    <string name="iptv_settings_sync_look_description">"テーマ、メニュー、カードのスタイルなどのオプションを、テレビ間で同じに保ちます。オフにするとテレビごとに個別になります。"</string>
+    <string name="iptv_settings_sync_sports_description">"フォロー中のチームとリーグ、「リーグを選ぶ」。"</string>
+    <string name="iptv_settings_sync_vpn_description">"VPN の構成、選択中のプロファイル、自動保護の範囲。"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"この設定が従う Nuvio のログイン"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"設定の同期をオフにする"</string>
+    <string name="iptv_settings_what_to_sync">"同期する内容"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"プレイリスト（ログイン情報を含む）、番組表、お気に入り、スポーツとカレンダーの選択、Live TV の設定が保存され、ログインしたすべての端末で同じに保たれます。オンにした後、含める内容を選べます。"</string>
 </resources>
