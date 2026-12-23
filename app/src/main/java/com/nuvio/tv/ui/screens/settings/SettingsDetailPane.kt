@@ -36,6 +36,8 @@ internal val LocalOpenSettingsCategory = staticCompositionLocalOf<(SettingsCateg
 internal fun SettingsDetailPane(
     selectedCategory: SettingsCategory,
     searchPane: @Composable () -> Unit,
+    /** Where the page's title goes when its group's tabs are above it; null when it draws its own. */
+    pageHeader: SettingsPageHeader?,
     searchJump: SettingsSearchJump?,
     isEssentialMode: Boolean,
     allowDetailAutofocus: Boolean,
@@ -53,7 +55,7 @@ internal fun SettingsDetailPane(
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalOpenSettingsCategory provides onOpenCategory) {
+    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalOpenSettingsCategory provides onOpenCategory, LocalSettingsPageHeader provides pageHeader) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
         SettingsCategory.VPN -> VpnSettingsContent(

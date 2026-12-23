@@ -749,7 +749,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">"Any group from any playlist, your own too"</string>
     <string name="iptv_gear_info_bar_stays_for">"Info bar stays for"</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"After changing channel or pressing OK"</string>
-    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order, and the page it opens on. Off means off everywhere."</string>
     <string name="iptv_side_menu_when_the_app_starts">"When the App Starts"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts."</string>
     <string name="iptv_side_menu_pages">"Pages"</string>
@@ -763,7 +763,7 @@
     <string name="iptv_side_menu_put_back_the_usual_order">"Put Back the Usual Order"</string>
     <string name="iptv_side_menu_home_discover_search_library_calendar_live_tv_sports">"Home, Discover, Search, Library, Calendar, Live TV, Sports, On Demand, Recordings"</string>
     <string name="iptv_side_menu_discover">"Discover"</string>
-    <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"When your shows' new episodes and your movies come out (shows whose bell you rang, your Library, and what you're watching)"</string>
+    <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"When new episodes and movies you follow, saved or are watching come out"</string>
     <string name="iptv_side_menu_on_home">"On Home"</string>
     <string name="iptv_side_menu_the_calendar">"The Calendar"</string>
     <string name="iptv_side_menu_opens_in">"Opens In"</string>

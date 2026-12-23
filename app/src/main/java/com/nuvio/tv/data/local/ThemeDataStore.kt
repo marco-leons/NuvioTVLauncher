@@ -34,6 +34,7 @@ class ThemeDataStore @Inject constructor(
     private val amoledModeKey = booleanPreferencesKey("amoled_mode")
     private val amoledSurfacesModeKey = booleanPreferencesKey("amoled_surfaces_mode")
     private val settingsUiStyleKey = stringPreferencesKey("settings_ui_style")
+    private val settingsTabsKey = booleanPreferencesKey("settings_tabs")
 
     val themeSelection: Flow<ThemeSelection> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
@@ -75,6 +76,17 @@ class ThemeDataStore @Inject constructor(
             } catch (e: IllegalArgumentException) {
                 SettingsUiStyle.CLASSIC
             }
+        }
+    }
+
+    /** Settings lists its groups, with each page a tab. Off: it lists every page. */
+    val settingsTabs: Flow<Boolean> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { prefs -> prefs[settingsTabsKey] ?: true }
+    }
+
+    suspend fun setSettingsTabs(enabled: Boolean) {
+        store().edit { prefs ->
+            prefs[settingsTabsKey] = enabled
         }
     }
 

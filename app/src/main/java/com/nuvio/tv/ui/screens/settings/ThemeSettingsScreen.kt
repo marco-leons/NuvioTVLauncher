@@ -289,6 +289,13 @@ fun ThemeSettingsContent(
                         )
                     }
                 }
+                val settingsTabs by viewModel.settingsTabs.collectAsStateWithLifecycle(initialValue = true)
+                SettingsToggleRow(
+                    title = stringResource(R.string.appearance_settings_tabs),
+                    subtitle = stringResource(R.string.appearance_settings_tabs_subtitle),
+                    checked = settingsTabs,
+                    onToggle = { viewModel.setSettingsTabs(!settingsTabs) }
+                )
             }
         }
         SettingsVerticalScrollIndicators(state = themeScrollState)
