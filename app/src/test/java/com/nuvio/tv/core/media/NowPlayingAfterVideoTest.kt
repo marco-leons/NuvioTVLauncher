@@ -11,6 +11,7 @@ import android.media.session.PlaybackState
 import android.os.Binder
 import android.os.IBinder
 import android.os.Looper
+import android.os.SystemClock
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
 import java.time.Duration
 import org.junit.After
@@ -26,7 +27,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.util.ReflectionHelpers
 import org.robolectric.util.ReflectionHelpers.ClassParameter
 
-/** Home's card and the resume setting, with another app's audio before a video. */
+/** Home's card, its pin and the resume setting, with another app's audio before a video. */
 @Suppress("UNCHECKED_CAST")
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = Application::class)
@@ -69,6 +70,7 @@ class NowPlayingAfterVideoTest {
 
     @Before
     fun start() {
+        NowPlayingPin.clock = SystemClock::elapsedRealtime
         NowPlaying.start(app, ComponentName(app, "listener"))
         idle()
         NowPlaying.onAppVisible(true)
@@ -77,7 +79,10 @@ class NowPlayingAfterVideoTest {
 
     @After
     fun stop() {
-        LauncherNowPlayingSettings.setResumeAfterVideo(app, false)
+        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
+        LauncherNowPlayingSettings.setPinHours(app, 4)
+        NowPlayingPin.set(app, null)
+        NowPlayingPin.clock = System::currentTimeMillis
         NowPlaying.stop()
         idle(Duration.ofHours(2))
     }
@@ -96,6 +101,12 @@ class NowPlayingAfterVideoTest {
         idle()
     }
 
+    private fun playPinned() {
+        active(spotify)
+        NowPlaying.togglePin(NowPlaying.card.value!!)
+        idle()
+    }
+
     private fun filmInNuvio() {
         page(watching = true)
         spotify.state = PlaybackState.STATE_PAUSED
@@ -107,20 +118,19 @@ class NowPlayingAfterVideoTest {
 
     @Test
     fun `off - the song is back on Home, paused, and stays there`() {
-        active(spotify)
+        LauncherNowPlayingSettings.setResumeAfterVideo(app, false)
+        playPinned()
         filmInNuvio()
-        idle(Duration.ofMinutes(30))
+        idle(Duration.ofMinutes(90))
         assertEquals("Song" to false, NowPlaying.card.value?.let { it.title to it.isPlaying })
         assertEquals(0, spotify.remote.plays)
         NowPlaying.playPause()
         assertEquals(1, spotify.remote.plays)
-        idle(Duration.ofMinutes(31))
     }
 
     @Test
     fun `on - the song plays again after a film in Nuvio`() {
-        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
-        active(spotify)
+        playPinned()
         filmInNuvio()
         assertEquals(0, spotify.remote.plays)
         idle(Duration.ofSeconds(2))
@@ -129,8 +139,7 @@ class NowPlayingAfterVideoTest {
 
     @Test
     fun `on - after a video in another app, whose paused video does not take the card`() {
-        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
-        active(spotify)
+        playPinned()
         NowPlaying.onAppVisible(false)
         spotify.state = PlaybackState.STATE_PAUSED
         active(youtube, spotify)
@@ -146,8 +155,7 @@ class NowPlayingAfterVideoTest {
 
     @Test
     fun `on - standby during the film leaves the song paused on Home`() {
-        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
-        active(spotify)
+        playPinned()
         page(watching = true)
         spotify.state = PlaybackState.STATE_PAUSED
         active(spotify)
@@ -160,8 +168,7 @@ class NowPlayingAfterVideoTest {
 
     @Test
     fun `on - the sleep timer during the film leaves the song paused on Home`() {
-        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
-        active(spotify)
+        playPinned()
         page(watching = true)
         spotify.state = PlaybackState.STATE_PAUSED
         active(spotify)
@@ -174,8 +181,35 @@ class NowPlayingAfterVideoTest {
     }
 
     @Test
-    fun `an app closed during the film keeps its song on Home`() {
+    fun `not pinned - it neither plays nor comes back`() {
         active(spotify)
+        filmInNuvio()
+        idle(Duration.ofSeconds(10))
+        assertEquals(0, spotify.remote.plays)
+        assertNull(NowPlaying.card.value)
+    }
+
+    @Test
+    fun `a pin that ran out during the film`() {
+        LauncherNowPlayingSettings.setPinHours(app, 1)
+        playPinned()
+        filmInNuvio()
+        idle(Duration.ofSeconds(10))
+        assertEquals(0, spotify.remote.plays)
+        assertNull(NowPlayingPin.key.value)
+    }
+
+    @Test
+    fun `closing the card takes the pin off`() {
+        playPinned()
+        assertEquals(NowPlaying.card.value?.key, NowPlayingPin.key.value)
+        NowPlaying.stopPlaying(app)
+        assertNull(NowPlayingPin.key.value)
+    }
+
+    @Test
+    fun `an app closed during the film keeps its song on Home`() {
+        playPinned()
         page(watching = true)
         active(Session("idle", "").also { it.state = PlaybackState.STATE_NONE })
         page(watching = false)
