@@ -47,18 +47,20 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
+import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.ui.components.InstalledAppActionsDialog
 import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
+import com.nuvio.tv.ui.screens.party.PartyDrawerContent
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-private enum class DrawerMode { MENU, APPS, EDIT }
+private enum class DrawerMode { MENU, APPS, EDIT, PARTY }
 
 /**
  * The gear at the top right of Home: a side panel with Apps (the installed apps, opened right in the
- * panel), the launcher's settings and Android's own settings, and Edit Panel to choose its tiles. Home closes it.
+ * panel), Watch Party, the launcher's settings and Android's own settings, and Edit Panel to choose its tiles. Home closes it.
  */
 @Composable
 fun HomeSettingsDrawer(
@@ -66,7 +68,8 @@ fun HomeSettingsDrawer(
     onOpenNuvioSettings: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenLibrary: () -> Unit = {},
-    onOpenWatchParty: () -> Unit = {},
+    /** Watch with the party, from Watch Party in the panel. */
+    onOpenWatchParty: (ActiveParty) -> Unit = {},
     /** Open straight on the apps list (a remote button mapped to "Open Apps"). */
     startInApps: Boolean = false,
     appsViewModel: InstalledAppsViewModel = hiltViewModel()
@@ -83,7 +86,7 @@ fun HomeSettingsDrawer(
     val handleBack = {
         when (mode) {
             DrawerMode.MENU -> onDismiss()
-            DrawerMode.APPS -> mode = DrawerMode.MENU
+            DrawerMode.APPS, DrawerMode.PARTY -> mode = DrawerMode.MENU
             DrawerMode.EDIT -> if (!editor.back()) mode = DrawerMode.MENU
         }
     }
@@ -139,10 +142,11 @@ fun HomeSettingsDrawer(
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
-                        onOpenWatchParty = onOpenWatchParty,
+                        onOpenWatchParty = { mode = DrawerMode.PARTY },
                         onDismiss = onDismiss
                     )
                     DrawerMode.EDIT -> GearPanelEditor(editor)
+                    DrawerMode.PARTY -> PartyDrawerContent(onWatch = { onDismiss(); onOpenWatchParty(it) })
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             stringResource(R.string.apps_title),

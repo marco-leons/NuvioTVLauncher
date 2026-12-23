@@ -234,7 +234,7 @@ internal fun HomeQuickSettingsPanel(
         }
         GearShortcut.LIBRARY -> { onDismiss(); onOpenLibrary() }
         GearShortcut.SLEEP_TIMER -> sleepTimerOpen = true
-        GearShortcut.WATCH_PARTY -> { onDismiss(); onOpenWatchParty() }
+        GearShortcut.WATCH_PARTY -> onOpenWatchParty()
         // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
         GearShortcut.SCREENSAVER -> {
             val saver = ambient
