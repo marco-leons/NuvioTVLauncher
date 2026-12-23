@@ -7,6 +7,8 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffXfermode
 import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
@@ -29,7 +31,7 @@ internal object RadioNotesBackdrop {
     /** A note on a staff: how far along (0 to 1), which line it sits on (0 is the middle), its size and shape. */
     private class Note(val at: Float, val line: Float, val size: Float, val beamed: Boolean = false)
 
-    /** Mostly on the right: Home writes over the left. */
+    /** Mostly on the right: Home and Now Playing write over the left. */
     private val notes = listOf(
         Note(0.40f, 0f, 11f),
         Note(0.505f, 1f, 15f),
@@ -42,22 +44,7 @@ internal object RadioNotesBackdrop {
     /** Small, faint ones on the staff behind. */
     private val farNotes = listOf(Note(0.56f, 0f, 8f), Note(0.69f, 1f, 10f, beamed = true), Note(0.85f, -1f, 10f))
 
-    /** Now Playing's: under the text and controls (from 0.47 on) and the cover, larger where only the cover is above. */
-    private val playerNotes = listOf(
-        Note(0.05f, 0f, 11f),
-        Note(0.13f, 1f, 13f, beamed = true),
-        Note(0.25f, 0f, 14f),
-        Note(0.36f, 1f, 13f, beamed = true),
-        Note(0.52f, 1f, 9f),
-        Note(0.67f, 1.5f, 9f, beamed = true),
-        Note(0.82f, 1f, 9f),
-        Note(0.93f, 1.5f, 9f, beamed = true)
-    )
-
-    /** Now Playing's: above the cover. */
-    private val playerFarNotes = listOf(Note(0.06f, 0f, 8f), Note(0.16f, 1f, 8f, beamed = true), Note(0.28f, 0f, 8f))
-
-    /** The picture in [colour]: Home's, or Now Playing's ([player]), which keeps clear of the text there. */
+    /** The picture in [colour]. For the [player] the staffs and notes are softer behind its text, which starts at 0.47 along. */
     fun draw(colour: Int, player: Boolean = false): Bitmap {
         val bitmap = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
@@ -68,23 +55,20 @@ internal object RadioNotesBackdrop {
         canvas.drawRect(0f, 0f, W, H, glow)
 
         val light = blend(colour, Color.WHITE, 0.55f)
-        if (player) drawPlayerStaffs(canvas, light) else drawHomeStaffs(canvas, light)
+        val layer = canvas.saveLayer(null, null)
+        // A second, fainter staff crossing behind the first gives it depth.
+        for (line in -2..2) canvas.drawPath(linePath { t -> echoY(t, line.toFloat()) }, linePaint(light, 0.16f, 1.5f))
+        for (line in -2..2) canvas.drawPath(linePath { t -> staffY(t, line.toFloat()) }, linePaint(light, 0.58f, 2.2f))
+        farNotes.forEach { drawNote(canvas, it, light, 0.36f, ::echoY) }
+        notes.forEach { drawNote(canvas, it, light, 0.45f + 0.45f * ((it.at - 0.4f) / 0.25f).coerceIn(0f, 1f), ::staffY) }
+        if (player) canvas.drawRect(0f, 0f, W, H, softerBehindText)
+        canvas.restoreToCount(layer)
         return bitmap
     }
 
-    private fun drawHomeStaffs(canvas: Canvas, light: Int) {
-        // A second, fainter staff crossing behind the first gives it depth.
-        drawStaff(canvas, 1.5f, fadeFromLeft(light, 0.16f), ::echoY)
-        drawStaff(canvas, 2.2f, fadeFromLeft(light, 0.58f), ::staffY)
-        farNotes.forEach { drawNote(canvas, it, light, 0.36f, ::echoY) }
-        notes.forEach { drawNote(canvas, it, light, 0.45f + 0.45f * ((it.at - 0.4f) / 0.25f).coerceIn(0f, 1f), ::staffY) }
-    }
-
-    private fun drawPlayerStaffs(canvas: Canvas, light: Int) {
-        drawStaff(canvas, 1.5f, fadeBeforeText(light, 0.3f), ::playerFarY)
-        drawStaff(canvas, 2f, fadeFromLeft(light, 0.5f, start = 0.5f), ::playerY)
-        playerFarNotes.forEach { drawNote(canvas, it, light, 0.4f, ::playerFarY) }
-        playerNotes.forEach { drawNote(canvas, it, light, 0.8f, ::playerY) }
+    private val softerBehindText = Paint().apply {
+        shader = LinearGradient(W * 0.41f, 0f, W * 0.48f, 0f, Color.BLACK, alpha(Color.BLACK, 0.35f), Shader.TileMode.CLAMP)
+        xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
     }
 
     private fun wave(t: Float, turns: Float, phase: Float) = sin(2 * PI.toFloat() * (t * turns + phase))
@@ -102,12 +86,6 @@ internal object RadioNotesBackdrop {
         return H * (middle + line * spread)
     }
 
-    private fun playerY(t: Float, line: Float): Float =
-        H * (0.922f + 0.016f * wave(t, 1.4f, 0.1f) + line * (0.012f + 0.004f * wave(t, 1.7f, 0.4f)))
-
-    private fun playerFarY(t: Float, line: Float): Float =
-        H * (0.165f + 0.02f * wave(t, 2.2f, 0.6f) + line * (0.012f + 0.005f * wave(t, 2f, 0f)))
-
     private fun xAt(t: Float) = W * (-0.03f + 1.06f * t)
 
     private fun linePath(y: (Float) -> Float) = Path().apply {
@@ -115,28 +93,16 @@ internal object RadioNotesBackdrop {
         for (i in 1..STEPS) (i / STEPS.toFloat()).let { lineTo(xAt(it), y(it)) }
     }
 
-    private fun drawStaff(canvas: Canvas, width: Float, fade: Shader, y: (Float, Float) -> Float) {
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            style = Paint.Style.STROKE
-            strokeWidth = width
-            shader = fade
-        }
-        for (line in -2..2) canvas.drawPath(linePath { t -> y(t, line.toFloat()) }, paint)
+    /** Fades in from the left, where Home writes the station's name. */
+    private fun linePaint(colour: Int, strength: Float, width: Float) = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+        style = Paint.Style.STROKE
+        strokeWidth = width
+        shader = LinearGradient(
+            0f, 0f, W, 0f,
+            intArrayOf(alpha(colour, 0f), alpha(colour, strength * 0.35f), alpha(colour, strength), alpha(colour, strength * 0.6f)),
+            floatArrayOf(0f, 0.3f, 0.68f, 1f), Shader.TileMode.CLAMP
+        )
     }
-
-    /** Fades in from the left, where Home writes the station's name; [start] is how much of it shows at the edge. */
-    private fun fadeFromLeft(colour: Int, strength: Float, start: Float = 0f) = LinearGradient(
-        0f, 0f, W, 0f,
-        intArrayOf(alpha(colour, strength * start), alpha(colour, strength * maxOf(start, 0.35f)), alpha(colour, strength), alpha(colour, strength * 0.6f)),
-        floatArrayOf(0f, 0.3f, 0.68f, 1f), Shader.TileMode.CLAMP
-    )
-
-    /** Gone before Now Playing's text begins (at 0.47). */
-    private fun fadeBeforeText(colour: Int, strength: Float) = LinearGradient(
-        0f, 0f, W * 0.45f, 0f,
-        intArrayOf(alpha(colour, strength), alpha(colour, strength), alpha(colour, 0f)),
-        floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP
-    )
 
     /** Draws [note] standing on the staff [y], leaning with the curve, over a soft halo of itself. */
     private fun drawNote(canvas: Canvas, note: Note, colour: Int, strength: Float, y: (Float, Float) -> Float) {

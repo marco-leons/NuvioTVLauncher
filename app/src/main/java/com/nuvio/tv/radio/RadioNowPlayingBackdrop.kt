@@ -16,8 +16,8 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.music.MusicPalette
 
 /**
- * Now Playing's background for the station [song]: the glow it has on Home, darker lower down, with the
- * notes around the text instead of behind it ([RadioGlow]).
+ * Now Playing's background for the station [song]: the same glow and notes as on Home, darker at the
+ * bottom, the notes softer behind the text ([RadioGlow]).
  */
 @Composable
 internal fun RadioNowPlayingBackdrop(song: Song) {
@@ -36,7 +36,7 @@ internal fun RadioNowPlayingBackdrop(song: Song) {
                     listOf(
                         MusicPalette.background.copy(alpha = 0.15f),
                         MusicPalette.background.copy(alpha = 0.45f),
-                        MusicPalette.background.copy(alpha = 0.6f)
+                        MusicPalette.background.copy(alpha = 0.9f)
                     )
                 )
             )
