@@ -43,6 +43,8 @@ internal object LauncherSettingsSync {
         Store("launcher_menu_names"),
         Store("youtube_settings", local = setOf("last_tab")),
         Store("onetube_background"),
+        // Only the Standard Country: stations and the country last picked stay here.
+        Store("nuvio_radio", local = setOf("favorites", "recents", "country", "picked_countries")),
         Store("nuvio_music_settings", local = setOf("download_folder_uri")),
         Store("nuvio_music_home_rows"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
@@ -188,6 +190,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)
         com.nuvio.tv.youtube.YouTubeSettings.reload()
         com.nuvio.tv.music.MusicSettings.reload(context)
+        com.nuvio.tv.radio.RadioLibrary.reload()
         com.nuvio.tv.music.MusicHomeRows.reload()
         com.nuvio.tv.music.MusicGeminiSettings.reload()
     }

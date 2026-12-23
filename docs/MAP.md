@@ -548,6 +548,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/settings/sharing
 
 - `SyncGroup.kt`: SyncGroup
+- `SyncPartStrings.kt`: SyncPartStrings
 
 ## tv/ui/components
 
