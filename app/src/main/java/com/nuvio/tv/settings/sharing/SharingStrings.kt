@@ -127,6 +127,7 @@ internal object SharingStrings {
         "shared:app_locale/locale_tag" to R.string.sharing_f_shared_app_locale_locale_tag,
         "profile:theme_settings/selected_font" to R.string.sharing_f_profile_theme_settings_selected_font,
         "profile:theme_settings/settings_ui_style" to R.string.sharing_f_profile_theme_settings_settings_ui_style,
+        "profile:theme_settings/settings_tabs" to R.string.sharing_f_profile_theme_settings_settings_tabs,
         "live/auto_backup_channel" to R.string.sharing_f_live_auto_backup_channel,
         "live/auto_play_last" to R.string.sharing_f_live_auto_play_last,
         "live/backup_group_by" to R.string.sharing_f_live_backup_group_by,

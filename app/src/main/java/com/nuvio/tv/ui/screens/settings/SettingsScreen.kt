@@ -65,6 +65,8 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material.icons.filled.BugReport
+import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Home
@@ -236,6 +238,25 @@ internal fun settingsSectionSpec(category: SettingsCategory, essentialMode: Bool
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange, destination = SettingsSectionDestination.Inline)
 }
 
+/** The menu's item for a whole group, when its pages are tabs. */
+@Composable
+private fun settingsGroupSpec(page: SettingsSectionSpec): SettingsSectionSpec {
+    val group = page.category.group
+    val icon = when (group) {
+        SettingsRailGroup.SEARCH -> return page
+        SettingsRailGroup.ACCOUNT -> Icons.Default.Person
+        SettingsRailGroup.HOME -> Icons.Default.Home
+        SettingsRailGroup.LOOK -> Icons.Default.Palette
+        SettingsRailGroup.PLAYBACK -> Icons.Default.PlayCircle
+        SettingsRailGroup.SOURCES -> Icons.Default.Extension
+        SettingsRailGroup.LIVE -> Icons.Default.LiveTv
+        SettingsRailGroup.MUSIC -> Icons.Default.LibraryMusic
+        SettingsRailGroup.REMOTE -> Icons.Default.SettingsRemote
+        SettingsRailGroup.SYSTEM -> Icons.Default.Settings
+    }
+    return SettingsSectionSpec(page.category, group.title?.let { stringResource(it) } ?: page.title, icon, destination = SettingsSectionDestination.Inline)
+}
+
 @Composable
 fun SettingsScreen(
     showBuiltInHeader: Boolean = true,
@@ -250,6 +271,7 @@ fun SettingsScreen(
     onNavigateToWatchParty: () -> Unit = {},
     profileViewModel: ProfileSettingsViewModel = hiltViewModel(),
     experienceModeViewModel: ExperienceModeSettingsViewModel = hiltViewModel(),
+    themeViewModel: ThemeSettingsViewModel = hiltViewModel(),
     partyViewModel: PartyViewModel = hiltViewModel()
 ) {
     val isPrimaryProfileActive by profileViewModel.isPrimaryProfileActive.collectAsStateWithLifecycle()
@@ -263,7 +285,9 @@ fun SettingsScreen(
     val loadedExperienceMode = (experienceModeState as? ExperienceModeLoadState.Loaded)?.mode
     val experienceModeLoaded = experienceModeState is ExperienceModeLoadState.Loaded
 
-    if (!experienceModeLoaded) {
+    val settingsTabs by themeViewModel.settingsTabs.collectAsStateWithLifecycle(initialValue = null)
+
+    if (!experienceModeLoaded || settingsTabs == null) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
@@ -286,6 +310,12 @@ fun SettingsScreen(
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && it != SettingsCategory.SIDE_MENU && it != SettingsCategory.HOME_APPS } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category, isEssentialMode) }
+    // The phone keeps its own list of every page.
+    val tabsLayout = settingsTabs == true && !mobileSettingsView
+    val menuSections = visibleCategories.menuItems(tabsLayout)
+        .map { category -> visibleSections.first { it.category == category } }
+        .map { if (tabsLayout) settingsGroupSpec(it) else it }
+    fun menuItemOf(category: SettingsCategory) = visibleCategories.menuItemOf(category, tabsLayout)
 
     val isRtl = isRtlLayout()
     val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
@@ -362,6 +392,13 @@ fun SettingsScreen(
     val railContainerFocusRequester = remember { FocusRequester() }
     var pendingContentFocusCategory by remember { mutableStateOf<SettingsCategory?>(null) }
     var pendingContentFocusRequestId by remember { mutableLongStateOf(0L) }
+    // The request that goes to the group's tabs instead of into the page: entering a group from the menu.
+    var pendingTabsRequestId by remember { mutableLongStateOf(-1L) }
+    val tabFocusRequester = remember { FocusRequester() }
+    var tabsHaveFocus by remember { mutableStateOf(false) }
+    // The tab focus is on until its page shows, a moment later.
+    var restingTab by remember { mutableStateOf<SettingsCategory?>(null) }
+    val pageHeaders = remember { SettingsCategory.entries.associateWith { SettingsPageHeader() } }
     // Saveable so it survives a trip out to one of the screens a category opens. The pane bounces
     // focus back to the rail whenever it gains focus while this is false, so a plain remember made
     // every return from those screens land on the rail rather than where the user had been.
@@ -417,15 +454,15 @@ fun SettingsScreen(
         // and on essential mode, so the one that was left can be gone by the time it is returned
         // to. Restoring to it would spend the whole retry window on an item that is not there.
         ?.takeIf { category -> visibleSections.any { it.category == category } }
-        ?: selectedCategory
+        .let { menuItemOf(it ?: selectedCategory) }
     // Already scrolled to that section's place in the list, so nothing scrolls on the way in.
     val railListState = rememberLazyListState(
-        initialFirstVisibleItemIndex = launchCategory?.let { c -> (visibleSections.indexOfFirst { it.category == c } - 3).coerceAtLeast(0) } ?: 0
+        initialFirstVisibleItemIndex = launchCategory?.let { c -> (menuSections.indexOfFirst { it.category == menuItemOf(c) } - 3).coerceAtLeast(0) } ?: 0
     )
     val railScope = rememberCoroutineScope()
     // Same for the side list's kept scroll position.
     remember(launchCategory) {
-        launchCategory?.let { c -> railListState.requestScrollToItem((visibleSections.indexOfFirst { it.category == c } - 3).coerceAtLeast(0)) }
+        launchCategory?.let { c -> railListState.requestScrollToItem((menuSections.indexOfFirst { it.category == menuItemOf(c) } - 3).coerceAtLeast(0)) }
     }
 
     // The rail is a lazy list, so an item that has scrolled out of view has no attached requester
@@ -472,7 +509,7 @@ fun SettingsScreen(
             railRestoringCategory = category
             railFocusJob = railScope.launch {
                 try {
-                    val index = visibleSections.indexOfFirst { it.category == category }
+                    val index = menuSections.indexOfFirst { it.category == category }
                     // Only when it is not on screen at all. An item that is even partly on screen
                     // can usually take focus as it is, and scrollToItem would drag it to the start
                     // of the viewport and move the whole rail under the user for nothing.
@@ -620,7 +657,7 @@ fun SettingsScreen(
         // and the fallback below moves by direction, which lands wherever is nearest the rail
         // row the user came from, usually the middle of the options.
         var requested = false
-        val target = contentFocusRequesters[category]
+        val target = if (pendingTabsRequestId == pendingContentFocusRequestId) tabFocusRequester else contentFocusRequesters[category]
         val pressesAtStart = keyPresses[0]
         val deadline = System.nanoTime() + SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS * 1_000_000L
         while (target != null && !requested && keyPresses[0] == pressesAtStart && System.nanoTime() < deadline) {
@@ -677,18 +714,20 @@ fun SettingsScreen(
                     }
                 } else {
                     allowDetailAutofocus = true
-                    selectedCategory = section.category
-                    pendingContentFocusCategory = section.category
+                    // A group's item keeps the tab that was open in it.
+                    if (menuItemOf(selectedCategory) != section.category) selectedCategory = section.category
+                    pendingContentFocusCategory = selectedCategory
                     pendingContentFocusRequestId += 1L
+                    if (visibleCategories.tabsWith(selectedCategory, tabsLayout).isNotEmpty()) pendingTabsRequestId = pendingContentFocusRequestId
                 }
             }
 
             var focusedTabCategory by remember { mutableStateOf<SettingsCategory?>(null) }
             val selectFocusedTab: (SettingsCategory) -> Unit = { category ->
                 val held = launchHold
-                if (held != null && category != held) {
-                    runCatching { railFocusRequesters[held]?.requestFocus() }
-                } else if (selectedCategory != category) {
+                if (held != null && category != menuItemOf(held)) {
+                    runCatching { railFocusRequesters[menuItemOf(held)]?.requestFocus() }
+                } else if (menuItemOf(selectedCategory) != category) {
                     searchJump = null
                     returnToSearch = false
                     allowDetailAutofocus = false
@@ -702,6 +741,48 @@ fun SettingsScreen(
                 // a low-powered box) built each page passed through and held up the next key presses.
                 delay(SETTINGS_RAIL_SELECT_SETTLE_MS)
                 selectFocusedTab(category)
+            }
+
+            LaunchedEffect(tabsLayout) { // Switched while Settings is open: the menu is another list now
+                val index = menuSections.indexOfFirst { it.category == menuItemOf(selectedCategory) }
+                if (index >= 0 && !railListState.isItemVisible(index)) railListState.scrollToItem((index - 3).coerceAtLeast(0))
+            }
+
+            val groupTabs = visibleCategories.tabsWith(selectedCategory, tabsLayout)
+            LaunchedEffect(restingTab) {
+                val category = restingTab ?: return@LaunchedEffect
+                delay(SETTINGS_RAIL_SELECT_SETTLE_MS) // As in the menu: don't build every page passed through
+                if (category.group == selectedCategory.group) {
+                    searchJump = null
+                    returnToSearch = false
+                    selectedCategory = category
+                }
+                restingTab = null
+            }
+            val groupHeader: @Composable () -> Unit = {
+                if (groupTabs.isNotEmpty()) {
+                    val shownTab = restingTab?.takeIf { it in groupTabs } ?: selectedCategory
+                    SettingsGroupHeader(
+                        group = selectedCategory.group.title?.let { stringResource(it) }.orEmpty(),
+                        header = pageHeaders.getValue(selectedCategory),
+                        tabs = visibleSections.filter { it.category in groupTabs }.map { SettingsTab(it.category, it.title) },
+                        selected = shownTab,
+                        focusRequester = tabFocusRequester,
+                        onFocusChanged = { tabsHaveFocus = it },
+                        onTabFocused = { restingTab = it.takeIf { tab -> tab != selectedCategory } },
+                        onOpen = { category ->
+                            restingTab = null
+                            openCategory(category)
+                        },
+                        isShowing = { it == selectedCategory }
+                    )
+                }
+            }
+            // While focus is on the tabs, a page appearing under them must not take it.
+            val pageMayTakeFocus = allowDetailAutofocus && if (pendingContentFocusCategory != null) {
+                pendingTabsRequestId != pendingContentFocusRequestId
+            } else {
+                !tabsHaveFocus
             }
 
             if (com.nuvio.tv.mobile.rememberIsMobileView() && !mobileDetailOpen) { // The phone's Settings list (mobile/MobileSettingsList.kt)
@@ -794,6 +875,11 @@ fun SettingsScreen(
                                         railRestoringCategory = null
                                     }
                                     if (event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown) {
+                                        val group = menuSections.firstOrNull { tabsLayout && it.category == focusedTabCategory }
+                                        if (group != null) {
+                                            onSectionClick(group)
+                                            return@onPreviewKeyEvent true
+                                        }
                                         focusedTabCategory?.let(selectFocusedTab)
                                         allowDetailAutofocus = true
                                     }
@@ -803,18 +889,18 @@ fun SettingsScreen(
                             contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs)
                         ) {
                             itemsIndexed(
-                                items = visibleSections,
+                                items = menuSections,
                                 key = { _, section -> section.category }
                             ) { index, section ->
                                 Row(verticalAlignment = Alignment.CenterVertically) {
-                                    if (visibleCategories.startsNewGroup(index)) {
+                                    if (!tabsLayout && visibleCategories.startsNewGroup(index)) {
                                         SettingsTopBarDivider()
                                     }
                                     SettingsTopBarTab(
                                         title = section.title,
                                         icon = section.icon,
                                         rawIconRes = section.rawIconRes,
-                                        isSelected = selectedCategory == section.category,
+                                        isSelected = menuItemOf(selectedCategory) == section.category,
                                         focusRequester = railFocusRequesters[section.category],
                                         onClick = { onSectionClick(section) },
                                         onFocused = {
@@ -854,7 +940,7 @@ fun SettingsScreen(
                             onBack = { mobileDetailOpen = false },
                         )
                     }
-                    Box(
+                    Column(
                         modifier = Modifier
                             .weight(1f)
                             .fillMaxWidth()
@@ -863,13 +949,15 @@ fun SettingsScreen(
                                 if (state.hasFocus && !allowDetailAutofocus) {
                                     focusRailCategory(railFocusCategory)
                                 }
-                            }
+                            },
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
+                        if (groupTabs.isNotEmpty()) Box(Modifier.widthIn(max = 880.dp)) { groupHeader() }
                         AnimatedContent(
                             targetState = selectedCategory,
                             modifier = Modifier
-                                .align(Alignment.TopCenter)
-                                .fillMaxHeight()
+                                .weight(1f)
                                 .widthIn(max = 880.dp)
                                 .fillMaxWidth(),
                             transitionSpec = {
@@ -892,10 +980,11 @@ fun SettingsScreen(
                             SettingsDetailPane(
                                 selectedCategory = animatedCategory,
                                 searchPane = searchPane,
+                                pageHeader = pageHeaders[animatedCategory].takeIf { visibleCategories.tabsWith(animatedCategory, tabsLayout).isNotEmpty() },
                                 searchJump = searchJump?.takeIf { it.destination.category == animatedCategory },
                                 isEssentialMode = isEssentialMode,
                                 isAddonManagementReadOnly = isAddonManagementReadOnly,
-                                allowDetailAutofocus = allowDetailAutofocus,
+                                allowDetailAutofocus = pageMayTakeFocus,
                                 contentFocusRequesters = contentFocusRequesters,
                                 experienceModeViewModel = experienceModeViewModel,
                                 onOpenCategory = openCategory,
@@ -919,7 +1008,7 @@ fun SettingsScreen(
             ) {
                 Box(
                     modifier = Modifier
-                        .width(220.dp)
+                        .width(244.dp) // Room for the longest name
                         .fillMaxHeight()
                 ) {
                     LazyColumn(
@@ -968,8 +1057,8 @@ fun SettingsScreen(
                                 val toDetailKey = if (isRtl) Key.DirectionLeft else Key.DirectionRight
                                 if (event.type == KeyEventType.KeyDown && event.key == toDetailKey) {
                                     val pendingSection = focusedTabCategory
-                                        ?.takeIf { it != selectedCategory || !allowDetailAutofocus }
-                                        ?.let { category -> visibleSections.firstOrNull { it.category == category } }
+                                        ?.takeIf { it != menuItemOf(selectedCategory) || !allowDetailAutofocus || groupTabs.isNotEmpty() }
+                                        ?.let { category -> menuSections.firstOrNull { it.category == category } }
                                     if (pendingSection != null) {
                                         onSectionClick(pendingSection)
                                         true
@@ -984,11 +1073,11 @@ fun SettingsScreen(
                         verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
                     ) {
                         itemsIndexed(
-                            items = visibleSections,
+                            items = menuSections,
                             key = { _, section -> section.category }
                         ) { index, section ->
                             Column {
-                                if (visibleCategories.startsNewGroup(index)) {
+                                if (!tabsLayout && visibleCategories.startsNewGroup(index)) {
                                     SettingsRailDivider()
                                     section.category.group.title?.let { SettingsSectionLabel(stringResource(it)) }
                                 }
@@ -1012,7 +1101,7 @@ fun SettingsScreen(
                                     title = section.title,
                                     icon = section.icon,
                                     rawIconRes = section.rawIconRes,
-                                    isSelected = selectedCategory == section.category,
+                                    isSelected = menuItemOf(selectedCategory) == section.category,
                                     focusRequester = railFocusRequesters[section.category],
                                     onClick = { onSectionClick(section) },
                                     suppressSelectedVisual = railHadFocus
@@ -1025,7 +1114,7 @@ fun SettingsScreen(
                     SettingsVerticalScrollIndicators(state = railListState)
                 }
 
-                Box(
+                Column(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
@@ -1047,28 +1136,33 @@ fun SettingsScreen(
                             if (state.hasFocus && !allowDetailAutofocus) {
                                 focusRailCategory(railFocusCategory)
                             }
-                        }
+                        },
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
-                    SettingsDetailPane(
-                        selectedCategory = selectedCategory,
-                        searchPane = searchPane,
-                        searchJump = searchJump?.takeIf { it.destination.category == selectedCategory },
-                        isEssentialMode = isEssentialMode,
-                        isAddonManagementReadOnly = isAddonManagementReadOnly,
-                        allowDetailAutofocus = allowDetailAutofocus,
-                        contentFocusRequesters = contentFocusRequesters,
-                        experienceModeViewModel = experienceModeViewModel,
-                        onOpenCategory = openCategory,
-                                onNavigateToManageProfiles = onNavigateToManageProfiles,
-                        onNavigateToAddons = onNavigateToAddons,
-                        onNavigateToPlugins = onNavigateToPlugins,
-                        onNavigateToCollections = onNavigateToCollections,
-                        onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
-                        onNavigateToSupportersContributors = onNavigateToSupportersContributors,
-                        onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
-                        onNavigateToWatchParty = onNavigateToWatchParty,
-                        onNavigateToSportsTeams = onNavigateToSportsTeams
-                    )
+                    groupHeader()
+                    Box(Modifier.weight(1f)) {
+                        SettingsDetailPane(
+                            selectedCategory = selectedCategory,
+                            searchPane = searchPane,
+                            pageHeader = pageHeaders[selectedCategory].takeIf { groupTabs.isNotEmpty() },
+                            searchJump = searchJump?.takeIf { it.destination.category == selectedCategory },
+                            isEssentialMode = isEssentialMode,
+                            isAddonManagementReadOnly = isAddonManagementReadOnly,
+                            allowDetailAutofocus = pageMayTakeFocus,
+                            contentFocusRequesters = contentFocusRequesters,
+                            experienceModeViewModel = experienceModeViewModel,
+                            onOpenCategory = openCategory,
+                            onNavigateToManageProfiles = onNavigateToManageProfiles,
+                            onNavigateToAddons = onNavigateToAddons,
+                            onNavigateToPlugins = onNavigateToPlugins,
+                            onNavigateToCollections = onNavigateToCollections,
+                            onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
+                            onNavigateToSupportersContributors = onNavigateToSupportersContributors,
+                            onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
+                            onNavigateToWatchParty = onNavigateToWatchParty,
+                            onNavigateToSportsTeams = onNavigateToSportsTeams
+                        )
+                    }
                 }
             }
             }

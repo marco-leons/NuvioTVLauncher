@@ -481,7 +481,7 @@
     <string name="settings_content_discovery_plugins_subtitle">Manage repositories and stream providers</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_tracking_title">Tracking</string>
-    <string name="settings_tracking_description">Connect tracking providers and choose which one powers your Library and Continue Watching.</string>
+    <string name="settings_tracking_description">Connect trackers and choose which one runs Library and Continue Watching</string>
     <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Connect and manage tracking services</string>
     <string name="tracking_sources_title">Sources</string>

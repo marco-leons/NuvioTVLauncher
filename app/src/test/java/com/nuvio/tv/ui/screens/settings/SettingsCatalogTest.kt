@@ -187,4 +187,28 @@ class SettingsCatalogTest {
                 }
             }
         }
+
+    @Test
+    fun `with tabs the menu lists each group once and every page is a tab of its group`() {
+        allCombinations().forEach { pages ->
+            val menu = pages.menuItems(tabs = true)
+            assertEquals(pages.map { it.group }.distinct(), menu.map { it.group })
+            pages.forEach { page ->
+                assertTrue(pages.menuItemOf(page, tabs = true) in menu)
+                val tabs = pages.tabsWith(page, tabs = true)
+                if (tabs.isEmpty()) assertEquals(1, pages.count { it.group == page.group }) else assertTrue(page in tabs)
+            }
+        }
+    }
+
+    @Test
+    fun `without tabs the menu lists every page`() {
+        allCombinations().forEach { pages ->
+            assertEquals(pages, pages.menuItems(tabs = false))
+            pages.forEach { page ->
+                assertEquals(page, pages.menuItemOf(page, tabs = false))
+                assertTrue(pages.tabsWith(page, tabs = false).isEmpty())
+            }
+        }
+    }
 }

@@ -94,3 +94,15 @@ internal fun visibleSettingsCategories(
 
 internal fun List<SettingsCategory>.startsNewGroup(index: Int): Boolean =
     index > 0 && this[index - 1].group != this[index].group
+
+/** What the settings menu lists: every page, or with tabs one item per group (its first page stands for it). */
+internal fun List<SettingsCategory>.menuItems(tabs: Boolean): List<SettingsCategory> =
+    if (tabs) distinctBy { it.group } else this
+
+/** The menu's item that [category] is under. */
+internal fun List<SettingsCategory>.menuItemOf(category: SettingsCategory, tabs: Boolean): SettingsCategory =
+    if (tabs) firstOrNull { it.group == category.group } ?: category else category
+
+/** The pages shown as tabs with [category]: its whole group, or none when it's alone in it. */
+internal fun List<SettingsCategory>.tabsWith(category: SettingsCategory, tabs: Boolean): List<SettingsCategory> =
+    if (tabs) filter { it.group == category.group }.takeIf { it.size > 1 }.orEmpty() else emptyList()

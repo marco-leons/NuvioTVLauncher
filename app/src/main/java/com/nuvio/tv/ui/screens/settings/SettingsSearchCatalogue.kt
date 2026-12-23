@@ -198,6 +198,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)
         row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle)
         row(R.string.appearance_font, R.string.appearance_font_subtitle)
+        if (SettingsCategory.SIDE_MENU in categories) row(R.string.appearance_settings_tabs, R.string.appearance_settings_tabs_subtitle) // Not on a phone
     }
     group(SettingsCategory.GENERAL) {
         if (essentialMode) row(R.string.experience_mode_switch_to_advanced, R.string.experience_mode_switch_to_advanced_subtitle)

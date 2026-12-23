@@ -15,6 +15,7 @@ import com.nuvio.tv.domain.model.resolveAppTheme
 import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.launcher.AppIconManager
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -59,6 +60,13 @@ class ThemeSettingsViewModel @Inject constructor(
     private val _uiState = MutableStateFlow(ThemeSettingsUiState())
     val uiState: StateFlow<ThemeSettingsUiState> = _uiState.asStateFlow()
     val appIconState = appIconManager.state
+
+    /** Whether the settings menu lists its groups, with each page a tab. */
+    val settingsTabs: Flow<Boolean> = themeDataStore.settingsTabs
+
+    fun setSettingsTabs(enabled: Boolean) {
+        viewModelScope.launch { themeDataStore.setSettingsTabs(enabled) }
+    }
 
     private var restoreStyleFocus = false
 

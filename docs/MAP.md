@@ -854,6 +854,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileIdleSettingsSection.kt`: ProfileIdleSettingsRow()
 - `SettingsDetailPane.kt`: LocalOpenSettingsCategory, SettingsDetailPane()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
+- `SettingsTabs.kt`: SettingsTab, SettingsPageHeader, LocalSettingsPageHeader, SettingsGroupHeader()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
 - `YouTubeTabOrderEditor.kt`: TabOrderEditor()
@@ -3212,7 +3213,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
-- `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
+- `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup(), menuItems(), menuItemOf(), tabsWith()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionDestination, SettingsSectionSpec, settingsSectionSpec(), SettingsScreen()

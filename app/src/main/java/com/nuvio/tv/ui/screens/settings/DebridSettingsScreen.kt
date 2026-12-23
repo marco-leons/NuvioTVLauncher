@@ -28,6 +28,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -707,14 +708,15 @@ fun DebridSettingsContent(
 
 }
 
-/** Up with no selectable row above (they're greyed out without an account) scrolls [state] back to its top. */
+/** Up with no selectable row above (they're greyed out without an account) scrolls [state] back to its top, on the way to the tabs above it too. */
 @Composable
 internal fun Modifier.scrollToTopOnUp(state: LazyListState): Modifier {
     val focusManager = LocalFocusManager.current
     val scope = rememberCoroutineScope()
-    return onKeyEvent { event ->
+    var listHasFocus by remember { mutableStateOf(false) }
+    return onFocusChanged { listHasFocus = it.hasFocus }.onKeyEvent { event ->
         if (event.key != Key.DirectionUp || event.type != KeyEventType.KeyDown || !state.canScrollBackward) return@onKeyEvent false
-        if (!focusManager.moveFocus(FocusDirection.Up)) scope.launch { state.animateScrollToItem(0) }
+        if (!focusManager.moveFocus(FocusDirection.Up) || !listHasFocus) scope.launch { state.animateScrollToItem(0) }
         true
     }
 }

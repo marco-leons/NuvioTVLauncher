@@ -20,6 +20,8 @@
     <string name="settings_theme">Theme</string>
     <string name="settings_theme_subtitle">Colors, font, app icon and the look of this menu</string>
     <string name="appearance_settings_menu_style">Settings Menu Style</string>
+    <string name="appearance_settings_tabs">Group Pages in Tabs</string>
+    <string name="appearance_settings_tabs_subtitle">The menu lists only the groups, and their pages are tabs. When off, the menu lists every page.</string>
     <string name="settings_side_menu">Side Menu</string>
     <string name="side_menu_apps_desc">Every app on this device. Move or hide the Apps row on Home in Settings, Rows.</string>
     <string name="settings_detail_page">Detail Page</string>
@@ -55,7 +57,7 @@
     <string name="playback_section_subtitle_rendering_desc">How styled ASS and SSA subtitles are drawn</string>
     <string name="settings_group_sources">Sources</string>
     <string name="settings_addons_plugins">Addons &amp; Plugins</string>
-    <string name="settings_addons_plugins_subtitle">Where movies, shows and streams come from. You can also manage both from your phone.</string>
+    <string name="settings_addons_plugins_subtitle">Where movies, shows and streams come from</string>
     <string name="settings_debrid_cloud">Debrid &amp; Cloud</string>
     <string name="settings_info_ratings">Info &amp; Ratings</string>
     <string name="settings_info_ratings_subtitle">Where details, artwork and ratings come from</string>

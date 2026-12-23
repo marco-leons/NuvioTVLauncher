@@ -223,6 +223,7 @@
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
+    <string name="sharing_f_profile_theme_settings_settings_tabs">@string/appearance_settings_tabs</string>
     <string name="sharing_f_live_auto_backup_channel">Switch to a backup channel automatically</string>
     <string name="sharing_f_live_auto_play_last">Play last channel on start</string>
     <string name="sharing_f_live_backup_group_by">Backups grouped by</string>
