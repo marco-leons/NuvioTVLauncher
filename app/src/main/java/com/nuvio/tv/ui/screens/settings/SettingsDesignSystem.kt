@@ -41,6 +41,7 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -610,6 +611,14 @@ internal fun SettingsDetailHeader(
     subtitle: String,
     modifier: Modifier = Modifier
 ) {
+    LocalSettingsTabs.current?.let { tabs ->
+        // The group's name is the title; the tab you're on names the section.
+        Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            CompositionLocalProvider(LocalSettingsTabs provides null) { SettingsDetailHeader(tabs.title, subtitle) }
+            SettingsTabRow(tabs)
+        }
+        return
+    }
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN -> Column(
             modifier = modifier
