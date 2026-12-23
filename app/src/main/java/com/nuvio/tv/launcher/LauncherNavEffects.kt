@@ -33,8 +33,14 @@ fun LauncherNavEffects(navController: NavHostController) {
             navController.currentBackStackEntryFlow,
             com.nuvio.tv.livetv.ui.LiveTvFullscreen.active
         ) { entry, liveFullscreen ->
-            OneTubeBackground.currentRoute = entry.destination.route
-            entry.destination.route?.startsWith("player") == true || liveFullscreen
+            val route = entry.destination.route
+            OneTubeBackground.currentRoute = route
+            val player = route?.startsWith("player") == true || liveFullscreen
+            NowPlaying.onPage(
+                watching = player || route in LIVE_VIDEO_ROUTES,
+                choosing = route == Screen.Detail.route || route == Screen.Stream.route
+            )
+            player
         }.collect { NowPlaying.onOwnPlayer(it) }
     }
 
@@ -106,6 +112,11 @@ fun LauncherNavEffects(navController: NavHostController) {
         }
     }
 }
+
+/** Pages that play live channels with sound without being full screen. */
+private val LIVE_VIDEO_ROUTES = setOf(
+    Screen.LiveTv.route, Screen.LiveTvPlayer.route, Screen.LiveTvMultiview.route, Screen.SportsMultiview.route
+)
 
 /** Opens a side-menu page the way the menu does. */
 private fun NavHostController.openMenuPage(route: String) {

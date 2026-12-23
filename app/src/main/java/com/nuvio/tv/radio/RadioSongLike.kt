@@ -18,6 +18,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Saves the song a radio station is playing: the station's "Artist - Title" is looked up on
@@ -32,6 +33,9 @@ object RadioSongLike {
 
     private val _onAir = MutableStateFlow<OnAir?>(null)
     val onAir: StateFlow<OnAir?> = _onAir.asStateFlow()
+
+    /** What earlier likes found, so their heart shows as liked though YouTube Music names them differently. */
+    private val found = ConcurrentHashMap<TrackMatcher.Target, String>()
 
     private val _busy = MutableStateFlow(false)
     val busy: StateFlow<Boolean> = _busy.asStateFlow()
@@ -72,10 +76,27 @@ object RadioSongLike {
             toast(app, app.getString(R.string.radio_like_no_song))
             return
         }
+        save(app, text, target, playlistId, exact = false)
+    }
+
+    /**
+     * Likes the song [target] names. With [exact] only when YouTube Music has that very song, not a near match.
+     * Says how it went in a toast.
+     */
+    fun like(context: Context, target: TrackMatcher.Target, exact: Boolean) {
+        val text = listOf(target.artist, target.title).filter { it.isNotBlank() }.joinToString(" - ")
+        save(context.applicationContext, text, target, playlistId = null, exact = exact)
+    }
+
+    /** The YouTube Music song an earlier like found for [target]. */
+    internal fun foundId(target: TrackMatcher.Target): String? = found[target]
+
+    private fun save(app: Context, text: String, target: TrackMatcher.Target, playlistId: String?, exact: Boolean) {
         if (_busy.value) return
         _busy.value = true
         scope.launch {
-            val match = runCatching { find(target) }.getOrNull()
+            val match = runCatching { find(target, exact) }.getOrNull()
+            if (match != null) found[target] = match.videoId
             val message = when {
                 match == null -> app.getString(R.string.radio_like_not_found, text)
                 else -> {
@@ -98,7 +119,7 @@ object RadioSongLike {
         }
     }
 
-    internal suspend fun find(target: TrackMatcher.Target): Song? {
+    internal suspend fun find(target: TrackMatcher.Target, exact: Boolean = false): Song? {
         val query = listOf(target.artist, target.title).filter { it.isNotBlank() }.joinToString(" ")
         val rows = YtMusicRepository.search(query, SearchFilter.SONGS).getOrThrow()
         val candidates = rows.mapNotNull {
@@ -108,6 +129,7 @@ object RadioSongLike {
                 else -> null
             }
         }.filter { it.videoId.isNotBlank() }
+        if (exact) return TrackMatcher.bestOfficialAudioForVideo(candidates, target)
         return TrackMatcher.best(candidates, target) ?: candidates.firstOrNull { !it.isVideo }
     }
 

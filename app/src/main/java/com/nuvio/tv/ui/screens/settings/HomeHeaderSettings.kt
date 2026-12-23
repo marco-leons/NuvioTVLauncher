@@ -23,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.tv.material3.Text
@@ -163,6 +164,8 @@ private fun ClockSpotToggles(vararg spots: Triple<LauncherClockVisibility.Spot, 
 internal fun HomeNowPlayingSection() {
     val context = LocalContext.current
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
+    val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
+    val earlierHours by remember { LauncherNowPlayingSettings.earlierHours(context) }.collectAsState()
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
 
     SettingsToggleRow(
@@ -170,6 +173,21 @@ internal fun HomeNowPlayingSection() {
         subtitle = stringResource(R.string.launcher_settings_now_playing_card_desc),
         checked = nowPlayingCard,
         onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) }
+    )
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_resume_after_video),
+        subtitle = stringResource(R.string.launcher_settings_resume_after_video_desc),
+        checked = resumeAfterVideo,
+        onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
+    )
+    PageChoice(
+        label = stringResource(R.string.launcher_settings_earlier_hours),
+        icon = Icons.Default.Schedule,
+        description = stringResource(R.string.launcher_settings_earlier_hours_desc),
+        options = LauncherNowPlayingSettings.EARLIER_HOURS,
+        selected = earlierHours,
+        optionLabel = { pluralStringResource(R.plurals.launcher_settings_earlier_hours_value, it, it) },
+        onSelect = { LauncherNowPlayingSettings.setEarlierHours(context, it) }
     )
     SettingsToggleRow(
         title = stringResource(R.string.launcher_settings_sports_scores),
