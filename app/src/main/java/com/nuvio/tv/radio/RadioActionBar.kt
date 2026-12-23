@@ -50,7 +50,7 @@ import com.nuvio.tv.music.MusicPlayer
 import com.nuvio.tv.music.PlaylistPickerOverlay
 
 /**
- * The Radio tab's top bar: the country, then the playing station's own buttons (favourite, pin to Home), then the
+ * The Radio tab's top bar: the country, then the playing station (name, country) and its buttons (favourite, pin to Home), then the
  * song on air with its buttons (like, add to a playlist). Station and song sit apart, split by a line.
  */
 @Composable
@@ -86,6 +86,16 @@ internal fun RadioActionBar(
         }
         if (playingStation != null) {
             BarDivider()
+            // Which station the heart and pin are for.
+            Column(Modifier.widthIn(max = 260.dp)) {
+                Text(playingStation.name, color = MusicPalette.text, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    "${flag(playingStation.countryCode)} ${playingStation.place}".trim(),
+                    color = MusicPalette.textMuted,
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1
+                )
+            }
             val saved = favorites.any { it.id == playingStation.id }
             RadioIconButton(
                 icon = if (saved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,

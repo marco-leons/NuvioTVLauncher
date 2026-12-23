@@ -174,7 +174,8 @@ internal object HomeRadioRows {
                             id = cardId(r.id, s.id),
                             type = ContentType.MOVIE,
                             name = s.name,
-                            poster = live?.cover ?: RadioLogos.logoFor(s, logos),
+                            // Always the station's logo; the song on air shows in the background instead.
+                            poster = RadioLogos.logoFor(s, logos),
                             // Shown when that picture doesn't load.
                             rawPosterUrl = MusicNoteTile.uri(context, s.name),
                             posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
