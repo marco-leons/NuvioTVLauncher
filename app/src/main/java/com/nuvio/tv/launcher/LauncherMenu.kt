@@ -100,7 +100,7 @@ object LauncherNowPlayingSettings {
         load(context); _resume.value = on; prefs(context).edit().putBoolean(KEY_RESUME, on).apply()
     }
 
-    /** How long the audio from before a video waits on the card, in hours ([EARLIER_HOURS]). */
+    /** How long the audio from before a video waits on the card, in hours from the interruption ([EARLIER_HOURS]). */
     fun earlierHours(context: Context): StateFlow<Int> { load(context); return _earlierHours.asStateFlow() }
 
     fun setEarlierHours(context: Context, hours: Int) {

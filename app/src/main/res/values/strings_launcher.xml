@@ -441,7 +441,7 @@
 <string name="launcher_settings_resume_after_video">Continue Music After a Video</string>
 <string name="launcher_settings_resume_after_video_desc">Music or radio that a video interrupted plays again by itself when you leave the video, in Spotify and other apps too. When off, it waits on Now Playing until you press play.</string>
 <string name="launcher_settings_earlier_hours">Keep Music on Now Playing For</string>
-<string name="launcher_settings_earlier_hours_desc">How long the music from before a video stays there, paused, after the video.</string>
+<string name="launcher_settings_earlier_hours_desc">How long music that a video interrupted is kept, counted from the moment it was interrupted. After a longer video it no longer comes back.</string>
 <plurals name="launcher_settings_earlier_hours_value">
     <item quantity="one">%1$d Hour</item>
     <item quantity="other">%1$d Hours</item>

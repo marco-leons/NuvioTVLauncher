@@ -67,7 +67,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
@@ -106,7 +105,6 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -137,7 +135,6 @@ internal fun MusicNowPlayingScreen(
     val radioFavorites by com.nuvio.tv.radio.RadioLibrary.favorites.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val downloads by MusicDownloads.state.collectAsState()
-    val scope = rememberCoroutineScope()
     val context = androidx.compose.ui.platform.LocalContext.current
     val sleepLeft = rememberSleepTimerMinutesLeft()
     val homePins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsState()
@@ -552,17 +549,7 @@ internal fun MusicNowPlayingScreen(
                                 modifier = Modifier.focusRequester(likeFocus),
                                 active = isLiked,
                                 onClick = {
-                                    song?.let {
-                                        val likedNow = MusicLibrary.toggleLike(it)
-                                        when {
-                                            it.videoId.startsWith("navidrome:") ->
-                                                scope.launch(Dispatchers.IO) {
-                                                    MusicNavidrome.setStarred(it, likedNow)
-                                                }
-                                            it.localUri.isNullOrBlank() ->
-                                                MusicAccountRepository.syncLike(it, likedNow)
-                                        }
-                                    }
+                                    song?.let(MusicLikes::toggle)
                                 }
                             )
                             // On radio the pin sits by the heart: both are the station's.

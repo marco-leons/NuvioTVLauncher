@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -42,6 +44,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
+import com.nuvio.tv.core.media.rememberNowPlayingHeart
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -65,7 +68,7 @@ internal fun Modifier.wideTileFrame(moving: Boolean): Modifier = fillMaxWidth()
     .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.10f), WIDE_TILE_SHAPE)
     .then(if (moving) Modifier.border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), WIDE_TILE_SHAPE) else Modifier)
 
-/** The gear panel's Now Playing: the song (OK opens its player), previous, play/pause and next. Two tiles wide. */
+/** The gear panel's Now Playing: the song (OK opens its player), previous, play/pause, next and the heart. Two tiles wide. */
 @Composable
 internal fun GearNowPlayingTile(
     now: NowPlayingInfo,
@@ -123,6 +126,14 @@ internal fun GearNowPlayingTile(
             onLongClick
         )
         if (now.canSkipNext) ControlButton(Icons.Default.SkipNext, R.string.now_playing_next, NowPlaying::skipNext, onLongClick)
+        rememberNowPlayingHeart(now)?.let { heart ->
+            ControlButton(
+                if (heart.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                if (heart.liked) R.string.music_menu_unlike else R.string.music_menu_like,
+                heart.toggle,
+                onLongClick
+            )
+        }
     }
 }
 
