@@ -590,6 +590,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavPlayerRoute.kt`: playerDestination()
 - `NuvioNavStreamRoute.kt`: streamDestination()
+- `PartyNavigation.kt`: openPartyMedia(), openParty()
 
 ## tv/ui/screens/account
 
@@ -694,6 +695,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
 - `LibrarySelectors.kt`: LibraryViewModeRow(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
+
+## tv/ui/screens/party
+
+- `PartyDrawerContent.kt`: PartyDrawerContent()
+- `PartyJoin.kt`: PartyJoinState, rememberPartyJoinState(), PartyJoinKeypad()
 
 ## tv/ui/screens/player
 
@@ -1108,6 +1114,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHeroSceneStateTest.kt`: ModernHeroSceneStateTest
 - `ModernHomeHeroBackdropSlotTest.kt`: ModernHomeHeroBackdropSlotTest
 - `ModernHomeStoresTest.kt`: ModernHomeStoresTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/party
+
+- `PartyJoinStateTest.kt`: PartyJoinStateTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
@@ -2884,7 +2894,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PartyDetails.kt`: CodeSection(), MembersSection(), HostSettings(), HostOnlyNote(), PartyActions(), ConfirmDialog()
 - `PartyEffects.kt`: PartyEffects()
 - `PartyPanel.kt`: PartyPanel(), PartyStatusPill()
-- `PartyScreen.kt`: PartyScreen()
+- `PartyScreen.kt`: PartyScreen(), JoinedContent()
 - `PartySettingsContent.kt`: PartySettingsContent()
 - `PartyUi.kt`: PartyPresenceState, PartyAvatar(), AvatarStack(), OpenSeat(), SeatsHero(), PulsingDot(), PartyNote(), ExperimentalNote(), presenceState(), behindMs(), +4
 - `PartyViewModel.kt`: PartyViewModel
