@@ -24,20 +24,24 @@ import java.util.concurrent.TimeUnit
  * Sharper station logos. Radio Browser's logo is whatever "favicon" a station listed, often a 32 to
  * 128 px website icon. Most station sites also publish a large logo for phones and link previews
  * (apple-touch-icon, a big icon, og:image), so the site is read once per station and the best
- * one is kept on the device. A station's own logo is also checked once: a dead link or a file that
- * isn't a picture TVs can show counts as no logo. A station with no logo at all gets a [MusicNoteTile].
+ * one is kept on the device. A station with no sharp logo shows the small one it has, and only a station
+ * with no logo that works gets a [MusicNoteTile].
  */
 object RadioLogos {
     private const val PREFS_NAME = "nuvio_radio_logos_2"
     /** The checks made before pictures were really read: "works" there can still be a blank card. */
     private const val OLD_PREFS_NAME = "nuvio_radio_logos"
-    /** A smaller picture is a blank tracking dot, not a logo. */
-    private const val MIN_LOGO_PX = 16
+    /** A picture this small is a blank tracking dot, not a logo. */
+    private const val DOT_PX = 2
     /** Saved for a station whose site had nothing better, so it isn't read again. */
     private const val NONE = ""
     private const val MAX_PAGE_BYTES = 512L * 1024
-    /** Key prefix for the check of a station's own logo: "1" shows fine, "0" is broken. */
-    private const val OWN = "own:"
+    /** Key prefix for the check of a station's own logo: [SHOWS], [UNREADABLE] or [DOT]. */
+    internal const val OWN = "logo:"
+    internal const val SHOWS = "1"
+    /** Not read here, but the cards may still manage (an SVG, a server that only turned this check away). */
+    internal const val UNREADABLE = "0"
+    internal const val DOT = "dot"
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val permits = Semaphore(3)
@@ -64,16 +68,16 @@ object RadioLogos {
     }
 
     /**
-     * The best logo known for [station]: its own when it looks like a real logo, else the site's, else
-     * the music note tile. Its own wins when it isn't a website icon, because sister stations share
+     * The best logo known for [station]: its own when it looks like a real logo, else the site's, else its own
+     * however small, else the music note tile (which the cards also show when a logo doesn't load). Its own wins when it isn't a website icon, because sister stations share
      * one site ("1.FM Deep House" and "1.FM Jazz") and would all get the same picture.
      */
     fun logoFor(station: RadioStation, found: Map<String, String> = _found.value): String {
         // A pinned station can carry the tile it had when it was pinned: not a logo.
-        val own = station.logoUrl?.takeIf { found[OWN + station.id] != "0" && !MusicNoteTile.isTile(it) }
+        val own = station.logoUrl?.takeIf { found[OWN + station.id] != DOT && !MusicNoteTile.isTile(it) }
         val site = found[station.id]?.takeIf { it.isNotBlank() }
         return when {
-            own != null && !looksLikeWebsiteIcon(own) -> own
+            own != null && !looksLikeWebsiteIcon(own) && found[OWN + station.id] != UNREADABLE -> own
             else -> site ?: own ?: appContext?.let { MusicNoteTile.uri(it, station.name) }.orEmpty()
         }
     }
@@ -101,9 +105,9 @@ object RadioLogos {
                 var ownOk = own != null && !looksLikeWebsiteIcon(own)
                 if (own != null && OWN + station.id !in _found.value) {
                     // No answer (offline, a timeout) isn't saved, so it's checked again next time.
-                    val works = permits.withPermit { runCatching { showsAsPicture(own) }.getOrNull() }
-                    if (works != null) save(OWN + station.id, if (works) "1" else "0")
-                    if (works == false) ownOk = false
+                    val check = permits.withPermit { runCatching { checkPicture(own) }.getOrNull() }
+                    if (check != null) save(OWN + station.id, check)
+                    if (check != null && check != SHOWS) ownOk = false
                 }
                 if (!ownOk && station.homepage.isNotBlank() && station.id !in _found.value) {
                     save(station.id, permits.withPermit { runCatching { fromSite(station.homepage) }.getOrNull() } ?: NONE)
@@ -117,15 +121,19 @@ object RadioLogos {
         prefs?.edit()?.putString(key, value)?.apply()
     }
 
-    /** False when [url] is dead or isn't a picture Android can draw (an SVG, a web page), whatever the server calls it. */
-    private fun showsAsPicture(url: String): Boolean {
+    /** Reads the picture's size at [url], whatever the server calls the file: [SHOWS], [UNREADABLE] or [DOT]. */
+    private fun checkPicture(url: String): String {
         val request = Request.Builder().url(url)
             .header("User-Agent", "NuvioTVLauncher/${BuildConfig.VERSION_NAME}")
             .build()
         return http.newCall(request).execute().use { response ->
             val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             if (response.isSuccessful) response.body?.byteStream()?.let { BitmapFactory.decodeStream(it, null, size) }
-            size.outWidth >= MIN_LOGO_PX && size.outHeight >= MIN_LOGO_PX
+            when {
+                size.outWidth <= 0 || size.outHeight <= 0 -> UNREADABLE
+                size.outWidth <= DOT_PX || size.outHeight <= DOT_PX -> DOT
+                else -> SHOWS
+            }
         }
     }
 
@@ -138,7 +146,7 @@ object RadioLogos {
             val body = response.body ?: return null
             body.source().apply { request(MAX_PAGE_BYTES) }.buffer.clone().readUtf8() to response.request.url.toString()
         }
-        return bestLogo(html, base)?.takeIf(::showsAsPicture)
+        return bestLogo(html, base)?.takeIf { checkPicture(it) == SHOWS }
     }
 
     /** The largest logo [html] names, as an absolute http(s) link. */

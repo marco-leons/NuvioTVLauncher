@@ -85,8 +85,8 @@ object RadioGlow {
     /** The picture for [colour], made once. One at a time: two stations can share a colour. */
     @Synchronized
     private fun fileLink(folder: File, colour: Int): String {
-        // The 2 is the drawing's version: raise it when the drawing changes, or TVs keep the old pictures.
-        val file = File(folder, "notes2_%08x.jpg".format(colour))
+        // The 3 is the drawing's version: raise it when the drawing changes, or TVs keep the old pictures.
+        val file = File(folder, "notes3_%08x.jpg".format(colour))
         if (!file.exists()) {
             val bitmap = RadioNotesBackdrop.draw(colour)
             val tmp = File(folder, file.name + ".tmp")

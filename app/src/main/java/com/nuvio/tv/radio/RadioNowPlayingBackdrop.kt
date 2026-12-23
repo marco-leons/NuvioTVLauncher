@@ -33,8 +33,8 @@ internal fun RadioNowPlayingBackdrop(song: Song) {
             .background(
                 Brush.verticalGradient(
                     listOf(
-                        MusicPalette.background.copy(alpha = 0.05f),
-                        MusicPalette.background.copy(alpha = 0.35f),
+                        MusicPalette.background.copy(alpha = 0.15f),
+                        MusicPalette.background.copy(alpha = 0.45f),
                         MusicPalette.background.copy(alpha = 0.9f)
                     )
                 )
