@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.runtime.Composable
@@ -8,8 +9,11 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.model.BrowseType
 import com.nuvio.tv.R
 import com.nuvio.tv.music.MusicBrowseRow
@@ -45,7 +49,9 @@ internal fun LazyListScope.radioStationList(
     keyPrefix: String,
     title: @Composable () -> String,
     stations: List<RadioStation>,
-    onPlayed: () -> Unit
+    onPlayed: () -> Unit,
+    /** Side space for the rows, where the list itself has none (the Radio tab). */
+    horizontalPadding: Dp = 0.dp
 ) {
     if (stations.isEmpty()) return
     item(key = "$keyPrefix-header") {
@@ -60,6 +66,7 @@ internal fun LazyListScope.radioStationList(
             subtitle = station.subtitle,
             thumbnailUrl = RadioLogos.logoFor(station, logos),
             type = BrowseType.OTHER,
+            modifier = Modifier.padding(horizontal = horizontalPadding),
             onClick = {
                 RadioPlayback.play(context, stations, index)
                 onPlayed()

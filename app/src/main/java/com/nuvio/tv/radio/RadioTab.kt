@@ -161,7 +161,8 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
             keyPrefix = "radio-a-z",
             title = { stringResource(R.string.radio_row_a_to_z, RadioLibrary.countryName(countryCode)) },
             stations = aToZ,
-            onPlayed = onPlayed
+            onPlayed = onPlayed,
+            horizontalPadding = 26.dp
         )
         if (rows.isEmpty()) {
             item(key = "radio-state") {
