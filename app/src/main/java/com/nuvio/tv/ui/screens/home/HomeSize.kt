@@ -13,6 +13,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import com.nuvio.tv.MAX_SUPPORTED_FONT_SCALE
 import com.nuvio.tv.mobile.rememberIsMobileView
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -32,8 +33,11 @@ internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: I
     fun screenDp(dp: Int): Int = ceil(dp * 100.0 / interfacePercent).toInt()
 
     companion object {
-        val INTERFACE_OPTIONS = (70..110 step 5).toList()
-        val TEXT_OPTIONS = (80..115 step 5).toList()
+        /** The steps of both sliders. */
+        val OPTIONS = listOf(75, 80, 90, 100, 110)
+
+        /** The step for a saved size, which may be from before these steps; halfway goes to the one nearer 100%. */
+        fun nearestOption(percent: Int): Int = OPTIONS.minWith(compareBy({ abs(it - percent) }, { abs(it - 100) }))
 
         private const val PREFS = "launcher_home_size"
         private const val KEY_INTERFACE = "interface_percent"
@@ -44,8 +48,8 @@ internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: I
 
         fun get(context: Context): HomeSize = _size.value ?: prefs(context).let {
             HomeSize(
-                interfacePercent = it.getInt(KEY_INTERFACE, 100).coerceIn(INTERFACE_OPTIONS.first(), INTERFACE_OPTIONS.last()),
-                textPercent = it.getInt(KEY_TEXT, 100).coerceIn(TEXT_OPTIONS.first(), TEXT_OPTIONS.last())
+                interfacePercent = nearestOption(it.getInt(KEY_INTERFACE, 100)),
+                textPercent = nearestOption(it.getInt(KEY_TEXT, 100))
             )
         }.also { _size.value = it }
 
