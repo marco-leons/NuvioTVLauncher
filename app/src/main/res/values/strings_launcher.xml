@@ -18,6 +18,8 @@
 <string name="now_playing_pause">Pause</string>
 <string name="now_playing_next">Next</string>
 <string name="now_playing_previous">Previous</string>
+<string name="now_playing_pin">Pin</string>
+<string name="now_playing_unpin">Unpin</string>
 <string name="launcher_app_open_failed">That app can\'t be opened</string>
     
 <string name="app_action_info">App Details (Uninstall)</string>
@@ -465,8 +467,15 @@
 <string name="launcher_settings_percent">%1$d%%</string>
 <string name="launcher_settings_section_now_playing">Now Playing</string>
 <string name="launcher_settings_now_playing_card">Now Playing on Home</string>
-<string name="launcher_settings_resume_after_video">Resume Music After a Video</string>
-<string name="launcher_settings_resume_after_video_desc">Music or radio that a video interrupted plays again when you leave the video, in Spotify and other apps too. When off, it waits on Home\'s Now Playing card until you press play.</string>
+<string name="launcher_settings_resume_after_video">Resume Pinned Media After a Video</string>
+<string name="launcher_settings_resume_after_video_desc">Music or radio you pinned on the Now Playing card plays again when you leave a video, in Spotify and other apps too. When off, it waits on the card until you press play.</string>
+<string name="launcher_settings_pin_hours">Keep Pin Active For</string>
+<string name="launcher_settings_pin_hours_desc">How long a pin on Now Playing lasts, counted from when you set it.</string>
+<string name="launcher_settings_pin_until_unpinned">Until Unpinned</string>
+<plurals name="launcher_settings_pin_hours_value">
+    <item quantity="one">%1$d Hour</item>
+    <item quantity="other">%1$d Hours</item>
+</plurals>
 <string name="launcher_settings_sports_scores">Sports Scores on Home</string>
 <string name="launcher_settings_sports_scores_desc">Your followed teams\' games and scores in the notification bar.</string>
 <string name="launcher_home_sports_live">Live</string>

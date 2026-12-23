@@ -1,17 +1,13 @@
 package com.nuvio.tv.core.media
 
 /**
- * Remembers the background audio (Spotify, Nuvio's own Music or radio) that a video interrupted, so it can be played
- * again once the video is over. It only decides: [NowPlaying] tells it what is going on, shows [earlier] on its card
+ * Notices when a video interrupts the pinned audio (Spotify, Nuvio's own Music or radio), so it can be played again
+ * once the video is over. It only decides: [NowPlaying] tells it what is going on, shows [earlier] on its card
  * and starts it again.
  *
  * Audio is named by [NowPlaying]'s keys (source and package).
  */
-internal class EarlierMedia(
-    /** Whether this audio can be started again (a OneTube video carried on as audio opens as a video instead). */
-    private val canReturn: (String) -> Boolean,
-    private val clock: () -> Long
-) {
+internal class EarlierMedia(private val clock: () -> Long) {
     /** What is going on right now. */
     data class Scene(
         /** Everything playing, Nuvio's own Music and radio included, its video players not. */
@@ -32,12 +28,17 @@ internal class EarlierMedia(
         REPLACE(5_000L)
     }
 
-    /** The audio a video interrupted, or null. */
-    var earlier: String? = null
-        private set
+    /** The audio to come back to after a video, or null: nothing else is remembered. */
+    var pinned: String? = null
+        set(value) {
+            if (field == value) return
+            field = value
+            stopIsByHand = false
+            clearEarlier()
+        }
 
-    /** The last audio heard in the background; the same as [earlier] during a video. */
-    var background: String? = null
+    /** The pinned audio once a video has interrupted it, until it plays again. */
+    var earlier: String? = null
         private set
 
     /** What [settle] will do if nothing changes for [Pending.waitMs]. */
@@ -55,10 +56,7 @@ internal class EarlierMedia(
         val before = scene
         scene = now
         val onHome = now.nuvioShown && !now.watching
-        if (earlier == null && onHome) {
-            now.playing.firstOrNull()?.let { if (background !in now.playing) background = it.takeIf(canReturn) }
-        }
-        val heard = background
+        val heard = pinned
         if (heard != null && heard in before.playing && heard !in now.playing) {
             stoppedAt = clock().takeUnless { stopIsByHand }
             stoppedWhileChoosing = now.choosing && !stopIsByHand
@@ -92,7 +90,6 @@ internal class EarlierMedia(
             Pending.RESUME -> earlier.also { resume = false }
             Pending.REPLACE -> {
                 clearEarlier()
-                background = scene.playing.firstOrNull(canReturn)
                 null
             }
         }
@@ -100,7 +97,7 @@ internal class EarlierMedia(
 
     /** The audio playing now is about to be paused on purpose, so a video right after doesn't count as the reason. */
     fun pausedByHand() {
-        if (background in scene.playing) stopIsByHand = true
+        if (pinned in scene.playing) stopIsByHand = true
     }
 
     /** [earlier] must not start by itself any more. It is still remembered. */
@@ -109,11 +106,6 @@ internal class EarlierMedia(
         stoppedAt = null
         stoppedWhileChoosing = false
         if (pending == Pending.RESUME) pending = Pending.NONE
-    }
-
-    fun forget() {
-        clearEarlier()
-        background = null
     }
 
     private fun clearEarlier() {
