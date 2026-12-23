@@ -178,22 +178,6 @@ internal fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusReques
     }
 }
 
-/** Draws the content smaller when it is taller than its space, so larger text (Home Size, Android's own) isn't cut off. */
-internal fun Modifier.shrinkToHeight(): Modifier = layout { measurable, constraints ->
-    val wanted = measurable.maxIntrinsicHeight(constraints.maxWidth)
-    // Never under half size: a space of no height (nothing left on screen) would ask for an endless width.
-    val scale = if (constraints.hasBoundedHeight) (constraints.maxHeight / wanted.coerceAtLeast(1).toFloat()).coerceIn(0.5f, 1f) else 1f
-    val maxWidth = if (constraints.hasBoundedWidth) (constraints.maxWidth / scale).toInt() else Constraints.Infinity
-    val placeable = measurable.measure(Constraints(minWidth = (constraints.minWidth / scale).toInt(), maxWidth = maxWidth))
-    layout((placeable.width * scale).roundToInt(), (placeable.height * scale).roundToInt()) {
-        placeable.placeWithLayer(0, 0) {
-            scaleX = scale
-            scaleY = scale
-            transformOrigin = TransformOrigin(0f, 0f)
-        }
-    }
-}
-
 /** What's playing's picture, or a note where it has none. */
 @Composable
 internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
@@ -251,5 +235,21 @@ private fun openPlayingApp(context: Context, now: NowPlayingInfo) {
         val pm = context.packageManager
         val intent = pm.getLeanbackLaunchIntentForPackage(now.packageName) ?: pm.getLaunchIntentForPackage(now.packageName)
         intent != null && runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+    }
+}
+
+/** Draws the content smaller when it is taller than its space, so larger text (Home Size, Android's own) isn't cut off. */
+internal fun Modifier.shrinkToHeight(): Modifier = layout { measurable, constraints ->
+    val wanted = measurable.maxIntrinsicHeight(constraints.maxWidth)
+    // Never under half size: a space of no height (nothing left on screen) would ask for an endless width.
+    val scale = if (constraints.hasBoundedHeight) (constraints.maxHeight / wanted.coerceAtLeast(1).toFloat()).coerceIn(0.5f, 1f) else 1f
+    val maxWidth = if (constraints.hasBoundedWidth) (constraints.maxWidth / scale).toInt() else Constraints.Infinity
+    val placeable = measurable.measure(Constraints(minWidth = (constraints.minWidth / scale).toInt(), maxWidth = maxWidth))
+    layout((placeable.width * scale).roundToInt(), (placeable.height * scale).roundToInt()) {
+        placeable.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
     }
 }

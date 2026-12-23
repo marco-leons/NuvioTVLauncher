@@ -355,7 +355,7 @@ internal fun HomeSportsCardBody(
                     stringResource(R.string.launcher_home_sports_team_scores, scorer.uppercase()),
                     color = Color(0xFF0B0C10),
                     fontSize = 10.sp,
-                    lineHeight = 12.sp, // the theme's 24 would be cut off by the banner at larger text sizes
+                    lineHeight = 12.sp, // theme-check: ok: the theme's 24 would be cut off by the banner at larger text sizes
                     fontWeight = FontWeight.Black,
                     letterSpacing = 0.04.em,
                     maxLines = 1
