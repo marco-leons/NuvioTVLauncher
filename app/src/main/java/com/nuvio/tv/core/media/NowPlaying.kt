@@ -419,10 +419,11 @@ object NowPlaying {
 
     /**
      * Opens the app that is playing, on its own player screen when it offers one (the session's activity), the way
-     * the stock home's card does. Falls back to [fallback] for any other package (a pinned app, say).
+     * the stock home's card does. Falls back to [fallback] for any other package (a pinned app, say), and on a TV for an
+     * app that has a phone version in it too ([hasPhoneVersion]).
      */
     fun open(context: Context, packageName: String, fallback: () -> Boolean): Boolean {
-        val c = shown?.takeIf { it.packageName == packageName }
+        val c = shown?.takeIf { it.packageName == packageName && !hasPhoneVersion(context, packageName) }
         val pending = c?.sessionActivity
         if (pending != null) {
             val sent = runCatching {
@@ -440,7 +441,17 @@ object NowPlaying {
                 return true
             }
         }
-        return fallback()
+        return fallback().also { opened -> if (opened) com.nuvio.tv.core.apps.RecentApps.note(context, packageName) }
+    }
+
+    /**
+     * On a TV: whether [packageName] opens one way on a TV and also has a phone's entry. Such an app often gives its
+     * phone player as the session's activity, and Android doesn't tell which screen that is.
+     */
+    private fun hasPhoneVersion(context: Context, packageName: String): Boolean {
+        val pm = context.packageManager
+        return !com.nuvio.tv.core.launcher.LauncherSetup.isPhone(context) &&
+            pm.getLeanbackLaunchIntentForPackage(packageName) != null && pm.getLaunchIntentForPackage(packageName) != null
     }
 
     private fun onSessionsChanged(list: List<MediaController>) {
