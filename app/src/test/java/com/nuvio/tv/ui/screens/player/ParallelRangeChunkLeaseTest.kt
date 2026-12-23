@@ -140,9 +140,10 @@ class ParallelRangeChunkLeaseTest {
         call(ParallelRangeDataSource.Companion, "releaseSessionBuffer", buffer, CHUNK, poolCap)
     }
 
-    private fun pooled(): Int =
+    // Counts [buffer] only: a download cancelled in an earlier test can still hand its own buffer back here.
+    private fun pooled(buffer: Any): Int =
         (ParallelRangeDataSource::class.java.getDeclaredField("globalBufferPool").apply { isAccessible = true }
-            .get(null) as Map<*, *>).values.sumOf { (it as Collection<*>).size }
+            .get(null) as Map<*, *>).values.sumOf { pool -> (pool as Collection<*>).count { it === buffer } }
 
     // Reads like the player: compares every byte with the file and reopens at the same position
     // after a failed read.
@@ -237,7 +238,7 @@ class ParallelRangeChunkLeaseTest {
         assertEquals(1, memory.freed.get())
         assertEquals(0, memory.badFrees.get())
         assertFalse(call(buffer, "lease") as Boolean)
-        assertEquals(0, pooled())
+        assertEquals(0, pooled(buffer))
     }
 
     @Test
@@ -261,7 +262,7 @@ class ParallelRangeChunkLeaseTest {
     fun `pooled memory is not reachable through the chunk that gave it back`() {
         val buffer = pooledBuffer(memory.allocate(CHUNK.toInt()))
         releaseSessionBuffer(buffer, 4)
-        assertEquals(1, pooled())
+        assertEquals(1, pooled(buffer))
         assertFalse(call(buffer, "lease") as Boolean)
         drainPool()
         assertEquals(1, memory.freed.get())
