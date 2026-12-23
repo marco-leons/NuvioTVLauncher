@@ -37,12 +37,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
@@ -62,6 +65,7 @@ import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+import kotlin.math.roundToInt
 
 /**
  * The stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
@@ -111,7 +115,7 @@ fun HomeNowPlayingCard(modifier: Modifier = Modifier, focusRequester: FocusReque
 private const val FADE_MS = 450
 
 @Composable
-private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequester?, onStop: () -> Unit) {
+internal fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequester?, onStop: () -> Unit) {
     val context = LocalContext.current
     // A glass card holding three buttons: the song (opens the app), play/pause and next. Focus outlines only the
     // button it is on, like the top bar's other buttons, so it is always clear which one OK will press.
@@ -136,7 +140,7 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequest
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 NowPlayingArt(now, 26.dp)
-                Column(modifier = Modifier.widthIn(max = 220.dp)) {
+                Column(modifier = Modifier.widthIn(max = 220.dp).shrinkToHeight()) {
                     Text(
                         text = now.title,
                         color = Color.White,
@@ -231,5 +235,21 @@ private fun openPlayingApp(context: Context, now: NowPlayingInfo) {
         val pm = context.packageManager
         val intent = pm.getLeanbackLaunchIntentForPackage(now.packageName) ?: pm.getLaunchIntentForPackage(now.packageName)
         intent != null && runCatching { context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+    }
+}
+
+/** Draws the content smaller when it is taller than its space, so larger text (Home Size, Android's own) isn't cut off. */
+internal fun Modifier.shrinkToHeight(): Modifier = layout { measurable, constraints ->
+    val wanted = measurable.maxIntrinsicHeight(constraints.maxWidth)
+    // Never under half size: a space of no height (nothing left on screen) would ask for an endless width.
+    val scale = if (constraints.hasBoundedHeight) (constraints.maxHeight / wanted.coerceAtLeast(1).toFloat()).coerceIn(0.5f, 1f) else 1f
+    val maxWidth = if (constraints.hasBoundedWidth) (constraints.maxWidth / scale).toInt() else Constraints.Infinity
+    val placeable = measurable.measure(Constraints(minWidth = (constraints.minWidth / scale).toInt(), maxWidth = maxWidth))
+    layout((placeable.width * scale).roundToInt(), (placeable.height * scale).roundToInt()) {
+        placeable.placeWithLayer(0, 0) {
+            scaleX = scale
+            scaleY = scale
+            transformOrigin = TransformOrigin(0f, 0f)
+        }
     }
 }

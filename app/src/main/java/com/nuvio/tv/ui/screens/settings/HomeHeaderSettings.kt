@@ -6,9 +6,7 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Cloud
-import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.LocationOn
-import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
@@ -42,23 +40,21 @@ import kotlinx.coroutines.launch
 internal fun HomeSizeSection() {
     val context = LocalContext.current
     val size = HomeSize.remembered()
-    PageChoice(
-        label = stringResource(R.string.launcher_settings_interface_size),
-        icon = Icons.Default.PhotoSizeSelectLarge,
-        description = stringResource(R.string.launcher_settings_interface_size_desc),
-        options = HomeSize.INTERFACE_OPTIONS,
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_interface_size),
+        subtitle = stringResource(R.string.launcher_settings_interface_size_desc),
+        values = HomeSize.INTERFACE_OPTIONS,
         selected = size.interfacePercent,
-        optionLabel = { stringResource(R.string.launcher_settings_percent, it) },
-        onSelect = { HomeSize.set(context, size.copy(interfacePercent = it)) }
+        valueText = stringResource(R.string.launcher_settings_percent, size.interfacePercent),
+        onValueChange = { HomeSize.set(context, size.copy(interfacePercent = it)) }
     )
-    PageChoice(
-        label = stringResource(R.string.launcher_settings_text_size),
-        icon = Icons.Default.FormatSize,
-        description = stringResource(R.string.launcher_settings_text_size_desc),
-        options = HomeSize.TEXT_OPTIONS,
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_text_size),
+        subtitle = stringResource(R.string.launcher_settings_text_size_desc),
+        values = HomeSize.TEXT_OPTIONS,
         selected = size.textPercent,
-        optionLabel = { stringResource(R.string.launcher_settings_percent, it) },
-        onSelect = { HomeSize.set(context, size.copy(textPercent = it)) }
+        valueText = stringResource(R.string.launcher_settings_percent, size.textPercent),
+        onValueChange = { HomeSize.set(context, size.copy(textPercent = it)) }
     )
 }
 
