@@ -9,20 +9,28 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.serialization.json.JsonElement
 import javax.inject.Inject
+import com.nuvio.tv.livetv.data.sharingRead
+import com.nuvio.tv.livetv.data.sharingWrite
 
 @HiltViewModel
 internal class SharingViewModel @Inject constructor(
     private val native: SharingNative, private val live: LiveTvPreferences,
     val profileManager: ProfileManager, private val auth: AuthManager,
     private val cloudSync: com.nuvio.tv.livetv.sync.LiveTvCloudSync,
+    private val accountSettings: com.nuvio.tv.core.sync.ProfileSettingsSyncService,
 ) : ViewModel(), SharingValues {
     val rules=SharingPolicy.state
-    val cloud=cloudSync.state
-    val parts=cloudSync.enabledParts
-    fun setPart(part:com.nuvio.tv.livetv.sync.SyncPart,on:Boolean)=cloudSync.setPart(part,on)
+    fun syncs(part:com.nuvio.tv.livetv.sync.SyncPart)=cloudSync.syncs(part)
+    /** Not a [run]: that holds a transaction, and the sync this starts must be able to read the settings. */
+    fun setPart(part:com.nuvio.tv.livetv.sync.SyncPart,on:Boolean) { viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
+        try {
+            cloudSync.setPart(part,on)
+            // Switched on again: take the account's copy before a change here is saved over it.
+            if(on && SharingCatalog.fields.any {it.syncPart==part && it.coreFeature!=null}) accountSettings.requestForegroundPull(force=true)
+        } catch(e:IllegalStateException) { mutableMessage.value=e.message }
+    } }
     private val mutableProfiles=MutableStateFlow<List<SharingProfile>>(emptyList())
     val profileList=mutableProfiles.asStateFlow()
     private val mutableBusy=MutableStateFlow(false)

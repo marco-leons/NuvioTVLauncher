@@ -1,0 +1,269 @@
+package com.nuvio.tv.ui.screens.settings
+
+import android.content.Context
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.R
+import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.foundation.layout.size
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.livetv.model.PlaylistSource
+import com.nuvio.tv.ui.theme.NuvioTheme
+import java.text.DateFormat
+import java.util.Date
+
+/** The Live TV pages of Settings, all drawn by [LiveTvSettingsContent]. */
+internal enum class LiveTvPage(
+    @androidx.annotation.StringRes val title: Int,
+    @androidx.annotation.StringRes val subtitle: Int
+) {
+    SOURCES(R.string.iptv_settings_playlists_guides, R.string.settings_live_sources_subtitle),
+    CHANNELS(R.string.settings_live_channels, R.string.settings_live_channels_subtitle),
+    GUIDE(R.string.iptv_settings_guide, R.string.settings_live_guide_subtitle),
+    WATCHING(R.string.settings_live_watching, R.string.settings_live_watching_subtitle),
+    RECORDINGS(R.string.iptv_settings_recordings, R.string.iptv_settings_recordings_tab_subtitle),
+    ON_DEMAND(R.string.iptv_settings_on_demand, R.string.iptv_settings_movies_and_shows_from_your_provider),
+    PARENTAL(R.string.iptv_settings_parental_controls, R.string.settings_live_parental_subtitle),
+    /** Opened from System, About & Diagnostics. */
+    REPORTS(R.string.settings_live_reports, R.string.settings_live_reports_subtitle)
+}
+
+/** Match Frame Rate's choices, worded as in Nuvio's own Playback settings. */
+internal fun frameRateModes(context: Context) = listOf(
+    Triple("OFF", context.getString(R.string.playback_afr_off), context.getString(R.string.playback_afr_off_sub)),
+    Triple("START", context.getString(R.string.playback_afr_on_start), context.getString(R.string.playback_afr_on_start_sub)),
+    Triple("START_STOP", context.getString(R.string.playback_afr_on_start_stop), context.getString(R.string.playback_afr_on_start_stop_sub))
+)
+
+internal fun clockModes(context: Context) = listOf(
+    "always" to context.getString(R.string.iptv_settings_always),
+    "panel" to context.getString(R.string.iptv_settings_with_player_controls),
+    "never" to context.getString(R.string.iptv_settings_never)
+)
+internal fun clockPositions(context: Context) = listOf(
+    "top_left" to context.getString(R.string.iptv_settings_top_left),
+    "top_right" to context.getString(R.string.iptv_settings_top_right),
+    "bottom_left" to context.getString(R.string.iptv_settings_bottom_left),
+    "bottom_right" to context.getString(R.string.iptv_settings_bottom_right)
+)
+internal fun padLabel(context: Context, minutes: Int): String = if (minutes <= 0) context.getString(R.string.playback_afr_off) else context.resources.getQuantityString(R.plurals.iptv_settings_minutes_short, minutes, minutes)
+
+internal fun clockSizes(context: Context) = listOf("small" to context.getString(R.string.iptv_settings_small), "medium" to context.getString(R.string.iptv_settings_medium), "large" to context.getString(R.string.iptv_settings_large))
+
+internal val EPG_OFFSETS = (-48..48).map { it * 30 }
+
+internal fun dnsLabel(context: Context, value: com.nuvio.tv.livetv.data.DnsChoice) = when (value) {
+    com.nuvio.tv.livetv.data.DnsChoice.SYSTEM -> context.getString(R.string.iptv_settings_dns_system)
+    com.nuvio.tv.livetv.data.DnsChoice.CLOUDFLARE -> context.getString(R.string.iptv_settings_dns_cloudflare)
+    com.nuvio.tv.livetv.data.DnsChoice.GOOGLE -> context.getString(R.string.iptv_settings_dns_google)
+}
+
+internal fun dnsDescription(context: Context, value: com.nuvio.tv.livetv.data.DnsChoice) = when (value) {
+    com.nuvio.tv.livetv.data.DnsChoice.SYSTEM -> context.getString(R.string.iptv_settings_dns_system_desc)
+    else -> context.getString(R.string.iptv_settings_dns_service_desc)
+}
+internal val REFRESH_HOURS = listOf(3, 6, 12, 24, 48, 72, 168)
+internal val BANNER_SECONDS = listOf(3, 5, 8, 10, 15)
+internal val FUTURE_DAYS = listOf(1, 2, 3, 5, 7, 10, 14)
+internal val PAST_HOURS = listOf(6, 12, 24, 48, 72, 168, 336)
+
+/** Time zones offered for a playlist's catch-up (the common ones IPTV servers run on). */
+internal fun catchupZones(context: Context) = listOf(
+    "UTC" to "UTC",
+    "Europe/London" to context.getString(R.string.iptv_settings_uk_ireland_london),
+    "Europe/Amsterdam" to context.getString(R.string.iptv_settings_central_europe_amsterdam_paris_berlin),
+    "Europe/Athens" to context.getString(R.string.iptv_settings_eastern_europe_athens_bucharest),
+    "Europe/Istanbul" to context.getString(R.string.iptv_settings_turkey_istanbul),
+    "Europe/Moscow" to context.getString(R.string.iptv_settings_moscow),
+    "Asia/Dubai" to context.getString(R.string.iptv_settings_gulf_dubai),
+    "Asia/Kolkata" to context.getString(R.string.iptv_settings_india),
+    "America/New_York" to context.getString(R.string.iptv_settings_us_eastern_new_york),
+    "America/Chicago" to context.getString(R.string.iptv_settings_us_central_chicago),
+    "America/Denver" to context.getString(R.string.iptv_settings_us_mountain_denver),
+    "America/Los_Angeles" to context.getString(R.string.iptv_settings_us_pacific_los_angeles)
+)
+
+/** A zone id in words: one of the list's names, else as found (e.g. "GMT+01:00"). */
+internal fun zoneName(context: Context, id: String): String =
+    catchupZones(context).firstOrNull { it.first == id }?.second ?: id
+
+/** The time on that zone's clock now, to match against the provider's. */
+internal fun zoneClock(context: Context, id: String): String =
+    java.text.SimpleDateFormat("HH:mm", context.settingsLocale)
+        .apply { timeZone = java.util.TimeZone.getTimeZone(id) }
+        .format(java.util.Date())
+
+internal fun catchupZoneLabel(context: Context, p: PlaylistSource): String = when {
+    p.catchupTimezone.isNotBlank() -> zoneName(context, p.catchupTimezone)
+    p.serverTimezone.isNotBlank() -> context.getString(R.string.iptv_settings_automatic_1_s, zoneName(context, p.serverTimezone))
+    else -> context.getString(R.string.iptv_settings_automatic)
+}
+
+internal fun offsetLabel(context: Context, min: Int): String {
+    if (min == 0) return context.getString(R.string.iptv_settings_none)
+    val sign = if (min > 0) "+" else "−"
+    val a = kotlin.math.abs(min)
+    return if (a % 60 == 0) context.getString(R.string.iptv_settings_1_s_2_s_h, sign, a / 60) else context.getString(R.string.iptv_settings_1_s_2_s_h_3_s_min, sign, a / 60, a % 60)
+}
+
+internal fun hoursLabel(context: Context, h: Int): String = when {
+    h >= 24 && h % 24 == 0 -> context.resources.getQuantityString(R.plurals.iptv_settings_days, h / 24, h / 24)
+    else -> context.resources.getQuantityString(R.plurals.iptv_settings_hours, h, h)
+}
+
+/** Typed into the channel name editor, this turns the hidden developer tools on or off. */
+internal const val DEVELOPER_WORD = "#nuviodev"
+
+internal fun sourceStatus(context: Context, enabled: Boolean, updated: Long, error: String?, count: String): String {
+    if (!enabled) return context.getString(R.string.iptv_settings_disabled)
+    val parts = mutableListOf<String>()
+    if (error != null) parts += context.getString(R.string.iptv_settings_error_1_s, error)
+    if (updated > 0) {
+        parts += count
+        parts += context.getString(R.string.iptv_settings_updated_at, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, context.settingsLocale).format(Date(updated)))
+    } else if (error == null) {
+        parts += context.getString(R.string.iptv_settings_not_downloaded_yet)
+    }
+    return parts.joinToString(" · ")
+}
+
+/** One section of a Live TV settings page: its icon, name and a one-line summary over its rows. */
+@Composable
+internal fun LiveSection(
+    title: String,
+    summary: String,
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    /** The page's first section takes the focus coming in (its first row). */
+    focusFirst: FocusRequester? = null,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    Column(
+        if (focusFirst != null) Modifier.focusRequester(focusFirst).focusGroup() else Modifier
+    ) {
+        SettingsGroupCard {
+            androidx.compose.foundation.layout.Row(
+                modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.xxs),
+                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp)
+            ) {
+                androidx.tv.material3.Icon(
+                    imageVector = icon,
+                    contentDescription = null,
+                    tint = NuvioTheme.colors.TextSecondary,
+                    modifier = Modifier.size(20.dp)
+                )
+                Column {
+                    Text(text = title, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+                    Text(text = summary, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+                }
+            }
+            content()
+        }
+    }
+}
+
+@Composable
+internal fun SubHeading(text: String) {
+    val context = LocalContext.current
+    Text(
+        text = text,
+        style = MaterialTheme.typography.labelMedium,
+        color = NuvioTheme.colors.TextTertiary,
+        modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
+    )
+}
+
+internal fun streamsPositionLabel(context: Context, v: String): String = when (v) {
+    "FIRST" -> context.getString(R.string.iptv_settings_first)
+    "AFTER_FIRST" -> context.getString(R.string.iptv_settings_after_the_first_addon)
+    else -> context.getString(R.string.iptv_settings_last)
+}
+
+private fun searchSectionLabel(context: Context, kind: String): String = when (kind) {
+    "live" -> context.getString(R.string.iptv_settings_live_tv_channels)
+    "ondemand" -> context.getString(R.string.iptv_settings_on_demand_your_provider)
+    else -> context.getString(R.string.iptv_settings_nuvio_catalogs_addons)
+}
+
+/**
+ * The search sections in order. OK picks one up (it's marked), Up and Down move it, OK again
+ * puts it down: the same way Reorder groups works in the guide.
+ */
+@Composable
+internal fun SearchOrderList(order: List<String>, onChange: (List<String>) -> Unit) {
+    val context = LocalContext.current
+    var moving by remember { mutableStateOf<String?>(null) }
+    val requesters = remember { order.associateWith { FocusRequester() } }
+    order.forEachIndexed { i, kind -> androidx.compose.runtime.key(kind) {
+        val isMoving = moving == kind
+        SettingsActionRow(
+            title = "${i + 1}   ${searchSectionLabel(context, kind)}",
+            subtitle = if (isMoving) context.getString(R.string.iptv_settings_up_down_to_move_it_ok_to_put) else null,
+            value = if (isMoving) context.getString(R.string.iptv_settings_moving) else null,
+            onClick = { moving = if (isMoving) null else kind },
+            modifier = Modifier
+                .focusRequester(requesters.getValue(kind))
+                .onPreviewKeyEvent { e ->
+                    if (!isMoving || e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                    val step = when (e.key) {
+                        Key.DirectionUp -> -1
+                        Key.DirectionDown -> 1
+                        else -> return@onPreviewKeyEvent false
+                    }
+                    val to = i + step
+                    if (to in order.indices) {
+                        onChange(order.toMutableList().apply { add(to, removeAt(i)) })
+                    }
+                    true // stays on the row being moved
+                }
+        )
+    } }
+    // The moved row keeps the highlight in its new place.
+    LaunchedEffect(order, moving) {
+        moving?.let { runCatching { requesters.getValue(it).requestFocus() } }
+    }
+}
+
+
+
+/** Translate display labels without changing stored theme or sync identifiers. */
+internal fun guideBackdropLabel(context: Context, id: String): String = context.getString(
+    when (com.nuvio.tv.livetv.ui.GuideBackdrops.normalize(id)) {
+        "onyx" -> R.string.iptv_settings_backdrop_onyx
+        "original" -> R.string.iptv_settings_backdrop_original
+        "arctic" -> R.string.iptv_settings_backdrop_arctic
+        "emerald" -> R.string.iptv_settings_backdrop_emerald
+        "rose" -> R.string.iptv_settings_backdrop_rose
+        "copper" -> R.string.iptv_settings_backdrop_copper
+        "graphite" -> R.string.iptv_settings_backdrop_graphite
+        else -> R.string.iptv_settings_backdrop_match_theme
+    }
+)
+
+internal fun expiryLabel(context: Context, account: com.nuvio.tv.livetv.model.PlaylistAccount): String? =
+    account.expiryLabel(locale = context.settingsLocale) { days, expired ->
+        when {
+            expired -> context.getString(R.string.iptv_settings_expiry_expired)
+            days <= 0 -> context.getString(R.string.iptv_settings_today)
+            else -> context.resources.getQuantityString(R.plurals.iptv_settings_days, days.coerceAtMost(Int.MAX_VALUE.toLong()).toInt(), days)
+        }
+    }

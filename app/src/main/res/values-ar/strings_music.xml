@@ -41,8 +41,6 @@
     <string name="music_account_sign_out_youtube">تسجيل الخروج من YouTube Music</string>
     <string name="music_account_qr">رمز QR لتسجيل الدخول</string>
     <string name="music_settings_screen_title">إعدادات الموسيقى</string>
-    <string name="music_settings_subtitle">التشغيل والصوت والتنزيلات والمؤقتات</string>
-    <string name="music_settings_hint">يسار / يمين للتغيير</string>
     <string name="music_settings_audio_quality">جودة الصوت</string>
     <string name="music_settings_autoplay">التشغيل التلقائي</string>
     <string name="music_settings_keep_playing">متابعة تشغيل الموسيقى</string>

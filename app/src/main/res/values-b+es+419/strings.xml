@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">intenta de nuevo en un momento.</string>
     <string name="error_state_issue_no_metadata_any_addon">Este id no pudo cargar los detalles porque ninguno de los addons instalados devolvió metadatos.</string>
     <string name="error_state_fix_no_metadata_any_addon">intenta con otro addon, desactiva \"Preferir addon de meta externo\" en los ajustes de Diseño, o confirma que un addon instalado soporta este id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ningún addon instalado soporta metadatos para </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ningún addon instalado soporta metadatos para "</string>
     <string name="error_state_prefix_no_addon_for_id">Ningún addon instalado pudo proporcionar metadatos para el id=</string>
     <string name="error_state_fix_no_supported_metadata">instala o actualiza un addon que soporte este tipo de contenido, y luego reintenta.</string>
     <string name="error_state_prefix_tried_meta_addons">Addons de meta probados:</string>
@@ -321,8 +321,6 @@
     <string name="appearance_font_subtitle">Elige tu fuente preferida</string>
     <string name="appearance_font_dialog_title">Elegir Fuente</string>
 
-    <string name="appearance_title">Apariencia</string>
-    <string name="appearance_subtitle">Elige tu tema de color e idioma</string>
     <string name="appearance_color_theme">Tema de color</string>
     <string name="appearance_color_theme_subtitle">Elige el color de acento usado en toda la app</string>
     <string name="theme_color_gold">Oro</string>
@@ -366,8 +364,6 @@
     <string name="appearance_startup_splash_subtitle">Muestra el logo y el indicador de carga después de seleccionar un perfil</string>
     <string name="appearance_settings_style">Estilo de configuración</string>
     <string name="appearance_settings_style_subtitle">Elige cómo se muestran las pantallas de configuración</string>
-    <string name="appearance_launcher_artwork">Ilustración del launcher</string>
-    <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Nuvio en la pantalla de inicio de tu TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
     <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos mientras la TV está inactiva</string>
     <string name="ambient_mode_enabled_subtitle">Llena la pantalla con imágenes de fondo después de un período sin usar el control remoto</string>
@@ -401,8 +397,6 @@
     <string name="settings_style_zen_desc">Diseño simple y plano</string>
     <string name="settings_style_horizon">Barra superior</string>
     <string name="settings_style_horizon_desc">Pestañas de navegación en la parte superior</string>
-    <string name="appearance_font_and_language">Fuente y idioma</string>
-    <string name="appearance_font_and_language_subtitle">Elige la tipografía y región usadas en toda la app</string>
     <string name="cd_selected">Seleccionado</string>
 
     <string name="about_title">Acerca de</string>
@@ -464,15 +458,8 @@
     <string name="licenses_attributions_libmpv_body">Utilizado como motor de reproducción en Android. El wrapper libmpv-android está licenciado bajo la licencia MIT; mpv/libmpv y los componentes nativos incluidos conservan los términos de licencia originales.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Experiencia</string>
-    <string name="settings_account">Cuenta</string>
     <string name="settings_profiles">Perfiles</string>
-    <string name="settings_layout">Diseño</string>
-    <string name="settings_content_discovery">Contenido y descubrimiento</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plugins, catálogos y fuentes de descubrimiento</string>
-    <string name="settings_content_discovery_addons_subtitle">Administrar add-ons, el orden de los catálogos y las colecciones</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrar repositorios y proveedores de streaming</string>
-    <string name="settings_integration">Integraciones</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta servicios de seguimiento y elige cuál usará Nuvio para tu Biblioteca y Continuar viendo.</string>
@@ -523,7 +510,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Avanzado</string>
-    <string name="settings_advanced_subtitle">Rendimiento, navegación, caché y diagnósticos</string>
     <string name="experience_mode_essential">Esencial</string>
     <string name="experience_mode_advanced">Avanzado</string>
     <string name="experience_mode_choose_title">Elige tu experiencia en Nuvio</string>
@@ -583,7 +569,6 @@
     <string name="experience_mode_switch_to_essential">Cambiar a Esencial</string>
     <string name="experience_mode_switch_to_essential_subtitle">Oculta las superficies de configuración avanzada sin cambiar tus valores guardados.</string>
     <string name="experience_mode_switch_to_advanced">Cambiar a Avanzado</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Cambia a Avanzado para acceder a toda la configuración.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Muestra configuraciones completas de diseño, plugins, integraciones, catálogos, colecciones y ajustes.</string>
     <string name="experience_mode_confirm_essential_title">¿Cambiar a Esencial?</string>
     <string name="experience_mode_confirm_advanced_title">¿Cambiar a Avanzado?</string>
@@ -602,7 +587,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Sin conexión</string>
-    <string name="advanced_section_performance">Rendimiento y navegación</string>
     <string name="advanced_section_diagnostics">Diagnósticos</string>
     <string name="advanced_sentry_reports">Reportes de fallos de Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Enviar reportes de fallos y ANR con contexto seguro. Activado de forma predeterminada.</string>
@@ -623,8 +607,6 @@
     <string name="sentry_keep_enabled">Mantener activado</string>
     <string name="sentry_turn_off">Desactivar</string>
     <string name="sentry_turn_on">Activar</string>
-    <string name="advanced_section_cache">Caché</string>
-    <string name="advanced_section_startup">Inicio y salida</string>
     <string name="advanced_section_network_tests">Pruebas de red</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Navegación horizontal rápida</string>
@@ -644,22 +626,15 @@
     <string name="advanced_remember_last_profile_subtitle">Recordar el último perfil seleccionado al iniciar</string>
     <string name="confirm_exit_toast">Presiona Atrás nuevamente para salir</string>
     <string name="settings_debug">Depuración</string>
-    <string name="settings_account_section_subtitle">Estado de cuenta y sincronización</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">biblioteca</string>
     <string name="account_stat_progress">progreso</string>
     <string name="account_stat_watched">visto</string>
-    <string name="settings_integrations_section">Integraciones</string>
-    <string name="settings_integrations_section_subtitle">Administrar integraciones disponibles</string>
     <string name="settings_tmdb_subtitle">Controles de enriquecimiento de metadatos</string>
     <string name="settings_mdblist_subtitle">Proveedores externos de calificaciones</string>
-    <string name="settings_animeskip_subtitle">Marcas de tiempo para omitir intros/outros de anime</string>
-    <string name="settings_debrid_subtitle">Fuentes experimentales de cuentas en la nube</string>
 
     <string name="settings_usenet_subtitle">Proveedores, indexadores, reproducción y diagnóstico</string>
-    <string name="playback_title">Ajustes de Reproducción</string>
-    <string name="playback_subtitle">Configurar reproducción de video y opciones de subtítulos</string>
     <string name="cd_decrease">Disminuir</string>
     <string name="cd_increase">Aumentar</string>
     <string name="action_cancel">Cancelar</string>
@@ -717,7 +692,6 @@
     <string name="contributors_profile_unavailable">Enlace al perfil de GitHub no disponible.</string>
 
     <string name="playback_section_player_title">Reproductor</string>
-    <string name="playback_section_player_title_desc">Reproductor predeterminado, motor interno y alternativa en caso de errores.</string>
     <string name="playback_section_stream_selection">Selección de streams</string>
     <string name="playback_section_stream_selection_desc">Cómo se selecciona un stream cuando presionas reproducir.</string>
     <string name="playback_section_up_next">A continuación</string>
@@ -726,8 +700,6 @@
     <string name="playback_section_skip_desc">Omitir intros, resúmenes y créditos.</string>
     <string name="playback_section_interface">Interfaz del reproductor</string>
     <string name="playback_section_interface_desc">Superposiciones, reloj y detalles mostrados durante la reproducción.</string>
-    <string name="playback_section_audio_only_desc">Idiomas, decodificación y salida de audio.</string>
-    <string name="playback_section_video_desc">Ajuste de frecuencia de cuadros, Dolby Vision y HDR.</string>
     <string name="playback_default_player">Reproductor predeterminado</string>
     <string name="playback_external_player_label">Reproductor externo</string>
     <string name="playback_afr_mode">Ajuste de frecuencia de cuadros</string>
@@ -785,7 +757,6 @@
     <string name="playback_external_send_skip_segments">Enviar marcas de tiempo de introducción y créditos finales</string>
     <string name="playback_external_send_skip_segments_sub">Envía las marcas de tiempo de omisión de introducción y créditos finales al reproductor externo para omitirlas automáticamente. Solo funciona en reproductores compatibles; los demás las ignorarán.</string>
     <string name="playback_section_subtitles">Subtítulos</string>
-    <string name="playback_section_subtitles_desc">Idioma, estilo y modo de renderizado.</string>
     <string name="playback_afr_off">Apagado</string>
     <string name="playback_afr_off_sub">No cambiar la tasa de refresco de la pantalla.</string>
     <string name="playback_afr_on_start">Al iniciar</string>
@@ -809,7 +780,6 @@
     <string name="playback_engine_exoplayer_desc">Mejor compatibilidad con las funciones actuales de Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Usa libmpv con controles OSD de Nuvio. Experimental.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Barras en negro real</string>
     <string name="playback_true_black_letterbox_sub">Deja las barras alrededor de la imagen sin pintar para que el HDR mantenga el negro real. Mantén esta opción desactivada si aparece una línea brillante en las barras.</string>
     <string name="playback_exo_chapters_title">Mostrar capítulos</string>
@@ -840,7 +810,6 @@
     <string name="audio_night_mode_strong_desc">Hasta +15 dB, para ver contenido de noche con el volumen bajo</string>
     <string name="audio_remember_delay_per_device">Recordar retraso de audio por dispositivo</string>
     <string name="audio_remember_delay_per_device_sub">Guardar y restaurar el retraso de audio del reproductor para la salida de audio actual</string>
-    <string name="audio_advanced_section">Audio Avanzado</string>
     <string name="audio_advanced_warning">Estos ajustes pueden causar problemas en algunos dispositivos. Cámbialos solo si sabes lo que haces.</string>
     <string name="audio_number_of_channels">Número de canales</string>
     <string name="audio_number_of_channels_desc">Configura la disposición de altavoces utilizada para la mezcla descendente de FFmpeg.</string>
@@ -956,7 +925,6 @@
     <string name="sub_shadow_opacity">Opacidad de la sombra</string>
     <string name="sub_shadow_size">Tamaño de la sombra</string>
     <string name="sub_reset_appearance">Restablecer apariencia</string>
-    <string name="sub_advanced_section">Renderizado Avanzado de Subtítulos</string>
     <string name="sub_libass">Usar libass para subtítulos ASS/SSA</string>
     <string name="sub_libass_sub">Renderizado avanzado ASS/SSA (estilos, posicionamiento, animaciones)</string>
     <string name="sub_libass_render_scale">Resolución de renderizado de subtítulos</string>
@@ -1029,8 +997,6 @@
     <string name="autoplay_regex_presets">Ajustes Preestablecidos</string>
     <string name="autoplay_invalid_regex">Patrón regex inválido</string>
 
-    <string name="layout_title">Ajustes de Diseño</string>
-    <string name="layout_subtitle">Ajustar el diseño de inicio, visibilidad de contenido y comportamiento de pósteres</string>
     <string name="layout_classic">Vista Clásica</string>
     <string name="layout_grid">Vista de Cuadrícula</string>
     <string name="layout_modern">Vista Moderna</string>
@@ -1038,15 +1004,10 @@
     <string name="layout_grid_desc">Explora todo en una cuadrícula vertical con una sección destacada</string>
     <string name="layout_modern_desc">Sección destacada fija con una sola fila activa para navegación más rápida</string>
     <string name="layout_section_home">Diseño de Inicio</string>
-    <string name="layout_section_home_desc">Elige la estructura y la fuente de la sección destacada.</string>
     <string name="layout_landscape_posters">Pósteres Apaisados</string>
     <string name="layout_landscape_posters_sub">Alternar entre tarjetas verticales y apaisadas en la Vista Moderna.</string>
     <string name="layout_hero_catalogs">Catálogos Destacados</string>
     <string name="layout_hero_catalogs_sub">Selecciona uno o más catálogos para el contenido destacado.</string>
-    <string name="layout_section_content">Contenido de Inicio</string>
-    <string name="layout_section_content_desc">Controla lo que aparece en inicio y búsqueda.</string>
-    <string name="layout_section_sidebar">Barra lateral y navegación</string>
-    <string name="layout_section_sidebar_desc">Estilo de la barra lateral y dónde aparece Descubrir.</string>
     <string name="layout_section_card_depth_desc">Iluminación de los bordes y brillo en las tarjetas de imágenes.</string>
     <string name="layout_section_custom_poster_desc">Usar imágenes de un servicio externo de pósters.</string>
     <string name="layout_collapse_sidebar">Contraer Barra Lateral</string>
@@ -1080,8 +1041,6 @@
     <string name="layout_catalog_type_sub">Mostrar el sufijo de tipo junto al nombre del catálogo (Película/Serie).</string>
     <string name="layout_hide_unreleased">Ocultar contenido no estrenado</string>
     <string name="layout_hide_unreleased_sub">Ocultar películas y series que aún no se han estrenado.</string>
-    <string name="layout_section_detail">Página de Detalles</string>
-    <string name="layout_section_detail_desc">Ajustes para las pantallas de detalles y episodios.</string>
     <string name="layout_overall_ratings">Calificaciones generales</string>
     <string name="layout_overall_ratings_sub_on">Se muestran las calificaciones estándar y de TMDB.</string>
     <string name="layout_overall_ratings_sub_off">Las calificaciones estándar y de TMDB están ocultas. La configuración del proveedor de MDBList tiene prioridad en las páginas de detalles.</string>
@@ -1090,10 +1049,7 @@
     <string name="layout_ratings_show">Mostrar</string>
     <string name="layout_ratings_hide">Ocultar</string>
     <string name="layout_ratings_hide_unwatched">Ocultar no vistos</string>
-    <string name="layout_section_streams">Streams</string>
-    <string name="layout_section_streams_desc">Configuración de visualización para los resultados de streams y los paneles de fuentes del reproductor.</string>
     <string name="layout_section_continue_watching">Continuar viendo</string>
-    <string name="layout_section_continue_watching_desc">Configuraciones para la sección Continuar viendo.</string>
     <string name="layout_cw_enabled">Mostrar Continuar viendo</string>
     <string name="layout_cw_enabled_sub">Mostrar la fila de Continuar viendo en la pantalla de inicio.</string>
     <string name="layout_use_episode_thumbnails_cw">Usar miniaturas de episodios en "Continuar viendo"</string>
@@ -1309,7 +1265,6 @@
     <string name="mdblist_library_lists_summary">%1$d de %2$d visibles</string>
     <string name="tracking_mdblist_features_title">Funciones de MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Configuración específica de MDBList</string>
-    <string name="debrid_title">Servicios conectados</string>
     <string name="debrid_subtitle">Conecta cuentas para enlaces y acceso a la biblioteca</string>
     <string name="debrid_experimental_notice">Estas integraciones son experimentales y pueden mantenerse, modificarse o eliminarse más adelante.</string>
     <string name="debrid_cloud_library">Biblioteca en la nube</string>
@@ -1711,8 +1666,6 @@
     <string name="addon_confirm_total_catalogs">Total de catálogos: %1$d</string>
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
 
-    <string name="catalog_order_title">Reordenar Catálogos de Inicio</string>
-    <string name="catalog_order_subtitle">Esto controla el orden de la fila de catálogos en Inicio (Clásico + Moderno + Cuadrícula).</string>
     <string name="catalog_order_follow_addons">Seguir el orden de los addons</string>
     <string name="catalog_order_follow_addons_desc">Los catálogos siguen el orden definido en los addons. Las colecciones aún pueden moverse entre addons.</string>
     <string name="catalog_order_empty">Aún no hay catálogos de inicio disponibles.</string>
@@ -2114,7 +2067,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Cargando\u2026</string>
     <string name="account_sync_description">Sincroniza tu biblioteca, progreso, addons y plugins en todos tus dispositivos.</string>
-    <string name="account_sync_restart_note">La sincronización no es en tiempo real entre dispositivos activos. Reinicia este dispositivo después de iniciar sesión o para aplicar cambios realizados en otro lugar.</string>
     <string name="account_signin_qr_title">Iniciar Sesión con QR</string>
     <string name="account_signin_qr_subtitle">Escanea un código QR y completa el inicio de sesión por correo en tu teléfono</string>
     <string name="account_signin_email_title">Iniciar sesión</string>
@@ -3307,8 +3259,6 @@
     <string name="autosync_status_failed">Fallido</string>
     <string name="stream_resume_from_time">Reanudar desde %1$s</string>
     <string name="stream_resume_from_percent">Reanudar desde el %1$d%%</string>
-    <string name="settings_home_screen_rows">Filas de la pantalla de inicio</string>
-    <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
         <string name="player_disc_titles">Títulos de discos</string>
     <string name="player_disc_title_feature">Título principal · %1$d min</string>
     <string name="player_disc_title_extra">Extra · %1$d min</string>

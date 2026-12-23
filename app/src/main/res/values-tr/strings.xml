@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">biraz bekleyip tekrar deneyin.</string>
     <string name="error_state_issue_no_metadata_any_addon">Yüklü eklentilerin hiçbiri bilgi döndürmediği için bu içeriğin detaylarını yükleyemedik.</string>
     <string name="error_state_fix_no_metadata_any_addon">başka eklenti deneyin, Düzen menüsünden \"Harici meta eklentisini tercih et\" ayarını kapatın veya yüklü eklentinizden birinin bu içeriği desteklediğinden emin olun.</string>
-    <string name="error_state_prefix_no_supported_metadata">Bunun için detayları destekleyen kurulu bir eklenti yok: </string>
+    <string name="error_state_prefix_no_supported_metadata">"Bunun için detayları destekleyen kurulu bir eklenti yok: "</string>
     <string name="error_state_prefix_no_addon_for_id">Şu kimlik için bilgi sağlayabilen bir eklenti bulunamadı: id=</string>
     <string name="error_state_fix_no_supported_metadata">bu içerik türünü destekleyen bir eklenti yükleyin veya güncelleyip tekrar deneyin.</string>
     <string name="error_state_prefix_tried_meta_addons">Denenen bilgi eklentileri:</string>
@@ -317,8 +317,6 @@
     <string name="appearance_font_dialog_title">Yazı Tipi Seçimi</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Görünüm</string>
-    <string name="appearance_subtitle">Renk temanızı ve dilinizi seçin</string>
     <string name="appearance_color_theme">Renk Teması</string>
     <string name="appearance_color_theme_subtitle">Uygulamanın vurgu rengini değiştirin</string>
     <string name="theme_color_gold">Altın</string>
@@ -362,8 +360,6 @@
     <string name="appearance_startup_splash_subtitle">Profil seçildikten sonra logoyu ve yükleme göstergesini göster</string>
     <string name="appearance_settings_style">Ayarlar Stili</string>
     <string name="appearance_settings_style_subtitle">Ayar ekranlarının nasıl görüneceğini seç</string>
-    <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
-    <string name="appearance_launcher_artwork_subtitle">Nuvio\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
     <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görseller gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
@@ -397,8 +393,6 @@
     <string name="settings_style_zen_desc">Basit, düz düzen</string>
     <string name="settings_style_horizon">Üst Çubuk</string>
     <string name="settings_style_horizon_desc">Gezinme sekmeleri üstte</string>
-    <string name="appearance_font_and_language">Yazı Tipi ve Dil</string>
-    <string name="appearance_font_and_language_subtitle">Uygulama dilini ve arayüz yazı tipini özelleştirin</string>
     <string name="cd_selected">Seçili</string>
 
     <!-- AboutScreen -->
@@ -461,15 +455,8 @@
     <string name="licenses_attributions_libmpv_body">Android oynatma motoru olarak kullanılır. libmpv-android sarmalayıcısı MIT lisansı altındadır; mpv/libmpv ve paketlenmiş yerel bileşenler kendi lisanslarını korur.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Deneyim</string>
-    <string name="settings_account">Hesap</string>
     <string name="settings_profiles">Profiller</string>
-    <string name="settings_layout">Düzen</string>
-    <string name="settings_content_discovery">İçerik ve Keşif</string>
-    <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
-    <string name="settings_content_discovery_addons_subtitle">Eklentileri, katalog sırasını ve koleksiyonları yönetin</string>
     <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
-    <string name="settings_integration">Entegrasyonlar</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_tracking_title">Takip</string>
     <string name="settings_tracking_description">Takip servislerini bağla ve Kütüphane ile İzlemeye Devam Et için hangisinin kullanılacağını seç.</string>
@@ -499,7 +486,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Gelişmiş</string>
-    <string name="settings_advanced_subtitle">Ağ hızı tanılaması çalıştır</string>
 
     <!-- ExperienceMode -->
     <string name="experience_mode_essential">Basit</string>
@@ -561,7 +547,6 @@
     <string name="experience_mode_switch_to_essential">Basit\'e geç</string>
     <string name="experience_mode_switch_to_essential_subtitle">Kaydedilen değerleri değiştirmeden gelişmiş kurulum ekranlarını gizle.</string>
     <string name="experience_mode_switch_to_advanced">Gelişmiş\'e geç</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Tam ayar yüzeyine geçmek için Gelişmiş\'i seçin.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Tam düzen, uzantı, entegrasyon, katalog, koleksiyon ve ayar kontrollerini göster.</string>
     <string name="experience_mode_confirm_essential_title">Basit\'e geçilsin mi?</string>
     <string name="experience_mode_confirm_advanced_title">Gelişmiş\'e geçilsin mi?</string>
@@ -580,7 +565,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Çevrimdışı</string>
-    <string name="advanced_section_performance">Performans</string>
     <string name="advanced_section_diagnostics">Teşhis</string>
     <string name="advanced_sentry_reports">Sentry çökme raporları</string>
     <string name="advanced_sentry_reports_subtitle">Güvenli bağlamla çökme ve ANR raporları gönder. Varsayılan olarak açık.</string>
@@ -601,8 +585,6 @@
     <string name="sentry_keep_enabled">Açık kalsın</string>
     <string name="sentry_turn_off">Kapat</string>
     <string name="sentry_turn_on">Aç</string>
-    <string name="advanced_section_cache">Önbellek</string>
-    <string name="advanced_section_startup">Başlangıç ve Çıkış</string>
     <string name="advanced_section_network_tests">Ağ Testleri</string>
     <string name="advanced_section_dv_diagnostics">DV Tanılama</string>
     <string name="advanced_fast_horizontal_navigation">Hızlı Yatay Gezinme</string>
@@ -620,22 +602,15 @@
     <string name="advanced_remember_last_profile_subtitle">Uygulama açılışında profil seçme ekranını atlar</string>
     <string name="confirm_exit_toast">Çıkmak için tekrar geri tuşuna basın</string>
     <string name="settings_debug">Hata Ayıklama</string>
-    <string name="settings_account_section_subtitle">Hesap ve senkronizasyon durumu</string>
     <string name="account_stat_addons">eklentiler</string>
     <string name="account_stat_plugins">uzantılar</string>
     <string name="account_stat_library">kütüphane</string>
     <string name="account_stat_progress">ilerleme</string>
     <string name="account_stat_watched">izlenen</string>
-    <string name="settings_integrations_section">Entegrasyonlar</string>
-    <string name="settings_integrations_section_subtitle">Mevcut entegrasyonları yönetin</string>
     <string name="settings_tmdb_subtitle">Meta veri zenginleştirme kontrolleri</string>
     <string name="settings_mdblist_subtitle">Harici değerlendirme sağlayıcıları</string>
-    <string name="settings_animeskip_subtitle">Anime jeneriklerini (intro/outro) otomatik atlama ayarları</string>
-    <string name="settings_debrid_subtitle">Deneysel bulut hesabı kaynakları</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Oynatma Ayarları</string>
-    <string name="playback_subtitle">Video oynatma ve altyazı seçeneklerini yapılandırın</string>
     <string name="cd_decrease">Azalt</string>
     <string name="cd_increase">Artır</string>
     <string name="action_cancel">İptal</string>
@@ -693,7 +668,6 @@
     <string name="contributors_hide_kofi_qr">Ko-fi QR Kodunu Gizle</string>
     <string name="contributors_profile_unavailable">Bu kişinin GitHub profiline ulaşılamıyor.</string>
     <string name="playback_section_player_title">Oynatıcı</string>
-    <string name="playback_section_player_title_desc">Varsayılan oynatıcı, dahili motor ve hata durumunda alternatif oynatıcı.</string>
     <string name="playback_section_stream_selection">Yayın Seçimi</string>
     <string name="playback_section_stream_selection_desc">Oynat\'a bastığınızda yayının nasıl seçileceğini belirler.</string>
     <string name="playback_section_up_next">Sıradaki</string>
@@ -702,8 +676,6 @@
     <string name="playback_section_skip_desc">Açılışları, özetleri ve jenerikleri atla.</string>
     <string name="playback_section_interface">Oynatıcı Arayüzü</string>
     <string name="playback_section_interface_desc">Oynatma sırasında gösterilen katmanlar, saat ve ayrıntılar.</string>
-    <string name="playback_section_audio_only_desc">Diller, kod çözme ve ses çıkışı.</string>
-    <string name="playback_section_video_desc">Kare hızı eşleştirme, Dolby Vision ve HDR.</string>
     <string name="playback_default_player">Varsayılan Oynatıcı</string>
     <string name="playback_external_player_label">Harici Oynatıcı</string>
     <string name="playback_afr_mode">Kare Hızı Eşleştirme</string>
@@ -763,7 +735,6 @@
     <string name="playback_external_send_skip_segments">Açılış ve kapanış zaman damgalarını gönder</string>
     <string name="playback_external_send_skip_segments_sub">Bulunan açılış/kapanış atlama zamanlarını otomatik atlama için harici oynatıcıya iletir. Bunu destekleyen oynatıcılarda çalışır; diğerleri yok sayar.</string>
     <string name="playback_section_subtitles">Altyazılar</string>
-    <string name="playback_section_subtitles_desc">Dil, stil ve oluşturma modu.</string>
     <string name="playback_afr_off">Kapalı</string>
     <string name="playback_afr_off_sub">Ekran yenileme hızını değiştirme.</string>
     <string name="playback_afr_on_start">Başlarken</string>
@@ -787,7 +758,6 @@
     <string name="playback_engine_exoplayer_desc">Nuvio\'nun mevcut özellikleriyle en uyumlu seçenek.</string>
     <string name="playback_engine_mvplayer_desc">Nuvio ekran kontrolleriyle libmpv kullanır. Deneysel.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Gerçek siyah bantlar</string>
     <string name="playback_true_black_letterbox_sub">Açıkken görüntünün etrafındaki bantlar boyanmaz ve HDR ekranda gerçek siyah kalır. Bantlarda parlak bir çizgi görürsen kapalı bırak.</string>
     <string name="playback_exo_chapters_title">Sahneleri göster</string>
@@ -820,7 +790,6 @@
     <string name="audio_night_mode_strong_desc">+15 dB\'ye kadar, gece geç saatlerde düşük sesle izlemek için</string>
     <string name="audio_remember_delay_per_device">Her Cihaz İçin Ses Gecikmesini Hatırla</string>
     <string name="audio_remember_delay_per_device_sub">Mevcut ses çıkış cihazı için oynatıcıdaki ses gecikmesini kaydet ve geri yükle</string>
-    <string name="audio_advanced_section">Gelişmiş Ses</string>
     <string name="audio_advanced_warning">Bu ayarlar bazı cihazlarda sorunlara neden olabilir. Yalnızca ne yaptığınızı biliyorsanız değiştirin.</string>
     <string name="audio_number_of_channels">Kanal sayısı</string>
     <string name="audio_number_of_channels_desc">FFmpeg downmix için kullanılacak hoparlör düzenini belirler.</string>
@@ -915,7 +884,6 @@
     <string name="sub_hdr_brightness">HDR Parlaklığı</string>
     <string name="sub_hdr_dim_player_controls">HDR\'de oynatıcı kontrollerini kıs</string>
     <string name="sub_hdr_dim_player_controls_sub">HDR ve Dolby Vision videolarda gösterilen oynatıcı kontrollerine ve menülerine de HDR parlaklığını uygula</string>
-    <string name="sub_advanced_section">Gelişmiş Altyazı Oluşturma</string>
     <string name="sub_appearance">Altyazı Görünümü</string>
     <string name="sub_appearance_desc">Yazı tipi, renkler, arka plan ve gölge</string>
     <string name="sub_appearance_hint">Metin altyazılarına uygulanır. Stilli ASS ve resim altyazıları özgün görünümlerini korur.</string>
@@ -1011,8 +979,6 @@
     <string name="autoplay_invalid_regex">Geçersiz regex deseni</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Düzen Ayarları</string>
-    <string name="layout_subtitle">Ana sayfa düzenini, içerik görünürlüğünü ve poster davranışını ayarlayın</string>
     <string name="layout_classic">Klasik Görünüm</string>
     <string name="layout_grid">Izgara Görünümü</string>
     <string name="layout_modern">Modern Görünüm</string>
@@ -1020,15 +986,10 @@
     <string name="layout_grid_desc">Tüm içerikleri dev bir bölümde dikey ızgara ile inceleyin</string>
     <string name="layout_modern_desc">Daha hızlı gezinme için tek aktif satırlı sabit hero alanı</string>
     <string name="layout_section_home">Ana Sayfa Düzeni</string>
-    <string name="layout_section_home_desc">Yapıyı ve ana gösterim (hero) kaynağını seçin.</string>
     <string name="layout_landscape_posters">Yatay Poster Modu</string>
     <string name="layout_landscape_posters_sub">Her yerde yatay kartlar kullan.</string>
     <string name="layout_hero_catalogs">Geniş Gösterim Katalogları (Hero)</string>
     <string name="layout_hero_catalogs_sub">Ana alandaki içerikler için bir veya daha fazla katalog seçin.</string>
-    <string name="layout_section_content">Ana Sayfa İçeriği</string>
-    <string name="layout_section_content_desc">Ana sayfada ve aramada nelerin görüneceğini kontrol edin.</string>
-    <string name="layout_section_sidebar">Kenar Çubuğu ve Gezinme</string>
-    <string name="layout_section_sidebar_desc">Kenar çubuğu stili ve Keşfet\'in nerede görüneceği.</string>
     <string name="layout_section_card_depth_desc">Görsel kartlarda kenar ışığı ve parlaklık.</string>
     <string name="layout_section_custom_poster_desc">Harici bir poster servisinden görseller kullanın.</string>
     <string name="layout_collapse_sidebar">Yan Menüyü Daralt</string>
@@ -1061,8 +1022,6 @@
     <string name="layout_catalog_type_sub">Katalog adının yanında tür sonekini (Film/Dizi) göster.</string>
     <string name="layout_hide_unreleased">Yayınlanmamış İçerikleri Gizle</string>
     <string name="layout_hide_unreleased_sub">Henüz yayınlanmamış film ve dizileri gizler.</string>
-    <string name="layout_section_detail">Detay Sayfası</string>
-    <string name="layout_section_detail_desc">Detay ve bölüm ekranları için ayarlar.</string>
     <string name="layout_overall_ratings">Genel Puanlar</string>
     <string name="layout_overall_ratings_sub_on">Standart ve TMDB puanları gösterilir.</string>
     <string name="layout_overall_ratings_sub_off">Standart ve TMDB puanları gizlenir. Detay sayfalarında MDBList sağlayıcı ayarları önceliklidir.</string>
@@ -1071,10 +1030,7 @@
     <string name="layout_ratings_show">Göster</string>
     <string name="layout_ratings_hide">Gizle</string>
     <string name="layout_ratings_hide_unwatched">İzlenmeyenleri Gizle</string>
-    <string name="layout_section_streams">Yayınlar</string>
-    <string name="layout_section_streams_desc">Yayın sonuçları ve oynatıcı kaynak panelleri için ekran ayarları.</string>
     <string name="layout_section_continue_watching">İzlemeye Devam Et</string>
-    <string name="layout_section_continue_watching_desc">İzlemeye Devam Et bölümü için ayarlar.</string>
     <string name="layout_cw_enabled">İzlemeye Devam Et\'i Göster</string>
     <string name="layout_cw_enabled_sub">Ana ekranda İzlemeye Devam Et satırını gösterir.</string>
     <string name="layout_use_episode_thumbnails_cw">İzlemeye Devam Et\'de bölüm küçük resimleri kullan</string>
@@ -1279,7 +1235,6 @@
     <string name="mdblist_library_lists_summary">%1$d / %2$d gösteriliyor</string>
     <string name="tracking_mdblist_features_title">MDBList özellikleri</string>
     <string name="tracking_mdblist_features_subtitle">MDBList\'e özel ayarlar</string>
-    <string name="debrid_title">Bağlı Servisler</string>
     <string name="debrid_subtitle">Bağlantılar ve kütüphane erişimi için hesapları bağlayın</string>
     <string name="debrid_experimental_notice">Bu entegrasyonlar deneyseldir; daha sonra tutulabilir, değiştirilebilir veya kaldırılabilir.</string>
     <string name="debrid_cloud_library">Bulut kütüphanesi</string>
@@ -1675,8 +1630,6 @@
     <string name="addon_pending_collections_replace">%1$d koleksiyon mevcut koleksiyonların yerine geçecek</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Ana Sayfa Kataloglarını Yeniden Sırala</string>
-    <string name="catalog_order_subtitle">Bu seçenek, Ana sayfadaki katalog satırı sırasını (Klasik/Modern/Izgara) kontrol eder.</string>
     <string name="catalog_order_follow_addons">Eklenti sırasını takip et</string>
     <string name="catalog_order_follow_addons_desc">Kataloglar eklenti manifest sırasına göre dizilir. Koleksiyonlar yine eklentiler arasında taşınabilir.</string>
     <string name="catalog_order_empty">Henüz mevcut ana sayfa kataloğu yok.</string>
@@ -2079,7 +2032,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Yükleniyor\u2026</string>
     <string name="account_sync_description">Kütüphanenizi, görüntüleme ilerlemenizi, eklentilerinizi ve uzantılarınızı cihazlar arasında eşitleyin.</string>
-    <string name="account_sync_restart_note">Eşitleme tüm cihazlarda anında gerçekleşmez. Hesabınıza girdikten veya başka bir yerde yaptığınız değişiklikleri görebilmek için cihazı yeniden başlatın.</string>
     <string name="account_signin_qr_title">QR ile Oturum Aç</string>
     <string name="account_signin_qr_subtitle">QR kodunu taratıp e-posta ile girişinizi telefondan tamamlayın</string>
     <string name="account_signin_email_title">Giriş Yap</string>
@@ -3274,8 +3226,6 @@
     <string name="autosync_label_synced">Otomatik eşitlendi</string>
     <string name="stream_resume_from_time">%1$s konumundan devam et</string>
     <string name="stream_resume_from_percent">%1$d%% konumundan devam et</string>
-    <string name="settings_home_screen_rows">Ana Ekran Satırları</string>
-    <string name="settings_home_screen_rows_subtitle">Ana ekranınızdaki satırların sırasını seçin</string>
     <string name="episodes_cd_rewatched">Yeniden izlendi</string>
     <string name="episodes_mark_rewatched">Yeniden izlendi olarak işaretle</string>
     <string name="episodes_mark_not_rewatched">Yeniden izlenmedi olarak işaretle</string>

@@ -60,6 +60,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.sports.setViewing
 
 /**
  * Your followed teams' score in Home's top bar, in Now Playing's spot (HomeTopBarPlayingSlot). A live game
@@ -73,7 +74,7 @@ internal interface HomeSportsEntryPoint {
     fun sportsRepository(): SportsRepository
 }
 
-/** The Settings → Launcher switch (on by default) and the games dismissed with a held OK. */
+/** The Settings → Home → Header switch (on by default) and the games dismissed with a held OK. */
 object HomeSportsScores {
     private const val PREFS = "launcher_home_sports"
     private const val KEY_ON = "card_on_home"
@@ -354,6 +355,7 @@ internal fun HomeSportsCardBody(
                     stringResource(R.string.launcher_home_sports_team_scores, scorer.uppercase()),
                     color = Color(0xFF0B0C10),
                     fontSize = 10.sp,
+                    lineHeight = 12.sp, // theme-check: ok: the theme's 24 would be cut off by the banner at larger text sizes
                     fontWeight = FontWeight.Black,
                     letterSpacing = 0.04.em,
                     maxLines = 1

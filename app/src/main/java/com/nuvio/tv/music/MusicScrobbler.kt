@@ -77,6 +77,7 @@ object MusicScrobbler {
     @Synchronized
     fun init(context: Context) {
         val app = context.applicationContext
+        com.nuvio.tv.radio.RadioScrobble.init(app)
         val store = MusicSecurePreferences.open(app, SECURE_PREFS, PLAIN_PREFS, LEGACY_PREFS)
         prefs = store
         val username = store.getString(KEY_USERNAME, "").orEmpty()
@@ -178,6 +179,7 @@ object MusicScrobbler {
                 val config = _config.value
                 if (!config.enabled || !config.configured) return@collect
                 val song = state.song ?: return@collect
+                if (com.nuvio.tv.radio.RadioStation.isRadio(song)) return@collect
                 if (song.videoId != lastSongId) {
                     lastSongId = song.videoId
                     lastPositionMs = 0L
@@ -205,6 +207,27 @@ object MusicScrobbler {
                 }
             }
         }
+    }
+
+    /** A song a radio station named is on air now (RadioScrobble checks it's worth sending). */
+    internal fun radioNowPlaying(artist: String, title: String) {
+        val config = _config.value
+        if (config.enabled && config.configured) updateNowPlaying(config, Song(videoId = "", title = title, artist = artist, thumbnailUrl = null))
+    }
+
+    /** A song a radio station named, heard from [startedAtSec] for [durationMs]. */
+    internal fun radioScrobble(artist: String, title: String, startedAtSec: Long, durationMs: Long) {
+        val config = _config.value
+        if (!config.enabled || !config.configured) return
+        post(linkedMapOf(
+            "method" to "track.scrobble",
+            "api_key" to BuildConfig.LASTFM_API_KEY,
+            "sk" to config.sessionKey,
+            "artist" to artist,
+            "track" to title,
+            "timestamp" to startedAtSec.toString(),
+            "duration" to (durationMs / 1000L).coerceAtLeast(1L).toString()
+        ))
     }
 
     private fun updateNowPlaying(config: LastFmConfig, song: Song) {

@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_state_issue_no_metadata_any_addon">நிறுவப்பட்ட எந்த ஆடானும் metadata வழங்காததால் இந்த id விவரங்களை ஏற்ற முடியவில்லை.</string>
     <string name="error_state_fix_no_metadata_any_addon">வேறு ஆடானை முயற்சிக்கவும், \"Prefer external meta addon\" ஐ Layout settings-ல் முடக்கவும், அல்லது நிறுவப்பட்ட ஆடான் இந்த id-ஐ ஆதரிக்கிறதா உறுதிப்படுத்தவும்.</string>
-    <string name="error_state_prefix_no_supported_metadata">நிறுவப்பட்ட எந்த ஆடானும் metadata-ஐ ஆதரிக்கவில்லை </string>
+    <string name="error_state_prefix_no_supported_metadata">"நிறுவப்பட்ட எந்த ஆடானும் metadata-ஐ ஆதரிக்கவில்லை "</string>
     <string name="error_state_prefix_no_addon_for_id">நிறுவப்பட்ட எந்த ஆடானும் id-க்கு metadata வழங்க முடியவில்லை=</string>
     <string name="error_state_fix_no_supported_metadata">இந்த உள்ளடக்க வகையை ஆதரிக்கும் ஆடானை நிறுவவும் அல்லது புதுப்பிக்கவும், பின்னர் மீண்டும் முயற்சிக்கவும்.</string>
     <string name="error_state_prefix_tried_meta_addons">முயற்சித்த meta ஆடான்கள்:</string>
@@ -303,8 +303,6 @@
     <string name="appearance_font_dialog_title">எழுத்துருவை தேர்ந்தெடுக்கவும்</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">தோற்றம்</string>
-    <string name="appearance_subtitle">நிறத் தீம், எழுத்துரு மற்றும் மொழியை தேர்ந்தெடுக்கவும்</string>
     <string name="appearance_color_theme">நிறத் தீம்</string>
     <string name="appearance_color_theme_subtitle">செயலி முழுவதும் பயன்படுத்தப்படும் முக்கிய நிறத்தை தேர்ந்தெடுக்கவும்</string>
     <string name="theme_color_crimson">கருஞ்சிவப்பு</string>
@@ -318,8 +316,6 @@
     <string name="appearance_amoled_mode_subtitle">செயலி பின்னணிக்கு முழுக் கருப்பை பயன்படுத்து</string>
     <string name="appearance_amoled_surfaces_mode">முழுக் கருப்பு மேற்பரப்புகள்</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">அட்டைகள், பலகைகள் மற்றும் பெட்டிகளையும் முழுக் கருப்பாக மாற்று</string>
-    <string name="appearance_font_and_language">எழுத்துரு மற்றும் மொழி</string>
-    <string name="appearance_font_and_language_subtitle">செயலி முழுவதும் பயன்படுத்தப்படும் எழுத்துரு மற்றும் மொழியை தேர்ந்தெடுக்கவும்</string>
     <string name="cd_selected">தேர்ந்தெடுக்கப்பட்டது</string>
 
     <!-- AboutScreen -->
@@ -357,14 +353,9 @@
     <string name="licenses_attributions_libmpv_body">ஆண்ட்ராய்டு இயக்க இயந்திரமாக பயன்படுத்தப்படுகிறது.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">பயன்பாட்டு முறை</string>
-    <string name="settings_account">அக்கவுண்ட்</string>
     <string name="settings_profiles">புரொஃபைல்கள்</string>
-    <string name="settings_layout">அமைப்பு வடிவம்</string>
-    <string name="settings_integration">ஒருங்கிணைப்புகள்</string>
     <string name="settings_playback">இயக்கம்</string>
     <string name="settings_advanced">மேம்பட்டது</string>
-    <string name="settings_advanced_subtitle">செயல்திறன், வழிசெலுத்தல், கேச் மற்றும் ஆய்வு</string>
     <string name="experience_mode_essential">எளிமை</string>
     <string name="experience_mode_advanced">மேம்பட்டது</string>
     <string name="experience_mode_choose_title">உங்கள் நுவியோ பயன்பாட்டு முறையை தேர்ந்தெடுக்கவும்</string>
@@ -423,7 +414,6 @@
     <string name="experience_mode_switch_to_essential">எளிமை நிலைக்கு மாறு</string>
     <string name="experience_mode_switch_to_essential_subtitle">சேமித்த மதிப்புகளை மாற்றாமல் மேம்பட்ட அமைப்புகளை மறை.</string>
     <string name="experience_mode_switch_to_advanced">மேம்பட்ட நிலைக்கு மாறு</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">முழு அமைப்புகளுக்காக மேம்பட்ட நிலைக்கு மாறு.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">முழு வடிவமைப்பு, பிளகின், ஒருங்கிணைப்பு, கேட்டலாக், தொகுப்பு மற்றும் நுணுக்க அமைப்புகளை காட்டு.</string>
     <string name="experience_mode_confirm_essential_title">எளிமை நிலைக்கு மாறவா?</string>
     <string name="experience_mode_confirm_advanced_title">மேம்பட்ட நிலைக்கு மாறவா?</string>
@@ -442,9 +432,7 @@
     <string name="network_connection_wifi">வை-ஃபை</string>
     <string name="network_connection_ethernet">ஈதர்நெட்</string>
     <string name="network_connection_offline">இணைப்பு இல்லை</string>
-    <string name="advanced_section_performance">செயல்திறன் &amp; வழிசெலுத்தல்</string>
     <string name="advanced_section_diagnostics">கண்டறிதல்</string>
-    <string name="advanced_section_cache">கேச்</string>
     <string name="advanced_fast_horizontal_navigation">வேகமான கிடைமட்ட வழிசெலுத்தல்</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">மீள்வேக கட்டுப்பாட்டை வைத்தபடி டி-பேட் வேகத்தை அதிகரிக்கவும்.</string>
     <string name="advanced_nuvio_focus_scroll">நுவியோ கவன உருட்டல்</string>
@@ -457,21 +445,15 @@
     <string name="advanced_remember_last_profile">கடைசி புரொஃபைலை நினைவில் வை</string>
     <string name="advanced_remember_last_profile_subtitle">தொடக்கத்தில் கடைசியாக தேர்ந்தெடுத்த புரொஃபைலை நினைவில் வைத்திரு</string>
     <string name="settings_debug">பிழைத்திருத்தம்</string>
-    <string name="settings_account_section_subtitle">அக்கவுண்ட் மற்றும் ஒத்திசைவு நிலை</string>
     <string name="account_stat_addons">ஆட்-ஆன்கள்</string>
     <string name="account_stat_plugins">பிளகின்கள்</string>
     <string name="account_stat_library">நூலகம்</string>
     <string name="account_stat_progress">முன்னேற்றம்</string>
     <string name="account_stat_watched">பார்த்தவை</string>
-    <string name="settings_integrations_section">ஒருங்கிணைப்புகள்</string>
-    <string name="settings_integrations_section_subtitle">கிடைக்கும் ஒருங்கிணைப்புகளை நிர்வகி</string>
     <string name="settings_tmdb_subtitle">மெட்டாடேட்டா மேம்பாட்டு கட்டுப்பாடுகள்</string>
     <string name="settings_mdblist_subtitle">வெளிப்புற மதிப்பீட்டு வழங்குநர்கள்</string>
-    <string name="settings_animeskip_subtitle">அனிமே தொடக்கம்/முடிவு தவிர்ப்பு நேரங்கள்</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">இயக்க அமைப்புகள்</string>
-    <string name="playback_subtitle">வீடியோ இயக்கம் மற்றும் வசனவரி விருப்பங்களை அமைக்கவும்</string>
     <string name="cd_decrease">குறைத்தல்</string>
     <string name="cd_increase">அதிகரித்தல்</string>
     <string name="action_cancel">ரத்து செய்</string>
@@ -532,7 +514,6 @@
     <string name="playback_auto_switch_internal_player_on_error">தொடக்க பிழையில் engine-ஐ தானாக மாற்று</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">ஸ்ட்ரீம் தொடக்கம் தோல்வியடைந்தால் ExoPlayer மற்றும் libmpv இடையே தானாக மாறு.</string>
     <string name="playback_section_subtitles">உபதலைப்புகள்</string>
-    <string name="playback_section_subtitles_desc">மொழி, தோற்றம் மற்றும் render முறை.</string>
     <string name="playback_afr_off">அணை</string>
     <string name="playback_afr_off_sub">திரை refresh rate-ஐ மாற்ற வேண்டாம்.</string>
     <string name="playback_afr_on_start">தொடக்கத்தில்</string>
@@ -570,7 +551,6 @@
     <string name="audio_skip_silence_sub">இயக்கத்தின் போது ஒலியில்லா பகுதிகளைத் தாண்டவும்</string>
     <string name="audio_remember_delay_per_device">ஒலி தாமதத்தை சாதனத்திற்கேற்ப நினைவில் வை</string>
     <string name="audio_remember_delay_per_device_sub">தற்போதைய ஒலி வெளியீட்டு வழிக்கான இயக்கியிலுள்ள ஒலி தாமதத்தை சேமித்து மீட்டமைக்கவும்</string>
-    <string name="audio_advanced_section">மேம்பட்ட ஒலி</string>
     <string name="audio_advanced_warning">இந்த அமைப்புகள் சில சாதனங்களில் சிக்கலை ஏற்படுத்தலாம். என்ன செய்கிறீர்கள் என்பது தெரிந்தால் மட்டும் மாற்றவும்.</string>
     <string name="audio_decoder_device_only">சாதன டிகோடர்கள் மட்டும்</string>
     <string name="audio_decoder_prefer_device">சாதன டிகோடர்களுக்கு முன்னுரிமை</string>
@@ -613,7 +593,6 @@
     <string name="sub_outline">வெளிக்கோடு</string>
     <string name="sub_outline_sub">தெளிவாக காண வசன உரையைச் சுற்றி வெளிக்கோடு சேர்க்கவும்</string>
     <string name="sub_outline_color">வெளிக்கோடு நிறம்</string>
-    <string name="sub_advanced_section">மேம்பட்ட வசன வரி காட்சிப்படுத்தல்</string>
     <string name="sub_libass">ஏஎஸ்எஸ்/எஸ்எஸ்ஏ வசனங்களுக்கு லிபாஸ் பயன்படுத்து</string>
     <string name="sub_libass_sub">சோதனை நிலை: மேம்பட்ட ஏஎஸ்எஸ்/எஸ்எஸ்ஏ காட்சி (பாணி, நிலை, அசைவூட்டம்)</string>
 
@@ -668,8 +647,6 @@
     <string name="autoplay_invalid_regex">தவறான ரெஜெக்ஸ் மாதிரி</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">தளவமைப்பு அமைப்புகள்</string>
-    <string name="layout_subtitle">முகப்பு தளவமைப்பு, உள்ளடக்க காட்சியமைப்பு மற்றும் போஸ்டர் நடத்தையை சரிசெய்</string>
     <string name="layout_classic">கிளாசிக் காட்சி</string>
     <string name="layout_grid">கிரிட் காட்சி</string>
     <string name="layout_modern">நவீன காட்சி</string>
@@ -677,13 +654,10 @@
     <string name="layout_grid_desc">ஹீரோ பிரிவுடன் செங்குத்து கிரிட்டில் அனைத்தையும் உலாவு</string>
     <string name="layout_modern_desc">வேகமான உலாவலுக்கு ஒரே செயலில் உள்ள வரியுடன் நிலையான ஹீரோ</string>
     <string name="layout_section_home">முகப்பு தளவமைப்பு</string>
-    <string name="layout_section_home_desc">வடிவமைப்பு மற்றும் ஹீரோ மூலத்தைத் தேர்ந்தெடு.</string>
     <string name="layout_landscape_posters">கிடைநிலை போஸ்டர்கள்</string>
     <string name="layout_landscape_posters_sub">நவீன காட்சிக்காக நேர்நிலை மற்றும் கிடைநிலை அட்டைகளுக்கு இடையில் மாற்று.</string>
     <string name="layout_hero_catalogs">ஹீரோ பட்டியல்கள்</string>
     <string name="layout_hero_catalogs_sub">ஹீரோ உள்ளடக்கத்திற்காக ஒன்று அல்லது அதற்கு மேற்பட்ட பட்டியல்களைத் தேர்ந்தெடு.</string>
-    <string name="layout_section_content">முகப்பு உள்ளடக்கம்</string>
-    <string name="layout_section_content_desc">முகப்பு மற்றும் தேடலில் என்ன தோன்ற வேண்டும் என்பதை கட்டுப்படுத்து.</string>
     <string name="layout_collapse_sidebar">பக்கப்பட்டியைச் சுருக்கு</string>
     <string name="layout_collapse_sidebar_sub">இயல்பாக மறை; கவனம் செலுத்தும் போது காட்டு.</string>
     <string name="layout_modern_sidebar">நவீன பக்கப்பட்டி</string>
@@ -712,10 +686,7 @@
     <string name="layout_catalog_type_sub">பட்டியல் பெயருக்கு அருகில் வகை பின்னொட்டு காட்டு (படம்/தொடர்).</string>
     <string name="layout_hide_unreleased">வெளியிடாத உள்ளடக்கத்தை மறை</string>
     <string name="layout_hide_unreleased_sub">இன்னும் வெளியிடப்படாத படங்கள் மற்றும் தொடர்களை மறை.</string>
-    <string name="layout_section_detail">விவரப் பக்கம்</string>
-    <string name="layout_section_detail_desc">விவர மற்றும் அத்தியாய திரைகளுக்கான அமைப்புகள்.</string>
     <string name="layout_section_continue_watching">தொடர்ந்து பார்ப்பது</string>
-    <string name="layout_section_continue_watching_desc">தொடர்ந்து பார்ப்பது பகுதிக்கான அமைப்புகள்.</string>
     <string name="layout_use_episode_thumbnails_cw">தொடர்ந்து பார்ப்பதில் அத்தியாய சிறுபடங்களை பயன்படுத்து</string>
     <string name="layout_use_episode_thumbnails_cw_sub">இயல்புநிலை படமாக அத்தியாய சிறுபடங்களை பயன்படுத்து. முடக்கப்பட்டால், பின்னணிப் படம் பயன்படுத்தப்படும்.</string>
     <string name="layout_blur_unwatched">பார்க்காத அத்தியாயங்களை மங்கலாக்கு</string>
@@ -1008,8 +979,6 @@
     <string name="addon_pending_collections_replace">%1$d தொகுப்பு(கள்) தற்போதைய தொகுப்புகளை மாற்றும்</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">முகப்பு பட்டியல்களை மறுவரிசைப்படுத்து</string>
-    <string name="catalog_order_subtitle">இது முகப்பில் பட்டியல் வரிசையை கட்டுப்படுத்தும் (கிளாசிக் + மாடர்ன் + கிரிட்).</string>
     <string name="catalog_order_follow_addons">ஆடான்கள் வரிசையைப் பின்பற்று</string>
     <string name="catalog_order_follow_addons_desc">பட்டியல்கள் ஆடான் மேனிபெஸ்ட் வரிசையைப் பின்பற்றும். தொகுப்புகளை இன்னும் ஆடான்களுக்கு இடையில் நகர்த்தலாம்.</string>
     <string name="catalog_order_empty">இன்னும் முகப்பு பட்டியல்கள் எதுவும் கிடைக்கவில்லை.</string>
@@ -1273,7 +1242,6 @@
         <!-- AccountSettingsContent -->
     <string name="account_loading">ஏற்றப்படுகிறது\u2026</string>
     <string name="account_sync_description">உங்கள் நூலகம், பார்த்த முன்னேற்றம், அடான்கள் மற்றும் பிளகின்களை சாதனங்கள் முழுவதும் ஒத்திசைக்கவும்.</string>
-    <string name="account_sync_restart_note">செயலில் உள்ள சாதனங்களுக்கு இடையில் ஒத்திசைவு உடனடி அல்ல. உள்நுழைந்த பிறகு அல்லது வேறு இடத்தில் செய்யப்பட்ட மாற்றங்களை பெற இந்த சாதனத்தை மீண்டும் தொடங்கவும்.</string>
     <string name="account_signin_qr_title">க்யூஆர் மூலம் உள்நுழை</string>
     <string name="account_signin_qr_subtitle">க்யூஆர் குறியீட்டை ஸ்கேன் செய்து உங்கள் கைபேசியில் மின்னஞ்சல் உள்நுழைவை முடிக்கவும்</string>
     <string name="account_signed_in_label">உள்நுழைந்தது</string>
@@ -2063,6 +2031,4 @@
     <string name="trakt_comments_error_request_failed">ட்ராக்ட் கருத்துகள் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_library_error_fetch_list_items">பட்டியல் உருப்படிகளைப் பெற முடியவில்லை</string>
 
-    <string name="settings_home_screen_rows">முகப்புத் திரை வரிசைகள்</string>
-    <string name="settings_home_screen_rows_subtitle">உங்கள் முகப்புத் திரையில் வரிசைகளின் வரிசையைத் தேர்ந்தெடுக்கவும்</string>
 </resources>

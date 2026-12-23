@@ -1,7 +1,8 @@
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -40,7 +41,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.focusGroup
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -53,7 +57,6 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -72,6 +75,7 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.home.shrinkToHeight
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
@@ -117,6 +121,21 @@ fun MusicScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showNowPlaying by remember { mutableStateOf(MusicLaunchRequest.consumeNowPlaying()) }
+    // The side menu's Radio entry opens Music on its Radio tab.
+    val radioAsked by MusicLaunchRequest.radio.collectAsState()
+    LaunchedEffect(radioAsked) {
+        if (radioAsked) {
+            MusicLaunchRequest.radio.value = false
+            viewModel.selectTab(MusicTab.RADIO)
+        }
+    }
+    // Opening the Radio tab starts it on the standard country again.
+    LaunchedEffect(state.tab) {
+        if (state.tab == MusicTab.RADIO) {
+            com.nuvio.tv.radio.RadioLibrary.init(context)
+            com.nuvio.tv.radio.RadioLibrary.openStandardCountry()
+        }
+    }
     var musicVideo by remember { mutableStateOf<MusicVideoRequest?>(null) }
     var musicVideoMinimized by remember { mutableStateOf(false) }
     var showSettings by remember { mutableStateOf(false) }
@@ -410,7 +429,14 @@ fun MusicScreen(
                     )
                 }
             }
-            Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                Modifier
+                    .weight(1f)
+                    .fillMaxWidth()
+                    // Up out of the page always lands on the selected tab, wherever on the page it started.
+                    .focusProperties { exit = { if (it == FocusDirection.Up) topNavFocus else FocusRequester.Default } }
+                    .focusGroup()
+            ) {
                 when {
                     showWebDav -> MusicWebDavScreen(
                         onClose = {
@@ -528,7 +554,8 @@ fun MusicScreen(
                                 thumbnailUrl = playlist.thumbnailUrl,
                                 type = BrowseType.PLAYLIST
                             )
-                        }
+                        },
+                        onRadioPlayed = { showNowPlaying = true }
                     )
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
                         curation = state.home.curation,
@@ -624,11 +651,13 @@ fun MusicScreen(
                         },
                         onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
                         onOpenDownloads = { showDownloads = true },
-                        onPlayDownloaded = { songs, index -> play(songs, index) }
+                        onPlayDownloaded = { songs, index -> play(songs, index) },
+                        onPlayedRadio = { showNowPlaying = true }
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
+                    state.tab == MusicTab.RADIO -> com.nuvio.tv.radio.RadioTab(onPlayed = { showNowPlaying = true })
                     else -> MusicSearchScreen(
                         state = state.search,
                         onQueryChange = viewModel::onSearchQueryChanged,
@@ -651,7 +680,8 @@ fun MusicScreen(
                                 type = item.type
                             )
                         },
-                        onLoadMore = viewModel::loadMoreSearch
+                        onLoadMore = viewModel::loadMoreSearch,
+                        onRadioPlayed = { showNowPlaying = true }
                     )
                 }
                 if (spotifySync.busy) {
@@ -799,8 +829,9 @@ private fun MusicTextTheme(content: @Composable () -> Unit) {
     }
 }
 
+/** A full-screen Music panel over the page, in Music's font. */
 @Composable
-private fun MusicOverlayDialog(
+internal fun MusicOverlayDialog(
     onDismiss: () -> Unit,
     content: @Composable () -> Unit
 ) {
@@ -838,6 +869,8 @@ private fun MusicTopNavigation(
     onOpenNuvioMenu: () -> Unit,
     initialFocus: FocusRequester
 ) {
+    val accountFocus = remember { FocusRequester() }
+    val chipFocus = remember { FocusRequester() }
     Column(
         Modifier
             .fillMaxWidth()
@@ -865,6 +898,7 @@ private fun MusicTopNavigation(
                 onOpenIntegrations = onOpenIntegrations,
                 onOpenNuvioMenu = onOpenNuvioMenu,
                 initialFocus = initialFocus,
+                rightFocus = accountFocus,
                 // Nudge left so the right-hand controls and Now Playing pill fit without overlap.
                 modifier = if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.align(Alignment.CenterStart).padding(end = 104.dp) else Modifier.align(Alignment.Center).offset(x = (-12).dp) // The tabs scroll beside the buttons on a phone
             )
@@ -877,18 +911,25 @@ private fun MusicTopNavigation(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(7.dp)
                 ) {
+                    // Down from these goes to the Now Playing pill under them, not past it.
+                    val toChip = Modifier.focusProperties { if (playback.song != null) down = chipFocus }
                     MusicAccountButton(
                         name = accountName,
                         avatar = accountAvatar,
-                        onClick = onOpenAccount
+                        onClick = onOpenAccount,
+                        modifier = Modifier.focusRequester(accountFocus).then(toChip)
                     )
-                    MusicSettingsButton(onClick = onOpenSettings)
+                    MusicSettingsButton(onClick = onOpenSettings, modifier = toChip)
                 }
                 if (playback.song != null) {
                     NowPlayingChip(
                         playback = playback,
                         onClick = onOpenNowPlaying,
-                        onLongClick = onStopAndClear
+                        onLongClick = onStopAndClear,
+                        modifier = Modifier.focusRequester(chipFocus).focusProperties {
+                            up = accountFocus
+                            left = initialFocus
+                        }
                     )
                 }
             }
@@ -905,6 +946,7 @@ private fun MusicNavigationPill(
     onOpenIntegrations: () -> Unit,
     onOpenNuvioMenu: () -> Unit,
     initialFocus: FocusRequester,
+    rightFocus: FocusRequester,
     modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(50)
@@ -971,6 +1013,16 @@ private fun MusicNavigationPill(
             onClick = { onTabSelected(MusicTab.LOCAL) }
         )
         MusicTopNavItem(
+            label = stringResource(R.string.music_tab_radio),
+            selected = selectedTab == MusicTab.RADIO,
+            modifier = if (selectedTab == MusicTab.RADIO) {
+                Modifier.focusRequester(initialFocus)
+            } else {
+                Modifier
+            },
+            onClick = { onTabSelected(MusicTab.RADIO) }
+        )
+        MusicTopNavItem(
             label = stringResource(R.string.music_tab_search),
             selected = selectedTab == MusicTab.SEARCH,
             modifier = if (selectedTab == MusicTab.SEARCH) {
@@ -989,29 +1041,8 @@ private fun MusicNavigationPill(
         MusicTopNavItem(
             label = stringResource(R.string.music_sidebar_integrations),
             selected = false,
+            modifier = Modifier.focusProperties { right = rightFocus },
             onClick = onOpenIntegrations
-        )
-    }
-}
-
-@Composable
-private fun MusicBrand(modifier: Modifier = Modifier) {
-    Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        Image(
-            painter = painterResource(R.drawable.app_logo_mark),
-            contentDescription = null,
-            modifier = Modifier
-                .size(34.dp)
-                .clip(CircleShape)
-        )
-        Spacer(Modifier.width(9.dp))
-        Text(
-            text = "Nuvio One Music",
-            color = MusicPalette.text,
-            fontSize = 13.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.2.sp,
-            maxLines = 1
         )
     }
 }
@@ -1152,13 +1183,13 @@ internal fun NowPlayingChip(
     ) {
         MusicArtwork(
             url = playback.song?.thumbnailUrl,
+            name = playback.song?.title,
             modifier = Modifier.size(23.dp),
             cornerRadius = 12.dp,
-            iconSize = 10.dp,
             artworkPx = 180
         )
         Spacer(Modifier.width(6.dp))
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(vertical = 2.dp).shrinkToHeight()) {
             Text(
                 text = playback.song?.title.orEmpty(),
                 color = MusicPalette.text,
@@ -1183,10 +1214,10 @@ internal fun NowPlayingChip(
 }
 
 @Composable
-private fun MusicSettingsButton(onClick: () -> Unit) {
+private fun MusicSettingsButton(onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     Box(
-        Modifier
+        modifier
             .size(30.dp)
             .clip(CircleShape)
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
@@ -1209,10 +1240,10 @@ private fun MusicSettingsButton(onClick: () -> Unit) {
 }
 
 @Composable
-private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Unit) {
+private fun MusicAccountButton(name: String?, avatar: String?, onClick: () -> Unit, modifier: Modifier = Modifier) {
     var focused by remember { mutableStateOf(false) }
     Box(
-        Modifier
+        modifier
             .size(30.dp)
             .clip(CircleShape)
             .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)

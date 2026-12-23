@@ -293,8 +293,6 @@
     <string name="appearance_font">অ্যাপ ফন্ট</string>
     <string name="appearance_font_subtitle">আপনার পছন্দের ফন্ট বেছে নিন</string>
     <string name="appearance_font_dialog_title">ফন্ট বেছে নিন</string>
-    <string name="appearance_title">অ্যাপিয়ারেন্স</string>
-    <string name="appearance_subtitle">আপনার কালার থিম, ফন্ট এবং ভাষা বেছে নিন</string>
     <string name="appearance_color_theme">কালার থিম</string>
     <string name="appearance_color_theme_subtitle">অ্যাপজুড়ে ব্যবহার করার জন্য অ্যাকসেন্ট কালার বেছে নিন</string>
     <string name="theme_color_gold">গোল্ড</string>
@@ -338,8 +336,6 @@
     <string name="appearance_startup_splash_subtitle">প্রোফাইল সিলেক্ট করার পর লোগো এবং লোডিং ইন্ডিকেটর দেখান</string>
     <string name="appearance_settings_style">সেটিংস স্টাইল</string>
     <string name="appearance_settings_style_subtitle">সেটিংস স্ক্রিনগুলো কীভাবে দেখানো হবে তা বেছে নিন</string>
-    <string name="appearance_launcher_artwork">লঞ্চার আর্টওয়ার্ক</string>
-    <string name="appearance_launcher_artwork_subtitle">টিভির হোম স্ক্রিনে Nuvio কীভাবে দেখাবে তা বেছে নিন</string>
     <string name="appearance_app_icon_and_banner">অ্যাপ আইকন এবং ব্যানার</string>
     <string name="appearance_app_icon_and_banner_subtitle">অ্যাপ আইকন এবং ব্যানার পরিবর্তন করুন</string>
     <string name="appearance_app_icon_picker_title">অ্যাপ আইকন এবং ব্যানার বেছে নিন</string>
@@ -359,8 +355,6 @@
     <string name="settings_style_zen_desc">সাধারণ, ফ্ল্যাট লেআউট</string>
     <string name="settings_style_horizon">টপ বার</string>
     <string name="settings_style_horizon_desc">উপরে নেভিগেশন ট্যাব</string>
-    <string name="appearance_font_and_language">ফন্ট এবং ভাষা</string>
-    <string name="appearance_font_and_language_subtitle">অ্যাপজুড়ে ব্যবহার করার জন্য টাইপফেস এবং লোকেল বেছে নিন</string>
     <string name="cd_selected">নির্বাচিত</string>
     <string name="about_title">সম্পর্কে</string>
     <string name="about_subtitle">অ্যাপের তথ্য, আপডেট এবং লিগ্যাল লিংক</string>
@@ -413,15 +407,8 @@
     <string name="licenses_attributions_exoplayer_body">Android প্লেব্যাক ইঞ্জিন হিসেবে ব্যবহৃত হয়। Apache License, Version 2.0-এর অধীনে লাইসেন্সকৃত।</string>
     <string name="licenses_attributions_libmpv_title">libmpv / libmpv-android</string>
     <string name="licenses_attributions_libmpv_body">Android প্লেব্যাক ইঞ্জিন হিসেবে ব্যবহৃত হয়। libmpv-android র‍্যাপারটি MIT লাইসেন্সের অধীনে লাইসেন্সকৃত; mpv/libmpv এবং এর সাথে থাকা নেটিভ কম্পোনেন্টগুলো তাদের আপস্ট্রিম লাইসেন্সের শর্তাবলী বজায় রাখে।</string>
-    <string name="settings_experience">এক্সপেরিয়েন্স</string>
-    <string name="settings_account">অ্যাকাউন্ট</string>
     <string name="settings_profiles">প্রোফাইল</string>
-    <string name="settings_layout">লেআউট</string>
-    <string name="settings_content_discovery">কন্টেন্ট ও ডিসকভারি</string>
-    <string name="settings_content_discovery_subtitle">অ্যাডন, প্লাগইন, ক্যাটালগ এবং ডিসকভারি সোর্স</string>
-    <string name="settings_content_discovery_addons_subtitle">অ্যাডন, ক্যাটালগ অর্ডার এবং কালেকশন ম্যানেজ করুন</string>
     <string name="settings_content_discovery_plugins_subtitle">রিপোজিটরি এবং স্ট্রিম প্রোভাইডার ম্যানেজ করুন</string>
-    <string name="settings_integration">ইন্টিগ্রেশন</string>
     <string name="settings_playback">প্লেব্যাক</string>
     <string name="settings_tracking_title">ট্র্যাকিং</string>
     <string name="settings_tracking_description">ট্র্যাকিং প্রদানকারীদের সংযুক্ত করুন এবং কোনটি আপনার লাইব্রেরিকে শক্তি দেয় তা বাছুন এবং দেখা চালিয়ে যান।</string>
@@ -451,7 +438,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">উন্নত</string>
-    <string name="settings_advanced_subtitle">পারফরম্যান্স, নেভিগেশন, ক্যাশে এবং ডায়াগনস্টিকস</string>
     <string name="experience_mode_essential">এসেনশিয়াল</string>
     <string name="experience_mode_advanced">উন্নত</string>
     <string name="experience_mode_choose_title">আপনার Nuvio এক্সপেরিয়েন্স বেছে নিন</string>
@@ -510,7 +496,6 @@
     <string name="experience_mode_switch_to_essential">Essential-এ সুইচ করুন</string>
     <string name="experience_mode_switch_to_essential_subtitle">আপনার সেভ করা ভ্যালু পরিবর্তন না করেই অ্যাডভান্সড সেটআপ সারফেসগুলো লুকান।</string>
     <string name="experience_mode_switch_to_advanced">Advanced-এ সুইচ করুন</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">সম্পূর্ণ সেটিংস সারফেসের জন্য Advanced-এ সুইচ করুন।</string>
     <string name="experience_mode_switch_to_advanced_subtitle">সম্পূর্ণ লেআউট, প্লাগইন, ইন্টিগ্রেশন, ক্যাটালগ, কালেকশন এবং টিউনিং সেটিংস দেখান।</string>
     <string name="experience_mode_confirm_essential_title">Essential-এ সুইচ করবেন?</string>
     <string name="experience_mode_confirm_advanced_title">Advanced-এ সুইচ করবেন?</string>
@@ -529,7 +514,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">ইথারনেট</string>
     <string name="network_connection_offline">অফলাইন</string>
-    <string name="advanced_section_performance">পারফরম্যান্স এবং নেভিগেশন</string>
     <string name="advanced_section_diagnostics">ডায়াগনস্টিকস</string>
     <string name="advanced_sentry_reports">Sentry ক্র্যাশ রিপোর্ট</string>
     <string name="advanced_sentry_reports_subtitle">নিরাপদ প্রসঙ্গসহ ক্র্যাশ এবং ANR রিপোর্ট পাঠান। ডিফল্টরূপে চালু।</string>
@@ -550,8 +534,6 @@
     <string name="sentry_keep_enabled">চালিয়ে যান</string>
     <string name="sentry_turn_off">বন্ধ করুন</string>
     <string name="sentry_turn_on">চালু করুন</string>
-    <string name="advanced_section_cache">ক্যাশে</string>
-    <string name="advanced_section_startup">স্টার্টআপ এবং এক্সিট</string>
     <string name="advanced_section_network_tests">নেটওয়ার্ক টেস্ট</string>
     <string name="advanced_section_dv_diagnostics">DV ডায়াগনস্টিকস</string>
     <string name="advanced_fast_horizontal_navigation">ফাস্ট হরাইজন্টাল নেভিগেশন</string>
@@ -569,20 +551,13 @@
     <string name="advanced_remember_last_profile_subtitle">স্টার্টআপে সর্বশেষ নির্বাচিত প্রোফাইল মনে রাখবেন</string>
     <string name="confirm_exit_toast">বেরিয়ে যেতে আবার ব্যাক চাপুন</string>
     <string name="settings_debug">ডিবাগ</string>
-    <string name="settings_account_section_subtitle">অ্যাকাউন্ট এবং সিঙ্ক স্থিতি</string>
     <string name="account_stat_addons">অ্যাডন</string>
     <string name="account_stat_plugins">প্লাগিন</string>
     <string name="account_stat_library">লাইব্রেরি</string>
     <string name="account_stat_progress">প্রোগ্রেস</string>
     <string name="account_stat_watched">দেখা হয়েছে</string>
-    <string name="settings_integrations_section">ইন্টিগ্রেশন</string>
-    <string name="settings_integrations_section_subtitle">উপলব্ধ ইন্টিগ্রেশন ম্যানেজ করুন</string>
     <string name="settings_tmdb_subtitle">মেটাডেটা সমৃদ্ধকরণ নিয়ন্ত্রণ</string>
     <string name="settings_mdblist_subtitle">এক্সটারনাল রেটিং প্রদানকারী</string>
-    <string name="settings_animeskip_subtitle">অ্যানিমে ইন্ট্রো/আউট্রো স্কিপ টাইমস্ট্যাম্প</string>
-    <string name="settings_debrid_subtitle">পরীক্ষামূলক ক্লাউড অ্যাকাউন্টের সোর্স</string>
-    <string name="playback_title">প্লেব্যাক সেটিংস</string>
-    <string name="playback_subtitle">ভিডিও প্লেব্যাক এবং সাবটাইটেল অপশন কনফিগার করুন</string>
     <string name="cd_decrease">কমান</string>
     <string name="cd_increase">বাড়ান</string>
     <string name="action_cancel">বাতিল</string>
@@ -638,7 +613,6 @@
     <string name="contributors_hide_kofi_qr">Ko-fi QR লুকান</string>
     <string name="contributors_profile_unavailable">GitHub প্রোফাইল লিংক অ্যাভেইলেবল নয়।</string>
     <string name="playback_section_player_title">প্লেয়ার</string>
-    <string name="playback_section_player_title_desc">ডিফল্ট প্লেয়ার, ইন্টারনাল ইঞ্জিন এবং এরর ফলব্যাক।</string>
     <string name="playback_section_stream_selection">স্ট্রিম সিলেকশন</string>
     <string name="playback_section_stream_selection_desc">আপনি প্লে চাপলে যেভাবে একটি স্ট্রিম বেছে নেওয়া হয়।</string>
     <string name="playback_section_up_next">এরপর যা আছে</string>
@@ -647,8 +621,6 @@
     <string name="playback_section_skip_desc">ইন্ট্রো, রিক্যাপ এবং ক্রেডিট স্কিপ করুন।</string>
     <string name="playback_section_interface">প্লেয়ার ইন্টারফেস</string>
     <string name="playback_section_interface_desc">প্লেব্যাকের সময় দেখানো ওভারলে, ঘড়ি এবং বিস্তারিত বিবরণ।</string>
-    <string name="playback_section_audio_only_desc">ভাষা, ডিকোডিং এবং অডিও আউটপুট।</string>
-    <string name="playback_section_video_desc">ফ্রেম রেট ম্যাচিং, Dolby Vision এবং HDR।</string>
     <string name="playback_default_player">ডিফল্ট প্লেয়ার</string>
     <string name="playback_external_player_label">এক্সটার্নাল প্লেয়ার</string>
     <string name="playback_afr_mode">ফ্রেম রেট ম্যাচিং</string>
@@ -694,7 +666,6 @@
     <string name="playback_external_send_skip_segments">ইন্ট্রো এবং আউট্রো টাইমস্ট্যাম্প পাঠান</string>
     <string name="playback_external_send_skip_segments_sub">অটো-স্কিপ করার জন্য এক্সটার্নাল প্লেয়ারে রিসলভড ইন্ট্রো/আউট্রো স্কিপ টাইমস্ট্যাম্প পাঠান। শুধুমাত্র যেসব প্লেয়ার এটি সাপোর্ট করে সেগুলোতে কাজ করে; অন্যান্য প্লেয়ার এটি ইগনোর করে।</string>
     <string name="playback_section_subtitles">সাবটাইটেল</string>
-    <string name="playback_section_subtitles_desc">ভাষা, স্টাইল এবং রেন্ডার মোড।</string>
     <string name="playback_afr_off">বন্ধ</string>
     <string name="playback_afr_off_sub">ডিসপ্লে রিফ্রেশ রেট পরিবর্তন করবেন না।</string>
     <string name="playback_afr_on_start">শুরুতে</string>
@@ -717,7 +688,6 @@
     <string name="playback_player_auto_desc">মুভি এবং টিভি শোর জন্য ExoPlayer · অ্যানিমের জন্য MPV</string>
     <string name="playback_engine_exoplayer_desc">বর্তমান Nuvio ফিচারের সাথে সেরা কম্প্যাটিবিলিটি।</string>
     <string name="playback_engine_mvplayer_desc">Nuvio OSD কন্ট্রোলের সাথে libmpv ব্যবহার করে। পরীক্ষামূলক।</string>
-    <string name="video_section">ভিডিও</string>
     <string name="playback_true_black_letterbox">ট্রু ব্ল্যাক বার</string>
     <string name="playback_true_black_letterbox_sub">ছবির চারপাশের বারগুলোকে আনপেইন্টেড রাখুন যাতে HDR ট্রু ব্ল্যাক থাকে। যদি বারগুলোতে একটি উজ্জ্বল রেখা দেখা যায় তবে এটি বন্ধ রাখুন।</string>
     <string name="audio_autoplay_trailers">ট্রেইলার অটো-প্লে</string>
@@ -733,7 +703,6 @@
     <string name="audio_skip_silence_sub">প্লেব্যাকের সময় অডিওর সাইলেন্ট অংশগুলো স্কিপ করুন</string>
     <string name="audio_remember_delay_per_device">প্রতিটি ডিভাইসের জন্য অডিও ডিলে মনে রাখুন</string>
     <string name="audio_remember_delay_per_device_sub">বর্তমান অডিও আউটপুট রুটের জন্য ইন-প্লেয়ার অডিও ডিলে সেভ এবং রিস্টোর করুন</string>
-    <string name="audio_advanced_section">অ্যাডভান্সড অডিও</string>
     <string name="audio_advanced_warning">এই সেটিংসের কারণে কিছু ডিভাইসে সমস্যা হতে পারে। আপনি কী করছেন তা জানলেই কেবল পরিবর্তন করুন।</string>
     <string name="audio_number_of_channels">চ্যানেলের সংখ্যা</string>
     <string name="audio_number_of_channels_desc">FFmpeg ডাউনমিক্সের জন্য ব্যবহৃত স্পিকার লেআউট সেট করে।</string>
@@ -816,7 +785,6 @@
     <string name="sub_outline">আউটলাইন</string>
     <string name="sub_outline_sub">ভালো দৃশ্যমানতার জন্য সাবটাইটেল টেক্সটের চারপাশে আউটলাইন যোগ করুন</string>
     <string name="sub_outline_color">আউটলাইনের রঙ</string>
-    <string name="sub_advanced_section">অ্যাডভান্সড সাবটাইটেল রেন্ডারিং</string>
     <string name="sub_libass">ASS/SSA সাবটাইটেলের জন্য libass ব্যবহার করুন</string>
     <string name="sub_libass_sub">পরীক্ষামূলক: উন্নত ASS/SSA রেন্ডারিং (স্টাইল, পজিশনিং, অ্যানিমেশন)</string>
     <string name="autoplay_reuse_last_link">শেষ লিঙ্ক আবার ব্যবহার করুন</string>
@@ -875,8 +843,6 @@
     <string name="autoplay_regex_matches">স্ট্রিম নাম/শিরোনাম/বিবরণ/অ্যাডন/ইউআরএল এর সাথে মিল। উদাহরণ: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">প্রিসেট</string>
     <string name="autoplay_invalid_regex">অবৈধ রেজেক্স প্যাটার্ন</string>
-    <string name="layout_title">লেআউট সেটিংস</string>
-    <string name="layout_subtitle">হোম লেআউট, কন্টেন্ট ভিজিবিলিটি এবং পোস্টার আচরণ অ্যাডজাস্ট করুন</string>
     <string name="layout_classic">ক্লাসিক ভিউ</string>
     <string name="layout_grid">গ্রিড ভিউ</string>
     <string name="layout_modern">মডার্ন ভিউ</string>
@@ -884,15 +850,10 @@
     <string name="layout_grid_desc">একটি হিরো সেকশন সহ ভার্টিকাল গ্রিডে সবকিছু ব্রাউজ করুন</string>
     <string name="layout_modern_desc">দ্রুত ব্রাউজ করার জন্য একটি সিঙ্গেল অ্যাক্টিভ রো সহ ফিক্সড হিরো</string>
     <string name="layout_section_home">হোম লেআউট</string>
-    <string name="layout_section_home_desc">স্ট্রাকচার এবং হিরো সোর্স বেছে নিন।</string>
     <string name="layout_landscape_posters">ল্যান্ডস্কেপ পোস্টার</string>
     <string name="layout_landscape_posters_sub">মডার্ন ভিউয়ের জন্য পোর্ট্রেইট এবং ল্যান্ডস্কেপ কার্ডের মধ্যে সুইচ করুন।</string>
     <string name="layout_hero_catalogs">হিরো ক্যাটালগ</string>
     <string name="layout_hero_catalogs_sub">হিরো কন্টেন্টের জন্য এক বা একাধিক ক্যাটালগ নির্বাচন করুন।</string>
-    <string name="layout_section_content">হোম কন্টেন্ট</string>
-    <string name="layout_section_content_desc">হোম এবং সার্চে কী দেখা যাবে তা কন্ট্রোল করুন।</string>
-    <string name="layout_section_sidebar">সাইডবার এবং নেভিগেশন</string>
-    <string name="layout_section_sidebar_desc">সাইডবার স্টাইল এবং Discover কোথায় দেখা যাবে।</string>
     <string name="layout_section_card_depth_desc">ইমেজ কার্ডে প্রান্তের আলো এবং শিন।</string>
     <string name="layout_section_custom_poster_desc">একটি এক্সটার্নাল পোস্টার সার্ভিসের আর্টওয়ার্ক ব্যবহার করুন।</string>
     <string name="layout_collapse_sidebar">সাইডবার কলাপ্স করুন</string>
@@ -925,8 +886,6 @@
     <string name="layout_catalog_type_sub">ক্যাটালগ নামের পাশে টাইপ প্রত্যয় দেখান (মুভি/সিরিজ)।</string>
     <string name="layout_hide_unreleased">অপ্রকাশিত কন্টেন্ট হাইড করুন</string>
     <string name="layout_hide_unreleased_sub">সিনেমা এবং শো লুকান যা এখনও মুক্তি পায়নি।</string>
-    <string name="layout_section_detail">বিস্তারিত পৃষ্ঠা</string>
-    <string name="layout_section_detail_desc">বিস্তারিত এবং পর্বের স্ক্রিনর জন্য সেটিংস।</string>
     <string name="layout_overall_ratings">সামগ্রিক রেটিং</string>
     <string name="layout_overall_ratings_sub_on">স্ট্যান্ডার্ড এবং TMDB রেটিং দেখানো হয়।</string>
     <string name="layout_overall_ratings_sub_off">স্ট্যান্ডার্ড এবং TMDB রেটিং হাইড করা আছে। MDBList প্রদানকারী সেটিংস বিস্তারিত পৃষ্ঠাগুলিতে অগ্রাধিকার নেয়।</string>
@@ -935,10 +894,7 @@
     <string name="layout_ratings_show">দেখান</string>
     <string name="layout_ratings_hide">হাইড করুন</string>
     <string name="layout_ratings_hide_unwatched">অদেখা হাইড করুন</string>
-    <string name="layout_section_streams">স্ট্রিমসমূহ</string>
-    <string name="layout_section_streams_desc">স্ট্রিম রেজাল্ট এবং প্লেয়ার সোর্স প্যানেলের জন্য ডিসপ্লে সেটিংস।</string>
     <string name="layout_section_continue_watching">দেখা চালিয়ে যান</string>
-    <string name="layout_section_continue_watching_desc">দেখা চালিয়ে যান সেকশনের জন্য সেটিংস।</string>
     <string name="layout_cw_enabled">দেখা চালিয়ে দেখুন</string>
     <string name="layout_cw_enabled_sub">হোম স্ক্রিনে Continue Watching রো দেখান।</string>
     <string name="layout_use_episode_thumbnails_cw">Continue Watching-এ এপিসোড থাম্বনেইল ব্যবহার করুন</string>
@@ -1103,7 +1059,6 @@
     <string name="mdblist_dialog_placeholder">MDBList API কি এন্টার করুন</string>
     <string name="mdblist_not_set">সেট করা হয়নি</string>
     <string name="mdblist_invalid_api_key">ইনভ্যালিড MDBList API কি</string>
-    <string name="debrid_title">সংযুক্ত পরিষেবাগুলি</string>
     <string name="debrid_subtitle">লিঙ্ক এবং লাইব্রেরি অ্যাক্সেসের জন্য অ্যাকাউন্ট সংযুক্ত করুন</string>
     <string name="debrid_experimental_notice">এই ইন্টিগ্রেশনগুলি পরীক্ষামূলক এবং পরে রাখা, পরিবর্তন করা বা সরানো হতে পারে।</string>
     <string name="debrid_cloud_library">ক্লাউড লাইব্রেরি</string>
@@ -1477,8 +1432,6 @@
     <string name="addon_confirm_total_addons">মোট অ্যাডন: %1$d</string>
     <string name="addon_confirm_total_catalogs">মোট ক্যাটালগ: %1$d</string>
     <string name="addon_catalogs_types">ক্যাটালগ: %1$d - ধরন: %2$s</string>
-    <string name="catalog_order_title">হোম ক্যাটালগ রিঅর্ডার করুন</string>
-    <string name="catalog_order_subtitle">এটি হোমে (Classic + Modern + Grid) ক্যাটালগ সারির ক্রম নিয়ন্ত্রণ করে।</string>
     <string name="catalog_order_follow_addons">অ্যাডনের ক্রম অনুসরণ করুন</string>
     <string name="catalog_order_follow_addons_desc">ক্যাটালগগুলো অ্যাডন ম্যানিফেস্টের ক্রম অনুসরণ করে। কালেকশনগুলোকে এখনও অ্যাডনগুলোর মধ্যে সরানো যাবে।</string>
     <string name="catalog_order_empty">এখনও কোনো হোম ক্যাটালগ উপলব্ধ নেই।</string>
@@ -1842,7 +1795,6 @@
     <string name="cloud_library_error_disabled">ক্লাউড লাইব্রেরি নিষ্ক্রিয় করা হয়েছে।</string>
     <string name="account_loading">লোড হচ্ছে\u2026</string>
     <string name="account_sync_description">ডিভাইস জুড়ে আপনার লাইব্রেরি, ওয়াচ প্রগ্রেস, অ্যাডন এবং প্লাগিন সিঙ্ক করুন।</string>
-    <string name="account_sync_restart_note">অ্যাক্টিভ ডিভাইস জুড়ে সিঙ্ক রিয়েল-টাইম নয়। সাইন ইন করার পরে বা অন্য কোথাও করা পরিবর্তনগুলো পেতে এই ডিভাইসটি রিস্টার্ট করুন।</string>
     <string name="account_signin_qr_title">QR-এর মাধ্যমে সাইন ইন করুন</string>
     <string name="account_signin_qr_subtitle">একটি QR কোড স্ক্যান করুন এবং আপনার ফোনে ইমেইল লগইন সম্পূর্ণ করুন</string>
     <string name="account_signin_email_title">সাইন ইন</string>
@@ -2956,6 +2908,4 @@
         <item quantity="one">%1$d মিনিট</item>
         <item quantity="other">%1$d মিনিট</item>
     </plurals>
-    <string name="settings_home_screen_rows">হোম স্ক্রিনের সারি</string>
-    <string name="settings_home_screen_rows_subtitle">আপনার হোম স্ক্রিনে সারিগুলোর ক্রম বেছে নিন</string>
 </resources>

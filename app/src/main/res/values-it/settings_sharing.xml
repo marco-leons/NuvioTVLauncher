@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profili e sincronizzazione</string>
     <string name="sharing_subtitle">Scegli quali profili usano ogni impostazione e quali impostazioni vanno sugli altri tuoi dispositivi.</string>
     <string name="sharing_copy_subtitle">Copia una volta le impostazioni scelte in altri profili. Le controlli prima che cambi qualcosa.</string>
     <string name="sharing_back">Indietro</string>
     <string name="sharing_dismiss">Seleziona per chiudere</string>
     <string name="sharing_review_title">Rivedi copia</string>
-    <string name="sharing_copy_title">Copia impostazioni</string>
     <string name="sharing_copy_row_summary">Copia una volta le impostazioni scelte in altri profili.</string>
-    <string name="sharing_copy_main_only">Solo il profilo principale può copiare le impostazioni.</string>
     <string name="sharing_copy_direction">%1$s in %2$s</string>
     <string name="sharing_copy_review_note">Le impostazioni che non hai scelto, la cronologia di visione e i promemoria restano come sono.</string>
     <string name="sharing_apply_copy">Applica copia</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Scegli profili</string>
     <string name="sharing_main_profile">Profilo principale</string>
     <string name="sharing_unknown_setting">Impostazione</string>
-    <string name="sharing_group_sync">Sincronizza con gli altri tuoi dispositivi</string>
     <string name="sharing_group_sync_off">Setup Sync è disattivato. Attivalo nelle impostazioni Live TV per sincronizzare tra dispositivi.</string>
     <string name="sharing_group_profiles">Profili su questa TV</string>
     <string name="sharing_group_settings">Tutte le impostazioni</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Scegli cosa si sincronizza</string>
     <string name="sharing_choose_what_syncs_summary">Apre Profili e sincronizzazione, dove puoi anche scegliere singole impostazioni.</string>
     <string name="sharing_choose_settings">Scegli impostazioni…</string>
-    <string name="sharing_choose_settings_summary">Copia solo alcune impostazioni, in Impostazioni › Profili e sincronizzazione.</string>
     <string name="sharing_err_main_profile_change">Apri il profilo principale per modificare altri profili.</string>
     <string name="sharing_err_profile_removed">Questo profilo è stato rimosso.</string>
     <string name="sharing_err_not_saved">Impossibile salvare le impostazioni.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Colore icona app</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Colori tema personalizzati</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Branding IPTV su icona app</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -680,4 +674,5 @@
         <item quantity="many">%d impostazioni</item>
         <item quantity="other">%d impostazioni</item>
     </plurals>
+    <string name="sharing_group_sync">Sincronizza con gli altri tuoi dispositivi</string>
 </resources>

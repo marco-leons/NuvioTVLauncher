@@ -4,10 +4,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.RowGroupOption
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -15,7 +17,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /**
- * Reorder Home Catalogs: adding, changing and removing Live TV and Sports rows, and what the
+ * The Rows page: adding, changing and removing Live TV and Sports rows, and what the
  * Add a row picker lists (your groups, each playlist's groups, sports and leagues).
  */
 @HiltViewModel
@@ -24,10 +26,11 @@ class HomeRowsSetupViewModel @Inject constructor(
     private val layoutPrefs: LayoutPreferenceDataStore,
     private val syncService: HomeCatalogSettingsSyncService,
     choices: HomeRowChoices,
-    private val prefs: com.nuvio.tv.livetv.data.LiveTvPreferences
+    private val prefs: com.nuvio.tv.livetv.data.LiveTvPreferences,
+    private val profiles: com.nuvio.tv.core.profile.ProfileManager
 ) : ViewModel() {
 
-    /** Rows from a playlist's group or category are named with the playlist (a switch in Reorder Home Catalogs). */
+    /** Rows from a playlist's group or category are named with the playlist (a switch on the Rows page). */
     val playlistNames: StateFlow<Boolean> = prefs.settings.map { it.homeRowPlaylistNames }
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
@@ -35,10 +38,28 @@ class HomeRowsSetupViewModel @Inject constructor(
         viewModelScope.launch { prefs.updateSettings { it.copy(homeRowPlaylistNames = on) } }
     }
 
+    /** The Live TV row built into Home (tucked above the top row): its settings, and whether this profile shows it. */
+    val liveSettings: StateFlow<LiveTvSettings> = prefs.settings
+        .stateIn(viewModelScope, SharingStarted.Eagerly, LiveTvSettings())
+    val liveRowShown: StateFlow<Boolean> = combine(prefs.settings, profiles.activeProfileId) { s, id -> id !in s.homeRowHiddenProfiles }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, true)
+    /** Your own channel groups, as id and name. */
+    val customGroups: StateFlow<List<Pair<String, String>>> = prefs.userState.map { u -> u.customGroups.map { it.id to it.name } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
+
+    fun updateLive(change: (LiveTvSettings) -> LiveTvSettings) {
+        viewModelScope.launch { prefs.updateSettings(change) }
+    }
+
+    fun toggleLiveRow() {
+        val id = profiles.activeProfileId.value
+        updateLive { it.copy(homeRowHiddenProfiles = if (id in it.homeRowHiddenProfiles) it.homeRowHiddenProfiles - id else it.homeRowHiddenProfiles + id) }
+    }
+
     val rows: StateFlow<List<HomeLiveRow>> = homeRows.rows
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
     val names: StateFlow<Map<String, String>> = homeRows.names
-    /** Rows left off Home for now, having nothing to show (Reorder Home Catalogs says so). */
+    /** Rows left off Home for now, having nothing to show (the Rows page says so). */
     val emptyRowIds: StateFlow<Set<String>> = homeRows.emptyRowIds
 
     /** Your own groups, then each playlist's groups (with the playlist's name and how many channels). */

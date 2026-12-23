@@ -12,7 +12,7 @@
     <string name="iptv_od_downloads">Downloads</string>
     <string name="iptv_od_see_all">See all</string>
     <string name="iptv_od_nothing_yet">Nothing to show yet</string>
-    <string name="iptv_od_nothing_yet_hint">Turn on On Demand for a playlist in Settings → Live TV, or show some groups with the settings button.</string>
+    <string name="iptv_od_nothing_yet_hint">Turn on On Demand for a playlist in Settings → Playlists &amp; Guides, or show some groups with the settings button.</string>
     <string name="iptv_od_folder_empty">Nothing here from your playlists</string>
     <string name="iptv_od_sort_title">Sort %1$s</string>
     <string name="iptv_od_sort_this_group">Sort this group</string>
@@ -197,4 +197,10 @@
     <string name="iptv_od_not_connected">Not connected · plug in %1$s</string>
     <string name="stream_notice_addons_retrying">Add-ons didn\'t answer, so only On Demand is listed. Trying them again…</string>
     <string name="stream_notice_addons_failed">Add-ons didn\'t answer, so only On Demand is listed. Press Refresh to try again.</string>
+    <string name="iptv_on_demand_choose_version">"Choose a version"</string>
+    <string name="iptv_on_demand_choose_version_hint">"Your provider has this title more than once."</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
+    <string name="iptv_on_demand_kind_series">"Series"</string>
+    <string name="iptv_on_demand_kind_movie">"Movie"</string>
+    <string name="iptv_od_dl_folder_failed">"Couldn\'t open the download folder."</string>
 </resources>

@@ -60,21 +60,9 @@ fun DebugSettingsContent(
     var showErrorDialog by remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Text(
-            text = stringResource(R.string.debug_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = NuvioTheme.colors.Secondary
-        )
+        SettingsDetailHeader(title = stringResource(R.string.debug_title), subtitle = stringResource(R.string.debug_subtitle))
 
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-
-        Text(
-            text = stringResource(R.string.debug_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.colors.TextSecondary
-        )
-
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
         val debugListState = rememberLazyListState()
         Box(modifier = Modifier.fillMaxSize()) {

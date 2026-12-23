@@ -75,7 +75,7 @@
     <string name="error_state_fix_retry_soon">pokušajte ponovo za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Ovaj ID nije mogao učitati detalje jer nijedan instalirani addon nije vratio metapodatke.</string>
     <string name="error_state_fix_no_metadata_any_addon">probajte drugi addon, onemogućite "Preferiraj eksterni meta addon" u postavkama rasporeda, ili potvrdite da instalirani addon podržava ovaj ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nijedan instalirani addon ne podržava metapodatke za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani addon ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani addon ne može pružiti metapodatke za ID=</string>
     <string name="error_state_fix_no_supported_metadata">instalirajte ili ažurirajte addon koji podržava ovaj tip sadržaja, pa pokušajte ponovo.</string>
     <string name="error_state_prefix_tried_meta_addons">Pokušani meta addoni:</string>
@@ -242,8 +242,6 @@
     <string name="appearance_font_dialog_title">Odaberite Font</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Izgled</string>
-    <string name="appearance_subtitle">Odaberite temu boja, font i jezik</string>
     <string name="cd_selected">Odabrano</string>
 
     <!-- AboutScreen -->
@@ -258,13 +256,9 @@
     <string name="about_supporters_contributors_subtitle">Priznanja i zasluge za projekt</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
-    <string name="settings_layout">Raspored</string>
-    <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_advanced">Napredno</string>
-    <string name="settings_advanced_subtitle">Pokreni dijagnostiku brzine mreže</string>
     <string name="network_speed_test_run">Pokreni Test Brzine</string>
     <string name="network_speed_test_running">Testiranje brzine u toku</string>
     <string name="network_speed_test_subtitle">Izmjeri brzinu preuzimanja i latenciju</string>
@@ -279,21 +273,15 @@
     <string name="network_connection_ethernet">LAN kabel (Ethernet)</string>
     <string name="network_connection_offline">Van mreže</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Račun i status sinhronizacije</string>
     <string name="account_stat_addons">addoni</string>
     <string name="account_stat_plugins">plugini</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">napredak</string>
     <string name="account_stat_watched">odgledano</string>
-    <string name="settings_integrations_section">Integracije</string>
-    <string name="settings_integrations_section_subtitle">Upravljajte dostupnim integracijama</string>
     <string name="settings_tmdb_subtitle">Kontrole za obogaćivanje metapodataka</string>
     <string name="settings_mdblist_subtitle">Vanjski provajderi ocjena</string>
-    <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje anime uvoda/odjave</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Postavke Reprodukcije</string>
-    <string name="playback_subtitle">Konfigurirajte opcije za video i titlove</string>
     <string name="cd_decrease">Smanji</string>
     <string name="cd_increase">Povećaj</string>
     <string name="action_cancel">Otkaži</string>
@@ -335,7 +323,6 @@
     <string name="playback_auto_switch_internal_player_on_error">Automatski promijeni engine u slučaju greške</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Ako pokretanje streama ne uspije, automatski se prebaci između ExoPlayer i libmpv.</string>
     <string name="playback_section_subtitles">Titlovi</string>
-    <string name="playback_section_subtitles_desc">Jezik, stil i način iscrtavanja.</string>
     <string name="playback_afr_off">Isključeno</string>
     <string name="playback_afr_off_sub">Ne mijenjaj frekvenciju osvežavanja ekrana.</string>
     <string name="playback_afr_on_start">Pri pokretanju</string>
@@ -361,7 +348,6 @@
     <string name="audio_preferred_lang">Preferirani Jezik Zvuka</string>
     <string name="audio_skip_silence">Preskoči Tišinu</string>
     <string name="audio_skip_silence_sub">Preskoči tihe dijelove zvuka tokom reprodukcije</string>
-    <string name="audio_advanced_section">Napredni Zvuk</string>
     <string name="audio_advanced_warning">Ove postavke mogu uzrokovati probleme na nekim uređajima. Mijenjajte samo ako znate šta radite.</string>
     <string name="audio_decoder_device_only">Samo dekoderi uređaja</string>
     <string name="audio_decoder_prefer_device">Preferiraj dekodere uređaja</string>
@@ -404,7 +390,6 @@
     <string name="sub_outline">Outline</string>
     <string name="sub_outline_sub">Dodaj outline oko teksta titla radi bolje vidljivosti</string>
     <string name="sub_outline_color">Boja Outline-a</string>
-    <string name="sub_advanced_section">Napredni Subtitle Rendering</string>
     <string name="sub_libass">Koristi libass za ASS/SSA titlove</string>
     <string name="sub_libass_sub">Eksperimentalno: napredni ASS/SSA rendering (stilovi, pozicioniranje, animacije)</string>
 
@@ -454,8 +439,6 @@
     <string name="autoplay_invalid_regex">Neispravan regex pattern</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Postavke Rasporeda</string>
-    <string name="layout_subtitle">Prilagodi početni raspored, vidljivost sadržaja i ponašanje postera</string>
     <string name="layout_classic">Klasično</string>
     <string name="layout_grid">Mreža</string>
     <string name="layout_modern">Moderno</string>
@@ -463,13 +446,10 @@
     <string name="layout_grid_desc">Pregledaj sadržaj u vertikalnoj mreži s glavnom sekcijom</string>
     <string name="layout_modern_desc">Fiksni glavni prikaz sa jednim aktivnim redom za brže pregledanje</string>
     <string name="layout_section_home">Početni Raspored</string>
-    <string name="layout_section_home_desc">Odaberi strukturu i izvor glavnog prikaza.</string>
     <string name="layout_landscape_posters">Landscape Posteri</string>
     <string name="layout_landscape_posters_sub">Prebacuj između portrait i landscape kartica za Modern prikaz.</string>
     <string name="layout_hero_catalogs">Katalozi za Glavni Prikaz</string>
     <string name="layout_hero_catalogs_sub">Odaberi jedan ili više kataloga za istaknuti sadržaj.</string>
-    <string name="layout_section_content">Početni Sadržaj</string>
-    <string name="layout_section_content_desc">Kontroliši šta se prikazuje na početnoj i u pretrazi.</string>
     <string name="layout_collapse_sidebar">Skupi Sidebar</string>
     <string name="layout_collapse_sidebar_sub">Sakrij sidebar po defaultu; prikaži ga kada je fokusiran.</string>
     <string name="layout_modern_sidebar">Modern Sidebar</string>
@@ -490,8 +470,6 @@
     <string name="layout_catalog_type_sub">Prikaži sufiks tipa pored naziva kataloga (Film/Serija).</string>
     <string name="layout_hide_unreleased">Sakrij Neobjavljen Sadržaj</string>
     <string name="layout_hide_unreleased_sub">Sakrij filmove i serije koji još nisu objavljeni.</string>
-    <string name="layout_section_detail">Stranica Detalja</string>
-    <string name="layout_section_detail_desc">Postavke za ekran detalja i epizoda.</string>
     <string name="layout_blur_unwatched">Zamuti Neodgledane Epizode</string>
     <string name="layout_blur_unwatched_sub">Zamuti thumbnailove epizoda dok nisu odgledane da izbjegneš spoilere.</string>
     <string name="layout_blur_cw_next_up">Zamuti Neodgledano u Nastavi Gledati</string>
@@ -739,8 +717,6 @@
     <string name="addon_confirm_confirm">Potvrdi</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Redoslijed Početnih Kataloga</string>
-    <string name="catalog_order_subtitle">Ovo kontroliše redoslijed redova kataloga na početnoj (Klasično + Moderno + Mreža).</string>
     <string name="catalog_order_empty">Još nema dostupnih početnih kataloga.</string>
     <string name="catalog_order_disabled_on_home">Onemogućeno na početnoj</string>
     <string name="catalog_order_enable">Omogući</string>
@@ -966,7 +942,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Učitavanje…</string>
     <string name="account_sync_description">Sinhronizuj svoju biblioteku, napredak gledanja, addone i plugine na svim uređajima.</string>
-    <string name="account_sync_restart_note">Sinhronizacija nije u stvarnom vremenu između aktivnih uređaja. Ponovo pokreni ovaj uređaj nakon prijave ili da preuzmeš promjene napravljene negdje drugo.</string>
     <string name="account_signin_qr_title">Prijava sa QR</string>
     <string name="account_signin_qr_subtitle">Skeniraj QR kod i završi prijavu emailom na telefonu</string>
     <string name="account_signed_in_label">Prijavljeno</string>
@@ -1328,6 +1303,4 @@
     <string name="collections_tab_all">Sve</string>
     <string name="collections_tab_combined">Kombinovano</string>
 
-    <string name="settings_home_screen_rows">Redovi početnog ekrana</string>
-    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redova na početnom ekranu</string>
 </resources>

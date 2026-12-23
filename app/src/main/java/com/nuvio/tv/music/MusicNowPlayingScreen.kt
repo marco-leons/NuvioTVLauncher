@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.activity.compose.BackHandler
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -34,6 +35,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
@@ -47,6 +49,8 @@ import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.PlaylistPlay
+import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Repeat
@@ -64,7 +68,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameNanos
@@ -103,10 +106,15 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.core.media.SleepTimer
+import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
+import com.nuvio.tv.radio.RadioNowPlayingBackdrop
+import com.nuvio.tv.radio.RadioNowPlayingInfo
+import com.nuvio.tv.radio.RadioSongLike
+import com.nuvio.tv.radio.RadioStation
 
 private enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
@@ -125,9 +133,13 @@ internal fun MusicNowPlayingScreen(
 ) {
     val state by MusicPlayer.state.collectAsState()
     val liked by MusicLibrary.liked.collectAsState()
+    // Radio: the heart is the station's (Favorite Stations); the song on air goes to a playlist or Liked Songs.
+    val radioFavorites by com.nuvio.tv.radio.RadioLibrary.favorites.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val downloads by MusicDownloads.state.collectAsState()
-    val scope = rememberCoroutineScope()
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val sleepLeft = rememberSleepTimerMinutesLeft()
+    val homePins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsState()
     val lyricsViewModel: MusicLyricsViewModel = hiltViewModel()
     val lyricsState by lyricsViewModel.state.collectAsState()
     val song = state.song
@@ -226,11 +238,11 @@ internal fun MusicNowPlayingScreen(
     }
 
     Box(modifier.fillMaxSize().background(MusicPalette.background)) {
-        MusicAuroraBackground(
+        if (song != null && RadioStation.isRadio(song)) RadioNowPlayingBackdrop(song) else MusicAuroraBackground(
             seed = song?.thumbnailUrl ?: song?.title,
             modifier = Modifier.fillMaxSize()
         )
-        Box(
+        if (!RadioStation.isRadio(song)) Box(
             Modifier
                 .fillMaxSize()
                 .background(
@@ -295,7 +307,7 @@ internal fun MusicNowPlayingScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                 }
-                NowHeaderButton(
+                if (!RadioStation.isRadio(song)) NowHeaderButton(
                     icon = if (lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                     label = if (lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
                     active = lyricsExpanded,
@@ -314,7 +326,7 @@ internal fun MusicNowPlayingScreen(
 
             Spacer(Modifier.height(10.dp))
 
-            if (lyricsExpanded) {
+            if (lyricsExpanded && !RadioStation.isRadio(song)) {
                 LyricsPanel(
                     state = lyricsState,
                     positionMs = state.positionMs,
@@ -344,9 +356,9 @@ internal fun MusicNowPlayingScreen(
                             )
                             MusicArtwork(
                                 url = song?.thumbnailUrl,
+                                name = song?.title,
                                 modifier = Modifier.size(300.dp),
                                 cornerRadius = 20.dp,
-                                iconSize = 72.dp,
                                 artworkPx = 1200
                             )
                         }
@@ -387,7 +399,8 @@ internal fun MusicNowPlayingScreen(
                         Spacer(Modifier.height(4.dp))
                         val artistName = song?.artist.orEmpty()
                         val artistModifier = if (canOpenArtist) {
-                            Modifier
+                            // Pulled left by its padding so the text lines up with the title.
+                            Modifier.offset(x = (-6).dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
                                     if (artistFocused) Color.White.copy(alpha = 0.10f)
@@ -435,7 +448,7 @@ internal fun MusicNowPlayingScreen(
                         albumLabel?.let { name ->
                             Spacer(Modifier.height(3.dp))
                             val albumModifier = if (canOpenAlbum) {
-                                Modifier
+                                Modifier.offset(x = (-6).dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(
                                         if (albumFocused) Color.White.copy(alpha = 0.10f)
@@ -512,30 +525,43 @@ internal fun MusicNowPlayingScreen(
                                 Modifier
                             }
                         ) {
-                            MusicActionChip(
+                            val station = if (RadioStation.isRadio(song)) {
+                                com.nuvio.tv.radio.RadioLibrary.find(song!!.videoId.removePrefix(RadioStation.ID_PREFIX))
+                            } else null
+                            val stationSaved = station != null && radioFavorites.any { it.id == station.id }
+                            val pinChip: @Composable () -> Unit = {
+                                song?.let { playing ->
+                                    val pin = MusicHomePin.of(playing)
+                                    MusicActionChip(
+                                        icon = Icons.Default.PushPin,
+                                        label = if (RadioStation.isRadio(playing)) "" else stringResource(R.string.music_pin_home_chip),
+                                        active = homePins.any { it.key == pin.key },
+                                        onClick = { MusicHomePins.toggle(context, pin) }
+                                    )
+                                }
+                            }
+                            if (RadioStation.isRadio(song)) MusicActionChip(
+                                icon = if (stationSaved) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                                label = "",
+                                modifier = Modifier.focusRequester(likeFocus),
+                                active = stationSaved,
+                                onClick = { station?.let { com.nuvio.tv.radio.RadioLibrary.toggleFavorite(it) } }
+                            ) else MusicActionChip(
                                 icon = if (isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                 label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
                                 modifier = Modifier.focusRequester(likeFocus),
                                 active = isLiked,
                                 onClick = {
-                                    song?.let {
-                                        val likedNow = MusicLibrary.toggleLike(it)
-                                        when {
-                                            it.videoId.startsWith("navidrome:") ->
-                                                scope.launch(Dispatchers.IO) {
-                                                    MusicNavidrome.setStarred(it, likedNow)
-                                                }
-                                            it.localUri.isNullOrBlank() ->
-                                                MusicAccountRepository.syncLike(it, likedNow)
-                                        }
-                                    }
+                                    song?.let(MusicLikes::toggle)
                                 }
                             )
+                            if (RadioStation.isRadio(song)) { pinChip(); station?.let { s -> MusicActionChip(Icons.Default.LibraryAdd, "", onClick = { MusicItemMenu.openCollections(s) }) } }
                             MusicActionChip(
-                                icon = Icons.Default.PlaylistAdd,
-                                label = stringResource(R.string.music_screen_playlist),
+                                icon = if (RadioStation.isRadio(song)) Icons.Default.Add else Icons.Default.PlaylistAdd,
+                                label = stringResource(if (RadioStation.isRadio(song)) R.string.music_p2_add_to_playlist else R.string.music_screen_playlist),
                                 onClick = { if (song != null) showPlaylistPicker = true }
                             )
+                            if (!RadioStation.isRadio(song)) pinChip()
                             if (song?.localUri == null) {
                                 MusicActionChip(
                                     icon = Icons.Default.Radio,
@@ -543,13 +569,14 @@ internal fun MusicNowPlayingScreen(
                                     onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                 )
                             }
-                            MusicActionChip(
+                            // A station has no order to shuffle or repeat.
+                            if (!RadioStation.isRadio(song)) MusicActionChip(
                                 icon = Icons.Default.Shuffle,
                                 label = if (state.shuffle) stringResource(R.string.music_p2_shuffle_on) else stringResource(R.string.music_p2_shuffle),
                                 active = state.shuffle,
                                 onClick = { MusicPlayer.setShuffle(!state.shuffle) }
                             )
-                            MusicActionChip(
+                            if (!RadioStation.isRadio(song)) MusicActionChip(
                                 icon = if (state.repeatMode == RepeatMode.ONE) {
                                     Icons.Default.RepeatOne
                                 } else {
@@ -562,6 +589,18 @@ internal fun MusicNowPlayingScreen(
                                 },
                                 active = state.repeatMode != RepeatMode.OFF,
                                 onClick = { MusicPlayer.cycleRepeat() }
+                            )
+                            // Radio plays on and on: the sleep timer sits here instead, each press the next length.
+                            if (RadioStation.isRadio(song)) MusicActionChip(
+                                icon = Icons.Default.Bedtime,
+                                label = sleepLeft?.let { stringResource(R.string.radio_sleep_in, it) }
+                                    ?: stringResource(R.string.music_settings_sleep_timer),
+                                active = sleepLeft != null,
+                                onClick = {
+                                    val options = listOf(null) + SleepTimer.OPTIONS
+                                    val now = SleepTimer.running(context).value?.minutes
+                                    SleepTimer.set(context, options[(options.indexOf(now) + 1) % options.size])
+                                }
                             )
                             if (state.videoAvailable && state.videoSong != null && song?.localUri == null) {
                                 MusicActionChip(
@@ -579,6 +618,8 @@ internal fun MusicNowPlayingScreen(
                         }
 
                         Spacer(Modifier.height(8.dp))
+                        // A station is live: no length to show or seek in.
+                        if (RadioStation.isRadio(song)) com.nuvio.tv.radio.RadioLiveBar() else Column(Modifier.fillMaxWidth()) {
                         val duration = state.durationMs.coerceAtLeast(1L)
                         NowSeekBar(
                             progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
@@ -592,16 +633,9 @@ internal fun MusicNowPlayingScreen(
                             Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text(
-                                text = formatMusicTime(state.positionMs),
-                                color = Color.White.copy(alpha = 0.42f),
-                                fontSize = 10.sp
-                            )
-                            Text(
-                                text = formatMusicTime(state.durationMs),
-                                color = Color.White.copy(alpha = 0.42f),
-                                fontSize = 10.sp
-                            )
+                            Text(text = formatMusicTime(state.positionMs), color = Color.White.copy(alpha = 0.42f), fontSize = 10.sp)
+                            Text(text = formatMusicTime(state.durationMs), color = Color.White.copy(alpha = 0.42f), fontSize = 10.sp)
+                        }
                         }
 
                         Spacer(Modifier.height(4.dp))
@@ -645,7 +679,8 @@ internal fun MusicNowPlayingScreen(
 
                         Spacer(Modifier.height(6.dp))
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                            NowPlayingTab.entries.forEach { tab ->
+                            // A station has no lyrics or queue to show: its own panel stands in for the tabs.
+                            if (!RadioStation.isRadio(song)) NowPlayingTab.entries.forEach { tab ->
                                 NowPlayingTabButton(
                                     label = stringResource(tab.labelRes),
                                     selected = nowTab == tab,
@@ -665,7 +700,7 @@ internal fun MusicNowPlayingScreen(
                                 .height(160.dp)
                                 .padding(top = 7.dp)
                         ) {
-                            when (nowTab) {
+                            if (RadioStation.isRadio(song)) RadioNowPlayingInfo(song) else when (nowTab) {
                                 NowPlayingTab.LYRICS -> LyricsPanel(
                                     state = lyricsState,
                                     positionMs = state.positionMs,
@@ -702,12 +737,19 @@ internal fun MusicNowPlayingScreen(
                 firstFocus = firstPickerFocus,
                 onDismiss = { showPlaylistPicker = false },
                 onPick = { playlist ->
-                    song?.let { MusicLibrary.addToPlaylist(playlist.id, it) }
+                    if (RadioStation.isRadio(song)) RadioSongLike.saveOnAir(context, song, playlist.id)
+                    else song?.let { MusicLibrary.addToPlaylist(playlist.id, it) }
                     showPlaylistPicker = false
                 },
+                // The song on air can also go to Liked Songs from here.
+                onLiked = if (RadioStation.isRadio(song)) ({
+                    RadioSongLike.likeOnAir(context, song)
+                    showPlaylistPicker = false
+                }) else null,
                 onCreate = {
                     val created = MusicLibrary.createPlaylist()
-                    song?.let { MusicLibrary.addToPlaylist(created.id, it) }
+                    if (RadioStation.isRadio(song)) RadioSongLike.saveOnAir(context, song, created.id)
+                    else song?.let { MusicLibrary.addToPlaylist(created.id, it) }
                     showPlaylistPicker = false
                 }
             )
@@ -864,7 +906,7 @@ private fun QueuePanel(
                 song = item,
                 index = index,
                 onDown = if (index == state.upNext.lastIndex) {
-                    { runCatching { playFocus.requestFocus() }.isSuccess }
+                    { playFocus.tryRequestFocus() }
                 } else {
                     null
                 },
@@ -1214,7 +1256,7 @@ private fun MusicActionChip(
             },
             modifier = Modifier.size(15.dp)
         )
-        Text(
+        if (label.isNotEmpty()) Text(
             text = label,
             color = when {
                 focused -> MusicPalette.background
@@ -1230,12 +1272,13 @@ private fun MusicActionChip(
 }
 
 @Composable
-private fun PlaylistPickerOverlay(
+internal fun PlaylistPickerOverlay(
     playlists: List<StoredPlaylist>,
     firstFocus: FocusRequester,
     onDismiss: () -> Unit,
     onPick: (StoredPlaylist) -> Unit,
-    onCreate: () -> Unit
+    onCreate: () -> Unit,
+    onLiked: (() -> Unit)? = null
 ) {
     Box(
         Modifier.fillMaxSize().background(Color(0xD9000000)),
@@ -1265,6 +1308,13 @@ private fun PlaylistPickerOverlay(
                         label = stringResource(R.string.music_action_new_playlist),
                         modifier = Modifier.focusRequester(firstFocus),
                         onClick = onCreate
+                    )
+                }
+                if (onLiked != null) item(key = "liked-songs") {
+                    PickerRow(
+                        icon = Icons.Default.Favorite,
+                        label = stringResource(R.string.music_p2_liked_songs),
+                        onClick = onLiked
                     )
                 }
                 itemsIndexed(
@@ -1372,9 +1422,9 @@ private fun UpNextRow(
         )
         MusicArtwork(
             url = song.thumbnailUrl,
+            name = song.title,
             modifier = Modifier.size(40.dp),
-            cornerRadius = 6.dp,
-            iconSize = 16.dp
+            cornerRadius = 6.dp
         )
         Column(Modifier.weight(1f)) {
             Text(

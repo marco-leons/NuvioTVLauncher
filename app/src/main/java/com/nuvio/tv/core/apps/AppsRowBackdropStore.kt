@@ -15,6 +15,8 @@ import java.io.File
 enum class AppsBackdropMode(val key: String) {
     /** A dim glow in the theme's colours (the default). */
     GLOW("glow"),
+    /** The same glow in the highlighted app's main colour (red for YouTube); the theme's glow for grey icons. */
+    APP_COLOUR("app_colour"),
     /** The app's own artwork, blurred. */
     ARTWORK("artwork"),
     /** A picture of the user's own ([AppsRowBackdropStore.wallpaper]); the glow until one is chosen. */
@@ -24,7 +26,7 @@ enum class AppsBackdropMode(val key: String) {
 /**
  * Settings for what fills the background of Home while an app on the Apps row has the highlight
  * ([AppsBackdropMode]). The custom picture is kept while another mode is chosen, so switching back finds it again.
- * Fork file; AppsRowBackdrop reads it and Settings → Launcher edits it.
+ * Fork file; AppsRowBackdrop reads it and Settings → Home → Apps edits it.
  */
 object AppsRowBackdropStore {
     private const val PREFS = "launcher_apps_row_backdrop"

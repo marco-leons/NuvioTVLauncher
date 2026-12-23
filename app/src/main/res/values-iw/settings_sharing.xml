@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">פרופילים וסנכרון</string>
     <string name="sharing_subtitle">בחירת הפרופילים שישתמשו בכל הגדרה וההגדרות שיעברו למכשירים האחרים.</string>
     <string name="sharing_copy_subtitle">העתקה חד־פעמית של הגדרות נבחרות לפרופילים אחרים. בודקים אותן לפני שמשהו משתנה.</string>
     <string name="sharing_back">חזרה</string>
     <string name="sharing_dismiss">בחירה לסגירה</string>
     <string name="sharing_review_title">בדיקת ההעתקה</string>
-    <string name="sharing_copy_title">העתקת הגדרות</string>
     <string name="sharing_copy_row_summary">העתקה חד־פעמית של הגדרות נבחרות לפרופילים אחרים.</string>
-    <string name="sharing_copy_main_only">רק הפרופיל הראשי יכול להעתיק הגדרות.</string>
     <string name="sharing_copy_direction">%1$s אל %2$s</string>
     <string name="sharing_copy_review_note">הגדרות שלא בחרת, היסטוריית הצפייה והתזכורות נשארות כמות שהן.</string>
     <string name="sharing_apply_copy">החלת ההעתקה</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">בחירת פרופילים</string>
     <string name="sharing_main_profile">פרופיל ראשי</string>
     <string name="sharing_unknown_setting">הגדרה</string>
-    <string name="sharing_group_sync">סנכרון למכשירים האחרים שלך</string>
     <string name="sharing_group_sync_off">סנכרון ההגדרות כבוי. יש להפעיל אותו בהגדרות Live TV כדי לסנכרן בין מכשירים.</string>
     <string name="sharing_group_profiles">פרופילים בטלוויזיה זו</string>
     <string name="sharing_group_settings">כל ההגדרות</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">בחירת מה שמסונכרן</string>
     <string name="sharing_choose_what_syncs_summary">פותח את פרופילים וסנכרון, שם אפשר גם לבחור הגדרות בודדות.</string>
     <string name="sharing_choose_settings">בחירת הגדרות…</string>
-    <string name="sharing_choose_settings_summary">העתקת חלק מההגדרות בלבד, בהגדרות › פרופילים וסנכרון.</string>
     <string name="sharing_err_main_profile_change">יש לפתוח את הפרופיל הראשי כדי לשנות פרופילים אחרים.</string>
     <string name="sharing_err_profile_removed">פרופיל זה הוסר.</string>
     <string name="sharing_err_not_saved">לא ניתן לשמור את ההגדרות.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">צבע סמל האפליקציה</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">צבעי ערכת נושא מותאמים</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">מיתוג IPTV על סמל האפליקציה</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -680,4 +674,5 @@
         <item quantity="two">%d הגדרות</item>
         <item quantity="other">%d הגדרות</item>
     </plurals>
+    <string name="sharing_group_sync">סנכרון למכשירים האחרים שלך</string>
 </resources>

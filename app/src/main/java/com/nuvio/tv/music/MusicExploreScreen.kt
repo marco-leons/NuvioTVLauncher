@@ -278,6 +278,7 @@ private fun MoodTile(
         coverUrl?.let { url ->
             MusicArtwork(
                 url = url,
+                name = mood.title,
                 modifier = Modifier
                     .matchParentSize()
                     .graphicsLayer { alpha = 0.42f },

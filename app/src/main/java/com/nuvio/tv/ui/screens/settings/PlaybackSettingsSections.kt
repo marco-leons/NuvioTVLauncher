@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +29,7 @@ internal object PlaybackSettingsTestTags {
 
 @Composable
 internal fun PlaybackSettingsSections(
+    page: PlaybackPage,
     playerSettings: PlayerSettings,
     p2p: P2pSettingsUi,
     transparentLetterbox: Boolean,
@@ -37,9 +41,9 @@ internal fun PlaybackSettingsSections(
     onClearTorrentCache: () -> Unit,
     initialFocusRequester: FocusRequester? = null
 ) {
-    val sections = visiblePlaybackSections(playerSettings)
+    val sections = visiblePlaybackSections(page, playerSettings)
     val jump = LocalSettingsSearchJump.current
-    var expandedSections by rememberSaveable(jump?.destination?.section) { mutableStateOf(listOfNotNull(jump?.destination?.section)) }
+    var expandedSections by rememberSaveable(page, jump?.destination?.section) { mutableStateOf(listOfNotNull(jump?.destination?.section)) }
     val listState = rememberSettingsSearchListState()
 
     Box(modifier = Modifier.fillMaxSize()) {
@@ -50,6 +54,31 @@ internal fun PlaybackSettingsSections(
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             items(items = sections, key = { it.name }) { section ->
+                val content = @Composable {
+                    PlaybackSectionContent(
+                        section = section,
+                        playerSettings = playerSettings,
+                        p2p = p2p,
+                        transparentLetterbox = transparentLetterbox,
+                        zeroDoviLevel5 = zeroDoviLevel5,
+                        releaseDecoderOnBackground = releaseDecoderOnBackground,
+                        onUpdate = onUpdate,
+                        onOpenDialog = onOpenDialog,
+                        onMemorySettingChanged = onMemorySettingChanged,
+                        onClearTorrentCache = onClearTorrentCache
+                    )
+                }
+                if (sections.size == 1) {
+                    // The page's only section: nothing to fold away.
+                    Column(
+                        modifier = Modifier
+                            .then(if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
+                            .focusGroup()
+                            .testTag(PlaybackSettingsTestTags.section(section)),
+                        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                    ) { content() }
+                    return@items
+                }
                 val expanded = section.name in expandedSections
                 SettingsCollapsibleSection(
                     title = stringResource(section.title),
@@ -66,18 +95,7 @@ internal fun PlaybackSettingsSections(
                     focusRequester = if (section == sections.first()) initialFocusRequester else null,
                     modifier = Modifier.testTag(PlaybackSettingsTestTags.section(section))
                 ) {
-                    PlaybackSectionContent(
-                        section = section,
-                        playerSettings = playerSettings,
-                        p2p = p2p,
-                        transparentLetterbox = transparentLetterbox,
-                        zeroDoviLevel5 = zeroDoviLevel5,
-                        releaseDecoderOnBackground = releaseDecoderOnBackground,
-                        onUpdate = onUpdate,
-                        onOpenDialog = onOpenDialog,
-                        onMemorySettingChanged = onMemorySettingChanged,
-                        onClearTorrentCache = onClearTorrentCache
-                    )
+                    content()
                 }
             }
         }
@@ -100,15 +118,19 @@ private fun PlaybackSectionContent(
 ) {
     when (section) {
         PlaybackSection.TV_SETUP -> PlaybackTvSetupSection()
-        PlaybackSection.PLAYER -> PlaybackPlayerSection(playerSettings, releaseDecoderOnBackground, onUpdate, onOpenDialog)
+        PlaybackSection.PLAYER -> PlaybackPlayerSection(playerSettings, onUpdate, onOpenDialog)
         PlaybackSection.STREAM_SELECTION -> PlaybackStreamSelectionSection(playerSettings, onUpdate, onOpenDialog)
         PlaybackSection.UP_NEXT -> PlaybackUpNextSection(playerSettings, onUpdate, onOpenDialog)
         PlaybackSection.SKIP_SEGMENTS -> PlaybackSkipSegmentsSection(playerSettings, onUpdate)
+        PlaybackSection.ANIME_SKIP -> AnimeSkipSettingsRows()
         PlaybackSection.PLAYER_INTERFACE -> PlaybackPlayerInterfaceSection(playerSettings, onUpdate)
         PlaybackSection.SEEK_THUMBNAILS -> PlaybackSeekThumbnailSection()
         PlaybackSection.AUDIO -> PlaybackAudioSection(playerSettings, onUpdate, onOpenDialog)
         PlaybackSection.SUBTITLES -> PlaybackSubtitlesSection(playerSettings, onUpdate, onOpenDialog)
         PlaybackSection.VIDEO -> PlaybackVideoSection(playerSettings, transparentLetterbox, zeroDoviLevel5, onUpdate, onOpenDialog)
+        PlaybackSection.ENGINE -> PlaybackEngineSection(playerSettings, releaseDecoderOnBackground, onUpdate, onOpenDialog)
+        PlaybackSection.AUDIO_OUTPUT -> PlaybackAudioOutputSection(playerSettings, onUpdate)
+        PlaybackSection.SUBTITLE_RENDERING -> PlaybackSubtitleRenderingSection(playerSettings, onUpdate, onOpenDialog)
         PlaybackSection.BUFFER_NETWORK -> PlaybackBufferNetworkSection(playerSettings, onUpdate, onMemorySettingChanged)
         PlaybackSection.P2P -> PlaybackP2pSection(p2p, onUpdate, onOpenDialog, onClearTorrentCache)
     }

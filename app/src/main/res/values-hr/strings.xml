@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">pokušaj ponovno za trenutak.</string>
     <string name="error_state_issue_no_metadata_any_addon">Za ovaj ID nije moguće učitati detalje jer nijedan instalirani dodatak nije vratio metapodatke.</string>
     <string name="error_state_fix_no_metadata_any_addon">pokušaj s drugim dodatkom, isključi \"Preferiraj metapodatke vanjskog dodatka\" u postavkama izgleda ili provjeri podržava li instalirani dodatak ovaj ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Nijedan instalirani dodatak ne podržava metapodatke za </string>
+    <string name="error_state_prefix_no_supported_metadata">"Nijedan instalirani dodatak ne podržava metapodatke za "</string>
     <string name="error_state_prefix_no_addon_for_id">Nijedan instalirani dodatak nije mogao dati metapodatke za id=</string>
     <string name="error_state_fix_no_supported_metadata">instaliraj ili ažuriraj dodatak koji podržava ovu vrstu sadržaja, zatim pokušaj ponovno.</string>
     <string name="error_state_prefix_tried_meta_addons">Isprobani dodaci za metapodatke:</string>
@@ -334,8 +334,6 @@
     <string name="appearance_font_subtitle">Odaberi željeni font</string>
     <string name="appearance_font_dialog_title">Odaberi font</string>
 
-    <string name="appearance_title">Izgled</string>
-    <string name="appearance_subtitle">Odaberi temu boja, font i jezik</string>
     <string name="appearance_color_theme">Tema boja</string>
     <string name="appearance_color_theme_subtitle">Odaberi naglasnu boju koja se koristi u aplikaciji</string>
     <string name="theme_color_gold">Zlatna</string>
@@ -379,8 +377,6 @@
     <string name="appearance_startup_splash_subtitle">Prikaži logo i indikator učitavanja nakon odabira profila</string>
     <string name="appearance_settings_style">Stil postavki</string>
     <string name="appearance_settings_style_subtitle">Odaberi kako se prikazuju zasloni postavki</string>
-    <string name="appearance_launcher_artwork">Grafika pokretača</string>
-    <string name="appearance_launcher_artwork_subtitle">Odaberi kako se Nuvio prikazuje na početnom zaslonu TV-a</string>
     <string name="ambient_mode_title">Ambijentalni način</string>
     <string name="ambient_mode_subtitle">Prikaži grafike iz tvojih kataloga dok TV miruje</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni zaslon pozadinskim slikama nakon razdoblja bez korištenja daljinskog upravljača</string>
@@ -415,8 +411,6 @@
     <string name="settings_style_zen_desc">Jednostavan, ravan raspored</string>
     <string name="settings_style_horizon">Gornja traka</string>
     <string name="settings_style_horizon_desc">Kartice za navigaciju na vrhu</string>
-    <string name="appearance_font_and_language">Font i jezik</string>
-    <string name="appearance_font_and_language_subtitle">Odaberi pismo i jezik koji se koriste u aplikaciji</string>
     <string name="cd_selected">Odabrano</string>
 
     <string name="about_title">O aplikaciji</string>
@@ -478,15 +472,8 @@
     <string name="licenses_attributions_libmpv_body">Koristi se kao Android pogon za reprodukciju. Omotač libmpv-android licenciran je pod MIT licencom; mpv/libmpv i uključene nativne komponente zadržavaju izvorne uvjete licence.</string>
 
     <!-- SettingsScreen kategorije -->
-    <string name="settings_experience">Iskustvo</string>
-    <string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
-    <string name="settings_layout">Izgled</string>
-    <string name="settings_content_discovery">Sadržaj i otkrivanje</string>
-    <string name="settings_content_discovery_subtitle">Dodaci, pluginovi, katalozi i izvori za otkrivanje</string>
-    <string name="settings_content_discovery_addons_subtitle">Upravljaj dodacima, redoslijedom kataloga i kolekcijama</string>
     <string name="settings_content_discovery_plugins_subtitle">Upravljaj repozitorijima i pružateljima streamova</string>
-    <string name="settings_integration">Integracije</string>
     <string name="settings_playback">Reprodukcija</string>
     <string name="settings_tracking_title">Praćenje</string>
     <string name="settings_tracking_description">Poveži usluge praćenja i odaberi koja pokreće tvoju biblioteku i Nastavi gledati.</string>
@@ -537,7 +524,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Napredno</string>
-    <string name="settings_advanced_subtitle">Performanse, navigacija, predmemorija i dijagnostika</string>
     <string name="experience_mode_essential">Osnovno</string>
     <string name="experience_mode_advanced">Napredno</string>
     <string name="experience_mode_choose_title">Odaberi svoje Nuvio iskustvo</string>
@@ -597,7 +583,6 @@
     <string name="experience_mode_switch_to_essential">Prebaci na Osnovno</string>
     <string name="experience_mode_switch_to_essential_subtitle">Sakrij napredne postavke bez mijenjanja spremljenih vrijednosti.</string>
     <string name="experience_mode_switch_to_advanced">Prebaci na Napredno</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Prebaci na Napredno za sve postavke.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Prikaži sve postavke izgleda, pluginova, integracija, kataloga, kolekcija i finog podešavanja.</string>
     <string name="experience_mode_confirm_essential_title">Prebaciti na Osnovno?</string>
     <string name="experience_mode_confirm_advanced_title">Prebaciti na Napredno?</string>
@@ -616,7 +601,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Izvan mreže</string>
-    <string name="advanced_section_performance">Performanse i navigacija</string>
     <string name="advanced_section_diagnostics">Dijagnostika</string>
     <string name="advanced_sentry_reports">Sentry izvješća o rušenju</string>
     <string name="advanced_sentry_reports_subtitle">Šalji izvješća o rušenjima i ANR-ovima sa sigurnim kontekstom. Uključeno prema zadanim postavkama.</string>
@@ -637,8 +621,6 @@
     <string name="sentry_keep_enabled">Ostavi uključeno</string>
     <string name="sentry_turn_off">Isključi</string>
     <string name="sentry_turn_on">Uključi</string>
-    <string name="advanced_section_cache">Predmemorija</string>
-    <string name="advanced_section_startup">Pokretanje i izlaz</string>
     <string name="advanced_section_network_tests">Mrežni testovi</string>
     <string name="advanced_fast_horizontal_navigation">Brza vodoravna navigacija</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Povećaj brzinu ponavljanja D-pada u redovima uz zadržano ograničavanje ponavljanja.</string>
@@ -657,22 +639,15 @@
     <string name="advanced_remember_last_profile_subtitle">Zapamti zadnji odabrani profil pri pokretanju</string>
     <string name="confirm_exit_toast">Ponovno pritisni natrag za izlaz</string>
     <string name="settings_debug">Otklanjanje grešaka</string>
-    <string name="settings_account_section_subtitle">Račun i status sinkronizacije</string>
     <string name="account_stat_addons">dodaci</string>
     <string name="account_stat_plugins">pluginovi</string>
     <string name="account_stat_library">biblioteka</string>
     <string name="account_stat_progress">napredak</string>
     <string name="account_stat_watched">pogledano</string>
-    <string name="settings_integrations_section">Integracije</string>
-    <string name="settings_integrations_section_subtitle">Upravljaj dostupnim integracijama</string>
     <string name="settings_tmdb_subtitle">Kontrole obogaćivanja metapodataka</string>
     <string name="settings_mdblist_subtitle">Vanjski pružatelji ocjena</string>
-    <string name="settings_animeskip_subtitle">Vremenske oznake za preskakanje uvoda/odjave animea</string>
-    <string name="settings_debrid_subtitle">Eksperimentalni izvori računa u oblaku</string>
     <string name="settings_usenet_subtitle">Pružatelji, indekseri, reprodukcija i dijagnostika</string>
 
-    <string name="playback_title">Postavke reprodukcije</string>
-    <string name="playback_subtitle">Konfiguriraj opcije reprodukcije videa i titlova</string>
     <string name="cd_decrease">Smanji</string>
     <string name="cd_increase">Povećaj</string>
     <string name="action_cancel">Odustani</string>
@@ -730,7 +705,6 @@
     <string name="contributors_profile_unavailable">Poveznica na GitHub profil nije dostupna.</string>
 
     <string name="playback_section_player_title">Player</string>
-    <string name="playback_section_player_title_desc">Zadani player, interni pogon i rezervna opcija pri pogrešci.</string>
     <string name="playback_section_stream_selection">Odabir streama</string>
     <string name="playback_section_stream_selection_desc">Kako se odabire stream kada pritisneš reprodukciju.</string>
     <string name="playback_section_up_next">Sljedeće</string>
@@ -739,8 +713,6 @@
     <string name="playback_section_skip_desc">Preskoči uvode, sažetke i odjavnu špicu.</string>
     <string name="playback_section_interface">Sučelje playera</string>
     <string name="playback_section_interface_desc">Slojevi, sat i detalji prikazani tijekom reprodukcije.</string>
-    <string name="playback_section_audio_only_desc">Jezici, dekodiranje i audio izlaz.</string>
-    <string name="playback_section_video_desc">Usklađivanje broja sličica, Dolby Vision i HDR.</string>
     <string name="playback_default_player">Zadani player</string>
     <string name="playback_external_player_label">Vanjski player</string>
     <string name="playback_afr_mode">Usklađivanje broja sličica</string>
@@ -798,7 +770,6 @@
     <string name="playback_external_send_skip_segments">Pošalji vremenske oznake uvoda i odjave</string>
     <string name="playback_external_send_skip_segments_sub">Proslijedi razriješene vremenske oznake uvoda/odjave vanjskom playeru za automatsko preskakanje. Radi samo u playerima koji to podržavaju; ostali to zanemaruju.</string>
     <string name="playback_section_subtitles">Titlovi</string>
-    <string name="playback_section_subtitles_desc">Jezik, stil i način iscrtavanja.</string>
     <string name="playback_afr_off">Isključeno</string>
     <string name="playback_afr_off_sub">Ne mijenjaj osvježavanje zaslona.</string>
     <string name="playback_afr_on_start">Pri pokretanju</string>
@@ -822,7 +793,6 @@
     <string name="playback_engine_exoplayer_desc">Najbolja kompatibilnost s trenutnim Nuvio značajkama.</string>
     <string name="playback_engine_mvplayer_desc">Koristi libmpv s Nuvio OSD kontrolama. Eksperimentalno.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Prave crne trake</string>
     <string name="playback_true_black_letterbox_sub">Ne iscrtavaj trake oko slike kako bi HDR ostao pravo crn. Ostavi isključeno ako se na trakama pojavi svijetla linija.</string>
     <string name="playback_exo_chapters_title">Prikaži poglavlja</string>
@@ -853,7 +823,6 @@
     <string name="audio_night_mode_strong_desc">Do +15 dB, za kasnonoćno gledanje uz nisku glasnoću</string>
     <string name="audio_remember_delay_per_device">Zapamti kašnjenje zvuka po uređaju</string>
     <string name="audio_remember_delay_per_device_sub">Spremi i vrati kašnjenje zvuka iz playera za trenutni audio izlaz</string>
-    <string name="audio_advanced_section">Napredni zvuk</string>
     <string name="audio_advanced_warning">Ove postavke mogu uzrokovati probleme na nekim uređajima. Mijenjaj ih samo ako znaš što radiš.</string>
     <string name="audio_number_of_channels">Broj kanala</string>
     <string name="audio_number_of_channels_desc">Postavlja raspored zvučnika koji se koristi za FFmpeg downmix.</string>
@@ -956,7 +925,6 @@
     <string name="sub_shadow_opacity">Neprozirnost sjene</string>
     <string name="sub_shadow_size">Veličina sjene</string>
     <string name="sub_reset_appearance">Vrati zadani izgled</string>
-    <string name="sub_advanced_section">Napredno iscrtavanje titlova</string>
     <string name="sub_libass">Koristi libass za ASS/SSA titlove</string>
     <string name="sub_libass_sub">Eksperimentalno: napredno iscrtavanje ASS/SSA (stilovi, pozicioniranje, animacije)</string>
     <string name="sub_libass_mode">Libass način iscrtavanja</string>
@@ -1029,8 +997,6 @@
     <string name="autoplay_regex_presets">Predlošci</string>
     <string name="autoplay_invalid_regex">Neispravan regex uzorak</string>
 
-    <string name="layout_title">Postavke izgleda</string>
-    <string name="layout_subtitle">Podesi izgled početnog zaslona, vidljivost sadržaja i ponašanje postera</string>
     <string name="layout_classic">Klasični prikaz</string>
     <string name="layout_grid">Mrežni prikaz</string>
     <string name="layout_modern">Moderni prikaz</string>
@@ -1038,15 +1004,10 @@
     <string name="layout_grid_desc">Pregledaj sve u okomitoj mreži s istaknutim odjeljkom</string>
     <string name="layout_modern_desc">Fiksni istaknuti odjeljak s jednim aktivnim redom za brže pregledavanje</string>
     <string name="layout_section_home">Izgled početnog zaslona</string>
-    <string name="layout_section_home_desc">Odaberi strukturu i izvor istaknutog sadržaja.</string>
     <string name="layout_landscape_posters">Vodoravni posteri</string>
     <string name="layout_landscape_posters_sub">Prebaci između okomitih i vodoravnih kartica za Moderni prikaz.</string>
     <string name="layout_hero_catalogs">Katalozi za istaknuto</string>
     <string name="layout_hero_catalogs_sub">Odaberi jedan ili više kataloga za istaknuti sadržaj.</string>
-    <string name="layout_section_content">Sadržaj početnog zaslona</string>
-    <string name="layout_section_content_desc">Odredi što se prikazuje na početnom zaslonu i u pretraživanju.</string>
-    <string name="layout_section_sidebar">Bočna traka i navigacija</string>
-    <string name="layout_section_sidebar_desc">Stil bočne trake i gdje se prikazuje Otkrij.</string>
     <string name="layout_section_card_depth_desc">Svjetlost ruba i sjaj na karticama sa slikama.</string>
     <string name="layout_section_custom_poster_desc">Koristi grafike iz vanjske usluge za postere.</string>
     <string name="layout_collapse_sidebar">Sažmi bočnu traku</string>
@@ -1080,8 +1041,6 @@
     <string name="layout_catalog_type_sub">Prikaži vrstu uz naziv kataloga (film/serija).</string>
     <string name="layout_hide_unreleased">Sakrij neobjavljeni sadržaj</string>
     <string name="layout_hide_unreleased_sub">Sakrij filmove i serije koji još nisu objavljeni.</string>
-    <string name="layout_section_detail">Stranica detalja</string>
-    <string name="layout_section_detail_desc">Postavke za zaslone detalja i epizoda.</string>
     <string name="layout_overall_ratings">Ukupne ocjene</string>
     <string name="layout_overall_ratings_sub_on">Prikazuju se standardne i TMDB ocjene.</string>
     <string name="layout_overall_ratings_sub_off">Standardne i TMDB ocjene su skrivene. Postavke MDBList pružatelja imaju prednost na stranicama detalja.</string>
@@ -1090,10 +1049,7 @@
     <string name="layout_ratings_show">Prikaži</string>
     <string name="layout_ratings_hide">Sakrij</string>
     <string name="layout_ratings_hide_unwatched">Sakrij nepogledane</string>
-    <string name="layout_section_streams">Streamovi</string>
-    <string name="layout_section_streams_desc">Postavke prikaza za rezultate streamova i ploče izvora u playeru.</string>
     <string name="layout_section_continue_watching">Nastavi gledati</string>
-    <string name="layout_section_continue_watching_desc">Postavke za odjeljak Nastavi gledati.</string>
     <string name="layout_cw_enabled">Prikaži Nastavi gledati</string>
     <string name="layout_cw_enabled_sub">Prikaži red Nastavi gledati na početnom zaslonu.</string>
     <string name="layout_use_episode_thumbnails_cw">Koristi sličice epizoda u Nastavi gledati</string>
@@ -1313,7 +1269,6 @@
     <string name="tracking_mdblist_features_title">MDBList značajke</string>
     <string name="tracking_mdblist_features_subtitle">Postavke specifične za MDBList</string>
 
-    <string name="debrid_title">Povezane usluge</string>
     <string name="debrid_subtitle">Poveži račune za poveznice i pristup biblioteci</string>
     <string name="debrid_experimental_notice">Ove integracije su eksperimentalne i kasnije se mogu zadržati, promijeniti ili ukloniti.</string>
     <string name="debrid_cloud_library">Biblioteka u oblaku</string>
@@ -1717,8 +1672,6 @@
     <string name="addon_confirm_total_catalogs">Ukupno kataloga: %1$d</string>
     <string name="addon_catalogs_types">Katalozi: %1$d - Vrste: %2$s</string>
 
-    <string name="catalog_order_title">Promijeni redoslijed kataloga na početnom zaslonu</string>
-    <string name="catalog_order_subtitle">Ovo određuje redoslijed redova kataloga na početnom zaslonu (Klasični + Moderni + Mrežni).</string>
     <string name="catalog_order_follow_addons">Prati redoslijed dodataka</string>
     <string name="catalog_order_follow_addons_desc">Katalozi prate redoslijed iz manifesta dodataka. Kolekcije se i dalje mogu premještati između dodataka.</string>
     <string name="catalog_order_empty">Još nema dostupnih kataloga za početni zaslon.</string>
@@ -2146,7 +2099,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Učitavanje\u2026</string>
     <string name="account_sync_description">Sinkroniziraj biblioteku, napredak gledanja, dodatke i pluginove na svim uređajima.</string>
-    <string name="account_sync_restart_note">Sinkronizacija nije u stvarnom vremenu između aktivnih uređaja. Ponovno pokreni ovaj uređaj nakon prijave ili za preuzimanje promjena napravljenih drugdje.</string>
     <string name="account_signin_qr_title">Prijava putem QR-a</string>
     <string name="account_signin_qr_subtitle">Skeniraj QR kôd i dovrši prijavu e-mailom na mobitelu</string>
     <string name="account_signin_email_title">Prijava</string>
@@ -3317,8 +3269,6 @@
     <string name="shuffle_save_failed">Nije moguće ažurirati nasumičnu reprodukciju. Pokušaj ponovno.</string>
     <string name="shuffle_change_selection">Odaberi epizode</string>
     <string name="shuffle_badge">Nasumična reprodukcija epizoda uključena</string>
-    <string name="settings_home_screen_rows">Retci početnog zaslona</string>
-    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>
     <string name="autosync_setting_title">Automatska sinkronizacija titlova</string>
     <string name="autosync_setting_description">Uskladi vrijeme odabranih titlova iz dodatka s titlovima ugrađenima u video.</string>
     <string name="autosync_tolerance_title">Tolerancija automatske sinkronizacije</string>

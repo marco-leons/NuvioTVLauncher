@@ -8,7 +8,7 @@ import org.json.JSONObject
 import java.io.File
 
 /**
- * The launcher's, OneTube's and Music's own settings, carried by Setup Sync as its "Launcher, OneTube and Music" part
+ * The launcher's, OneTube's and Music's own settings, carried by Setup Sync as its "Launcher, nuTube and Music" part
  * (SyncPart.LAUNCHER). They live in plain preferences files that Nuvio's account sync doesn't know about. Only the
  * files and keys listed here travel: choices a person makes. Sign-ins, sources, history, pictures picked from this
  * TV's storage and anything about this TV itself (Home button set-up, volume keys) stay on each TV.
@@ -36,13 +36,19 @@ internal object LauncherSettingsSync {
         // The picture itself is on this TV only.
         Store("launcher_apps_row_backdrop", local = setOf("wallpaper_file")),
         Store("launcher_clock"),
+        Store("launcher_home_size"),
         Store("launcher_weather"),
         Store("launcher_now_playing"),
         Store("launcher_home_sports", local = setOf("dismissed")),
         Store("launcher_profile_idle"),
         Store("launcher_menu_names"),
+        Store("launcher_gear_panel"),
+        Store("launcher_gear_pins", perProfile = true, local = setOf("started")),
+        Store("launcher_menu_logo"),
         Store("youtube_settings", local = setOf("last_tab")),
         Store("onetube_background"),
+        // Only the Standard Country: stations and the country last picked stay here.
+        Store("nuvio_radio", local = setOf("favorites", "recents", "country", "picked_countries")),
         Store("nuvio_music_settings", local = setOf("download_folder_uri")),
         Store("nuvio_music_home_rows"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
@@ -175,17 +181,25 @@ internal object LauncherSettingsSync {
     private fun reloadStores(context: Context) {
         com.nuvio.tv.core.apps.AppTileShapeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowSize.reload(context)
+        com.nuvio.tv.core.apps.AppsRowOrientation.reload(context)
         com.nuvio.tv.core.apps.AppNameModeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowBackdropStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
         com.nuvio.tv.core.apps.InstalledAppsRepository.settingsRestored.value++
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
+        com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeSize.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
+        com.nuvio.tv.ui.screens.home.GearPanelTiles.reload(context)
+        com.nuvio.tv.ui.screens.home.GearNotifications.reload(context)
+        com.nuvio.tv.ui.screens.home.GearPanelPins.reload(context)
+        com.nuvio.tv.launcher.LauncherMenuLogo.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)
         com.nuvio.tv.youtube.YouTubeSettings.reload()
         com.nuvio.tv.music.MusicSettings.reload(context)
+        com.nuvio.tv.radio.RadioLibrary.reload()
         com.nuvio.tv.music.MusicHomeRows.reload()
         com.nuvio.tv.music.MusicGeminiSettings.reload()
     }

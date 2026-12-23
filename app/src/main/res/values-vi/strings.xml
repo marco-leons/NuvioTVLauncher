@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">thử lại sau.</string>
     <string name="error_state_issue_no_metadata_any_addon">Không thể tải thông tin chi tiết cho ID này vì không có tiện ích nào đã cài đặt trả về siêu dữ liệu.</string>
     <string name="error_state_fix_no_metadata_any_addon">thử tiện ích khác, tắt \"Ưu tiên tiện ích siêu dữ liệu bên ngoài\" trong cài đặt Bố cục hoặc xác nhận rằng tiện ích đã cài đặt hỗ trợ id này.</string>
-    <string name="error_state_prefix_no_supported_metadata">Không có tiện ích đã cài đặt nào hỗ trợ siêu dữ liệu cho </string>
+    <string name="error_state_prefix_no_supported_metadata">"Không có tiện ích đã cài đặt nào hỗ trợ siêu dữ liệu cho "</string>
     <string name="error_state_prefix_no_addon_for_id">Không có tiện ích đã cài đặt nào có thể cung cấp siêu dữ liệu cho id=</string>
     <string name="error_state_fix_no_supported_metadata">cài đặt hoặc cập nhật tiện ích hỗ trợ kiểu nội dung này, rồi thử lại.</string>
     <string name="error_state_prefix_tried_meta_addons">Đã thử các tiện ích siêu dữ liệu:</string>
@@ -210,7 +210,9 @@
     <string name="play_manually">Chọn nguồn phát</string>
 
     <string name="detail_added_to_library">Đã thêm vào thư viện</string>
+    <string name="cd_in_library">Trong thư viện</string>
     <string name="detail_removed_from_library">Đã xóa khỏi thư viện</string>
+    <string name="library_added_to_status">Đã thêm vào %1$s</string>
     <string name="detail_episode_marked_watched">Đã đánh dấu đã xem tập này</string>
     <string name="detail_episode_marked_unwatched">Đã đánh dấu chưa xem tập này</string>
     <string name="detail_episode_marked_rewatched">Đã đánh dấu tập phim đã xem lại</string>
@@ -330,8 +332,6 @@
     <string name="appearance_font_subtitle">Chọn phông chữ ưu tiên</string>
     <string name="appearance_font_dialog_title">Chọn phông chữ</string>
 
-    <string name="appearance_title">Giao diện</string>
-    <string name="appearance_subtitle">Chọn màu chủ đề, phông chữ và ngôn ngữ</string>
     <string name="appearance_color_theme">Màu chủ đề</string>
     <string name="appearance_color_theme_subtitle">Chọn màu nhấn dùng cho toàn bộ ứng dụng</string>
     <string name="theme_color_gold">Vàng</string>
@@ -375,8 +375,6 @@
     <string name="appearance_startup_splash_subtitle">Hiển thị logo và biểu tượng tải dữ liệu sau khi chọn hồ sơ</string>
     <string name="appearance_settings_style">Kiểu màn hình Cài đặt</string>
     <string name="appearance_settings_style_subtitle">Chọn cách hiển thị các màn hình Cài đặt</string>
-    <string name="appearance_launcher_artwork">Ảnh hiển thị Trình khởi chạy</string>
-    <string name="appearance_launcher_artwork_subtitle">Chọn cách Nuvio hiển thị trên màn hình chính TV của bạn</string>
     <string name="ambient_mode_title">Chế độ môi trường xung quanh</string>
     <string name="ambient_mode_subtitle">Hiển thị ảnh từ danh mục khi TV ở chế độ chờ</string>
     <string name="ambient_mode_enabled_subtitle">Lấp đầy màn hình bằng phông nền sau một khoảng thời gian không nhận thao tác từ điều khiển</string>
@@ -410,8 +408,6 @@
     <string name="settings_style_zen_desc">Bố cục đơn giản, phẳng</string>
     <string name="settings_style_horizon">Thanh trên cùng</string>
     <string name="settings_style_horizon_desc">Các thẻ điều hướng ở trên cùng</string>
-    <string name="appearance_font_and_language">Phông chữ và ngôn ngữ</string>
-    <string name="appearance_font_and_language_subtitle">Chọn phông chữ và ngôn ngữ cho toàn bộ ứng dụng</string>
     <string name="cd_selected">Đã chọn</string>
 
     <string name="about_title">Giới thiệu</string>
@@ -473,15 +469,9 @@
     <string name="licenses_attributions_libmpv_body">Được dùng làm lõi trình phát Android. Phần mã cầu nối libmpv-android được cấp phép theo Giấy phép MIT; mpv/libmpv và các thành phần gốc đi kèm vẫn tuân theo các điều khoản cấp phép ban đầu.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Trải nghiệm</string>
-    <string name="settings_account">Tài khoản</string>
     <string name="settings_profiles">Hồ sơ</string>
-    <string name="settings_layout">Bố cục</string>
-    <string name="settings_content_discovery">Nội dung &amp; Khám phá</string>
-    <string name="settings_content_discovery_subtitle">Tiện ích, trình mở rộng, danh mục và nguồn khám phá</string>
-    <string name="settings_content_discovery_addons_subtitle">Quản lý tiện ích, thứ tự danh mục và bộ sưu tập</string>
+    <string name="settings_content_discovery_addons_list_subtitle">Cài đặt, xóa và sắp xếp các tiện ích</string>
     <string name="settings_content_discovery_plugins_subtitle">Quản lý kho lưu trữ và nhà cung cấp luồng phát</string>
-    <string name="settings_integration">Tích hợp</string>
     <string name="settings_playback">Phát lại</string>
     <string name="settings_tracking_title">Theo dõi</string>
     <string name="settings_tracking_description">Kết nối các dịch vụ theo dõi và chọn dịch vụ cung cấp dữ liệu cho Thư viện và Tiếp tục xem.</string>
@@ -500,7 +490,7 @@
     <string name="tracking_simkl_anime_id_kitsu">Ưu tiên Kitsu</string>
     <string name="tracking_simkl_anime_id_tvdb">Ưu tiên TVDB</string>
     <string name="settings_tracking_completion_title">Ngưỡng đã xem</string>
-    <string name="settings_tracking_completion_subtitle">Phần trăm phát lại cần thiết để đánh dấu đã xem một nội dung. Ưu tiên điểm đánh dấu danh đề kết thúc khi có sẵn.</string>
+    <string name="settings_tracking_completion_subtitle">Phần trăm phát lại cần thiết để đánh dấu đã xem một nội dung. Ưu tiên mốc đánh dấu danh đề kết thúc khi có sẵn.</string>
     <string name="settings_tracking_completion_value">%1$s%%</string>
     <string name="settings_tracking_rewatch_title">Theo dõi xem lại</string>
     <string name="settings_tracking_rewatch_subtitle">Ghi nhận các lần xem lại nội dung đã xong hơn 2 ngày trước thành các phiên xem lại riêng biệt trên Simkl, và theo dõi các lần xem đang diễn ra trong Tiếp tục xem.</string>
@@ -532,7 +522,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Nâng cao</string>
-    <string name="settings_advanced_subtitle">Hiệu năng, điều hướng, bộ nhớ đệm và chẩn đoán</string>
     <string name="experience_mode_essential">Cơ bản</string>
     <string name="experience_mode_advanced">Nâng cao</string>
     <string name="experience_mode_choose_title">Chọn trải nghiệm Nuvio của bạn</string>
@@ -592,7 +581,6 @@
     <string name="experience_mode_switch_to_essential">Chuyển sang Cơ bản</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ẩn các giao diện thiết lập nâng cao mà không thay đổi các giá trị đã lưu.</string>
     <string name="experience_mode_switch_to_advanced">Chuyển sang Nâng cao</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Chuyển sang Nâng cao để hiển thị toàn bộ giao diện cài đặt</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Hiển thị đầy đủ các tùy chọn bố cục, trình mở rộng, tích hợp, danh mục, bộ sưu tập và tinh chỉnh.</string>
     <string name="experience_mode_confirm_essential_title">Chuyển sang Cơ bản?</string>
     <string name="experience_mode_confirm_advanced_title">Chuyển sang Nâng cao?</string>
@@ -611,7 +599,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Mạng có dây</string>
     <string name="network_connection_offline">Ngoại tuyến</string>
-    <string name="advanced_section_performance">Hiệu năng &amp; điều hướng</string>
     <string name="advanced_section_diagnostics">Chẩn đoán</string>
     <string name="advanced_sentry_reports">Báo cáo sự cố Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Gửi báo cáo sự cố và lỗi ứng dụng không phản hồi kèm thông tin an toàn. Bật theo mặc định.</string>
@@ -632,8 +619,6 @@
     <string name="sentry_keep_enabled">Tiếp tục bật</string>
     <string name="sentry_turn_off">Tắt</string>
     <string name="sentry_turn_on">Bật</string>
-    <string name="advanced_section_cache">Bộ nhớ đệm</string>
-    <string name="advanced_section_startup">Khởi động &amp; thoát</string>
     <string name="advanced_section_network_tests">Kiểm tra mạng</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Điều hướng ngang nhanh</string>
@@ -647,28 +632,21 @@
     <string name="advanced_compose_highlighter">Bộ tô sáng Compose</string>
     <string name="advanced_compose_highlighter_subtitle">Nhấp nháy viền quanh các thành phần giao diện đang được tái cấu trúc để gỡ lỗi hiệu năng.</string>
     <string name="advanced_clear_cw_cache">Xóa bộ nhớ đệm Tiếp tục xem</string>
-    <string name="advanced_clear_cw_cache_subtitle">Xóa ảnh thu nhỏ, tiêu đề và dữ liệu bổ sung đã lưu trong bộ nhớ đệm của mục Tiếp tục xem.</string>
+    <string name="advanced_clear_cw_cache_subtitle">Xóa ảnh thu nhỏ, tiêu đề và dữ liệu bổ sung đã lưu trong bộ nhớ đệm của mục Tiếp tục xem và kiểm tra lại lịch phát sóng.</string>
     <string name="advanced_clear_cw_cache_done">Đã xóa bộ nhớ đệm</string>
     <string name="advanced_remember_last_profile">Nhớ hồ sơ gần nhất</string>
     <string name="advanced_remember_last_profile_subtitle">Nhớ hồ sơ được chọn lần cuối khi khởi động</string>
     <string name="confirm_exit_toast">Nhấn quay lại lần nữa để thoát</string>
     <string name="settings_debug">Gỡ lỗi</string>
-    <string name="settings_account_section_subtitle">Tài khoản và trạng thái đồng bộ</string>
     <string name="account_stat_addons">tiện ích</string>
     <string name="account_stat_plugins">trình mở rộng</string>
     <string name="account_stat_library">thư viện</string>
     <string name="account_stat_progress">tiến độ</string>
     <string name="account_stat_watched">đã xem</string>
-    <string name="settings_integrations_section">Tích hợp</string>
-    <string name="settings_integrations_section_subtitle">Quản lý tích hợp có sẵn</string>
     <string name="settings_tmdb_subtitle">Kiểm soát việc bổ sung siêu dữ liệu</string>
     <string name="settings_mdblist_subtitle">Nhà cung cấp điểm đánh giá bên ngoài</string>
-    <string name="settings_animeskip_subtitle">Mốc thời gian bỏ qua phần mở đầu/kết thúc anime</string>
-    <string name="settings_debrid_subtitle">Nguồn tài khoản đám mây thử nghiệm</string>
     <string name="settings_usenet_subtitle">Nhà cung cấp, trình chỉ mục, phát lại và chẩn đoán</string>
 
-    <string name="playback_title">Cài đặt phát lại</string>
-    <string name="playback_subtitle">Cấu hình phát lại video và tùy chọn phụ đề</string>
     <string name="cd_decrease">Giảm</string>
     <string name="cd_increase">Tăng</string>
     <string name="action_cancel">Hủy</string>
@@ -726,7 +704,6 @@
     <string name="contributors_profile_unavailable">Liên kết hồ sơ GitHub không có sẵn.</string>
 
     <string name="playback_section_player_title">Trình phát</string>
-    <string name="playback_section_player_title_desc">Trình phát mặc định, lõi bên trong và xử lý khi có lỗi.</string>
     <string name="playback_section_stream_selection">Lựa chọn luồng</string>
     <string name="playback_section_stream_selection_desc">Cách chọn luồng khi bạn nhấn phát.</string>
     <string name="playback_section_up_next">Tiếp theo</string>
@@ -735,8 +712,6 @@
     <string name="playback_section_skip_desc">Bỏ qua giới thiệu, tóm tắt và danh đề.</string>
     <string name="playback_section_interface">Giao diện trình phát</string>
     <string name="playback_section_interface_desc">Lớp phủ, đồng hồ và chi tiết hiển thị trong khi phát.</string>
-    <string name="playback_section_audio_only_desc">Ngôn ngữ, giải mã và đầu ra âm thanh.</string>
-    <string name="playback_section_video_desc">Khớp tốc độ khung hình, Dolby Vision và HDR.</string>
     <string name="playback_default_player">Trình phát mặc định</string>
     <string name="playback_external_player_label">Trình phát bên ngoài</string>
     <string name="playback_afr_mode">Khớp tốc độ khung hình</string>
@@ -794,7 +769,6 @@
     <string name="playback_external_send_skip_segments">Gửi mốc thời gian phần giới thiệu và đoạn kết</string>
     <string name="playback_external_send_skip_segments_sub">Gửi mốc thời gian phần giới thiệu và đoạn kết sang trình phát bên ngoài để tự động bỏ qua. Chỉ hỗ trợ trên các trình phát tương thích; trình phát khác sẽ không sử dụng thông tin này.</string>
     <string name="playback_section_subtitles">Phụ đề</string>
-    <string name="playback_section_subtitles_desc">Ngôn ngữ, kiểu và chế độ kết xuất.</string>
     <string name="playback_afr_off">Tắt</string>
     <string name="playback_afr_off_sub">Không thay đổi tần số quét màn hình.</string>
     <string name="playback_afr_on_start">Khi bắt đầu</string>
@@ -818,7 +792,6 @@
     <string name="playback_engine_exoplayer_desc">Tương thích tốt nhất với các tính năng hiện có của Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Sử dụng libmpv với các điều khiển hiển thị trên màn hình của Nuvio. Tính năng thử nghiệm.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Viền đen tuyệt đối</string>
     <string name="playback_true_black_letterbox_sub">Không phủ màu các viền đen xung quanh hình ảnh để hiển thị HDR đen tuyệt đối. Vui lòng tắt tính năng này nếu xuất hiện vệt sáng trên các viền đen.</string>
     <string name="playback_exo_chapters_title">Hiển thị chương</string>
@@ -850,7 +823,6 @@
     <string name="audio_night_mode_strong_desc">Tối đa +15 dB, phù hợp để xem vào ban đêm với âm lượng thấp</string>
     <string name="audio_remember_delay_per_device">Ghi nhớ độ trễ âm thanh cho từng thiết bị</string>
     <string name="audio_remember_delay_per_device_sub">Lưu và khôi phục độ trễ âm thanh trong trình phát cho đường xuất âm thanh hiện tại</string>
-    <string name="audio_advanced_section">Âm thanh nâng cao</string>
     <string name="audio_advanced_warning">Các cài đặt này có thể gây sự cố trên một số thiết bị. Chỉ thay đổi nếu bạn hiểu rõ bạn đang làm gì.</string>
     <string name="audio_number_of_channels">Số lượng kênh</string>
     <string name="audio_number_of_channels_desc">Thiết lập bố trí loa được sử dụng để hạ kênh âm thanh bằng FFmpeg.</string>
@@ -967,7 +939,6 @@
     <string name="sub_shadow_opacity">Độ mờ bóng</string>
     <string name="sub_shadow_size">Kích thước bóng</string>
     <string name="sub_reset_appearance">Đặt lại giao diện</string>
-    <string name="sub_advanced_section">Kết xuất phụ đề nâng cao</string>
     <string name="sub_libass">Sử dụng libass cho phụ đề ASS/SSA</string>
     <string name="sub_libass_sub">Thử nghiệm: kết xuất ASS/SSA nâng cao (kiểu chữ, định vị, hoạt ảnh)</string>
     <string name="sub_libass_render_scale">Độ phân giải kết xuất phụ đề</string>
@@ -1040,8 +1011,6 @@
     <string name="autoplay_regex_presets">Mẫu có sẵn</string>
     <string name="autoplay_invalid_regex">Mẫu biểu thức chính quy không hợp lệ</string>
 
-    <string name="layout_title">Cài đặt bố cục</string>
-    <string name="layout_subtitle">Điều chỉnh bố cục trang chủ, nội dung hiển thị và cách hiển thị poster.</string>
     <string name="layout_classic">Giao diện cổ điển</string>
     <string name="layout_grid">Giao diện lưới</string>
     <string name="layout_modern">Giao diện hiện đại</string>
@@ -1049,15 +1018,10 @@
     <string name="layout_grid_desc">Duyệt toàn bộ nội dung trong lưới dọc với Khu vực Nổi bật.</string>
     <string name="layout_modern_desc">Cố định Khu vực Nổi bật với một hàng đang hoạt động để duyệt nhanh hơn.</string>
     <string name="layout_section_home">Bố cục Trang chủ</string>
-    <string name="layout_section_home_desc">Chọn bố cục và nguồn Khu vực Nổi bật.</string>
     <string name="layout_landscape_posters">Poster ngang</string>
     <string name="layout_landscape_posters_sub">Sử dụng thẻ ngang ở mọi vị trí.</string>
     <string name="layout_hero_catalogs">Danh mục Khu vực Nổi bật</string>
     <string name="layout_hero_catalogs_sub">Chọn một hoặc nhiều danh mục cho nội dung Khu vực Nổi bật.</string>
-    <string name="layout_section_content">Nội dung Trang chủ</string>
-    <string name="layout_section_content_desc">Kiểm soát nội dung hiển thị trên Trang chủ và tìm kiếm.</string>
-    <string name="layout_section_sidebar">Thanh bên &amp; Điều hướng</string>
-    <string name="layout_section_sidebar_desc">Kiểu thanh bên và vị trí hiển thị của mục Khám phá.</string>
     <string name="layout_section_card_depth_desc">Ánh sáng viền và độ bóng trên các thẻ hình ảnh.</string>
     <string name="layout_section_custom_poster_desc">Sử dụng ảnh hiển thị từ dịch vụ poster bên ngoài.</string>
     <string name="layout_collapse_sidebar">Thu gọn thanh bên</string>
@@ -1093,8 +1057,6 @@
     <string name="layout_catalog_type_sub">Hiển thị hậu tố loại bên cạnh tên danh mục (Phim/Loạt phim).</string>
     <string name="layout_hide_unreleased">Ẩn nội dung chưa phát hành</string>
     <string name="layout_hide_unreleased_sub">Ẩn phim và chương trình chưa được phát hành.</string>
-    <string name="layout_section_detail">Trang chi tiết</string>
-    <string name="layout_section_detail_desc">Cài đặt cho màn hình chi tiết và tập phim.</string>
     <string name="layout_overall_ratings">Điểm đánh giá tổng thể</string>
     <string name="layout_overall_ratings_sub_on">Điểm đánh giá Tiêu chuẩn và TMDB đang được hiển thị.</string>
     <string name="layout_overall_ratings_sub_off">Ẩn điểm đánh giá Tiêu chuẩn và TMDB. Các cài đặt của nhà cung cấp MDBList sẽ được ưu tiên áp dụng trên các trang chi tiết phim.</string>
@@ -1103,10 +1065,7 @@
     <string name="layout_ratings_show">Hiển thị</string>
     <string name="layout_ratings_hide">Ẩn</string>
     <string name="layout_ratings_hide_unwatched">Ẩn mục Chưa xem</string>
-    <string name="layout_section_streams">Luồng</string>
-    <string name="layout_section_streams_desc">Cài đặt hiển thị kết quả luồng và bảng nguồn trình phát.</string>
     <string name="layout_section_continue_watching">Tiếp tục xem</string>
-    <string name="layout_section_continue_watching_desc">Cài đặt cho mục Tiếp tục xem</string>
     <string name="layout_cw_enabled">Hiển thị mục Tiếp tục xem</string>
     <string name="layout_cw_enabled_sub">Hiển thị hàng Tiếp tục xem trên màn hình chính.</string>
     <string name="layout_use_episode_thumbnails_cw">Dùng ảnh thu nhỏ tập phim trong Tiếp tục xem</string>
@@ -1261,6 +1220,8 @@
     <!-- Custom Poster Web Page -->
     <string name="layout_always_show_landscape_clearlogo">Luôn dùng phông nền kèm logo cho poster ngang</string>
     <string name="layout_always_show_landscape_clearlogo_sub">Bỏ qua poster ngang từ tiện ích và thay thế bằng phông nền có chèn lớp phủ logo trong suốt.</string>
+    <string name="layout_show_library_badge">Hiển thị nhãn \"Trong thư viện\"</string>
+    <string name="layout_show_library_badge_sub">Đánh dấu poster các nội dung trong thư viện của bạn bằng biểu tượng dấu trang.</string>
     <string name="layout_hero_description_auto_scroll">Tự động cuộn phần mô tả</string>
     <string name="layout_hero_description_auto_scroll_sub">Cuộn chậm các phần mô tả dài trên Trang chủ thay vì cắt ngắn.</string>
     <string name="web_custom_poster_title">Nguồn poster tùy chỉnh</string>
@@ -1330,7 +1291,6 @@
     <string name="tracking_mdblist_features_title">Tính năng MDBList</string>
     <string name="tracking_mdblist_features_subtitle">Cài đặt riêng cho MDBList</string>
 
-    <string name="debrid_title">Dịch vụ liên kết</string>
     <string name="debrid_subtitle">Kết nối tài khoản để truy cập liên kết và thư viện nội dung</string>
     <string name="debrid_experimental_notice">Các tích hợp này đang thử nghiệm và có thể được giữ lại, thay đổi hoặc gỡ bỏ sau này.</string>
     <string name="debrid_cloud_library">Thư viện đám mây</string>
@@ -1734,8 +1694,6 @@
     <string name="addon_confirm_total_catalogs">Tổng danh mục: %1$d</string>
     <string name="addon_catalogs_types">Danh mục: %1$d - Loại: %2$s</string>
 
-    <string name="catalog_order_title">Sắp xếp lại danh mục Trang chủ</string>
-    <string name="catalog_order_subtitle">Kiểm soát thứ tự hàng danh mục trên Trang chủ (Cổ điển + Hiện đại + Lưới).</string>
     <string name="catalog_order_follow_addons">Theo thứ tự các tiện ích</string>
     <string name="catalog_order_follow_addons_desc">Danh mục tuân theo thứ tự tệp kê khai của tiện ích. Bộ sưu tập vẫn có thể di chuyển được giữa các tiện ích.</string>
     <string name="catalog_order_empty">Chưa có danh mục Trang chủ nào.</string>
@@ -1840,6 +1798,8 @@
     <string name="player_error_title">Lỗi phát lại</string>
     <string name="player_go_back">Quay lại</string>
     <string name="player_switch_to_mpv">Chuyển sang trình phát MPV</string>
+    <string name="player_play_without_audio">Phát không có âm thanh</string>
+    <string name="player_audio_unavailable_hint">Âm thanh của luồng này không thể giải mã vì thiếu khóa DRM. Bạn vẫn có thể xem video không có âm thanh.</string>
     <string name="player_report_issue">Báo cáo lỗi</string>
     <string name="player_report_issue_sending">Đang gửi báo cáo phát lại...</string>
     <string name="player_report_issue_sending_button">Đang gửi...</string>
@@ -1867,6 +1827,7 @@
     <string name="stream_info_filename">Tên tệp</string>
     <string name="stream_info_size">Dung lượng</string>
     <string name="stream_info_codec">Codec</string>
+    <string name="stream_info_dolby_vision">Dolby Vision</string>
     <string name="stream_info_resolution">Độ phân giải</string>
     <string name="stream_info_frame_rate">Tốc độ khung hình</string>
     <string name="stream_info_bitrate">Bitrate</string>
@@ -2161,7 +2122,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Đang tải\u2026</string>
     <string name="account_sync_description">Đồng bộ thư viện, tiến độ xem, tiện ích và trình mở rộng trên nhiều thiết bị.</string>
-    <string name="account_sync_restart_note">Đồng bộ không diễn ra theo thời gian thực trên các thiết bị đang hoạt động. Vui lòng khởi động lại thiết bị này sau khi đăng nhập hoặc để nhận các thay đổi được thực hiện trên thiết bị khác.</string>
     <string name="account_signin_qr_title">Đăng nhập bằng mã QR</string>
     <string name="account_signin_qr_subtitle">Quét mã QR và hoàn tất đăng nhập email trên điện thoại</string>
     <string name="account_signin_email_title">Đăng nhập</string>
@@ -3360,15 +3320,35 @@
     <string name="autosync_label_synced">Đã tự động đồng bộ</string>
     <string name="autosync_status_title">Trạng thái tự động đồng bộ</string>
     <string name="autosync_status_synced">Đã đồng bộ</string>
+    <string name="autosync_status_partial">Đã đồng bộ một phần</string>
     <string name="autosync_status_not_needed">Không cần thiết</string>
     <string name="autosync_status_in_progress">Đang tiến hành</string>
     <string name="autosync_status_no_fit">Có thể không khớp</string>
     <string name="autosync_status_no_reference">Không có phụ đề nhúng</string>
     <string name="autosync_status_failed">Không thành công</string>
+    <string name="autosync_status_disabled">Đã tắt</string>
+    <string name="subtitle_sync_panel_title">Đồng bộ phụ đề</string>
+    <string name="subtitle_sync_force_audio">Đồng bộ theo âm thanh</string>
+    <string name="subtitle_sync_force_audio_desc">Bỏ qua phụ đề nhúng và khớp phụ đề này với lời thoại</string>
+    <string name="subtitle_sync_use_embedded">Đồng bộ theo phụ đề nhúng</string>
+    <string name="subtitle_sync_use_embedded_desc">Quay lại mốc thời gian đã khớp với phụ đề trong video</string>
+    <string name="subtitle_sync_disable">Tắt tự động đồng bộ</string>
+    <string name="subtitle_sync_disable_desc">Hiển thị phụ đề theo thời gian gốc</string>
+    <string name="subtitle_sync_enable">Bật tự động đồng bộ</string>
+    <string name="subtitle_sync_enable_desc">Đồng bộ lại phụ đề này</string>
+    <string name="subtitle_sync_stat_source">Đã đồng bộ theo</string>
+    <string name="subtitle_sync_source_embedded">Phụ đề nhúng</string>
+    <string name="subtitle_sync_source_audio">Âm thanh</string>
+    <string name="subtitle_sync_stat_offset">Độ lệch hiện tại</string>
+    <string name="subtitle_sync_stat_offset_kept">Độ lệch đo được (chưa áp dụng)</string>
+    <string name="subtitle_sync_stat_speed">Hiệu chỉnh tốc độ</string>
+    <string name="subtitle_sync_stat_segments">Các phần có độ lệch khác nhau</string>
+    <string name="subtitle_sync_stat_coverage">Số dòng đã khớp</string>
+    <string name="subtitle_sync_stat_user_delay">Độ trễ của bạn</string>
+    <string name="player_subtitles_turned_on">Đã bật phụ đề</string>
+    <string name="player_subtitles_turned_off">Đã tắt phụ đề</string>
     <string name="stream_resume_from_time">Xem tiếp từ %1$s</string>
     <string name="stream_resume_from_percent">Xem tiếp từ %1$d%%</string>
-    <string name="settings_home_screen_rows">Hàng trên màn hình chính</string>
-    <string name="settings_home_screen_rows_subtitle">Chọn thứ tự các hàng trên màn hình chính</string>
     <string name="player_disc_titles">Nội dung đĩa</string>
     <string name="player_disc_title_feature">Nội dung chính · %1$d phút</string>
     <string name="player_disc_title_extra">Nội dung bổ sung · %1$d phút</string>

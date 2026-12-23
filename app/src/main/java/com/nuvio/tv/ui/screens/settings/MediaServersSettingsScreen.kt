@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.activity.compose.BackHandler
 import androidx.annotation.RawRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -168,4 +171,37 @@ internal fun serverLogoRes(providerId: String): Int? = when (providerId) {
     PlexProvider.ID -> R.raw.plex_logo
     SiloProvider.ID -> R.raw.silo_logo
     else -> null
+}
+
+/** Settings → Sources → Media Servers: the list of servers and the page of one. */
+@Composable
+internal fun MediaServersSettingsPage(initialFocusRequester: FocusRequester?) {
+    var server by rememberSaveable { mutableStateOf<String?>(null) }
+    var returning by remember { mutableStateOf(false) }
+    val listFocus = remember { FocusRequester() }
+    val serverFocus = remember { FocusRequester() }
+    fun backToList() {
+        returning = true
+        server = null
+    }
+
+    BackHandler(enabled = server != null) { backToList() }
+    LaunchedEffect(server) {
+        when {
+            server != null -> runCatching { serverFocus.requestFocus() }
+            returning -> runCatching { listFocus.requestFocus() }
+        }
+    }
+    when (val id = server) {
+        null -> MediaServersSettingsContent(
+            initialFocusRequester = if (returning) listFocus else initialFocusRequester ?: listFocus,
+            onOpenServer = { server = it }
+        )
+        else -> MediaServerSettingsContent(
+            connectionId = id,
+            initialFocusRequester = serverFocus,
+            onOpenServer = { server = it },
+            onBack = ::backToList
+        )
+    }
 }

@@ -109,7 +109,7 @@
     <string name="error_state_fix_retry_soon">спробуйте знову через хвилину.</string>
     <string name="error_state_issue_no_metadata_any_addon">Не вдалося завантажити дані для цього ID, оскільки жоден із встановлених адонів не повернув метадані.</string>
     <string name="error_state_fix_no_metadata_any_addon">спробуйте інший адон, вимкніть «Надавати перевагу зовнішньому адону метаданих» у налаштуваннях інтерфейсу або переконайтеся, що встановлений адон підтримує цей ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Жоден встановлений адон не підтримує метадані для </string>
+    <string name="error_state_prefix_no_supported_metadata">"Жоден встановлений адон не підтримує метадані для "</string>
     <string name="error_state_prefix_no_addon_for_id">Жоден встановлений адон не зміг надати метадані для id=</string>
     <string name="error_state_fix_no_supported_metadata">встановіть або оновіть адон, який підтримує цей тип контенту, і повторіть спробу.</string>
     <string name="error_state_prefix_tried_meta_addons">Перевірено адони метаданих:</string>
@@ -312,8 +312,6 @@
     <string name="appearance_font_subtitle">Оберіть бажаний шрифт</string>
     <string name="appearance_font_dialog_title">Оберіть шрифт</string>
 
-    <string name="appearance_title">Зовнішній вигляд</string>
-    <string name="appearance_subtitle">Оберіть колірну тему, шрифт та мову</string>
     <string name="appearance_color_theme">Колірна тема</string>
     <string name="appearance_color_theme_subtitle">Оберіть акцентний колір застосунку</string>
     <string name="theme_color_crimson">Малиновий</string>
@@ -327,8 +325,6 @@
     <string name="appearance_amoled_mode_subtitle">Використовувати чисто чорний фон у застосунку</string>
     <string name="appearance_amoled_surfaces_mode">Чисто чорні поверхні</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Також робити картки, панелі та контейнери чисто чорними</string>
-    <string name="appearance_font_and_language">Шрифт та мова</string>
-    <string name="appearance_font_and_language_subtitle">Оберіть шрифт та локаль для всього застосунку</string>
     <string name="cd_selected">Вибрано</string>
 
     <string name="about_title">Про застосунок</string>
@@ -369,14 +365,9 @@
     <string name="licenses_attributions_libmpv_body">Використовується як рушій відтворення Android. Обгортка libmpv-android ліцензована під MIT; mpv/libmpv та вбудовані нативні компоненти зберігають умови своїх ліцензій.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Режим роботи</string>
-    <string name="settings_account">Акаунт</string>
     <string name="settings_profiles">Профілі</string>
-    <string name="settings_layout">Інтерфейс</string>
-    <string name="settings_integration">Інтеграції</string>
     <string name="settings_playback">Відтворення</string>
     <string name="settings_advanced">Додатково</string>
-    <string name="settings_advanced_subtitle">Запуск діагностики швидкості мережі</string>
     <string name="experience_mode_essential">Базовий</string>
     <string name="experience_mode_advanced">Розширений</string>
     <string name="experience_mode_choose_title">Оберіть свій режим Nuvio</string>
@@ -436,7 +427,6 @@
     <string name="experience_mode_switch_to_essential">Перейти на Базовий</string>
     <string name="experience_mode_switch_to_essential_subtitle">Приховати розширені налаштування без зміни збережених значень.</string>
     <string name="experience_mode_switch_to_advanced">Перейти на Розширений</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Перейдіть на Розширений для повного набору налаштувань.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Показати повні налаштування: інтерфейс, плагіни, інтеграції, каталоги, колекції та тонке налаштування.</string>
     <string name="experience_mode_confirm_essential_title">Перейти на Базовий?</string>
     <string name="experience_mode_confirm_advanced_title">Перейти на Розширений?</string>
@@ -455,9 +445,7 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Не в мережі</string>
-    <string name="advanced_section_performance">Продуктивність та навігація</string>
     <string name="advanced_section_diagnostics">Діагностика</string>
-    <string name="advanced_section_cache">Кеш</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Швидка горизонтальна навігація</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Збільшити швидкість повторення D-pad у рядках зі збереженням дроселювання повторень.</string>
@@ -471,21 +459,14 @@
     <string name="advanced_remember_last_profile">Запам\'ятати останній профіль</string>
     <string name="advanced_remember_last_profile_subtitle">Запам\'ятовувати останній обраний профіль при запуску</string>
     <string name="settings_debug">Налагодження</string>
-    <string name="settings_account_section_subtitle">Акаунт та статус синхронізації</string>
     <string name="account_stat_addons">адони</string>
     <string name="account_stat_plugins">плагіни</string>
     <string name="account_stat_library">бібліотека</string>
     <string name="account_stat_progress">прогрес</string>
     <string name="account_stat_watched">переглянуто</string>
-    <string name="settings_integrations_section">Інтеграції</string>
-    <string name="settings_integrations_section_subtitle">Керування доступними інтеграціями</string>
     <string name="settings_tmdb_subtitle">Налаштування збагачення метаданими</string>
     <string name="settings_mdblist_subtitle">Провайдери зовнішніх рейтингів</string>
-    <string name="settings_animeskip_subtitle">Таймкоди пропуску інтро/аутро для аніме</string>
-    <string name="settings_debrid_subtitle">Експериментальні хмарні джерела акаунтів</string>
 
-    <string name="playback_title">Налаштування відтворення</string>
-    <string name="playback_subtitle">Налаштування параметрів відео та субтитрів</string>
     <string name="cd_decrease">Зменшити</string>
     <string name="cd_increase">Збільшити</string>
     <string name="action_cancel">Скасувати</string>
@@ -546,7 +527,6 @@
     <string name="playback_external_forward_subtitles">Передавати субтитри у зовнішній плеєр</string>
     <string name="playback_external_forward_subtitles_sub">Отримувати субтитри бажаною мовою з адонів та передавати у зовнішній плеєр.</string>
     <string name="playback_section_subtitles">Субтитри</string>
-    <string name="playback_section_subtitles_desc">Мова, стиль та режим рендерингу.</string>
     <string name="playback_afr_off">Вимк</string>
     <string name="playback_afr_off_sub">Не змінювати частоту оновлення екрана.</string>
     <string name="playback_afr_on_start">При старті</string>
@@ -570,7 +550,6 @@
     <string name="playback_engine_exoplayer_desc">Найкраща сумісність з поточними функціями Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Використовує libmpv з інтерфейсом керування Nuvio. Експериментальний.</string>
 
-    <string name="video_section">Відео</string>
     <string name="audio_autoplay_trailers">Автовідтворення трейлерів</string>
     <string name="audio_autoplay_trailers_sub">Автоматично відтворювати трейлери на сторінці опису після періоду бездіяльності</string>
     <string name="audio_trailer_delay">Затримка трейлера</string>
@@ -584,7 +563,6 @@
     <string name="audio_skip_silence_sub">Пропускати тихі ділянки аудіо під час відтворення</string>
     <string name="audio_remember_delay_per_device">Запам\'ятовувати затримку аудіо для кожного пристрою</string>
     <string name="audio_remember_delay_per_device_sub">Зберігати та відновлювати затримку аудіо для поточного маршруту виводу</string>
-    <string name="audio_advanced_section">Розширені налаштування аудіо</string>
     <string name="audio_advanced_warning">Ці налаштування можуть спричинити проблеми на деяких пристроях. Змінюйте їх, тільки якщо знаєте, що робите.</string>
     <string name="audio_number_of_channels">Кількість каналів</string>
     <string name="audio_number_of_channels_desc">Задає розкладку динаміків для мікшування FFmpeg.</string>
@@ -660,7 +638,6 @@
     <string name="sub_outline">Обведення</string>
     <string name="sub_outline_sub">Додати обведення навколо тексту субтитрів для кращої видимості</string>
     <string name="sub_outline_color">Колір обведення</string>
-    <string name="sub_advanced_section">Розширений рендеринг субтитрів</string>
     <string name="sub_libass">Використовувати libass для субтитрів ASS/SSA</string>
     <string name="sub_libass_sub">Експериментально: розширений рендеринг ASS/SSA (стилі, позиціонування, анімації)</string>
 
@@ -715,8 +692,6 @@
     <string name="autoplay_regex_presets">Пресети</string>
     <string name="autoplay_invalid_regex">Невірний Regex шаблон</string>
 
-    <string name="layout_title">Налаштування інтерфейсу</string>
-    <string name="layout_subtitle">Налаштування макету головного екрана, видимості контенту та поведінки постерів</string>
     <string name="layout_classic">Класичний вигляд</string>
     <string name="layout_grid">Вигляд сітки</string>
     <string name="layout_modern">Сучасний вигляд</string>
@@ -724,13 +699,10 @@
     <string name="layout_grid_desc">Перегляд всього у вертикальній сітці з головним блоком</string>
     <string name="layout_modern_desc">Фіксований головний блок з одним активним рядком для швидкого перегляду</string>
     <string name="layout_section_home">Макет головного екрана</string>
-    <string name="layout_section_home_desc">Оберіть структуру та джерело для головного блоку.</string>
     <string name="layout_landscape_posters">Альбомні постери</string>
     <string name="layout_landscape_posters_sub">Перемикання між портретними та альбомними картками для Сучасного вигляду.</string>
     <string name="layout_hero_catalogs">Каталоги головного блоку (Hero)</string>
     <string name="layout_hero_catalogs_sub">Оберіть один або кілька каталогів для контенту головного блоку.</string>
-    <string name="layout_section_content">Контент головного екрана</string>
-    <string name="layout_section_content_desc">Керування тим, що відображається на головному екрані та в пошуку.</string>
     <string name="layout_collapse_sidebar">Згортати бічну панель</string>
     <string name="layout_collapse_sidebar_sub">Приховувати бічну панель за замовчуванням; показувати при фокусі.</string>
     <string name="layout_modern_sidebar">Сучасна бічна панель</string>
@@ -759,12 +731,7 @@
     <string name="layout_catalog_type_sub">Показувати суфікс типу поряд з назвою каталогу (Фільм/Серіал).</string>
     <string name="layout_hide_unreleased">Приховати контент, що не вийшов</string>
     <string name="layout_hide_unreleased_sub">Приховати фільми та серіали, які ще не вийшли.</string>
-    <string name="layout_section_detail">Сторінка деталей</string>
-    <string name="layout_section_detail_desc">Налаштування для сторінок деталей та епізодів.</string>
-    <string name="layout_section_streams">Потоки</string>
-    <string name="layout_section_streams_desc">Налаштування відображення результатів потоків та панелей джерел плеєра.</string>
     <string name="layout_section_continue_watching">Продовжити перегляд</string>
-    <string name="layout_section_continue_watching_desc">Налаштування розділу «Продовжити перегляд».</string>
     <string name="layout_use_episode_thumbnails_cw">Використовувати мініатюри епізодів у «Продовжити перегляд»</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Використовувати мініатюри епізодів як зображення за замовчуванням. При вимкненні використовується фон.</string>
     <string name="layout_blur_unwatched">Розмиття непереглянутих епізодів</string>
@@ -834,7 +801,6 @@
     <string name="mdblist_not_set">Не задано</string>
     <string name="mdblist_invalid_api_key">Невірний API ключ MDBList</string>
 
-    <string name="debrid_title">Підключені сервіси</string>
     <string name="debrid_subtitle">Підключіть акаунти для доступу до посилань та бібліотеки</string>
     <string name="debrid_experimental_notice">Ці інтеграції є експериментальними та можуть бути збережені, змінені або видалені пізніше.</string>
     <string name="debrid_cloud_library">Хмарна бібліотека</string>
@@ -1174,8 +1140,6 @@
     <string name="addon_confirm_total_catalogs">Всього каталогів: %1$d</string>
     <string name="addon_catalogs_types">Каталоги: %1$d - Типи: %2$s</string>
 
-    <string name="catalog_order_title">Порядок каталогів на головному екрані</string>
-    <string name="catalog_order_subtitle">Це керує порядком рядків каталогів на Головному екрані (Класичний + Сучасний + Сітка).</string>
     <string name="catalog_order_follow_addons">Слідувати порядку адонів</string>
     <string name="catalog_order_follow_addons_desc">Каталоги слідують порядку маніфесту адона. Колекції все ще можна переміщати між адонами.</string>
     <string name="catalog_order_empty">Поки що немає каталогів для головного екрана.</string>
@@ -1478,7 +1442,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Завантаження\u2026</string>
     <string name="account_sync_description">Синхронізуйте вашу бібліотеку, прогрес перегляду, адони та плагіни між пристроями.</string>
-    <string name="account_sync_restart_note">Синхронізація не відбувається в реальному часі на активних пристроях. Перезавантажте цей пристрій після входу або щоб отримати зміни, зроблені в іншому місці.</string>
     <string name="account_signin_qr_title">Вхід за QR</string>
     <string name="account_signin_qr_subtitle">Відскануйте QR-код та завершіть вхід через email на вашому телефоні</string>
     <string name="account_signed_in_label">Виконано вхід</string>
@@ -2392,9 +2355,6 @@
     <string name="playback_net_chunk_size">Розмір чанку</string>
     <string name="playback_net_chunk_size_sub">Розмір кожного чанку завантаження на з\'єднання. Більші чанки зменшують накладні витрати, але використовують більше пам\'яті.</string>
 
-    <string name="settings_content_discovery">Контент і пошук</string>
-    <string name="settings_content_discovery_subtitle">Адони, плагіни, каталоги та джерела пошуку</string>
-    <string name="settings_content_discovery_addons_subtitle">Керуйте адонами, порядком каталогів і колекціями</string>
     <string name="settings_content_discovery_plugins_subtitle">Керуйте репозиторіями та постачальниками потоків</string>
     <string name="advanced_playback_issue_reports">Звіти про проблеми відтворення</string>
     <string name="advanced_playback_issue_reports_subtitle">Показувати кнопки звіту під час відтворення, тривалого завантаження та помилок відтворення</string>
@@ -2477,6 +2437,4 @@
     <string name="profile_default_name">Профіль %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">Колекція TMDB %1$d</string>
-    <string name="settings_home_screen_rows">Ряди головного екрана</string>
-    <string name="settings_home_screen_rows_subtitle">Виберіть порядок рядів на головному екрані</string>
 </resources>

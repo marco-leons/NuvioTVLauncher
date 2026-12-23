@@ -57,6 +57,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.radio.radioStationList
 
 @Composable
 internal fun MusicSearchScreen(
@@ -67,7 +68,8 @@ internal fun MusicSearchScreen(
     onTrackClick: (Song) -> Unit,
     onBrowseClick: (BrowseItem) -> Unit,
     onLoadMore: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
     val boxFocus = remember { FocusRequester() }
@@ -76,6 +78,14 @@ internal fun MusicSearchScreen(
     var editing by remember { mutableStateOf(false) }
     var boxFocused by remember { mutableStateOf(false) }
     val playback by MusicPlayer.state.collectAsState()
+    // Radio stations matching the search, looked up again with each new search (its first row changes).
+    // The Radio Stations filter lists only stations, more of them; it lives here as YouTube has no such filter.
+    var radioOnly by remember { mutableStateOf(false) }
+    val radioHits = com.nuvio.tv.radio.rememberRadioSearch(
+        state.query,
+        state.rows.firstOrNull(),
+        if (radioOnly) com.nuvio.tv.radio.RADIO_SEARCH_SHOWN_ALL else com.nuvio.tv.radio.RADIO_SEARCH_SHOWN
+    )
 
     LaunchedEffect(editing) {
         if (editing) runCatching { textFocus.requestFocus() }
@@ -179,12 +189,21 @@ internal fun MusicSearchScreen(
             SearchFilter.entries.forEachIndexed { index, filter ->
                 MusicPill(
                     label = filter.label,
-                    selected = state.filter == filter,
+                    selected = !radioOnly && state.filter == filter,
                     compact = true,
-                    onClick = { onFilterChange(filter) },
+                    onClick = {
+                        radioOnly = false
+                        onFilterChange(filter)
+                    },
                     modifier = if (index == 0) Modifier.focusRequester(firstFilterFocus) else Modifier
                 )
             }
+            MusicPill(
+                label = stringResource(R.string.radio_search_results),
+                selected = radioOnly,
+                compact = true,
+                onClick = { radioOnly = true }
+            )
         }
 
         if (state.suggestions.isNotEmpty() && state.query.isNotBlank()) {
@@ -276,7 +295,7 @@ internal fun MusicSearchScreen(
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
-                            text = state.rows.size.toString(),
+                            text = (if (radioOnly) radioHits.size else state.rows.size).toString(),
                             color = MusicPalette.textMuted,
                             fontSize = 11.5.sp
                         )
@@ -287,7 +306,9 @@ internal fun MusicSearchScreen(
                         contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
-                        if (state.filter == SearchFilter.ALL) {
+                        if (radioOnly) {
+                            radioStationList("search-radio", { stringResource(R.string.radio_search_results) }, radioHits, onRadioPlayed)
+                        } else if (state.filter == SearchFilter.ALL) {
                             state.topResult?.let { top ->
                                 item(key = "search-top") {
                                     SearchTopResult(
@@ -350,7 +371,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
@@ -369,7 +391,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
@@ -388,10 +411,12 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
+                            radioStationList("search-radio", { stringResource(R.string.radio_search_results) }, radioHits, onRadioPlayed)
                         } else {
                             itemsIndexed(
                                 items = state.rows,
@@ -417,7 +442,8 @@ internal fun MusicSearchScreen(
                                         subtitle = row.item.subtitle,
                                         thumbnailUrl = row.item.thumbnailUrl,
                                         type = row.item.type,
-                                        onClick = { onBrowseClick(row.item) }
+                                        onClick = { onBrowseClick(row.item) },
+                                        onLongClick = { MusicItemMenu.open(row.item) }
                                     )
                                 }
                             }
@@ -493,9 +519,9 @@ private fun SearchTopResult(
     ) {
         MusicArtwork(
             url = artwork,
+            name = title,
             modifier = Modifier.size(150.dp),
             cornerRadius = 14.dp,
-            iconSize = 48.dp,
             artworkPx = 600
         )
         Column(Modifier.weight(1f)) {

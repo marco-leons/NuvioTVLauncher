@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profili i sinhronizacija</string>
     <string name="sharing_subtitle">Izaberite koji profili koriste svako podešavanje i koja podešavanja idu na vaše druge uređaje.</string>
     <string name="sharing_copy_subtitle">Kopirajte izabrana podešavanja u druge profile jednom. Proveravate ih pre nego što se bilo šta promeni.</string>
     <string name="sharing_back">Nazad</string>
     <string name="sharing_dismiss">Izaberite za zatvaranje</string>
     <string name="sharing_review_title">Pregled kopije</string>
-    <string name="sharing_copy_title">Kopiraj podešavanja</string>
     <string name="sharing_copy_row_summary">Kopirajte izabrana podešavanja u druge profile jednom.</string>
-    <string name="sharing_copy_main_only">Samo glavni profil može da kopira podešavanja.</string>
     <string name="sharing_copy_direction">%1$s u %2$s</string>
     <string name="sharing_copy_review_note">Podešavanja koja niste izabrali, istorija gledanja i podsetnici ostaju kako jesu.</string>
     <string name="sharing_apply_copy">Primeni kopiju</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Izaberite profile</string>
     <string name="sharing_main_profile">Glavni profil</string>
     <string name="sharing_unknown_setting">Podešavanje</string>
-    <string name="sharing_group_sync">Sinhronizujte na svoje druge uređaje</string>
     <string name="sharing_group_sync_off">Sinhronizacija podešavanja je isključena. Uključite je u podešavanjima za Live TV da biste sinhronizovali između uređaja.</string>
     <string name="sharing_group_profiles">Profili na ovom TV-u</string>
     <string name="sharing_group_settings">Sva podešavanja</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Izaberite šta se sinhronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otvara Profili i sinhronizacija, gde možete izabrati i pojedinačna podešavanja.</string>
     <string name="sharing_choose_settings">Izaberite podešavanja…</string>
-    <string name="sharing_choose_settings_summary">Kopirajte samo neka podešavanja, u Podešavanja › Profili i sinhronizacija.</string>
     <string name="sharing_err_main_profile_change">Otvorite glavni profil da biste menjali druge profile.</string>
     <string name="sharing_err_profile_removed">Ovaj profil je uklonjen.</string>
     <string name="sharing_err_not_saved">Podešavanja nisu mogla da se sačuvaju.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Boja ikone aplikacije</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Prilagođene boje teme</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">IPTV brendiranje na ikoni aplikacije</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -680,4 +674,5 @@
         <item quantity="few">%d podešavanja</item>
         <item quantity="other">%d podešavanja</item>
     </plurals>
+    <string name="sharing_group_sync">Sinhronizujte na svoje druge uređaje</string>
 </resources>

@@ -59,7 +59,7 @@ private tailrec fun Context.vpnActivity(): Activity? = when (this) {
     else -> null
 }
 
-/** VPN profiles and automatic protection, shown inside Settings like every other section. */
+/** Settings → System → Network & VPN: VPN profiles, automatic protection, and the speed and stream tests. */
 @Composable
 fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val context = LocalContext.current
@@ -154,12 +154,15 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
-            title = stringResource(VpnR.string.vpn_profiles_title),
-            subtitle = if (busy) "Saving…" else stringResource(VpnR.string.vpn_profiles_description)
+            title = stringResource(R.string.settings_network_vpn),
+            subtitle = if (busy) "Saving…" else stringResource(R.string.settings_network_vpn_subtitle)
         )
+        val listState = rememberSettingsSearchListState()
+        val networkTests = rememberNetworkTests()
         LazyColumn(
-            state = rememberSettingsSearchListState(),
-            modifier = Modifier.fillMaxWidth().weight(1f),
+            state = listState,
+            // Fork: the notes under the last row can be scrolled into view.
+            modifier = Modifier.fillMaxWidth().weight(1f).scrollPastLastFocus(listState),
             contentPadding = PaddingValues(bottom = 56.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
@@ -234,6 +237,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                         onToggle = { if (!busy) controller.setAllowLan(current?.allowLan != true) },
                         enabled = current?.loaded == true
                     )
+                    VpnIptvOutsideRow(enabled = current?.loaded == true) // Fork: Live TV outside the VPN
                 }
             }
             item(key = "profiles") {
@@ -279,6 +283,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     SettingsNote(text = stringResource(VpnR.string.vpn_profiles_storage_notice))
                 }
             }
+            networkTests.items(this)
         }
     }
 

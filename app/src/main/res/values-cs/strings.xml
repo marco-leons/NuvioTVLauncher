@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">zkuste to znovu za chvíli.</string>
     <string name="error_state_issue_no_metadata_any_addon">Toto ID nemohlo načíst podrobnosti, protože žádný z nainstalovaných doplňků nevrátil metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">zkuste jiný doplněk, vypněte \"Preferovat externí meta doplněk\" v nastavení rozvržení nebo ověřte, že nainstalovaný doplněk podporuje toto ID.</string>
-    <string name="error_state_prefix_no_supported_metadata">Žádný nainstalovaný doplněk nepodporuje metadata pro </string>
+    <string name="error_state_prefix_no_supported_metadata">"Žádný nainstalovaný doplněk nepodporuje metadata pro "</string>
     <string name="error_state_prefix_no_addon_for_id">Žádný nainstalovaný doplněk nemohl poskytnout metadata pro id=</string>
     <string name="error_state_fix_no_supported_metadata">nainstalujte nebo aktualizujte doplněk, který podporuje tento typ obsahu, a zkuste to znovu.</string>
     <string name="error_state_prefix_tried_meta_addons">Vyzkoušené meta doplňky:</string>
@@ -313,8 +313,6 @@
     <string name="appearance_font_subtitle">Vyberte si preferované písmo</string>
     <string name="appearance_font_dialog_title">Vybrat písmo</string>
 
-    <string name="appearance_title">Vzhled</string>
-    <string name="appearance_subtitle">Vyberte si barevné téma, písmo a jazyk</string>
     <string name="appearance_color_theme">Barevné téma</string>
     <string name="appearance_color_theme_subtitle">Vyberte barvu zvýraznění používanou v celé aplikaci</string>
     <string name="theme_color_crimson">Karmínová</string>
@@ -336,8 +334,6 @@
     <string name="settings_style_zen_desc">Jednoduché, ploché rozvržení</string>
     <string name="settings_style_horizon">Horní lišta</string>
     <string name="settings_style_horizon_desc">Navigační karty nahoře</string>
-    <string name="appearance_font_and_language">Písmo a jazyk</string>
-    <string name="appearance_font_and_language_subtitle">Vyberte typ písma a lokalitu používanou v celé aplikaci</string>
     <string name="cd_selected">Vybráno</string>
 
     <string name="about_title">O aplikaci</string>
@@ -378,18 +374,10 @@
     <string name="licenses_attributions_libmpv_body">Používá se jako přehrávací engine Android. Obal libmpv-android je licencován pod MIT licencí; mpv/libmpv a přibalené nativní komponenty si ponechávají své upstream licenční podmínky.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Zkušenost</string>
-    <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
-    <string name="settings_layout">Rozvržení</string>
-    <string name="settings_content_discovery">Obsah a objevování</string>
-    <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
-    <string name="settings_content_discovery_addons_subtitle">Spravovat doplňky, pořadí katalogů a kolekce</string>
     <string name="settings_content_discovery_plugins_subtitle">Spravovat repozitáře a poskytovatele streamů</string>
-    <string name="settings_integration">Integrace</string>
     <string name="settings_playback">Přehrávání</string>
     <string name="settings_advanced">Pokročilé</string>
-    <string name="settings_advanced_subtitle">Výkon, navigace, mezipaměť a diagnostika</string>
     <string name="experience_mode_essential">Základní</string>
     <string name="experience_mode_advanced">Pokročilý</string>
     <string name="experience_mode_choose_title">Vyberte si režim Nuvio</string>
@@ -449,7 +437,6 @@
     <string name="experience_mode_switch_to_essential">Přepnout na Základní</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skrýt pokročilé plochy nastavení bez změny uložených hodnot.</string>
     <string name="experience_mode_switch_to_advanced">Přepnout na Pokročilé</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Přepnout na Pokročilé pro úplnou plochu nastavení.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Zobrazit plné nastavení rozvržení, pluginů, integrací, katalogů, kolekcí a ladění.</string>
     <string name="experience_mode_confirm_essential_title">Přepnout na Základní?</string>
     <string name="experience_mode_confirm_advanced_title">Přepnout na Pokročilé?</string>
@@ -468,7 +455,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Výkon a navigace</string>
     <string name="advanced_section_diagnostics">Diagnostika</string>
     <string name="advanced_sentry_reports">Hlášení pádů Sentry</string>
     <string name="advanced_sentry_reports_subtitle">Odesílat hlášení o pádech a ANR s bezpečným kontextem. Ve výchozím stavu zapnuto.</string>
@@ -487,7 +473,6 @@
     <string name="sentry_keep_enabled">Ponechat zapnuté</string>
     <string name="sentry_turn_off">Vypnout</string>
     <string name="sentry_turn_on">Zapnout</string>
-    <string name="advanced_section_cache">Mezipaměť</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Rychlá horizontální navigace</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Zvýšit rychlost opakování D-padu v řádcích při zachování omezení opakování.</string>
@@ -501,21 +486,14 @@
     <string name="advanced_remember_last_profile">Pamatovat si poslední profil</string>
     <string name="advanced_remember_last_profile_subtitle">Pamatovat si poslední vybraný profil při spuštění</string>
     <string name="settings_debug">Ladění</string>
-    <string name="settings_account_section_subtitle">Stav účtu a synchronizace</string>
     <string name="account_stat_addons">doplňky</string>
     <string name="account_stat_plugins">pluginy</string>
     <string name="account_stat_library">knihovna</string>
     <string name="account_stat_progress">postup</string>
     <string name="account_stat_watched">zhlédnuto</string>
-    <string name="settings_integrations_section">Integrace</string>
-    <string name="settings_integrations_section_subtitle">Spravovat dostupné integrace</string>
     <string name="settings_tmdb_subtitle">Ovládací prvky obohacení metadat</string>
     <string name="settings_mdblist_subtitle">Externí poskytovatelé hodnocení</string>
-    <string name="settings_animeskip_subtitle">Časové značky přeskočení intra/outra anime</string>
-    <string name="settings_debrid_subtitle">Experimentální zdroje z cloudových účtů</string>
 
-    <string name="playback_title">Nastavení přehrávání</string>
-    <string name="playback_subtitle">Konfigurovat možnosti přehrávání videa a titulků</string>
     <string name="cd_decrease">Snížit</string>
     <string name="cd_increase">Zvýšit</string>
     <string name="action_cancel">Zrušit</string>
@@ -579,7 +557,6 @@
     <string name="playback_external_send_skip_segments">Odesílat časové značky úvodu a závěru</string>
     <string name="playback_external_send_skip_segments_sub">Předat vypočtené časové značky pro přeskočení úvodu/závěru externímu přehrávači pro automatické přeskakování. Funguje jen v přehrávačích, které to podporují; ostatní ho ignorují.</string>
     <string name="playback_section_subtitles">Titulky</string>
-    <string name="playback_section_subtitles_desc">Jazyk, styl a režim vykreslování.</string>
     <string name="playback_afr_off">Vypnuto</string>
     <string name="playback_afr_off_sub">Neměnit obnovovací frekvenci displeje.</string>
     <string name="playback_afr_on_start">Při spuštění</string>
@@ -603,7 +580,6 @@
     <string name="playback_engine_exoplayer_desc">Nejlepší kompatibilita s aktuálními funkcemi Nuvio.</string>
     <string name="playback_engine_mvplayer_desc">Používá libmpv s OSD ovládacími prvky Nuvio. Experimentální.</string>
 
-    <string name="video_section">Video</string>
     <string name="audio_autoplay_trailers">Automaticky přehrávat trailery</string>
     <string name="audio_autoplay_trailers_sub">Automaticky přehrát trailery na detailní obrazovce po chvíli nečinnosti</string>
     <string name="audio_trailer_delay">Zpoždění traileru</string>
@@ -617,7 +593,6 @@
     <string name="audio_skip_silence_sub">Přeskočit tiché části audia během přehrávání</string>
     <string name="audio_remember_delay_per_device">Pamatovat si zpoždění zvuku podle zařízení</string>
     <string name="audio_remember_delay_per_device_sub">Uložit a obnovit zpoždění zvuku v přehrávači pro aktuální trasu zvukového výstupu</string>
-    <string name="audio_advanced_section">Pokročilé audio</string>
     <string name="audio_advanced_warning">Tato nastavení mohou způsobit problémy na některých zařízeních. Měníte na vlastní riziko.</string>
     <string name="audio_number_of_channels">Počet kanálů</string>
     <string name="audio_number_of_channels_desc">Nastavuje rozložení reproduktorů použité pro downmix FFmpeg.</string>
@@ -697,7 +672,6 @@
     <string name="sub_outline">Obrys</string>
     <string name="sub_outline_sub">Přidat obrys kolem textu titulků pro lepší viditelnost</string>
     <string name="sub_outline_color">Barva obrysu</string>
-    <string name="sub_advanced_section">Pokročilé vykreslování titulků</string>
     <string name="sub_libass">Použít libass pro titulky ASS/SSA</string>
     <string name="sub_libass_sub">Experimentální: pokročilé vykreslování ASS/SSA (styly, umístění, animace)</string>
 
@@ -752,8 +726,6 @@
     <string name="autoplay_regex_presets">Předvolby</string>
     <string name="autoplay_invalid_regex">Neplatný vzor regex</string>
 
-    <string name="layout_title">Nastavení rozvržení</string>
-    <string name="layout_subtitle">Upravit domovské rozvržení, viditelnost obsahu a chování plakátů</string>
     <string name="layout_classic">Klasické zobrazení</string>
     <string name="layout_grid">Zobrazení mřížky</string>
     <string name="layout_modern">Moderní zobrazení</string>
@@ -761,13 +733,10 @@
     <string name="layout_grid_desc">Procházet vše ve svislé mřížce se sekcí hrdiny</string>
     <string name="layout_modern_desc">Pevný hrdina s jedním aktivním řádkem pro rychlejší procházení</string>
     <string name="layout_section_home">Domovské rozvržení</string>
-    <string name="layout_section_home_desc">Vyberte strukturu a zdroj hrdiny.</string>
     <string name="layout_landscape_posters">Plakáty na šířku</string>
     <string name="layout_landscape_posters_sub">Přepínat mezi kartami na výšku a na šířku pro Moderní zobrazení.</string>
     <string name="layout_hero_catalogs">Katalogy hrdiny</string>
     <string name="layout_hero_catalogs_sub">Vyberte jeden nebo více katalogů pro obsah hrdiny.</string>
-    <string name="layout_section_content">Domovský obsah</string>
-    <string name="layout_section_content_desc">Řídit, co se zobrazuje na domovské stránce a ve vyhledávání.</string>
     <string name="layout_collapse_sidebar">Sbalit postranní panel</string>
     <string name="layout_collapse_sidebar_sub">Standardně skrýt postranní panel; zobrazit při zaměření.</string>
     <string name="layout_modern_sidebar">Moderní postranní panel</string>
@@ -796,12 +765,7 @@
     <string name="layout_catalog_type_sub">Zobrazit příponu typu vedle názvu katalogu (Film/Seriál).</string>
     <string name="layout_hide_unreleased">Skrýt nevydaný obsah</string>
     <string name="layout_hide_unreleased_sub">Skrýt filmy a seriály, které ještě nebyly vydány.</string>
-    <string name="layout_section_detail">Stránka podrobností</string>
-    <string name="layout_section_detail_desc">Nastavení pro obrazovky podrobností a epizod.</string>
-    <string name="layout_section_streams">Streamy</string>
-    <string name="layout_section_streams_desc">Nastavení zobrazení pro výsledky streamů a panely zdrojů přehrávače.</string>
     <string name="layout_section_continue_watching">Pokračovat ve sledování</string>
-    <string name="layout_section_continue_watching_desc">Nastavení pro sekci Pokračovat ve sledování.</string>
     <string name="layout_use_episode_thumbnails_cw">Použít miniatury epizod v Pokračovat ve sledování</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Použít miniatury epizod jako výchozí obrázek. Když je zakázáno, použije se pozadí.</string>
     <string name="layout_blur_unwatched">Rozostřit nezhlédnuté epizody</string>
@@ -898,7 +862,6 @@
     <string name="mdblist_not_set">Nenastaveno</string>
     <string name="mdblist_invalid_api_key">Neplatný MDBList API klíč</string>
 
-    <string name="debrid_title">Připojené služby</string>
     <string name="debrid_subtitle">Připojte účty pro odkazy a přístup ke knihovně</string>
     <string name="debrid_experimental_notice">Tyto integrace jsou experimentální a mohou být později zachovány, změněny nebo odstraněny.</string>
     <string name="debrid_cloud_library">Cloudová knihovna</string>
@@ -1247,8 +1210,6 @@
     <string name="addon_confirm_total_catalogs">Celkem katalogů: %1$d</string>
     <string name="addon_catalogs_types">Katalogy: %1$d - Typy: %2$s</string>
 
-    <string name="catalog_order_title">Změnit pořadí domovských katalogů</string>
-    <string name="catalog_order_subtitle">Toto řídí pořadí řádků katalogů na Domově (Klasický + Moderní + Mřížka).</string>
     <string name="catalog_order_follow_addons">Následovat pořadí doplňků</string>
     <string name="catalog_order_follow_addons_desc">Katalogy následují pořadí manifestu doplňků. Kolekce lze stále přesouvat mezi doplňky.</string>
     <string name="catalog_order_empty">Zatím žádné dostupné domovské katalogy.</string>
@@ -1565,7 +1526,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Načítání…</string>
     <string name="account_sync_description">Synchronizujte svou knihovnu, postup sledování, doplňky a pluginy napříč zařízeními.</string>
-    <string name="account_sync_restart_note">Synchronizace není v reálném čase napříč aktivními zařízeními. Po přihlášení restartujte toto zařízení nebo pro načtení změn provedených jinde.</string>
     <string name="account_signin_qr_title">Přihlásit se pomocí QR</string>
     <string name="account_signin_qr_subtitle">Naskenujte QR kód a dokončete přihlášení e-mailem na telefonu</string>
     <string name="account_signin_email_title">Přihlásit se</string>
@@ -2578,6 +2538,4 @@
     <string name="stream_test_video_bitrate">Průměrný datový tok videa: %1$s</string>
     <string name="stream_test_error_connection">Připojení selhalo. Platnost posledního přehraného odkazu na stream mohla vypršet, nebo je nedostupný. Přehrajte prosím video znovu a zkuste to opět.</string>
 
-    <string name="settings_home_screen_rows">Řádky domovské obrazovky</string>
-    <string name="settings_home_screen_rows_subtitle">Vyberte pořadí řádků na domovské obrazovce</string>
 </resources>

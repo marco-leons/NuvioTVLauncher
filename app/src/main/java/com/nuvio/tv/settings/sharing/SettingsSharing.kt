@@ -1,7 +1,6 @@
 package com.nuvio.tv.settings.sharing
 
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
+import com.nuvio.tv.livetv.sync.SyncPart
 import kotlinx.serialization.json.*
 
 /** User-facing categories, shared by the copy and automatic-sharing screens. */
@@ -31,6 +30,10 @@ internal data class SharingField(
     val id: String = owner + "/" + key + if (path.isEmpty()) "" else "#" + path.joinToString(".")
     val defaultSync: Boolean get() = !performance && deviceOnly == null && !ownerManaged
     val canCopy: Boolean get() = profiled && !ownerManaged
+    /** The Settings › Sync part whose switch it follows, if any. */
+    val syncPart: SyncPart? by lazy(LazyThreadSafetyMode.PUBLICATION) { SharingMessages.partOf(this) }
+    /** The topic it was in while Sync had one switch per topic. */
+    val syncGroup: SyncGroup by lazy(LazyThreadSafetyMode.PUBLICATION) { SyncGroup.of(this) }
     val canBridge: Boolean get() = !ownerManaged && deviceOnly == null && !(owner == "live" && !profiled && key!="remote_buttons_v1")
 }
 
@@ -43,6 +46,11 @@ internal data class SharingRules(
     val individual: Set<String> = emptySet(),
     val revision: Long = 0,
     val managed: Set<String> = emptySet(),
+    /**
+     * Parts ([partKey]) switched on or off as a whole; a single setting's own choice comes first. Also holds the
+     * topics ([SyncGroup] names) chosen while Sync had one switch per topic: they count until their part is switched.
+     */
+    val groups: Map<String, Boolean> = emptyMap(),
 ) {
     private fun own(field: SharingField, profile: Int) = "${field.id}@${if(field.profiled) profile else 1}"
     fun scope(field: SharingField, profile: Int): SharingScope = when {
@@ -58,8 +66,16 @@ internal data class SharingRules(
     fun syncChoice(field: SharingField, profile: Int): Boolean? =
         sync[if (scope(field, profile) == SharingScope.ALL_PROFILES) field.id else own(field, profile)]
     fun canSync(field: SharingField, profile: Int, legacy: Boolean? = null): Boolean =
-        (!field.ownerManaged && field.deviceOnly == null && (syncChoice(field, profile) ?: SharingPolicy.legacyChoice(field) ?: legacy ?: field.defaultSync))
-    fun canSyncShared(field:SharingField,legacy:Boolean?=null):Boolean = (!field.ownerManaged && field.deviceOnly==null && (sync[field.id] ?: SharingPolicy.legacyChoice(field) ?: legacy ?: field.defaultSync))
+        (!field.ownerManaged && field.deviceOnly == null && (syncChoice(field, profile) ?: groupChoice(field) ?: SharingPolicy.legacyChoice(field) ?: legacy ?: field.defaultSync))
+    fun canSyncShared(field:SharingField,legacy:Boolean?=null):Boolean = (!field.ownerManaged && field.deviceOnly==null && (sync[field.id] ?: groupChoice(field) ?: SharingPolicy.legacyChoice(field) ?: legacy ?: field.defaultSync))
+    /** A part or topic that is on still leaves out settings that depend on the device. */
+    private fun groupChoice(field: SharingField): Boolean? =
+        (field.syncPart?.let { groups[partKey(it)] } ?: groups[field.syncGroup.name])?.let { it && field.defaultSync }
+    /** The part's switch, or its topic's from while Sync had one switch per topic; null when neither was used. */
+    fun partChoice(part: SyncPart): Boolean? = groups[partKey(part)] ?: groups[SyncGroup.of(part).name]
+    /** Switches a whole part; single choices made in it stay. */
+    fun withPart(part: SyncPart, on: Boolean): SharingRules =
+        copy(groups = groups + (partKey(part) to on), revision = revision + 1)
     fun withSync(field: SharingField, profile: Int, on: Boolean): SharingRules {
         require(!field.ownerManaged && field.deviceOnly == null)
         val key = if (scope(field, profile) == SharingScope.ALL_PROFILES) field.id else own(field, profile)
@@ -87,9 +103,12 @@ internal data class SharingRules(
         put("all", JsonArray(allProfiles.sorted().map(::JsonPrimitive)))
         put("individual", JsonArray(individual.sorted().map(::JsonPrimitive)))
         put("managed", JsonArray(managed.sorted().map(::JsonPrimitive)))
+        put("groups", JsonObject(groups.mapValues { JsonPrimitive(it.value) }))
     }.toString()
 
     companion object {
+        private fun partKey(part: SyncPart) = "part:" + part.name
+
         fun decode(text: String?): SharingRules = runCatching {
             if (text.isNullOrBlank()) return SharingRules()
             require(text.length <= 512 * 1024)
@@ -98,10 +117,10 @@ internal data class SharingRules(
             fun keys(name: String): Set<String> = (root[name] as? JsonArray).orEmpty().mapNotNull {
                 (it as? JsonPrimitive)?.takeIf { p -> p.isString }?.content?.takeIf { k -> k.length <= 512 }
             }.toSet()
-            val choices = (root["sync"] as? JsonObject).orEmpty().mapNotNull { (key, value) ->
+            fun switches(name: String): Map<String, Boolean> = (root[name] as? JsonObject).orEmpty().mapNotNull { (key, value) ->
                 (value as? JsonPrimitive)?.booleanOrNull?.let { key to it }
             }.toMap()
-            SharingRules(choices, keys("all"), keys("individual"), managed = keys("managed"))
+            SharingRules(switches("sync"), keys("all"), keys("individual"), managed = keys("managed"), groups = switches("groups"))
         }.getOrDefault(SharingRules())
     }
 }

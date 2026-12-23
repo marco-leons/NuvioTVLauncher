@@ -20,23 +20,48 @@ class SettingsCatalogTest {
                 SettingsCategory.SEARCH,
                 SettingsCategory.ACCOUNT,
                 SettingsCategory.SHARING,
+                SettingsCategory.HOME_HEADER,
+                SettingsCategory.HOME_APPS,
+                SettingsCategory.HOME_CONTINUE_WATCHING,
+                SettingsCategory.HOME_ROWS,
+                SettingsCategory.HOME_POSTERS,
                 SettingsCategory.APPEARANCE,
-                SettingsCategory.LAYOUT,
                 SettingsCategory.SIDE_MENU,
-                SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.DETAIL_PAGE,
+                SettingsCategory.STREAM_LIST,
+                SettingsCategory.AMBIENT,
                 SettingsCategory.PLAYBACK,
-                SettingsCategory.REMOTE_BUTTONS,
+                SettingsCategory.STREAM_SELECTION,
+                SettingsCategory.AUDIO,
+                SettingsCategory.SUBTITLES,
+                SettingsCategory.SKIP_UP_NEXT,
+                SettingsCategory.PICTURE,
+                SettingsCategory.PLAYBACK_ADVANCED,
+                SettingsCategory.ADDONS,
+                SettingsCategory.MEDIA_SERVERS,
+                SettingsCategory.DEBRID,
+                SettingsCategory.USENET,
+                SettingsCategory.P2P,
+                SettingsCategory.INFO_RATINGS,
+                SettingsCategory.TRACKING,
                 SettingsCategory.LIVE_TV,
+                SettingsCategory.LIVE_CHANNELS,
+                SettingsCategory.LIVE_GUIDE,
+                SettingsCategory.LIVE_WATCHING,
+                SettingsCategory.RECORDINGS,
                 SettingsCategory.ON_DEMAND,
                 SettingsCategory.SPORTS,
-                SettingsCategory.YOUTUBE,
                 SettingsCategory.CALENDAR,
-                SettingsCategory.VPN,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.TRACKING,
+                SettingsCategory.PARENTAL,
+                SettingsCategory.YOUTUBE,
+                SettingsCategory.MUSIC,
+                SettingsCategory.MUSIC_ACCOUNTS,
                 SettingsCategory.DEFAULT_LAUNCHER,
                 SettingsCategory.LAUNCHER_BUTTONS,
-                SettingsCategory.ADVANCED,
+                SettingsCategory.GENERAL,
+                SettingsCategory.VPN,
+                SettingsCategory.PERFORMANCE,
+                SettingsCategory.UPDATES,
                 SettingsCategory.ABOUT,
                 SettingsCategory.DEBUG
             ),
@@ -64,10 +89,16 @@ class SettingsCatalogTest {
     }
 
     @Test
-    fun `experience never appears in the rail`() {
-        allCombinations().forEach { categories ->
-            assertFalse(SettingsCategory.EXPERIENCE in categories)
-        }
+    fun `essential mode leaves out the pages with only fine tuning`() {
+        val essential = visibleSettingsCategories(true, isEssentialMode = true, isDebugBuild = false)
+        listOf(SettingsCategory.HOME_POSTERS, SettingsCategory.DETAIL_PAGE, SettingsCategory.STREAM_LIST, SettingsCategory.AUDIO, SettingsCategory.P2P, SettingsCategory.PERFORMANCE).forEach { assertFalse(it in essential) }
+        assertTrue(SettingsCategory.HOME_HEADER in essential)
+        assertTrue(SettingsCategory.PLAYBACK in essential)
+    }
+
+    @Test
+    fun `updates is hidden in builds that cannot update themselves`() {
+        assertFalse(SettingsCategory.UPDATES in visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, hasInAppUpdates = false))
     }
 
     @Test
@@ -100,11 +131,15 @@ class SettingsCatalogTest {
 
         assertEquals(
             listOf(
+                SettingsCategory.ACCOUNT,
+                SettingsCategory.HOME_HEADER,
                 SettingsCategory.APPEARANCE,
-                SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.PLAYBACK,
+                SettingsCategory.ADDONS,
                 SettingsCategory.LIVE_TV,
-                SettingsCategory.INTEGRATION,
-                SettingsCategory.DEFAULT_LAUNCHER
+                SettingsCategory.YOUTUBE,
+                SettingsCategory.DEFAULT_LAUNCHER,
+                SettingsCategory.GENERAL
             ),
             dividerBefore
         )
@@ -119,20 +154,21 @@ class SettingsCatalogTest {
             isDebugBuild = false
         )
         assertFalse(categories.startsNewGroup(0))
-        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.CONTENT_DISCOVERY)))
+        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.ADDONS)))
     }
 
     @Test
-    fun `watch party shows for every profile only while available`() {
+    fun `watch party comes after Sync, for every profile, while available`() {
+        fun pages(primary: Boolean, available: Boolean) = visibleSettingsCategories(
+            primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = available
+        )
         listOf(true, false).forEach { primary ->
-            val available = visibleSettingsCategories(primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true)
-            val unavailable = visibleSettingsCategories(primary, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = false)
-            assertTrue(SettingsCategory.WATCH_PARTY in available)
-            assertFalse(SettingsCategory.WATCH_PARTY in unavailable)
+            assertTrue(SettingsCategory.WATCH_PARTY in pages(primary, available = true))
+            assertFalse(SettingsCategory.WATCH_PARTY in pages(primary, available = false))
         }
         assertEquals(
             listOf(SettingsCategory.SEARCH, SettingsCategory.ACCOUNT, SettingsCategory.SHARING, SettingsCategory.WATCH_PARTY),
-            visibleSettingsCategories(true, isEssentialMode = false, isDebugBuild = false, isWatchPartyAvailable = true).take(4)
+            pages(primary = true, available = true).take(4)
         )
     }
 
@@ -141,9 +177,33 @@ class SettingsCatalogTest {
             listOf(true, false).flatMap { essential ->
                 listOf(true, false).flatMap { debug ->
                     listOf(true, false).map { watchParty ->
-                        visibleSettingsCategories(primary, essential, debug, watchParty)
+                        visibleSettingsCategories(primary, essential, debug, isWatchPartyAvailable = watchParty)
                     }
                 }
             }
         }
+
+    @Test
+    fun `with tabs the menu lists each group once and every page is a tab of its group`() {
+        allCombinations().forEach { pages ->
+            val menu = pages.menuItems(tabs = true)
+            assertEquals(pages.map { it.group }.distinct(), menu.map { it.group })
+            pages.forEach { page ->
+                assertTrue(pages.menuItemOf(page, tabs = true) in menu)
+                val tabs = pages.tabsWith(page, tabs = true)
+                if (tabs.isEmpty()) assertEquals(1, pages.count { it.group == page.group }) else assertTrue(page in tabs)
+            }
+        }
+    }
+
+    @Test
+    fun `without tabs the menu lists every page`() {
+        allCombinations().forEach { pages ->
+            assertEquals(pages, pages.menuItems(tabs = false))
+            pages.forEach { page ->
+                assertEquals(page, pages.menuItemOf(page, tabs = false))
+                assertTrue(pages.tabsWith(page, tabs = false).isEmpty())
+            }
+        }
+    }
 }

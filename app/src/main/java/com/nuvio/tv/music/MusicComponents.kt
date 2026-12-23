@@ -9,6 +9,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -85,9 +86,9 @@ import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import kotlin.math.abs
 import kotlin.math.max
 
 /** Nuvio One's Music palette: an ink canvas with album-derived violet/cyan light. */
@@ -130,10 +131,9 @@ private val MusicAuroraPairs = listOf(
 )
 
 /** Deterministic album colours, so a shelf always wears the same light. */
-internal fun musicAuroraColors(seed: String?): Pair<Color, Color> {
-    val index = abs((seed ?: "nuvio").hashCode()) % MusicAuroraPairs.size
-    return MusicAuroraPairs[index]
-}
+internal fun musicAuroraColors(seed: String?): Pair<Color, Color> = MusicAuroraPairs[musicAuroraIndex(seed)]
+
+internal fun musicAuroraIndex(seed: String?): Int = (seed ?: "nuvio").hashCode().mod(MusicAuroraPairs.size)
 
 /** The spinning record that peeks out from behind the artwork. */
 @Composable
@@ -243,16 +243,17 @@ internal val MusicCardWidth = 154.dp
 @Composable
 internal fun MusicArtwork(
     url: String?,
+    /** What the picture is of: picks the [MusicNoteTile] shown when there's no picture. */
+    name: String?,
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 10.dp,
-    iconSize: Dp = 30.dp,
     artworkPx: Int = 480
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     val (first, second) = musicAuroraColors(url)
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
     // the 60-120px shelf hint, otherwise the hero and Now Playing upscale a thumbnail.
-    val imageUrl = url?.artworkAt(artworkPx)
+    val imageUrl = url?.takeUnless(MusicNoteTile::isTile)?.artworkAt(artworkPx)
     Box(
         modifier
             .clip(shape)
@@ -268,16 +269,13 @@ internal fun MusicArtwork(
             .border(1.dp, Color.White.copy(alpha = 0.07f), shape),
         contentAlignment = Alignment.Center
     ) {
+        val tile = painterResource(MusicNoteTile.drawable(name))
         if (imageUrl.isNullOrBlank()) {
-            Icon(
-                Icons.Default.MusicNote,
-                contentDescription = null,
-                tint = MusicPalette.text.copy(alpha = 0.75f),
-                modifier = Modifier.size(iconSize)
-            )
+            Image(tile, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
             AsyncImage(
                 model = imageUrl,
+                error = tile,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
@@ -290,6 +288,7 @@ internal fun MusicArtwork(
 internal fun MusicCard(
     item: ShelfItem,
     modifier: Modifier = Modifier,
+    onLongClick: () -> Unit = { MusicItemMenu.open(item) },
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -315,7 +314,7 @@ internal fun MusicCard(
                 color = if (focused) Color.White else Color.Transparent,
                 shape = cardShape
             )
-            .clickable(onClick = onClick)
+            .musicHoldOk(onClick, onLongClick)
             .padding(6.dp)
     ) {
         Box(
@@ -326,6 +325,7 @@ internal fun MusicCard(
         ) {
             MusicArtwork(
                 url = item.thumbnailUrl,
+                name = item.title,
                 modifier = Modifier.fillMaxSize(),
                 cornerRadius = 12.dp
             )
@@ -385,7 +385,8 @@ internal fun MusicCard(
 internal fun MusicShelfRow(
     shelf: HomeShelf,
     onItemClick: (ShelfItem, Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemLongClick: (ShelfItem, Int) -> Unit = { item, _ -> MusicItemMenu.open(item) }
 ) {
     Column(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 26.dp)) {
@@ -422,7 +423,12 @@ internal fun MusicShelfRow(
                     "${item.videoId ?: item.browseId ?: item.title}#$index"
                 }
             ) { index, item ->
-                MusicCard(item = item, modifier = Modifier.musicFirstTile(first, index), onClick = { onItemClick(item, index) })
+                MusicCard(
+                    item = item,
+                    modifier = Modifier.musicFirstTile(first, index),
+                    onLongClick = { onItemLongClick(item, index) },
+                    onClick = { onItemClick(item, index) }
+                )
             }
         }
     }
@@ -436,7 +442,8 @@ internal fun MusicTrackRow(
     isPlaying: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    showArtwork: Boolean = true
+    showArtwork: Boolean = true,
+    onLongClick: () -> Unit = { MusicItemMenu.openSong(song) }
 ) {
     var focused by remember { mutableStateOf(false) }
     val background by animateColorAsState(
@@ -453,7 +460,7 @@ internal fun MusicTrackRow(
             .fillMaxWidth()
             .height(64.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .musicHoldOk(onClick, onLongClick)
             .clip(RoundedCornerShape(10.dp))
             .background(background)
             .border(
@@ -484,9 +491,9 @@ internal fun MusicTrackRow(
         if (showArtwork) {
             MusicArtwork(
                 url = song.thumbnailUrl,
+                name = song.title,
                 modifier = Modifier.size(44.dp),
-                cornerRadius = 7.dp,
-                iconSize = 18.dp
+                cornerRadius = 7.dp
             )
         }
         Column(Modifier.weight(1f)) {
@@ -530,7 +537,9 @@ internal fun MusicBrowseRow(
     thumbnailUrl: String?,
     type: BrowseType,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Hold OK: [MusicItemMenu], when the row has something it can act on. */
+    onLongClick: (() -> Unit)? = null
 ) {
     var focused by remember { mutableStateOf(false) }
     Row(
@@ -538,7 +547,7 @@ internal fun MusicBrowseRow(
             .fillMaxWidth()
             .height(68.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .then(if (onLongClick != null) Modifier.musicHoldOk(onClick, onLongClick) else Modifier.clickable(onClick = onClick))
             .clip(RoundedCornerShape(10.dp))
             .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
             .border(
@@ -552,11 +561,11 @@ internal fun MusicBrowseRow(
     ) {
         MusicArtwork(
             url = thumbnailUrl,
+            name = title,
             modifier = Modifier
                 .size(48.dp)
                 .clip(if (type == BrowseType.ARTIST) CircleShape else RoundedCornerShape(8.dp)),
-            cornerRadius = if (type == BrowseType.ARTIST) 24.dp else 8.dp,
-            iconSize = 18.dp
+            cornerRadius = if (type == BrowseType.ARTIST) 24.dp else 8.dp
         )
         Column(Modifier.weight(1f)) {
             Text(

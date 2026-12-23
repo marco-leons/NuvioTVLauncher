@@ -95,7 +95,29 @@ class ProfileSettingsPluginSyncTest {
 
         val restored = ambient.settings.first()
         assertEquals(1, restored.timeoutMinutes)
-        assertFalse(restored.enabled)
+        // Ambient mode on/off is a performance setting in the sharing catalog (beta.6.2): it stays on
+        // this device unless sharing is turned on for it, so after clearing it is back at the default.
+        assertTrue(restored.enabled)
+    }
+
+    @Test
+    fun `ambient photos stay on the device that has them`() = runTest(dispatcher) {
+        val harness = harness()
+        val profileManager = mockk<ProfileManager>()
+        every { profileManager.activeProfileId } returns harness.activeProfileId
+        val ambient = AmbientModeDataStore(harness.factory, profileManager)
+        ambient.setTimeoutMinutes(1)
+        harness.service.pushCurrentProfileToRemote().getOrThrow()
+        ambient.setTimeoutMinutes(2)
+        ambient.setUsePhotos(true)
+        ambient.setPhotoAlbum("42")
+
+        assertTrue(harness.service.pullCurrentProfileFromRemote().getOrThrow())
+
+        val restored = ambient.settings.first()
+        assertEquals(1, restored.timeoutMinutes)
+        assertTrue(restored.usePhotos)
+        assertEquals("42", restored.photoAlbumId)
     }
 
     @Test

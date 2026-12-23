@@ -111,7 +111,7 @@
     <string name="error_state_fix_retry_soon">coba lagi sebentar.</string>
     <string name="error_state_issue_no_metadata_any_addon">Detail tidak dapat dimuat karena tidak ada addon terpasang yang menyediakan metadata untuk ID ini.</string>
     <string name="error_state_fix_no_metadata_any_addon">coba addon lain, nonaktifkan \"Utamakan addon meta eksternal\" di pengaturan Tata Letak, atau pastikan addon yang terpasang mendukung ID ini.</string>
-    <string name="error_state_prefix_no_supported_metadata">Tidak ada addon terpasang yang mendukung metadata untuk </string>
+    <string name="error_state_prefix_no_supported_metadata">"Tidak ada addon terpasang yang mendukung metadata untuk "</string>
     <string name="error_state_prefix_no_addon_for_id">Tidak ada addon terpasang yang bisa menyediakan metadata untuk id=</string>
     <string name="error_state_fix_no_supported_metadata">pasang atau perbarui addon yang mendukung tipe konten ini, lalu coba lagi.</string>
     <string name="error_state_prefix_tried_meta_addons">Dicoba addon meta:</string>
@@ -319,8 +319,6 @@
     <string name="appearance_font_dialog_title">Pilih Font</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Tampilan</string>
-    <string name="appearance_subtitle">Pilih tema warna, font, dan bahasa</string>
     <string name="appearance_color_theme">Tema Warna</string>
     <string name="appearance_color_theme_subtitle">Pilih warna aksen yang digunakan di seluruh aplikasi</string>
     <string name="theme_color_crimson">Delima</string>
@@ -334,8 +332,6 @@
     <string name="appearance_amoled_mode_subtitle">Gunakan hitam pekat untuk latar belakang aplikasi</string>
     <string name="appearance_amoled_surfaces_mode">Permukaan Hitam Pekat</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Jadikan juga kartu, panel, dan kontainer hitam pekat</string>
-    <string name="appearance_font_and_language">Font dan Bahasa</string>
-    <string name="appearance_font_and_language_subtitle">Pilih jenis huruf dan lokal yang digunakan di seluruh aplikasi</string>
     <string name="cd_selected">Dipilih</string>
 
     <!-- AboutScreen -->
@@ -373,14 +369,9 @@
     <string name="licenses_attributions_libmpv_body">Digunakan sebagai mesin pemutaran Android. Wrapper libmpv-android dilisensikan di bawah lisensi MIT; mpv/libmpv dan komponen native yang disertakan tetap menggunakan ketentuan lisensi upstream-nya.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Pengalaman</string>
-    <string name="settings_account">Akun</string>
     <string name="settings_profiles">Profil</string>
-    <string name="settings_layout">Tata Letak</string>
-    <string name="settings_integration">Integrasi</string>
     <string name="settings_playback">Pemutaran</string>
     <string name="settings_advanced">Lanjutan</string>
-    <string name="settings_advanced_subtitle">Performa, navigasi, cache, dan diagnostik</string>
     <string name="experience_mode_essential">Esensial</string>
     <string name="experience_mode_advanced">Lanjutan</string>
     <string name="experience_mode_choose_title">Pilih pengalaman Nuvio Anda</string>
@@ -439,7 +430,6 @@
     <string name="experience_mode_switch_to_essential">Beralih ke Esensial</string>
     <string name="experience_mode_switch_to_essential_subtitle">Sembunyikan tampilan pengaturan lanjutan tanpa mengubah nilai yang disimpan.</string>
     <string name="experience_mode_switch_to_advanced">Beralih ke Lanjutan</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Beralih ke Lanjutan untuk tampilan pengaturan penuh.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Tampilkan pengaturan tata letak, plug-in, integrasi, katalog, koleksi, dan penyetelan lengkap.</string>
     <string name="experience_mode_confirm_essential_title">Beralih ke Esensial?</string>
     <string name="experience_mode_confirm_advanced_title">Beralih ke Lanjutan?</string>
@@ -458,9 +448,7 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Performa &amp; navigasi</string>
     <string name="advanced_section_diagnostics">Diagnostik</string>
-    <string name="advanced_section_cache">Cache</string>
     <string name="advanced_fast_horizontal_navigation">Navigasi Horizontal Cepat</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Tingkatkan kecepatan pengulangan D-pad di baris sambil menjaga pembatasan pengulangan tetap aktif.</string>
     <string name="advanced_nuvio_focus_scroll">Gulir Fokus Nuvio</string>
@@ -473,22 +461,15 @@
     <string name="advanced_remember_last_profile">Ingat Profil Terakhir</string>
     <string name="advanced_remember_last_profile_subtitle">Ingat profil terakhir yang dipilih saat startup</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Status akun dan sinkronisasi</string>
     <string name="account_stat_addons">addon</string>
     <string name="account_stat_plugins">plugin</string>
     <string name="account_stat_library">pustaka</string>
     <string name="account_stat_progress">progres</string>
     <string name="account_stat_watched">ditonton</string>
-    <string name="settings_integrations_section">Integrasi</string>
-    <string name="settings_integrations_section_subtitle">Kelola integrasi yang tersedia</string>
     <string name="settings_tmdb_subtitle">Kontrol pengayaan metadata</string>
     <string name="settings_mdblist_subtitle">Penyedia rating eksternal</string>
-    <string name="settings_animeskip_subtitle">Cap waktu lewati intro/outro anime</string>
-    <string name="settings_debrid_subtitle">Sumber akun cloud eksperimental</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Pengaturan Pemutaran</string>
-    <string name="playback_subtitle">Konfigurasikan pemutaran video dan opsi subtitle</string>
     <string name="cd_decrease">Kurangi</string>
     <string name="cd_increase">Tambah</string>
     <string name="action_cancel">Batal</string>
@@ -549,7 +530,6 @@
     <string name="playback_auto_switch_internal_player_on_error">Ganti mesin otomatis saat error startup</string>
     <string name="playback_auto_switch_internal_player_on_error_sub">Jika stream gagal dimulai, ganti antara ExoPlayer dan libmpv secara otomatis.</string>
     <string name="playback_section_subtitles">Subtitle</string>
-    <string name="playback_section_subtitles_desc">Bahasa, gaya, dan mode render.</string>
     <string name="playback_afr_off">Mati</string>
     <string name="playback_afr_off_sub">Jangan ubah refresh rate layar.</string>
     <string name="playback_afr_on_start">Saat mulai</string>
@@ -587,7 +567,6 @@
     <string name="audio_skip_silence_sub">Lewati bagian sunyi audio saat pemutaran</string>
     <string name="audio_remember_delay_per_device">Ingat penundaan audio per perangkat</string>
     <string name="audio_remember_delay_per_device_sub">Simpan dan pulihkan penundaan audio dalam pemutar untuk rute output audio saat ini</string>
-    <string name="audio_advanced_section">Audio Lanjutan</string>
     <string name="audio_advanced_warning">Pengaturan ini mungkin menyebabkan masalah di beberapa perangkat. Ubah hanya jika Anda tahu apa yang Anda lakukan.</string>
     <string name="audio_number_of_channels">Jumlah saluran</string>
     <string name="audio_number_of_channels_desc">Atur tata letak speaker untuk downmix FFmpeg.</string>
@@ -633,7 +612,6 @@
     <string name="sub_outline">Garis Tepi</string>
     <string name="sub_outline_sub">Tambahkan garis tepi di sekitar teks subtitle untuk visibilitas lebih baik</string>
     <string name="sub_outline_color">Warna Garis Tepi</string>
-    <string name="sub_advanced_section">Rendering Subtitle Lanjutan</string>
     <string name="sub_libass">Gunakan libass untuk subtitle ASS/SSA</string>
     <string name="sub_libass_sub">Eksperimental: rendering ASS/SSA lanjutan (gaya, posisi, animasi)</string>
 
@@ -690,8 +668,6 @@
     <string name="autoplay_invalid_regex">Pola regex tidak valid</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Pengaturan Tata Letak</string>
-    <string name="layout_subtitle">Sesuaikan tata letak beranda, visibilitas konten, dan perilaku poster</string>
     <string name="layout_classic">Tampilan Klasik</string>
     <string name="layout_grid">Tampilan Grid</string>
     <string name="layout_modern">Tampilan Modern</string>
@@ -699,13 +675,10 @@
     <string name="layout_grid_desc">Jelajahi semuanya dalam grid vertikal dengan bagian hero</string>
     <string name="layout_modern_desc">Hero tetap dengan satu baris aktif untuk penelusuran lebih cepat</string>
     <string name="layout_section_home">Tata Letak Beranda</string>
-    <string name="layout_section_home_desc">Pilih struktur dan sumber hero.</string>
     <string name="layout_landscape_posters">Poster Lanskap</string>
     <string name="layout_landscape_posters_sub">Beralih antara kartu portrait dan lanskap untuk tampilan Modern.</string>
     <string name="layout_hero_catalogs">Katalog Hero</string>
     <string name="layout_hero_catalogs_sub">Pilih satu atau lebih katalog untuk konten hero.</string>
-    <string name="layout_section_content">Konten Beranda</string>
-    <string name="layout_section_content_desc">Kontrol apa yang muncul di beranda dan pencarian.</string>
     <string name="layout_collapse_sidebar">Ciutkan Bilah Sisi</string>
     <string name="layout_collapse_sidebar_sub">Setelan bawaan membunyikan bilah sisi; tampilkan saat difokuskan.</string>
     <string name="layout_modern_sidebar">Bilah Sisi Modern</string>
@@ -734,10 +707,7 @@
     <string name="layout_catalog_type_sub">Tampilkan sufiks tipe di sebelah nama katalog (Film/Serial).</string>
     <string name="layout_hide_unreleased">Sembunyikan Konten Belum Dirilis</string>
     <string name="layout_hide_unreleased_sub">Sembunyikan film dan serial yang belum dirilis.</string>
-    <string name="layout_section_detail">Halaman Detail</string>
-    <string name="layout_section_detail_desc">Pengaturan untuk layar detail dan episode.</string>
     <string name="layout_section_continue_watching">Lanjutkan Menonton</string>
-    <string name="layout_section_continue_watching_desc">Pengaturan untuk bagian Lanjutkan Menonton.</string>
     <string name="layout_use_episode_thumbnails_cw">Gunakan Thumbnail Episode di Lanjutkan Menonton</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Gunakan thumbnail episode sebagai gambar bawaan. Saat dinonaktifkan, menggunakan backdrop.</string>
     <string name="layout_blur_unwatched">Blur Episode Belum Ditonton</string>
@@ -808,7 +778,6 @@
     <string name="mdblist_not_set">Tidak diatur</string>
     <string name="mdblist_invalid_api_key">Kunci API MDBList tidak valid</string>
 
-    <string name="debrid_title">Layanan Debrid</string>
     <string name="debrid_subtitle">Hubungkan akun untuk akses link dan pustaka cloud</string>
     <string name="debrid_experimental_notice">Integrasi ini masih bersifat eksperimental dan dapat dipertahankan, diubah, atau dihapus di sewaktu-waktu.</string>
     <string name="debrid_cloud_library">Pustaka Cloud</string>
@@ -1115,8 +1084,6 @@
     <string name="addon_pending_collections_replace">%1$d koleksi akan menggantikan koleksi saat ini</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Susun Ulang Katalog Beranda</string>
-    <string name="catalog_order_subtitle">Ini mengontrol urutan baris katalog di Beranda (Klasik + Modern + Grid).</string>
     <string name="catalog_order_follow_addons">Ikuti urutan addon</string>
     <string name="catalog_order_follow_addons_desc">Katalog mengikuti urutan manifest addon. Koleksi tetap bisa dipindahkan antar addon.</string>
     <string name="catalog_order_empty">Belum ada katalog beranda tersedia.</string>
@@ -1416,7 +1383,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Memuat\u2026</string>
     <string name="account_sync_description">Sinkronkan pustaka, progres tonton, addon, dan plugin di semua perangkat.</string>
-    <string name="account_sync_restart_note">Sinkronisasi tidak real-time di semua perangkat aktif. Restart perangkat ini setelah masuk atau untuk mengambil perubahan yang dibuat di tempat lain.</string>
     <string name="account_signin_qr_title">Masuk dengan QR</string>
     <string name="account_signin_qr_subtitle">Pindai kode QR dan selesaikan login email di ponsel Anda</string>
     <string name="account_signed_in_label">Sudah masuk</string>
@@ -2244,8 +2210,6 @@
     <string name="appearance_startup_splash_subtitle">Tampilkan logo dan indikator pemuatan setelah memilih profil</string>
     <string name="appearance_settings_style">Gaya Pengaturan</string>
     <string name="appearance_settings_style_subtitle">Pilih cara layar pengaturan ditampilkan</string>
-    <string name="appearance_launcher_artwork">Gambar Peluncur</string>
-    <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
     <string name="ambient_mode_subtitle">Tampilkan gambar dari katalog Anda saat TV sedang tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
@@ -2298,9 +2262,6 @@
     <string name="licenses_attributions_premiumize_body">Nuvio terhubung ke Premiumize untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh Premiumize.</string>
     <string name="licenses_attributions_torbox_title">TorBox</string>
     <string name="licenses_attributions_torbox_body">Nuvio terhubung ke TorBox untuk autentikasi akun, akses pustaka cloud, pemeriksaan cache, dan fitur pemutaran cloud. Nuvio tidak berafiliasi dengan atau didukung oleh TorBox.</string>
-    <string name="settings_content_discovery">Konten &amp; Penemuan</string>
-    <string name="settings_content_discovery_subtitle">Add-on, plugin, katalog, dan sumber penemuan</string>
-    <string name="settings_content_discovery_addons_subtitle">Kelola add-on, urutan katalog, dan koleksi</string>
     <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
     <string name="settings_tracking_title">Pelacakan</string>
     <string name="settings_tracking_description">Hubungkan penyedia pelacakan dan pilih yang menggerakkan Pustaka dan Lanjutkan Menonton Anda.</string>
@@ -2349,7 +2310,6 @@
     <string name="sentry_keep_enabled">Biarkan aktif</string>
     <string name="sentry_turn_off">Matikan</string>
     <string name="sentry_turn_on">Aktifkan</string>
-    <string name="advanced_section_startup">Mulai &amp; keluar</string>
     <string name="advanced_section_network_tests">Uji jaringan</string>
     <string name="advanced_section_dv_diagnostics">Diagnostik DV</string>
     <string name="advanced_rgb565">Dekode gambar RGB565</string>
@@ -2382,7 +2342,6 @@
     <string name="supporters_since">Mendukung Nuvio sejak %1$s</string>
     <string name="supporters_since_unknown">Dengan bangga mendukung Nuvio</string>
     <string name="playback_section_player_title">Pemutar</string>
-    <string name="playback_section_player_title_desc">Pemutar default, mesin internal, dan fallback error.</string>
     <string name="playback_section_stream_selection">Pemilihan Stream</string>
     <string name="playback_section_stream_selection_desc">Cara stream dipilih saat Anda menekan putar.</string>
     <string name="playback_section_up_next">Berikutnya</string>
@@ -2391,8 +2350,6 @@
     <string name="playback_section_skip_desc">Lewati intro, rekap, dan kredit.</string>
     <string name="playback_section_interface">Antarmuka Pemutar</string>
     <string name="playback_section_interface_desc">Overlay, jam, dan detail yang ditampilkan saat pemutaran.</string>
-    <string name="playback_section_audio_only_desc">Bahasa, dekode, dan output audio.</string>
-    <string name="playback_section_video_desc">Pencocokan frame rate, Dolby Vision, dan HDR.</string>
     <string name="playback_default_player">Pemutar Default</string>
     <string name="playback_external_player_label">Pemutar Eksternal</string>
     <string name="playback_afr_mode">Pencocokan Frame Rate</string>
@@ -2412,7 +2369,6 @@
     <string name="playback_external_forward_subtitles_sub">Ambil subtitle dalam bahasa pilihan Anda dari add-on dan teruskan ke pemutar eksternal.</string>
     <string name="playback_external_send_skip_segments">Kirim penanda waktu intro dan outro</string>
     <string name="playback_external_send_skip_segments_sub">Teruskan penanda waktu lewati intro/outro yang sudah ditentukan ke pemutar eksternal untuk dilewati otomatis. Hanya berfungsi di pemutar yang mendukungnya; pemutar lain akan mengabaikannya.</string>
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">Bilah hitam murni</string>
     <string name="playback_true_black_letterbox_sub">Biarkan bilah di sekitar gambar tanpa warna agar HDR tetap hitam murni. Biarkan nonaktif jika muncul garis terang pada bilah.</string>
     <string name="playback_exo_chapters_title">Tampilkan Bab</string>
@@ -2514,8 +2470,6 @@
     <string name="autoplay_post_play_movie_threshold_sub">Pilih kapan rekomendasi film muncul. Episode mengikuti pengaturan Ambang Episode Berikutnya.</string>
     <string name="autoplay_next_episode_fallback">Fallback saat binge group gagal</string>
     <string name="autoplay_next_episode_fallback_sub">Pilih otomatis stream pertama yang tersedia jika binge group tidak ditemukan. Jika nonaktif, pemilih stream akan ditampilkan.</string>
-    <string name="layout_section_sidebar">Bilah Samping &amp; Navigasi</string>
-    <string name="layout_section_sidebar_desc">Gaya bilah samping dan lokasi Discover.</string>
     <string name="layout_section_card_depth_desc">Cahaya tepi dan kilau pada kartu gambar.</string>
     <string name="layout_section_custom_poster_desc">Gunakan gambar dari layanan poster eksternal.</string>
     <string name="layout_hide_floating_pill">Sembunyikan Pil Melayang</string>
@@ -2528,8 +2482,6 @@
     <string name="layout_ratings_show">Tampilkan</string>
     <string name="layout_ratings_hide">Sembunyikan</string>
     <string name="layout_ratings_hide_unwatched">Sembunyikan yang Belum Ditonton</string>
-    <string name="layout_section_streams">Stream</string>
-    <string name="layout_section_streams_desc">Pengaturan tampilan hasil stream dan panel sumber pemutar.</string>
     <string name="layout_cw_enabled">Tampilkan Lanjutkan Menonton</string>
     <string name="layout_cw_enabled_sub">Tampilkan baris Lanjutkan Menonton di layar utama.</string>
     <string name="layout_episode_options_overlay">Overlay Opsi Episode</string>
@@ -3211,6 +3163,4 @@
         <item quantity="other">Masih memuat setelah %1$d detik</item>
     </plurals>
 
-    <string name="settings_home_screen_rows">Baris Layar Beranda</string>
-    <string name="settings_home_screen_rows_subtitle">Pilih urutan baris di layar beranda Anda</string>
 </resources>

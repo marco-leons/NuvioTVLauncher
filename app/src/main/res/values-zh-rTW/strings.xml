@@ -314,8 +314,6 @@
     <string name="appearance_font_subtitle">選擇您偏好的字體</string>
     <string name="appearance_font_dialog_title">選擇字體</string>
 
-    <string name="appearance_title">外觀</string>
-    <string name="appearance_subtitle">選擇您的主題色、字體和語言</string>
     <string name="appearance_color_theme">主題色</string>
     <string name="appearance_color_theme_subtitle">選擇應用程式的主要強調色</string>
     <string name="theme_color_gold">金色</string>
@@ -359,8 +357,6 @@
     <string name="appearance_startup_splash_subtitle">選擇個人資料後顯示標誌和載入指示器</string>
     <string name="appearance_settings_style">設定樣式</string>
     <string name="appearance_settings_style_subtitle">選擇設定介面的呈現方式</string>
-    <string name="appearance_launcher_artwork">啟動器圖示</string>
-    <string name="appearance_launcher_artwork_subtitle">選擇 Nuvio 在電視主畫面上的顯示方式</string>
     <string name="appearance_app_icon_and_banner">應用程式圖示與橫幅</string>
     <string name="appearance_app_icon_and_banner_subtitle">變更應用程式圖示和橫幅</string>
     <string name="appearance_app_icon_picker_title">選擇應用程式圖示與橫幅</string>
@@ -380,8 +376,6 @@
     <string name="settings_style_zen_desc">簡潔的平面佈局</string>
     <string name="settings_style_horizon">頂部標籤欄</string>
     <string name="settings_style_horizon_desc">導航標籤在頂部</string>
-    <string name="appearance_font_and_language">字體與語言</string>
-    <string name="appearance_font_and_language_subtitle">選擇應用程式使用的字體和語言</string>
     <string name="cd_selected">已選取</string>
 
     <string name="about_title">關於</string>
@@ -437,15 +431,8 @@
     <string name="licenses_attributions_libmpv_body">用作 Android 播放引擎。libmpv-android 包裝基於 MIT 授權；mpv/libmpv 及包含的原生元件保留其上游授權條款。</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">使用體驗</string>
-    <string name="settings_account">帳戶</string>
     <string name="settings_profiles">個人資料</string>
-    <string name="settings_layout">佈局</string>
-    <string name="settings_content_discovery">內容與探索</string>
-    <string name="settings_content_discovery_subtitle">擴充套件、外掛、目錄與探索來源</string>
-    <string name="settings_content_discovery_addons_subtitle">管理擴充套件、目錄順序和收藏</string>
     <string name="settings_content_discovery_plugins_subtitle">管理倉庫和串流提供者</string>
-    <string name="settings_integration">整合</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追蹤</string>
     <string name="settings_tracking_description">連接追蹤提供者，並選擇由哪一個為您提供媒體庫和繼續觀看資料。</string>
@@ -475,7 +462,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">進階</string>
-    <string name="settings_advanced_subtitle">效能、導航、快取與診斷</string>
     <string name="experience_mode_essential">基礎模式</string>
     <string name="experience_mode_advanced">進階模式</string>
     <string name="experience_mode_choose_title">選擇您的 Nuvio 使用體驗</string>
@@ -535,7 +521,6 @@
     <string name="experience_mode_switch_to_essential">切換至基礎模式</string>
     <string name="experience_mode_switch_to_essential_subtitle">隱藏進階設定介面，但不會更改已儲存的數值。</string>
     <string name="experience_mode_switch_to_advanced">切換至進階模式</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">切換至進階模式以顯示完整設定介面。</string>
     <string name="experience_mode_switch_to_advanced_subtitle">顯示完整的佈局、外掛、整合、目錄、收藏和調校設定。</string>
     <string name="experience_mode_confirm_essential_title">切換至基礎模式？</string>
     <string name="experience_mode_confirm_advanced_title">切換至進階模式？</string>
@@ -554,7 +539,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">有線網路</string>
     <string name="network_connection_offline">離線</string>
-    <string name="advanced_section_performance">效能與導航</string>
     <string name="advanced_section_diagnostics">診斷</string>
     <string name="advanced_sentry_reports">Sentry 崩潰報告</string>
     <string name="advanced_sentry_reports_subtitle">傳送包含安全內容的崩潰和 ANR 報告。預設開啟。</string>
@@ -575,7 +559,6 @@
     <string name="sentry_keep_enabled">保持開啟</string>
     <string name="sentry_turn_off">關閉</string>
     <string name="sentry_turn_on">開啟</string>
-    <string name="advanced_section_cache">快取</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">快速水平導航</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">提高 D-pad 在行內的重複速度，同時保留重複節流功能。</string>
@@ -592,21 +575,14 @@
     <string name="advanced_remember_last_profile_subtitle">在啟動時記住上次選擇的個人資料</string>
     <string name="confirm_exit_toast">再按一次返回鍵退出</string>
     <string name="settings_debug">除錯</string>
-    <string name="settings_account_section_subtitle">帳戶與同步狀態</string>
     <string name="account_stat_addons">擴充套件</string>
     <string name="account_stat_plugins">外掛</string>
     <string name="account_stat_library">媒體庫</string>
     <string name="account_stat_progress">進度</string>
     <string name="account_stat_watched">已觀看</string>
-    <string name="settings_integrations_section">整合</string>
-    <string name="settings_integrations_section_subtitle">管理可用的整合服務</string>
     <string name="settings_tmdb_subtitle">中繼資料增強控制</string>
     <string name="settings_mdblist_subtitle">外部評分提供者</string>
-    <string name="settings_animeskip_subtitle">動畫片頭/片尾跳過時間戳</string>
-    <string name="settings_debrid_subtitle">實驗性雲端帳戶來源</string>
 
-    <string name="playback_title">播放設定</string>
-    <string name="playback_subtitle">配置影片播放和字幕選項</string>
     <string name="cd_decrease">減少</string>
     <string name="cd_increase">增加</string>
     <string name="action_cancel">取消</string>
@@ -699,7 +675,6 @@
     <string name="playback_external_send_skip_segments">傳送片頭和片尾時間戳</string>
     <string name="playback_external_send_skip_segments_sub">將解析出的片頭/片尾跳過時間戳傳遞給外部播放器以實現自動跳過。僅適用於支援該功能的播放器；其他播放器會忽略。</string>
     <string name="playback_section_subtitles">字幕</string>
-    <string name="playback_section_subtitles_desc">語言、樣式和渲染模式。</string>
     <string name="playback_afr_off">關閉</string>
     <string name="playback_afr_off_sub">不變更顯示器更新率。</string>
     <string name="playback_afr_on_start">開始時切換</string>
@@ -723,7 +698,6 @@
     <string name="playback_engine_exoplayer_desc">與目前 Nuvio 功能相容性最佳。</string>
     <string name="playback_engine_mvplayer_desc">使用帶有 Nuvio OSD 控制的 libmpv。實驗性功能。</string>
 
-    <string name="video_section">影片</string>
     <string name="audio_autoplay_trailers">自動播放預告片</string>
     <string name="audio_autoplay_trailers_sub">在詳情和播放後畫面自動播放預告片</string>
     <string name="audio_trailer_delay">預告片延遲</string>
@@ -737,7 +711,6 @@
     <string name="audio_skip_silence_sub">播放時跳過音訊中的靜音部分</string>
     <string name="audio_remember_delay_per_device">為每個裝置記住音訊延遲</string>
     <string name="audio_remember_delay_per_device_sub">為目前音訊輸出路線儲存並還原播放器內的音訊延遲</string>
-    <string name="audio_advanced_section">進階音訊</string>
     <string name="audio_advanced_warning">這些設定可能會在某些裝置上造成問題。只有在您了解作用時才進行變更。</string>
     <string name="audio_number_of_channels">聲道數量</string>
     <string name="audio_number_of_channels_desc">設定用於 FFmpeg 混音下轉的喇叭佈局。</string>
@@ -822,7 +795,6 @@
     <string name="sub_outline">外框</string>
     <string name="sub_outline_sub">為字幕文字添加外框以獲得更好的可視性</string>
     <string name="sub_outline_color">外框顏色</string>
-    <string name="sub_advanced_section">進階字幕渲染</string>
     <string name="sub_libass">對 ASS/SSA 字幕使用 libass</string>
     <string name="sub_libass_sub">實驗性：進階 ASS/SSA 渲染 (樣式、定位、動畫)</string>
 
@@ -883,8 +855,6 @@
     <string name="autoplay_regex_presets">預設集</string>
     <string name="autoplay_invalid_regex">無效的正規表示式模式</string>
 
-    <string name="layout_title">佈局設定</string>
-    <string name="layout_subtitle">調整首頁佈局、內容可見性和海報行為</string>
     <string name="layout_classic">經典檢視</string>
     <string name="layout_grid">網格檢視</string>
     <string name="layout_modern">現代檢視</string>
@@ -892,13 +862,10 @@
     <string name="layout_grid_desc">以垂直網格搭配焦點區塊瀏覽所有內容</string>
     <string name="layout_modern_desc">固定焦點區塊搭配單一活動列，瀏覽速度更快</string>
     <string name="layout_section_home">首頁佈局</string>
-    <string name="layout_section_home_desc">選擇結構和焦點區塊來源。</string>
     <string name="layout_landscape_posters">橫向海報</string>
     <string name="layout_landscape_posters_sub">在現代檢視中切換直式和橫式卡片。</string>
     <string name="layout_hero_catalogs">焦點區塊目錄</string>
     <string name="layout_hero_catalogs_sub">選擇一個或多個目錄作為焦點區塊內容。</string>
-    <string name="layout_section_content">首頁內容</string>
-    <string name="layout_section_content_desc">控制首頁和搜尋顯示的內容。</string>
     <string name="layout_collapse_sidebar">摺疊側邊欄</string>
     <string name="layout_collapse_sidebar_sub">預設隱藏側邊欄；獲得焦點時顯示。</string>
     <string name="layout_hide_floating_pill">隱藏浮動膠囊</string>
@@ -929,8 +896,6 @@
     <string name="layout_catalog_type_sub">在目錄名稱旁顯示類型後綴 (電影/影集)。</string>
     <string name="layout_hide_unreleased">隱藏未發行內容</string>
     <string name="layout_hide_unreleased_sub">隱藏尚未發行的電影和節目。</string>
-    <string name="layout_section_detail">詳情頁面</string>
-    <string name="layout_section_detail_desc">詳情和集數畫面的設定。</string>
     <string name="layout_overall_ratings">整體評分</string>
     <string name="layout_overall_ratings_sub_on">顯示標準評分和 TMDB 評分。</string>
     <string name="layout_overall_ratings_sub_off">標準評分和 TMDB 評分已隱藏。詳情頁面優先使用 MDBList 提供者設定。</string>
@@ -939,10 +904,7 @@
     <string name="layout_ratings_show">顯示</string>
     <string name="layout_ratings_hide">隱藏</string>
     <string name="layout_ratings_hide_unwatched">隱藏未觀看</string>
-    <string name="layout_section_streams">串流</string>
-    <string name="layout_section_streams_desc">串流結果和播放器來源面板的顯示設定。</string>
     <string name="layout_section_continue_watching">繼續觀看</string>
-    <string name="layout_section_continue_watching_desc">繼續觀看區塊的設定。</string>
     <string name="layout_cw_enabled">顯示繼續觀看</string>
     <string name="layout_cw_enabled_sub">在首頁畫面顯示繼續觀看列。</string>
     <string name="layout_use_episode_thumbnails_cw">在繼續觀看中使用集數縮圖</string>
@@ -1104,7 +1066,6 @@
     <string name="mdblist_not_set">未設定</string>
     <string name="mdblist_invalid_api_key">無效的 MDBList API 金鑰</string>
 
-    <string name="debrid_title">已連線的服務</string>
     <string name="debrid_subtitle">連線帳戶以獲取連結和媒體庫存取</string>
     <string name="debrid_experimental_notice">這些整合為實驗性功能，可能會被保留、變更或移除。</string>
     <string name="debrid_cloud_library">雲端媒體庫</string>
@@ -1491,8 +1452,6 @@
     <string name="addon_confirm_total_catalogs">目錄總數：%1$d</string>
     <string name="addon_catalogs_types">目錄：%1$d - 類型：%2$s</string>
 
-    <string name="catalog_order_title">重新排序首頁目錄</string>
-    <string name="catalog_order_subtitle">這控制首頁上的目錄列順序 (經典 + 現代 + 網格)。</string>
     <string name="catalog_order_follow_addons">遵循擴充套件順序</string>
     <string name="catalog_order_follow_addons_desc">目錄遵循擴充套件清單順序。收藏仍可在擴充套件之間移動。</string>
     <string name="catalog_order_empty">尚無可用的首頁目錄。</string>
@@ -1851,7 +1810,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">載入中…</string>
     <string name="account_sync_description">在裝置間同步您的媒體庫、觀看進度、擴充套件和外掛。</string>
-    <string name="account_sync_restart_note">同步並非跨作用中裝置即時進行。登入後或要套用在其他位置進行的變更時，請重新啟動此裝置。</string>
     <string name="account_signin_qr_title">使用 QR 碼登入</string>
     <string name="account_signin_qr_subtitle">掃描 QR 碼並在手機上完成電子郵件登入</string>
     <string name="account_signin_email_title">登入</string>
@@ -2962,6 +2920,4 @@
     <string name="stream_test_video_bitrate">平均影片位元率：%1$s</string>
     <string name="stream_test_error_connection">連線失敗。上次播放的串流連結可能已過期或無法存取。請重新播放影片並重試。</string>
 
-    <string name="settings_home_screen_rows">主畫面列</string>
-    <string name="settings_home_screen_rows_subtitle">選擇主畫面上各列的順序</string>
 </resources>

@@ -12,6 +12,8 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
+import com.nuvio.tv.core.party.ActiveParty
+import com.nuvio.tv.core.party.PartyRepository
 import com.nuvio.tv.ui.navigation.Screen
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -20,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 @InstallIn(SingletonComponent::class)
 internal interface LauncherHostEntryPoint {
     fun buttonMapperProvider(): Lazy<ButtonKeyEventHandler>
+    fun partyRepository(): PartyRepository
 }
 
 /**
@@ -55,6 +58,9 @@ class LauncherHost(
      */
     internal val pendingHomeRequestNonce = MutableStateFlow(0)
 
+    /** Fork: the Home request last acted on, so rebuilding the screens (a profile switch) doesn't repeat it. */
+    internal var handledHomeRequestNonce = 0
+
     /** Set when Home is double-tapped; consumed once the profile switcher is shown. */
     internal val pendingProfileSwitchRequest = MutableStateFlow(false)
 
@@ -64,8 +70,17 @@ class LauncherHost(
     /** Bumped when the remote's Settings button asks for the gear panel (opened once Home is showing). */
     internal val pendingQuickSettingsNonce = MutableStateFlow(0)
 
+    /** Set when a mapped button (holding Home, unless changed) asks for the gear panel over the screen showing. */
+    internal val pendingGearPanel = MutableStateFlow(false)
+
+    /** The party to watch with, asked for by the gear panel over another app. */
+    internal val pendingParty = MutableStateFlow<ActiveParty?>(null)
+
+    /** The gear panel over another app asked for the screensaver: it starts once Nuvio is in front. */
+    private var pendingScreensaver = false
+
     /** Single vs. double tap detection for Home pressed while the launcher is in front. */
-    private val homeKeyGesture = HomeKeyGesture()
+    private val homeKeyGesture = HomeKeyGesture.shared
 
     /**
      * True while this app is the device's launcher: the system's Home app, or the accessibility
@@ -103,6 +118,11 @@ class LauncherHost(
                 .onFailure { LauncherSetup.recordRoleRequestResult(activity, launchFailed = true) }
         }
         HomeForegroundDelivery.attach(this, ::handleHomeKeyPress)
+        if (pendingScreensaver) {
+            pendingScreensaver = false
+            // Not at once: coming back to the front (and to Home) ends a screensaver.
+            activity.window?.decorView?.postDelayed({ ambient().show() }, SCREENSAVER_DELAY_MS)
+        }
         // After the first frame, so the Button Mapper is never built on the way to the launcher showing.
         activity.window?.decorView?.post {
             if (activity.isFinishing || activity.isDestroyed) return@post
@@ -128,7 +148,7 @@ class LauncherHost(
     }
 
     fun onWindowFocusChanged(hasFocus: Boolean) {
-        if (!hasFocus) builtMapper()?.cancelPendingGestures()
+        if (!hasFocus) builtMapper()?.cancelPendingGestures() else WakeFocusRescue.check(WakeFocusRescue.AFTER_WINDOW_FOCUS_MS)
     }
 
     /** As the launcher, Back never leaves the app and there is no "press back again to exit" prompt. */
@@ -149,6 +169,7 @@ class LauncherHost(
      * the Button Mapper while it is learning a button, the remote's Apps button, or the Home key.
      */
     fun onDispatchKeyEvent(event: KeyEvent): Boolean {
+        WakeFocusRescue.onKey(event)
         // Button Mapper: while the user is teaching it a button (Settings), that press belongs to it.
         val mapper = builtMapper()
         if (mapper != null && mapper.captureController.isListening()) {
@@ -217,7 +238,7 @@ class LauncherHost(
     private fun customHomeMapper(): ButtonKeyEventHandler? {
         val mapper = builtMapper() ?: return null
         val mapping = mapper.repository.activeMappingFor(KeyEvent.KEYCODE_HOME, isGlobal = false) ?: return null
-        return if (mapping.matchesFactoryHomeDefaults()) null else mapper
+        return if (mapping.hasFactoryHomeTaps()) null else mapper
     }
 
     /** What a mapped button asks the launcher to do while it is in front. */
@@ -261,6 +282,21 @@ class LauncherHost(
                 com.nuvio.tv.livetv.calendar.CalendarNav.openLiveTv()
                 true
             }
+            is ButtonAction.OpenPage -> {
+                // OneTube playing on as audio opens on that video again, as from the side menu.
+                val reopened = action.page == MappablePage.ONETUBE &&
+                    com.nuvio.tv.youtube.OneTubeBackground.reopenFromMenu()
+                if (!reopened) openMappedRoute(action.page.route)
+                true
+            }
+            ButtonAction.OpenQuickSettings -> {
+                pendingGearPanel.value = true
+                true
+            }
+            ButtonAction.OpenNowPlaying -> {
+                ButtonMapperExtraActions.openInAppNowPlaying()
+                true
+            }
             else -> false
         }
     }
@@ -283,6 +319,17 @@ class LauncherHost(
             ambient().dismiss()
             pendingQuickSettingsNonce.value += 1
         }
+        val target = intent?.getStringExtra(LauncherHomeRequest.EXTRA_GEAR_PANEL_TARGET) ?: return
+        intent.removeExtra(LauncherHomeRequest.EXTRA_GEAR_PANEL_TARGET)
+        when (GearPanelTarget.entries.firstOrNull { it.name == target }) {
+            GearPanelTarget.SETTINGS -> openMappedRoute(Screen.Settings.route)
+            GearPanelTarget.LIBRARY -> openMappedRoute(Screen.Library.route)
+            GearPanelTarget.WATCH_PARTY ->
+                pendingParty.value = EntryPointAccessors.fromApplication(activity.applicationContext, LauncherHostEntryPoint::class.java)
+                    .partyRepository().state.value.party
+            GearPanelTarget.SCREENSAVER -> { openMappedRoute(Screen.Home.route); pendingScreensaver = true }
+            null -> Unit
+        }
     }
 
     private fun refreshHomeRole() {
@@ -301,6 +348,10 @@ class LauncherHost(
             }.getOrDefault(false)
             if (handled) return
         }
+        if (intent?.getBooleanExtra(StartPageReturn.EXTRA_START_PAGE, false) == true) {
+            intent.removeExtra(StartPageReturn.EXTRA_START_PAGE)
+            StartPageReturn.startedByLauncher() // Fork: the launcher brought itself up
+        }
         val press = LauncherHomeRequest.onIntent(
             intent = intent,
             gesture = homeKeyGesture,
@@ -308,5 +359,9 @@ class LauncherHost(
             fromNewIntent = fromNewIntent
         )
         applyHomeKeyPress(press, LauncherHomeRequest.isProfileSelectionRequested(intent))
+    }
+
+    private companion object {
+        const val SCREENSAVER_DELAY_MS = 500L
     }
 }

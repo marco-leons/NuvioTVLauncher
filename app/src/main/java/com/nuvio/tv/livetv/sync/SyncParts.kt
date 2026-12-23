@@ -1,20 +1,22 @@
 package com.nuvio.tv.livetv.sync
 
 import android.content.SharedPreferences
+import com.nuvio.tv.settings.sharing.SharingPolicy
+import com.nuvio.tv.settings.sharing.SyncGroup
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** The parts of the Live TV setup that Setup Sync can leave out on one device. */
-enum class SyncPart(val label: String, val description: String, val defaultOn: Boolean) {
-    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Stored encrypted.", true),
-    VPN("VPN profiles and protection", "VPN configurations, selected profile and automatic protection scope.", true),
-    FAVORITES("Favorites and groups", "Favorite channels, hidden channels and group order.", true),
-    HOME_ROWS("Home rows", "Live TV, Sports and On Demand rows you added to Home. Shared with your phone too.", true),
-    SPORTS("Sports", "Followed teams and leagues, and your league list.", true),
-    CALENDAR("Calendar", "Followed and hidden shows.", true),
-    BEHAVIOR("Behavior and options", "Playback and seek preview settings, guide refresh, recording, sorting, search and Calendar. Compatible options are shared with your phone.", true),
-    LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true),
-    LAUNCHER("Launcher, OneTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and OneTube's and Music's settings. Sign-ins stay on each TV.", true)
+/** The parts of the setup that Setup Sync can leave out on one device: the switches on Settings › Sync. */
+enum class SyncPart {
+    LOGINS,
+    VPN,
+    FAVORITES,
+    HOME_ROWS,
+    SPORTS,
+    CALENDAR,
+    BEHAVIOR,
+    LOOK,
+    LAUNCHER
 }
 
 /**
@@ -42,18 +44,17 @@ internal class SyncParts(private val store: SharedPreferences) {
         // Home rows became their own part (they were in Look and layout). A TV that kept its look to
         // itself kept its rows to itself too: the first time, its rows are combined with the saved ones.
         if (!store.getBoolean(HOME_ROWS_SEEN, false)) {
-            val lookWasOff = !store.getBoolean(KEY + SyncPart.LOOK.name, SyncPart.LOOK.defaultOn)
+            val lookWasOff = !store.getBoolean(KEY + SyncPart.LOOK.name, true)
             store.edit().putBoolean(HOME_ROWS_SEEN, true).also {
                 if (lookWasOff) it.putBoolean(FRESH + SyncPart.HOME_ROWS.name, true)
             }.apply()
         }
     }
 
-    fun isOn(part: SyncPart): Boolean = store.getBoolean(KEY + part.name, part.defaultOn)
+    /** The part's switch on Settings › Sync, or the choice this device kept before the switches were per account. */
+    fun isOn(part: SyncPart): Boolean = SharingPolicy.current.partChoice(part) ?: store.getBoolean(KEY + part.name, true)
 
     fun isOff(part: SyncPart): Boolean = !isOn(part)
-
-    fun enabled(): Set<SyncPart> = SyncPart.values().filter { isOn(it) }.toSet()
 
     /**
      * Turns a part on or off on this device. A part just turned on takes the saved copy's values
@@ -62,10 +63,9 @@ internal class SyncParts(private val store: SharedPreferences) {
      */
     fun set(part: SyncPart, on: Boolean) {
         if (isOn(part) == on) return
-        store.edit().putBoolean(KEY + part.name, on).putBoolean(FRESH + part.name, on).apply()
+        store.edit().putBoolean(FRESH + part.name, on).apply()
+        SharingPolicy.saveNow(SharingPolicy.current.withPart(part, on))
     }
-
-    private fun allOn() = SyncPart.values().all { isOn(it) }
 
     private fun keyIsOn(key: String): Boolean =
         !DeviceSettingsBackup.isRecordingOptimization(key) &&
@@ -77,36 +77,20 @@ internal class SyncParts(private val store: SharedPreferences) {
     fun keep(view:JSONObject,from:JSONObject)=JSONObject(com.nuvio.tv.settings.sharing.SharingTransfer.live(json(view),json(from),::keyIsOn).toString())
     fun freshen(local:JSONObject,remote:JSONObject)=keep(freshenLegacy(local,remote),local)
 
-    private fun stripLegacy(data: JSONObject): JSONObject {
-        if (allOn() && data.keys().asSequence().all(::keyIsOn)) return data
-        val out = JSONObject()
-        data.keys().forEach { k -> if (keyIsOn(k)) out.put(k, data.get(k)) }
-        return out
-    }
-
-    /** [view] plus the entries of the parts that are off, taken from [from]. */
-    private fun keepLegacy(view: JSONObject, from: JSONObject): JSONObject {
-        if (allOn() && from.keys().asSequence().all(::keyIsOn) &&
-            view.keys().asSequence().none(DeviceSettingsBackup::isRecordingOptimization)) return view
-        val out = JSONObject()
-        view.keys().forEach { k -> if (!DeviceSettingsBackup.isRecordingOptimization(k)) out.put(k, view.get(k)) }
-        from.keys().forEach { k -> if (!DeviceSettingsBackup.isRecordingOptimization(k) && !keyIsOn(k)) out.put(k, from.get(k)) }
-        return out
-    }
-
     /**
      * [local] where the saved copy's value wins for parts switched on since the last sync (the
      * lists of playlists and guides are left alone: they combine source by source anyway).
      */
     private fun freshenLegacy(local: JSONObject, remote: JSONObject): JSONObject {
         val fresh = SyncPart.values().filter { isOn(it) && store.getBoolean(FRESH + it.name, false) }
-        if (fresh.isEmpty() && local.keys().asSequence().none(DeviceSettingsBackup::isRecordingOptimization)) return local
+        val freshGroups = SyncGroup.entries.filter { store.getBoolean(FRESH_GROUP + it.name, false) }
+        if (fresh.isEmpty() && freshGroups.isEmpty() && local.keys().asSequence().none(DeviceSettingsBackup::isRecordingOptimization)) return local
         val out = JSONObject()
         local.keys().forEach { k ->
             if (DeviceSettingsBackup.isRecordingOptimization(k)) return@forEach
             val base = k.replace(PROFILE_SUFFIX, "")
             val takeSaved = base != "playlists" && base != "epg_sources" &&
-                partOf(k)?.let { it in fresh } == true && remote.has(k)
+                (partOf(k)?.let { it in fresh } == true || freshGroups.isNotEmpty() && SyncGroup.ofKey(k) in freshGroups) && remote.has(k)
             out.put(k, when {
                 !takeSaved -> local.get(k)
                 // Home rows: the saved rows, plus this device's own rows the saved copy doesn't have.
@@ -121,6 +105,7 @@ internal class SyncParts(private val store: SharedPreferences) {
     fun clearFresh() {
         val edit = store.edit()
         SyncPart.values().forEach { if (store.getBoolean(FRESH + it.name, false)) edit.putBoolean(FRESH + it.name, false) }
+        SyncGroup.entries.forEach { edit.remove(FRESH_GROUP + it.name) }
         edit.apply()
     }
 
@@ -145,6 +130,8 @@ internal class SyncParts(private val store: SharedPreferences) {
     companion object {
         private const val KEY = "sync_part_"
         private const val FRESH = "sync_part_fresh_"
+        /** A topic switched on, not synced yet, from while Sync had one switch per topic. */
+        private const val FRESH_GROUP = "sync_group_fresh_"
         private const val BEHAVIOR_SEEN = "sync_part_behavior_seen"
         private const val HOME_ROWS_SEEN = "sync_part_home_rows_seen"
         private val PROFILE_SUFFIX = Regex("""_p\d+$""")

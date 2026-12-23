@@ -165,6 +165,13 @@ object MusicAccountRepository {
             .distinctBy { it.browseId }
     }
 
+    /** Just the account's playlists, without the liked songs [library] also pages through. */
+    fun playlists(): Result<List<MusicAccountPlaylist>> {
+        val first = runCatching { loadPlaylists() }
+        if (first.isSuccess || !recoverSession()) return first
+        return runCatching { loadPlaylists() }
+    }
+
     fun playlistSongs(playlistId: String): Result<List<Song>> {
         val first = loadPlaylistSongs(playlistId)
         if (first.isSuccess && !first.getOrNull().isNullOrEmpty()) {
