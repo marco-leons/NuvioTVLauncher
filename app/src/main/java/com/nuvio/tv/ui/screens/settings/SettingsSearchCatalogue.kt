@@ -13,7 +13,9 @@ internal fun settingsSearchCatalogue(
     string: (Int) -> String,
 ): List<SettingsSearchResult> = buildList {
     categories.forEach { (category, title) ->
-        add(SettingsSearchResult(category, title, ""))
+        // Its description says "movie" and "show", which its name doesn't.
+        val description = if (category == SettingsCategory.DETAIL_PAGE) string(R.string.settings_detail_page_subtitle) else ""
+        add(SettingsSearchResult(category, title, "", description))
     }
 
     fun group(
