@@ -19,10 +19,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -44,9 +46,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key as keyOf
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -284,19 +290,37 @@ internal fun HomeQuickSettingsPanel(
     }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.onFocusChanged { panelFocused = it.hasFocus }.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    val lines = remember { GearPanelFocus() }
+    CompositionLocalProvider(LocalGearPanelFocus provides lines) { Column(
+        modifier
+            .onFocusChanged { panelFocused = it.hasFocus }
+            .onPreviewKeyEvent { event ->
+                // A tile being carried takes the arrows itself.
+                if (move.carrying != null || event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                when (event.keyOf) {
+                    Key.DirectionUp -> lines.move(down = false)
+                    Key.DirectionDown -> lines.move(down = true)
+                    Key.DirectionLeft -> lines.moveAlong(right = false)
+                    Key.DirectionRight -> lines.moveAlong(right = true)
+                    else -> false
+                }
+            }
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             Column(Modifier.weight(1f)) {
-                // The weather to the right of the date (the same reading as under Home's clock).
-                // A thin divider and the weather in the clock's white keep it a separate item from the date.
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
-                    if (showWeather && HomeWeather.now.collectAsState().value != null) {
-                        Box(Modifier.width(1.dp).height(16.dp).background(NuvioTheme.colors.TextSecondary.copy(alpha = 0.35f)))
-                    }
+                Text(timeText, style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+                // The date and the weather (the same reading as under Home's clock) are one quiet line under the time.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(dateText, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
                     if (showWeather) HomeWeatherInline()
                 }
-                Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
             PanelButton(
                 Icons.Default.Edit,
@@ -332,7 +356,7 @@ internal fun HomeQuickSettingsPanel(
                         .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
                     if (apps != null) {
                         GearAppsTile(
-                            icon = shortcutsById[id]?.icon?.takeIf { id == GearShortcut.RECENT_APPS.id },
+                            title = if (id == GearShortcut.RECENT_APPS.id) stringResource(R.string.gear_panel_recent_apps) else null,
                             apps = apps,
                             firstModifier = focus,
                             onOpen = { openGearPin(context, it); onDismiss() },
@@ -348,7 +372,7 @@ internal fun HomeQuickSettingsPanel(
                             moving = move.carrying == id
                         )
                     } else {
-                        QuickSettingsTile(tile(id), Modifier.weight(1f).then(focus), moving = move.carrying == id, onLongClick = { menuFor = id })
+                        QuickSettingsTile(tile(id), Modifier.weight(1f).then(focus).gearStop(), moving = move.carrying == id, onLongClick = { menuFor = id })
                     }
                 }
                 if (!wide) column = 1 - column
@@ -356,7 +380,7 @@ internal fun HomeQuickSettingsPanel(
             if (column == 1) Spacer(Modifier.weight(1f))
         }
         if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
-    }
+    } }
 
     if (sleepTimerOpen) GearSleepTimerMenu(onDismiss = { sleepTimerOpen = false }, onHome = onDismiss)
 
@@ -526,14 +550,11 @@ private fun ScreensaverTileArt(modifier: Modifier) {
 @Composable
 private fun PanelButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    Column(
-        Modifier.width(64.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
+    // The name hangs below the button without taking room, so the button stays level with the clock.
+    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
         Card(
             onClick = onClick,
-            modifier = modifier.onFocusChanged { focused = it.hasFocus },
+            modifier = modifier.gearStop().onFocusChanged { focused = it.hasFocus },
             shape = CardDefaults.shape(CircleShape),
             colors = quickTileColors(),
             border = CardDefaults.border(focusedBorder = Border.None),
@@ -548,12 +569,12 @@ private fun PanelButton(icon: ImageVector, label: String, modifier: Modifier = M
                 )
             }
         }
-        Text(
+        if (focused) Text(
             label,
             style = MaterialTheme.typography.labelSmall,
             color = NuvioTheme.colors.TextSecondary,
             maxLines = 1,
-            modifier = Modifier.alpha(if (focused) 1f else 0f)
+            modifier = Modifier.align(Alignment.BottomCenter).offset(y = 20.dp).wrapContentWidth(unbounded = true)
         )
     }
 }

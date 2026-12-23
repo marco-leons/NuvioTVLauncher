@@ -70,7 +70,8 @@ internal enum class GearShortcut(val id: String, @param:StringRes val label: Int
  * stored until it's changed, so an untouched panel gets new standard tiles. Settings Sync carries it to other TVs.
  */
 internal object GearPanelTiles {
-    private const val PREFS = "launcher_gear_panel"
+    /** [GearNotifications] keeps its choice in the same file. */
+    const val PREFS = "launcher_gear_panel"
     private const val KEY = "tiles"
     /** Saved since the cards were added: a list from before gets them on top, once. */
     private const val KEY_HAS_CARDS = "has_cards"
@@ -109,6 +110,11 @@ internal object GearPanelTiles {
                 else -> now + id
             }
         )
+    }
+
+    /** Puts the panel's own tile [shortcut] back when it was taken off. */
+    fun show(context: Context, shortcut: GearShortcut) {
+        if (shortcut.id !in tiles(context).value.orEmpty()) toggle(context, shortcut.id)
     }
 
     /** [card] above everything but the cards that go before it and are still on top. */

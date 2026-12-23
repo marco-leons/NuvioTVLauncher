@@ -3,37 +3,37 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.relocation.BringIntoViewRequester
-import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.zIndex
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
@@ -44,32 +44,16 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.core.apps.RecentApps
-import com.nuvio.tv.launcher.LauncherMenuOrder
 import com.nuvio.tv.launcher.launcherApps
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.DeadLogos
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
-/** The side menu's pinned apps, in its order. */
-@Composable
-internal fun rememberSideMenuPins(): List<String> {
-    val context = LocalContext.current
-    val entry = rememberGearPinsEntryPoint()
-    val saved by remember(entry) { entry.liveTvPreferences().settings }.collectAsStateWithLifecycle(initialValue = LiveTvSettings())
-    val pinned by launcherApps(context).pinned.collectAsStateWithLifecycle()
-    return remember(pinned, saved.sideMenuOrder) {
-        LauncherMenuOrder.orderWithApps(saved.sideMenuOrder, pinned).filter(LauncherMenuOrder::isApp).map(LauncherMenuOrder::packageOf).filter { it in pinned }
-    }
-}
-
-/** What the panel pins: its own pins, or the side menu's until some are picked. One that can't be opened now is left out. */
+/** What the panel pins. One that can't be opened now is left out. */
 @Composable
 internal fun rememberGearPinnedApps(): List<GearPin> {
     val context = LocalContext.current
-    val own by remember { GearPanelPins.pins(context) }.collectAsStateWithLifecycle()
-    val sideMenu = rememberSideMenuPins()
-    val pins = own ?: sideMenu
+    val pins by remember { GearPanelPins.pins(context) }.collectAsStateWithLifecycle()
     val apps = rememberAppItems(remember(pins) { pins.filter(GearPinIds::isApp) })
     val others = rememberGearPages() + rememberGearStations() + rememberGearChannels(wanted = pins.any { it.startsWith(GearPinIds.CHANNEL) })
     val byId = (apps + others).associateBy { it.id }
@@ -90,8 +74,8 @@ private fun rememberAppItems(packages: List<String>): List<GearPin> {
     }.value
 }
 
-/** How many apps Recent Apps shows. */
-private const val RECENT_APPS = 8
+/** Buttons on a line of apps. Pinned apps go on to a next line; Recent Apps has one line. */
+private const val APPS_PER_LINE = 6
 
 /** The apps used last, newest first. Over another app that one is left out, as it's already there behind the panel. */
 @Composable
@@ -105,75 +89,88 @@ internal fun rememberGearRecentApps(): List<GearPin> {
     val installed by repo.apps.collectAsStateWithLifecycle(initialValue = emptyList())
     val packages = remember(recent, installed, overApp) {
         val listed = installed.filterNot { it.hiddenOnPage }.mapTo(mutableSetOf()) { it.packageName }
-        recent.filter { it in listed }.drop(if (overApp) 1 else 0).take(RECENT_APPS)
+        recent.filter { it in listed }.drop(if (overApp) 1 else 0).take(APPS_PER_LINE)
     }
     return rememberAppItems(packages)
 }
 
 /**
- * A line of apps in the gear panel; the highlighted one shows its name beside its icon. [icon] in front tells what the
- * line is, where that isn't plain. Two tiles wide.
+ * Apps in the gear panel, on the same grid whichever they are. [title] above them tells what they are, where that
+ * isn't plain. Two tiles wide.
  */
 @Composable
 internal fun GearAppsTile(
-    icon: ImageVector?,
+    title: String?,
     apps: List<GearPin>,
     firstModifier: Modifier,
     onOpen: (id: String) -> Unit,
     onLongClick: () -> Unit,
     moving: Boolean
 ) {
-    Row(
-        Modifier.wideTileFrame(moving).padding(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 4.dp).size(20.dp))
-        Row(Modifier.weight(1f).horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            apps.forEachIndexed { index, app ->
-                key(app.id) {
-                    AppButton(app, if (index == 0) firstModifier else Modifier, onClick = { onOpen(app.id) }, onLongClick = onLongClick)
+    BoxWithConstraints(Modifier.wideTileFrame(moving).padding(8.dp)) {
+        val buttonWidth = (maxWidth - 8.dp * (APPS_PER_LINE - 1)) / APPS_PER_LINE
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            if (title != null) Text(
+                title,
+                style = MaterialTheme.typography.labelMedium,
+                color = NuvioTheme.colors.TextSecondary,
+                modifier = Modifier.padding(start = 4.dp)
+            )
+            apps.chunked(APPS_PER_LINE).forEachIndexed { line, onLine ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    onLine.forEachIndexed { column, app ->
+                        key(app.id) {
+                            AppButton(
+                                app,
+                                if (line == 0 && column == 0) firstModifier else Modifier,
+                                buttonWidth,
+                                nameOnRight = column < APPS_PER_LINE / 2,
+                                onClick = { onOpen(app.id) },
+                                onLongClick = onLongClick
+                            )
+                        }
+                    }
                 }
             }
         }
     }
 }
 
+/** One app. With the highlight its name comes out over its neighbours, so nothing on the line moves. */
 @Composable
-private fun AppButton(app: GearPin, modifier: Modifier, onClick: () -> Unit, onLongClick: () -> Unit) {
+private fun AppButton(app: GearPin, modifier: Modifier, width: Dp, nameOnRight: Boolean, onClick: () -> Unit, onLongClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val intoView = remember { BringIntoViewRequester() }
-    // It grows with its name, so it can stick out of the line again after the highlight scrolled it into view.
-    LaunchedEffect(focused) {
-        if (!focused) return@LaunchedEffect
-        withFrameNanos { }
-        intoView.bringIntoView()
-    }
-    Card(
-        onClick = onClick,
-        onLongClick = onLongClick,
-        modifier = modifier.bringIntoViewRequester(intoView).onFocusChanged { focused = it.hasFocus },
-        shape = CardDefaults.shape(RoundedCornerShape(12.dp)),
-        colors = quickTileColors(),
-        border = CardDefaults.border(focusedBorder = Border.None),
-        scale = CardDefaults.scale(focusedScale = 1f)
-    ) {
-        Row(
-            Modifier.height(48.dp).padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+    Box(Modifier.zIndex(if (focused) 1f else 0f).size(width, 48.dp).gearStop()) {
+        Card(
+            onClick = onClick,
+            onLongClick = onLongClick,
+            modifier = modifier
+                .wrapContentWidth(if (nameOnRight) Alignment.Start else Alignment.End, unbounded = true)
+                .onFocusChanged { focused = it.hasFocus },
+            shape = CardDefaults.shape(RoundedCornerShape(12.dp)),
+            colors = quickTileColors(),
+            border = CardDefaults.border(focusedBorder = Border.None),
+            scale = CardDefaults.scale(focusedScale = 1f)
         ) {
-            PinIcon(app)
-            if (focused) Text(
-                app.label,
-                style = MaterialTheme.typography.titleSmall,
-                color = LocalContentColor.current,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.widthIn(max = 160.dp).padding(end = 4.dp)
-            )
+            Row(Modifier.height(48.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (focused && !nameOnRight) AppName(app.label, Modifier.padding(start = 12.dp))
+                Box(Modifier.width(width), contentAlignment = Alignment.Center) { PinIcon(app) }
+                if (focused && nameOnRight) AppName(app.label, Modifier.padding(end = 12.dp))
+            }
         }
     }
+}
+
+@Composable
+private fun AppName(name: String, modifier: Modifier) {
+    Text(
+        name,
+        style = MaterialTheme.typography.titleSmall,
+        color = LocalContentColor.current,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier.widthIn(max = 130.dp)
+    )
 }
 
 @Composable
