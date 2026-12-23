@@ -802,4 +802,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Nejprve vyberte jinou stránku v části Otevřít aplikaci na\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Pořadí nabídky vráceno\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Znovu hledám vaše pořady\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Synchronizaci s Diskem Google musí nastavit ten, kdo tuto aplikaci sestavuje."</string>
+    <string name="iptv_settings_not_available_in_this_build">"V tomto sestavení není k dispozici"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Pro použití se přihlaste do Nuvio"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Přihlaste se ke svému účtu Nuvio (Nastavení → Účet) a nastavení Live TV vás bude následovat na každou TV, kde se přihlásíte. Nic dalšího nastavovat nemusíte."</string>
+    <string name="iptv_settings_signed_in">"Přihlášeno"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Přestat synchronizovat na této TV (uložená kopie zůstane)"</string>
+    <string name="iptv_settings_sync_behavior">"Chování a možnosti"</string>
+    <string name="iptv_settings_sync_behavior_description">"Jak často se obnovují seznamy a průvodci, možnosti nahrávání a zpětného sledování, řazení, zdroje hledání a volby Kalendáře. Ne vzhled, takže se sdílí i s telefonem."</string>
+    <string name="iptv_settings_sync_calendar_description">"Sledované a skryté pořady."</string>
+    <string name="iptv_settings_sync_favorites">"Oblíbené a skupiny"</string>
+    <string name="iptv_settings_sync_favorites_description">"Oblíbené kanály, skryté kanály a pořadí skupin."</string>
+    <string name="iptv_settings_sync_home_rows">"Řádky na Domů"</string>
+    <string name="iptv_settings_sync_home_rows_description">"Řádky Živé TV, Sportu a Na vyžádání, které jste přidali na Domů. Sdílí se i s telefonem."</string>
+    <string name="iptv_settings_sync_logins">"Playlisty a přihlášení"</string>
+    <string name="iptv_settings_sync_logins_description">"Vaše IPTV odkazy, uživatelská jména a hesla. Ukládá se šifrovaně."</string>
+    <string name="iptv_settings_sync_look">"Vzhled a rozvržení"</string>
+    <string name="iptv_settings_sync_look_description">"Motivy, nabídka, styly karet a další možnosti, stejné na vašich TV. Vypněte, aby si každá TV nechala své."</string>
+    <string name="iptv_settings_sync_sports_description">"Sledované týmy a ligy a Vybrat ligy."</string>
+    <string name="iptv_settings_sync_vpn_description">"Konfigurace VPN, vybraný profil a rozsah automatické ochrany."</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"Přihlášení Nuvio, kterým se toto nastavení řídí"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"Vypnout Synchronizaci nastavení"</string>
+    <string name="iptv_settings_what_to_sync">"Co synchronizovat"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vaše playlisty (včetně přihlášení), průvodci, oblíbené, volby Sportu a Kalendáře a nastavení Live TV se ukládají a udržují stejné na každém zařízení, kde se přihlásíte. Po zapnutí si vyberete, co se zahrne."</string>
 </resources>

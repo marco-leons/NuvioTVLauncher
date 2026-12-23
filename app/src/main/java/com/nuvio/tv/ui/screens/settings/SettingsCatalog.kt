@@ -74,15 +74,14 @@ internal fun visibleSettingsCategories(
     isEssentialMode: Boolean,
     isDebugBuild: Boolean,
     isWatchPartyAvailable: Boolean = false,
-    isMobileView: Boolean = false,
     hasInAppUpdates: Boolean = true
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
         SettingsCategory.ACCOUNT -> isPrimaryProfile
         // Manage Profiles lives on Account & Profiles now.
         SettingsCategory.PROFILES -> false
-        // The TV opens it from Home's gear panel, which a phone doesn't have.
-        SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable && isMobileView
+        // Also in Home's gear panel on the TV.
+        SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
         SettingsCategory.HOME_POSTERS, SettingsCategory.DETAIL_PAGE, SettingsCategory.STREAM_LIST,
         SettingsCategory.STREAM_SELECTION, SettingsCategory.AUDIO, SettingsCategory.SUBTITLES, SettingsCategory.SKIP_UP_NEXT,
         SettingsCategory.PICTURE, SettingsCategory.PLAYBACK_ADVANCED, SettingsCategory.P2P, SettingsCategory.PERFORMANCE -> !isEssentialMode

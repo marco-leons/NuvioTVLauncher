@@ -673,4 +673,5 @@
         <item quantity="one">%d ayar</item>
         <item quantity="other">%d ayar</item>
     </plurals>
+    <string name="sharing_group_sync">Diğer cihazlarınla senkronize et</string>
 </resources>

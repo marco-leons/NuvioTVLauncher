@@ -798,4 +798,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Zgjidhni fillimisht një faqe tjetër te Hap aplikacionin te\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Rendi i menusë u kthye\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Po kërkohen sërish emisionet tuaja\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Sinkronizimi me Google Drive duhet të konfigurohet nga ai që e ndërton këtë aplikacion.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"Nuk është i disponueshëm në këtë version\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Hyr në Nuvio për ta përdorur\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Hyr në llogarinë tënde Nuvio (Cilësimet → Llogaria) dhe konfigurimi yt Live TV të ndjek në çdo televizor ku hyn. Asgjë tjetër për të konfiguruar.\"</string>
+    <string name="iptv_settings_signed_in">\"I hyrë\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"Ndalo sinkronizimin në këtë televizor (kopja e ruajtur mbetet e ruajtur)\"</string>
+    <string name="iptv_settings_sync_behavior">\"Sjellja dhe opsionet\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"Zgjedhjet e luajtjes dhe të pamjes paraprake të kërkimit, rifreskimi i udhëzuesit, regjistrimi, renditja, kërkimi dhe Kalendari. Zgjedhjet që varen nga secila pajisje mbeten në të. Opsionet e përputhshme ndahen me telefonin tënd.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"Emisionet e ndjekura dhe të fshehura.\"</string>
+    <string name="iptv_settings_sync_favorites">\"Të preferuarat dhe grupet\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"Kanalet e preferuara, kanalet e fshehura dhe renditja e grupeve.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"Rreshtat e faqes kryesore\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Rreshtat Live TV, Sports dhe On Demand që ke shtuar në faqen kryesore. Ndahen edhe me telefonin tënd.\"</string>
+    <string name="iptv_settings_sync_logins">\"Listat e kanaleve dhe hyrjet\"</string>
+    <string name="iptv_settings_sync_logins_description">\"Lidhjet e tua IPTV, emrat e përdoruesit dhe fjalëkalimet. Ruhen të enkriptuara.\"</string>
+    <string name="iptv_settings_sync_look">\"Pamja dhe paraqitja\"</string>
+    <string name="iptv_settings_sync_look_description">\"Temat, menuja, stilet e kartave dhe opsione të tjera, të njëjta në televizorët e tu. Çaktivizoje që secili televizor të ketë të vetat.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"Ekipet dhe ligat e ndjekura, dhe lista jote e ligave.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"Konfigurimet VPN, profili i zgjedhur dhe fushëveprimi i mbrojtjes automatike.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Hyrja Nuvio që ndjek ky konfigurim\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Çaktivizo sinkronizimin e konfigurimit\"</string>
+    <string name="iptv_settings_what_to_sync">\"Çfarë të sinkronizohet\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Listat e tua të kanaleve (përfshirë hyrjet e tyre), udhëzuesit, të preferuarat, zgjedhjet e Sports dhe Kalendarit dhe cilësimet e Live TV ruhen dhe mbahen njësoj në çdo pajisje ku hyn. Pasi të aktivizohet, ti zgjedh çfarë përfshihet.\"</string>
 </resources>

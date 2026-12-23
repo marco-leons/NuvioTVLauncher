@@ -673,4 +673,5 @@
         <item quantity="one">%d beállítás</item>
         <item quantity="other">%d beállítás</item>
     </plurals>
+    <string name="sharing_group_sync">Szinkronizálás a többi eszközödre</string>
 </resources>

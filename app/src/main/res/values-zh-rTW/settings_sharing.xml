@@ -672,4 +672,5 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d 項設定</item>
     </plurals>
+    <string name="sharing_group_sync">同步到你的其他裝置</string>
 </resources>

@@ -675,4 +675,5 @@
         <item quantity="few">%d nastavitve</item>
         <item quantity="other">%d nastavitev</item>
     </plurals>
+    <string name="sharing_group_sync">Sinhroniziraj z vašimi drugimi napravami</string>
 </resources>

@@ -798,4 +798,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Διαλέξτε πρώτα άλλη σελίδα στο Άνοιγμα της εφαρμογής σε\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Η σειρά του μενού επαναφέρθηκε\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Αναζήτηση των σειρών σας ξανά\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Ο συγχρονισμός Google Drive πρέπει να ρυθμιστεί από όποιον δημιουργεί αυτή την εφαρμογή.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"Δεν είναι διαθέσιμο σε αυτή την έκδοση\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Συνδεθείτε στο Nuvio για να το χρησιμοποιήσετε\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Συνδεθείτε στον λογαριασμό σας Nuvio (Ρυθμίσεις → Λογαριασμός) και η ρύθμιση Live TV σας ακολουθεί σε κάθε TV στην οποία συνδέεστε. Τίποτα άλλο για ρύθμιση.\"</string>
+    <string name="iptv_settings_signed_in">\"Έχετε συνδεθεί\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"Διακοπή συγχρονισμού σε αυτή την TV (το αποθηκευμένο αντίγραφο παραμένει αποθηκευμένο)\"</string>
+    <string name="iptv_settings_sync_behavior">\"Συμπεριφορά και επιλογές\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"Επιλογές αναπαραγωγής και προεπισκόπησης αναζήτησης, ανανέωση οδηγού, εγγραφή, ταξινόμηση, αναζήτηση και Ημερολόγιο. Οι επιλογές που εξαρτώνται από κάθε συσκευή μένουν σε αυτήν. Οι συμβατές επιλογές μοιράζονται με το τηλέφωνό σας.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"Ακολουθούμενες και κρυφές εκπομπές.\"</string>
+    <string name="iptv_settings_sync_favorites">\"Αγαπημένα και ομάδες\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"Αγαπημένα κανάλια, κρυμμένα κανάλια και σειρά ομάδων.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"Σειρές αρχικής\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Σειρές Live TV, Sports και On Demand που προσθέσατε στην Αρχική. Κοινόχρηστες και με το τηλέφωνό σας.\"</string>
+    <string name="iptv_settings_sync_logins">\"Λίστες αναπαραγωγής και συνδέσεις\"</string>
+    <string name="iptv_settings_sync_logins_description">\"Οι σύνδεσμοι IPTV, τα ονόματα χρήστη και οι κωδικοί σας. Αποθηκεύονται κρυπτογραφημένοι.\"</string>
+    <string name="iptv_settings_sync_look">\"Εμφάνιση και διάταξη\"</string>
+    <string name="iptv_settings_sync_look_description">\"Θέματα, μενού, στυλ καρτών και άλλες επιλογές, ίδιες στις TV σας. Απενεργοποιήστε για να έχει κάθε TV τις δικές της.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"Ομάδες και πρωταθλήματα που ακολουθείτε, και η λίστα πρωταθλημάτων σας.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"Διαμορφώσεις VPN, επιλεγμένο προφίλ και εύρος αυτόματης προστασίας.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Η σύνδεση Nuvio που ακολουθεί αυτή η ρύθμιση\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Απενεργοποίηση Setup Sync\"</string>
+    <string name="iptv_settings_what_to_sync">\"Τι να συγχρονιστεί\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Οι λίστες αναπαραγωγής σας (μαζί με τις συνδέσεις τους), οι οδηγοί, τα αγαπημένα, οι επιλογές Sports και Ημερολογίου και οι ρυθμίσεις Live TV αποθηκεύονται και παραμένουν ίδιες σε κάθε συσκευή που συνδέεστε. Μόλις ενεργοποιηθεί, επιλέγετε τι περιλαμβάνεται.\"</string>
 </resources>

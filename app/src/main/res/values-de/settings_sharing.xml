@@ -673,4 +673,5 @@
         <item quantity="one">%d Einstellung</item>
         <item quantity="other">%d Einstellungen</item>
     </plurals>
+    <string name="sharing_group_sync">Mit deinen anderen Geräten synchronisieren</string>
 </resources>

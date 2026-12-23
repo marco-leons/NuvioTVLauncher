@@ -2,8 +2,8 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
-import com.nuvio.tv.settings.sharing.SyncGroup
-import com.nuvio.tv.settings.sharing.SyncGroupStrings
+import com.nuvio.tv.livetv.sync.SyncPart
+import com.nuvio.tv.settings.sharing.SyncPartStrings
 import com.nuvio.vpn.android.R as VpnR
 
 /** Entries point to existing settings rows and reuse their labels and descriptions. */
@@ -45,20 +45,26 @@ internal fun settingsSearchCatalogue(
         row(R.string.profile_manage_button, R.string.sharing_manage_profiles_summary)
         row(R.string.sharing_copy_profiles_title, R.string.sharing_copy_row_summary)
     }
-    group(SettingsCategory.SHARING, SharingSections.SYNC) {
-        row(R.string.sync_this_tv, R.string.iptv_settings_save_this_tv_s_setup_and_keep_every)
+    // Sync: each section opens when a result in it is picked.
+    group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
+        row(R.string.iptv_settings_turn_on, R.string.iptv_settings_save_this_tv_s_setup_and_keep_every)
+        SyncPart.values().forEach { row(SyncPartStrings.title(it), SyncPartStrings.description(it)) }
         row(R.string.iptv_settings_sync_now, R.string.iptv_settings_changes_also_sync_by_themselves_a_few_seconds)
-        SyncGroup.entries.forEach { row(SyncGroupStrings.title(it), SyncGroupStrings.description(it)) }
-        row(R.string.sync_single_settings, R.string.sync_single_settings_summary)
+        row(R.string.iptv_settings_restore_earlier_copy, R.string.iptv_settings_go_back_to_the_copy_saved_before_the)
+        row(R.string.iptv_settings_import_from_google_drive_2, R.string.iptv_settings_bring_your_google_drive_backup_over_to_this)
+        row(R.string.iptv_settings_turn_off_setup_sync, R.string.iptv_settings_stop_syncing_on_this_tv_the_saved_copy)
+        row(R.string.iptv_settings_delete_saved_setup, R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing)
     }
-    // Backups opens when a result in it is picked.
     group(SettingsCategory.SHARING, SharingSections.BACKUPS, string(R.string.sharing_section_backups)) {
         row(R.string.iptv_backup_save_on_tv, R.string.iptv_backup_save_on_tv_description)
         row(R.string.iptv_backup_restore_on_tv, R.string.iptv_backup_restore_on_tv_description)
         row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
-        row(R.string.iptv_settings_restore_earlier_copy, R.string.iptv_settings_go_back_to_the_copy_saved_before_the)
-        row(R.string.iptv_settings_delete_saved_setup, R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing)
-        row(R.string.iptv_settings_import_from_google_drive_2, R.string.iptv_settings_bring_your_google_drive_backup_over_to_this)
+    }
+    group(SettingsCategory.SHARING, SharingSections.CHOICES, string(R.string.sharing_section_choices)) {
+        row(R.string.sharing_section_choices, R.string.sharing_section_choices_summary)
+    }
+    group(SettingsCategory.WATCH_PARTY) {
+        row(R.string.party_join_title, R.string.party_join_description)
     }
     group(SettingsCategory.LIVE_TV) {
         row(R.string.iptv_settings_add_from_your_phone, R.string.iptv_settings_scan_a_qr_code_then_paste_your_playlist)

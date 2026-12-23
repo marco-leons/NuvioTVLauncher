@@ -800,4 +800,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Najprej izberite drugo stran v Odpri aplikacijo na\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Vrstni red menija vrnjen\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Znova iščem vaše oddaje\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Sinhronizacijo z Google Drivom mora nastaviti tisti, ki gradi to aplikacijo.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"Ni na voljo v tej različici\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Prijavite se v Nuvio, da ga uporabite\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prijavite se v svoj račun Nuvio (Nastavitve → Račun) in vaša nastavitev Live TV vam sledi na vsak televizor, v katerega se prijavite. Ničesar drugega ni treba nastavljati.\"</string>
+    <string name="iptv_settings_signed_in">\"Prijavljeni\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"Ustavite sinhronizacijo na tem televizorju (shranjena kopija ostane shranjena)\"</string>
+    <string name="iptv_settings_sync_behavior">\"Vedenje in možnosti\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"Izbire predvajanja in predogleda iskanja, osveževanje sporeda, snemanje, razvrščanje, iskanje in Koledar. Izbire, odvisne od naprave, ostanejo na njej. Združljive možnosti se delijo z vašim telefonom.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"Oddaje, ki jim sledite, in skrite oddaje.\"</string>
+    <string name="iptv_settings_sync_favorites">\"Priljubljene in skupine\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"Priljubljeni kanali, skriti kanali in vrstni red skupin.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"Vrstice začetnega zaslona\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Vrstice Live TV, Šport in On Demand, ki ste jih dodali na začetni zaslon. Deli se tudi z vašim telefonom.\"</string>
+    <string name="iptv_settings_sync_logins">\"Seznami predvajanja in prijave\"</string>
+    <string name="iptv_settings_sync_logins_description">\"Vaše povezave IPTV, uporabniška imena in gesla. Shranjene šifrirano.\"</string>
+    <string name="iptv_settings_sync_look">\"Videz in postavitev\"</string>
+    <string name="iptv_settings_sync_look_description">\"Teme, meni, slogi kartic in druge možnosti, enake na vseh vaših TV-jih. Izklopljeno pomeni, da ima vsak TV svoje.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"Ekipe in lige, ki jim sledite, in vaš seznam lig.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"Konfiguracije VPN, izbrani profil in obseg samodejne zaščite.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Prijava Nuvio, ki ji sledi ta nastavitev\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Izklopite sinhronizacijo nastavitve\"</string>
+    <string name="iptv_settings_what_to_sync">\"Kaj sinhronizirati\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Vaši seznami predvajanja (vključno z njihovimi prijavami), sporedi, priljubljene, izbire za Šport in Koledar ter nastavitve Live TV so shranjeni in enaki na vsaki napravi, v katero se prijavite. Ko je vklopljeno, izberete, kaj je vključeno.\"</string>
 </resources>

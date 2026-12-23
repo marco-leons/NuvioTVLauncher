@@ -673,4 +673,5 @@
         <item quantity="one">%d cilësim</item>
         <item quantity="other">%d cilësime</item>
     </plurals>
+    <string name="sharing_group_sync">Sinkronizo te pajisjet e tua të tjera</string>
 </resources>

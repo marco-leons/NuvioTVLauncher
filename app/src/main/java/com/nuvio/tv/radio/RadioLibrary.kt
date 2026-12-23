@@ -58,6 +58,13 @@ object RadioLibrary {
             ?.split(',')?.filter { it.isNotBlank() }.orEmpty()
     }
 
+    /** Reads the Standard Country again after Setup Sync changed it. */
+    fun reload() {
+        val store = prefs ?: return
+        _standardCountry.value = store.getString(KEY_STANDARD_COUNTRY, null)
+        openStandardCountry()
+    }
+
     /** Back to the standard country (or the one picked last): another one picked in the tab is only for that visit. */
     fun openStandardCountry() {
         val code = _standardCountry.value ?: prefs?.getString(KEY_COUNTRY, null) ?: Locale.getDefault().country

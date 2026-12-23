@@ -674,4 +674,6 @@
     <string name="music_menu_unpin">Remove from Your Music</string>
     <string name="music_menu_on_air_like">Add the Song on Air to Liked Songs</string>
     <string name="music_menu_on_air_to_playlist">Add the Song on Air to a Playlist</string>
+    <string name="launcher_settings_sync_part">Launcher, nuTube and Music</string>
+    <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, Home Size, Now Playing, and nuTube\'s, Music\'s and radio\'s settings. Sign-ins stay on each TV.</string>
 </resources>

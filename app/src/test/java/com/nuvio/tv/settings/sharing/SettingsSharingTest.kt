@@ -1,4 +1,5 @@
 package com.nuvio.tv.settings.sharing
+import com.nuvio.tv.livetv.sync.SyncPart
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.*
 import kotlin.test.*
@@ -134,28 +135,32 @@ class SettingsSharingTest {
   assertTrue(r.withScope(portable,2,SharingScope.THIS_PROFILE).privateSyncOverrides(portable,setOf(1,2,3)).isEmpty())
  }
 
- private val grouped get()=SharingCatalog.fields.first {it.syncGroup==SyncGroup.PLAYBACK && it.defaultSync && it.canCopy}
- @Test fun everyTopicButTheLauncherHasSettingsAndEachSettingHasOne() {
-  for(g in SyncGroup.entries-SyncGroup.LAUNCHER) assertTrue(g.fields.isNotEmpty(),g.name)
-  assertEquals(SharingCatalog.fields.size,SyncGroup.entries.sumOf {it.fields.size})
+ private val inPart get()=SharingCatalog.fields.first {it.syncPart==SyncPart.BEHAVIOR && it.defaultSync && it.canCopy && !it.defaultAllProfiles}
+ /** Rules as saved while Sync had one switch per topic. */
+ private fun topics(vararg on:Pair<SyncGroup,Boolean>)=SharingRules(groups=on.associate {it.first.name to it.second})
+ @Test fun partSwitchCoversItsSettingsButNotDeviceDependentOnes() {
+  for(on in listOf(true,false)) {
+   val r=SharingRules().withPart(SyncPart.BEHAVIOR,on)
+   for(f in SharingCatalog.fields.filter {it.syncPart==SyncPart.BEHAVIOR}) assertEquals(on && f.defaultSync,r.canSync(f,2),f.id)
+  }
  }
- @Test fun topicSwitchCoversItsSettingsButNotDeviceDependentOnes() {
-  val off=SharingRules().withGroup(SyncGroup.PLAYBACK,false);assertFalse(off.canSync(grouped,1));assertFalse(off.canSync(grouped,2))
-  val on=SharingRules().withGroup(SyncGroup.PLAYBACK,true)
-  for(f in SyncGroup.PLAYBACK.fields) assertEquals(f.defaultSync,on.canSync(f,1),f.id)
+ @Test fun aSingleChoiceStaysWhenItsPartIsSwitched() {
+  val r=SharingRules().withSync(inPart,2,true).withPart(SyncPart.BEHAVIOR,false)
+  assertTrue(r.canSync(inPart,2));assertFalse(r.canSync(inPart,1))
  }
- @Test fun aSingleChoiceWinsUntilItsTopicIsSwitched() {
-  val r=SharingRules().withGroup(SyncGroup.PLAYBACK,false).withSync(grouped,2,true)
-  assertTrue(r.canSync(grouped,2));assertEquals(1,r.exceptions(SyncGroup.PLAYBACK,2,false))
-  val again=r.withGroup(SyncGroup.PLAYBACK,false);assertFalse(again.canSync(grouped,2));assertEquals(0,again.exceptions(SyncGroup.PLAYBACK,2,false))
+ @Test fun aTopicChosenEarlierCountsUntilThePartIsSwitched() {
+  val r=topics(inPart.syncGroup to false)
+  assertFalse(r.canSync(inPart,1));assertTrue(r.withPart(SyncPart.BEHAVIOR,true).canSync(inPart,1))
+  val look=SharingCatalog.fields.first {it.syncPart==null && it.syncGroup==SyncGroup.LOOK && it.defaultSync}
+  assertFalse(topics(SyncGroup.LOOK to false).withPart(SyncPart.LOOK,true).canSync(look,1))
  }
- @Test fun aTopicLeavesOtherTopicsAlone() {
-  val other=SharingCatalog.fields.first {it.syncGroup==SyncGroup.LOOK && it.defaultSync}
-  val r=SharingRules().withSync(other,1,false).withGroup(SyncGroup.PLAYBACK,false)
-  assertEquals(false,r.syncChoice(other,1))
+ @Test fun partsWithoutTheirOwnSwitchFollowTheTopicChosenEarlier() {
+  val r=topics(SyncGroup.LOGINS to false,SyncGroup.SPORTS to true)
+  assertEquals(false,r.partChoice(SyncPart.LOGINS));assertEquals(true,r.partChoice(SyncPart.CALENDAR));assertEquals(null,r.partChoice(SyncPart.VPN))
+  assertEquals(true,r.withPart(SyncPart.LOGINS,true).partChoice(SyncPart.LOGINS))
  }
- @Test fun topicChoicesSurviveSaving() {
-  val r=SharingRules().withGroup(SyncGroup.VPN,false).withGroup(SyncGroup.LOOK,true)
+ @Test fun partAndTopicChoicesSurviveSaving() {
+  val r=topics(SyncGroup.LOOK to true).withPart(SyncPart.VPN,false)
   assertEquals(r.groups,SharingRules.decode(r.encode()).groups)
  }
 }

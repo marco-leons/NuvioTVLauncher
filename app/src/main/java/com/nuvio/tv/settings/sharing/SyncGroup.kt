@@ -4,17 +4,11 @@ import com.nuvio.tv.livetv.sync.SyncPart
 import com.nuvio.tv.livetv.sync.SyncParts
 
 /**
- * The topics on Settings › Sync. Every setting belongs to exactly one, whichever way it travels (Nuvio's account
- * sync or Setup Sync), so one switch covers the whole topic.
+ * The topics Settings › Sync had one switch for. The page has a switch per [SyncPart] again; these stay to read what
+ * was chosen then ([SharingRules.groups]).
  */
 internal enum class SyncGroup {
     LOOK, HOME, PLAYBACK, LIVE_TV, SPORTS, SERVICES, LAUNCHER, LOGINS, VPN, APP;
-
-    /** The topic's settings, in the catalogue's order. */
-    val fields: List<SharingField> by lazy { SharingCatalog.fields.filter { it.syncGroup == this } }
-
-    /** Some of it travels with the Nuvio account itself, so it syncs with Setup Sync off too. */
-    val followsAccount: Boolean by lazy { fields.any { it.coreFeature != null } }
 
     companion object {
         fun of(field: SharingField): SyncGroup {

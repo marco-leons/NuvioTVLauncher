@@ -675,4 +675,5 @@
         <item quantity="many">%d nustatymai</item>
         <item quantity="other">%d nustatymų</item>
     </plurals>
+    <string name="sharing_group_sync">Sinchronizuoti su kitais jūsų įrenginiais</string>
 </resources>

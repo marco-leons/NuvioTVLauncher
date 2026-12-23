@@ -800,4 +800,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Hãy chọn trang khác trong mục Mở ứng dụng trên trước\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Đã khôi phục thứ tự menu\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Đang tra cứu lại các chương trình của bạn\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"Đồng bộ Google Drive cần được người dựng ứng dụng này thiết lập."</string>
+    <string name="iptv_settings_not_available_in_this_build">"Không có trong bản dựng này"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Đăng nhập Nuvio để dùng"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Đăng nhập tài khoản Nuvio (Cài đặt → Tài khoản) và thiết lập Live TV sẽ theo bạn tới mọi TV bạn đăng nhập. Không cần thiết lập gì khác."</string>
+    <string name="iptv_settings_signed_in">"Đã đăng nhập"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Ngừng đồng bộ trên TV này (bản đã lưu vẫn được giữ)"</string>
+    <string name="iptv_settings_sync_behavior">"Hành vi và tùy chọn"</string>
+    <string name="iptv_settings_sync_behavior_description">"Tần suất làm mới danh sách và lịch, tùy chọn ghi hình và xem lại, sắp xếp, nguồn tìm kiếm và lựa chọn Lịch biểu. Không bao gồm giao diện, nên cũng dùng chung với điện thoại."</string>
+    <string name="iptv_settings_sync_calendar_description">"Chương trình đang theo dõi và bị ẩn."</string>
+    <string name="iptv_settings_sync_favorites">"Yêu thích và nhóm"</string>
+    <string name="iptv_settings_sync_favorites_description">"Kênh yêu thích, kênh bị ẩn và thứ tự nhóm."</string>
+    <string name="iptv_settings_sync_home_rows">"Hàng trên Trang chủ"</string>
+    <string name="iptv_settings_sync_home_rows_description">"Các hàng TV trực tiếp, Thể thao và Theo yêu cầu bạn đã thêm vào Trang chủ. Cũng được chia sẻ với điện thoại."</string>
+    <string name="iptv_settings_sync_logins">"Danh sách phát và thông tin đăng nhập"</string>
+    <string name="iptv_settings_sync_logins_description">"Liên kết IPTV, tên người dùng và mật khẩu của bạn. Lưu được mã hóa."</string>
+    <string name="iptv_settings_sync_look">"Giao diện và bố cục"</string>
+    <string name="iptv_settings_sync_look_description">"Chủ đề, menu, kiểu thẻ và các tùy chọn khác, giữ giống nhau trên các TV. Tắt để mỗi TV giữ giao diện riêng."</string>
+    <string name="iptv_settings_sync_sports_description">"Đội và giải đấu đang theo dõi, và Chọn giải đấu."</string>
+    <string name="iptv_settings_sync_vpn_description">"Cấu hình VPN, hồ sơ đã chọn và phạm vi tự động bảo vệ."</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"Đăng nhập Nuvio mà thiết lập này theo"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"Tắt đồng bộ thiết lập"</string>
+    <string name="iptv_settings_what_to_sync">"Đồng bộ những gì"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Danh sách phát (kể cả thông tin đăng nhập), lịch, yêu thích, lựa chọn Thể thao và Lịch biểu, cùng cài đặt Live TV được lưu và giữ giống nhau trên mọi thiết bị bạn đăng nhập. Khi đã bật, bạn chọn những gì được bao gồm."</string>
 </resources>

@@ -85,4 +85,5 @@
     <string name="iptv_guide_gear_smaller_top">Parte superior más pequeña</string>
     <string name="iptv_guide_gear_clock_24h">Reloj de 24 horas</string>
     <string name="iptv_guide_gear_cd_multiview">Multivista</string>
+    <string name="iptv_settings_signed_in">Sesión iniciada</string>
 </resources>

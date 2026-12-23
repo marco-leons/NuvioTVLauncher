@@ -801,4 +801,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"Choisissez d\'abord une autre page dans Ouvrir l\'appli sur\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"Ordre du menu remis\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"Recherche de vos émissions à nouveau\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">"La synchronisation Google Drive doit être configurée par la personne qui compile cette app."</string>
+    <string name="iptv_settings_not_available_in_this_build">"Non disponible dans cette version"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">"Connectez-vous à Nuvio pour l’utiliser"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">"Connectez-vous à votre compte Nuvio (Paramètres → Compte) et votre configuration TV en direct vous suit sur chaque téléviseur où vous êtes connecté. Rien d’autre à configurer."</string>
+    <string name="iptv_settings_signed_in">"Connecté"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Arrêter la synchronisation sur ce téléviseur (la copie enregistrée est conservée)"</string>
+    <string name="iptv_settings_sync_behavior">"Comportement et options"</string>
+    <string name="iptv_settings_sync_behavior_description">"Fréquence d’actualisation des listes et guides, options d’enregistrement et de replay, tri, sources de recherche et choix du Calendrier. Pas l’apparence, donc c’est aussi partagé avec votre téléphone."</string>
+    <string name="iptv_settings_sync_calendar_description">"Séries suivies et masquées."</string>
+    <string name="iptv_settings_sync_favorites">"Favoris et groupes"</string>
+    <string name="iptv_settings_sync_favorites_description">"Chaînes favorites, chaînes masquées et ordre des groupes."</string>
+    <string name="iptv_settings_sync_home_rows">"Rangées de l’accueil"</string>
+    <string name="iptv_settings_sync_home_rows_description">"Rangées TV en direct, Sports et À la demande ajoutées à l’accueil. Partagées aussi avec votre téléphone."</string>
+    <string name="iptv_settings_sync_logins">"Playlists et identifiants"</string>
+    <string name="iptv_settings_sync_logins_description">"Vos liens IPTV, noms d’utilisateur et mots de passe. Stockés de manière chiffrée."</string>
+    <string name="iptv_settings_sync_look">"Apparence et disposition"</string>
+    <string name="iptv_settings_sync_look_description">"Thèmes, menu, styles de cartes et autres options, identiques sur vos téléviseurs. Désactivez pour que chaque téléviseur garde les siens."</string>
+    <string name="iptv_settings_sync_sports_description">"Équipes et ligues suivies, et Choisir les ligues."</string>
+    <string name="iptv_settings_sync_vpn_description">"Configurations VPN, profil sélectionné et portée de la protection automatique."</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">"La connexion Nuvio que suit cette configuration"</string>
+    <string name="iptv_settings_turn_off_setup_sync">"Désactiver la synchronisation"</string>
+    <string name="iptv_settings_what_to_sync">"Éléments à synchroniser"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vos playlists (identifiants compris), guides, favoris, choix Sports et Calendrier et paramètres TV en direct sont enregistrés et identiques sur chaque appareil où vous êtes connecté. Une fois activé, vous choisissez ce qui est inclus."</string>
 </resources>

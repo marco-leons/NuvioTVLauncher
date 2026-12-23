@@ -673,4 +673,5 @@
         <item quantity="one">%d ρύθμιση</item>
         <item quantity="other">%d ρυθμίσεις</item>
     </plurals>
+    <string name="sharing_group_sync">Συγχρονισμός στις άλλες συσκευές σας</string>
 </resources>

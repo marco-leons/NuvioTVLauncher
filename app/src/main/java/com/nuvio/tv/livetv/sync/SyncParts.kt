@@ -6,7 +6,7 @@ import com.nuvio.tv.settings.sharing.SyncGroup
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** The parts of the Live TV setup. The switches people see are the topics in [SyncGroup]; a part follows its topic. */
+/** The parts of the setup that Setup Sync can leave out on one device: the switches on Settings › Sync. */
 enum class SyncPart {
     LOGINS,
     VPN,
@@ -51,26 +51,20 @@ internal class SyncParts(private val store: SharedPreferences) {
         }
     }
 
-    /** The topic's switch on Settings › Sync, or the part's own choice from before the topics. */
-    fun isOn(part: SyncPart): Boolean =
-        SharingPolicy.current.groups[SyncGroup.of(part).name] ?: store.getBoolean(KEY + part.name, true)
-
-    /** Whether a topic shows as on. One that was never switched is on when any of it syncs. */
-    fun isOn(group: SyncGroup): Boolean = SharingPolicy.current.groups[group.name] ?: run {
-        val own = SyncPart.values().filter { SyncGroup.of(it) == group }
-        own.isEmpty() || group.followsAccount || own.any { isOn(it) }
-    }
+    /** The part's switch on Settings › Sync, or the choice this device kept before the switches were per account. */
+    fun isOn(part: SyncPart): Boolean = SharingPolicy.current.partChoice(part) ?: store.getBoolean(KEY + part.name, true)
 
     fun isOff(part: SyncPart): Boolean = !isOn(part)
 
     /**
-     * Turns a topic on or off on this device. A topic just turned on takes the saved copy's values
+     * Turns a part on or off on this device. A part just turned on takes the saved copy's values
      * for what the copy has (see [freshen]), so this device doesn't overwrite what other devices
      * changed meanwhile.
      */
-    fun set(group: SyncGroup, on: Boolean) {
-        store.edit().putBoolean(FRESH_GROUP + group.name, on && !isOn(group)).apply()
-        SharingPolicy.saveNow(SharingPolicy.current.withGroup(group, on))
+    fun set(part: SyncPart, on: Boolean) {
+        if (isOn(part) == on) return
+        store.edit().putBoolean(FRESH + part.name, on).apply()
+        SharingPolicy.saveNow(SharingPolicy.current.withPart(part, on))
     }
 
     private fun keyIsOn(key: String): Boolean =
@@ -136,6 +130,7 @@ internal class SyncParts(private val store: SharedPreferences) {
     companion object {
         private const val KEY = "sync_part_"
         private const val FRESH = "sync_part_fresh_"
+        /** A topic switched on, not synced yet, from while Sync had one switch per topic. */
         private const val FRESH_GROUP = "sync_group_fresh_"
         private const val BEHAVIOR_SEEN = "sync_part_behavior_seen"
         private const val HOME_ROWS_SEEN = "sync_part_home_rows_seen"

@@ -672,4 +672,5 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d cài đặt</item>
     </plurals>
+    <string name="sharing_group_sync">Đồng bộ sang các thiết bị khác của bạn</string>
 </resources>

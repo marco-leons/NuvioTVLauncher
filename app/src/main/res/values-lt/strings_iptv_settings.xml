@@ -800,4 +800,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">„Pirmiausia pasirinkite kitą puslapį skiltyje „Atidaryti programą ties““</string>
     <string name="iptv_side_menu_notice_order_reset">„Meniu tvarka grąžinta“</string>
     <string name="iptv_side_menu_notice_shows_again">„Vėl ieškoma jūsų laidų“</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive sinchronizavimą turi nustatyti programos kūrėjas.\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"Nepasiekiama šioje versijoje\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"Prisijunkite prie Nuvio, kad naudotumėte\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"Prisijunkite prie savo Nuvio paskyros (Nustatymai → Paskyra) ir jūsų Live TV nustatymai keliaus į kiekvieną TV, kuriame prisijungsite. Daugiau nieko nustatyti nereikia.\"</string>
+    <string name="iptv_settings_signed_in">\"Prisijungta\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"Sustabdyti sinchronizavimą šiame TV (išsaugota kopija lieka)\"</string>
+    <string name="iptv_settings_sync_behavior">\"Elgsena ir parinktys\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"Atkūrimo ir slinkties peržiūros pasirinkimai, gido atnaujinimas, įrašymas, rūšiavimas, paieška ir Kalendorius. Nuo įrenginio priklausantys pasirinkimai lieka jame. Suderinamos parinktys bendrinamos su Jūsų telefonu.\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"Sekami ir paslėpti serialai.\"</string>
+    <string name="iptv_settings_sync_favorites">\"Mėgstami ir grupės\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"Mėgstami kanalai, paslėpti kanalai ir grupių tvarka.\"</string>
+    <string name="iptv_settings_sync_home_rows">\"Pradžios eilutės\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Live TV, Sporto ir On Demand eilutės, kurias pridėjote į Pradžią. Bendrinama ir su Jūsų telefonu.\"</string>
+    <string name="iptv_settings_sync_logins">\"Grojaraščiai ir prisijungimai\"</string>
+    <string name="iptv_settings_sync_logins_description">\"Jūsų IPTV nuorodos, vartotojų vardai ir slaptažodžiai. Saugomi užšifruoti.\"</string>
+    <string name="iptv_settings_sync_look">\"Išvaizda ir išdėstymas\"</string>
+    <string name="iptv_settings_sync_look_description">\"Temos, meniu, kortelių stiliai ir kitos parinktys, vienodos visuose Jūsų TV. Išjunkite, kad kiekvienas TV turėtų savas.\"</string>
+    <string name="iptv_settings_sync_sports_description">\"Sekamos komandos ir lygos bei Jūsų lygų sąrašas.\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"VPN konfigūracijos, pasirinktas profilis ir automatinės apsaugos aprėptis.\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"Nuvio prisijungimas, kurį seka šie nustatymai\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Išjungti nustatymų sinchronizavimą\"</string>
+    <string name="iptv_settings_what_to_sync">\"Ką sinchronizuoti\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"Jūsų grojaraščiai (įskaitant prisijungimus), gidai, mėgstami, Sports ir Calendar pasirinkimai bei Live TV nustatymai saugomi ir išlaikomi tie patys kiekviename įrenginyje, kuriame prisijungiate. Įjungę pasirinksite, kas įtraukta.\"</string>
 </resources>

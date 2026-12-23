@@ -798,4 +798,27 @@
     <string name="iptv_side_menu_notice_pick_other_start">\"पहले ऐप किस पर खुले में दूसरा पेज चुनें\"</string>
     <string name="iptv_side_menu_notice_order_reset">\"मेनू क्रम वापस लाया गया\"</string>
     <string name="iptv_side_menu_notice_shows_again">\"आपके शो फिर से देख रहे हैं\"</string>
+    <string name="iptv_settings_google_drive_sync_needs_to_be_set_up">\"Google Drive सिंक को इस ऐप को बनाने वाले को सेट अप करना होता है।\"</string>
+    <string name="iptv_settings_not_available_in_this_build">\"इस बिल्ड में उपलब्ध नहीं\"</string>
+    <string name="iptv_settings_sign_in_to_nuvio_to_use_it">\"इसका उपयोग करने के लिए Nuvio में साइन इन करें\"</string>
+    <string name="iptv_settings_sign_in_to_your_nuvio_account_settings_account">\"अपने Nuvio अकाउंट में साइन इन करें (सेटिंग्स → अकाउंट) और आपका Live TV सेटअप आपके साथ हर उस टीवी पर जाता है जिस पर आप साइन इन करते हैं। और कुछ सेट अप करने की ज़रूरत नहीं।\"</string>
+    <string name="iptv_settings_signed_in">\"साइन इन किया गया\"</string>
+    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">\"इस टीवी पर सिंक बंद करें (सहेजी गई कॉपी सहेजी रहती है)\"</string>
+    <string name="iptv_settings_sync_behavior">\"व्यवहार और विकल्प\"</string>
+    <string name="iptv_settings_sync_behavior_description">\"प्लेबैक और सीक प्रिव्यू विकल्प, गाइड रीफ़्रेश, रिकॉर्डिंग, क्रमबद्ध करना, खोज और Calendar। हर डिवाइस पर निर्भर विकल्प उसी पर रहते हैं। संगत विकल्प आपके फ़ोन के साथ साझा किए जाते हैं।\"</string>
+    <string name="iptv_settings_sync_calendar_description">\"फ़ॉलो किए गए और छिपे शो।\"</string>
+    <string name="iptv_settings_sync_favorites">\"पसंदीदा और ग्रुप\"</string>
+    <string name="iptv_settings_sync_favorites_description">\"पसंदीदा चैनल, छिपे हुए चैनल और ग्रुप क्रम।\"</string>
+    <string name="iptv_settings_sync_home_rows">\"होम रो\"</string>
+    <string name="iptv_settings_sync_home_rows_description">\"Live TV, स्पोर्ट्स और On Demand रो जो आपने होम में जोड़ीं। आपके फ़ोन के साथ भी साझा की गईं।\"</string>
+    <string name="iptv_settings_sync_logins">\"प्लेलिस्ट और लॉगिन\"</string>
+    <string name="iptv_settings_sync_logins_description">\"आपके IPTV लिंक, यूज़रनेम और पासवर्ड। एन्क्रिप्ट करके संग्रहीत।\"</string>
+    <string name="iptv_settings_sync_look">\"रूप और लेआउट\"</string>
+    <string name="iptv_settings_sync_look_description">\"थीम, मेनू, कार्ड स्टाइल और अन्य विकल्प, आपके टीवी पर एक जैसे रखे जाते हैं। हर टीवी को अपना रखने के लिए बंद करें।\"</string>
+    <string name="iptv_settings_sync_sports_description">\"फ़ॉलो की गई टीमें और लीग, और आपकी लीग सूची।\"</string>
+    <string name="iptv_settings_sync_vpn_description">\"VPN कॉन्फ़िगरेशन, चुनी गई प्रोफ़ाइल और स्वचालित सुरक्षा दायरा।\"</string>
+    <string name="iptv_settings_the_nuvio_sign_in_this_setup_follows">\"वह Nuvio साइन इन जिसका यह सेटअप पालन करता है\"</string>
+    <string name="iptv_settings_turn_off_setup_sync">\"Setup Sync बंद करें\"</string>
+    <string name="iptv_settings_what_to_sync">\"क्या सिंक करें\"</string>
+    <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">\"आपकी प्लेलिस्ट (उनके लॉगिन सहित), गाइड, पसंदीदा, स्पोर्ट्स और कैलेंडर विकल्प और Live TV सेटिंग्स सहेजी जाती हैं और हर डिवाइस पर एक जैसी रखी जाती हैं जहाँ आप साइन इन करते हैं। चालू होने पर, आप चुनते हैं कि क्या शामिल है।\"</string>
 </resources>
