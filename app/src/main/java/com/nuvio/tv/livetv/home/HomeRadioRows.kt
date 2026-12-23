@@ -22,6 +22,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.radio.RadioBrowserApi
+import com.nuvio.tv.radio.RadioCollections
 import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioGlow
 import com.nuvio.tv.radio.RadioLogos
@@ -34,8 +35,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
 /**
- * Home's radio rows, added from Add a row: your favourite stations, the ones played last, or the
- * most played near you. They are drawn by Home as poster rows (like Downloaded and Recordings);
+ * Home's radio rows, added from Add a row: your favourite stations, one of your collections, the ones
+ * played last, or the most played near you. They are drawn by Home as poster rows (like Downloaded and Recordings);
  * OK plays the station with the rest of the row as its queue, hold OK adds it to (or takes it off)
  * your favourites, and See all opens Music's Radio tab.
  */
@@ -44,6 +45,8 @@ internal object HomeRadioRows {
     const val SOURCE_FAVORITES = "favorites"
     const val SOURCE_RECENT = "recent"
     const val SOURCE_POPULAR = "popular"
+    /** A row of one of your collections: "collection:<id>" (RadioCollections). */
+    const val SOURCE_COLLECTION = "collection:"
     private const val CARD = "nuvioradio:"
 
     /** Each radio row's stations, by row id, as last shown. */
@@ -90,13 +93,17 @@ internal object HomeRadioRows {
         return true
     }
 
-    fun title(context: Context, source: String): String = context.getString(
-        when (source) {
+    fun title(context: Context, source: String): String {
+        if (source.startsWith(SOURCE_COLLECTION)) {
+            RadioCollections.init(context)
+            RadioCollections.find(source.removePrefix(SOURCE_COLLECTION))?.let { return it.name }
+        }
+        return context.getString(when (source) {
             SOURCE_RECENT -> R.string.home_rows_radio_recent_title
             SOURCE_POPULAR -> R.string.home_rows_radio_popular_title
             else -> R.string.home_rows_radio_favorites_title
-        }
-    )
+        })
+    }
 
     /** The cards of the radio rows in [rows] (by row id); a row with no stations is left out. */
     @Composable
@@ -106,21 +113,25 @@ internal object HomeRadioRows {
             RadioLibrary.init(context)
             RadioLogos.init(context)
             RadioGlow.init(context)
+            RadioCollections.init(context)
         }
         val logos by RadioLogos.found.collectAsStateWithLifecycle()
         val glows by RadioGlow.glows.collectAsStateWithLifecycle()
         val favorites by RadioLibrary.favorites.collectAsStateWithLifecycle()
         val recents by RadioLibrary.recents.collectAsStateWithLifecycle()
+        val collections by RadioCollections.all.collectAsStateWithLifecycle()
         val country by RadioLibrary.homeCountry.collectAsStateWithLifecycle()
         val wantsPopular = rows.any { it.source == SOURCE_POPULAR }
         val popular by produceState(initialValue = emptyList<RadioStation>(), wantsPopular, country) {
             if (wantsPopular) value = runCatching { RadioBrowserApi.popular(country) }.getOrDefault(emptyList())
         }
-        val stationsByRow = remember(rows, favorites, recents, popular) {
+        val stationsByRow = remember(rows, favorites, recents, popular, collections) {
             rows.associate { r ->
-                r.id to when (r.source) {
-                    SOURCE_RECENT -> recents
-                    SOURCE_POPULAR -> popular
+                r.id to when {
+                    r.source == SOURCE_RECENT -> recents
+                    r.source == SOURCE_POPULAR -> popular
+                    r.source.startsWith(SOURCE_COLLECTION) ->
+                        collections.firstOrNull { it.id == r.source.removePrefix(SOURCE_COLLECTION) }?.stations.orEmpty()
                     else -> favorites
                 }
             }
@@ -174,7 +185,8 @@ internal object HomeRadioRows {
                             id = cardId(r.id, s.id),
                             type = ContentType.MOVIE,
                             name = s.name,
-                            poster = live?.cover ?: RadioLogos.logoFor(s, logos),
+                            // Always the station's logo; the song on air shows in the background instead.
+                            poster = RadioLogos.logoFor(s, logos),
                             // Shown when that picture doesn't load.
                             rawPosterUrl = MusicNoteTile.uri(context, s.name),
                             posterShape = if (wide) PosterShape.LANDSCAPE else PosterShape.SQUARE,
@@ -208,7 +220,9 @@ internal fun LazyListScope.radioChoices(
         Triple(HomeRadioRows.SOURCE_FAVORITES, Icons.Default.Star, R.string.home_rows_pick_radio_favorites_hint),
         Triple(HomeRadioRows.SOURCE_RECENT, Icons.Default.History, R.string.home_rows_pick_radio_recent_hint),
         Triple(HomeRadioRows.SOURCE_POPULAR, Icons.Default.Radio, R.string.home_rows_pick_radio_popular_hint)
-    )
+    ) + RadioCollections.all.value.map {
+        Triple(HomeRadioRows.SOURCE_COLLECTION + it.id, Icons.Default.Radio, R.string.home_rows_pick_radio_collection_hint)
+    }
     choices.forEachIndexed { i, (source, icon, hint) ->
         item(key = "radio_$source") {
             Choice(

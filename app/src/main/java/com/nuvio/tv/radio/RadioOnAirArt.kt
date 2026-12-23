@@ -4,12 +4,11 @@ import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.artworkAt
 
 /**
- * Pictures for the song a radio station is playing, from YouTube Music: the song's cover, and the
- * artist's wide header picture as a backdrop (the cover, large, when the artist has none).
- * Home shows them on the playing station's card and behind it.
+ * A backdrop for the song a radio station is playing, from YouTube Music: the artist's wide header
+ * picture (the song's cover, large, when the artist has none). Home shows it behind the playing station's card.
  */
 object RadioOnAirArt {
-    data class Art(val title: String, val artist: String, val cover: String?, val backdrop: String?)
+    data class Art(val title: String, val artist: String, val backdrop: String?)
 
     private const val MAX_CACHED = 40
     private val cache = object : LinkedHashMap<String, Art>(16, 0.75f, true) {
@@ -27,7 +26,6 @@ object RadioOnAirArt {
         val art = Art(
             title = song?.title ?: target.title,
             artist = song?.artist ?: target.artist,
-            cover = song?.thumbnailUrl.artworkAt(544),
             backdrop = artistPicture ?: song?.thumbnailUrl.artworkAt(1200)
         )
         // A miss may be a network blip: only a found song is remembered.

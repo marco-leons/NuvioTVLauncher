@@ -46,6 +46,7 @@ import com.nuvio.tv.radio.RadioBrowserApi
 import com.nuvio.tv.radio.RadioCategory
 import com.nuvio.tv.radio.RadioCountryPicker
 import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioScrobble
 import com.nuvio.tv.ui.components.SevenBandEqualizerFaders
 import com.nuvio.tv.ui.screens.settings.PageChoice
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
@@ -201,9 +202,17 @@ private fun SoundRows() {
 @Composable
 private fun RadioRows() {
     val standard by RadioLibrary.standardCountry.collectAsState()
+    val context = LocalContext.current
+    val scrobbling by remember(context) { RadioScrobble.init(context); RadioScrobble.enabled }.collectAsState()
     var picking by remember { mutableStateOf(false) }
 
     SettingsSectionLabel(stringResource(R.string.settings_music_radio))
+    SettingsToggleRow(
+        title = stringResource(R.string.settings_radio_lastfm),
+        subtitle = stringResource(R.string.settings_radio_lastfm_desc),
+        checked = scrobbling,
+        onToggle = { RadioScrobble.setEnabled(!scrobbling) }
+    )
     SettingsActionRow(
         title = stringResource(R.string.settings_radio_country),
         subtitle = stringResource(R.string.settings_radio_country_desc),

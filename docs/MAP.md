@@ -536,6 +536,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RadioActionBar.kt`: RadioActionBar()
 - `RadioBrowserApi.kt`: RadioCategory, RadioBrowserApi
+- `RadioCollections.kt`: RadioCollection, RadioCollections, RadioCollectionsMenu()
 - `RadioCountryPicker.kt`: RadioCountryPicker(), flag()
 - `RadioGlow.kt`: RadioGlow
 - `RadioLibrary.kt`: RadioLibrary
@@ -547,6 +548,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioOnAirArt.kt`: RadioOnAirArt
 - `RadioPlayback.kt`: RADIO_MENU_ROUTE, RADIO_MENU_ICON, RadioPlayback
 - `RadioReconnect.kt`: RadioReconnect
+- `RadioScrobble.kt`: RadioScrobble
 - `RadioSearchResults.kt`: RADIO_SEARCH_SHOWN, RADIO_SEARCH_SHOWN_ALL, rememberRadioSearch(), radioStationList()
 - `RadioSongLike.kt`: RadioSongLike
 - `RadioStation.kt`: RadioStation

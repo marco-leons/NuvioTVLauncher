@@ -39,7 +39,7 @@ sealed interface MusicMenuTarget {
 
 /**
  * Hold OK on a song, station, album, artist or playlist, in Music or on Home: a small menu with
- * what fits it. Songs: Add to Playlist, Like, Pin to Home. Stations: Favorite, Pin to Home, and for
+ * what fits it. Songs: Add to Playlist, Like, Pin to Home. Stations: Favorite, Collections, Pin to Home, and for
  * the station playing, the song on air to Liked Songs or a playlist. The rest: Pin to Home.
  * [MusicItemMenuHost] draws it once for the whole app.
  */
@@ -98,6 +98,7 @@ fun MusicItemMenuHost() {
     val playback by MusicPlayer.state.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     var picking by remember(current) { mutableStateOf(false) }
+    var collecting by remember(current) { mutableStateOf(false) }
     val first = remember(current, picking) { FocusRequester() }
     fun close() { MusicItemMenu.target.value = null }
 
@@ -134,6 +135,10 @@ fun MusicItemMenuHost() {
         }
         return
     }
+    if (collecting && current is MusicMenuTarget.ForStation) {
+        com.nuvio.tv.radio.RadioCollectionsMenu(current.station, onClose = ::close)
+        return
+    }
     NuvioMenuDialog(title = pin.title, subtitle = pin.subtitle.ifBlank { null }, onDismiss = ::close, onHome = ::close) {
         var firstSet = false
         fun firstMod(): Modifier = if (firstSet) Modifier else { firstSet = true; Modifier.focusRequester(first) }
@@ -142,6 +147,11 @@ fun MusicItemMenuHost() {
             NuvioMenuRow(
                 stringResource(if (saved) R.string.radio_unfavorite_station else R.string.radio_favorite_station),
                 onClick = { close(); RadioLibrary.toggleFavorite(current.station) },
+                modifier = firstMod()
+            )
+            NuvioMenuRow(
+                stringResource(R.string.radio_collection_add),
+                onClick = { collecting = true },
                 modifier = firstMod()
             )
         }

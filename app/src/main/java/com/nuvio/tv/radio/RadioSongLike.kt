@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.music.MusicPlayer
 import android.content.Context
 import android.widget.Toast
 import com.music.bitchord.data.YtMusicRepository
@@ -38,7 +39,10 @@ object RadioSongLike {
 
     /** Notes the song on air for [songId], from the stream's metadata, and returns its text. */
     fun noteOnAir(songId: String?, text: String?): String? {
-        if (songId != null && text != null) _onAir.value = OnAir(songId, text)
+        if (songId != null && text != null) {
+            _onAir.value = OnAir(songId, text)
+            RadioScrobble.onAir(songId, MusicPlayer.state.value.song?.title.orEmpty(), text)
+        }
         return text
     }
 
