@@ -15,7 +15,7 @@
     <string name="button_mapper_open_page">Open %1$s</string>
     <string name="button_mapper_open_page_subtitle">Open the %1$s page</string>
     <string name="button_mapper_open_quick_settings">Open Gear Menu</string>
-    <string name="button_mapper_open_quick_settings_subtitle">Open the gear menu at the top of Home</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Open the gear menu over the screen you\'re on</string>
     <string name="button_mapper_open_google_home">Open Google Home</string>
     <string name="button_mapper_open_google_home_subtitle">Open the gear menu\'s Google Home panel (Google TV only)</string>
     <string name="button_mapper_open_now_playing">Jump to Now Playing</string>

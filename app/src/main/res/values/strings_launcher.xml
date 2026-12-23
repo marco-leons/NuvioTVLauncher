@@ -15,6 +15,7 @@
 <string name="now_playing_play">Play</string>
 <string name="now_playing_pause">Pause</string>
 <string name="now_playing_next">Next</string>
+<string name="now_playing_previous">Previous</string>
 <string name="launcher_app_open_failed">That app can\'t be opened</string>
     
 <string name="app_action_info">App Details (Uninstall)</string>
@@ -89,7 +90,7 @@
     
 <string name="button_mapper_global_status_inactive">Works inside Nuvio only</string>
     
-<string name="button_mapper_home_customization_subtitle">When disabled, Home uses factory defaults (Single: Go to Top of Home, Double: Profile Switcher).</string>
+<string name="button_mapper_home_customization_subtitle">When disabled, Home uses factory defaults (Single: Go to Top of Home, Double: Profile Switcher, Long: Open Gear Menu).</string>
     
 <string name="button_mapper_home_customization_toggle">Customize Home Button</string>
     
@@ -97,7 +98,7 @@
     
 <string name="button_mapper_master_toggle">Enable Button Mapper</string>
     
-<string name="button_mapper_reset_confirm_message">This will remove all custom button mappings and restore the factory Home button defaults (Single: Go to Top of Home, Double: Profile Switcher, Long: Not Assigned).</string>
+<string name="button_mapper_reset_confirm_message">This will remove all custom button mappings and restore the factory Home button defaults (Single: Go to Top of Home, Double: Profile Switcher, Long: Open Gear Menu).</string>
     
 <string name="button_mapper_reset_confirm_title">Reset Button Mapper to Defaults?</string>
     
@@ -343,6 +344,18 @@
     <string name="launcher_settings_weather_city_hint">Type a city, then press Done (leave it empty for automatic)</string>
     <string name="launcher_settings_weather_city_not_found">Couldn\'t find that city</string>
     <string name="quick_settings_library">Library</string>
+    <string name="gear_panel_edit">Edit Panel</string>
+    <string name="gear_panel_edit_hint">Switch on what you want in the panel. Open a page to pick its settings. In the panel, hold OK on a tile to move it or take it off.</string>
+    <string name="gear_panel_edit_page_hint">A tile opens Settings on what you picked.</string>
+    <string name="gear_panel_whole_page">The whole page</string>
+    <string name="gear_panel_now_playing_desc">Shows while something is playing.</string>
+    <string name="gear_panel_pinned_apps">Pinned Apps</string>
+    <string name="gear_panel_pinned_apps_desc">The apps pinned to the side menu. To pin one, hold OK on it in Apps.</string>
+    <string name="gear_panel_shortcuts">Shortcuts</string>
+    <string name="gear_panel_move">Move</string>
+    <string name="gear_panel_remove">Remove from Panel</string>
+    <string name="gear_panel_reset">Reset Panel</string>
+    <string name="gear_panel_reset_desc">Back to the standard tiles, in the standard order.</string>
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="update_banner_updated_to">Updated to %1$s</string>
     <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
@@ -414,7 +427,7 @@
 <string name="launcher_settings_troubleshooting_desc">For when Home stops opening Nuvio.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
-<string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV).</string>
+<string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV). Holding Home for the gear panel needs it on every TV.</string>
 <string name="launcher_settings_keep_override_desc">Turns the override back on if Android switches it off.</string>
 <string name="launcher_settings_smooth_volume">Smooth Volume Buttons</string>
 <string name="launcher_settings_smooth_volume_desc">Holding volume changes it smoothly while the override is on. Leave off with a soundbar or receiver: it changes the box\'s own volume too.</string>
@@ -429,6 +442,8 @@
 <string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
 <string name="launcher_settings_playing_dots">Show a Dot on the App Playing Audio</string>
 <string name="launcher_settings_playing_in_menu">Playing App in Side Menu</string>
+<string name="launcher_settings_menu_logo">Logo in Side Menu</string>
+<string name="launcher_settings_menu_logo_desc">Shows the launcher logo at the top of the side menu, in the color picked under App Icon &amp; Banner. A profile shown there takes its place.</string>
 <string name="launcher_safe_mode_title">Nuvio Safe Mode</string>
 <string name="launcher_safe_mode_body">Nuvio closed several times right after opening, so it has stopped here instead. Try again, or clear the Live TV guide (it downloads again) and try again. The crash report shows what went wrong.</string>
 <string name="launcher_safe_mode_try_again">Try Again</string>
@@ -450,7 +465,7 @@
     <string name="button_mapper_configured_remote_buttons">"Configured Remote Buttons"</string>
     <string name="button_mapper_home_default_active">"Home (Default Active)"</string>
     <string name="button_mapper_maintenance">"Maintenance"</string>
-    <string name="button_mapper_reset_home_to_single_go_to_top_of">"Reset Home to Single: Go to Top of Home, Double: Profile Switcher, Long: Not Assigned."</string>
+    <string name="button_mapper_reset_home_to_single_go_to_top_of">"Reset Home to Single: Go to Top of Home, Double: Profile Switcher, Long: Open Gear Menu."</string>
     <string name="button_mapper_single_click">"Single Click"</string>
     <string name="button_mapper_clear_single_click_assignment">"Clear Single Click Assignment"</string>
     <string name="button_mapper_set_single_click_to_not_assigned">"Set Single Click to Not Assigned"</string>

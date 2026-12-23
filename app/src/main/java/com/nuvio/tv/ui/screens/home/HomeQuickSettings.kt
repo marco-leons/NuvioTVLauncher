@@ -9,7 +9,9 @@ import android.content.pm.PackageManager
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.provider.Settings
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -26,25 +28,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Accessibility
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Lightbulb
-import androidx.compose.material.icons.filled.Bluetooth
-import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SettingsEthernet
-import androidx.compose.material.icons.filled.Tv
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.filled.Wallpaper
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -55,8 +49,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
@@ -65,8 +59,16 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.screens.party.PartyViewModel
+import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.core.launcher.ButtonAction
+import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
+import com.nuvio.tv.ui.components.AppMoveState
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.components.appMoveKeys
+import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -78,20 +80,24 @@ import java.util.Locale
 /**
  * The Home gear panel's main page, laid out like Google TV's quick settings: the date and time with an "All settings"
  * button on top, then tiles two to a line. Each tile opens the matching Android settings page (the same pages
- * Google TV's own tiles lead to) or one of the launcher's own pages (Apps, Nuvio settings).
+ * Google TV's own tiles lead to), one of the launcher's own pages (Apps, Nuvio settings), or a settings page or setting
+ * the user added. The pencil ([onEdit]) chooses the tiles; holding OK on one moves it or takes it off.
  */
 @Composable
 internal fun HomeQuickSettingsPanel(
     firstFocus: FocusRequester,
+    move: AppMoveState,
+    onEdit: () -> Unit,
     onOpenApps: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     onOpenLibrary: () -> Unit,
     onOpenWatchParty: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
-    partyViewModel: PartyViewModel = hiltViewModel()
+    shortcuts: List<GearShortcut> = rememberGearShortcuts(),
+    settings: GearPanelSettings? = rememberGearPanelSettings(),
+    pinnedApps: List<DrawerItem> = rememberGearPinnedApps()
 ) {
-    val watchPartyAvailable by partyViewModel.party.available.collectAsState()
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
     // Some TVs answer a page they don't have with Android's "Can't find an app" box (Shield), or with the main
@@ -174,8 +180,90 @@ internal fun HomeQuickSettingsPanel(
     val googleHomePanel = remember { googleHomePanelIntent(context) }
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
+    val tileIds = GearPanelTiles.tiles(context).collectAsState().value.orEmpty()
+    val shortcutsById = shortcuts.associateBy { it.id }
+    // A tile this TV or profile doesn't have stays in the saved list but isn't shown.
+    val nowPlaying = rememberGearNowPlaying()
+    val shown = tileIds.filter {
+        when (it) {
+            GearShortcut.NOW_PLAYING.id -> nowPlaying != null
+            GearShortcut.PINNED_APPS.id -> pinnedApps.isNotEmpty()
+            else -> true
+        }
+    }.filter { it in shortcutsById || settings?.byId?.containsKey(it) ?: (it !in GearPanelTiles.standard) }
+    val tileFocus = remember { mutableMapOf<String, FocusRequester>() }
+    var menuFor by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(tileIds, move.carrying) { move.carrying?.let { tileFocus[it]?.tryRequestFocus() } }
+
+    // The audio ended, and its card went with the highlight on it.
+    var panelFocused by remember { mutableStateOf(false) }
+    LaunchedEffect(nowPlaying == null) {
+        if (nowPlaying != null) return@LaunchedEffect
+        repeat(2) { withFrameNanos { } }
+        if (!panelFocused) firstFocus.tryRequestFocus()
+    }
+
+    fun openShortcut(shortcut: GearShortcut) = when (shortcut) {
+        // Button Mapper's own action: it also brings Nuvio to the front when the panel is open over another app.
+        GearShortcut.NOW_PLAYING -> {
+            ButtonKeyEventHandler.fromContext(context)?.actionExecutor?.execute(ButtonAction.OpenNowPlaying)
+            onDismiss()
+        }
+        GearShortcut.APPS -> onOpenApps()
+        GearShortcut.PINNED_APPS -> Unit // Its card opens the apps itself.
+        GearShortcut.LAUNCHER_SETTINGS -> {
+            // Opens Settings on Home, its first page.
+            com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.HOME_HEADER
+            onDismiss(); onOpenNuvioSettings()
+        }
+        GearShortcut.LIBRARY -> { onDismiss(); onOpenLibrary() }
+        GearShortcut.WATCH_PARTY -> { onDismiss(); onOpenWatchParty() }
+        // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
+        GearShortcut.SCREENSAVER -> {
+            val saver = ambient
+            onDismiss()
+            if (saver != null && saver.enabled) saver.show() else {
+                com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.AMBIENT
+                onOpenNuvioSettings()
+            }
+        }
+        GearShortcut.NETWORK -> openSystem(Settings.ACTION_WIFI_SETTINGS)
+        GearShortcut.BLUETOOTH -> openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES)
+        GearShortcut.DISPLAY -> openSystem(Settings.ACTION_DISPLAY_SETTINGS, DISPLAY_PAGES)
+        // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
+        // Shield answers the standard Sound page with nothing at all, so its own page comes first.
+        GearShortcut.AUDIO_OUTPUT ->
+            if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true, tvAction = TV_SOUND_ACTION) else Unit
+        GearShortcut.ACCESSIBILITY -> openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS, ACCESSIBILITY_PAGES)
+        // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
+        GearShortcut.GOOGLE_HOME -> {
+            runCatching { googleHomePanel?.let(context::startActivity) }
+            onDismiss()
+        }
+    }
+
+    @Composable
+    fun tile(id: String): QuickTile {
+        shortcutsById[id]?.let { shortcut ->
+            return QuickTile(
+                shortcut.icon,
+                stringResource(shortcut.label),
+                audioOutput.takeIf { shortcut == GearShortcut.AUDIO_OUTPUT },
+                art = shortcut == GearShortcut.SCREENSAVER
+            ) { openShortcut(shortcut) }
+        }
+        // Without a name for the moment before the settings are known, so the tiles don't jump.
+        val setting = settings?.byId?.get(id)
+        return QuickTile(setting?.let { settings.icon(it.category) } ?: Icons.Default.Settings, setting?.title.orEmpty(), null) {
+            if (setting != null) {
+                com.nuvio.tv.launcher.SettingsCategoryLaunch.request(setting)
+                onDismiss(); onOpenNuvioSettings()
+            }
+        }
+    }
+
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    Column(modifier.onFocusChanged { panelFocused = it.hasFocus }.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the date (the same reading as under Home's clock).
@@ -189,73 +277,84 @@ internal fun HomeQuickSettingsPanel(
                 }
                 Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
-            // "All settings" shows only while the gear has the highlight, as on Google TV.
-            var gearFocused by remember { mutableStateOf(false) }
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                QuickSettingsAllButton(
-                    modifier = Modifier.onFocusChanged { gearFocused = it.hasFocus },
-                    onClick = { openSystem(Settings.ACTION_SETTINGS) }
-                )
-                Text(
-                    stringResource(R.string.quick_settings_all_settings),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 1,
-                    modifier = Modifier.alpha(if (gearFocused) 1f else 0f)
-                )
-            }
+            PanelButton(
+                Icons.Default.Edit,
+                stringResource(R.string.gear_panel_edit),
+                if (shown.isEmpty()) Modifier.focusRequester(firstFocus) else Modifier,
+                onEdit
+            )
+            PanelButton(Icons.Default.Settings, stringResource(R.string.quick_settings_all_settings)) { openSystem(Settings.ACTION_SETTINGS) }
         }
-        val tiles = listOf(
-            QuickTile(Icons.Default.Apps, stringResource(R.string.apps_title), null, onClick = onOpenApps),
-            QuickTile(Icons.Default.Home, stringResource(R.string.home_drawer_nuvio_settings), null) {
-                // Opens Settings on Home, its first page.
-                com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.HOME_HEADER
-                onDismiss(); onOpenNuvioSettings()
+        // One parent for every tile, so a tile being moved keeps the highlight.
+        FlowRow(
+            modifier = Modifier.fillMaxWidth().appMoveKeys(move, rowSize = { 2 }) { delta ->
+                val id = move.carrying ?: return@appMoveKeys
+                val step = clampedStep(shown.indexOf(id), delta, shown.lastIndex)
+                if (step != 0) GearPanelTiles.set(context, moveGearTile(tileIds, shown, id, step))
             },
-            QuickTile(Icons.Default.VideoLibrary, stringResource(R.string.quick_settings_library), null) {
-                onDismiss(); onOpenLibrary()
-            },
-            if (watchPartyAvailable) QuickTile(Icons.Rounded.Groups, stringResource(R.string.party_title), null) {
-                onDismiss(); onOpenWatchParty()
-            } else null,
-            // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
-            QuickTile(Icons.Default.Wallpaper, stringResource(R.string.quick_settings_screensaver), null, art = true) {
-                val saver = ambient
-                onDismiss()
-                if (saver != null && saver.enabled) saver.show() else {
-                    com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.AMBIENT
-                    onOpenNuvioSettings()
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            maxItemsInEachRow = 2
+        ) {
+            var column = 0
+            shown.forEachIndexed { index, id ->
+                val wide = id == GearShortcut.NOW_PLAYING.id || id == GearShortcut.PINNED_APPS.id
+                // A wide card starts a line of its own: a gap after a tile left alone above it.
+                if (wide && column == 1) { Spacer(Modifier.weight(1f)); column = 0 }
+                key(id) {
+                    val focus = Modifier.focusRequester(tileFocus.getOrPut(id) { FocusRequester() })
+                        .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                    if (id == GearShortcut.PINNED_APPS.id) {
+                        GearPinnedAppsTile(
+                            apps = pinnedApps,
+                            firstModifier = focus,
+                            onOpen = { com.nuvio.tv.launcher.LauncherMenuActions.open(it); onDismiss() },
+                            onLongClick = { menuFor = id },
+                            moving = move.carrying == id
+                        )
+                    } else if (wide) nowPlaying?.let {
+                        GearNowPlayingTile(
+                            now = it,
+                            songModifier = focus,
+                            onOpen = { openShortcut(GearShortcut.NOW_PLAYING) },
+                            onLongClick = { menuFor = id },
+                            moving = move.carrying == id
+                        )
+                    } else {
+                        QuickSettingsTile(tile(id), Modifier.weight(1f).then(focus), moving = move.carrying == id, onLongClick = { menuFor = id })
+                    }
                 }
-            },
-            QuickTile(Icons.Default.SettingsEthernet, stringResource(R.string.quick_settings_network), null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
-            QuickTile(Icons.Default.Bluetooth, stringResource(R.string.quick_settings_bluetooth), null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES) },
-            QuickTile(Icons.Default.Tv, stringResource(R.string.quick_settings_display), null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS, DISPLAY_PAGES) },
-            // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
-            QuickTile(Icons.Default.VolumeUp, stringResource(R.string.quick_settings_audio_output), audioOutput) {
-                // Shield answers the standard Sound page with nothing at all, so its own page comes first.
-                if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true, tvAction = TV_SOUND_ACTION)
-            },
-            QuickTile(Icons.Default.Accessibility, stringResource(R.string.quick_settings_accessibility), null) { openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS, ACCESSIBILITY_PAGES) },
-            // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
-            googleHomePanel?.let { panel ->
-                QuickTile(Icons.Default.Lightbulb, stringResource(R.string.quick_settings_google_home), null) {
-                    runCatching { context.startActivity(panel) }
-                    onDismiss()
-                }
-            },
-        ).filterNotNull()
-        tiles.chunked(2).forEachIndexed { rowIndex, pair ->
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                pair.forEachIndexed { colIndex, tile ->
-                    QuickSettingsTile(
-                        tile,
-                        Modifier.weight(1f).then(if (rowIndex == 0 && colIndex == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                    )
-                }
-                if (pair.size == 1) Spacer(Modifier.weight(1f))
+                if (!wide) column = 1 - column
             }
+            if (column == 1) Spacer(Modifier.weight(1f))
         }
         if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
+    }
+
+    menuFor?.let { id ->
+        val first = remember { FocusRequester() }
+        LaunchedEffect(Unit) { first.tryRequestFocus() }
+        NuvioMenuDialog(title = tile(id).label, onDismiss = { menuFor = null }, onHome = onDismiss) {
+            NuvioMenuRow(
+                stringResource(R.string.gear_panel_move),
+                onClick = {
+                    menuFor = null
+                    move.pickUp(id)
+                    android.widget.Toast.makeText(context, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                },
+                modifier = Modifier.focusRequester(first),
+                enabled = shown.size > 1
+            )
+            NuvioMenuRow(stringResource(R.string.gear_panel_remove), onClick = {
+                menuFor = null
+                // The highlight goes to the tile before it, or the one that takes its place.
+                val index = shown.indexOf(id)
+                val next = shown.getOrNull(index - 1) ?: shown.getOrNull(index + 1)
+                (tileFocus[next] ?: firstFocus).tryRequestFocus()
+                GearPanelTiles.set(context, tileIds - id)
+            })
+            NuvioMenuRow(stringResource(R.string.gear_panel_edit), onClick = { menuFor = null; onEdit() })
+        }
     }
 }
 
@@ -299,22 +398,28 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
 
 private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
+/** The panel's buttons: frosted, white with dark text when focused. [filled] off: nothing drawn until it's focused. */
+@Composable
+internal fun quickTileColors(filled: Boolean = true) = CardDefaults.colors(
+    containerColor = Color.White.copy(alpha = if (filled) 0.10f else 0f),
+    contentColor = Color.White,
+    focusedContainerColor = Color.White,
+    focusedContentColor = Color(0xFF0E2433)
+)
+
 /** Google TV's Quick Settings look: rounded frosted tiles that turn white with dark text when focused. */
 @Composable
-private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
+private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier, moving: Boolean = false, onLongClick: () -> Unit) {
     val shape = RoundedCornerShape(18.dp)
+    val movingBorder = Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = shape)
     Card(
         onClick = tile.onClick,
+        onLongClick = onLongClick,
         modifier = modifier,
         shape = CardDefaults.shape(shape),
-        colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.10f),
-            contentColor = Color.White,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color(0xFF0E2433)
-        ),
-        border = CardDefaults.border(focusedBorder = Border.None),
-        scale = CardDefaults.scale(focusedScale = 1.03f)
+        colors = quickTileColors(),
+        border = CardDefaults.border(border = if (moving) movingBorder else Border.None, focusedBorder = if (moving) movingBorder else Border.None),
+        scale = CardDefaults.scale(focusedScale = if (moving) 1.08f else 1.03f)
     ) {
         // Every tile the same height, with room for a label on two lines (or a label and its value).
         Box(Modifier.fillMaxWidth().height(60.dp)) {
@@ -326,8 +431,14 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier) {
             ) {
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
-                    // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
-                    Text(tile.label, style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = 1, softWrap = false)
+                    // The panel's own labels fit on one line in its 440dp; a setting's name can take two.
+                    Text(
+                        tile.label,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = LocalContentColor.current,
+                        maxLines = if (tile.value == null) 2 else 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
                     }
@@ -364,29 +475,39 @@ private fun ScreensaverTileArt(modifier: Modifier) {
     }
 }
 
+/** A round button beside the clock. Its name shows only while it has the highlight, as on Google TV. */
 @Composable
-private fun QuickSettingsAllButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        modifier = modifier,
-        shape = CardDefaults.shape(CircleShape),
-        colors = CardDefaults.colors(
-            containerColor = Color.White.copy(alpha = 0.10f),
-            contentColor = Color.White,
-            focusedContainerColor = Color.White,
-            focusedContentColor = Color(0xFF0E2433)
-        ),
-        border = CardDefaults.border(focusedBorder = Border.None),
-        scale = CardDefaults.scale(focusedScale = 1.05f)
+private fun PanelButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    Column(
+        Modifier.width(64.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(4.dp)
     ) {
-        Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
-            Icon(
-                Icons.Default.Settings,
-                contentDescription = stringResource(R.string.quick_settings_all_settings),
-                tint = LocalContentColor.current,
-                modifier = Modifier.size(22.dp)
-            )
+        Card(
+            onClick = onClick,
+            modifier = modifier.onFocusChanged { focused = it.hasFocus },
+            shape = CardDefaults.shape(CircleShape),
+            colors = quickTileColors(),
+            border = CardDefaults.border(focusedBorder = Border.None),
+            scale = CardDefaults.scale(focusedScale = 1.05f)
+        ) {
+            Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
+                Icon(
+                    icon,
+                    contentDescription = label,
+                    tint = LocalContentColor.current,
+                    modifier = Modifier.size(22.dp)
+                )
+            }
         }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelSmall,
+            color = NuvioTheme.colors.TextSecondary,
+            maxLines = 1,
+            modifier = Modifier.alpha(if (focused) 1f else 0f)
+        )
     }
 }
 
@@ -404,7 +525,7 @@ private fun audioOutputPickerIntent(context: Context): Intent? = runCatching {
 }.getOrNull()
 
 /** Google TV's Google Home panel, or null where the TV doesn't have it. */
-private fun googleHomePanelIntent(context: Context): Intent? = runCatching {
+internal fun googleHomePanelIntent(context: Context): Intent? = runCatching {
     Intent().setClassName("com.google.android.apps.tv.dreamx", "com.google.android.libraries.tv.smarthome.core.SmartHomeMainActivity")
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         .takeIf { context.packageManager.resolveActivity(it, 0) != null }

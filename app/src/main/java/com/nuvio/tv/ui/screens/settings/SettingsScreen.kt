@@ -183,7 +183,7 @@ private sealed interface ExperienceModeLoadState {
 }
 
 @Composable
-private fun settingsSectionSpec(category: SettingsCategory, essentialMode: Boolean): SettingsSectionSpec = when (category) {
+internal fun settingsSectionSpec(category: SettingsCategory, essentialMode: Boolean): SettingsSectionSpec = when (category) {
     SettingsCategory.SEARCH -> SettingsSectionSpec(category, stringResource(R.string.main_settings_search_title), Icons.Default.Search, destination = SettingsSectionDestination.Inline)
     SettingsCategory.ACCOUNT -> SettingsSectionSpec(category, stringResource(R.string.settings_account_profiles_title), Icons.Default.Person, destination = SettingsSectionDestination.Inline)
     SettingsCategory.PROFILES -> SettingsSectionSpec(category, stringResource(R.string.settings_profiles), Icons.Default.People, destination = SettingsSectionDestination.Inline)
@@ -367,7 +367,10 @@ fun SettingsScreen(
     // every return from those screens land on the rail rather than where the user had been.
     var allowDetailAutofocus by rememberSaveable { mutableStateOf(false) }
     var settingsQuery by rememberSaveable { mutableStateOf("") }
-    var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
+    // From the first frame when Settings was opened for one setting (a gear panel tile).
+    var searchJump by remember {
+        mutableStateOf(com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingJump?.takeIf { it.destination.category == launchCategory })
+    }
     var returnToSearch by remember { mutableStateOf(false) }
     val openCategory: (SettingsCategory) -> Unit = { category ->
         searchJump = null
@@ -550,16 +553,16 @@ fun SettingsScreen(
     LaunchedEffect(requestedCategory, visibleSections) {
         val wanted = requestedCategory ?: return@LaunchedEffect
         if (visibleSections.any { it.category == wanted }) {
-            searchJump = null
+            searchJump = com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingJump?.takeIf { it.destination.category == wanted }
             returnToSearch = false
             allowDetailAutofocus = true
             selectedCategory = wanted
             railFocusCategoryName = wanted.name
             launchHold = wanted
-            pendingContentFocusCategory = wanted
+            pendingContentFocusCategory = wanted.takeIf { searchJump == null }
             pendingContentFocusRequestId += 1L
         }
-        com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = null
+        com.nuvio.tv.launcher.SettingsCategoryLaunch.clear()
     }
 
     // A VPN file opened from a file manager: show the VPN page, which imports it.
@@ -588,7 +591,8 @@ fun SettingsScreen(
         // did not take through the rail. The saved flag says the pane was where they were, so aim
         // for it and leave the rail to the case where it really was the last thing focused.
         if (allowDetailAutofocus) {
-            pendingContentFocusCategory = selectedCategory
+            // A setting being jumped to takes the focus itself.
+            pendingContentFocusCategory = selectedCategory.takeIf { searchJump == null }
             pendingContentFocusRequestId += 1L
         } else {
             runCatching { railContainerFocusRequester.requestFocus() }
@@ -597,7 +601,8 @@ fun SettingsScreen(
 
     LaunchedEffect(searchJump) {
         val jump = searchJump ?: return@LaunchedEffect
-        val opened = withTimeoutOrNull(SETTINGS_SEARCH_JUMP_TIMEOUT_MS) {
+        // Not from the search page: Settings itself is only now opening, which takes a slow box longer.
+        val opened = withTimeoutOrNull(if (returnToSearch) SETTINGS_SEARCH_JUMP_TIMEOUT_MS else SETTINGS_DETAIL_FOCUS_RETRY_WINDOW_MS.toLong()) {
             snapshotFlow { jump.landed }.first { it }
         } ?: false
         if (!opened && searchJump === jump) {
