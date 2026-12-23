@@ -50,6 +50,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.PushPin
+import androidx.compose.material.icons.filled.LibraryAdd
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Repeat
@@ -398,7 +399,8 @@ internal fun MusicNowPlayingScreen(
                         Spacer(Modifier.height(4.dp))
                         val artistName = song?.artist.orEmpty()
                         val artistModifier = if (canOpenArtist) {
-                            Modifier
+                            // Pulled left by its padding so the text lines up with the title.
+                            Modifier.offset(x = (-6).dp)
                                 .clip(RoundedCornerShape(8.dp))
                                 .background(
                                     if (artistFocused) Color.White.copy(alpha = 0.10f)
@@ -446,7 +448,7 @@ internal fun MusicNowPlayingScreen(
                         albumLabel?.let { name ->
                             Spacer(Modifier.height(3.dp))
                             val albumModifier = if (canOpenAlbum) {
-                                Modifier
+                                Modifier.offset(x = (-6).dp)
                                     .clip(RoundedCornerShape(8.dp))
                                     .background(
                                         if (albumFocused) Color.White.copy(alpha = 0.10f)
@@ -553,8 +555,7 @@ internal fun MusicNowPlayingScreen(
                                     song?.let(MusicLikes::toggle)
                                 }
                             )
-                            // On radio the pin sits by the heart: both are the station's.
-                            if (RadioStation.isRadio(song)) pinChip()
+                            if (RadioStation.isRadio(song)) { pinChip(); station?.let { s -> MusicActionChip(Icons.Default.LibraryAdd, "", onClick = { MusicItemMenu.openCollections(s) }) } }
                             MusicActionChip(
                                 icon = if (RadioStation.isRadio(song)) Icons.Default.Add else Icons.Default.PlaylistAdd,
                                 label = stringResource(if (RadioStation.isRadio(song)) R.string.music_p2_add_to_playlist else R.string.music_screen_playlist),
@@ -617,6 +618,8 @@ internal fun MusicNowPlayingScreen(
                         }
 
                         Spacer(Modifier.height(8.dp))
+                        // A station is live: no length to show or seek in.
+                        if (RadioStation.isRadio(song)) com.nuvio.tv.radio.RadioLiveBar() else Column(Modifier.fillMaxWidth()) {
                         val duration = state.durationMs.coerceAtLeast(1L)
                         NowSeekBar(
                             progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
@@ -630,16 +633,9 @@ internal fun MusicNowPlayingScreen(
                             Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween
                         ) {
-                            Text(
-                                text = formatMusicTime(state.positionMs),
-                                color = Color.White.copy(alpha = 0.42f),
-                                fontSize = 10.sp
-                            )
-                            Text(
-                                text = formatMusicTime(state.durationMs),
-                                color = Color.White.copy(alpha = 0.42f),
-                                fontSize = 10.sp
-                            )
+                            Text(text = formatMusicTime(state.positionMs), color = Color.White.copy(alpha = 0.42f), fontSize = 10.sp)
+                            Text(text = formatMusicTime(state.durationMs), color = Color.White.copy(alpha = 0.42f), fontSize = 10.sp)
+                        }
                         }
 
                         Spacer(Modifier.height(4.dp))

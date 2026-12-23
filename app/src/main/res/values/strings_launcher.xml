@@ -629,6 +629,17 @@
     <string name="radio_collection_default_name">My Stations %1$d</string>
     <string name="radio_collection_name_hint">Collection name</string>
     <string name="radio_collection_save">Save</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_collections_library">Radio Collections</string>
+    <string name="radio_collections_library_hint">Your own lists of stations. Open one to play it or tidy it up.</string>
+    <string name="radio_collections_all">All Collections</string>
+    <string name="radio_collection_delete_hint">This deletes the collection. The stations stay in Radio.</string>
+    <string name="radio_collection_empty">No stations yet. Hold OK on a station, or use the collection button in the player, to add one.</string>
+    <string name="radio_collection_remove">Remove from %1$s</string>
+    <plurals name="radio_collection_station_count">
+        <item quantity="one">%d station</item>
+        <item quantity="other">%d stations</item>
+    </plurals>
     <string name="home_rows_pick_radio_collection_hint">Your own collection of stations. OK plays one; hold OK for its options</string>
     <string name="settings_radio_lastfm">Send Radio Songs to Last.fm</string>
     <string name="settings_radio_lastfm_desc">Songs a station names go to your Last.fm history after you\'ve heard at least a minute of them. Needs Last.fm signed in under Music Accounts.</string>

@@ -45,6 +45,13 @@ sealed interface MusicMenuTarget {
  */
 object MusicItemMenu {
     internal val target = MutableStateFlow<MusicMenuTarget?>(null)
+    internal val collectionsFor = MutableStateFlow<RadioStation?>(null)
+
+    /** The collections menu for [station] on its own (the player's collection button). */
+    fun openCollections(station: RadioStation) {
+        target.value = null
+        collectionsFor.value = station
+    }
 
     fun openSong(song: Song) {
         if (RadioStation.isRadio(song)) RadioLibrary.find(song.videoId.removePrefix(RadioStation.ID_PREFIX))?.let(::openStation)
@@ -89,6 +96,11 @@ object MusicItemMenu {
 @Composable
 fun MusicItemMenuHost() {
     val target by MusicItemMenu.target.collectAsState()
+    val collectionsFor by MusicItemMenu.collectionsFor.collectAsState()
+    collectionsFor?.let { station ->
+        com.nuvio.tv.radio.RadioCollectionsMenu(station, onClose = { MusicItemMenu.collectionsFor.value = null })
+        return
+    }
     val current = target ?: return
     val context = LocalContext.current
     remember(context) { MusicHomePins.init(context); MusicLibrary.init(context); RadioLibrary.init(context) }
@@ -98,7 +110,6 @@ fun MusicItemMenuHost() {
     val playback by MusicPlayer.state.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     var picking by remember(current) { mutableStateOf(false) }
-    var collecting by remember(current) { mutableStateOf(false) }
     val first = remember(current, picking) { FocusRequester() }
     fun close() { MusicItemMenu.target.value = null }
 
@@ -135,10 +146,6 @@ fun MusicItemMenuHost() {
         }
         return
     }
-    if (collecting && current is MusicMenuTarget.ForStation) {
-        com.nuvio.tv.radio.RadioCollectionsMenu(current.station, onClose = ::close)
-        return
-    }
     NuvioMenuDialog(title = pin.title, subtitle = pin.subtitle.ifBlank { null }, onDismiss = ::close, onHome = ::close) {
         var firstSet = false
         fun firstMod(): Modifier = if (firstSet) Modifier else { firstSet = true; Modifier.focusRequester(first) }
@@ -151,7 +158,7 @@ fun MusicItemMenuHost() {
             )
             NuvioMenuRow(
                 stringResource(R.string.radio_collection_add),
-                onClick = { collecting = true },
+                onClick = { MusicItemMenu.openCollections(current.station) },
                 modifier = firstMod()
             )
         }

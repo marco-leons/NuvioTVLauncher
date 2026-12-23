@@ -651,7 +651,8 @@ fun MusicScreen(
                         },
                         onOpenPlaylist = { playlist -> openPlaylistId = playlist.id },
                         onOpenDownloads = { showDownloads = true },
-                        onPlayDownloaded = { songs, index -> play(songs, index) }
+                        onPlayDownloaded = { songs, index -> play(songs, index) },
+                        onPlayedRadio = { showNowPlaying = true }
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }

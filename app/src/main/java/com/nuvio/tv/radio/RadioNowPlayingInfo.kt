@@ -9,7 +9,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import com.nuvio.tv.music.MusicPalette
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -33,22 +39,19 @@ internal fun RadioNowPlayingInfo(song: Song?, modifier: Modifier = Modifier) {
     val onAir by RadioSongLike.onAir.collectAsState()
     val id = song?.videoId?.removePrefix(RadioStation.ID_PREFIX)
     val station = id?.let { recents.firstOrNull { s -> s.id == it } ?: RadioLibrary.find(it) }
-    val dash = "\u2014"
+    // Details the station doesn't give are left out, not shown as a dash or "UNKNOWN".
     val quality = listOfNotNull(
-        station?.codec?.takeIf { it.isNotBlank() },
+        station?.codec?.takeIf { it.isNotBlank() && !it.equals("unknown", ignoreCase = true) },
         station?.bitrate?.takeIf { it > 0 }?.let { "$it kbps" }
     ).joinToString(" \u00b7 ")
     val fields = listOf(
-        stringResource(R.string.radio_info_station) to (station?.name ?: song?.title ?: dash),
-        stringResource(R.string.radio_info_on_air) to (onAir?.takeIf { it.songId == song?.videoId }?.text ?: dash),
-        stringResource(R.string.radio_info_country) to (station?.let { s ->
-            "${flag(s.countryCode)} ${s.place}".trim()
-        }?.ifBlank { null } ?: dash),
-        stringResource(R.string.radio_info_genres) to (station?.tags?.take(4)?.joinToString(", ")?.ifBlank { null } ?: dash),
-        stringResource(R.string.radio_info_quality) to quality.ifBlank { dash },
-        stringResource(R.string.radio_info_website) to (station?.homepage?.substringAfter("://")?.substringBefore('/')?.removePrefix("www.")
-            ?.ifBlank { null } ?: dash)
-    )
+        stringResource(R.string.radio_info_station) to (station?.name ?: song?.title),
+        stringResource(R.string.radio_info_on_air) to onAir?.takeIf { it.songId == song?.videoId }?.text,
+        stringResource(R.string.radio_info_country) to station?.let { s -> "${flag(s.countryCode)} ${s.place}".trim() },
+        stringResource(R.string.radio_info_genres) to station?.tags?.take(4)?.joinToString(", "),
+        stringResource(R.string.radio_info_quality) to quality,
+        stringResource(R.string.radio_info_website) to station?.homepage?.substringAfter("://")?.substringBefore('/')?.removePrefix("www.")
+    ).mapNotNull { (label, value) -> value?.takeIf { it.isNotBlank() }?.let { label to it } }
     Column(modifier.fillMaxSize().padding(top = 2.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
         fields.chunked(2).forEach { pair ->
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
@@ -72,5 +75,23 @@ internal fun RadioNowPlayingInfo(song: Song?, modifier: Modifier = Modifier) {
                 }
             }
         }
+    }
+}
+
+/** Now Playing's stand-in for the seek bar on a station: a dot and "Live", as a stream has no length. */
+@Composable
+internal fun RadioLiveBar() {
+    Row(
+        Modifier.fillMaxWidth().padding(vertical = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Spacer(Modifier.size(8.dp).clip(CircleShape).background(MusicPalette.accent))
+        Text(
+            text = stringResource(R.string.radio_live).uppercase(),
+            color = MusicPalette.text,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold
+        )
     }
 }

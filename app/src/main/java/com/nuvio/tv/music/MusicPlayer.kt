@@ -93,6 +93,8 @@ object MusicPlayer {
     private var player: ExoPlayer? = null
     private var session: MediaSession? = null
     private var trackSelector: DefaultTrackSelector? = null
+    /** For radio: like the player's own sources but past the song cache (see where it's used). */
+    private var liveSourceFactory: DefaultMediaSourceFactory? = null
     private var musicEqualizerRenderersFactory: MusicEqualizerRenderersFactory? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
     private var resolutionJob: Job? = null
@@ -187,6 +189,7 @@ object MusicPlayer {
         MusicEqualizer.apply()
         val renderersFactory = MusicEqualizerRenderersFactory(app, MusicEqualizer.audioProcessor)
         musicEqualizerRenderersFactory = renderersFactory
+        liveSourceFactory = DefaultMediaSourceFactory(DefaultDataSource.Factory(app, headerAwareFactory))
         val exoPlayer = ExoPlayer.Builder(app)
             .setRenderersFactory(renderersFactory)
             .setTrackSelector(selector)
@@ -731,7 +734,11 @@ object MusicPlayer {
             if (!localUri.isNullOrBlank()) {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
-                p.setMediaItem(song.toMediaItem(localUri))
+                // A station skips the song cache: it kept the first copy of an HLS playlist (BBC), which is
+                // fetched again every few seconds, so play stopped after about 30 s; and an endless stream filled it.
+                val live = liveSourceFactory?.takeIf { RadioStation.isRadio(song) }
+                if (live != null) p.setMediaSource(live.createMediaSource(song.toMediaItem(localUri)))
+                else p.setMediaItem(song.toMediaItem(localUri))
                 applyResumePosition(p, song)
                 p.prepare()
                 if (paused) p.playWhenReady = false else {
