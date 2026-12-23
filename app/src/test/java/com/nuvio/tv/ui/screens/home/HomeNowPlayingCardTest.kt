@@ -55,7 +55,7 @@ class HomeNowPlayingCardTest {
 
     @Test
     fun `both lines stay inside the card at every size`() {
-        for (interfacePercent in HomeSize.INTERFACE_OPTIONS) for (textPercent in HomeSize.TEXT_OPTIONS) {
+        for (interfacePercent in HomeSize.OPTIONS) for (textPercent in HomeSize.OPTIONS) {
             val density = HomeSize(interfacePercent, textPercent).density(Density(2f, 1f))
             val bounds = textBounds(density, lineHeight = 36)
             assertTrue("$interfacePercent/$textPercent: $bounds", bounds.height > 0f && bounds.bottom <= 30 * density.density + 1f)

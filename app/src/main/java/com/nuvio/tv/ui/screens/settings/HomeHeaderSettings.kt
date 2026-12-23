@@ -44,7 +44,7 @@ internal fun HomeSizeSection() {
     SliderSettingsItem(
         title = stringResource(R.string.launcher_settings_interface_size),
         subtitle = stringResource(R.string.launcher_settings_interface_size_desc),
-        values = HomeSize.INTERFACE_OPTIONS,
+        values = HomeSize.OPTIONS,
         selected = size.interfacePercent,
         valueText = stringResource(R.string.launcher_settings_percent, size.interfacePercent),
         onValueChange = { HomeSize.set(context, size.copy(interfacePercent = it)) }
@@ -52,7 +52,7 @@ internal fun HomeSizeSection() {
     SliderSettingsItem(
         title = stringResource(R.string.launcher_settings_text_size),
         subtitle = stringResource(R.string.launcher_settings_text_size_desc),
-        values = HomeSize.TEXT_OPTIONS,
+        values = HomeSize.OPTIONS,
         selected = size.textPercent,
         valueText = stringResource(R.string.launcher_settings_percent, size.textPercent),
         onValueChange = { HomeSize.set(context, size.copy(textPercent = it)) }

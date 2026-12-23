@@ -12,12 +12,18 @@ class HomeSizeTest {
     fun `the default leaves Home as it was`() {
         assertEquals(tv, HomeSize().density(tv))
         assertEquals(960, HomeSize().screenDp(960))
-        assertTrue(100 in HomeSize.INTERFACE_OPTIONS && 100 in HomeSize.TEXT_OPTIONS)
+        assertTrue(100 in HomeSize.OPTIONS)
+    }
+
+    @Test
+    fun `a size saved before the five steps moves to the nearest one`() {
+        val moved = mapOf(70 to 75, 75 to 75, 85 to 90, 95 to 100, 100 to 100, 105 to 100, 110 to 110, 115 to 110)
+        assertEquals(moved, moved.mapValues { HomeSize.nearestOption(it.key) })
     }
 
     @Test
     fun `the screen stays covered at every size`() {
-        for (percent in HomeSize.INTERFACE_OPTIONS) {
+        for (percent in HomeSize.OPTIONS) {
             val size = HomeSize(interfacePercent = percent)
             val density = size.density(tv).density
             for ((dp, px) in listOf(960 to 1920f, 540 to 1080f)) {
