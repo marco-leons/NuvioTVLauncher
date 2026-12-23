@@ -36,7 +36,7 @@ import java.util.Locale
 private data class RadioRow(val key: String, val title: String, val stations: List<RadioStation>)
 
 /**
- * The Radio tab inside Music: your country, its genres, your favourites and recently played, and the most
+ * The Radio tab inside Music: your country, its genres, your favourites, collections and recently played, and the most
  * played stations near you and worldwide, then every station in your country A to Z. Picking a station
  * plays it, opens Now Playing, and the rest of its row or list becomes the queue (Next and Previous
  * change station).
@@ -48,6 +48,7 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
     remember(context) { RadioLogos.init(context) }
     val logos by RadioLogos.found.collectAsState()
     val favorites by RadioLibrary.favorites.collectAsState()
+    val collections by remember(context) { RadioCollections.init(context); RadioCollections.all }.collectAsState()
     val recents by RadioLibrary.recents.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
     val countryCode by RadioLibrary.country.collectAsState()
@@ -88,6 +89,7 @@ internal fun RadioTab(modifier: Modifier = Modifier, onPlayed: () -> Unit = {}) 
 
     val rows = buildList {
         add(RadioRow("favorites", context.getString(R.string.radio_row_favorites), favorites))
+        collections.forEach { add(RadioRow("collection-${it.id}", it.name, it.stations)) }
         add(RadioRow("recents", context.getString(R.string.radio_row_recent), recents))
         genre?.let { add(RadioRow("genre", it.name, genreStations)) }
         add(RadioRow("near", context.getString(R.string.radio_row_popular_in, RadioLibrary.countryName(countryCode)), nearYou))

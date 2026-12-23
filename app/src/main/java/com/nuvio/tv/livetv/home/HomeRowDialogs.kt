@@ -310,7 +310,7 @@ private fun LazyListScope.mainChoices(
     onAdd: (HomeLiveRow) -> Unit,
     onOpen: (PickerOption, String) -> Unit
 ) {
-    val count = 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size
+    val count = 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size + com.nuvio.tv.radio.RadioCollections.all.value.size
     item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
     item(key = "fav") {
         Choice(
