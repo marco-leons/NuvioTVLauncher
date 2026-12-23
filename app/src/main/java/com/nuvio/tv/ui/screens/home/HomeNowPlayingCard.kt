@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
@@ -63,6 +65,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
 import com.nuvio.tv.core.media.NowPlayingInfo
+import com.nuvio.tv.core.media.rememberNowPlayingHeart
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlin.math.roundToInt
@@ -70,7 +73,7 @@ import kotlin.math.roundToInt
 /**
  * The stock Android TV home's "Now playing" card, in Home's top bar beside Notifications: what is playing in
  * the background (another app such as Spotify, Nuvio's own Music, or a OneTube video carried on as audio). One card:
- * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, and next.
+ * the song (OK opens the app on its player; Music: its page; OneTube: the video again), play/pause, next, and a heart for Liked Songs.
  * Holding OK on the song stops the audio and closes the card.
  *
  * On a hold, the card stays on screen until OK is let go: if it vanished while OK was still down, the highlight would
@@ -172,6 +175,16 @@ internal fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusReques
         if (now.canSkipNext) {
             NowPlayingCardButton(onClick = NowPlaying::skipNext, modifier = Modifier.size(30.dp), filled = true) {
                 Icon(Icons.Default.SkipNext, contentDescription = stringResource(R.string.now_playing_next), tint = Color.White, modifier = Modifier.size(18.dp))
+            }
+        }
+        rememberNowPlayingHeart(now)?.let { heart ->
+            NowPlayingCardButton(onClick = heart.toggle, modifier = Modifier.size(30.dp), filled = true) {
+                Icon(
+                    if (heart.liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                    contentDescription = stringResource(if (heart.liked) R.string.music_menu_unlike else R.string.music_menu_like),
+                    tint = Color.White,
+                    modifier = Modifier.size(16.dp)
+                )
             }
         }
     }

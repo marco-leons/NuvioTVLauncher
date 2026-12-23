@@ -110,7 +110,7 @@ class NowPlayingAfterVideoTest {
     fun `off - the song is back on Home, paused, and stays there`() {
         active(spotify)
         filmInNuvio()
-        idle(Duration.ofMinutes(230))
+        idle(Duration.ofMinutes(110))
         assertEquals("Song" to false, NowPlaying.card.value?.let { it.title to it.isPlaying })
         assertEquals(0, spotify.remote.plays)
         NowPlaying.playPause()
@@ -175,12 +175,22 @@ class NowPlayingAfterVideoTest {
 
     @Test
     fun `off - the song leaves the card after the time from Settings`() {
+        active(spotify)
+        filmInNuvio() // two of the four hours
+        idle(Duration.ofMinutes(119))
+        assertEquals("Song", NowPlaying.card.value?.title)
+        idle(Duration.ofMinutes(2))
+        assertNull(NowPlaying.card.value)
+    }
+
+    @Test
+    fun `a film longer than the time from Settings - the song is gone and does not start`() {
+        LauncherNowPlayingSettings.setResumeAfterVideo(app, true)
         LauncherNowPlayingSettings.setEarlierHours(app, 1)
         active(spotify)
         filmInNuvio()
-        idle(Duration.ofMinutes(59))
-        assertEquals("Song", NowPlaying.card.value?.title)
-        idle(Duration.ofMinutes(2))
+        idle(Duration.ofSeconds(10))
+        assertEquals(0, spotify.remote.plays)
         assertNull(NowPlaying.card.value)
     }
 

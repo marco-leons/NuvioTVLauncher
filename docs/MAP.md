@@ -1519,6 +1519,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
 
+## tv/core/media
+
+- `NowPlayingLike.kt`: NowPlayingHeart, rememberNowPlayingHeart(), NowPlayingLike
+
 ## tv/core/network
 
 - `BackendRateLimit.kt`: BackendRateLimitCoordinator, BackendRateLimitPluginConfig, BackendRateLimitPlugin, isRetryableBackendResponse(), shouldApplyBackendCooldown(), isSafeBackendRetryRequest(), retryAfterDelayMillis(), backendRetryDelayMillis()
@@ -2637,6 +2641,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
 - `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
+
+## tv/music
+
+- `MusicLikes.kt`: MusicLikes
 
 ## tv/settings/sharing
 

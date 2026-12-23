@@ -122,7 +122,8 @@ object NowPlaying {
      * background (Nuvio's own, or another app's heard while Nuvio is on screen, not a video watched in that app),
      * stays while paused so it can be resumed, and goes after [PAUSED_KEEP_MS] paused, or at once when something
      * else starts: a film, show, Live TV or OneTube video in Nuvio, or a video in another app. After that video it is
-     * back, paused, for as long as Settings says ([earlierKeepMs]).
+     * back, paused, for as long as Settings says, counted from when it was interrupted
+     * ([earlierLeftMs]).
      */
     private val _card = MutableStateFlow<NowPlayingInfo?>(null)
     val card: StateFlow<NowPlayingInfo?> get() = _card
@@ -173,6 +174,7 @@ object NowPlaying {
         val playing = sessions.filter { it.playbackState?.state.isPlayingState() }.map { externalKey(it.packageName) }.toMutableSet()
         _inApp.value?.takeIf { it.isPlaying }?.let { playing += it.key() }
         tracker.update(EarlierMedia.Scene(playing, appOnScreen, watching, choosing))
+        if (tracker.earlier != null && earlierLeftMs() <= 0L) tracker.forget()
         _earlier.value = tracker.earlier?.takeIf { appOnScreen }
         if (tracker.pending == settling) return
         settling = tracker.pending
@@ -225,7 +227,7 @@ object NowPlaying {
             }
             key == _earlier.value && !ownPlayer -> {
                 follow(key)
-                if (pausedExpiry == null) expireAfter(earlierKeepMs())
+                if (pausedExpiry == null) expireAfter(earlierLeftMs())
             }
             followed != key -> Unit
             // Paused because a film, show, Live TV or OneTube video started: it goes at once.
@@ -235,8 +237,11 @@ object NowPlaying {
         _card.value = now?.takeIf { key != null && key == followed }
     }
 
-    private fun earlierKeepMs(): Long = appContext
-        ?.let { com.nuvio.tv.launcher.LauncherNowPlayingSettings.earlierHours(it).value * 3_600_000L } ?: PAUSED_KEEP_MS
+    private fun earlierLeftMs(): Long {
+        val keep = appContext
+            ?.let { com.nuvio.tv.launcher.LauncherNowPlayingSettings.earlierHours(it).value * 3_600_000L } ?: PAUSED_KEEP_MS
+        return tracker.interruptedAt + keep - android.os.SystemClock.elapsedRealtime()
+    }
 
     private fun expireAfter(ms: Long) {
         pausedExpiry = mainScope.launch {

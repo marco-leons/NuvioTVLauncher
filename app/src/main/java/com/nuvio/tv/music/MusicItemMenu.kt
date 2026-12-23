@@ -173,8 +173,7 @@ fun MusicItemMenuHost() {
                     stringResource(if (isLiked) R.string.music_menu_unlike else R.string.music_menu_like),
                     onClick = {
                         close()
-                        val likedNow = MusicLibrary.toggleLike(song)
-                        if (song.localUri.isNullOrBlank()) MusicAccountRepository.syncLike(song, likedNow)
+                        MusicLikes.toggle(song)
                     },
                     modifier = firstMod()
                 )

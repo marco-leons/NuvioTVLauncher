@@ -36,6 +36,10 @@ internal class EarlierMedia(
     var earlier: String? = null
         private set
 
+    /** When the video interrupted [earlier]. */
+    var interruptedAt: Long = 0L
+        private set
+
     /** The last audio heard in the background; the same as [earlier] during a video. */
     var background: String? = null
         private set
@@ -69,6 +73,7 @@ internal class EarlierMedia(
         val video = now.watching || (!now.nuvioShown && now.playing.any { it != heard })
         if (video && earlier == null && heard != null) {
             earlier = heard
+            interruptedAt = clock()
             val window = if (now.watching) OWN_VIDEO_MS else OTHER_APP_VIDEO_MS
             resume = heard in now.playing || stoppedWhileChoosing || stoppedAt?.let { clock() - it <= window } == true
         }
