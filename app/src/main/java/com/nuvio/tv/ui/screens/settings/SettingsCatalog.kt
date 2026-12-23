@@ -30,7 +30,7 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     HOME_POSTERS(SettingsRailGroup.HOME),
     APPEARANCE(SettingsRailGroup.LOOK), // Theme
     SIDE_MENU(SettingsRailGroup.LOOK), // Live TV fork
-    DETAIL_PAGE(SettingsRailGroup.LOOK), // Movie & Show Page
+    DETAIL_PAGE(SettingsRailGroup.LOOK), // A movie or show's own page
     STREAM_LIST(SettingsRailGroup.LOOK),
     AMBIENT(SettingsRailGroup.LOOK),
     PLAYBACK(SettingsRailGroup.PLAYBACK), // Player; Essential mode has everything of playback here

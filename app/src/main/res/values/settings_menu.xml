@@ -22,8 +22,8 @@
     <string name="appearance_settings_menu_style">Settings Menu Style</string>
     <string name="settings_side_menu">Side Menu</string>
     <string name="side_menu_apps_desc">Every app on this device. Move or hide the Apps row on Home in Settings, Rows.</string>
-    <string name="settings_detail_page">Movie &amp; Show Page</string>
-    <string name="settings_detail_page_subtitle">Trailers, episodes and buttons on a title\'s page</string>
+    <string name="settings_detail_page">Detail Page</string>
+    <string name="settings_detail_page_subtitle">Trailers, episodes and buttons on movie &amp; show pages</string>
     <string name="settings_stream_list">Stream List</string>
     <string name="settings_stream_list_subtitle">Badges and logos in the list of streams</string>
     <string name="settings_advanced_general">General</string>

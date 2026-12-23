@@ -27,4 +27,13 @@ class MainSettingsSearchTest {
         assertEquals(SettingsSearchDestination(SettingsCategory.LIVE_GUIDE), result.destination)
         assertTrue(catalogue.all { it.category == SettingsCategory.LIVE_GUIDE })
     }
+
+    @Test
+    fun `the Detail Page is found by its old name's words`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.DETAIL_PAGE to "Detail Page"), false) { id ->
+            if (id == R.string.settings_detail_page_subtitle) "Trailers, episodes and buttons on movie & show pages" else "resource $id"
+        }
+        assertEquals("Detail Page", findSettings(catalogue, "movie show page").single().title)
+        assertEquals("Detail Page", findSettings(catalogue, "Movie & Show Page").single().title)
+    }
 }
