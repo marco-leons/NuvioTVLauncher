@@ -75,6 +75,7 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.home.shrinkToHeight
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
@@ -1187,7 +1188,7 @@ internal fun NowPlayingChip(
             artworkPx = 180
         )
         Spacer(Modifier.width(6.dp))
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(1f).padding(vertical = 2.dp).shrinkToHeight()) {
             Text(
                 text = playback.song?.title.orEmpty(),
                 color = MusicPalette.text,

@@ -36,6 +36,7 @@ internal object LauncherSettingsSync {
         // The picture itself is on this TV only.
         Store("launcher_apps_row_backdrop", local = setOf("wallpaper_file")),
         Store("launcher_clock"),
+        Store("launcher_home_size"),
         Store("launcher_weather"),
         Store("launcher_now_playing"),
         Store("launcher_home_sports", local = setOf("dismissed")),
@@ -184,6 +185,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.core.apps.InstalledAppsRepository.settingsRestored.value++
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeSize.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.ui.screens.home.GearPanelTiles.reload(context)

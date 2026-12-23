@@ -28,11 +28,35 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
+import com.nuvio.tv.ui.screens.home.HomeSize
 import com.nuvio.tv.ui.screens.home.HomeWeather
 import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import kotlinx.coroutines.launch
+
+/** Settings → Home → Header → Home Size: how big Home and its text are. */
+@Composable
+internal fun HomeSizeSection() {
+    val context = LocalContext.current
+    val size = HomeSize.remembered()
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_interface_size),
+        subtitle = stringResource(R.string.launcher_settings_interface_size_desc),
+        values = HomeSize.OPTIONS,
+        selected = size.interfacePercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.interfacePercent),
+        onValueChange = { HomeSize.set(context, size.copy(interfacePercent = it)) }
+    )
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_text_size),
+        subtitle = stringResource(R.string.launcher_settings_text_size_desc),
+        values = HomeSize.OPTIONS,
+        selected = size.textPercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.textPercent),
+        onValueChange = { HomeSize.set(context, size.copy(textPercent = it)) }
+    )
+}
 
 /** Settings → Home → Header → Clock & Weather: what shows on Home, 12/24-hour, °C/°F and where the weather is for. */
 @Composable

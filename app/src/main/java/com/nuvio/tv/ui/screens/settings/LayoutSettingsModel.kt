@@ -6,6 +6,7 @@ import androidx.compose.material.icons.automirrored.filled.ViewList
 import androidx.compose.material.icons.filled.CenterFocusStrong
 import androidx.compose.material.icons.filled.Dashboard
 import androidx.compose.material.icons.filled.Description
+import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PhotoLibrary
@@ -36,6 +37,7 @@ internal enum class LayoutSection(
     val icon: ImageVector
 ) {
     HOME_LAYOUT(LayoutPage.HEADER, R.string.layout_section_home_style, R.string.layout_section_home_style_desc, Icons.Default.Dashboard),
+    HOME_SIZE(LayoutPage.HEADER, R.string.launcher_settings_section_home_size, R.string.launcher_settings_section_home_size_desc, Icons.Default.FormatSize),
     CLOCK_WEATHER(LayoutPage.HEADER, R.string.launcher_settings_section_clock_weather, R.string.layout_section_clock_weather_desc, Icons.Default.Schedule),
     NOW_PLAYING(LayoutPage.HEADER, R.string.launcher_settings_section_now_playing, R.string.layout_section_now_playing_desc, Icons.Default.MusicNote),
     CONTINUE_WATCHING(LayoutPage.CONTINUE_WATCHING, R.string.layout_section_continue_watching, R.string.settings_home_continue_watching_subtitle, Icons.Default.History),
@@ -55,8 +57,8 @@ internal fun visibleLayoutSections(
 ): List<LayoutSection> = LayoutSection.entries.filter { section ->
     section.page == page && when (section) {
         LayoutSection.FOCUSED_POSTER -> focusedPosterHasOptions
-        // The top bar with them is the TV's.
-        LayoutSection.CLOCK_WEATHER, LayoutSection.NOW_PLAYING -> !isMobileView
+        // The top bar and Home's sizes are the TV's.
+        LayoutSection.HOME_SIZE, LayoutSection.CLOCK_WEATHER, LayoutSection.NOW_PLAYING -> !isMobileView
         else -> true
     }
 }

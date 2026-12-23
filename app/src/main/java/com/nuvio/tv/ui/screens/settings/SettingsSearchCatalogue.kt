@@ -434,6 +434,10 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
     }
+    layout(LayoutSection.HOME_SIZE) {
+            row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
+            row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
+    }
     layout(LayoutSection.CLOCK_WEATHER) {
             row(R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc)
             row(R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc)
