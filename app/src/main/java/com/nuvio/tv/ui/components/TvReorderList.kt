@@ -124,6 +124,10 @@ fun <T> TvReorderList(
 
     fun listOriginPx(): Float = contentTopPaddingPx + currentHeaderHeightPx()
 
+    /** Whether the first row still shows with the list scrolled to its top: not under a header taller than the screen. */
+    fun firstRowShowsAtTop(): Boolean =
+        listOriginPx() + rowHeightPx[0].coerceAtLeast(1f) <= viewportHeightPx[0]
+
     fun defaultRowHeightPx(): Float {
         if (measuredRowHeights.isNotEmpty()) {
             return measuredRowHeights.values.average().toFloat()
@@ -189,7 +193,8 @@ fun <T> TvReorderList(
                 val listOrigin = listOriginPx()
                 val itemTopInContent = scrollState.value + offset
                 val firstRowBottom = listOrigin + if (rowHeightPx[0] > 0f) rowHeightPx[0] else 1f
-                if (measuredHeaderHeight > 0f && itemTopInContent < firstRowBottom) {
+                // The header and the first row show from the top, unless what has focus wouldn't be on screen there.
+                if (itemTopInContent < firstRowBottom && itemTopInContent + size <= containerSize) {
                     return -scrollState.value.toFloat()
                 }
                 return inheritedBringIntoViewSpec.calculateScrollDistance(offset, size, containerSize)
@@ -243,7 +248,7 @@ fun <T> TvReorderList(
 
     fun pinScroll() {
         val movingIndex = movingKey?.let { animatedIndices[it] }
-        pinnedScrollPx = if (scrollToTopOnEdgeItem && movingIndex == 0) {
+        pinnedScrollPx = if (scrollToTopOnEdgeItem && movingIndex == 0 && firstRowShowsAtTop()) {
             0
         } else {
             scrollState.value
@@ -384,7 +389,7 @@ fun <T> TvReorderList(
         val peek = movingHeight
         if (movingHeight <= 0f) return
         if (newIndex <= 0 &&
-            (scrollToTopOnEdgeItem ||
+            (scrollToTopOnEdgeItem && firstRowShowsAtTop() ||
                 listOrigin + movingHeight * 2f <= viewport)
         ) {
             runtime.neighborScrollJob?.cancel()
@@ -483,6 +488,7 @@ fun <T> TvReorderList(
             val movingIndex = animatedIndices[movingKey]
             if (scrollToTopOnEdgeItem &&
                 movingIndex == 0 &&
+                firstRowShowsAtTop() &&
                 scrollState.value != 0
             ) {
                 runtime.neighborScrollJob?.cancel()
