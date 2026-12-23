@@ -10,8 +10,10 @@
 <string name="app_action_hide_from_home">Hide from Home</string>
     
 <string name="app_action_hide_from_page">Hide from Apps Page</string>
-<string name="app_action_pin_to_menu">Pin App to Menu</string>
-<string name="app_action_unpin_from_menu">Unpin App from Menu</string>
+<string name="app_action_pin_to_menu">Pin to Side Menu</string>
+<string name="app_action_unpin_from_menu">Unpin from Side Menu</string>
+<string name="app_action_pin_to_gear_panel">Pin to Gear Panel</string>
+<string name="app_action_unpin_from_gear_panel">Unpin from Gear Panel</string>
 <string name="now_playing_play">Play</string>
 <string name="now_playing_pause">Pause</string>
 <string name="now_playing_next">Next</string>
@@ -350,7 +352,7 @@
     <string name="gear_panel_whole_page">The whole page</string>
     <string name="gear_panel_now_playing_desc">Shows while something is playing.</string>
     <string name="gear_panel_pinned_apps">Pinned Apps</string>
-    <string name="gear_panel_pinned_apps_desc">Apps, pages, radio stations and channels you choose for this panel. Until you do, the apps pinned to the side menu.</string>
+    <string name="gear_panel_pinned_apps_desc">Apps, pages, radio stations and channels you choose for this panel.</string>
     <string name="gear_panel_choose_apps">Choose Pinned Apps</string>
     <string name="gear_panel_choose_apps_hint">Only for this panel, in the order you switch them on. The side menu keeps its own. Radio stations and channels are listed once you make them a favorite.</string>
     <string name="gear_panel_recent_apps">Recent Apps</string>
@@ -361,6 +363,10 @@
     <string name="sleep_timer_desc">Pauses music, radio, Live TV, movies and other apps after the chosen time.</string>
     <string name="sleep_timer_minutes">%1$d minutes</string>
     <string name="sleep_timer_left">%1$d min left</string>
+    <string name="gear_panel_show_notifications">Show Notifications</string>
+    <string name="gear_panel_choose_notifications">Choose Notifications</string>
+    <string name="gear_panel_choose_notifications_hint">Switch an app off to keep its notifications out of this panel. They aren\'t cleared.</string>
+    <string name="gear_panel_added">Settings on Your Panel</string>
     <string name="gear_panel_shortcuts">Shortcuts</string>
     <string name="gear_panel_move">Move</string>
     <string name="gear_panel_remove">Remove from Panel</string>

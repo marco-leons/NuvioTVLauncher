@@ -42,7 +42,7 @@ internal object LauncherSettingsSync {
         Store("launcher_profile_idle"),
         Store("launcher_menu_names"),
         Store("launcher_gear_panel"),
-        Store("launcher_gear_pins", perProfile = true),
+        Store("launcher_gear_pins", perProfile = true, local = setOf("started")),
         Store("launcher_menu_logo"),
         Store("youtube_settings", local = setOf("last_tab")),
         Store("onetube_background"),
@@ -188,6 +188,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.ui.screens.home.GearPanelTiles.reload(context)
+        com.nuvio.tv.ui.screens.home.GearNotifications.reload(context)
         com.nuvio.tv.ui.screens.home.GearPanelPins.reload(context)
         com.nuvio.tv.launcher.LauncherMenuLogo.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)

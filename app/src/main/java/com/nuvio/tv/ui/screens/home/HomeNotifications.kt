@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
@@ -45,7 +44,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
@@ -82,7 +80,7 @@ internal fun QuickSettingsNotifications(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val hasAccess = remember(context) { LauncherNotificationListenerService.isAccessGranted(context) }
-    val notifications by LauncherNotificationListenerService.notifications.collectAsStateWithLifecycle()
+    val notifications = rememberGearNotifications()
     LaunchedEffect(Unit) { LauncherNotificationListenerService.instance?.refreshActiveNotifications() }
 
     // Cards on their way out, until the system reports them gone.
@@ -111,9 +109,12 @@ internal fun QuickSettingsNotifications(
             if (hasAccess) {
                 Surface(
                     onClick = {
-                        fadeThen(notifications.map { it.key }) { LauncherNotificationListenerService.instance?.dismissAll() }
+                        // Only what's listed: an app kept out of the panel keeps its notifications.
+                        val keys = notifications.map { it.key }
+                        fadeThen(keys) { LauncherNotificationListenerService.instance?.let { keys.forEach(it::dismiss) } }
                         firstFocus.tryRequestFocus()
                     },
+                    modifier = Modifier.gearStop(),
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = NuvioTheme.colors.BackgroundCard,
@@ -140,7 +141,7 @@ internal fun QuickSettingsNotifications(
                     LauncherNotificationListenerService.openAccessSettings(context)
                     onDismissPanel()
                 },
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().gearStop(),
                 shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.lg)),
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = NuvioTheme.colors.BackgroundCard,
@@ -231,7 +232,7 @@ private fun NotificationCard(
             ) {
                 Surface(
                     onClick = onOpen,
-                    modifier = Modifier.weight(1f).focusRequester(bodyRequester),
+                    modifier = Modifier.weight(1f).focusRequester(bodyRequester).gearStop(),
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = androidx.compose.ui.graphics.Color.Transparent,
@@ -293,7 +294,7 @@ private fun NotificationCard(
                 }
                 Surface(
                     onClick = onDismiss,
-                    modifier = Modifier.size(36.dp),
+                    modifier = Modifier.size(36.dp).gearStop(),
                     shape = ClickableSurfaceDefaults.shape(CircleShape),
                     colors = ClickableSurfaceDefaults.colors(
                         containerColor = NuvioTheme.colors.SurfaceVariant,

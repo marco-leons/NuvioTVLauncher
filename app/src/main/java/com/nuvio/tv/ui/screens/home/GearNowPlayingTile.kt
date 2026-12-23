@@ -90,7 +90,7 @@ internal fun GearNowPlayingTile(
         Card(
             onClick = onOpen,
             onLongClick = onLongClick,
-            modifier = songModifier.weight(1f).fillMaxHeight(),
+            modifier = songModifier.gearStop().weight(1f).fillMaxHeight(),
             shape = CardDefaults.shape(WIDE_TILE_SHAPE),
             colors = quickTileColors(filled = false),
             border = CardDefaults.border(focusedBorder = Border.None),
@@ -136,6 +136,7 @@ private fun ControlButton(icon: ImageVector, label: Int, onClick: () -> Unit, on
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
+        modifier = Modifier.gearStop(),
         shape = CardDefaults.shape(CircleShape),
         colors = quickTileColors(),
         border = CardDefaults.border(focusedBorder = Border.None),

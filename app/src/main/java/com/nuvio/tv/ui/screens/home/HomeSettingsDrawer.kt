@@ -134,8 +134,8 @@ fun HomeSettingsDrawer(
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
                         move = move,
-                        onEdit = { editor.lastPage = null; mode = DrawerMode.EDIT },
-                        onChooseApps = { editor.lastPage = null; editor.choosingApps = true; mode = DrawerMode.EDIT },
+                        onEdit = { editor.lastOpened = null; mode = DrawerMode.EDIT },
+                        onChooseApps = { editor.lastOpened = null; editor.choosingApps = true; mode = DrawerMode.EDIT },
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,

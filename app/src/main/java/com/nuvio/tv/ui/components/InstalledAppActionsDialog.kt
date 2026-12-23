@@ -9,6 +9,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -17,6 +18,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ButtonDefaults
@@ -24,6 +26,9 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.ui.screens.home.GearPanelPins
+import com.nuvio.tv.ui.screens.home.GearPanelTiles
+import com.nuvio.tv.ui.screens.home.GearShortcut
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -49,7 +54,7 @@ fun InstalledAppActionsDialog(
     onSetHidden: ((Boolean) -> Unit)? = null,
     /** When given, a button hides this app from the Apps page (or shows it there again). It stays in the gear panel's Apps. */
     onSetHiddenOnPage: ((Boolean) -> Unit)? = null,
-    /** When given, a button pins this app to the side menu (or unpins it). */
+    /** When given, a button pins this app to the side menu (or unpins it), and another one does so for the gear panel. */
     onSetPinned: ((Boolean) -> Unit)? = null,
     onDismiss: () -> Unit,
     /** Home was pressed: close this and whatever opened it. */
@@ -84,6 +89,16 @@ fun InstalledAppActionsDialog(
             NuvioMenuRow(
                 stringResource(if (app.pinned) R.string.app_action_unpin_from_menu else R.string.app_action_pin_to_menu),
                 onClick = { onDismiss(); onSetPinned(!app.pinned) }
+            )
+            val context = LocalContext.current
+            val onPanel = app.packageName in remember { GearPanelPins.pins(context) }.collectAsState().value
+            NuvioMenuRow(
+                stringResource(if (onPanel) R.string.app_action_unpin_from_gear_panel else R.string.app_action_pin_to_gear_panel),
+                onClick = {
+                    onDismiss()
+                    GearPanelPins.toggle(context, app.packageName)
+                    if (!onPanel) GearPanelTiles.show(context, GearShortcut.PINNED_APPS)
+                }
             )
         }
         NuvioMenuRow(stringResource(R.string.app_action_rename), onClick = { renaming = true })
