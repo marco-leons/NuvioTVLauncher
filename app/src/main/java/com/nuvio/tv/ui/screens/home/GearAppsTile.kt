@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import android.util.LruCache
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -24,6 +25,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -49,20 +51,36 @@ internal fun rememberGearPinnedApps(): List<GearPin> {
     val context = LocalContext.current
     val pins by remember { GearPanelPins.pins(context) }.collectAsStateWithLifecycle()
     val apps = rememberAppItems(remember(pins) { pins.filter(GearPinIds::isApp) })
-    val others = rememberGearPages() + rememberGearStations() + rememberGearChannels(wanted = pins.any { it.startsWith(GearPinIds.CHANNEL) })
+    // Each kind is only read while something of it is pinned.
+    fun pinned(prefix: String) = pins.any { it.startsWith(prefix) }
+    val others = (if (pinned(GearPinIds.PAGE)) rememberGearPages() else emptyList()) +
+        (if (pinned(GearPinIds.STATION)) rememberGearStations() else emptyList()) +
+        rememberGearChannels(wanted = pinned(GearPinIds.CHANNEL))
     val byId = (apps + others).associateBy { it.id }
     return pins.mapNotNull { byId[it] }
 }
+
+/** The apps shown before, so the panel opens with them in place instead of growing once they're read again. */
+private val lastItems = LruCache<String, GearPin>(24)
+
+/** The apps Recent Apps may show, as last read, for the same reason. */
+private var lastListed = emptySet<String>()
 
 /** The names and icons of [packages]; one that isn't installed is left out. */
 @Composable
 private fun rememberAppItems(packages: List<String>): List<GearPin> {
     val context = LocalContext.current
-    return produceState(initialValue = emptyList<GearPin>(), packages) {
+    return produceState(initialValue = packages.mapNotNull(lastItems::get), packages) {
         val repo = launcherApps(context)
         value = packages.mapNotNull { packageName ->
-            repo.menuApp(packageName)?.let {
-                GearPin(packageName, it.label, Icons.Default.Apps, image = it.icon?.asImageBitmap(), glyph = it.glyph)
+            val app = repo.menuApp(packageName)
+            val last = lastItems.get(packageName)
+            when {
+                app == null -> { lastItems.remove(packageName); null }
+                // The very same item, so a card that hasn't changed isn't drawn again.
+                last != null && last.label == app.label && last.image?.asAndroidBitmap() === app.icon && last.glyph == app.glyph -> last
+                else -> GearPin(packageName, app.label, Icons.Default.Apps, image = app.icon?.asImageBitmap(), glyph = app.glyph)
+                    .also { lastItems.put(packageName, it) }
             }
         }
     }.value
@@ -80,10 +98,10 @@ internal fun rememberGearRecentApps(): List<GearPin> {
     }
     val repo = remember { launcherApps(context) }
     val recent by remember { RecentApps.packages(context) }.collectAsStateWithLifecycle()
-    val installed by repo.apps.collectAsStateWithLifecycle(initialValue = emptyList())
+    val installed by repo.apps.collectAsStateWithLifecycle(initialValue = null)
     val packages = remember(recent, installed, overApp) {
-        val listed = installed.filterNot { it.hiddenOnPage }.mapTo(mutableSetOf()) { it.packageName }
-        recent.filter { it in listed }.drop(if (overApp) 1 else 0).take(APPS_PER_LINE)
+        installed?.let { apps -> lastListed = apps.filterNot { it.hiddenOnPage }.mapTo(mutableSetOf()) { it.packageName } }
+        recent.filter { it in lastListed }.drop(if (overApp) 1 else 0).take(APPS_PER_LINE)
     }
     return rememberAppItems(packages)
 }

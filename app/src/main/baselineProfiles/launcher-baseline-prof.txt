@@ -86,3 +86,5 @@ Lcom/nuvio/tv/core/media/NowPlayingHeart*;
 HSPLcom/nuvio/tv/core/media/NowPlayingHeart*;->**(**)**
 Lcom/nuvio/tv/core/media/NowPlayingLike*;
 HSPLcom/nuvio/tv/core/media/NowPlayingLike*;->**(**)**
+Lcom/nuvio/tv/ui/screens/home/*Gear*;
+HSPLcom/nuvio/tv/ui/screens/home/*Gear*;->**(**)**

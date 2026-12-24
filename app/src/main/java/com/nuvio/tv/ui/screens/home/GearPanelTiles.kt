@@ -20,10 +20,15 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.nuvio.tv.R
@@ -37,9 +42,12 @@ import com.nuvio.tv.ui.screens.settings.SettingsSectionSpec
 import com.nuvio.tv.ui.screens.settings.settingsSearchCatalogue
 import com.nuvio.tv.ui.screens.settings.settingsSectionSpec
 import com.nuvio.tv.ui.screens.settings.visibleSettingsCategories
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 import org.json.JSONArray
 import java.util.Locale
 
@@ -151,7 +159,14 @@ internal class GearPanelSettings(val pages: List<SettingsSectionSpec>, val all: 
     fun icon(category: SettingsCategory): ImageVector? = icons[category]
 }
 
-/** The settings the panel can show, or null for the moment it takes to know the profile's Essential or Advanced mode. */
+/** The settings list last built and what it was built for: hundreds of names in two languages, too slow to redo each time the panel opens. */
+@Volatile
+private var builtSettings: Pair<Any, GearPanelSettings>? = null
+
+/**
+ * The settings the panel can show, or null for the moment it takes to know the profile's Essential or Advanced mode
+ * and to list them.
+ */
 @Composable
 internal fun rememberGearPanelSettings(
     profileViewModel: ProfileSettingsViewModel = hiltViewModel(),
@@ -168,10 +183,44 @@ internal fun rememberGearPanelSettings(
         isDebugBuild = com.nuvio.tv.BuildConfig.IS_DEBUG_BUILD,
         hasInAppUpdates = com.nuvio.tv.core.build.AppFeaturePolicy.inAppUpdatesEnabled
     ).filter { it != SettingsCategory.SEARCH }.map { settingsSectionSpec(it, essential) }
-    return remember(context, primaryProfile, essential) {
-        val english = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) })
-        GearPanelSettings(pages, settingsSearchCatalogue(pages.associate { it.category to it.title }, essential, english::getString, context::getString))
+    val key = Triple(pages, essential, LocalConfiguration.current.locales)
+    return produceState(initialValue = builtSettings?.takeIf { it.first == key }?.second, key) {
+        value = builtSettings?.takeIf { it.first == key }?.second ?: withContext(Dispatchers.Default) {
+            val english = context.createConfigurationContext(Configuration(context.resources.configuration).apply { setLocale(Locale.ENGLISH) })
+            GearPanelSettings(pages, settingsSearchCatalogue(pages.associate { it.category to it.title }, essential, english::getString, context::getString))
+        }.also { builtSettings = key to it }
+    }.value
+}
+
+private var panelWarmed = false
+
+/**
+ * Reads what the gear panel shows a few seconds after Home comes up, so its first opening isn't the slow one. Put in
+ * Home; it shows nothing, and runs once until the app restarts.
+ */
+@Composable
+internal fun WarmGearPanel() {
+    var reading by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (panelWarmed) return@LaunchedEffect
+        delay(4_000)
+        panelWarmed = true
+        reading = true
+        delay(4_000)
+        reading = false
     }
+    if (!reading) return
+    rememberGearShortcuts()
+    rememberGearPinnedApps()
+    rememberGearRecentApps()
+    if (hasSettingTiles() && rememberGearPanelSettings() != null) rememberGearSwitches()
+}
+
+/** Whether a settings page or setting was put on the panel: only then is the list of settings needed. */
+@Composable
+internal fun hasSettingTiles(): Boolean {
+    val tiles by GearPanelTiles.tiles(LocalContext.current).collectAsState()
+    return tiles.orEmpty().any { it !in GearPanelTiles.standard }
 }
 
 /** The panel's own tiles this TV has: Watch Party and Google Home aren't everywhere. */

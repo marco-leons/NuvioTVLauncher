@@ -107,16 +107,16 @@ internal fun HomeQuickSettingsPanel(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     shortcuts: List<GearShortcut> = rememberGearShortcuts(),
-    settings: GearPanelSettings? = rememberGearPanelSettings(),
+    settings: GearPanelSettings? = if (hasSettingTiles()) rememberGearPanelSettings() else null,
     pinnedApps: List<GearPin> = rememberGearPinnedApps(),
     recentApps: List<GearPin> = rememberGearRecentApps(),
-    switches: GearSwitches = rememberGearSwitches()
+    switches: GearSwitches? = if (settings != null) rememberGearSwitches() else null
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
     // Some TVs answer a page they don't have with Android's "Can't find an app" box (Shield), or with the main
     // Settings page itself: treat either as not there unless the main page is what's wanted, and try the next way.
-    val mainSettings = remember { context.packageManager.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0)?.activityInfo?.name }
+    val mainSettings by remember { lazy { context.packageManager.resolveActivity(Intent(Settings.ACTION_SETTINGS), 0)?.activityInfo?.name } }
     fun start(intent: Intent, mainIsFine: Boolean = false): Boolean = try {
         val target = context.packageManager.resolveActivity(intent, 0)?.activityInfo
         // Google TV's stand-ins (frameworkpackagestubs) answer some actions on boxes without that page (Shield's
@@ -191,8 +191,6 @@ internal fun HomeQuickSettingsPanel(
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
     val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
-    val googleHomePanel = remember { googleHomePanelIntent(context) }
-    val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
     val tileIds = GearPanelTiles.tiles(context).collectAsState().value.orEmpty()
     val shortcutsById = shortcuts.associateBy { it.id }
@@ -250,11 +248,11 @@ internal fun HomeQuickSettingsPanel(
         // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
         // Shield answers the standard Sound page with nothing at all, so its own page comes first.
         GearShortcut.AUDIO_OUTPUT ->
-            if (audioOutputPicker?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true, tvAction = TV_SOUND_ACTION) else Unit
+            if (audioOutputPickerIntent(context)?.let { start(it) } != true) openSystem(Settings.ACTION_SOUND_SETTINGS, SOUND_PAGES, namedFirst = true, tvAction = TV_SOUND_ACTION) else Unit
         GearShortcut.ACCESSIBILITY -> openSystem(Settings.ACTION_ACCESSIBILITY_SETTINGS, ACCESSIBILITY_PAGES)
         // Google TV's own Google Home panel (smart home devices), where the TV has one; as Projectivy does.
         GearShortcut.GOOGLE_HOME -> {
-            runCatching { googleHomePanel?.let(context::startActivity) }
+            runCatching { googleHomePanelIntent(context)?.let(context::startActivity) }
             onDismiss()
         }
     }
@@ -281,11 +279,11 @@ internal fun HomeQuickSettingsPanel(
         // Without a name for the moment before the settings are known, so the tiles don't jump.
         val setting = settings?.byId?.get(id)
         val icon = setting?.let { settings.icon(it.category) } ?: Icons.Default.Settings
-        val switch = setting?.let(switches::find)
+        val switch = setting?.let { switches?.find(it) }
             ?: return QuickTile(icon, setting?.title.orEmpty(), null) { setting?.let(::openSetting) }
         val on = remember(switch) { switch.on }.collectAsState(initial = null).value
         return QuickTile(icon, setting.title, on?.let { stringResource(if (it) R.string.gear_panel_on else R.string.gear_panel_off) }.orEmpty(), on = on) {
-            switches.toggle(switch)
+            switches?.toggle(switch)
         }
     }
 
@@ -407,7 +405,7 @@ internal fun HomeQuickSettingsPanel(
                 GearPanelTiles.set(context, tileIds - id)
             })
             if (id == GearShortcut.PINNED_APPS.id) NuvioMenuRow(stringResource(R.string.gear_panel_choose_apps), onClick = { menuFor = null; onChooseApps() })
-            settings?.byId?.get(id)?.takeIf { switches.find(it) != null }?.let { setting ->
+            settings?.byId?.get(id)?.takeIf { switches?.find(it) != null }?.let { setting ->
                 NuvioMenuRow(stringResource(R.string.gear_panel_open_setting), onClick = { menuFor = null; openSetting(setting) })
             }
             NuvioMenuRow(stringResource(R.string.gear_panel_edit), onClick = { menuFor = null; onEdit() })

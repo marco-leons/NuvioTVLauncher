@@ -654,7 +654,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GearPanelEditor.kt`: GearPanelEditorState, GearPanelEditor()
 - `GearPanelFocus.kt`: GearPanelFocus, nextStop(), nextOnLine(), LocalGearPanelFocus, gearStop()
 - `GearPanelPins.kt`: GearPanelPins
-- `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
+- `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), WarmGearPanel(), hasSettingTiles(), rememberGearShortcuts()
 - `GearPinPages.kt`: GearPin, GearPinIds, GearPage, GearPinsEntryPoint, rememberGearPinsEntryPoint(), rememberGearPages(), rememberGearStations(), rememberGearChannels(), favoriteChannels(), openGearPin()
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `GearSwitches.kt`: GearSwitch, GearSwitches, GearSwitchesEntryPoint, rememberGearSwitches()
