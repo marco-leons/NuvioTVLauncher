@@ -84,7 +84,9 @@ internal fun GearPanelEditor(
     var typing by remember { mutableStateOf(false) }
 
     val page = settings?.pages?.firstOrNull { it.category == state.page }
-    LaunchedEffect(page?.category, state.query, settings != null, state.choosingApps, state.choosingNotifications) {
+    // Settings that arrive late only matter for the page to go back to; otherwise they'd pull the focus up to Search.
+    val listReady = settings != null || state.lastOpened == null
+    LaunchedEffect(page?.category, state.query, listReady, state.choosingApps, state.choosingNotifications) {
         // A page opens on its first row; back in the list, on the page that was open.
         repeat(20) {
             withFrameNanos { }
