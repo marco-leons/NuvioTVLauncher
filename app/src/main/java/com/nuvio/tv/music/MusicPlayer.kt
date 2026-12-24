@@ -76,8 +76,6 @@ object MusicPlayer {
         val repeatMode: RepeatMode = RepeatMode.OFF,
         val shuffle: Boolean = false,
         val error: String? = null,
-        val sleepTimerMinutes: Int? = null,
-        val sleepTimerRemainingMs: Long? = null,
         val videoAvailable: Boolean = false,
         val videoLoading: Boolean = false,
         val videoSong: Song? = null
@@ -108,7 +106,6 @@ object MusicPlayer {
     private var listenPlayedMs = 0L
     private var listenRecorded = false
     private var lastListenTickMs = 0L
-    private var sleepTimerEndsAt: Long? = null
     /** The queue before shuffle; used to restore the original order. */
     private var originalQueue: List<Song> = emptyList()
     private var resolvedVideoSong: Song? = null
@@ -587,24 +584,6 @@ object MusicPlayer {
         musicEqualizerRenderersFactory?.notifyEqualizerRequirementChanged()
     }
 
-    /** [minutes] null or zero clears the timer; otherwise playback pauses when it expires. */
-    fun setSleepTimer(minutes: Int?) {
-        if (minutes == null || minutes <= 0) {
-            sleepTimerEndsAt = null
-            _state.update {
-                it.copy(sleepTimerMinutes = null, sleepTimerRemainingMs = null)
-            }
-        } else {
-            sleepTimerEndsAt = SystemClock.elapsedRealtime() + minutes * 60_000L
-            _state.update {
-                it.copy(
-                    sleepTimerMinutes = minutes,
-                    sleepTimerRemainingMs = minutes * 60_000L
-                )
-            }
-        }
-    }
-
     fun startRadio(seed: Song) {
         if (seed.videoId.isBlank() || MusicAddonRegistry.isAddonTrack(seed.videoId)) return
         scope.launch {
@@ -683,7 +662,6 @@ object MusicPlayer {
         videoJob?.cancel()
         fadeJob?.cancel()
         fadeOutStarted = false
-        sleepTimerEndsAt = null
         player?.volume = 1f
         player?.stop()
         player?.clearMediaItems()
@@ -699,7 +677,6 @@ object MusicPlayer {
         tickerJob?.cancel()
         fadeJob?.cancel()
         tickerJob = null
-        sleepTimerEndsAt = null
         MusicEqualizer.release()
         runCatching { session?.release() }
         session = null
@@ -1223,24 +1200,6 @@ object MusicPlayer {
                         persistQueue()
                     }
                     maybeFadeOut()
-                }
-                val end = sleepTimerEndsAt
-                if (end != null) {
-                    val remaining = (end - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
-                    if (remaining == 0L) {
-                        sleepTimerEndsAt = null
-                        p?.pause()
-                        _state.update {
-                            it.copy(
-                                isPlaying = false,
-                                sleepTimerMinutes = null,
-                                sleepTimerRemainingMs = null
-                            )
-                        }
-                        persistQueue()
-                    } else {
-                        _state.update { it.copy(sleepTimerRemainingMs = remaining) }
-                    }
                 }
                 delay(if (fastProgress) 200L else 500L)
             }

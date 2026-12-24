@@ -528,9 +528,9 @@ private class SettingsSearchGroup(
     private val add: (SettingsSearchResult) -> Unit,
 ) {
     fun row(@StringRes title: Int, @StringRes description: Int? = null) =
-        row(string(title), description?.let(string).orEmpty(), englishString(title))
+        row(string(title), description?.let(string).orEmpty(), englishString(title), title)
 
-    fun row(title: String, description: String = "", englishTitle: String = title) {
-        add(SettingsSearchResult(destination.category, title, breadcrumb, description, destination, englishTitle))
+    fun row(title: String, description: String = "", englishTitle: String = title, @StringRes titleRes: Int? = null) {
+        add(SettingsSearchResult(destination.category, title, breadcrumb, description, destination, englishTitle, titleRes))
     }
 }

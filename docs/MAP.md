@@ -118,6 +118,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
+- `RecentApps.kt`: RecentApps
 
 ## tv/core/audio
 
@@ -177,6 +178,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/media
 
 - `NowPlaying.kt`: NowPlayingSource, NowPlayingInfo, NowPlaying
+- `SleepTimer.kt`: SleepTimer, SleepTimerReceiver, rememberSleepTimerMinutesLeft()
 
 ## tv/core/network
 
@@ -354,7 +356,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvPlaybackRecording.kt`: playSavedRecording(), awaitRecordingPosition(), reloadSavedRecording(), recoverSavedRecording(), checkRecordingStall(), recordingPlaybackEnded(), noRoomNotice(), resumePlain(), resumeShift(), stopShift()
 - `LiveTvPlaybackRecovery.kt`: catchupSeekInStream(), replaySavedMs(), catchupIsHls(), saveFallback(), cancelCatchupLead(), tryLeadSeek(), tsLinkFor(), isMalformedManifest(), markStarting(), clearStarting(), +10
 - `LiveTvPlaybackShift.kt`: withAudioSync(), stopReplayCache(), setBufferStorage(), retireDirectResponse(), bufferFailed(), goLiveFresh(), watchFullscreen(), reloadShiftAt(), shiftEarliestWallMs(), hasFastHistory(), +11
-- `LiveTvPlaybackStall.kt`: setSleepTimer(), startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
+- `LiveTvPlaybackStall.kt`: startStallWatch(), setCatchupTitle(), restartStalker(), bufferResolver(), disconnectForBackground()
 - `LiveTvPlaybackTracks.kt`: seekBy(), captionsOn(), saveCaptionChoice(), applySavedCaptions(), toggleCaptions(), pickSubtitle(), watchCaptions(), primaryCaption(), moreCaptionTracks(), captionsNote(), +8
 - `LiveTvPlaybackTune.kt`: frameRateDiagnostics(), resetFrameRate(), playListChannel(), playListSource(), listChannelEnded(), stopListChannel(), playAddon(), playResolved(), checkCatchupClock(), streamWallMs(), +3
 - `LiveVideoZoomViewModel.kt`: LiveVideoZoomViewModel
@@ -420,7 +422,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvViewModelBuildUi.kt`: sameForLiveTvLists(), buildUi(), channelInGroup()
 - `LiveTvViewModelCatchup.kt`: playCatchup(), startCatchup(), warnZoneUnknown(), catchupPrefersHls(), followCatchup(), catchupStartPossible(), canWatchFromStart(), vmText(), restartLabel(), watchFromStart(), +4
 - `LiveTvViewModelChannels.kt`: previewGuideChannel(), preview(), isAdultChannel(), recentForPanel(), clearRecent(), removeFromRecent(), releaseRecentOrder(), rowListChannels(), channelsWithHidden(), groupsWithHidden(), +12
-- `LiveTvViewModelControls.kt`: pictureShapeOf(), setPictureShape(), sameForLists(), selectGroup(), setSleepTimer(), recordQuality(), toggleReminder(), parentalEnabled(), unlockGroup(), isGroupLockSet(), +6
+- `LiveTvViewModelControls.kt`: pictureShapeOf(), setPictureShape(), sameForLists(), selectGroup(), recordQuality(), toggleReminder(), parentalEnabled(), unlockGroup(), isGroupLockSet(), setGroupLocked(), +5
 - `LiveTvViewModelDetails.kt`: posterFor(), recordingPosterFor(), details(), channelAbout(), showNames247(), channelPoster(), findInNuvio(), rememberPriority(), renameChannel(), setChannelLogo(), +2
 - `LiveTvViewModelEditing.kt`: toggleFavorite(), moveFavorite(), channelsInGroup(), saveFavorites(), hideChannel(), hideGroup(), refresh(), ensureEpgLists(), releaseEpgLists(), setChannelNumber(), +26
 - `LiveTvViewModelGuide.kt`: ensureGuideRange(), searchGuideAirings(), searchUpcomingGuide(), ensureGroupFullRange(), ensureChannelSchedule(), ensureSchedulePreview(), releaseScheduleViewport(), loadCatchupArchive(), loadMissingListings(), ensureEpgDetails(), +7
@@ -631,11 +633,17 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
+- `GearAppsTile.kt`: rememberGearPinnedApps(), rememberGearRecentApps(), GearAppsTile()
+- `GearNotifications.kt`: GearNotifications, rememberGearNotifications(), GearNotificationsPicker()
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), wideTileFrame(), GearNowPlayingTile()
 - `GearPanelActivity.kt`: GearPanelActivity
 - `GearPanelEditor.kt`: GearPanelEditorState, GearPanelEditor()
+- `GearPanelFocus.kt`: GearPanelFocus, nextStop(), nextOnLine(), LocalGearPanelFocus, gearStop()
+- `GearPanelPins.kt`: GearPanelPins
 - `GearPanelTiles.kt`: GearShortcut, GearPanelTiles, moveGearTile(), gearTileId, GearPanelSettings, rememberGearPanelSettings(), rememberGearShortcuts()
-- `GearPinnedAppsTile.kt`: rememberGearPinnedApps(), GearPinnedAppsTile()
+- `GearPinPages.kt`: GearPin, GearPinIds, GearPage, GearPinsEntryPoint, rememberGearPinsEntryPoint(), rememberGearPages(), rememberGearStations(), rememberGearChannels(), favoriteChannels(), openGearPin()
+- `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
+- `GearSwitches.kt`: GearSwitch, GearSwitches, GearSwitchesEntryPoint, rememberGearSwitches()
 - `HeroLanding.kt`: HeroLanding, HeroLandingHost(), hiddenUnderHeroLanding()
 - `HeroLandingSlides.kt`: HeroLandingSlides()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
@@ -960,6 +968,11 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 
+## app/src/test/java/com/nuvio/tv/core/media
+
+- `NowPlayingOpenTest.kt`: NowPlayingOpenTest
+- `SleepTimerTest.kt`: SleepTimerTest
+
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `FrameRateUtilsHlsProbeTest.kt`: FrameRateUtilsHlsProbeTest
@@ -1070,7 +1083,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `GearPanelFocusTest.kt`: GearPanelFocusTest
+- `GearPanelPinsTest.kt`: GearPanelPinsTest
 - `GearPanelTilesTest.kt`: GearPanelTilesTest
+- `GearPinPagesTest.kt`: GearPinPagesTest
+- `GearSwitchesTest.kt`: GearSwitchesTest
 - `HomeProfileSwitchIsolationTest.kt`: HomeProfileSwitchIsolationTest
 - `HomeSmoothnessStartupTest.kt`: HomeSmoothnessStartupTest
 - `HomeStartupReviewFixesTest.kt`: HomeStartupReviewFixesTest

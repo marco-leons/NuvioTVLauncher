@@ -6,7 +6,9 @@ import androidx.annotation.StringRes
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.Bluetooth
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.MusicNote
@@ -45,11 +47,14 @@ import java.util.Locale
 internal enum class GearShortcut(val id: String, @param:StringRes val label: Int, val icon: ImageVector) {
     /** Two tiles wide, and only there while something plays: see [GearNowPlayingTile]. */
     NOW_PLAYING("now_playing", R.string.launcher_settings_section_now_playing, Icons.Default.MusicNote),
-    /** Two tiles wide, and only there with an app pinned to the side menu: see [GearPinnedAppsTile]. */
+    /** Two tiles wide, and only there with an app to show: see [GearPanelPins] and [GearAppsTile]. */
     PINNED_APPS("pinned_apps", R.string.gear_panel_pinned_apps, Icons.Default.PushPin),
+    /** Two tiles wide, and only there once an app has been used: see [com.nuvio.tv.core.apps.RecentApps]. */
+    RECENT_APPS("recent_apps", R.string.gear_panel_recent_apps, Icons.Default.History),
     APPS("apps", R.string.apps_title, Icons.Default.Apps),
     LAUNCHER_SETTINGS("launcher_settings", R.string.home_drawer_nuvio_settings, Icons.Default.Home),
     LIBRARY("library", R.string.quick_settings_library, Icons.Default.VideoLibrary),
+    SLEEP_TIMER("sleep_timer", R.string.music_settings_sleep_timer, Icons.Default.Bedtime),
     WATCH_PARTY("watch_party", R.string.party_title, Icons.Rounded.Groups),
     SCREENSAVER("screensaver", R.string.quick_settings_screensaver, Icons.Default.Wallpaper),
     NETWORK("network", R.string.quick_settings_network, Icons.Default.SettingsEthernet),
@@ -65,28 +70,57 @@ internal enum class GearShortcut(val id: String, @param:StringRes val label: Int
  * stored until it's changed, so an untouched panel gets new standard tiles. Settings Sync carries it to other TVs.
  */
 internal object GearPanelTiles {
-    private const val PREFS = "launcher_gear_panel"
+    /** [GearNotifications] keeps its choice in the same file. */
+    const val PREFS = "launcher_gear_panel"
     private const val KEY = "tiles"
+    /** Saved since the cards were added: a list from before gets them on top, once. */
+    private const val KEY_HAS_CARDS = "has_cards"
     val standard: List<String> = GearShortcut.entries.map { it.id }
+    /** The tiles a whole line wide, which go on top unless they're moved. */
+    val cards: List<String> = listOf(GearShortcut.NOW_PLAYING, GearShortcut.PINNED_APPS, GearShortcut.RECENT_APPS).map { it.id }
 
     private val _tiles = MutableStateFlow<List<String>?>(null)
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun tiles(context: Context): StateFlow<List<String>?> {
-        if (_tiles.value == null) _tiles.value = decode(prefs(context).getString(KEY, null)) ?: standard
+        if (_tiles.value == null) {
+            val saved = decode(prefs(context).getString(KEY, null))
+            if (saved != null && !prefs(context).getBoolean(KEY_HAS_CARDS, false)) set(context, withCardsOnTop(saved))
+            else _tiles.value = saved ?: standard
+        }
         return _tiles
     }
 
     fun set(context: Context, tiles: List<String>) {
-        prefs(context).edit().putString(KEY, JSONArray(tiles).toString()).apply()
+        prefs(context).edit().putString(KEY, JSONArray(tiles).toString()).putBoolean(KEY_HAS_CARDS, true).apply()
         _tiles.value = tiles
     }
 
-    /** Adds the tile at the end, or takes it off. */
+    internal fun withCardsOnTop(tiles: List<String>): List<String> = cards + (tiles - cards.toSet())
+
+    /** Adds the tile at the end (a card on top), or takes it off. */
     fun toggle(context: Context, id: String) {
         val now = tiles(context).value.orEmpty()
-        set(context, if (id in now) now - id else now + id)
+        set(
+            context,
+            when (id) {
+                in now -> now - id
+                in cards -> cardOnTop(now, id)
+                else -> now + id
+            }
+        )
+    }
+
+    /** Puts the panel's own tile [shortcut] back when it was taken off. */
+    fun show(context: Context, shortcut: GearShortcut) {
+        if (shortcut.id !in tiles(context).value.orEmpty()) toggle(context, shortcut.id)
+    }
+
+    /** [card] above everything but the cards that go before it and are still on top. */
+    internal fun cardOnTop(tiles: List<String>, card: String): List<String> {
+        val before = tiles.takeWhile { it in cards && cards.indexOf(it) < cards.indexOf(card) }.size
+        return tiles.take(before) + card + tiles.drop(before)
     }
 
     /** Settings Sync wrote this from another TV: read it again. */

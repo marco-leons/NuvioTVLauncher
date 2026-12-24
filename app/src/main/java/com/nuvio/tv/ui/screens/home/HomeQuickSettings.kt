@@ -19,10 +19,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.collectAsState
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
@@ -31,6 +32,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -44,11 +46,20 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key as keyOf
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -59,12 +70,12 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.settings.SettingsSearchResult
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -88,6 +99,7 @@ internal fun HomeQuickSettingsPanel(
     firstFocus: FocusRequester,
     move: AppMoveState,
     onEdit: () -> Unit,
+    onChooseApps: () -> Unit,
     onOpenApps: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     onOpenLibrary: () -> Unit,
@@ -96,7 +108,9 @@ internal fun HomeQuickSettingsPanel(
     modifier: Modifier = Modifier,
     shortcuts: List<GearShortcut> = rememberGearShortcuts(),
     settings: GearPanelSettings? = rememberGearPanelSettings(),
-    pinnedApps: List<DrawerItem> = rememberGearPinnedApps()
+    pinnedApps: List<GearPin> = rememberGearPinnedApps(),
+    recentApps: List<GearPin> = rememberGearRecentApps(),
+    switches: GearSwitches = rememberGearSwitches()
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
@@ -188,6 +202,7 @@ internal fun HomeQuickSettingsPanel(
         when (it) {
             GearShortcut.NOW_PLAYING.id -> nowPlaying != null
             GearShortcut.PINNED_APPS.id -> pinnedApps.isNotEmpty()
+            GearShortcut.RECENT_APPS.id -> recentApps.isNotEmpty()
             else -> true
         }
     }.filter { it in shortcutsById || settings?.byId?.containsKey(it) ?: (it !in GearPanelTiles.standard) }
@@ -203,6 +218,7 @@ internal fun HomeQuickSettingsPanel(
         if (!panelFocused) firstFocus.tryRequestFocus()
     }
 
+    var sleepTimerOpen by remember { mutableStateOf(false) }
     fun openShortcut(shortcut: GearShortcut) = when (shortcut) {
         // Button Mapper's own action: it also brings Nuvio to the front when the panel is open over another app.
         GearShortcut.NOW_PLAYING -> {
@@ -210,13 +226,14 @@ internal fun HomeQuickSettingsPanel(
             onDismiss()
         }
         GearShortcut.APPS -> onOpenApps()
-        GearShortcut.PINNED_APPS -> Unit // Its card opens the apps itself.
+        GearShortcut.PINNED_APPS, GearShortcut.RECENT_APPS -> Unit // Their cards open the apps themselves.
         GearShortcut.LAUNCHER_SETTINGS -> {
             // Opens Settings on Home, its first page.
             com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.HOME_HEADER
             onDismiss(); onOpenNuvioSettings()
         }
         GearShortcut.LIBRARY -> { onDismiss(); onOpenLibrary() }
+        GearShortcut.SLEEP_TIMER -> sleepTimerOpen = true
         GearShortcut.WATCH_PARTY -> { onDismiss(); onOpenWatchParty() }
         // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
         GearShortcut.SCREENSAVER -> {
@@ -242,40 +259,68 @@ internal fun HomeQuickSettingsPanel(
         }
     }
 
+    fun openSetting(setting: SettingsSearchResult) {
+        com.nuvio.tv.launcher.SettingsCategoryLaunch.request(setting)
+        onDismiss(); onOpenNuvioSettings()
+    }
+
     @Composable
     fun tile(id: String): QuickTile {
         shortcutsById[id]?.let { shortcut ->
             return QuickTile(
                 shortcut.icon,
                 stringResource(shortcut.label),
-                audioOutput.takeIf { shortcut == GearShortcut.AUDIO_OUTPUT },
+                when (shortcut) {
+                    GearShortcut.AUDIO_OUTPUT -> audioOutput
+                    GearShortcut.SLEEP_TIMER -> sleepTimerTileValue()
+                    else -> null
+                },
                 art = shortcut == GearShortcut.SCREENSAVER
             ) { openShortcut(shortcut) }
         }
         // Without a name for the moment before the settings are known, so the tiles don't jump.
         val setting = settings?.byId?.get(id)
-        return QuickTile(setting?.let { settings.icon(it.category) } ?: Icons.Default.Settings, setting?.title.orEmpty(), null) {
-            if (setting != null) {
-                com.nuvio.tv.launcher.SettingsCategoryLaunch.request(setting)
-                onDismiss(); onOpenNuvioSettings()
-            }
+        val icon = setting?.let { settings.icon(it.category) } ?: Icons.Default.Settings
+        val switch = setting?.let(switches::find)
+            ?: return QuickTile(icon, setting?.title.orEmpty(), null) { setting?.let(::openSetting) }
+        val on = remember(switch) { switch.on }.collectAsState(initial = null).value
+        return QuickTile(icon, setting.title, on?.let { stringResource(if (it) R.string.gear_panel_on else R.string.gear_panel_off) }.orEmpty(), on = on) {
+            switches.toggle(switch)
         }
     }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.onFocusChanged { panelFocused = it.hasFocus }.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+    val lines = remember { GearPanelFocus() }
+    CompositionLocalProvider(LocalGearPanelFocus provides lines) { Column(
+        modifier
+            .onFocusChanged { panelFocused = it.hasFocus }
+            .onPreviewKeyEvent { event ->
+                // A tile being carried takes the arrows itself.
+                if (move.carrying != null || event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+                when (event.keyOf) {
+                    Key.DirectionUp -> lines.move(down = false)
+                    Key.DirectionDown -> lines.move(down = true)
+                    Key.DirectionLeft -> lines.moveAlong(right = false)
+                    Key.DirectionRight -> lines.moveAlong(right = true)
+                    else -> false
+                }
+            }
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        Row(
+            Modifier.fillMaxWidth().padding(start = 4.dp, bottom = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
             Column(Modifier.weight(1f)) {
-                // The weather to the right of the date (the same reading as under Home's clock).
-                // A thin divider and the weather in the clock's white keep it a separate item from the date.
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
-                    if (showWeather && HomeWeather.now.collectAsState().value != null) {
-                        Box(Modifier.width(1.dp).height(16.dp).background(NuvioTheme.colors.TextSecondary.copy(alpha = 0.35f)))
-                    }
+                Text(timeText, style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+                // The date and the weather (the same reading as under Home's clock) are one quiet line under the time.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    Text(dateText, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
                     if (showWeather) HomeWeatherInline()
                 }
-                Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
             }
             PanelButton(
                 Icons.Default.Edit,
@@ -298,17 +343,23 @@ internal fun HomeQuickSettingsPanel(
         ) {
             var column = 0
             shown.forEachIndexed { index, id ->
-                val wide = id == GearShortcut.NOW_PLAYING.id || id == GearShortcut.PINNED_APPS.id
+                val apps = when (id) {
+                    GearShortcut.PINNED_APPS.id -> pinnedApps
+                    GearShortcut.RECENT_APPS.id -> recentApps
+                    else -> null
+                }
+                val wide = apps != null || id == GearShortcut.NOW_PLAYING.id
                 // A wide card starts a line of its own: a gap after a tile left alone above it.
                 if (wide && column == 1) { Spacer(Modifier.weight(1f)); column = 0 }
                 key(id) {
                     val focus = Modifier.focusRequester(tileFocus.getOrPut(id) { FocusRequester() })
                         .then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                    if (id == GearShortcut.PINNED_APPS.id) {
-                        GearPinnedAppsTile(
-                            apps = pinnedApps,
+                    if (apps != null) {
+                        GearAppsTile(
+                            title = if (id == GearShortcut.RECENT_APPS.id) stringResource(R.string.gear_panel_recent_apps) else null,
+                            apps = apps,
                             firstModifier = focus,
-                            onOpen = { com.nuvio.tv.launcher.LauncherMenuActions.open(it); onDismiss() },
+                            onOpen = { openGearPin(context, it); onDismiss() },
                             onLongClick = { menuFor = id },
                             moving = move.carrying == id
                         )
@@ -321,7 +372,7 @@ internal fun HomeQuickSettingsPanel(
                             moving = move.carrying == id
                         )
                     } else {
-                        QuickSettingsTile(tile(id), Modifier.weight(1f).then(focus), moving = move.carrying == id, onLongClick = { menuFor = id })
+                        QuickSettingsTile(tile(id), Modifier.weight(1f).then(focus).gearStop(), moving = move.carrying == id, onLongClick = { menuFor = id })
                     }
                 }
                 if (!wide) column = 1 - column
@@ -329,7 +380,9 @@ internal fun HomeQuickSettingsPanel(
             if (column == 1) Spacer(Modifier.weight(1f))
         }
         if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
-    }
+    } }
+
+    if (sleepTimerOpen) GearSleepTimerMenu(onDismiss = { sleepTimerOpen = false }, onHome = onDismiss)
 
     menuFor?.let { id ->
         val first = remember { FocusRequester() }
@@ -353,6 +406,10 @@ internal fun HomeQuickSettingsPanel(
                 (tileFocus[next] ?: firstFocus).tryRequestFocus()
                 GearPanelTiles.set(context, tileIds - id)
             })
+            if (id == GearShortcut.PINNED_APPS.id) NuvioMenuRow(stringResource(R.string.gear_panel_choose_apps), onClick = { menuFor = null; onChooseApps() })
+            settings?.byId?.get(id)?.takeIf { switches.find(it) != null }?.let { setting ->
+                NuvioMenuRow(stringResource(R.string.gear_panel_open_setting), onClick = { menuFor = null; openSetting(setting) })
+            }
             NuvioMenuRow(stringResource(R.string.gear_panel_edit), onClick = { menuFor = null; onEdit() })
         }
     }
@@ -396,12 +453,23 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
         ?.let { Intent().setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 }.getOrNull()
 
-private class QuickTile(val icon: ImageVector, val label: String, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
+/** [on]: a setting the tile switches, and whether it's on. */
+private class QuickTile(
+    val icon: ImageVector,
+    val label: String,
+    val value: String?,
+    val art: Boolean = false,
+    val on: Boolean? = null,
+    val onClick: () -> Unit
+)
 
-/** The panel's buttons: frosted, white with dark text when focused. [filled] off: nothing drawn until it's focused. */
+/**
+ * The panel's buttons: frosted, white with dark text when focused. [filled] off: nothing drawn until it's focused.
+ * [lit]: a switch that's on.
+ */
 @Composable
-internal fun quickTileColors(filled: Boolean = true) = CardDefaults.colors(
-    containerColor = Color.White.copy(alpha = if (filled) 0.10f else 0f),
+internal fun quickTileColors(filled: Boolean = true, lit: Boolean = false) = CardDefaults.colors(
+    containerColor = Color.White.copy(alpha = if (lit) 0.28f else if (filled) 0.10f else 0f),
     contentColor = Color.White,
     focusedContainerColor = Color.White,
     focusedContentColor = Color(0xFF0E2433)
@@ -415,9 +483,12 @@ private fun QuickSettingsTile(tile: QuickTile, modifier: Modifier = Modifier, mo
     Card(
         onClick = tile.onClick,
         onLongClick = onLongClick,
-        modifier = modifier,
+        modifier = if (tile.on == null) modifier else modifier.semantics {
+            role = Role.Switch
+            toggleableState = ToggleableState(tile.on)
+        },
         shape = CardDefaults.shape(shape),
-        colors = quickTileColors(),
+        colors = quickTileColors(lit = tile.on == true),
         border = CardDefaults.border(border = if (moving) movingBorder else Border.None, focusedBorder = if (moving) movingBorder else Border.None),
         scale = CardDefaults.scale(focusedScale = if (moving) 1.08f else 1.03f)
     ) {
@@ -479,14 +550,11 @@ private fun ScreensaverTileArt(modifier: Modifier) {
 @Composable
 private fun PanelButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    Column(
-        Modifier.width(64.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
+    // The name hangs below the button without taking room, so the button stays level with the clock.
+    Box(Modifier.size(44.dp), contentAlignment = Alignment.Center) {
         Card(
             onClick = onClick,
-            modifier = modifier.onFocusChanged { focused = it.hasFocus },
+            modifier = modifier.gearStop().onFocusChanged { focused = it.hasFocus },
             shape = CardDefaults.shape(CircleShape),
             colors = quickTileColors(),
             border = CardDefaults.border(focusedBorder = Border.None),
@@ -501,12 +569,12 @@ private fun PanelButton(icon: ImageVector, label: String, modifier: Modifier = M
                 )
             }
         }
-        Text(
+        if (focused) Text(
             label,
             style = MaterialTheme.typography.labelSmall,
             color = NuvioTheme.colors.TextSecondary,
             maxLines = 1,
-            modifier = Modifier.alpha(if (focused) 1f else 0f)
+            modifier = Modifier.align(Alignment.BottomCenter).offset(y = 20.dp).wrapContentWidth(unbounded = true)
         )
     }
 }

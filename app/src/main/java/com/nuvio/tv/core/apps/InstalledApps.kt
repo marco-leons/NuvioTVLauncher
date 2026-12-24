@@ -120,6 +120,7 @@ class InstalledAppsRepository @Inject constructor(
             profileManager.activeProfileId.collect { id ->
                 // Always read again: a profile that existed before gets its one-time copy only now (see ActiveProfile).
                 readSaved(prefsFor(id))
+                com.nuvio.tv.ui.screens.home.GearPanelPins.startFrom(context, id, savedPinned.value)
             }
         }
         kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
@@ -402,7 +403,7 @@ class InstalledAppsRepository @Inject constructor(
             ?: return false
         return runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }.isSuccess
+        }.isSuccess.also { opened -> if (opened) RecentApps.note(context, packageName) }
     }
 
     /**

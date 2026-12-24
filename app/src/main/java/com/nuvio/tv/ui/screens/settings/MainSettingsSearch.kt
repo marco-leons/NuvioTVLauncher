@@ -47,6 +47,8 @@ internal data class SettingsSearchResult(
     val destination: SettingsSearchDestination? = null,
     /** The title in English whatever the app's language, for saving which setting it is. */
     val stableTitle: String = title,
+    /** The title's string resource, for the rows named by one. */
+    @param:androidx.annotation.StringRes val titleRes: Int? = null,
 )
 
 internal class SettingsSearchJump(val destination: SettingsSearchDestination, val title: String) {

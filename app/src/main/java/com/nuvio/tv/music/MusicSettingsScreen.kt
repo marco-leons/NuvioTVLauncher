@@ -39,6 +39,8 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.media.SleepTimer
+import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
 import com.nuvio.tv.core.audio.SevenBandPreset
 import com.nuvio.tv.radio.RadioBrowserApi
 import com.nuvio.tv.radio.RadioCategory
@@ -318,21 +320,19 @@ private fun MusicPageRows() {
 
 @Composable
 private fun SleepTimerRow() {
-    val playback by MusicPlayer.state.collectAsState()
-    val remaining = playback.sleepTimerRemainingMs
+    val context = LocalContext.current
+    val timer by SleepTimer.running(context).collectAsState()
 
     SettingsSectionLabel(stringResource(R.string.music_mx_h_timer))
     PageChoice(
         label = stringResource(R.string.music_settings_sleep_timer),
-        description = if (playback.sleepTimerMinutes != null && remaining != null) {
-            stringResource(R.string.music_settings_pauses_in, formatMusicTime(remaining))
-        } else {
-            stringResource(R.string.music_settings_pauses_after)
-        },
-        options = listOf<Int?>(null, 15, 30, 45, 60, 90),
-        selected = playback.sleepTimerMinutes,
+        description = rememberSleepTimerMinutesLeft()
+            ?.let { stringResource(R.string.music_settings_pauses_in, stringResource(R.string.music_mx_timer_minutes, it)) }
+            ?: stringResource(R.string.music_settings_pauses_after),
+        options = listOf(null) + SleepTimer.OPTIONS,
+        selected = timer?.minutes,
         optionLabel = { if (it == null) stringResource(R.string.music_mx_off) else stringResource(R.string.music_mx_timer_minutes, it) },
-        onSelect = MusicPlayer::setSleepTimer
+        onSelect = { SleepTimer.set(context, it) }
     )
 }
 

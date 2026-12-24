@@ -104,6 +104,8 @@ class AndroidButtonActionPlatformBridge(
         }.isSuccess
         if (!launched) {
             showMissingAppToast(appLabel.ifBlank { cleanPkg })
+        } else {
+            com.nuvio.tv.core.apps.RecentApps.note(context, cleanPkg)
         }
         return launched
     }

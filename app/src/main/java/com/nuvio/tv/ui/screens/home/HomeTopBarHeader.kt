@@ -351,7 +351,7 @@ fun HomeTopBarHeader(
                     modifier = Modifier.size(18.dp)
                 )
                 // With the bell hidden the notifications live in the gear panel: a dot says some are waiting there.
-                if (notificationCount > 0 && LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) {
+                if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots() && rememberGearNotifications().isNotEmpty()) {
                     Box(
                         modifier = Modifier
                             .align(Alignment.TopEnd)
