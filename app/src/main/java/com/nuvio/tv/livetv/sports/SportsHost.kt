@@ -135,8 +135,7 @@ fun SportsHost(navController: NavController) {
             val manual = f.reminders.mapNotNull { r -> events.firstOrNull { it.id == r.eventId } }
             val auto = if (s.remindMyTeams) events.filter { ev ->
                 ev.state == GameState.PRE && ev.hasTime && ev.source != EventSource.GUIDE &&
-                    (ev.leagueId in f.leagues || ev.sides.any { f.followsTeam(ev.leagueId, it.team.id) } ||
-                        (ev.leagueId in f.pins && SportsCatalog.league(ev.leagueId)?.kind == LeagueKind.EVENT))
+                    f.remindsOf(ev.leagueId, ev.sides.map { it.team.id })
             } else emptyList()
             val next = (manual + auto).distinctBy { it.id }.firstOrNull { ev ->
                 ev.id !in shown && ev.hasTime && now >= ev.startMs - lead - 30_000 && now < ev.startMs + 10 * 60_000L

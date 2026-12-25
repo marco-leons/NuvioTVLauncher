@@ -151,6 +151,8 @@ fun NuvioNavHost(
     }
     // "Remind me" messages, shown on top of whatever screen you're on.
     com.nuvio.tv.livetv.reminders.LiveTvReminderHost(navController)
+    // Notifications for shows and games about to start (phones and tablets only).
+    com.nuvio.tv.mobile.alerts.PhoneAlertsHost()
     // Nuvio account sync: starts when the app opens, and asks its one-time questions.
     com.nuvio.tv.livetv.sync.CloudSyncHost()
     // "Loading channels… / Importing movies…" pill while things download.

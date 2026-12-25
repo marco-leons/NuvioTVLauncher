@@ -820,3 +820,20 @@ internal fun SportsRepository.cachedTeams(league: League): List<TeamInfo> {
     if (teams.isNotEmpty()) synchronized(teamCache) { teamCache[league.id] = teams }
     return teams
 }
+
+/**
+ * The games of what [f] follows, read now without the Sports page's own updates running (the phone's background job):
+ * the days around today for each league, your teams' seasons and the saved weeks ahead.
+ */
+internal suspend fun SportsRepository.refreshFollowedGames(f: SportsFollows): List<SportsEvent> {
+    // The updates read what is followed from here, and it may still be loading in a process that just started.
+    withTimeoutOrNull(10_000) { follows.first { it == f } }
+    val now = System.currentTimeMillis()
+    val events = f.pins.filter { SportsCatalog.league(it)?.kind == LeagueKind.EVENT }
+    val leagues = (f.teams.map { it.leagueId } + f.leagues + events).distinct().filter { SportsCatalog.league(it)?.espnPath != null }
+    for (id in leagues) sportsCatching { updateOnce(now, only = id) }
+    sportsCatching { updateSchedules(now, force = false) }
+    sportsCatching { updateAhead(now, force = false) }
+    sportsCatching { updateTsdb(now, force = false, requiredOnly = true) }
+    return listOf(leagueData, scheduleData, aheadData, tsdbData).flatMap { it.value.values }.flatMap { it.events }.distinctBy { dedupeKey(it) }
+}

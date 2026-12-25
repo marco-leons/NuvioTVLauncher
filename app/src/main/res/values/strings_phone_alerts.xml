@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Notifications on a phone or tablet for shows and games about to start (mobile/alerts). -->
+<resources>
+    <string name="phone_alerts_title">Notifications</string>
+    <string name="phone_alerts_starts">Starts at %1$s</string>
+    <string name="phone_alerts_starts_on">Starts at %1$s on %2$s</string>
+    <string name="phone_alerts_allow">Allow Notifications</string>
+    <string name="phone_alerts_allow_sub">Android is blocking them for this app. Tap to open its settings.</string>
+    <string name="phone_alerts_shows">Shows</string>
+    <string name="phone_alerts_shows_sub">5 minutes before a show with a reminder, or a new episode of a show with the bell on.</string>
+    <string name="phone_alerts_games">Matches</string>
+    <string name="phone_alerts_games_sub">Before your teams play, or a match with a reminder. How early is in the Sports settings.</string>
+</resources>

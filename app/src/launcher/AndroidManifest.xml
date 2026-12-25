@@ -123,6 +123,20 @@
         <!-- The sleep timer's alarm (core/media/SleepTimer.kt). -->
         <receiver android:name=".core.media.SleepTimerReceiver" android:exported="false" />
 
+        <!-- Notifications for shows and games about to start, on phones and tablets (mobile/alerts). -->
+        <receiver android:name=".mobile.alerts.PhoneAlertReceiver" android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service
+            android:name=".mobile.alerts.PhoneAlertRefreshJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
         <activity
             android:name=".core.launcher.LauncherSafeModeActivity"

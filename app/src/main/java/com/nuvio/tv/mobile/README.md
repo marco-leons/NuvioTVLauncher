@@ -39,6 +39,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
 | `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
 | `MobileNuTubeFeed.kt`, `MobileNuTubeCards.kt` | nuTube's pages upright, laid out as the YouTube app's: one large video under the other (`MobileNuTubePages`), Shorts and channels in rows, a channel's top (`MobileNuTubeChannel`). What a page lists is worked out in `youtube/NuTubePhoneFeed.kt` |
+| `alerts/` | Notifications for shows and games about to start: the plan (`PhoneAlertPlanner`), its alarm (`PhoneAlerts`), the background job, and the switches in Settings |
 | `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
 
 New phone code goes here. A file outside this package gets one line that calls in.

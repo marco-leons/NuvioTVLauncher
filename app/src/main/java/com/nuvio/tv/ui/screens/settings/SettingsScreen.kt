@@ -221,6 +221,7 @@ fun SettingsScreen(
     }
 
     com.nuvio.tv.mobile.MobileCamerasHost()
+    com.nuvio.tv.mobile.alerts.PhoneAlertsSettingsHost()
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()

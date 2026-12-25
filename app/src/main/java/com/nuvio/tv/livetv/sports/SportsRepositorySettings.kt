@@ -60,6 +60,10 @@ fun SportsRepository.addWord(word: String) {
 }
 fun SportsRepository.removeWord(word: String) = updateFollows { f -> f.copy(words = f.words.filterNot { it.equals(word, true) }) }
 fun SportsRepository.markSetUp() = updateFollows { it.copy(setUp = true) }
+/** Whether "Remind Me About My Teams" covers a game in [leagueId] between [teamIds]. */
+internal fun SportsFollows.remindsOf(leagueId: String, teamIds: List<String>): Boolean =
+    leagueId in leagues || teamIds.any { followsTeam(leagueId, it) } ||
+        (leagueId in pins && SportsCatalog.league(leagueId)?.kind == LeagueKind.EVENT)
 fun SportsRepository.isReminded(ev: SportsEvent): Boolean = follows.value.reminders.any { it.eventId == ev.id }
 fun SportsRepository.toggleReminder(ev: SportsEvent) = updateFollows { f ->
     if (f.reminders.any { it.eventId == ev.id }) f.copy(reminders = f.reminders.filterNot { it.eventId == ev.id })
