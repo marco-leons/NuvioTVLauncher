@@ -1342,6 +1342,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
+- `GearAppHighlightTest.kt`: GearAppHighlightTest
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
 - `GearPinPagesTest.kt`: GearPinPagesTest
 - `HeroCentredRowTest.kt`: HeroCentredRowTest
