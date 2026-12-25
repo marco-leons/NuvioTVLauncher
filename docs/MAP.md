@@ -165,6 +165,15 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverRatingSyncLogic.kt`: TrackerTitle, TrackerRating, TrackerRatingWrite, trackerValue(), discoverRatingFromTracker(), sameTrackerValue(), trackerTitle(), discoverContentId(), byKey(), find(), +5
 - `TrackerRatingClients.kt`: TrackerRatingClient, TrackerRateLimitedException, TrackerRejectedException, isoMs(), isoOf(), TraktRatingClient, SimklRatingClient, MdbListRatingClient, idsJson(), ratingsBody(), +2
 
+## tv/core/homerows
+
+- `HomeListCatalogProvider.kt`: HOME_LIST_PAGE, HomeListPage, HomeListCatalogProvider, HomeListCatalogModule
+- `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, encodeHomeListRow(), decodeHomeListRow(), usable(), offers(), +1
+- `HomeListRowsStore.kt`: HOME_LIST_ROWS_FEATURE, HOME_LIST_ROW_PREFIX, HOME_LIST_ROWS_MAX, HomeListRowsStore, homeListRowKey(), readHomeListRows()
+- `HomeRowPlace.kt`: HomeRowPlace
+- `MdbListPublic.kt`: MdbListCard, MdbListTitle, MdbListPublic, parseMdbListCards(), parseMdbListTitles()
+- `PublicLists.kt`: PublicListSite, PublicListCard, PublicLists, parsePublicListLink()
+
 ## tv/core/image
 
 - `DiscoverMixArt.kt`: DiscoverMixArt
@@ -420,6 +429,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeMusicRows.kt`: MusicHomeFeed, MusicCardActions, actionCard(), musicRowCards(), playMusicCard(), holdMusicCard()
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
+- `HomeRowMainChoices.kt`: HomeRowList, HomeRowSection, homeRowChoices()
 - `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
 - `LogoContrast.kt`: LogoContrast
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
@@ -689,6 +699,16 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
+- `ArrangeHomeParts.kt`: RowPictures(), RowActions, RowMenu(), RenameRowDialog(), SortAppsPage()
+- `ArrangeHomeViewModel.kt`: ROW_PICTURES, ArrangeHomeViewModel, canRemove, canRename
+
+## tv/ui/screens/addrow
+
+- `AddRowCards.kt`: AddRowCard(), AddRowMark(), AddRowGrid(), AddRowLoading(), AddRowNothing()
+- `AddRowFilters.kt`: AddOwnFilters()
+- `AddRowPages.kt`: AddDiscoverRows(), AddPublicLists(), AddCollections(), AddAddonRows(), AddOwnRows()
+- `AddRowScreen.kt`: AddRowPage, AddRowScreen()
+- `AddRowViewModel.kt`: AddRowCards, AddRowPreview, AddRowViewModel
 
 ## tv/ui/screens/ambient
 
@@ -1210,6 +1230,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverRatingSyncLogicTest.kt`: DiscoverRatingSyncLogicTest
 
+## app/src/test/java/com/nuvio/tv/core/homerows
+
+- `HomeListRowTest.kt`: HomeListRowTest
+- `HomeListRowsStoreTest.kt`: HomeListRowsStoreTest
+
 ## app/src/test/java/com/nuvio/tv/core/image
 
 - `ScrollAwareDecodeLockTest.kt`: ScrollAwareDecodeLockTest
@@ -1413,6 +1438,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/addrow
+
+- `AddRowLayoutTest.kt`: AddRowLayoutTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
 
