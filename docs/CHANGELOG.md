@@ -2,9 +2,96 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
-## 1.2.6 (next beta)
+## 1.3.0-beta.2
+
+Everything since 1.3.0-beta.1.
+
+- Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
+- Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
+- Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.
+- OK on the Now Playing card, and Open in Music on a song on Home, open Music's player instead of the Music or Radio page.
+- An app with both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
+- Quick Settings: Audio Output opens the TV's list of outputs again on Android 16, and pinned apps are in place as soon as it opens.
+- Radio: pressing the heart again takes the song back out of Liked Songs.
+- Add a Row: your music playlists show without waiting for all your liked songs.
+- Discover: Who Is Watching is clearer with the remote, with a Done button when there are more profiles.
+- Reorder Home Catalogs: a row you switched off no longer squeezes its text.
+- Debrid & Cloud: going back up shows the top of the page again.
+- Button Mapper: holding Home shows Quick Settings as its default.
+- Keep Videos Playing When You Back Out moved from Music's settings to nuTube's.
+- Player: closing a video while Parallel Connections is still downloading frees all its memory.
+- Choose how low the selected row sits on Modern Home with a new slider, Selected Row Position (Settings > Layout > Home Layout).
+- Choose how long music that a video interrupted is kept on the Now Playing card: 1, 2, 4 or 8 hours (Settings > Launcher > Now Playing > Keep Music on Now Playing For).
+- Radio stations show up in Search, next to the music results. OK plays one.
+- Radio: your collections also show between the playlists in Music's Library. Turn it off in Music's settings.
+- Radio: search for a country in the country picker.
+- Music's settings button is a sliders icon now, so it no longer looks like the button for Quick Settings.
+- A song without a picture has a colored music note tile on the Now Playing card, in Downloads, Navidrome and Listening Party too.
+- Quick Settings: pages of Nuvio (like Music, Live TV or Library) can be pinned next to your apps, in place of single radio stations (Settings > Launcher > Quick Settings Bar > Pin to Quick Settings).
+- An option to show Home's time and weather together in a box like the settings button's (Settings > Launcher > Quick Settings Bar). Off by default.
+- An option to show the sections of a settings page as a row of tabs, as Live TV does (Settings > Appearance > Show Sections as Tabs). Off by default.
+- Phones, and tablets held upright: Home's carousel shows the main part of the picture instead of a zoomed-in corner, and the picture ends where the rows start.
+- Phones, and tablets held upright: the carousel's text is centered and easy to read on bright pictures, and it follows your finger as you swipe.
+- Phones, and tablets held upright: the arrow that opens a whole row is at the right edge, and rows no longer go dark at the side.
+- Phones, and tablets held upright: Discover has no Back arrow at the top any more, so its picture reaches the top of the screen. Swipe back to leave it.
+- Phones, and tablets held upright: Discover's picture shows its subject at the top of the page, with the title and buttons under it instead of over it.
+- Phones, and tablets held upright: Your Taste shows its picture at the top, with your picks and Your Stats at the bottom of the page.
+- Phones, and tablets held upright: a title's page shows the main part of its picture across the top, with the name at its foot and everything else on the plain page below.
+- Phones, and tablets held upright: a title's page is much simpler. One line of facts, Play, up to four named buttons, three ratings and a short description; everything else is behind More.
+- Phones, and tablets held upright: the bar at the bottom has four pages and More, each with its name under it.
+- Phones, and tablets held upright: More slides up from the bottom, with your profile and Settings at the top and the rest of the pages under them.
+- Phones: opening a menu or a pop-up no longer hides the clock and moves the page up, so a menu opens right over its button. Nothing in it looks picked until you tap it.
+- Phones, and tablets held upright: Create Your Own Channel has one row for each choice, which opens as a menu, instead of five tight rows of buttons.
+- Phones, and tablets held upright: on Discover's Channels page the kinds of channel are in one menu, next to Create Your Own Channel.
+- Phones, and tablets held upright: the Back arrow on a title's page no longer covers the text when you scroll down.
+- Phones, and tablets held upright: nuTube shows one large video under the other, edge to edge, with the channel's picture, name and views under each. A tablet has two across.
+- Phones, and tablets held upright: nuTube's Home is now one long list of recommendations, with a row of Shorts near the top. Recently Uploaded and the other rows follow at the end.
+- Phones, and tablets held upright: nuTube's Subscriptions has your channels in a row at the top, and a channel's page has its picture, name and Subscribe at the top.
+- Phones, and tablets held upright: nuTube's tabs come first, and Search opens across the whole top line.
+- Phones, and tablets held upright: tapping the nuTube tab you are on goes back to the top, and Back from a channel or playlist returns to where you were.
+- Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
+- Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
+- Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
+- Phones and tablets: the title and buttons over a Short are easier to read on a bright video.
+- Themes you add on one device are kept when another device on the same profile has themes of its own.
+- nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
+- The marks for the playing source, episode and speed in the player use your accent color instead of gray.
+- Typing a profile name on the TV: the keyboard's right arrow moves within the name instead of jumping to the pictures.
+- Sports: when the usual sources for scores, team colors or wrestling can't be reached, the app now asks a spare of our own.
+- Sports: players and team colors show again for many teams.
+- On Demand: movies and shows are sorted into genres from a full genre list again.
+- Setup Sync and backups now include the channels you pinned in nuTube and the nuTube rows you hid.
+- A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
+- Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
+- Music's quick settings open as one shape around the buttons at the top, like nuTube's.
+- Phones, and tablets held upright: Music's player has a new layout, with the artwork large in the middle, the line being sung under the song, and the player's buttons at the bottom.
+- Phones, and tablets held upright: Music's player keeps clear of the clock and the camera at the top of the screen.
+- Phones, and tablets held upright: Lyrics, Up Next and Info open in place of the artwork, and Download, Pin, Radio, Open Artist, Open Album and Music Settings are behind the three dots.
+- Phones, and tablets held upright: what is playing is a bar at the bottom of Music's pages, with Play and Pause, instead of a button at the top left.
+- Phones, and tablets held upright: Liked Songs, albums and playlists have one line at the top, with Back first, instead of three buttons under each other.
+- Phones, and tablets held upright: Music's filter rows fade out at the edge instead of being cut off.
+- Music's player shows only the artist under the song's name. The album is in Info, and on phones at the top.
+- First-time setup: one scan now covers everything. After the Nuvio sign-in, your phone asks if you want to turn on Setup Sync and connect YouTube and Music. Each one can be skipped.
+- First-time setup: one Google sign-in on your phone connects nuTube and Music together, for your main profile.
+- Setup Sync is only offered to people signed in to Nuvio. Skip both the launcher setup and the Nuvio sign-in, and you go straight to Home.
+- First-time setup: in languages with long texts, the buttons under the QR code are no longer squashed.
+
+## 1.3.0-beta.1
 
 Everything since 1.2.6-beta.1.
+
+### The big news
+
+- Nuvio Launcher now also runs on phones and tablets. This is its first version there.
+- One look for the whole app: Live TV, Sports, Calendar, Music, On Demand, Downloads and Recordings are redesigned to match the rest of Nuvio.
+- Two new themes, Glass and Material, and a page to make your own theme and share it.
+- A new Discover page with picks based on what you watch, your stats, and channels you make yourself.
+- Music is redesigned, with a new Radio tab, lyrics that light up as the song goes, and your Spotify playlists always up to date.
+- nuTube has a play queue, picture-in-picture, new channel pages and better search and comments.
+- Picture-in-picture for Live TV, and dual subtitles for movies and shows.
+- Your cameras in Quick Settings, which you can now open over any app by holding Home.
+- The Home button is more reliable: no more black screen after turning off the TV's own launcher, and Home answers again after standby.
+- A new name and icon: the app is now Nuvio Launcher.
 
 ### First setup
 
@@ -16,9 +103,18 @@ Everything since 1.2.6-beta.1.
 
 - A redesign of Live TV, Sports, Calendar, Music, On Demand, Downloads and Recordings, all in Nuvio's fonts, colors and buttons.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
+- Make your own theme: open Settings, Appearance, Your Themes, scan the code, then pick colors and corners on your phone or computer. Your TV changes when you press Add, and you can save a theme as a file to share or add one someone else made.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
+- On Demand's playlist menu no longer has its title in all capitals.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
+- Menus and the lists they open are all the same width, so the window no longer changes size as you go through them.
+- Library and a movie or show's page follow the theme you picked: their buttons, cards, tabs and lists.
+- The video player's panels follow the theme you picked: audio, subtitles, chapters, episodes, zoom and the pop-ups.
+- Chapters: The one that's playing stands out in your accent color.
+- Add-ons, Home row order and collections follow the theme you picked.
+- Reorder Home Catalogs: "Add a row" and "Follow addons order" look like the other settings rows.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
 - Titles in dialogs, player panels and setup pages use the font picked in Settings; some were drawn in Android's own.
@@ -51,13 +147,8 @@ Everything since 1.2.6-beta.1.
 - Hidden apps have a Settings page to bring them back.
 - Small app tiles are back, and the VPN badge can be hidden.
 - Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
-- Choose how low the selected row sits on Modern Home with a new slider, Selected Row Position (Settings > Layout > Home Layout).
 - Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
-- Choose how long that music is kept: 1, 2, 4 or 8 hours (Settings > Launcher > Now Playing > Keep Music on Now Playing For).
 - The Now Playing card has a heart that adds the song to your Liked Songs.
-- OK on the Now Playing card opens Music's player for a song or radio station, instead of the Music or Radio page.
-- Open in Music (hold OK on a song on Home) plays the song in its row and opens Music's player.
-- An app that has both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
 - New rows for Home: any playlist, Your Music (what you pinned in Music), and your favorite, recent, popular and collected radio stations.
 - Music and radio tiles are the same size as app tiles, with sharper covers and the artist's picture faded in on the right, away from the text.
 - Hold OK on a song, album or station on Home for its options, without opening Music.
@@ -65,25 +156,19 @@ Everything since 1.2.6-beta.1.
 - Hold OK on an app to pin it to Quick Settings.
 - Reorder Home Catalogs now also has the Live TV row, row names and Collections, so everything about Home rows is on one page.
 - Music and radio rows no longer say "Movie" behind their name.
-- Titles above the rows are no longer drawn twice on top of each other, and no title shows over the Apps row.
-- No more thin line beside the artist picture on Music and radio rows.
 - In Reorder Home Catalogs, the first row scrolls into full view when you move down to it.
-- Reorder Home Catalogs: a row that is switched off no longer gets squeezed text.
 
 ### Discover
 
 - A new Discover page with picks based on what you watch: moods, mixes, Your Taste, Family Night, ratings, and Ask with your own AI key. It has its own Home rows.
+- Channels on Discover play random episodes from the shows you pick, one after another. Make your own and save them.
 - Your Taste opens on what shapes your picks, with a title to rate always in view.
 - Your Stats, one press below Your Taste: your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Leave a genre out of your picks, or let it back in, right from the genre list in Your Stats.
-- Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
-- Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
-- Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.
 
 ### Search
 
 - One search for everything, with nuTube and Music each in a tab of their own.
-- Radio stations show up in Search, next to the music results. OK plays one.
 - Music shows up in Search even if you've taken it off the side menu.
 
 ### Live TV
@@ -125,12 +210,17 @@ Everything since 1.2.6-beta.1.
 - SponsorBlock can ask first for each kind of segment and can jump to the highlight, and there's an "Are you still watching?" check.
 - Not Interested always takes the video away.
 - The player's row of buttons is shorter: More Actions slides out Video Quality, Chapters and Related, Download, Play the Next Video and Hide This Channel.
-- Previous and Next only show when you're playing from a playlist, and follow its order.
+- Previous and Next only show when you're playing from a playlist, and follow its order. Next also shows when there are videos in your queue.
+- A play queue: hold OK on a video for Play Next or Add to Queue. The queue plays before anything else. It is the first row on nuTube's Home, with a Play Queue button, and shows above the related videos in the player.
+- Hold OK while a video plays to watch at 2x speed, and let go to return to normal.
+- Picking a related video no longer loads forever when the video you were watching was opened from Home.
+- A Description button in the player. Press OK on a time in the description to jump there.
 - Quick settings drop down from your profile picture.
 - Preview on Highlight is one setting: With Sound, No Sound or Off. Your current choice carries over.
 - Pressing Down from the search microphone goes to the first video on the page.
 - The search microphone shimmers while it listens, even when it hears nothing.
 - Liking or disliking a video no longer flashes a yellow message under the comments.
+- The Channels tab is gone, because Subscriptions does all it did: your channels are listed down the left, moving through them shows each one's videos, and OK opens its page.
 
 ### Music
 
@@ -140,33 +230,38 @@ Everything since 1.2.6-beta.1.
 - Open a song's music video and it plays in the nuTube player, from the moment the song was at. Previous and next go through your music queue, and Back returns to the song where the video got to. The separate music video player is gone.
 - Explore is now New: new albums and singles, then the charts. It opens from a card on Discover, right after Discover Weekly.
 - Opening a mix or a pinned playlist shows its songs first. Nothing plays until you pick a song or press Play.
-- Music's quick settings open as one shape around the buttons at the top, like nuTube's, and Integrations is now first there and in Settings.
-- Discover shows your Discover Weekly and daily mixes as big tiles in their cover's color.
+- Music's settings menu drops down from its button, and Integrations is now first there and in Settings.
+- Discover shows your Discover Weekly and four daily mixes as big tiles in their cover's color.
 - Search is now first in the top bar and works just like nuTube's: it opens into a box, with your recent searches, suggestions and voice search.
 - Show All on the Find Your Mood row opens every mood and genre.
 - Album, playlist and artist pages are new: a big cover or the artist's photo with its colors behind the page, Play and Shuffle up top, and songs in columns.
 - Liked Songs, Downloaded and History open on the same kind of page as a playlist.
-- Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side. On a tablet held sideways, the song and its buttons run along the bottom.
-- All of Now Playing's buttons are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
-- Music's new texts (the New page, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
+- Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side.
+- Now Playing's background is a soft, frosted blur of the album art, in the art's own colors.
+- Lyrics that don't follow the song fade out at the bottom instead of ending on half a line, and the artist's name lines up with the song title.
+- Now Playing's bottom row starts with Play/Pause, then Previous, Next, Shuffle and Repeat.
+- An artist's page in Music opens with their photo filling the top of the screen, like Home's carousel, with the face in view instead of cut off.
+- An artist's description is two larger lines. Select it to read all of it.
+- An artist's popular songs are one tidy list with bigger covers, their latest release is beside it, and See All shows the rest.
+- Now Playing's Info tab tells you about the artist, shows the song's album with its year, and lists more of their releases to open. It also names the right album now.
+- Now Playing's other buttons are see-through like the ones on Home's carousel, so they take on the song's color.
 - Lyrics follow the song: the line being sung is large and bold in the middle and lights up as it goes, with two lines before it and two after it softly out of focus.
 - Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.
 - You can send what you play to ListenBrainz, or to your own server that works like it, under Integrations.
 - The first time you open Music it offers to connect YouTube Music or Spotify.
+- New Spotify link in Music: sign in once and your Spotify playlists and Liked Songs show up on Music's Home and in your Library, always up to date instead of copied. No Premium needed.
+- Open or play a Spotify playlist of any length right away: songs are found on YouTube Music as you go, and remembered for next time.
+- Signing in to Spotify on a TV: the pointer now clicks exactly where it shows, instead of below it.
 - Home has bigger Quick Picks cards in their cover's color, songs in a compact two-column list, and a Find Your Mood row.
 - Coming back from a music video finds the tab, album or playlist you had open.
 - Row names on Music pages are in Title Case, such as Quick Picks.
 - Music's Home rows can be reordered and hidden, and your library pinned, the same on all your TVs.
 - One setting decides if videos keep playing when you back out.
-- Music's settings button is a sliders icon now, so it no longer looks like the button for Quick Settings.
 - The remote's Play/Pause goes to the video you're watching, never to Music.
 - Fixed a possible crash when moving quickly between rows of songs or stations.
 - Radio: New Radio tab in Music with free stations from all over the world, by country and genre.
 - Radio: Favorite stations, make your own collections, and put them on Home.
-- Radio: Your collections also show between the playlists in Music's Library. Turn it off in Music's settings.
-- Radio: Search for a country in the country picker.
 - Radio: Rows for favorites, recently played and popular stations, plus an A to Z list of your country's 300 most liked stations.
-- Radio: Pressing the heart again takes the song back out of Liked Songs.
 - Radio: See the song that's on, like it or add it to a playlist. Next and previous switch to another station in the same row.
 - Radio: Stations show up in Music search, with their own filter.
 - Radio: Set a standard country, and send songs you hear on the radio to Last.fm (both optional).
@@ -174,7 +269,7 @@ Everything since 1.2.6-beta.1.
 - Your Music: a row on Home and in Music with the songs, artists, albums, playlists and stations you pin.
 - Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
 - Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.
-- Songs and stations without a picture get a colored music note tile instead of a grey icon, also on the Now Playing card, in Downloads, Navidrome and Listening Party.
+- Songs and stations without a picture get a colored music note tile instead of a grey icon.
 
 ### Playback
 
@@ -184,6 +279,8 @@ Everything since 1.2.6-beta.1.
 - The Dolby Vision Profile 7 to 8.1 converter is back.
 - Better On Demand matching, including Fix Match.
 - On Demand: Tidy View's cards follow the card size and corners you choose for the page.
+- Playback stats show how many parallel connections are in use, and the speed and total data of each one.
+- Holding OK on a title's Play button goes straight to its sources, while a press starts playing (with auto-play on). A half-watched title also offers Start from Beginning.
 
 ### Quick Settings
 
@@ -192,21 +289,21 @@ Everything since 1.2.6-beta.1.
 - Send a VPN file to the TV from your phone.
 - Hold the Home button to open Quick Settings anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
 - When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
-- Pinned apps are in place as soon as the panel opens, so its tiles no longer move down.
 - Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
-- Pin apps to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
-- Pages of Nuvio (like Music, Live TV or Library) can be in that row too: Settings > Launcher > Quick Settings Bar > Pin to Quick Settings.
-- An option to show Home's time and weather together in a box like the settings button's (Settings > Launcher > Quick Settings Bar). Off by default.
-- Audio Output in Quick Settings opens the TV's list of outputs on Android 16 too, instead of Display & Sound.
+- Holding an app opens a shorter menu, with only what fits where you held it: Hide takes it off that place, Change Background shows only on Home, and Pin to Quick Settings only in Quick Settings. Open is gone, since pressing the app opens it.
+- "Pin App to Menu" is now called "Pin to Sidebar", in every language.
+- Long app names in Quick Settings' Apps list no longer break in the middle of a word.
+- Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
 
 ### Profiles and settings
 
-- An option to show the sections of a settings page as a row of tabs, as Live TV does (Settings > Appearance > Show Sections as Tabs). Off by default.
 - nuTube's name in the Settings list is drawn like it is in the side menu.
-- On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
+- Settings › Sidebar is tidied into three groups (Pages, what the app starts on, and Look) with shorter descriptions, and Put Back the Usual Order is now Reset Order at the end of the page list.
+- The Sidebar, Launcher and Calendar settings pages fade out at the top and bottom, with an arrow when there is more to see.
+- In languages other than English, about 5,600 texts no longer show stray quote marks or backslashes.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.
@@ -218,14 +315,13 @@ Everything since 1.2.6-beta.1.
 - Settings: Integrations & Tracking is now Integrations, with Tracking (it was called Accounts) at the top.
 - Settings: Downloads is now a section inside Playback that opens to show its options.
 - Settings: download settings have tidier names, such as Where Downloads Save and Song Quality.
-- Settings: Keep Videos Playing When You Back Out is on the nuTube page now, instead of Music.
 - Settings: rows fade out before they reach the scroll arrows, so an arrow never sits on top of text.
 - Highlighted buttons in Search history, Collections, add-ons and a few Settings pages have white text instead of grey, so they are easier to read.
 - Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
+- Text boxes: With some remotes, the highlight got stuck in a text box once the on-screen keyboard was closed (a profile's name, nuTube's search). Now the arrows leave the box, and OK opens the keyboard again.
 
 ### Speed and reliability
 
-- Closing a video no longer leaves some of its memory in use until the app restarts (with Parallel Connections on).
 - Performance Mode (Automatic, On or Off) for slower boxes, and a lighter Home for everyone.
 - Wake-up Recovery fixes Home not answering the remote after standby (on by default on TCL).
 - "Getting things set up" no longer appears every time the TV wakes.
@@ -234,8 +330,6 @@ Everything since 1.2.6-beta.1.
 - The side menu no longer opens without a highlight, ignoring the remote, when Left and Right are pressed quickly.
 - Smooth Volume Buttons is on by default.
 - Button Mapper can open recent apps, and a normal Back press works when a long or double press is mapped.
-- Button Mapper says what holding the Home button does by default: it opens Quick Settings.
-- Going up from the first button in Debrid & Cloud also shows the top of the page again.
 - Links that open Music, Live TV, nuTube or a search from other apps.
 - Updated to Nuvio 1.2.0-beta.9.
 - Turning off the TV's own launcher no longer risks a black screen: Google's setup app, which was taking over Home, is turned off with it, and if Home doesn't end up on Nuvio everything is turned back on.
@@ -245,24 +339,14 @@ Everything since 1.2.6-beta.1.
 - Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
 - Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
-- Phones and tablets no longer get the TV's Home screen setup. They open on a matching welcome screen where you sign in to Nuvio or skip it, with no QR code.
-- Tablets now respond to touch when held sideways too, the same as phones.
-- Tablets and phones: Every button in the quick settings panel takes taps, and a press and hold opens its menu. The same goes for the Notifications panel and the profile editor.
-- Tablets and phones held sideways: A menu button is always at the top left, so there's always something to tap to open the side menu.
-- Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
-- Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.
-- Tablets and phones: Home scrolls as one page, with the hero moving away with the rows, and the clock and buttons at the top step aside.
-- Tablets and phones: Swipe the hero left or right for the next or previous title. Its Play, Library and Rate buttons take taps, and it moves on by itself.
-- Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
-- Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
+- With Modern Sidebar on, nuTube, Discover, Library, Apps, On Demand's See All and the Classic and Grid Home layouts make room for the menu button, so it no longer covers anything.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
-- Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.
-- The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
-- New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
-- New TV banner with the new logo, in all six icon colors.
-- The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
-- Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
 - The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
 - The temperature beside Home's clock is easier to read over bright pictures.
-- Music's phone pages (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name; no page says "Nuvio One" anymore.
-- Emby and Navidrome now list the TV's Music as Nuvio Launcher instead of NuvioOne.
+- After you sign in, Setup Sync's page now shows even if you skipped the launcher setup. If you were already signed in without syncing, it shows once the next time you open the app.
+- The app is now called "Nuvio Launcher" everywhere, in every language, with a new app icon, TV banner and logo in all six icon colors.
+- Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
+- The pages Music opens from a QR code (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name.
+- Emby and Navidrome now list the TV's Music as Nuvio Launcher.
+- If Setup Sync fails, the message now shows an error number, so we can tell what went wrong.
+- Seek thumbnails can use ready-made pictures from Seekr, torrents included: add your own free Seekr key in Settings, Playback, Seek Thumbnails. Without a key, or where Seekr has nothing, the app makes its own as before.

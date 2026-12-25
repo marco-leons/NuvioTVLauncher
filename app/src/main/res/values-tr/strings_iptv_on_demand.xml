@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD Gruplarını Yönet</string>
     <string name="iptv_od_fix_scope">Afişi, görselleri ve ayrıntıları ile neyi açtığı</string>
     <string name="iptv_od_all_playlists">Tüm oynatma listeleri</string>
-    <string name="iptv_od_show_from">ON DEMAND\'İ ŞURADAN GÖSTER</string>
+    <string name="iptv_od_show_from">On Demand\'i şuradan göster</string>
     <string name="iptv_od_playlist">Oynatma listesi</string>
     <string name="iptv_od_pl_hidden">Bu profil için gizli</string>
     <string name="iptv_od_pl_both">Filmler ve diziler</string>
@@ -209,8 +209,8 @@
     <string name="iptv_ondemand_episode_number">Bölüm %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d dk</string>
     <string name="iptv_od_provider_more_than_once">Sağlayıcında bu başlık birden fazla var.</string>
-    <string name="iptv_od_on_demand">\"On Demand\"</string>
-    <string name="iptv_od_header">\"On Demand\"</string>
+    <string name="iptv_od_on_demand">"On Demand"</string>
+    <string name="iptv_od_header">"On Demand"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">İndirme klasörü açılamadı.</string>
     <string name="iptv_od_err_link">Kaynak HTTP %1$d döndürdü. Yeni bağlantı için kaynağı tekrar seçin.</string>

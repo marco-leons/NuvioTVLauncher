@@ -52,8 +52,8 @@
     <string name="app_background_default">"Χρήση προεπιλεγμένου φόντου"</string>
     <string name="app_action_hide_from_home">"Απόκρυψη από την Αρχική"</string>
     <string name="app_action_hide_from_page">"Απόκρυψη από τη σελίδα εφαρμογών"</string>
-    <string name="app_action_pin_to_menu">"Καρφίτσωμα εφαρμογής στο μενού"</string>
-    <string name="app_action_unpin_from_menu">"Ξεκαρφίτσωμα εφαρμογής από το μενού"</string>
+    <string name="app_action_pin_to_sidebar">"Καρφίτσωμα στην πλευρική μπάρα"</string>
+    <string name="app_action_unpin_from_sidebar">"Ξεκαρφίτσωμα από την πλευρική μπάρα"</string>
     <string name="launcher_app_open_failed">"Δεν είναι δυνατό το άνοιγμα αυτής της εφαρμογής"</string>
     <string name="app_action_info">"Στοιχεία εφαρμογής (απεγκατάσταση)"</string>
     <string name="app_action_move">"Μετακίνηση"</string>
@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"Παραχώρηση ειδοποιήσεων…"</string>
     <string name="self_setup_step_checks">"Έλεγχος τι μπορεί να παίξει η τηλεόραση και της ταχύτητας internet…"</string>
     <string name="self_setup_step_signin">"Συνδεθείτε στο Nuvio από το κινητό ή παραλείψτε το εκεί."</string>
+    <string name="self_setup_step_accounts">"Συνδέστε τους λογαριασμούς σας από το κινητό ή παραλείψτε τους εκεί."</string>
     <string name="self_setup_needs_code">"Πληκτρολογήστε τον κωδικό σύζευξης στο κινητό."</string>
     <string name="self_setup_done">"Έτοιμο. Πατήστε Home για να το δοκιμάσετε."</string>
     <string name="self_setup_failed">"Η ρύθμιση απέτυχε: %1$s"</string>
@@ -300,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Διατήρηση παράκαμψης ενεργής"</string>
     <string name="launcher_settings_sync_part">"Εκκινητής, nuTube και Μουσική"</string>
     <string name="launcher_settings_sync_part_description">"Πλακίδια εφαρμογών και η σειρά τους, κρυφές και μετονομασμένες εφαρμογές, το ρολόι, κάρτες πλευρικού μενού και Αρχικής και οι ρυθμίσεις του nuTube και της Μουσικής. Οι συνδέσεις μένουν σε κάθε τηλεόραση."</string>
+    <string name="discover_sync_part_description">"Οι βαθμολογίες, τα μείγματα, οι αποθηκευμένες ερωτήσεις σας και οι ρυθμίσεις της Ανακάλυψης, για κάθε προφίλ. Το κλειδί AI μένει σε κάθε συσκευή."</string>
     <string name="button_mapper_configured_remote_buttons">"Ρυθμισμένα κουμπιά τηλεχειριστηρίου"</string>
     <string name="button_mapper_home_default_active">"Home (ενεργό από προεπιλογή)"</string>
     <string name="button_mapper_maintenance">"Συντήρηση"</string>
@@ -410,11 +412,9 @@
     <string name="preflight_item_pairing">Σύζευξη τηλεφώνου</string>
     <string name="preflight_pairing_body">Μεταβείτε στο %1$s → Επιλογές προγραμματιστή → Ασύρματος εντοπισμός σφαλμάτων και επιλέξτε «Σύζευξη συσκευής με κωδικό σύζευξης». Αφήστε τον κωδικό στην οθόνη και πληκτρολογήστε τον στο τηλέφωνο.</string>
     <string name="setup_sync_title">Συγχρονισμός ρυθμίσεων</string>
-    <string name="setup_sync_body">Ο λογαριασμός Nuvio φέρνει τις ρυθμίσεις του launcher, της ζωντανής τηλεόρασης, της Μουσικής και του nuTube σε αυτή την τηλεόραση και κρατά ίδιες όλες τις τηλεοράσεις όπου συνδέεστε.</string>
     <string name="setup_sync_working">Μεταφορά των ρυθμίσεών σας σε αυτή την τηλεόραση…</string>
     <string name="setup_sync_background">Συνέχεια κατά τον συγχρονισμό</string>
     <string name="setup_sync_done">Οι ρυθμίσεις σας είναι εδώ</string>
-    <string name="setup_sync_done_body">Ο συγχρονισμός είναι ενεργός. Οι αλλαγές εδώ αποθηκεύονται στον λογαριασμό σας.</string>
     <string name="setup_sync_not_done">Οι ρυθμίσεις δεν συγχρονίστηκαν ακόμη</string>
     <string name="setup_sync_not_done_body">Δεν επιβεβαιώθηκε ότι οι ρυθμίσεις έφτασαν σε αυτή την τηλεόραση. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="setup_sync_retry">Δοκιμή ξανά</string>
@@ -556,9 +556,9 @@
     <string name="ambient_mode_album_all">Όλες οι φωτογραφίες</string>
     <string name="ambient_mode_album_missing">Δεν βρέθηκε</string>
     <string name="side_menu_line_above_nutube">Γραμμή πάνω από το nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Η λεπτή γραμμή πάνω από το nuTube στο πλευρικό μενού. Όταν είναι απενεργοποιημένη, οι σελίδες είναι λίγο πιο κοντά.</string>
+    <string name="side_menu_line_above_nutube_desc">"Η λεπτή γραμμή πάνω από το nuTube στο πλευρικό μενού."</string>
     <string name="side_menu_logo">Λογότυπο</string>
-    <string name="side_menu_logo_desc">Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής. Όταν είναι απενεργοποιημένο, οι σελίδες γεμίζουν το μενού.</string>
+    <string name="side_menu_logo_desc">"Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής."</string>
     <string name="launcher_settings_clock_box">Πλαίσιο γύρω από την ώρα και τον καιρό</string>
     <string name="launcher_settings_clock_box_desc">Δείχνει την ώρα και τον καιρό μαζί στην Αρχική, σε πλαίσιο όπως του κουμπιού ρυθμίσεων.</string>
     <string name="settings_section_tabs">Εμφάνιση ενοτήτων ως καρτέλες</string>

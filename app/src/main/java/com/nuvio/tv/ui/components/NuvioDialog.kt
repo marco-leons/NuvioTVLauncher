@@ -3,7 +3,9 @@ package com.nuvio.tv.ui.components
 import com.nuvio.tv.mobile.mobileDialogMargin
 import com.nuvio.tv.mobile.mobileDialogScroll
 import com.nuvio.tv.ui.theme.AppColors
+import com.nuvio.tv.mobile.KeepStatusBar
 import com.nuvio.tv.mobile.mobileSemanticTapFork
+import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
 
@@ -59,7 +61,7 @@ fun NuvioDialog(
     containerBorderColor: Color? = null,
     containerBorderWidth: Dp = NuvioTheme.spacing.hairline,
     containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
-    contentPadding: Dp = NuvioTheme.spacing.xl,
+    contentPadding: Dp = NuvioTheme.skin.parts.panelRoom,
     contentSpacing: Dp = NuvioTheme.spacing.lg,
     backgroundContent: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
@@ -67,10 +69,12 @@ fun NuvioDialog(
     var isReady by remember { mutableStateOf(!suppressFirstKeyUp) }
     val maxDialogHeight = (LocalConfiguration.current.screenHeightDp.dp - NuvioTheme.spacing.xxxl).coerceAtLeast(320.dp)
     val containerShape = RoundedCornerShape(containerCornerRadius)
+    val barShown = rememberStatusBarShown()
     Dialog(
         onDismissRequest = onDismiss,
         properties = DialogProperties(usePlatformDefaultWidth = usePlatformDefaultWidth)
     ) {
+        KeepStatusBar(barShown)
         AmbientDialogEffect(onDismiss)
         Box(
             modifier = Modifier

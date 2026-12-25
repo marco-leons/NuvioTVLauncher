@@ -54,8 +54,13 @@ What isn't: settings pages (Nuvio's settings rows), confirmations, text entry an
 full-screen pickers. The launcher's own panels (Change icon, the phone setup) are `NuvioDialog`s with
 `NuvioMenuRow` buttons; the old launcher panel look (`LauncherPanel.kt`) is gone.
 
+On an upright phone, a menu made for the phone (the bar's More, a title's More) slides up from the bottom instead:
+`MobileSheet` with `MobileSheetRow`, in `mobile/MobileSheet.kt`.
+
 Menu rules:
 
+- Every menu and pick list is `NuvioMenuWidth` wide, so the window never jumps between one and the next. Don't give
+  a menu a width of its own.
 - Labels are short, in Title Case (`CLAUDE.md`), one line.
 - A row that opens another menu opens another `NuvioMenuDialog`. Back returns to the menu it came from with that
   row focused. The parent stays drawn in place; it doesn't reload or jump to the top.
@@ -66,10 +71,31 @@ Menu rules:
   (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
   It drops down from the button (`rememberSettingsButton` on the button, `NuvioSettingsDropDown` for the panel; nuTube's
   profile picture: `NuvioMenuDropDown`), with five or six short rows and no descriptions, so it fits without scrolling.
-  Music's ⚙ drops down round its whole row of buttons: `NuvioMenuDropDown`, given the row (`MenuBar`).
+- A menu that opens from a button on the page is a drop-down (below). One that opens by holding OK stays in the middle.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).
+
+### Drop-downs
+
+A menu that opens from a button looks like nuTube's settings menu (John, Dec 24): one shape that closes round the
+button and extends from it, with the title beside the button. This is the default for sort orders, filters, choosers
+and "⋯" menus.
+
+Wrap the button in `MenuButton`; the menu it opens drops down from it by itself:
+
+```kotlin
+MenuButton({ sorting = true }) { place, open -> NuvioActionButton(label, open, place, icon = Icons.Filled.SwapVert) }
+if (sorting) NuvioChoiceMenu(title, choices, selected, onPick = { ... }, onDismiss = { sorting = false })
+```
+
+- To pick one thing: `NuvioChoiceMenu` (`ui/components/NuvioDropDown.kt`); it puts the tick and the highlight on the one
+  in use. For actions: `NuvioMenuDialog`, or `MuiMenu` on the redesigned pages. All three drop down the same way.
+- `place` goes on the whole button, its name under it included, or the panel cuts the name in half.
+- `field = true` for a wide box that already shows its own name and value (Library's filters).
+- The panel finds its own room: to the side with the most of it, and up from a button low on the screen. A tap on the
+  button or beside the panel closes it.
+- Not drop-downs: confirmations, text entry, forms, full-page lists and hold-OK menus.
 
 ## 3. Other dialogs use `NuvioDialog`
 
@@ -88,6 +114,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Every button is `NuvioActionButton` (a name, an optional icon), `NuvioRoundButton` (only an icon) or, for an inside of
   its own, `NuvioButtonSurface` (`ui/components/NuvioButtons.kt`). They take their size, colours, edge and highlight
   from the theme, and handle the remote, a tap and a long press. Don't draw one, and don't add `mobileTap` to one.
+- On a page drawn in a colour of its own (Now Playing), buttons and tabs are glass like the Home hero's, so they take it on:
+  wrap them in `LocalGlassButtons provides true`; don't give them a colour.
 - `selected`: it is on, or the choice in use (a tab's look). `primary`: the main action of a pop-up, in the accent.
 - `SettingsDialogActionButton`, `NuvioDialogButton`, `MusicButton`, `MusicRoundButton`, `PillButton` (Recordings) and
   `SportsAction` are names ported code uses; inside they only call these. New code uses the shared ones.
@@ -104,6 +132,7 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
   `MuiCalEmpty` and `MusicEmptyState` call it.
 - `LoadingIndicator`: the spinner, `size` smaller beside a line of text (`LoadingSpinner`).
 - `Modifier.nuvioFieldLook(focused)`: a text box's fill, corner, edge and highlight.
+- `Modifier.textBoxKeys()`: last on every text box, so the arrows leave it and OK opens the keyboard again with any remote.
 - `Modifier.nuvioRowLook(focused, shape, rest)`: a list row's highlight and ring. `LiveFocusRow`, `GearRow`, `liveCellLook` and
   `musicHighlight` call it.
 - `NuvioSectionHeading`: the heading over a row or a section of a page, in two sizes (`small` for pages with many short
@@ -120,6 +149,11 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
 - `MuiFocusBox(row = true)`: a list row on the redesigned pages, with the look of `nuvioRowLook`. Keep the row's own fill
   clear while it has the highlight. `nuvioRowLook(edge)` draws a line round a row that looks like a card.
 - `NuvioMenuRow`: a line of a menu or a choosing list: its name, what it is set to, a tick when it is the one picked.
+- `NuvioRowButton` and `NuvioSwitchButton` (`NuvioRowParts.kt`): the small buttons at the end of a row (move, edit, delete, a choice of a few)
+  and a switch that is highlighted on its own, in the lists of add-ons, catalogs, collections and folders. The row itself is a `NuvioRowCard`.
+- `NuvioPlayerCard` (`NuvioPlayerParts.kt`): a row, card or button over a film, in the player's panels and pop-ups. `selected` is the one in
+  use, in the accent. `NuvioStepButton` is a plus or minus beside a value, `NuvioColorDot` a colour to pick. `ring` only says what Classic
+  draws round a highlighted one; every other theme draws its own.
 - `NuvioPageTop`: the top of a page that has a name instead of tabs: Back or an icon, the name, a line under it, what
   belongs beside the name, and the page's buttons at the end (on an upright phone, under the name). `MusicPageHeader` and
   `DiscoverPageTitle` call it. A page with tabs uses `MuiTopLine`.
@@ -156,7 +190,8 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
-- Upstream's own tab strips (Settings top bar, season tabs, profile editor) are theirs: leave them as they are.
+- Upstream's own tab strips (Settings top bar, season tabs, profile editor) keep their layout; their colours, corners and
+  highlight are the theme's.
 - Music's pages are laid out a little smaller than the app; its tabs, buttons and cards come from `MusicControls.kt`
   (`music-tv/`), which draws Nuvio's pieces at Nuvio's own size.
 
@@ -238,7 +273,8 @@ Run it before committing a UI change: `python scripts/check_hardcoded.py`.
 
 **Home-made parts** are checked the same way by `python scripts/check_shared_parts.py`, over the whole app with Music and
 Nuvio's own screens: a highlight drawn by hand, a TV `Button`, `Card` or `Surface` used as it comes, a corner typed in, a font
-picked in a page, a shared tab or button given a height or size of its own, and anything the remote can stand on
+picked in a page, a shared tab or button given a height or size of its own, a tile or card with a width or
+height typed in (section 8), and anything the remote can stand on
 (`.focusable()`) that a finger can't use. The counts of today are `scripts/shared_parts_baseline.txt` and only go down; a new file gets none. It
 names the file and the shared part to use. After moving a page to the shared parts, lower it with `--update`. `scripts/` is
 ignored by git: add a new script with `git add -f`.
@@ -281,10 +317,18 @@ ours. This includes a whole redesign (Music): keep its pages, order and features
    - hold-OK and options menus become `NuvioMenuDialog` and `NuvioMenuRow`, other pop-ups `NuvioDialog`;
    - tabs and filter chips become `NuvioTab` and `NuvioSubTab`; settings use Nuvio's settings rows;
    - cards take their size from section 8;
-   - it uses our helper where we have one (`docs/HELPERS.md`), and its copy is deleted.
+   - it uses our helper where we have one (`docs/HELPERS.md`), and its copy is deleted;
+   - it brings no second way to do what a page already does (nuTube had Channels beside Subscriptions): the owner picks one.
 3. **Text** goes into string resources, in all the app's languages, with no duplicate names.
-4. **It works everywhere:** remote (section 4), phone by touch upright and sideways, and for Home rows all three layouts.
-5. **Checks:** `scripts/check_hardcoded.py` with the baseline not raised, `scripts/gen_map.py --check`, both flavors
-   build, all unit tests pass, and screenshots of each changed page beside one of ours.
+4. **It works everywhere:** remote (section 4), phone by touch upright and sideways, and for Home rows all three layouts. The
+   phone's part comes in the same piece of work, not later.
+5. **People keep what they set.** A new default is for new users only: someone's top bar, page order, hidden pages and
+   theme stay. When a page or a choice goes, whoever used it lands on what replaced it, with a test
+   (`NuTubeChannelsTabTest`).
+6. **The what's-new list** (`docs/CHANGELOG.md`) gets one plain line for each thing people will notice. Lines the other branch
+   wrote about phones or tablets are left out while that version is unannounced.
+7. **Checks:** every script in the "Code map" and "Theme check" steps of `livetv-build.yml`, with no baseline raised (a new
+   file gets no allowance), `scripts/check_translations.py`, both flavors build, all unit tests pass, and each changed page is
+   looked at beside one of ours.
 
 Something that can't follow a rule is the owner's decision: ask, and write the exception down here.

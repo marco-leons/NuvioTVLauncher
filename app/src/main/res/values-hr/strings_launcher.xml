@@ -51,8 +51,8 @@
     <string name="app_background_default">"Koristi zadanu pozadinu"</string>
     <string name="app_action_hide_from_home">"Sakrij s Početne"</string>
     <string name="app_action_hide_from_page">"Sakrij sa stranice aplikacija"</string>
-    <string name="app_action_pin_to_menu">"Prikvači aplikaciju na izbornik"</string>
-    <string name="app_action_unpin_from_menu">"Otkvači aplikaciju s izbornika"</string>
+    <string name="app_action_pin_to_sidebar">"Prikvači na bočnu traku"</string>
+    <string name="app_action_unpin_from_sidebar">"Otkvači s bočne trake"</string>
     <string name="launcher_app_open_failed">"Tu aplikaciju nije moguće otvoriti"</string>
     <string name="app_action_info">"Detalji aplikacije (deinstaliraj)"</string>
     <string name="app_action_move">"Premjesti"</string>
@@ -113,6 +113,7 @@
     <string name="self_setup_step_notifications">"Dopuštam obavijesti…"</string>
     <string name="self_setup_step_checks">"Provjeravam što ovaj TV može reproducirati i brzinu interneta…"</string>
     <string name="self_setup_step_signin">"Prijavi se u Nuvio na mobitelu ili to ondje preskoči."</string>
+    <string name="self_setup_step_accounts">"Poveži svoje račune na mobitelu ili ih ondje preskoči."</string>
     <string name="self_setup_needs_code">"Unesi kod za uparivanje na mobitelu."</string>
     <string name="self_setup_done">"Gotovo. Pritisni Home i isprobaj."</string>
     <string name="self_setup_failed">"Postavljanje nije uspjelo: %1$s"</string>
@@ -299,6 +300,7 @@
     <string name="launcher_settings_keep_override">"Drži preuzimanje uključenim"</string>
     <string name="launcher_settings_sync_part">"Pokretač, nuTube i Glazba"</string>
     <string name="launcher_settings_sync_part_description">"Pločice aplikacija i njihov redoslijed, skrivene i preimenovane aplikacije, sat, kartice bočnog izbornika i Početne te postavke nuTubea i Glazbe. Prijave ostaju na svakom TV-u."</string>
+    <string name="discover_sync_part_description">"Tvoje ocjene, miksevi, spremljena pitanja i postavke za Otkrij, za svaki profil. AI ključ ostaje na svakom uređaju."</string>
     <string name="button_mapper_configured_remote_buttons">"Postavljene tipke daljinskog"</string>
     <string name="button_mapper_home_default_active">"Home (zadano aktivno)"</string>
     <string name="button_mapper_maintenance">"Održavanje"</string>
@@ -413,11 +415,9 @@
     <string name="preflight_item_pairing">Uparivanje mobitela</string>
     <string name="preflight_pairing_body">Idi na %1$s → Opcije za razvojne programere → Bežično otklanjanje pogrešaka i odaberi Upari uređaj kodom za uparivanje. Ostavi kod na zaslonu i upiši ga na mobitelu.</string>
     <string name="setup_sync_title">Sinkronizacija postavki</string>
-    <string name="setup_sync_body">Tvoj Nuvio račun donosi postavke pokretača, TV-a uživo, Glazbe i nuTubea na ovaj TV i drži sve TV-e na kojima se prijaviš jednakima.</string>
     <string name="setup_sync_working">Prenošenje tvojih postavki na ovaj TV…</string>
     <string name="setup_sync_background">Nastavi dok se sinkronizira</string>
     <string name="setup_sync_done">Tvoje su postavke ovdje</string>
-    <string name="setup_sync_done_body">Sinkronizacija je uključena. Promjene ovdje spremaju se na tvoj račun.</string>
     <string name="setup_sync_not_done">Postavke još nisu sinkronizirane</string>
     <string name="setup_sync_not_done_body">Nije moguće potvrditi da su postavke stigle na ovaj TV. Provjeri internetsku vezu TV-a i pokušaj ponovno.</string>
     <string name="setup_sync_retry">Pokušaj ponovno</string>
@@ -559,9 +559,9 @@
     <string name="ambient_mode_album_all">Sve fotografije</string>
     <string name="ambient_mode_album_missing">Nije pronađeno</string>
     <string name="side_menu_line_above_nutube">Linija iznad nuTubea</string>
-    <string name="side_menu_line_above_nutube_desc">Tanka linija iznad nuTubea u bočnom izborniku. Kad je isključena, stranice su malo bliže jedna drugoj.</string>
+    <string name="side_menu_line_above_nutube_desc">"Tanka linija iznad nuTubea u bočnom izborniku."</string>
     <string name="side_menu_logo">Logotip</string>
-    <string name="side_menu_logo_desc">Logotip Nuvio Launchera na vrhu bočnog izbornika, u boji odabranoj za ikonu aplikacije. Kad je isključen, stranice ispunjavaju izbornik.</string>
+    <string name="side_menu_logo_desc">"Logotip Nuvio Launchera na vrhu bočnog izbornika, u boji odabranoj za ikonu aplikacije."</string>
     <string name="launcher_settings_clock_box">Okvir oko sata i vremenske prognoze</string>
     <string name="launcher_settings_clock_box_desc">Prikazuje sat i vremensku prognozu zajedno na početnoj stranici, u okviru poput gumba za postavke.</string>
     <string name="settings_section_tabs">Prikaži odjeljke kao kartice</string>

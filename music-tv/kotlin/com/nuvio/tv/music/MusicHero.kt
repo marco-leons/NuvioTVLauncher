@@ -93,8 +93,8 @@ internal class MusicHeroState {
 
 /** The least the hero takes, where the first row leaves it little room. */
 internal val HERO_MIN_HEIGHT = 194.dp
-/** An artist's photo goes from the top of the screen, behind the tabs, to just under the name. */
-private val BACKDROP_HEIGHT = 300.dp
+/** On an upright phone an artist's photo goes from the top of the screen, behind the tabs, to just under the name. */
+private val BACKDROP_HEIGHT = 420.dp
 
 /** The hero's picture, behind the whole of Home's first screen as on Nuvio's Home. */
 @Composable
@@ -103,12 +103,16 @@ internal fun MusicHeroBackdrop(state: MusicHeroState) {
     MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, Modifier.graphicsLayer { this.alpha = alpha }, whole = true)
 }
 
-/** A picture at the right, fading into the page on the left and below, as a nuTube channel's does. [whole]: down the whole screen. */
+/**
+ * A picture at the right, fading into the page on the left and below, as a nuTube channel's does. [whole]: down the whole
+ * screen. [person]: a photo of someone, cut at the bottom rather than the top, where the face is.
+ */
 @Composable
-internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier, whole: Boolean = false) {
+internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier, whole: Boolean = false, person: Boolean = false) {
     val page = NuvioTheme.colors.Background
     val upright = rememberIsMobileView()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // The size first, then up behind the status bar, so [modifier] covers both.
     Box((if (whole) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(BACKDROP_HEIGHT)).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {
@@ -116,6 +120,7 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
                     model = url?.artworkAt(1080),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
+                    alignment = if (person) Alignment.TopCenter else Alignment.Center,
                     modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (upright) 1f else if (whole) 0.76f else 0.68f).fillMaxHeight()
                 )
             }

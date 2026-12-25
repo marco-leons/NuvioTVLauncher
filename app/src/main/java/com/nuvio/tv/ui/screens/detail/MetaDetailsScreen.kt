@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.skinShape
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.animation.core.Animatable
 import com.nuvio.tv.mobile.mobileTap
@@ -22,7 +23,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -38,7 +38,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.focusable
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.components.BackgroundTrailerRequestEffect
@@ -186,6 +185,7 @@ fun MetaDetailsScreen(
     val selectedComment = uiState.selectedComment
     var commentOverlayDirection by remember { mutableIntStateOf(0) }
     var restorePlayFocusAfterTrailerBackToken by rememberSaveable { mutableIntStateOf(0) }
+    var scrolledPastHero by remember { mutableStateOf(false) }
     var restoreSharedTrailerFocusToken by rememberSaveable { mutableIntStateOf(0) }
     var isTrailerPaused by remember { mutableStateOf(false) }
     val playOnLoadConsumed = rememberSaveable { mutableStateOf(false) }
@@ -445,7 +445,10 @@ fun MetaDetailsScreen(
                                 .size(width = loadingBackdropWidthPx, height = loadingBackdropHeightPx)
                                 .build()
                         }
-                        AsyncImage(
+                        if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+                            com.nuvio.tv.mobile.MobileDetailPicture(loadingBackdropRequest, visible = { loadingBackdropAlpha })
+                            com.nuvio.tv.mobile.MobileDetailShade()
+                        } else AsyncImage(
                             model = loadingBackdropRequest,
                             contentDescription = null,
                             modifier = Modifier
@@ -454,7 +457,6 @@ fun MetaDetailsScreen(
                             contentScale = ContentScale.Crop,
                             alignment = Alignment.TopEnd
                         )
-                        com.nuvio.tv.mobile.MobileDetailLoadingShade()
                     } else if (loadingTrailerUrl != null) {
                         Box(
                             modifier = Modifier
@@ -889,7 +891,8 @@ fun MetaDetailsScreen(
                     onNavigateToCastDetail = onNavigateToCastDetail,
                     onNavigateToTmdbEntityBrowse = onNavigateToTmdbEntityBrowse,
                     onNavigateToDetail = onNavigateToDetail,
-                    onPosterLongPress = { item -> viewModel.posterOptions.show(item, null) }
+                    onPosterLongPress = { item -> viewModel.posterOptions.show(item, null) },
+                    onScrolledPastHero = { scrolledPastHero = it }
                 )
             }
         }
@@ -932,11 +935,11 @@ fun MetaDetailsScreen(
                     .padding(top = NuvioTheme.spacing.xl)
                     .background(
                         color = if (uiState.userMessageIsError) {
-                            Color(0xFF5A1C1C)
+                            NuvioTheme.colors.ErrorContainer
                         } else {
                             NuvioTheme.colors.BackgroundElevated
                         },
-                        shape = RoundedCornerShape(10.dp)
+                        shape = skinShape(NuvioTheme.skin.parts.overlayCorner)
                     )
                     .padding(horizontal = 18.dp, vertical = 10.dp)
             ) {
@@ -973,7 +976,7 @@ fun MetaDetailsScreen(
             )
         }
 
-        com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone
+        if (!scrolledPastHero) com.nuvio.tv.mobile.MobileBackArrow(onBackPress, Modifier.align(Alignment.TopStart)) // Back arrow on the phone, over the picture only: further down it would cover text
 
         TrailerSeekOverlayHost(
             visible = uiState.isTrailerPlaying && uiState.showTrailerControls && trailerSeekOverlayVisible,

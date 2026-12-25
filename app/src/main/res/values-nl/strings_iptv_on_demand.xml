@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD-groepen beheren</string>
     <string name="iptv_od_fix_scope">De poster, afbeeldingen en details, en wat het opent</string>
     <string name="iptv_od_all_playlists">Alle playlists</string>
-    <string name="iptv_od_show_from">ON DEMAND TONEN VAN</string>
+    <string name="iptv_od_show_from">On Demand tonen van</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Verborgen voor dit profiel</string>
     <string name="iptv_od_pl_both">Films en series</string>
@@ -209,8 +209,8 @@
     <string name="iptv_ondemand_episode_number">Aflevering %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d min</string>
     <string name="iptv_od_provider_more_than_once">Je provider heeft deze titel meer dan één keer.</string>
-    <string name="iptv_od_on_demand">\"On Demand\"</string>
-    <string name="iptv_od_header">\"On Demand\"</string>
+    <string name="iptv_od_on_demand">"On Demand"</string>
+    <string name="iptv_od_header">"On Demand"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">De downloadmap kon niet worden geopend.</string>
     <string name="iptv_od_err_link">De bron gaf HTTP %1$d terug. Kies de bron opnieuw voor een nieuwe link.</string>

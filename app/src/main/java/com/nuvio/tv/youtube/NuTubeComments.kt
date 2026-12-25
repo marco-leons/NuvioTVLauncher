@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioTabLook
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -32,6 +33,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -78,7 +80,7 @@ private val THREAD_AT = PADDING + AVATAR / 2
 
 /** One comment or reply. [selected] when the remote is on it. */
 @Composable
-internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifier = Modifier) {
+internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifier = Modifier, /** Phone: a time in it was tapped. */ onTime: ((Long) -> Unit)? = null) {
     val c = row.comment
     val colors = NuvioTheme.colors
     val reply = row.place == CommentRow.Place.REPLY || row.place == CommentRow.Place.LAST_REPLY
@@ -132,7 +134,7 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
                     style = MaterialTheme.typography.bodySmall, color = colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    c.text,
+                    if (onTime == null) AnnotatedString(c.text) else withTappableTimes(c.text, colors.Secondary, onTime),
                     style = MaterialTheme.typography.bodyLarge, color = colors.TextPrimary,
                     maxLines = if (row.place == CommentRow.Place.ABOVE_REPLIES) 12 else 6, overflow = TextOverflow.Ellipsis
                 )
@@ -178,10 +180,9 @@ private fun DrawScope.threadTo(path: Path, x: Float, from: Float, y: Float, end:
 
 private fun DrawScope.mirrored(x: Float) = if (layoutDirection == LayoutDirection.Rtl) size.width - x else x
 
-/** The "Top / Newest" choice above the comments: the picked one in a highlighted tab's white. */
+/** The "Top / Newest" choice above the comments: the tabs of every page. */
 @Composable
 internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit = {}) {
-    val scheme = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -190,17 +191,9 @@ internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit =
         Text(stringResource(R.string.nutube_sort_by), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
         listOf(R.string.nutube_top, R.string.nutube_newest).forEachIndexed { index, label ->
             val picked = index == sort
-            Text(
-                stringResource(label),
-                style = MaterialTheme.typography.labelLarge,
-                color = if (picked) scheme.inverseOnSurface else NuvioTheme.colors.TextPrimary,
-                modifier = Modifier
-                    .border(if (picked && focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
-                    .padding(CHIP_FOCUS_GAP)
-                    .skinCard(CircleShape, if (picked) scheme.onSurface else NuvioTheme.colors.BackgroundCard)
-                    .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm)
-                    .mobileTap(onClick = { onTap(index) })
-                    .spokenTap(Role.Tab, chosen = picked) { onTap(index) }
+            NuvioTabLook(
+                stringResource(label), selected = picked, focused = picked && focused,
+                modifier = Modifier.mobileTap(onClick = { onTap(index) }).spokenTap(Role.Tab, chosen = picked) { onTap(index) }
             )
         }
         if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.nutube_switch_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)

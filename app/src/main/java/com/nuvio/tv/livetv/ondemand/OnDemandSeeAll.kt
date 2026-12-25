@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
@@ -43,6 +44,7 @@ import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -124,7 +126,7 @@ internal fun OnDemandSeeAll(
     ) {
         NuvioPageTop(
             row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
-            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
+            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl).besideMenuPill(NuvioTheme.spacing.xl),
             // Sort: Up from the first row of posters reaches it.
             beside = if (headerExtra == null && sortLabel == null) null else ({
                 headerExtra?.invoke()
@@ -183,5 +185,6 @@ internal fun OnDemandSeeAll(
 
 /** "Sort: A–Z" next to the group's name in See all. */
 @Composable
-private fun SortButton(label: String, onClick: () -> Unit) =
-    NuvioActionButton(stringResource(R.string.iptv_od_sort_button, label), onClick, icon = Icons.AutoMirrored.Filled.Sort)
+private fun SortButton(label: String, onClick: () -> Unit) = MenuButton(onClick) { place, open ->
+    NuvioActionButton(stringResource(R.string.iptv_od_sort_button, label), open, place, icon = Icons.AutoMirrored.Filled.Sort)
+}

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -57,6 +58,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun SearchInputField(
@@ -92,7 +94,7 @@ internal fun SearchInputField(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg))
-            .padding(start = if (com.nuvio.tv.mobile.rememberMenuPillAlways()) NuvioTheme.spacing.sm else NuvioTheme.spacing.none) // Clear of the menu's pill
+            .besideMenuPill(NuvioTheme.spacing.lg)
             .focusGroup(),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -298,7 +300,8 @@ internal fun SearchInputField(
                         }
                     }
                     false
-                },
+                }
+                .textBoxKeys(),
             keyboardOptions = KeyboardOptions.Default.copy(
                  imeAction = ImeAction.Done,
                  autoCorrectEnabled = false

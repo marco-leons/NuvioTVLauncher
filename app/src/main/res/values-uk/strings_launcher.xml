@@ -52,8 +52,8 @@
     <string name="app_background_default">"Використати стандартний фон"</string>
     <string name="app_action_hide_from_home">"Приховати з Головної"</string>
     <string name="app_action_hide_from_page">"Приховати зі сторінки застосунків"</string>
-    <string name="app_action_pin_to_menu">"Закріпити застосунок у меню"</string>
-    <string name="app_action_unpin_from_menu">"Відкріпити застосунок від меню"</string>
+    <string name="app_action_pin_to_sidebar">"Закріпити на бічній панелі"</string>
+    <string name="app_action_unpin_from_sidebar">"Відкріпити від бічної панелі"</string>
     <string name="launcher_app_open_failed">"Не вдається відкрити цей застосунок"</string>
     <string name="app_action_info">"Про застосунок (видалити)"</string>
     <string name="app_action_move">"Перемістити"</string>
@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"Надання доступу до сповіщень…"</string>
     <string name="self_setup_step_checks">"Перевірка, що може відтворювати телевізор, і швидкості інтернету…"</string>
     <string name="self_setup_step_signin">"Увійдіть у Nuvio на телефоні або пропустіть це там."</string>
+    <string name="self_setup_step_accounts">"Підключіть свої облікові записи на телефоні або пропустіть це там."</string>
     <string name="self_setup_needs_code">"Введіть код підключення на телефоні."</string>
     <string name="self_setup_done">"Готово. Натисніть «Додому», щоб спробувати."</string>
     <string name="self_setup_failed">"Помилка налаштування: %1$s"</string>
@@ -300,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Тримати перехоплення ввімкненим"</string>
     <string name="launcher_settings_sync_part">"Лаунчер, nuTube і Музика"</string>
     <string name="launcher_settings_sync_part_description">"Плитки застосунків та їхній порядок, приховані й перейменовані застосунки, годинник, бічне меню та картки Головної, а також налаштування nuTube і Музики. Дані входу залишаються на кожному телевізорі."</string>
+    <string name="discover_sync_part_description">"Ваші оцінки, мікси, збережені запитання та налаштування Навігатора — для кожного профілю. Ключ ШІ залишається на кожному пристрої."</string>
     <string name="button_mapper_configured_remote_buttons">"Налаштовані кнопки пульта"</string>
     <string name="button_mapper_home_default_active">"Додому (стандартно активна)"</string>
     <string name="button_mapper_maintenance">"Обслуговування"</string>
@@ -416,11 +418,9 @@
     <string name="preflight_item_pairing">Сполучення з телефоном</string>
     <string name="preflight_pairing_body">Відкрийте %1$s → Параметри розробника → Бездротове налагодження та виберіть «Підключити пристрій за кодом сполучення». Залиште код на екрані та введіть його на телефоні.</string>
     <string name="setup_sync_title">Синхронізація налаштувань</string>
-    <string name="setup_sync_body">Ваш обліковий запис Nuvio переносить на цей телевізор налаштування лаунчера, прямого ТБ, Музики та nuTube і підтримує однаковими всі телевізори з вашим входом.</string>
     <string name="setup_sync_working">Переносимо ваші налаштування на цей телевізор…</string>
     <string name="setup_sync_background">Продовжити під час синхронізації</string>
     <string name="setup_sync_done">Ваші налаштування вже тут</string>
-    <string name="setup_sync_done_body">Синхронізацію увімкнено. Зміни тут зберігаються у вашому обліковому записі.</string>
     <string name="setup_sync_not_done">Налаштування ще не синхронізовано</string>
     <string name="setup_sync_not_done_body">Не вдалося підтвердити, що налаштування дійшли до цього телевізора. Перевірте інтернет на телевізорі та спробуйте знову.</string>
     <string name="setup_sync_retry">Повторити</string>
@@ -562,9 +562,9 @@
     <string name="ambient_mode_album_all">Усі фото</string>
     <string name="ambient_mode_album_missing">Не знайдено</string>
     <string name="side_menu_line_above_nutube">Лінія над nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Тонка лінія над nuTube в бічному меню. Якщо вимкнено, сторінки розташовані трохи щільніше.</string>
+    <string name="side_menu_line_above_nutube_desc">"Тонка лінія над nuTube в бічному меню."</string>
     <string name="side_menu_logo">Логотип</string>
-    <string name="side_menu_logo_desc">Логотип Nuvio Launcher угорі бічного меню в кольорі, вибраному для значка застосунку. Якщо вимкнено, сторінки заповнюють меню.</string>
+    <string name="side_menu_logo_desc">"Логотип Nuvio Launcher угорі бічного меню в кольорі, вибраному для значка застосунку."</string>
     <string name="launcher_settings_clock_box">Рамка навколо часу й погоди</string>
     <string name="launcher_settings_clock_box_desc">Показує час і погоду на головній разом, у рамці як у кнопки налаштувань.</string>
     <string name="settings_section_tabs">Показувати розділи вкладками</string>

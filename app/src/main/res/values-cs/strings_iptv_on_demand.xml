@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Spravovat skupiny VOD</string>
     <string name="iptv_od_fix_scope">Jeho plakát, obrázky a podrobnosti a co otevře</string>
     <string name="iptv_od_all_playlists">Všechny playlisty</string>
-    <string name="iptv_od_show_from">ZOBRAZIT ON DEMAND Z</string>
+    <string name="iptv_od_show_from">Zobrazit On Demand z</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Skrytý pro tento profil</string>
     <string name="iptv_od_pl_both">Filmy a seriály</string>
@@ -209,8 +209,8 @@
     <string name="iptv_ondemand_episode_number">Epizoda %1$d</string>
     <string name="iptv_ondemand_duration_minutes">%1$d min</string>
     <string name="iptv_od_provider_more_than_once">Váš poskytovatel má tento titul více než jednou.</string>
-    <string name="iptv_od_on_demand">\"On Demand\"</string>
-    <string name="iptv_od_header">\"On Demand\"</string>
+    <string name="iptv_od_on_demand">"On Demand"</string>
+    <string name="iptv_od_header">"On Demand"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Složku stahování se nepodařilo otevřít.</string>
     <string name="iptv_od_err_link">Zdroj vrátil HTTP %1$d. Vyberte zdroj znovu, abyste získali nový odkaz.</string>

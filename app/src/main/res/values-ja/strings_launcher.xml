@@ -51,8 +51,8 @@
     <string name="app_background_default">"デフォルトの背景を使う"</string>
     <string name="app_action_hide_from_home">"ホームで非表示"</string>
     <string name="app_action_hide_from_page">"アプリページで非表示"</string>
-    <string name="app_action_pin_to_menu">"アプリをメニューに固定"</string>
-    <string name="app_action_unpin_from_menu">"アプリの固定を解除"</string>
+    <string name="app_action_pin_to_sidebar">"サイドバーに固定"</string>
+    <string name="app_action_unpin_from_sidebar">"サイドバーから固定を解除"</string>
     <string name="launcher_app_open_failed">"そのアプリを開けません"</string>
     <string name="app_action_info">"アプリの詳細(アンインストール)"</string>
     <string name="app_action_move">"移動"</string>
@@ -113,6 +113,7 @@
     <string name="self_setup_step_notifications">"通知を許可しています…"</string>
     <string name="self_setup_step_checks">"このテレビの再生能力とインターネット速度を確認中…"</string>
     <string name="self_setup_step_signin">"スマホでNuvioにログインするか、スマホでスキップしてください。"</string>
+    <string name="self_setup_step_accounts">"スマホでアカウントを連携するか、スマホでスキップしてください。"</string>
     <string name="self_setup_needs_code">"スマホにペア設定コードを入力してください。"</string>
     <string name="self_setup_done">"完了しました。Homeを押して試してください。"</string>
     <string name="self_setup_failed">"設定できませんでした：%1$s"</string>
@@ -299,6 +300,7 @@
     <string name="launcher_settings_keep_override">"引き継ぎをオンに保つ"</string>
     <string name="launcher_settings_sync_part">"ランチャー、nuTube、音楽"</string>
     <string name="launcher_settings_sync_part_description">"アプリタイルと並び順、非表示や名前を変えたアプリ、時計、サイドメニューとホームのカード、nuTubeと音楽の設定。ログインは各テレビに残ります。"</string>
+    <string name="discover_sync_part_description">"プロフィールごとの評価、ミックス、保存した質問、ディスカバーの設定。AIキーは各デバイスに残ります。"</string>
     <string name="button_mapper_configured_remote_buttons">"設定済みのリモコンボタン"</string>
     <string name="button_mapper_home_default_active">"Home(デフォルトで有効)"</string>
     <string name="button_mapper_maintenance">"メンテナンス"</string>
@@ -407,11 +409,9 @@
     <string name="preflight_item_pairing">スマホのペア設定</string>
     <string name="preflight_pairing_body">%1$s → 開発者向けオプション → ワイヤレスデバッグに進み、「ペア設定コードによるデバイスのペア設定」を選んでください。コードを画面に表示したまま、スマホに入力します。</string>
     <string name="setup_sync_title">設定の同期</string>
-    <string name="setup_sync_body">Nuvioアカウントにより、ランチャー、ライブTV、ミュージック、nuTubeの設定がこのテレビに引き継がれ、ログインするすべてのテレビで同じになります。</string>
     <string name="setup_sync_working">設定をこのテレビに引き継いでいます…</string>
     <string name="setup_sync_background">同期しながら続ける</string>
     <string name="setup_sync_done">設定が届きました</string>
-    <string name="setup_sync_done_body">設定の同期はオンです。ここでの変更はアカウントに保存されます。</string>
     <string name="setup_sync_not_done">設定はまだ同期されていません</string>
     <string name="setup_sync_not_done_body">設定がこのテレビに届いたことを確認できませんでした。テレビのインターネット接続を確認して、もう一度お試しください。</string>
     <string name="setup_sync_retry">再試行</string>
@@ -553,9 +553,9 @@
     <string name="ambient_mode_album_all">すべての写真</string>
     <string name="ambient_mode_album_missing">見つかりません</string>
     <string name="side_menu_line_above_nutube">nuTubeの上の区切り線</string>
-    <string name="side_menu_line_above_nutube_desc">サイドメニューのnuTubeの上にある細い線です。オフにすると、ページの間隔が少し詰まります。</string>
+    <string name="side_menu_line_above_nutube_desc">"サイドメニューのnuTubeの上にある細い線です。"</string>
     <string name="side_menu_logo">ロゴ</string>
-    <string name="side_menu_logo_desc">サイドメニュー上部のNuvio Launcherロゴです。アプリアイコン用に選んだ色で表示されます。オフにすると、ページがメニュー全体に広がります。</string>
+    <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Launcherロゴです。"</string>
     <string name="launcher_settings_clock_box">時刻と天気を枠で囲む</string>
     <string name="launcher_settings_clock_box_desc">ホームの時刻と天気を、設定ボタンと同じような枠にまとめて表示します。</string>
     <string name="settings_section_tabs">セクションをタブで表示</string>

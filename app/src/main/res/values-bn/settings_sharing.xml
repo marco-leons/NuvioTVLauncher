@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">ইমপোর্ট প্রোগ্রেস দেখান</string>
     <string name="sharing_f_live_show_in_search">সার্চে Live TV দেখান</string>
-    <string name="sharing_f_live_show_now_line">\\\"এখন\\\" লাইন দেখান</string>
+    <string name="sharing_f_live_show_now_line">\"এখন\" লাইন দেখান</string>
     <string name="sharing_f_live_show_playlist_in_info">তথ্যে প্লেলিস্টের নাম দেখান</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">প্রিভিউ দেখান</string>
@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">প্লাগইনস</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">পছন্দের ডেব্রিড সার্ভিস</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API কী</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API কী</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API কী</string>
     <string name="sharing_f_profile_plugin_settings_repositories">প্লাগইন রিপোজিটরি</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">স্ক্র্যাপার সেটিংস</string>
@@ -691,7 +692,6 @@
     <string name="live_sync_shortcut_off">সিঙ্ক বন্ধ</string>
     <string name="live_sync_shortcut_opens">সেটিংস › প্রোফাইল ও সিঙ্ক খোলে</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER আইকনের রং অনুসরণ করে"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">লুকানো গ্রুপ অন্তর্ভুক্ত করুন</string>
     <string name="sharing_err_dest_removed">একটি গন্তব্য প্রোফাইল সরানো হয়েছে। আবার গন্তব্য বেছে নিন।</string>
     <string name="sharing_err_profile_changed_review">একটি প্রোফাইল বদলেছে। কপিটি আবার দেখে নিন।</string>
@@ -703,7 +703,7 @@
     <string name="sharing_sec_playlists">প্লেলিস্ট</string>
     <string name="sharing_sec_backup_channels">ব্যাকআপ চ্যানেল</string>
     <string name="sharing_sec_channel_list_look">চ্যানেল তালিকার চেহারা</string>
-    <string name="sharing_sec_play_bar">প্লে বার ও \"কুইক চ্যানেল\</string>
+    <string name="sharing_sec_play_bar">প্লে বার ও কুইক চ্যানেল</string>
     <string name="sharing_sec_search">অনুসন্ধান</string>
     <string name="sharing_sec_start_up">চালু হওয়া ও চ্যানেল বদল</string>
     <string name="sharing_sec_tv_home_screen">টিভির হোম স্ক্রিন</string>

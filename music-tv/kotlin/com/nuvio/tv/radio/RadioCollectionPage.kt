@@ -48,7 +48,7 @@ internal fun RadioCollectionPage(
     val backFocus = remember { FocusRequester() }
     val listState = rememberLazyListState()
     BackHandler(onBack = onBack)
-    pageArt.Show(photo = null, tint = tint, list = listState)
+    pageArt.Show(photo = null, tint = tint, list = listState, onBack = onBack)
     LaunchedEffect(Unit) { focusSoon(if (stations.isEmpty()) backFocus else playFocus) }
     LazyColumn(
         modifier.fillMaxSize().listTopFade(listState),

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
@@ -80,6 +82,7 @@ import com.nuvio.tv.livetv.mui.muiEdgeFade
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioTabRow
@@ -128,10 +131,19 @@ private const val ROW_TILES = 4
 private const val STRIP_SHARE = .21f
 private val MOBILE_STRIP = 112.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
+/** How much of an upright phone's page the picture takes, from the top. */
+private const val PHONE_PICTURE = .66f
+private const val PHONE_PICTURE_TASTE = .52f
 
 /** Room for the focus edge. Goes inside a scroll modifier, which clips, and comes off the padding outside it. */
 internal val DiscoverFocusRoom = 20.dp
 private val FOCUS_ROOM = DiscoverFocusRoom
+
+/** [DiscoverFocusRoom] at the end of a row: only what a highlight needs, so rows fade out where the page's other parts end. */
+internal val DiscoverEndRoom = 8.dp
+
+/** Both rooms, for what stands between a page's margins. */
+internal val DiscoverRowRoom = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom)
 
 /** Sentences to read at the small size, spaced like the episode card descriptions. */
 @Composable
@@ -232,7 +244,8 @@ fun DiscoverScreen(
         ) {
             DiscoverThumbsPage(
                 entries = taste.profile.ratings.values.sortedByDescending { it.ratedAt },
-                onRate = { entry, chosen -> tasteModel.setRating(entry.title, chosen) }
+                onRate = { entry, chosen -> tasteModel.setRating(entry.title, chosen) },
+                titleModifier = Modifier.besideMenuPill(com.nuvio.tv.mobile.discoverEdgeTall())
             )
         }
         return
@@ -270,22 +283,24 @@ fun DiscoverScreen(
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
             picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
-            wide = onTaste
+            wide = onTaste,
+            phoneShare = if (onTaste) PHONE_PICTURE_TASTE else PHONE_PICTURE
         )
         if (mixesOpen) Box(Modifier.matchParentSize().pageBackground()) {
-            DiscoverBackdrop(settledMixArt(readyState?.focusedTile?.art))
+            DiscoverBackdrop(settledMixArt(readyState?.focusedTile?.art), phoneShare = PHONE_PICTURE)
         }
         if (countryOpen) Box(Modifier.matchParentSize().pageBackground()) {
-            DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }))
+            DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }), phoneShare = PHONE_PICTURE)
         }
+        // The tabs stand as high as Music's and Live TV's.
+        val top = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.lg + NuvioTheme.spacing.xs
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
-                    end = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
-                    // The tabs stand as high as Music's and Live TV's.
-                    top = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.lg + NuvioTheme.spacing.xs
+                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverEndRoom,
+                    top = top
                 )
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsCompact()
@@ -293,13 +308,16 @@ fun DiscoverScreen(
         val stripHeight = (this@page.maxHeight * STRIP_SHARE * cardScale).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
         val mixTileHeight = if (phone) stripHeight else (discoverTileHeight(maxWidth, ROW_TILES) - .5.dp) * cardScale
+        // An upright phone has the words under the picture's subject, not over it.
+        val heroPlace = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.BottomStart else HERO_PLACE
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
-        val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)
+        val heroBox = Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
         val builtTabs = discoverTabItems(state)
         val tabs = remember(builtTabs) { builtTabs }
         Column(Modifier.fillMaxSize()) {
             DiscoverTopRow(
+                modifier = Modifier.besideMenuPill(top, gap = NuvioTheme.spacing.none), // The tabs keep room of their own
                 answers = state.answers,
                 family = state.answers.family || state.kids,
                 others = state.others,
@@ -364,7 +382,7 @@ fun DiscoverScreen(
                     onTab = readyModel::focusTab,
                     onOwn = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe(family = true).encode() else null) }
                 )
-                Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     DiscoverReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
                 }
                 DiscoverReadyTiles(readyState, mixTileHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
@@ -376,7 +394,7 @@ fun DiscoverScreen(
                     countryModel.choose(it)
                     choosing = null
                 })
-                Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     if (row != null && title != null) {
                         val pick = title.pick
                         DiscoverHeroBlock(
@@ -426,7 +444,7 @@ fun DiscoverScreen(
                     modifier = Modifier.weight(1f)
                 )
             } else {
-                if (state.asking) Box(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM)) {
+                if (state.asking) Box(Modifier.fillMaxWidth().padding(DiscoverRowRoom)) {
                     AskInputBar(onAsk = viewModel::ask, focusIn = entry(ASK_INPUT), down = entry(DISCOVER_FOCUS_FOR_YOU))
                 }
                 key(state.surprise, state.asking) {
@@ -453,7 +471,7 @@ fun DiscoverScreen(
                         down = entry(DISCOVER_FOCUS_PLAY)
                     )
                 }
-                Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     val hero = state.hero
                     when {
                         state.askBusy -> DiscoverPageMessage(stringResource(R.string.discover_question_thinking, stringResource(R.string.nav_discover)))
@@ -532,7 +550,7 @@ private fun moodOf(key: String) = DiscoverMood.entries.firstOrNull { it.code == 
 /** The height that makes [count] tiles fill the row exactly, each the same size. */
 @Composable
 private fun discoverTileHeight(rowWidth: Dp, count: Int): Dp =
-    (rowWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.xl * (count - 1)) / count * 9f / 16f
+    (rowWidth - FOCUS_ROOM - DiscoverEndRoom - NuvioTheme.spacing.xl * (count - 1)) / count * 9f / 16f
 
 @Composable
 private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> {
@@ -590,7 +608,8 @@ internal fun DiscoverTopRow(
     onMixes: () -> Unit,
     regional: Boolean,
     countryOn: Boolean,
-    onCountry: () -> Unit
+    onCountry: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     // The tabs begin where the row of moods below them does.
@@ -609,14 +628,14 @@ internal fun DiscoverTopRow(
         }
     }
     val icons: @Composable () -> Unit = {
-        Row(Modifier.padding(end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Row(Modifier.padding(end = DiscoverEndRoom), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (onAsk != null) {
                 NuvioRoundButton(Icons.Default.Mic, stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), selected = asking)
             }
-            Box {
-                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), onLength, focus("word_length"), selected = answers.time != DiscoverTime.ANY)
-                if (lengthOpen) DiscoverLengthDropDown(answers, onChoose = onTime, onDismiss = { onTime(null) })
+            MenuButton(onLength) { place, open ->
+                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), open, place.then(focus("word_length")), selected = answers.time != DiscoverTime.ANY)
             }
+            if (lengthOpen) DiscoverLengthMenu(answers, onChoose = onTime, onDismiss = { onTime(null) })
             NuvioRoundButton(Icons.Default.Insights, stringResource(R.string.discover_your_taste), onOpenTaste, focus(TAB_TASTE), selected = onTaste)
             val joined = profiles.filter { it.id in others }
             val active = profiles.firstOrNull { it.id == activeId }
@@ -630,13 +649,15 @@ internal fun DiscoverTopRow(
             val picture: (@Composable () -> Unit)? = active?.takeIf { !together }?.let { me ->
                 { ProfileAvatarCircle(me.name, me.avatarColorHex, size = NUVIO_TAB_ROUND - NuvioTheme.spacing.sm, avatarImageUrl = pictures[me.id]) }
             }
-            NuvioRoundButton(Icons.Default.Groups, who, onWho, focus("word_who").semantics { contentDescription = who }, selected = together, content = picture)
+            MenuButton(onWho) { place, open ->
+                NuvioRoundButton(Icons.Default.Groups, who, open, place.then(focus("word_who")).semantics { contentDescription = who }, selected = together, content = picture)
+            }
         }
     }
     val exits = Modifier.discoverRowExit(down = down)
     com.nuvio.tv.ui.components.TabLine {
         if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { NuvioTabRow(Modifier.padding(start = FOCUS_ROOM)) { tabs() } }
-        else Row(exits.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        else Row(modifier.then(exits).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val scroll = rememberScrollState()
             Box(
                 Modifier.weight(1f)

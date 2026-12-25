@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
@@ -21,7 +22,6 @@ import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.platform.testTag
-import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.unit.Density
@@ -29,7 +29,10 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -41,9 +44,12 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.ShelfLayout
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.domain.model.AppFont
+import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
+import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
 import kotlinx.coroutines.CoroutineScope
@@ -108,6 +114,7 @@ class MusicPagesTest {
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
+        Snapshot.sendApplyNotifications() // A change made by the test itself, seen at once
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
@@ -134,7 +141,8 @@ class MusicPagesTest {
         compose.runOnUiThread { focus.moveFocus(FocusDirection.Right) }
         settle()
         compose.onNode(isFocused()).assertTextContains("Artist 1")
-        items = (32..39).map(::track)
+        compose.runOnIdle { items = (32..39).map(::track) }
+        compose.waitForIdle()
         settle()
         compose.onNode(isFocused()).assertTextContains("Artist 33")
     }
@@ -160,6 +168,64 @@ class MusicPagesTest {
     @Test fun `an album`(): Unit = detail(BrowseType.ALBUM)
     @Test fun `an artist`(): Unit = detail(BrowseType.ARTIST)
     @Test fun `a playlist`(): Unit = check { MusicLocalPlaylistScreen(StoredPlaylist("p", long, songs.map { it.toStored() }), {}, {}, {}, {}) }
+
+    @Test fun `a Spotify playlist while its songs are looked for`(): Unit = check {
+        val rows = songs.mapIndexed { i, song -> when (i) { 0 -> song.copy(videoId = "sp-miss:$i"); 3 -> song.copy(videoId = "sp:$i"); else -> song } }
+        MusicDetailScreen(
+            MusicDetailState(open = true, browseId = SPOTIFY_PAGE_PREFIX + "p", title = long, subtitle = "Spotify · Artist 1", type = BrowseType.PLAYLIST, songs = rows),
+            {}, {}, {}, {}, { _, _ -> }, {}
+        )
+    }
+
+    private val spotify = listOf(SpotifyPlaylist("liked", "Liked Songs")) + (1..6).map { SpotifyPlaylist("p$it", if (it % 3 == 0) long else "Playlist $it", if (it == 6) long else "Artist $it") }
+
+    @Test fun `home's playlists with Spotify's`() = check {
+        MusicPlaylistsRow(3, {}, remember { FocusRequester() }, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
+    }
+
+    private fun librarySort(picture: String) {
+        asTelevision()
+        val songs = (1..6).map(::song)
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { Box(Modifier.padding(top = 60.dp)) {
+                MusicLibraryScreen(
+                    liked = songs, recents = songs, playlists = (1..6).map { StoredPlaylist("p$it", "Playlist $it", songs.map { song -> song.toStored() }) }, accountName = null, accountLiked = emptyList(),
+                    accountPlaylists = emptyList(), spotifyPlaylists = emptyList(), onOpenSpotifyPlaylist = {}, accountLoading = false, onRefreshAccount = {},
+                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> },
+                )
+            } } } }
+        }
+        settle()
+        compose.onNodeWithText("Recent activity", ignoreCase = true).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.picture(picture)
+    }
+
+    @Test fun `the library's sort drops down from its button`() {
+        librarySort("music sort")
+        compose.onNode(isFocused() and hasText("Recent activity", substring = true, ignoreCase = true)).assertExists()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun `the library's sort on a tablet`() {
+        com.nuvio.tv.mobile.MobileMode.touchscreen = true
+        try { librarySort("music sort tablet"); compose.assertTapsFit() } finally { com.nuvio.tv.mobile.MobileMode.touchscreen = null }
+    }
+
+    @Test fun `the library with Spotify's playlists`() = check {
+        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> })
+    }
+
+    private fun spotifySession(cookie: String?) {
+        val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("spotify", Context.MODE_PRIVATE)
+        MusicSpotifyWebSession.javaClass.getDeclaredField("prefs").apply { isAccessible = true }.set(MusicSpotifyWebSession, prefs)
+        if (cookie != null) MusicSpotifyWebSession.save(ApplicationProvider.getApplicationContext(), cookie)
+    }
+
+    @Test fun `the Spotify card, signed out`() { spotifySession(null); check { MusicSpotifyCard {} } }
+    @Test fun `the Spotify card, linked`() { spotifySession("cookie"); MusicSpotifyWebSession.setName(long); check { MusicSpotifyCard {} } }
 
     @Test fun `the ListenBrainz card`() {
         // Its own file needs Android's key store, which there is none of here.
@@ -203,6 +269,22 @@ class MusicPagesTest {
     fun `a two line title leaves the hero's Play button whole with big text`() {
         val (short, two) = heroHeights("Song", long, font = AppFont.OPEN_SANS, fontScale = 1.3f)
         assertEquals(short.first, two.first, 0.5f)
+    }
+
+    @Test fun `now playing, with only the artist under the name`() {
+        val field = MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        (field.get(MusicPlayer) as kotlinx.coroutines.flow.MutableStateFlow<MusicPlayerStore.State>).value =
+            MusicPlayerStore.State(song = song(3).copy(albumId = "MPRE3", albumName = "The Album"), queue = (3..9).map(::song), index = 0, isPlaying = true, positionMs = 22_000, durationMs = 225_000)
+        var shown by mutableStateOf(true)
+        asTelevision()
+        compose.setContent { NuvioTheme { if (shown) MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, null, { _, _ -> }, {}, {}) } } } }
+        settle()
+        compose.picture("tv now playing")
+        assertEquals(0, compose.onAllNodes(hasText("The Album")).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Artist 3").assertExists()
+        shown = false // It leaves the page before Music closes
+        settle()
     }
 
     @Test

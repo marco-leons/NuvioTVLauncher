@@ -36,13 +36,11 @@ class MusicRadioHeartTest {
 
     @Test fun `pressing Liked takes every version of the song out and leaves the others`() {
         val other = Song("other", "Something Else", "Miss Montreal", null)
-        MusicLibrary.addLikedSongs(
-            listOf(
-                Song("single", "Being Alone at Christmas", "Miss Montreal", null),
-                Song("album", "Being Alone at Christmas", "Miss Montreal", null),
-                other
-            )
-        )
+        listOf(
+            Song("single", "Being Alone at Christmas", "Miss Montreal", null),
+            Song("album", "Being Alone at Christmas", "Miss Montreal", null),
+            other
+        ).forEach(MusicLibrary::toggleLike)
         RadioSongLike.noteOnAir(station.videoId, "Miss Montreal - Being alone at Christmas")
         RadioSongLike.toggleOnAir(context, station)
         assertEquals(listOf(other.videoId), MusicLibrary.liked.value.map { it.videoId })

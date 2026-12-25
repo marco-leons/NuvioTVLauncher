@@ -1,12 +1,14 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.mobile.rowDragHandle
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioSwitch
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +36,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -50,9 +51,6 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -66,7 +64,6 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.TvReorderList
-import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -264,7 +261,7 @@ fun CollectionEditorScreen(
                 )
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-                Card(
+                NuvioRowCard(
                     onClick = { viewModel.setPinToTop(!uiState.pinToTop) },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -273,18 +270,7 @@ fun CollectionEditorScreen(
                             role = Role.Switch
                             toggleableState = if (uiState.pinToTop) ToggleableState.On else ToggleableState.Off
                         },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = CardDefaults.scale(focusedScale = 1.02f)
+                    lift = true
                 ) {
                     Row(
                         modifier = Modifier
@@ -312,7 +298,7 @@ fun CollectionEditorScreen(
                 }
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-                Card(
+                NuvioRowCard(
                     onClick = { viewModel.setFocusGlowEnabled(!uiState.focusGlowEnabled) },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -321,18 +307,7 @@ fun CollectionEditorScreen(
                             role = Role.Switch
                             toggleableState = if (uiState.focusGlowEnabled) ToggleableState.On else ToggleableState.Off
                         },
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = CardDefaults.scale(focusedScale = 1.02f)
+                    lift = true
                 ) {
                     Row(
                         modifier = Modifier
@@ -382,7 +357,7 @@ fun CollectionEditorScreen(
                     )
                     viewModes.forEach { (mode, label) ->
                         val isSelected = uiState.viewMode == mode
-                        Button(
+                        NuvioRowButton(
                             onClick = { viewModel.setViewMode(mode) },
                             modifier = Modifier
                                 .focusRequester(viewModeFocusRequesters.getValue(mode))
@@ -397,23 +372,7 @@ fun CollectionEditorScreen(
                                     role = Role.RadioButton
                                     selected = isSelected
                                 },
-                            colors = ButtonDefaults.colors(
-                                containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
-                                contentColor = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.FocusContent
-                            ),
-                            border = ButtonDefaults.border(
-                                border = if (isSelected) Border(
-                                    border = BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                ) else Border.None,
-                                focusedBorder = Border(
-                                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                )
-                            ),
-                            shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                            selected = isSelected
                         ) {
                             Text(label)
                         }
@@ -422,7 +381,7 @@ fun CollectionEditorScreen(
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             if (uiState.viewMode == FolderViewMode.TABBED_GRID) {
-                    Card(
+                    NuvioRowCard(
                         onClick = { viewModel.setShowAllTab(!uiState.showAllTab) },
                         modifier = Modifier
                             .fillMaxWidth()
@@ -437,18 +396,7 @@ fun CollectionEditorScreen(
                                 role = Role.Switch
                                 toggleableState = if (uiState.showAllTab) ToggleableState.On else ToggleableState.Off
                             },
-                        colors = CardDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        ),
-                        border = CardDefaults.border(
-                            focusedBorder = Border(
-                                border = skinControlRing(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                        scale = CardDefaults.scale(focusedScale = 1.02f)
+                        lift = true
                     ) {
                         Row(
                             modifier = Modifier
@@ -577,18 +525,17 @@ fun CollectionEditorScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
             ) {
-                Button(
+                NuvioActionButton(
+                    text = stringResource(R.string.collections_cancel),
                     onClick = {
                         folderToDelete = null
                         pendingFocusTarget = "folder_delete:${folder.id}"
                     },
                     modifier = Modifier
                         .focusRequester(deleteDialogFocusRequester)
-                        .semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_cancel))
-                }
-                Button(
+                )
+                NuvioActionButton(
+                    text = stringResource(R.string.cd_delete),
                     onClick = {
                         val currentIndex = uiState.folders.indexOfFirst { it.id == folder.id }
                         val nextTargetId = uiState.folders
@@ -602,11 +549,8 @@ fun CollectionEditorScreen(
                         val nextTarget = nextTargetId?.let { "folder_edit:$it" } ?: "add_folder"
                         lastFocusedFolderTarget = nextTarget
                         pendingFocusTarget = nextTarget
-                    },
-                    modifier = Modifier.semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.cd_delete))
-                }
+                    }
+                )
             }
         }
     }
@@ -716,71 +660,31 @@ private fun FolderListItem(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 modifier = Modifier.trapHorizontalFocus()
             ) {
-                Button(
+                NuvioRowButton(
                     onClick = if (isMoving) onConfirmMove else onStartMove,
                     enabled = isMoving || (canMove && actionsEnabled),
-                    modifier = Modifier.semantics {
+                    modifier = Modifier.rowDragHandle().semantics {
                         role = Role.Button
                     },
-                    colors = ButtonDefaults.colors(
-                        containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-                        contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.FocusContent
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    strong = isMoving
                 ) {
                     Icon(
                         imageVector = Icons.Default.Reorder,
                         contentDescription = stringResource(R.string.cd_reorder)
                     )
                 }
-                Button(
+                NuvioRowButton(
                     onClick = onEdit,
                     enabled = actionsEnabled && !isMoving,
-                    modifier = if (editFocusRequester != null) Modifier.focusRequester(editFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.FocusContent
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    modifier = if (editFocusRequester != null) Modifier.focusRequester(editFocusRequester) else Modifier
                 ) {
                     Icon(Icons.Default.Edit, stringResource(R.string.cd_edit))
                 }
-                Button(
+                NuvioRowButton(
                     onClick = onDelete,
                     enabled = actionsEnabled && !isMoving,
                     modifier = if (deleteFocusRequester != null) Modifier.focusRequester(deleteFocusRequester) else Modifier,
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Error
-                    ),
-                    border = ButtonDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    focusInk = NuvioTheme.colors.Error
                 ) {
                     Icon(Icons.Default.Delete, stringResource(R.string.cd_delete))
                 }

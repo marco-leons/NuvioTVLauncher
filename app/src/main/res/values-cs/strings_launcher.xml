@@ -53,8 +53,8 @@
     <string name="app_background_default">"Použít výchozí pozadí"</string>
     <string name="app_action_hide_from_home">"Skrýt z domovské stránky"</string>
     <string name="app_action_hide_from_page">"Skrýt ze stránky aplikací"</string>
-    <string name="app_action_pin_to_menu">"Připnout aplikaci do nabídky"</string>
-    <string name="app_action_unpin_from_menu">"Odepnout aplikaci z nabídky"</string>
+    <string name="app_action_pin_to_sidebar">"Připnout na boční panel"</string>
+    <string name="app_action_unpin_from_sidebar">"Odepnout z bočního panelu"</string>
     <string name="launcher_app_open_failed">"Tuto aplikaci nelze otevřít"</string>
     <string name="app_action_info">"Podrobnosti aplikace (odinstalovat)"</string>
     <string name="app_action_move">"Přesunout"</string>
@@ -115,6 +115,7 @@
     <string name="self_setup_step_notifications">"Povolování oznámení…"</string>
     <string name="self_setup_step_checks">"Kontrola toho, co tato TV přehraje, a rychlosti internetu…"</string>
     <string name="self_setup_step_signin">"Přihlaste se k Nuvio v telefonu, nebo to tam přeskočte."</string>
+    <string name="self_setup_step_accounts">"Připojte své účty v telefonu, nebo je tam přeskočte."</string>
     <string name="self_setup_needs_code">"Zadejte párovací kód v telefonu."</string>
     <string name="self_setup_done">"Hotovo. Vyzkoušejte tlačítko Domů."</string>
     <string name="self_setup_failed">"Nastavení selhalo: %1$s"</string>
@@ -301,6 +302,7 @@
     <string name="launcher_settings_keep_override">"Udržovat převzetí zapnuté"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube a Hudba"</string>
     <string name="launcher_settings_sync_part_description">"Dlaždice aplikací a jejich pořadí, skryté a přejmenované aplikace, hodiny, boční nabídka a karty na domovské stránce a nastavení nuTube a Hudby. Přihlášení zůstávají na každé TV."</string>
+    <string name="discover_sync_part_description">"Vaše hodnocení, mixy, uložené otázky a nastavení sekce Objevovat, pro každý profil. Klíč AI zůstává na každém zařízení."</string>
     <string name="button_mapper_configured_remote_buttons">"Nastavená tlačítka ovladače"</string>
     <string name="button_mapper_home_default_active">"Domů (ve výchozím stavu aktivní)"</string>
     <string name="button_mapper_maintenance">"Údržba"</string>
@@ -416,11 +418,9 @@
     <string name="preflight_item_pairing">Párování telefonu</string>
     <string name="preflight_pairing_body">Přejděte do %1$s → Možnosti pro vývojáře → Bezdrátové ladění a zvolte Spárovat zařízení pomocí párovacího kódu. Nechte kód na obrazovce a zadejte ho do telefonu.</string>
     <string name="setup_sync_title">Synchronizace nastavení</string>
-    <string name="setup_sync_body">Váš účet Nuvio přenese nastavení launcheru, živé TV, Hudby a nuTube na tuto TV a udržuje všechny přihlášené TV stejné.</string>
     <string name="setup_sync_working">Přenášíme vaše nastavení na tuto TV…</string>
     <string name="setup_sync_background">Pokračovat během synchronizace</string>
     <string name="setup_sync_done">Vaše nastavení je tady</string>
-    <string name="setup_sync_done_body">Synchronizace je zapnutá. Změny provedené zde se ukládají do vašeho účtu.</string>
     <string name="setup_sync_not_done">Nastavení zatím nesynchronizováno</string>
     <string name="setup_sync_not_done_body">Nepodařilo se ověřit, že nastavení dorazilo na tuto TV. Zkontrolujte připojení TV k internetu a zkuste to znovu.</string>
     <string name="setup_sync_retry">Zkusit znovu</string>
@@ -562,9 +562,9 @@
     <string name="ambient_mode_album_all">Všechny fotky</string>
     <string name="ambient_mode_album_missing">Nenalezeno</string>
     <string name="side_menu_line_above_nutube">Čára nad nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Tenká čára nad nuTube v boční nabídce. Když je vypnutá, stránky jsou o něco blíž u sebe.</string>
+    <string name="side_menu_line_above_nutube_desc">"Tenká čára nad nuTube v boční nabídce."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launcher nahoře v boční nabídce, v barvě zvolené pro ikonu aplikace. Když je vypnuté, nabídku vyplní stránky.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launcher nahoře v boční nabídce, v barvě zvolené pro ikonu aplikace."</string>
     <string name="launcher_settings_clock_box">Rámeček kolem času a počasí</string>
     <string name="launcher_settings_clock_box_desc">Zobrazí čas a počasí na domovské stránce společně v rámečku jako má tlačítko nastavení.</string>
     <string name="settings_section_tabs">Zobrazit sekce jako karty</string>

@@ -21,9 +21,13 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
 - Music videos play in nuTube's player, never one of Music's own: `MusicVideoSession.kt` keeps the queue, the starting
   point and the way back to the song. The player's side is in `NuvioNavPlayerRoute.kt` and `NuTubeBackgroundPlayerHooks`.
 - Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and
-  `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.
+  `NowPlayingHalves` stack there). Upright, Now Playing is a layout of its own (`MusicNowPlayingUpright.kt`, with the parts it shares in
+  `MusicNowPlayingControls.kt`), what is playing is `MusicMiniPlayer` along the bottom, and a collection's Back is in the top line (`MusicPageArt.back`). A new hold-OK menu needs `mobileHold` beside its key handler.
 - Ours, not upstream's (keep them when porting): Emby / Jellyfin as a source (`MusicEmby*.kt`; song ids `emby:<id>`);
-  Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page and copy your
-  playlists and Liked Songs, or copy one public playlist by its link;
+  Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page
+  (`SpotifyLoginActivity`), and your playlists and Liked Songs are live pages in Home and Library, not copies. `spotifyweb/`
+  is from BitChord Desktop Revived: an unseen WebView reads the web player's own token (never sign one ourselves, Spotify
+  refuses those). `MusicSpotifyMatcher` finds each song on YouTube Music and remembers it; until then a row's id is `sp:` or
+  `sp-miss:`, which nothing may play, like or download. One public playlist can still be copied by its link;
   Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.
   ListenBrainz (`MusicListenBrainz*.kt`): sent beside Last.fm by `MusicScrobbler.kt`, also to a server that speaks its language.

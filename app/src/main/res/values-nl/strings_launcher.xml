@@ -56,8 +56,8 @@
     <string name="app_background_default">"Standaardachtergrond gebruiken"</string>
     <string name="app_action_hide_from_home">"Verbergen op Home"</string>
     <string name="app_action_hide_from_page">"Verbergen op de Apps-pagina"</string>
-    <string name="app_action_pin_to_menu">"App vastzetten in menu"</string>
-    <string name="app_action_unpin_from_menu">"App losmaken van menu"</string>
+    <string name="app_action_pin_to_sidebar">"Vastzetten in zijbalk"</string>
+    <string name="app_action_unpin_from_sidebar">"Losmaken van zijbalk"</string>
     <string name="launcher_app_open_failed">"Die app kan niet worden geopend"</string>
     <string name="app_action_info">"App-details (verwijderen)"</string>
     <string name="app_action_move">"Verplaatsen"</string>
@@ -118,6 +118,7 @@
     <string name="self_setup_step_notifications">"Meldingen toestaan…"</string>
     <string name="self_setup_step_checks">"Controleren wat deze tv kan afspelen en hoe snel je internet is…"</string>
     <string name="self_setup_step_signin">"Meld je op je telefoon aan bij Nuvio, of sla het daar over."</string>
+    <string name="self_setup_step_accounts">"Koppel je accounts op je telefoon, of sla ze daar over."</string>
     <string name="self_setup_needs_code">"Voer de koppelingscode in op je telefoon."</string>
     <string name="self_setup_done">"Klaar. Druk op Home om het te proberen."</string>
     <string name="self_setup_failed">"Instellen mislukt: %1$s"</string>
@@ -304,6 +305,7 @@
     <string name="launcher_settings_keep_override">"Overname aan houden"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube en Muziek"</string>
     <string name="launcher_settings_sync_part_description">"App-tegels en hun volgorde, verborgen en hernoemde apps, de klok, het zijmenu en de kaarten op Home, en de instellingen van nuTube en Muziek. Aanmeldingen blijven op elke tv."</string>
+    <string name="discover_sync_part_description">"Je beoordelingen, mixen, opgeslagen vragen en de instellingen van Ontdekken, per profiel. De AI-sleutel blijft op elk apparaat."</string>
     <string name="button_mapper_configured_remote_buttons">"Ingestelde knoppen"</string>
     <string name="button_mapper_home_default_active">"Home (standaard actief)"</string>
     <string name="button_mapper_maintenance">"Onderhoud"</string>
@@ -410,11 +412,9 @@
     <string name="preflight_item_pairing">Telefoon koppelen</string>
     <string name="preflight_pairing_body">Ga naar %1$s → Ontwikkelaarsopties → Draadloos debuggen en kies Apparaat koppelen met koppelingscode. Laat de code op het scherm staan en typ hem op je telefoon.</string>
     <string name="setup_sync_title">Configuratie synchroniseren</string>
-    <string name="setup_sync_body">Je Nuvio-account brengt je configuratie van launcher, Live TV, Muziek en nuTube naar deze tv en houdt alle tv\'s waarop je inlogt gelijk.</string>
     <string name="setup_sync_working">Je configuratie naar deze tv halen…</string>
     <string name="setup_sync_background">Doorgaan tijdens het synchroniseren</string>
     <string name="setup_sync_done">Je configuratie is er</string>
-    <string name="setup_sync_done_body">Synchroniseren staat aan. Wijzigingen hier worden in je account opgeslagen.</string>
     <string name="setup_sync_not_done">Configuratie nog niet gesynchroniseerd</string>
     <string name="setup_sync_not_done_body">Kan niet bevestigen dat je configuratie op deze tv is aangekomen. Controleer de internetverbinding van de tv en probeer het opnieuw.</string>
     <string name="setup_sync_retry">Opnieuw proberen</string>
@@ -556,9 +556,9 @@
     <string name="ambient_mode_album_all">Alle foto\'s</string>
     <string name="ambient_mode_album_missing">Niet gevonden</string>
     <string name="side_menu_line_above_nutube">Lijn boven nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">De dunne lijn boven nuTube in het zijmenu. Als dit uit staat, staan de pagina\'s iets dichter bij elkaar.</string>
+    <string name="side_menu_line_above_nutube_desc">"De dunne lijn boven nuTube in het zijmenu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen. Als dit uit staat, vullen de pagina\'s het menu.</string>
+    <string name="side_menu_logo_desc">"Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen."</string>
     <string name="launcher_settings_clock_box">Kader om de tijd en het weer</string>
     <string name="launcher_settings_clock_box_desc">Toont de tijd en het weer op Home samen in een kader zoals dat van de instellingenknop.</string>
     <string name="settings_section_tabs">Secties als tabbladen tonen</string>

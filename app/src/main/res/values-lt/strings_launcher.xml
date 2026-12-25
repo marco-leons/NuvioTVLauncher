@@ -49,8 +49,8 @@
     <string name="app_background_default">"Naudoti numatytąjį foną"</string>
     <string name="app_action_hide_from_home">"Slėpti iš Pagrindinio"</string>
     <string name="app_action_hide_from_page">"Slėpti iš Programų puslapio"</string>
-    <string name="app_action_pin_to_menu">"Prisegti prie meniu"</string>
-    <string name="app_action_unpin_from_menu">"Atsegti nuo meniu"</string>
+    <string name="app_action_pin_to_sidebar">"Prisegti prie šoninės juostos"</string>
+    <string name="app_action_unpin_from_sidebar">"Atsegti nuo šoninės juostos"</string>
     <string name="launcher_app_open_failed">"Tos programos atidaryti negalima"</string>
     <string name="app_action_info">"Programos informacija (šalinti)"</string>
     <string name="app_action_move">"Perkelti"</string>
@@ -111,6 +111,7 @@
     <string name="self_setup_step_notifications">"Leidžiami pranešimai…"</string>
     <string name="self_setup_step_checks">"Tikrinama, ką šis TV gali leisti ir koks jūsų interneto greitis…"</string>
     <string name="self_setup_step_signin">"Prisijunkite prie Nuvio telefone arba praleiskite tai ten."</string>
+    <string name="self_setup_step_accounts">"Susiekite savo paskyras telefone arba praleiskite tai ten."</string>
     <string name="self_setup_needs_code">"Įveskite susiejimo kodą telefone."</string>
     <string name="self_setup_done">"Atlikta. Paspauskite pradžios mygtuką ir išbandykite."</string>
     <string name="self_setup_failed">"Nustatyti nepavyko: %1$s"</string>
@@ -297,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Laikyti perėmimą įjungtą"</string>
     <string name="launcher_settings_sync_part">"Paleidiklis, nuTube ir Muzika"</string>
     <string name="launcher_settings_sync_part_description">"Programų plytelės ir jų tvarka, paslėptos ir pervardytos programos, laikrodis, šoninis meniu ir Pagrindinio kortelės, nuTube ir Muzikos nustatymai. Prisijungimai lieka kiekviename TV."</string>
+    <string name="discover_sync_part_description">"Jūsų įvertinimai, miksai, išsaugoti klausimai ir „Atrasti“ nustatymai kiekvienam profiliui. DI raktas lieka kiekviename įrenginyje."</string>
     <string name="button_mapper_configured_remote_buttons">"Sukonfigūruoti pultelio mygtukai"</string>
     <string name="button_mapper_home_default_active">"Pradžia (numatytai aktyvus)"</string>
     <string name="button_mapper_maintenance">"Priežiūra"</string>
@@ -416,11 +418,9 @@
     <string name="preflight_item_pairing">Telefono susiejimas</string>
     <string name="preflight_pairing_body">Eikite į %1$s → Kūrėjo parinktys → Belaidis derinimas ir pasirinkite „Susieti įrenginį naudojant susiejimo kodą“. Palikite kodą ekrane ir įveskite jį telefone.</string>
     <string name="setup_sync_title">Sąrankos sinchronizavimas</string>
-    <string name="setup_sync_body">Jūsų „Nuvio“ paskyra perkelia paleidyklės, tiesioginės TV, Muzikos ir „nuTube“ sąranką į šį televizorių ir palaiko visus prisijungtus televizorius vienodus.</string>
     <string name="setup_sync_working">Sąranka perkeliama į šį televizorių…</string>
     <string name="setup_sync_background">Tęsti, kol sinchronizuojama</string>
     <string name="setup_sync_done">Jūsų sąranka jau čia</string>
-    <string name="setup_sync_done_body">Sinchronizavimas įjungtas. Čia atlikti pakeitimai išsaugomi jūsų paskyroje.</string>
     <string name="setup_sync_not_done">Sąranka dar nesinchronizuota</string>
     <string name="setup_sync_not_done_body">Nepavyko patvirtinti, kad sąranka pasiekė šį televizorių. Patikrinkite televizoriaus internetą ir bandykite dar kartą.</string>
     <string name="setup_sync_retry">Bandyti dar kartą</string>
@@ -562,9 +562,9 @@
     <string name="ambient_mode_album_all">Visos nuotraukos</string>
     <string name="ambient_mode_album_missing">Nerasta</string>
     <string name="side_menu_line_above_nutube">Linija virš nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Plona linija virš nuTube šoniniame meniu. Kai išjungta, puslapiai išdėstomi šiek tiek arčiau.</string>
+    <string name="side_menu_line_above_nutube_desc">"Plona linija virš nuTube šoniniame meniu."</string>
     <string name="side_menu_logo">Logotipas</string>
-    <string name="side_menu_logo_desc">Nuvio Launcher logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva. Kai išjungta, puslapiai užpildo meniu.</string>
+    <string name="side_menu_logo_desc">"Nuvio Launcher logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva."</string>
     <string name="launcher_settings_clock_box">Rėmelis aplink laiką ir orus</string>
     <string name="launcher_settings_clock_box_desc">Pradžios puslapyje rodo laiką ir orus kartu rėmelyje, panašiame į nustatymų mygtuko.</string>
     <string name="settings_section_tabs">Rodyti skyrius kaip korteles</string>

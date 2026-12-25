@@ -52,8 +52,8 @@
     <string name="app_background_default">"இயல்புப் பின்னணியைப் பயன்படுத்து"</string>
     <string name="app_action_hide_from_home">"முகப்பிலிருந்து மறை"</string>
     <string name="app_action_hide_from_page">"ஆப்ஸ் பக்கத்திலிருந்து மறை"</string>
-    <string name="app_action_pin_to_menu">"ஆப்பை மெனுவில் பின் செய்"</string>
-    <string name="app_action_unpin_from_menu">"ஆப்பை மெனுவிலிருந்து நீக்கு"</string>
+    <string name="app_action_pin_to_sidebar">"பக்கப்பட்டியில் பின் செய்"</string>
+    <string name="app_action_unpin_from_sidebar">"பக்கப்பட்டியிலிருந்து நீக்கு"</string>
     <string name="launcher_app_open_failed">"அந்த ஆப்பைத் திறக்க முடியாது"</string>
     <string name="app_action_info">"ஆப் விவரங்கள் (நிறுவல் நீக்கம்)"</string>
     <string name="app_action_move">"நகர்த்து"</string>
@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"அறிவிப்புகளை அனுமதிக்கிறது…"</string>
     <string name="self_setup_step_checks">"இந்த டிவி எதை இயக்கும், இணைய வேகம் என்ன எனச் சரிபார்க்கிறது…"</string>
     <string name="self_setup_step_signin">"மொபைலில் Nuvio-இல் உள்நுழையவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
+    <string name="self_setup_step_accounts">"மொபைலில் உங்கள் கணக்குகளை இணைக்கவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
     <string name="self_setup_needs_code">"இணைப்புக் குறியீட்டை மொபைலில் உள்ளிடவும்."</string>
     <string name="self_setup_done">"முடிந்தது. முயல முகப்பு பொத்தானை அழுத்தவும்."</string>
     <string name="self_setup_failed">"அமைக்க முடியவில்லை: %1$s"</string>
@@ -299,6 +300,7 @@
     <string name="launcher_settings_keep_override">"மேலாணையை இயக்கத்தில் வை"</string>
     <string name="launcher_settings_sync_part">"லாஞ்சர், nuTube, இசை"</string>
     <string name="launcher_settings_sync_part_description">"ஆப் டைல்களும் வரிசையும், மறைத்த மற்றும் பெயர் மாற்றிய ஆப்ஸ், கடிகாரம், பக்க மெனு, முகப்பு அட்டைகள், nuTube மற்றும் இசை அமைப்புகள். உள்நுழைவுகள் அந்தந்த டிவியிலேயே இருக்கும்."</string>
+    <string name="discover_sync_part_description">"ஒவ்வொரு சுயவிவரத்திற்கும் உங்கள் மதிப்பீடுகள், நீங்கள் உருவாக்கிய சேனல்கள், சேமித்த கேள்விகள் மற்றும் கண்டறிதல் அமைப்புகள். AI விசை ஒவ்வொரு சாதனத்திலேயே இருக்கும்."</string>
     <string name="button_mapper_configured_remote_buttons">"அமைத்த ரிமோட் பொத்தான்கள்"</string>
     <string name="button_mapper_home_default_active">"முகப்பு (இயல்பாக இயக்கம்)"</string>
     <string name="button_mapper_maintenance">"பராமரிப்பு"</string>
@@ -410,11 +412,9 @@
     <string name="preflight_item_pairing">ஃபோன் இணைத்தல்</string>
     <string name="preflight_pairing_body">%1$s → டெவலப்பர் விருப்பங்கள் → வயர்லெஸ் பிழைத்திருத்தம் சென்று \'இணைத்தல் குறியீட்டுடன் சாதனத்தை இணை\' என்பதைத் தேர்ந்தெடுக்கவும். குறியீட்டைத் திரையில் வைத்து ஃபோனில் தட்டச்சு செய்யவும்.</string>
     <string name="setup_sync_title">அமைவு ஒத்திசைவு</string>
-    <string name="setup_sync_body">உங்கள் Nuvio கணக்கு லாஞ்சர், நேரலை டிவி, இசை, nuTube அமைவை இந்த டிவிக்குக் கொண்டுவந்து, நீங்கள் உள்நுழைந்த எல்லா டிவிகளையும் ஒரே போல் வைக்கும்.</string>
     <string name="setup_sync_working">உங்கள் அமைவு இந்த டிவிக்குக் கொண்டுவரப்படுகிறது…</string>
     <string name="setup_sync_background">ஒத்திசையும்போது தொடர்</string>
     <string name="setup_sync_done">உங்கள் அமைவு வந்துவிட்டது</string>
-    <string name="setup_sync_done_body">அமைவு ஒத்திசைவு இயக்கத்தில். இங்கு செய்யும் மாற்றங்கள் உங்கள் கணக்கில் சேமிக்கப்படும்.</string>
     <string name="setup_sync_not_done">அமைவு இன்னும் ஒத்திசையவில்லை</string>
     <string name="setup_sync_not_done_body">அமைவு இந்த டிவியை அடைந்ததா என உறுதிப்படுத்த முடியவில்லை. டிவியின் இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="setup_sync_retry">மீண்டும் முயல்</string>
@@ -556,9 +556,9 @@
     <string name="ambient_mode_album_all">எல்லா புகைப்படங்களும்</string>
     <string name="ambient_mode_album_missing">காணவில்லை</string>
     <string name="side_menu_line_above_nutube">nuTube-க்கு மேலே கோடு</string>
-    <string name="side_menu_line_above_nutube_desc">பக்க மெனுவில் nuTube-க்கு மேலுள்ள மெல்லிய கோடு. முடக்கினால் பக்கங்கள் சற்று நெருக்கமாக இருக்கும்.</string>
+    <string name="side_menu_line_above_nutube_desc">"பக்க மெனுவில் nuTube-க்கு மேலுள்ள மெல்லிய கோடு."</string>
     <string name="side_menu_logo">லோகோ</string>
-    <string name="side_menu_logo_desc">பக்க மெனுவின் மேலே, ஆப் ஐகானுக்குத் தேர்ந்தெடுத்த நிறத்தில் உள்ள Nuvio Launcher லோகோ. முடக்கினால் பக்கங்கள் மெனுவை நிரப்பும்.</string>
+    <string name="side_menu_logo_desc">"பக்க மெனுவின் மேலே, ஆப் ஐகானுக்குத் தேர்ந்தெடுத்த நிறத்தில் உள்ள Nuvio Launcher லோகோ."</string>
     <string name="launcher_settings_clock_box">நேரம் மற்றும் வானிலையைச் சுற்றி பெட்டி</string>
     <string name="launcher_settings_clock_box_desc">முகப்பில் நேரத்தையும் வானிலையையும் அமைப்புகள் பொத்தான் போன்ற ஒரு பெட்டியில் ஒன்றாகக் காட்டும்.</string>
     <string name="settings_section_tabs">பிரிவுகளை தாவல்களாகக் காட்டு</string>

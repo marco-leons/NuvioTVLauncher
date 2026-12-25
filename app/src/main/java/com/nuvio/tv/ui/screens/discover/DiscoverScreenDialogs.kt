@@ -2,23 +2,18 @@
 
 package com.nuvio.tv.ui.screens.discover
 
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.heightIn
-import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -43,22 +38,11 @@ internal fun discoverWhoLabel(joined: Int, family: Boolean): DiscoverWhoLabel = 
 }
 
 @Composable
-internal fun DiscoverLengthDropDown(answers: DiscoverAnswers, onChoose: (DiscoverTime) -> Unit, onDismiss: () -> Unit) {
-    val first = remember { FocusRequester() }
-    DiscoverDropDown(onDismiss) {
-        Column(Modifier.heightIn(max = DiscoverDropDownTallest).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            DiscoverTime.choicesFor(answers.watch).forEach { time ->
-                DiscoverOptionRow(
-                    label = stringResource(time.labelRes),
-                    on = answers.time == time,
-                    onClick = { onChoose(time) },
-                    modifier = if (answers.time == time) Modifier.focusRequester(first) else Modifier
-                )
-            }
-        }
-    }
-    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
-}
+internal fun DiscoverLengthMenu(answers: DiscoverAnswers, onChoose: (DiscoverTime) -> Unit, onDismiss: () -> Unit) = NuvioChoiceMenu(
+    title = stringResource(R.string.discover_group_length),
+    choices = DiscoverTime.choicesFor(answers.watch).map { NuvioChoice(it, stringResource(it.labelRes)) },
+    selected = answers.time, onPick = onChoose, onDismiss = onDismiss
+)
 
 /**
  * Who the picks are for. With one profile it's a choice of two, and OK picks one and closes. With more, you are always in
@@ -84,62 +68,56 @@ internal fun DiscoverWhoDialog(
     val picture: @Composable (UserProfile) -> Unit = {
         ProfileAvatarCircle(it.name, it.avatarColorHex, size = NuvioTheme.spacing.xxl, avatarImageUrl = pictures[it.id])
     }
-    NuvioDialog(
-        onDismiss = onDismiss,
+    NuvioMenuDialog(
         title = stringResource(R.string.discover_q_who),
-        subtitle = if (rest.isEmpty()) null else stringResource(R.string.discover_who_hint)
+        subtitle = if (rest.isEmpty()) null else stringResource(R.string.discover_who_hint),
+        onDismiss = onDismiss
     ) {
-        Column(
-            // Room for the highlighted row, which grows a little: the scroll clips at its edges.
-            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = NuvioTheme.spacing.sm),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-        ) {
-            if (rest.isEmpty()) {
-                if (!kids) DiscoverOptionRow(
-                    label = stringResource(R.string.discover_just_me),
-                    on = !family,
-                    onClick = { if (family) onFamily(); onDismiss() },
-                    modifier = if (family) Modifier else start,
-                    leading = own?.let { { picture(it) } }
-                )
-            } else {
-                own?.let {
-                    DiscoverOptionRow(
-                        label = it.name,
-                        on = true,
-                        onClick = {},
-                        modifier = Modifier.focusProperties { canFocus = false },
-                        note = stringResource(R.string.discover_who_you),
-                        enabled = false,
-                        leading = { picture(it) }
-                    )
-                }
-                rest.forEachIndexed { index, profile ->
-                    DiscoverOptionRow(
-                        label = profile.name,
-                        on = profile.id in others,
-                        onClick = { onProfile(profile) },
-                        modifier = if (index == 0) start else Modifier,
-                        leading = { picture(profile) }
-                    )
-                }
-            }
-            DiscoverOptionRow(
-                label = stringResource(R.string.discover_family_night),
-                on = family || kids,
-                onClick = {
-                    if (rest.isNotEmpty()) onFamily()
-                    else {
-                        if (!family) onFamily()
-                        onDismiss()
-                    }
-                },
-                modifier = if (rest.isEmpty() && (family || kids)) start else Modifier,
-                note = stringResource(R.string.discover_family_suitable),
-                leading = { Icon(Icons.Default.Groups, null, Modifier.size(NuvioTheme.spacing.xxl)) }
+        if (rest.isEmpty()) {
+            if (!kids) DiscoverOptionRow(
+                label = stringResource(R.string.discover_just_me),
+                on = !family,
+                onClick = { if (family) onFamily(); onDismiss() },
+                modifier = if (family) Modifier else start,
+                leading = own?.let { { picture(it) } }
             )
+        } else {
+            own?.let {
+                DiscoverOptionRow(
+                    label = it.name,
+                    on = true,
+                    onClick = {},
+                    modifier = Modifier.focusProperties { canFocus = false },
+                    note = stringResource(R.string.discover_who_you),
+                    enabled = false,
+                    leading = { picture(it) }
+                )
+            }
+            rest.forEachIndexed { index, profile ->
+                DiscoverOptionRow(
+                    label = profile.name,
+                    on = profile.id in others,
+                    onClick = { onProfile(profile) },
+                    modifier = if (index == 0) start else Modifier,
+                    leading = { picture(profile) }
+                )
+            }
         }
-        if (rest.isNotEmpty()) NuvioActionButton(stringResource(R.string.discover_picks_quick_done), onDismiss, Modifier.align(Alignment.End), primary = true)
+        DiscoverOptionRow(
+            label = stringResource(R.string.discover_family_night),
+            on = family || kids,
+            onClick = {
+                if (rest.isNotEmpty()) onFamily()
+                else {
+                    if (!family) onFamily()
+                    onDismiss()
+                }
+            },
+            modifier = if (rest.isEmpty() && (family || kids)) start else Modifier,
+            note = stringResource(R.string.discover_family_suitable),
+            leading = { Icon(Icons.Default.Groups, null, Modifier.size(NuvioTheme.spacing.xxl)) }
+        )
+        if (rest.isNotEmpty()) NuvioMenuRow(stringResource(R.string.discover_picks_quick_done), onDismiss)
     }
     LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
 }

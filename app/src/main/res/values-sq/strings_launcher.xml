@@ -50,8 +50,8 @@
     <string name="app_background_default">"Përdor sfondin e parazgjedhur"</string>
     <string name="app_action_hide_from_home">"Fshih nga Faqja kryesore"</string>
     <string name="app_action_hide_from_page">"Fshih nga faqja e aplikacioneve"</string>
-    <string name="app_action_pin_to_menu">"Fikso në menu"</string>
-    <string name="app_action_unpin_from_menu">"Hiq nga menuja"</string>
+    <string name="app_action_pin_to_sidebar">"Fikso në shiritin anësor"</string>
+    <string name="app_action_unpin_from_sidebar">"Hiq nga shiriti anësor"</string>
     <string name="launcher_app_open_failed">"Ai aplikacion nuk mund të hapet"</string>
     <string name="app_action_info">"Detajet e aplikacionit (çinstalo)"</string>
     <string name="app_action_move">"Zhvendos"</string>
@@ -112,6 +112,7 @@
     <string name="self_setup_step_notifications">"Po lejohen njoftimet…"</string>
     <string name="self_setup_step_checks">"Po kontrollohet çfarë luan ky televizor dhe shpejtësia e internetit…"</string>
     <string name="self_setup_step_signin">"Hyr në Nuvio në telefon ose kapërceje atje."</string>
+    <string name="self_setup_step_accounts">"Lidh llogaritë e tua në telefon ose kapërceji atje."</string>
     <string name="self_setup_needs_code">"Fut kodin e çiftimit në telefon."</string>
     <string name="self_setup_done">"U krye. Shtyp Home për ta provuar."</string>
     <string name="self_setup_failed">"Konfigurimi dështoi: %1$s"</string>
@@ -298,6 +299,7 @@
     <string name="launcher_settings_keep_override">"Mbaje marrjen aktive"</string>
     <string name="launcher_settings_sync_part">"Launcher-i, nuTube dhe Muzika"</string>
     <string name="launcher_settings_sync_part_description">"Pllakat e aplikacioneve dhe renditja e tyre, aplikacionet e fshehura dhe të riemërtuara, ora, menuja anësore dhe kartat e Faqes kryesore, si dhe cilësimet e nuTube dhe të Muzikës. Hyrjet mbeten në çdo televizor."</string>
+    <string name="discover_sync_part_description">"Vlerësimet, kanalet që krijuat, pyetjet e ruajtura dhe cilësimet e Zbulo, për çdo profil. Çelësi AI mbetet në çdo pajisje."</string>
     <string name="button_mapper_configured_remote_buttons">"Butonat e konfiguruar të telekomandës"</string>
     <string name="button_mapper_home_default_active">"Home (aktiv si parazgjedhje)"</string>
     <string name="button_mapper_maintenance">"Mirëmbajtja"</string>
@@ -410,11 +412,9 @@
     <string name="preflight_item_pairing">Çiftimi i telefonit</string>
     <string name="preflight_pairing_body">Shko te %1$s → Opsionet e zhvilluesit → Korrigjimi me valë dhe zgjidh “Çifto pajisjen me kod çiftimi”. Lëre kodin në ekran dhe shkruaje në telefon.</string>
     <string name="setup_sync_title">Sinkronizimi i konfigurimit</string>
-    <string name="setup_sync_body">Llogaria jote Nuvio sjell konfigurimin e nisësit, TV direkt, Muzikës dhe nuTube në këtë TV dhe i mban të njëjtë të gjithë TV-të ku hyn.</string>
     <string name="setup_sync_working">Po sillet konfigurimi në këtë TV…</string>
     <string name="setup_sync_background">Vazhdo ndërsa sinkronizohet</string>
     <string name="setup_sync_done">Konfigurimi yt është këtu</string>
-    <string name="setup_sync_done_body">Sinkronizimi është aktiv. Ndryshimet këtu ruhen në llogarinë tënde.</string>
     <string name="setup_sync_not_done">Konfigurimi ende nuk është sinkronizuar</string>
     <string name="setup_sync_not_done_body">Nuk u konfirmua dot që konfigurimi arriti në këtë TV. Kontrollo internetin e TV-së dhe provo sërish.</string>
     <string name="setup_sync_retry">Provo sërish</string>
@@ -556,9 +556,9 @@
     <string name="ambient_mode_album_all">Të gjitha fotot</string>
     <string name="ambient_mode_album_missing">Nuk u gjet</string>
     <string name="side_menu_line_above_nutube">Vijë mbi nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Vija e hollë mbi nuTube në menunë anësore. Kur është çaktivizuar, faqet rrinë pak më afër.</string>
+    <string name="side_menu_line_above_nutube_desc">"Vija e hollë mbi nuTube në menunë anësore."</string>
     <string name="side_menu_logo">Logoja</string>
-    <string name="side_menu_logo_desc">Logoja e Nuvio Launcher në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit. Kur është çaktivizuar, faqet e mbushin menunë.</string>
+    <string name="side_menu_logo_desc">"Logoja e Nuvio Launcher në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit."</string>
     <string name="launcher_settings_clock_box">Kuti rreth orës dhe motit</string>
     <string name="launcher_settings_clock_box_desc">Shfaq orën dhe motin bashkë në Kreu, në një kuti si ajo e butonit të cilësimeve.</string>
     <string name="settings_section_tabs">Shfaq seksionet si skeda</string>

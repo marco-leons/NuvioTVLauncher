@@ -68,7 +68,6 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
             YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
-            YtTab.CHANNELS -> grid(content.subscribedChannelsObserve.blockingFirst())
             YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtTab.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
         }
@@ -200,6 +199,7 @@ private fun YouTubeViewModel.subscriptionsFeed(): Feed {
     val everyone = runCatching { content.subscribedChannelsByNameObserve.blockingFirst() }
         .onFailure { Log.w(TAG, "subscribed channels read failed", it) }
         .getOrNull()?.mediaItems.orEmpty().mapNotNull { i -> toItem(i)?.copy(hasNew = i.hasNewContent()) }
+    everyone.forEach { NuTubeChannelPictures.put(context, it.title, it.channelId, it.thumbnail) }
     fun merged(fromPage: List<YtItem>): List<YtItem> {
         val byKey = LinkedHashMap<String, YtItem>()
         everyone.forEach { byKey.putIfAbsent(key(it), it) }

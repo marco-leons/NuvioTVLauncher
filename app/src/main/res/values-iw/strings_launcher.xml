@@ -55,8 +55,8 @@
     <string name="app_background_default">"שימוש ברקע ברירת המחדל"</string>
     <string name="app_action_hide_from_home">"הסתרה ממסך הבית"</string>
     <string name="app_action_hide_from_page">"הסתרה מעמוד האפליקציות"</string>
-    <string name="app_action_pin_to_menu">"הצמדת האפליקציה לתפריט"</string>
-    <string name="app_action_unpin_from_menu">"ביטול הצמדת האפליקציה לתפריט"</string>
+    <string name="app_action_pin_to_sidebar">"הצמדה לסרגל הצד"</string>
+    <string name="app_action_unpin_from_sidebar">"ביטול ההצמדה לסרגל הצד"</string>
     <string name="launcher_app_open_failed">"לא ניתן לפתוח את האפליקציה הזו"</string>
     <string name="app_action_info">"פרטי האפליקציה (הסרת התקנה)"</string>
     <string name="app_action_move">"העברה"</string>
@@ -117,6 +117,7 @@
     <string name="self_setup_step_notifications">"מאפשרים התראות…"</string>
     <string name="self_setup_step_checks">"בודקים מה הטלוויזיה יכולה לנגן ומה מהירות האינטרנט…"</string>
     <string name="self_setup_step_signin">"התחברו ל-Nuvio בטלפון, או דלגו על זה שם."</string>
+    <string name="self_setup_step_accounts">"חברו את החשבונות שלכם בטלפון, או דלגו עליהם שם."</string>
     <string name="self_setup_needs_code">"הזינו את קוד הצימוד בטלפון."</string>
     <string name="self_setup_done">"סיימנו. לחצו Home כדי לנסות."</string>
     <string name="self_setup_failed">"ההגדרה נכשלה: %1$s"</string>
@@ -303,6 +304,7 @@
     <string name="launcher_settings_keep_override">"להשאיר את העקיפה פעילה"</string>
     <string name="launcher_settings_sync_part">"מסך הפתיחה, nuTube ומוזיקה"</string>
     <string name="launcher_settings_sync_part_description">"אריחי האפליקציות והסדר שלהם, אפליקציות מוסתרות ועם שם שונה, השעון, הכרטיסים בתפריט הצד ובמסך הבית, וההגדרות של nuTube ומוזיקה. ההתחברויות נשארות בכל טלוויזיה."</string>
+    <string name="discover_sync_part_description">"הדירוגים, המיקסים, השאלות השמורות וההגדרות של גילוי, לכל פרופיל. מפתח ה-AI נשאר בכל מכשיר."</string>
     <string name="button_mapper_configured_remote_buttons">"לחצני שלט שהוגדרו"</string>
     <string name="button_mapper_home_default_active">"Home (פעיל כברירת מחדל)"</string>
     <string name="button_mapper_maintenance">"תחזוקה"</string>
@@ -416,11 +418,9 @@
     <string name="preflight_item_pairing">צימוד טלפון</string>
     <string name="preflight_pairing_body">עברו אל %1$s → אפשרויות למפתחים → ניפוי באגים אלחוטי ובחרו ״התאמת מכשיר באמצעות קוד התאמה״. השאירו את הקוד על המסך והקלידו אותו בטלפון.</string>
     <string name="setup_sync_title">סנכרון ההגדרות</string>
-    <string name="setup_sync_body">חשבון Nuvio מביא את הגדרות המשגר, הטלוויזיה החיה, המוזיקה ו-nuTube לטלוויזיה הזו ושומר על כל הטלוויזיות שבהן התחברתם זהות.</string>
     <string name="setup_sync_working">מביא את ההגדרות לטלוויזיה הזו…</string>
     <string name="setup_sync_background">המשך בזמן הסנכרון</string>
     <string name="setup_sync_done">ההגדרות שלכם כאן</string>
-    <string name="setup_sync_done_body">סנכרון ההגדרות פועל. שינויים כאן נשמרים בחשבון שלכם.</string>
     <string name="setup_sync_not_done">ההגדרות עדיין לא סונכרנו</string>
     <string name="setup_sync_not_done_body">לא ניתן לאשר שההגדרות הגיעו לטלוויזיה הזו. בדקו את החיבור לאינטרנט ונסו שוב.</string>
     <string name="setup_sync_retry">ניסיון נוסף</string>
@@ -562,9 +562,9 @@
     <string name="ambient_mode_album_all">כל התמונות</string>
     <string name="ambient_mode_album_missing">לא נמצא</string>
     <string name="side_menu_line_above_nutube">קו מעל nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">הקו הדק מעל nuTube בתפריט הצד. כשכבוי, הדפים קרובים מעט יותר זה לזה.</string>
+    <string name="side_menu_line_above_nutube_desc">"הקו הדק מעל nuTube בתפריט הצד."</string>
     <string name="side_menu_logo">לוגו</string>
-    <string name="side_menu_logo_desc">הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה. כשכבוי, הדפים ממלאים את התפריט.</string>
+    <string name="side_menu_logo_desc">"הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
     <string name="launcher_settings_clock_box">מסגרת סביב השעה ומזג האוויר</string>
     <string name="launcher_settings_clock_box_desc">מציג את השעה ומזג האוויר יחד בדף הבית, במסגרת כמו של כפתור ההגדרות.</string>
     <string name="settings_section_tabs">הצגת מקטעים ככרטיסיות</string>

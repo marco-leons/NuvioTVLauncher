@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -47,6 +46,8 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -73,7 +74,7 @@ internal fun QueuePanel(
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize().listTopFade(listState),
+        modifier = Modifier.fillMaxSize().then(if (rememberIsMobileView()) Modifier.listEdgeFade(listState) else Modifier.listTopFade(listState)),
         contentPadding = PaddingValues(bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
@@ -94,56 +95,6 @@ internal fun QueuePanel(
         }
     }
 }
-
-/** The song's album, length and source. */
-@Composable
-internal fun NowInfoPanel(song: Song?, state: MusicPlayerStore.State, isLiked: Boolean) {
-    val duration = if (state.durationMs > 0L) {
-        formatMusicTime(state.durationMs)
-    } else {
-        song?.durationText.orEmpty()
-    }
-    val fields = listOf(
-        stringResource(R.string.music_p2_album) to (song?.albumName ?: stringResource(R.string.music_p2_single)),
-        stringResource(R.string.music_p2_artist) to (song?.artist ?: stringResource(R.string.music_p2_unknown_artist)),
-        stringResource(R.string.music_p2_duration) to duration.ifBlank { "—" },
-        stringResource(R.string.music_p2_source) to if (song?.localUri != null) stringResource(R.string.music_p2_this_device) else stringResource(R.string.music_p2_streaming),
-        stringResource(R.string.music_p2_format) to if (song?.isVideo == true) stringResource(R.string.music_p2_video_upload) else stringResource(R.string.music_p2_catalogue_track),
-        stringResource(R.string.music_tab_library) to if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_not_liked)
-    )
-    Column(
-        Modifier.fillMaxSize().padding(top = 2.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp)
-    ) {
-        fields.chunked(2).forEach { pair ->
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(18.dp)
-            ) {
-                pair.forEach { (label, value) ->
-                    Column(Modifier.weight(1f)) {
-                        Text(
-                            text = label.uppercase(),
-                            color = MusicLook.OnImage.copy(alpha = 0.6f),
-                            fontSize = MusicType.Tiny,
-                            letterSpacing = MusicType.LabelSpacing,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Spacer(Modifier.height(2.dp))
-                        Text(
-                            text = value,
-                            color = MusicLook.OnImage.copy(alpha = 0.82f),
-                            fontSize = MusicType.Small,
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
 
 @Composable
 private fun UpNextRow(

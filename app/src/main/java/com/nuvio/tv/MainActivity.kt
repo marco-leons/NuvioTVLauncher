@@ -257,7 +257,7 @@ private data class MainUiPrefs(
     val fastHorizontalNavigationEnabled: Boolean = false,
     val composeHighlighterEnabled: Boolean = false,
     val settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
-    val launcherSkin: AppSkin = AppSkin.CLASSIC, val settingsSkin: AppSkin = AppSkin.CLASSIC,
+    val launcherSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC, val settingsSkin: com.nuvio.tv.domain.model.ThemeChoice = AppSkin.CLASSIC,
     val cardDepthStyle: CardDepthStyle = CardDepthStyle(),
     val landscapePosterMode: Boolean = false,
     val alwaysBackdropWithLogo: Boolean = false
@@ -856,7 +856,7 @@ open class MainActivity : ComponentActivity() {
                     }
                     if (!surfaceContentReady) {
                         // Still loading auth state; nothing to show yet.
-                    } else if (LauncherSetupGate(this@MainActivity, needsOnboardingSignIn, finishOnboardingSignIn)) {
+                    } else if (LauncherSetupGate(this@MainActivity, needsOnboardingSignIn, { authManager.authState.value is AuthState.FullAccount }, finishOnboardingSignIn)) {
                         startupDestination = StartupDestination.Setup
                     } else if (needsOnboardingSignIn) {
                         startupDestination = StartupDestination.Setup

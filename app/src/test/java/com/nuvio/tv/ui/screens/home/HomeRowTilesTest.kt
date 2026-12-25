@@ -10,6 +10,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
@@ -22,9 +23,11 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.ui.components.CatalogRowSection
 import com.nuvio.tv.ui.components.CollectionRowSection
 import com.nuvio.tv.ui.testing.asTelevision
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -39,7 +42,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeRowTilesTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val tablet = TabletPill()
 
     private val pressed = mutableListOf<String>()
     private val folders = listOf(CollectionFolder("a", "Pixar", coverEmoji = "🎬"), CollectionFolder("b", "Studio Ghibli and friends"))
@@ -114,5 +118,56 @@ class HomeRowTilesTest {
     fun `nothing is cut off in the Grid`() {
         show { Grid() }
         compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet the Grid starts below the menu's pill`() {
+        tablet.touch()
+        show { tablet.Page { Grid() } }
+        settle()
+        tablet.assertClear(compose, "grid")
+    }
+
+    @Test
+    fun `on a TV with Modern Sidebar the Grid starts below the menu's pill`() {
+        show { tablet.Page { Grid() } }
+        settle()
+        tile("Pixar").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        tablet.assertClear(compose, "tv-grid")
+    }
+
+    @Composable
+    private fun Classic() = ClassicHomeContent(
+        HomeUiState(isLoading = false, continueWatchingEnabled = false, heroSectionEnabled = false, homeRows = List(4) { HomeRow.CollectionRow(Collection("c$it", "Studios $it", folders = folders)) }),
+        com.nuvio.tv.ui.components.PosterCardDefaults.Style, HomeScreenFocusState(), emptyMap(), emptyMap(),
+        onNavigateToDetail = { _, _, _ -> }, onContinueWatchingClick = {}, onContinueWatchingDetails = {},
+        onNavigateToCatalogSeeAll = { _, _, _ -> }, onRemoveContinueWatching = { _, _, _, _ -> },
+        onRequestTrailerPreview = {}, onSaveFocusState = { _, _, _, _, _, _, _, _ -> }
+    )
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet Classic starts below the menu's pill`() {
+        tablet.touch()
+        show { tablet.Page { Classic() } }
+        settle()
+        tablet.assertClear(compose, "classic")
+    }
+
+    @Test
+    fun `on a TV with Modern Sidebar Classic starts below the menu's pill`() {
+        show { tablet.Page { Classic() } }
+        settle()
+        tablet.assertClear(compose, "tv-classic")
+        repeat(2) { row ->
+            compose.onAllNodes(hasClickAction() and (hasText("Pixar") or hasAnyDescendant(hasText("Pixar"))))[row + 1].performSemanticsAction(SemanticsActions.RequestFocus)
+            settle()
+            tablet.picture(compose, "tv-classic-row${row + 1}")
+            // The row scrolled away passes behind the pill; the highlighted row's title never rests there.
+            val title = compose.onNodeWithText("Studios ${row + 1}", useUnmergedTree = true).fetchSemanticsNode().boundsInRoot
+            assertTrue("$title", title.top >= tablet.pill.bottom)
+        }
     }
 }

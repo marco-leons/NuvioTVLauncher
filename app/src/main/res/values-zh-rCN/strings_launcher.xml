@@ -52,8 +52,8 @@
     <string name="app_background_default">"使用默认背景"</string>
     <string name="app_action_hide_from_home">"从首页隐藏"</string>
     <string name="app_action_hide_from_page">"从应用页面隐藏"</string>
-    <string name="app_action_pin_to_menu">"将应用固定到菜单"</string>
-    <string name="app_action_unpin_from_menu">"从菜单取消固定应用"</string>
+    <string name="app_action_pin_to_sidebar">"固定到侧边栏"</string>
+    <string name="app_action_unpin_from_sidebar">"从侧边栏取消固定"</string>
     <string name="launcher_app_open_failed">"无法打开该应用"</string>
     <string name="app_action_info">"应用详情（卸载）"</string>
     <string name="app_action_move">"移动"</string>
@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"正在允许通知…"</string>
     <string name="self_setup_step_checks">"正在检查此电视能播放的内容和你的网速…"</string>
     <string name="self_setup_step_signin">"在手机上登录 Nuvio，或在那里跳过。"</string>
+    <string name="self_setup_step_accounts">"在手机上连接你的账号，或在那里跳过。"</string>
     <string name="self_setup_needs_code">"在手机上输入配对码。"</string>
     <string name="self_setup_done">"完成。按主页键试试。"</string>
     <string name="self_setup_failed">"设置失败：%1$s"</string>
@@ -300,6 +301,7 @@
     <string name="launcher_settings_keep_override">"保持接管开启"</string>
     <string name="launcher_settings_sync_part">"启动器、nuTube 和音乐"</string>
     <string name="launcher_settings_sync_part_description">"应用磁贴及其顺序、隐藏和重命名的应用、时钟、侧边菜单和首页卡片，以及 nuTube 和音乐的设置。登录信息保留在各台电视上。"</string>
+    <string name="discover_sync_part_description">"每个个人资料的评分、混合列表、已保存的提问和“发现”的设置。AI 密钥保留在各台设备上。"</string>
     <string name="button_mapper_configured_remote_buttons">"已配置的遥控器按键"</string>
     <string name="button_mapper_home_default_active">"主页键（默认启用）"</string>
     <string name="button_mapper_maintenance">"维护"</string>
@@ -407,11 +409,9 @@
     <string name="preflight_item_pairing">手机配对</string>
     <string name="preflight_pairing_body">前往%1$s → 开发者选项 → 无线调试，选择“使用配对码配对设备”。保持配对码显示在屏幕上，并在手机上输入。</string>
     <string name="setup_sync_title">设置同步</string>
-    <string name="setup_sync_body">你的 Nuvio 账号会将启动器、电视直播、音乐和 nuTube 的设置带到此电视，并让你登录的所有电视保持一致。</string>
     <string name="setup_sync_working">正在将你的设置带到此电视…</string>
     <string name="setup_sync_background">同步时继续使用</string>
     <string name="setup_sync_done">你的设置已到位</string>
-    <string name="setup_sync_done_body">设置同步已开启。在此所做的更改会保存到你的账号。</string>
     <string name="setup_sync_not_done">设置尚未同步</string>
     <string name="setup_sync_not_done_body">无法确认你的设置已到达此电视。请检查电视的网络连接后重试。</string>
     <string name="setup_sync_retry">重试</string>
@@ -553,9 +553,9 @@
     <string name="ambient_mode_album_all">所有照片</string>
     <string name="ambient_mode_album_missing">未找到</string>
     <string name="side_menu_line_above_nutube">nuTube 上方的分隔线</string>
-    <string name="side_menu_line_above_nutube_desc">侧边菜单中 nuTube 上方的细线。关闭后，各页面排得更紧一些。</string>
+    <string name="side_menu_line_above_nutube_desc">"侧边菜单中 nuTube 上方的细线。"</string>
     <string name="side_menu_logo">徽标</string>
-    <string name="side_menu_logo_desc">侧边菜单顶部的 Nuvio Launcher 徽标，颜色与所选应用图标一致。关闭后，各页面填满菜单。</string>
+    <string name="side_menu_logo_desc">"侧边菜单顶部的 Nuvio Launcher 徽标，颜色与所选应用图标一致。"</string>
     <string name="launcher_settings_clock_box">时间和天气外框</string>
     <string name="launcher_settings_clock_box_desc">在主页将时间和天气一起显示在与设置按钮相同样式的框中。</string>
     <string name="settings_section_tabs">以标签页显示分区</string>

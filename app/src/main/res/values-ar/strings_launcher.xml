@@ -57,8 +57,8 @@
     <string name="app_background_default">"استخدام الخلفية الافتراضية"</string>
     <string name="app_action_hide_from_home">"إخفاء من الرئيسية"</string>
     <string name="app_action_hide_from_page">"إخفاء من صفحة التطبيقات"</string>
-    <string name="app_action_pin_to_menu">"تثبيت التطبيق في القائمة"</string>
-    <string name="app_action_unpin_from_menu">"إلغاء تثبيت التطبيق من القائمة"</string>
+    <string name="app_action_pin_to_sidebar">"تثبيت في الشريط الجانبي"</string>
+    <string name="app_action_unpin_from_sidebar">"إلغاء التثبيت من الشريط الجانبي"</string>
     <string name="launcher_app_open_failed">"لا يمكن فتح هذا التطبيق"</string>
     <string name="app_action_info">"تفاصيل التطبيق (إلغاء التثبيت)"</string>
     <string name="app_action_move">"نقل"</string>
@@ -119,6 +119,7 @@
     <string name="self_setup_step_notifications">"جارٍ السماح بالإشعارات…"</string>
     <string name="self_setup_step_checks">"جارٍ فحص ما يستطيع هذا التلفزيون تشغيله وسرعة الإنترنت لديك…"</string>
     <string name="self_setup_step_signin">"سجّل الدخول إلى Nuvio على هاتفك أو تخطَّ ذلك من هناك."</string>
+    <string name="self_setup_step_accounts">"اربط حساباتك على هاتفك أو تخطَّ ذلك من هناك."</string>
     <string name="self_setup_needs_code">"أدخل رمز الاقتران على هاتفك."</string>
     <string name="self_setup_done">"تم. اضغط Home لتجربته."</string>
     <string name="self_setup_failed">"فشل الإعداد: %1$s"</string>
@@ -305,6 +306,7 @@
     <string name="launcher_settings_keep_override">"إبقاء التجاوز مفعّلًا"</string>
     <string name="launcher_settings_sync_part">"اللانشر وnuTube والموسيقى"</string>
     <string name="launcher_settings_sync_part_description">"مربعات التطبيقات وترتيبها، والتطبيقات المخفية والمعاد تسميتها، والساعة، والقائمة الجانبية وبطاقات الرئيسية، وإعدادات nuTube والموسيقى. تبقى عمليات تسجيل الدخول على كل تلفزيون."</string>
+    <string name="discover_sync_part_description">"تقييماتك ومزيجاتك وأسئلتك المحفوظة وإعدادات الاستكشاف، لكل ملف شخصي. يبقى مفتاح الذكاء الاصطناعي على كل جهاز."</string>
     <string name="button_mapper_configured_remote_buttons">"أزرار جهاز التحكم المُعدّة"</string>
     <string name="button_mapper_home_default_active">"Home (مفعّل افتراضيًا)"</string>
     <string name="button_mapper_maintenance">"الصيانة"</string>
@@ -422,11 +424,9 @@
     <string name="preflight_item_pairing">إقران الهاتف</string>
     <string name="preflight_pairing_body">انتقل إلى %1$s ← خيارات المطوّرين ← تصحيح الأخطاء اللاسلكي واختر «إقران الجهاز باستخدام رمز الإقران». اترك الرمز على الشاشة واكتبه في هاتفك.</string>
     <string name="setup_sync_title">مزامنة الإعداد</string>
-    <string name="setup_sync_body">يجلب حساب Nuvio إعداد المشغّل والبث المباشر والموسيقى وnuTube إلى هذا التلفزيون، ويبقي كل تلفزيون تسجل الدخول فيه متطابقًا.</string>
     <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا التلفزيون…</string>
     <string name="setup_sync_background">المتابعة أثناء المزامنة</string>
     <string name="setup_sync_done">إعدادك هنا</string>
-    <string name="setup_sync_done_body">مزامنة الإعداد مفعّلة. تُحفظ التغييرات التي تجريها هنا في حسابك.</string>
     <string name="setup_sync_not_done">لم تتم مزامنة الإعداد بعد</string>
     <string name="setup_sync_not_done_body">تعذر التأكد من وصول إعدادك إلى هذا التلفزيون. تحقق من اتصال التلفزيون بالإنترنت وحاول مجددًا.</string>
     <string name="setup_sync_retry">إعادة المحاولة</string>
@@ -568,9 +568,9 @@
     <string name="ambient_mode_album_all">كل الصور</string>
     <string name="ambient_mode_album_missing">غير موجود</string>
     <string name="side_menu_line_above_nutube">خط فوق nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">الخط الرفيع فوق nuTube في القائمة الجانبية. عند إيقافه، تتقارب الصفحات قليلًا.</string>
+    <string name="side_menu_line_above_nutube_desc">"الخط الرفيع فوق nuTube في القائمة الجانبية."</string>
     <string name="side_menu_logo">الشعار</string>
-    <string name="side_menu_logo_desc">شعار Nuvio Launcher أعلى القائمة الجانبية، باللون المختار لأيقونة التطبيق. عند إيقافه، تملأ الصفحات القائمة.</string>
+    <string name="side_menu_logo_desc">"شعار Nuvio Launcher أعلى القائمة الجانبية، باللون المختار لأيقونة التطبيق."</string>
     <string name="launcher_settings_clock_box">إطار حول الوقت والطقس</string>
     <string name="launcher_settings_clock_box_desc">يعرض الوقت والطقس معًا في الصفحة الرئيسية داخل إطار مثل زر الإعدادات.</string>
     <string name="settings_section_tabs">عرض الأقسام كعلامات تبويب</string>

@@ -1,18 +1,15 @@
 package com.nuvio.tv.youtube
 
-import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.mobile.MobileNuTubePages
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.gestures.BringIntoViewSpec
@@ -28,8 +25,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.itemsIndexed as gridItemsIndexed
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
@@ -40,36 +35,25 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.ui.util.tryRequestFocus
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import com.nuvio.tv.ui.util.spokenChosen
-import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import coil3.compose.AsyncImage
 import com.nuvio.tv.ui.components.fittedCardWidth
 
 /**
@@ -85,11 +69,11 @@ import com.nuvio.tv.ui.components.fittedCardWidth
 private fun itemKey(item: YtItem): String = item.uniqueKey()
 
 /** The keys for a feed's rows, made unique where two rows share a title. */
-private fun rowKeys(rows: List<YtRow>): List<String> =
+internal fun rowKeys(rows: List<YtRow>): List<String> =
     uniqueKeys(rows.map { row -> row.group?.params?.takeIf { it.isNotBlank() } ?: row.title })
 
 /** [keys] with a repeat made unique by its order ("key#2"), as a lazy list needs. */
-private fun uniqueKeys(keys: List<String>): List<String> {
+internal fun uniqueKeys(keys: List<String>): List<String> {
     val seen = HashMap<String, Int>()
     return keys.map { base ->
         val n = (seen[base] ?: 0) + 1
@@ -101,7 +85,7 @@ private fun uniqueKeys(keys: List<String>): List<String> {
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun Content(
-    state: YtUiState,
+    page: YtUiState,
     account: YouTubeAccountState,
     viewModel: YouTubeViewModel,
     onPlay: (YtItem) -> Unit,
@@ -119,8 +103,11 @@ internal fun Content(
      * rows, the page opens on [tabsFocus] (its first button), and while it or the first row has the focus the list
      * stays at its top, so the whole header shows.
      */
-    header: (@Composable () -> Unit)? = null
+    header: (@Composable () -> Unit)? = null,
+    /** Goes up when the tab you're on is tapped: an upright phone's page scrolls to its top. */
+    phoneTopTick: Int = 0
 ) {
+    val (state, queueRow) = rememberWithQueue(page)
     val context = androidx.compose.ui.platform.LocalContext.current
     // Cards follow Home's wide cards (Settings > Layout poster size); a phone fits two.
     val usualCardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset, inRow = state.rows.isNotEmpty())
@@ -148,6 +135,8 @@ internal fun Content(
     val firstRowIndex = state.rows.indexOfFirst { it.items.isNotEmpty() }.takeIf { it >= 0 } ?: 0
     val firstGridCardIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 }
         ?: if (state.grid.isNotEmpty()) 0 else -1
+    val upright = rememberIsMobileView()
+    val phonePages = rememberSaveableStateHolder()
     when {
         // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
@@ -197,6 +186,8 @@ internal fun Content(
             viewModel.retryPage()
         }
 
+        upright -> MobileNuTubePages(phonePages, page, queueRow, viewModel, onPlay, phoneTopTick, header)
+
         state.rows.isNotEmpty() -> {
           // As Home does: the next row's first cards are composed ahead, a few frames at a time, so a row arriving
           // doesn't cost one long frame.
@@ -245,8 +236,11 @@ internal fun Content(
               }
               needsInitialFocus = false
           }
+          KeepQueueFocus(queueRow, nav, firstCardFocus)
+          // The queue's row left while it had the focus: the page scrolls to its rows again.
+          LaunchedEffect(queueRow == null) { if (queueRow == null && header == null) headerRowFocused.value = false }
           LaunchedEffect(headerRowFocused.value) {
-              if (header != null && headerRowFocused.value && rowsState.canScrollBackward) rowsState.animateScrollToItem(0)
+              if ((header != null || queueRow != null) && headerRowFocused.value && rowsState.canScrollBackward) rowsState.animateScrollToItem(0)
           }
           LaunchedEffect(feedScrollToTopTick) {
               if (feedScrollToTopTick > 0) {
@@ -298,9 +292,13 @@ internal fun Content(
                 LaunchedEffect(needsInitialFocus, targetRow, targetRowVideo) {
                     if (needsInitialFocus && rowIndex == targetRow && targetRowVideo >= 0) rowState.scrollToItem(targetRowVideo)
                 }
-                Column(if (header != null && rowIndex == 0) Modifier.onFocusChanged { headerRowFocused.value = it.hasFocus } else Modifier) {
+                val isQueue = row === queueRow
+                val playQueueFocus = remember { FocusRequester() }
+                Column(if ((header != null || isQueue) && rowIndex == 0) Modifier.onFocusChanged { headerRowFocused.value = it.hasFocus } else Modifier) {
                     if (rowIndex == 0) header?.invoke()
-                    if (row.title.isNotBlank()) {
+                    if (isQueue) NuTubeQueueTitle(playQueueFocus, tabsFocus, nav.rowStart(rowKey)) {
+                        viewModel.openCard(row.items.first(), row.items, onPlay)
+                    } else if (row.title.isNotBlank()) {
                         Text(
                             nuTubeTitleCase(row.title),
                             style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
@@ -318,7 +316,7 @@ internal fun Content(
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (isQueue) playQueueFocus else if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
@@ -327,8 +325,8 @@ internal fun Content(
                                         lastFocusedRow = rowIndex
                                         onFeedRowFocused(rowIndex)
                                     }
-                                    if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
-                                }, onLongClick = { viewModel.openMenu(v, rowTitle = row.title.takeIf { state.tab == YtTab.HOME && state.subTitle == null && it.isNotBlank() }) }) {
+                                    if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(if (queueRow != null) rowIndex - 1 else rowIndex)
+                                }, onLongClick = { viewModel.openMenu(v, rowTitle = row.title.takeIf { !isQueue && state.tab == YtTab.HOME && state.subTitle == null && it.isNotBlank() }) }) {
                                     viewModel.openCard(v, row.items, onPlay)
                                 }
                             }
@@ -342,11 +340,6 @@ internal fun Content(
         }
 
         state.subs != null -> NuTubeSubscriptions(state, state.subs, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus, onFeedRowFocused) {
-            needsInitialFocus = false
-            viewModel.refocusDone()
-        }
-
-        state.tab == YtTab.CHANNELS && state.subTitle == null -> ChannelsSplit(state, viewModel, onPlay, canRequestInitialFocus, firstCardFocus, feedScrollToTopTick, tabsFocus) {
             needsInitialFocus = false
             viewModel.refocusDone()
         }
@@ -394,177 +387,6 @@ internal fun Content(
                 }
             }
             }
-        }
-    }
-}
-
-/**
- * Your subscribed channels as a list. The videos of the channel the list is on show beside it as you move down, Right
- * goes over to them, and OK on a channel opens its full page (videos, playlists and so on).
- */
-@Composable
-private fun ChannelsSplit(
-    state: YtUiState,
-    viewModel: YouTubeViewModel,
-    onPlay: (YtItem) -> Unit,
-    needsInitialFocus: Boolean,
-    firstFocus: FocusRequester? = null,
-    scrollToTopTick: Int = 0,
-    upFocus: FocusRequester? = null,
-    onInitialFocus: () -> Unit
-) {
-    val preview by viewModel.preview.collectAsState()
-    val refocusKey by viewModel.refocusKey.collectAsState()
-    // The channel the list is on. Coming back from its page or a video, it is the one that was open.
-    var currentChannel by remember { mutableStateOf(state.grid.firstOrNull { itemKey(it) == refocusKey } ?: state.grid.firstOrNull { it.title == preview.title }) }
-    var videosHaveFocus by remember { mutableStateOf(false) }
-    val currentChannelFocus = remember { FocusRequester() }
-    val channelListState = rememberLazyListState()
-    LaunchedEffect(Unit) {
-        val at = state.grid.indexOfFirst { itemKey(it) == refocusKey }
-        if (at < 0) return@LaunchedEffect
-        channelListState.scrollToItem(at)
-        focusSoon(currentChannelFocus)
-        onInitialFocus()
-    }
-    // Back from the videos goes back to the channel in the list.
-    BackHandler(enabled = videosHaveFocus) { runCatching { currentChannelFocus.requestFocus() } }
-    LaunchedEffect(scrollToTopTick) {
-        if (scrollToTopTick > 0) {
-            channelListState.scrollToItem(0)
-            delay(80)
-            firstFocus?.let { runCatching { it.requestFocus() } }
-        }
-    }
-    Row(Modifier.fillMaxSize().padding(start = CARD_EDGE), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
-        LazyColumn(state = channelListState, modifier = Modifier.width(300.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            itemsIndexed(state.grid) { i, channel ->
-                var focused by remember { mutableStateOf(false) }
-                var held by remember(channel.channelId) { mutableStateOf(false) }
-                var longFired by remember(channel.channelId) { mutableStateOf(false) }
-                LaunchedEffect(held, longFired) {
-                    if (held && !longFired) {
-                        delay(550)
-                        if (held && !longFired) {
-                            longFired = true
-                            viewModel.openMenu(channel)
-                        }
-                    }
-                }
-                val isCurrent = currentChannel?.let { (it.channelId ?: it.title) == (channel.channelId ?: channel.title) } == true
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
-                        .then(if (i == 0 && upFocus != null) Modifier.focusProperties { up = upFocus } else Modifier)
-                        .then(if (isCurrent) Modifier.focusRequester(currentChannelFocus) else Modifier)
-                        .nuvioRowLook(focused, RoundedCornerShape(NuvioTheme.radii.md), if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
-                        .onFocusChanged {
-                            focused = it.isFocused
-                            if (it.isFocused) {
-                                // Moving onto a channel shows its videos at once (after a short pause while scrolling past).
-                                currentChannel = channel
-                                viewModel.previewChannel(channel)
-                                if (i >= state.grid.size - 5) viewModel.loadMore()
-                            } else {
-                                held = false
-                                longFired = false
-                            }
-                        }
-                        // A held OK shows the channel's menu; a plain press opens its full page.
-                        .onPreviewKeyEvent { e ->
-                            val isOk = e.key == Key.DirectionCenter || e.key == Key.Enter || e.key == Key.NumPadEnter
-                            if (!isOk) return@onPreviewKeyEvent false
-                            when (e.type) {
-                                KeyEventType.KeyDown -> {
-                                    if (e.nativeKeyEvent.repeatCount == 0) {
-                                        held = true
-                                        longFired = false
-                                    }
-                                }
-                                KeyEventType.KeyUp -> {
-                                    if (held && !longFired) viewModel.openSubscribedChannel(channel)
-                                    held = false
-                                    longFired = false
-                                }
-                            }
-                            true
-                        }
-                        .spokenChosen(isCurrent)
-                        .clickable(role = Role.Button) { viewModel.openSubscribedChannel(channel) }
-                        .padding(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    AsyncImage(
-                        model = channel.thumbnail,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.size(40.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                    )
-                    Text(
-                        channel.title,
-                        color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
-                        style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = 12.dp)
-                    )
-                }
-            }
-        }
-        Column(Modifier.weight(1f).fillMaxHeight().onFocusChanged { videosHaveFocus = it.hasFocus }.stopHeldLeft(pane = true)) {
-            Box(Modifier.weight(1f).fillMaxWidth()) {
-            val gridState = rememberLazyGridState()
-            // Back from a video lands on it again; otherwise the remote stays on the channel list.
-            val restoredIndex = preview.items.indexOfFirst { it.kind == YtKind.VIDEO && it.videoId == viewModel.lastPlayedVideoId }
-            LaunchedEffect(needsInitialFocus, restoredIndex) {
-                if (needsInitialFocus && restoredIndex >= 0) gridState.scrollToItem(restoredIndex)
-            }
-            LaunchedEffect(gridState, preview.canLoadMore, preview.title) {
-                snapshotFlow {
-                    val info = gridState.layoutInfo
-                    (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 6
-                }.collect { nearEnd -> if (nearEnd) viewModel.previewMore() }
-            }
-            val usualPreviewWidth = rememberNuTubeCardWidth(0.dp)
-            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
-            val previewCardWidth = fittedCardWidth(maxWidth - FOCUS_ROOM * 2, usualPreviewWidth, CARD_GAP)
-            val previewColumns = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, previewCardWidth)
-            LazyVerticalGrid(
-                state = gridState,
-                columns = nuTubeGridCells(previewColumns, previewCardWidth),
-                modifier = Modifier.fillMaxSize(),
-                // The cards sit centred between the channel list and the right edge.
-                contentPadding = PaddingValues(
-                    horizontal = FOCUS_ROOM + ((maxWidth - FOCUS_ROOM * 2 - previewCardWidth * previewColumns - CARD_GAP * (previewColumns - 1)) / 2).coerceAtLeast(0.dp),
-                    vertical = FOCUS_ROOM
-                ),
-                horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
-                verticalArrangement = Arrangement.spacedBy(CARD_GAP)
-            ) {
-                gridItemsIndexed(preview.items) { index, v ->
-                    ItemCard(v, viewModel, Modifier.width(previewCardWidth), requestInitialFocus = needsInitialFocus && index == restoredIndex, upFocusRequester = if (index < previewColumns) upFocus else null, onInitialFocus = onInitialFocus, stopRight = index % previewColumns == previewColumns - 1 || index == preview.items.size - 1, onFocused = { viewModel.prefetch(v) }, onLongClick = { viewModel.openMenu(v) }) { viewModel.openCard(v, preview.items, onPlay) }
-                }
-            }
-            }
-            if (preview.loading && preview.items.isEmpty()) {
-                com.nuvio.tv.ui.components.LoadingIndicator(modifier = Modifier.align(Alignment.Center))
-            }
-            if (!preview.loading && preview.items.isEmpty()) {
-                Text(
-                    stringResource(
-                        when {
-                            preview.failed -> R.string.nutube_load_failed
-                            preview.title.isNotEmpty() -> R.string.nutube_nothing_here
-                            else -> R.string.nutube_choose_channel
-                        }
-                    ),
-                    color = NuvioTheme.colors.TextTertiary,
-                    style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.align(Alignment.Center)
-                )
-            }
-        }
         }
     }
 }

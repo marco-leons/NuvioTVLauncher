@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">Visa importförlopp</string>
     <string name="sharing_f_live_show_in_search">Visa Live TV i sök</string>
-    <string name="sharing_f_live_show_now_line">Visa \\\"nu\\\"-linjen</string>
+    <string name="sharing_f_live_show_now_line">Visa \"nu\"-linjen</string>
     <string name="sharing_f_live_show_playlist_in_info">Visa spellistnamn i info</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">Visa förhandsvisning</string>
@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugins</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Föredragen debridtjänst</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-nyckel</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-nyckel</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-nyckel</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plugin-förråd</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper-inställningar</string>
@@ -691,7 +692,6 @@
     <string name="live_sync_shortcut_off">Synk är av</string>
     <string name="live_sync_shortcut_opens">Öppnar Inställningar › Profiler &amp; synk</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER följer ikonens färg"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Ta med dolda grupper</string>
     <string name="sharing_err_dest_removed">En målprofil togs bort. Välj målen igen.</string>
     <string name="sharing_err_profile_changed_review">En profil ändrades. Granska kopian igen.</string>
@@ -703,7 +703,7 @@
     <string name="sharing_sec_playlists">Spellistor</string>
     <string name="sharing_sec_backup_channels">Reservkanaler</string>
     <string name="sharing_sec_channel_list_look">Kanallistans utseende</string>
-    <string name="sharing_sec_play_bar">Uppspelningsfält &amp; \"Snabbkanaler\</string>
+    <string name="sharing_sec_play_bar">Uppspelningsfält &amp; Snabbkanaler</string>
     <string name="sharing_sec_search">Sök</string>
     <string name="sharing_sec_start_up">Start &amp; kanalbyte</string>
     <string name="sharing_sec_tv_home_screen">Tv:ns startskärm</string>

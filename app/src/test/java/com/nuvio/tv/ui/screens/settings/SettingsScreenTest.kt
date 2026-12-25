@@ -20,7 +20,9 @@ import androidx.compose.ui.test.pressKey
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
+import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import org.junit.After
 import org.junit.Rule
@@ -226,5 +228,17 @@ class SettingsScreenTest {
         tabs(true)
         open(SettingsCategory.PLAYBACK)
         nothingCutOff()
+    }
+
+    @Test fun `nothing in Seek Thumbnails is cut off, nor in its Seekr key box`() {
+        SeekThumbSettings.update(ApplicationProvider.getApplicationContext()) { it.copy(enabled = true) }
+        open(SettingsCategory.PLAYBACK, section = PlaybackSection.SEEK_THUMBNAILS)
+        nothingCutOff()
+        compose.onNode(hasText("Seekr API Key") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasSetTextAction()).performTextInput("a-key") // The hint in the empty box lies under it on purpose
+        nothingCutOff()
+        compose.onNode(hasText("Cancel") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        compose.onNode(hasText("Seekr API Key") and hasClickAction()).assert(hasText("Not set"))
     }
 }

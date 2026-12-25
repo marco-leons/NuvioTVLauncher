@@ -49,8 +49,8 @@
     <string name="app_background_default">"Brug standardbaggrund"</string>
     <string name="app_action_hide_from_home">"Skjul fra Hjem"</string>
     <string name="app_action_hide_from_page">"Skjul fra Apps-siden"</string>
-    <string name="app_action_pin_to_menu">"Fastgør app i menuen"</string>
-    <string name="app_action_unpin_from_menu">"Frigør app fra menuen"</string>
+    <string name="app_action_pin_to_sidebar">"Fastgør til sidebjælken"</string>
+    <string name="app_action_unpin_from_sidebar">"Frigør fra sidebjælken"</string>
     <string name="launcher_app_open_failed">"Den app kan ikke åbnes"</string>
     <string name="app_action_info">"Appoplysninger (afinstaller)"</string>
     <string name="app_action_move">"Flyt"</string>
@@ -111,6 +111,7 @@
     <string name="self_setup_step_notifications">"Tillader notifikationer…"</string>
     <string name="self_setup_step_checks">"Tjekker, hvad dette tv kan afspille, og din internethastighed…"</string>
     <string name="self_setup_step_signin">"Log ind på Nuvio på din telefon, eller spring det over der."</string>
+    <string name="self_setup_step_accounts">"Tilslut dine konti på din telefon, eller spring dem over der."</string>
     <string name="self_setup_needs_code">"Indtast parringskoden på din telefon."</string>
     <string name="self_setup_done">"Færdig. Tryk på Hjem for at prøve."</string>
     <string name="self_setup_failed">"Opsætningen mislykkedes: %1$s"</string>
@@ -297,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Hold overtagelsen slået til"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube og Musik"</string>
     <string name="launcher_settings_sync_part_description">"App-felter og deres rækkefølge, skjulte og omdøbte apps, uret, sidemenuen og kort på Hjem samt indstillingerne for nuTube og Musik. Logins bliver på hvert tv."</string>
+    <string name="discover_sync_part_description">"Dine bedømmelser, miks, gemte spørgsmål og indstillingerne for Opdag, for hver profil. AI-nøglen bliver på hver enhed."</string>
     <string name="button_mapper_configured_remote_buttons">"Konfigurerede fjernbetjeningsknapper"</string>
     <string name="button_mapper_home_default_active">"Hjem (aktiv som standard)"</string>
     <string name="button_mapper_maintenance">"Vedligeholdelse"</string>
@@ -410,11 +412,9 @@
     <string name="preflight_item_pairing">Parring med telefon</string>
     <string name="preflight_pairing_body">Gå til %1$s → Udviklerindstillinger → Trådløs fejlfinding, og vælg Par enhed med parringskode. Lad koden blive på skærmen, og skriv den på din telefon.</string>
     <string name="setup_sync_title">Synkronisering af opsætning</string>
-    <string name="setup_sync_body">Din Nuvio-konto henter din opsætning af launcher, live-tv, Musik og nuTube til dette tv og holder alle tv, du logger ind på, ens.</string>
     <string name="setup_sync_working">Henter din opsætning til dette tv…</string>
     <string name="setup_sync_background">Fortsæt, mens der synkroniseres</string>
     <string name="setup_sync_done">Din opsætning er her</string>
-    <string name="setup_sync_done_body">Synkronisering er slået til. Ændringer her gemmes på din konto.</string>
     <string name="setup_sync_not_done">Opsætningen er ikke synkroniseret endnu</string>
     <string name="setup_sync_not_done_body">Kunne ikke bekræfte, at din opsætning nåede frem til dette tv. Tjek tv\'ets internetforbindelse, og prøv igen.</string>
     <string name="setup_sync_retry">Prøv igen</string>
@@ -556,9 +556,9 @@
     <string name="ambient_mode_album_all">Alle fotos</string>
     <string name="ambient_mode_album_missing">Ikke fundet</string>
     <string name="side_menu_line_above_nutube">Linje over nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Den tynde linje over nuTube i sidemenuen. Når slået fra, står siderne lidt tættere.</string>
+    <string name="side_menu_line_above_nutube_desc">"Den tynde linje over nuTube i sidemenuen."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Nuvio Launcher-logoet øverst i sidemenuen, i den farve der er valgt til appikonet. Når slået fra, fylder siderne menuen ud.</string>
+    <string name="side_menu_logo_desc">"Nuvio Launcher-logoet øverst i sidemenuen, i den farve der er valgt til appikonet."</string>
     <string name="launcher_settings_clock_box">Boks om klokken og vejret</string>
     <string name="launcher_settings_clock_box_desc">Viser klokken og vejret samlet på Hjem i en boks som indstillingsknappens.</string>
     <string name="settings_section_tabs">Vis sektioner som faner</string>

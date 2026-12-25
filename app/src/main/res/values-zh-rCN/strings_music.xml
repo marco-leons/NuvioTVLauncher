@@ -29,9 +29,7 @@
     <string name="music_p2_results">"结果"</string>
     <string name="music_p2_retry_download">"重试下载"</string>
     <string name="music_p2_shuffle">"随机"</string>
-    <string name="music_p2_source">"来源"</string>
     <string name="music_p2_stop">"停止"</string>
-    <string name="music_p2_streaming">"流媒体"</string>
     <string name="music_p2_this_device">"此设备"</string>
     <string name="music_p2_up_next">"接下来"</string>
     <string name="music_p2_waiting_for_approval">"正在等待批准…"</string>
@@ -46,7 +44,6 @@
     <string name="music_integrations_username">"用户名"</string>
     <string name="music_integrations_password">"密码"</string>
     <string name="music_integrations_importing">"导入中…"</string>
-    <string name="music_integrations_syncing">"正在同步…"</string>
     <string name="music_server">"服务器"</string>
     <string name="music_refresh">"刷新"</string>
     <string name="music_party_unlock">"解锁"</string>
@@ -144,7 +141,6 @@
     <string name="music_p2_allow_storage_access_above_to">"请先在上方允许访问存储，才能共享本地音乐。"</string>
     <string name="music_p2_artist">"歌手"</string>
     <string name="music_p2_canvas_lyrics">"动态画布歌词"</string>
-    <string name="music_p2_catalogue_track">"曲库曲目"</string>
     <string name="music_p2_choose_download_on_an_album">"在专辑、播放列表或曲目上选择“下载”，即可离线保存。"</string>
     <string name="music_p2_collection">"收藏"</string>
     <string name="music_p2_copy_to_google_drive">"复制到 Google 云端硬盘"</string>
@@ -154,11 +150,9 @@
     <string name="music_p2_download_rest">"下载其余"</string>
     <string name="music_p2_download_this_track">"下载此曲目"</string>
     <string name="music_p2_drive">"云端硬盘"</string>
-    <string name="music_p2_duration">"时长"</string>
     <string name="music_p2_exit_canvas">"退出画布"</string>
     <string name="music_p2_featured">"精选"</string>
     <string name="music_p2_finding_the_tv_s_network">"正在查找电视的网络地址…"</string>
-    <string name="music_p2_format">"格式"</string>
     <string name="music_p2_google_drive_connected">"Google 云端硬盘已连接"</string>
     <string name="music_p2_google_sign_in_qr_code">"Google 登录二维码"</string>
     <string name="music_p2_info">"信息"</string>
@@ -179,7 +173,6 @@
     <string name="music_p2_no_music_yet">"还没有音乐"</string>
     <string name="music_p2_no_results">"无结果"</string>
     <string name="music_p2_no_songs_yet">"还没有歌曲"</string>
-    <string name="music_p2_not_liked">"未喜欢"</string>
     <string name="music_p2_nothing_downloaded_yet">"还没有下载内容"</string>
     <string name="music_p2_nothing_to_play">"没有可播放的内容"</string>
     <string name="music_p2_now_playing">"正在播放"</string>
@@ -214,7 +207,6 @@
     <string name="music_p2_share_page_qr_code">"共享页面二维码"</string>
     <string name="music_p2_shuffle_on">"随机播放开"</string>
     <string name="music_p2_sign_in_to_youtube_music">"登录 YouTube Music"</string>
-    <string name="music_p2_single">"单曲"</string>
     <string name="music_p2_songs_you_like_on_youtube">"你在 YouTube Music 上赞过的歌曲会显示在这里。"</string>
     <string name="music_p2_songs_you_like_will_appear">"你喜欢的歌曲会显示在这里。"</string>
     <string name="music_p2_stop_sharing">"停止共享"</string>
@@ -225,11 +217,9 @@
     <string name="music_p2_this_page_didn_t_list">"此页面未列出任何曲目。"</string>
     <string name="music_p2_tracks_you_play_will_appear">"你播放的曲目会显示在这里。"</string>
     <string name="music_p2_transfer_to_a_computer">"传输到电脑"</string>
-    <string name="music_p2_unknown_artist">"未知歌手"</string>
     <string name="music_p2_upload">"上传"</string>
     <string name="music_p2_upload_local_music">"上传本地音乐"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"将本地曲目上传到你云端硬盘中的“Nuvio Music”文件夹。"</string>
-    <string name="music_p2_video_upload">"视频上传"</string>
     <string name="music_p2_waiting">"等待中…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"正在等待 Wi-Fi。连接到不按流量计费的网络后继续下载。"</string>
     <string name="music_p2_working">"处理中…"</string>
@@ -242,8 +232,8 @@
     <string name="music_p2_download_failed_retry">"下载失败 · 选择以重试"</string>
     <string name="music_p2_songs_you_like_heart">"你喜欢的歌曲会显示在这里。请使用“正在播放”中的心形按钮。"</string>
     <string name="music_p2_sign_in_to_see_liked">"登录 YouTube Music 查看你赞过的歌曲和播放列表。"</string>
+    <string name="music_spotify_about">"你的 Spotify 歌单和已点赞歌曲，直接在音乐中播放。"</string>
     <string name="music_integrations_spotify_account">"你的 Spotify 账户"</string>
-    <string name="music_integrations_spotify_subtitle">"在此电视上登录，或导入公开播放列表。"</string>
     <string name="music_p2_playing_from_source">"播放来源：%1$s"</string>
     <string name="music_sources_lossless_needed">"已跳过：此来源需要 HDMI、USB 或有线输出。"</string>
     <string name="music_sources_none_added">"未添加"</string>
@@ -280,7 +270,6 @@
     <string name="music_gemini_recents">"最近播放"</string>
     <string name="music_integrations_setup_webdav">"设置 WebDAV"</string>
     <string name="music_integrations_add_source">"添加来源"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"在此电视上登录 Spotify"</string>
     <string name="music_integrations_lastfm_username">"Last.fm 用户名"</string>
     <string name="music_integrations_or_import">"或导入公开播放列表"</string>
     <string name="music_integrations_close">"关闭集成"</string>
@@ -296,7 +285,6 @@
     <string name="music_integrations_import_failed">"无法导入该播放列表。"</string>
     <string name="music_integrations_navidrome_help">"关联 Navidrome / Subsonic 音乐服务器。"</string>
     <string name="music_integrations_log_in">"登录"</string>
-    <string name="music_integrations_sync_spotify">"同步播放列表和喜欢的歌曲"</string>
     <string name="music_integrations_turn_scrobbling_on">"开启 scrobble"</string>
     <string name="music_integrations_turn_scrobbling_off">"关闭 scrobble"</string>
     <string name="music_integrations_manage_sources">"管理来源"</string>
@@ -421,10 +409,8 @@
     <string name="music_spotify_cursor_off">"光标：关"</string>
     <string name="music_spotify_loading">"正在加载 Spotify。"</string>
     <string name="music_spotify_cursor_off_hint">"光标已关闭。按返回键或“取消”。"</string>
-    <string name="music_spotify_checking">"正在检查 Spotify 会话。"</string>
     <string name="music_spotify_dpad_hint">"方向键移动光标 · OK 点击 · 返回键隐藏"</string>
     <string name="music_spotify_waiting">"正在等待 Spotify 登录。"</string>
-    <string name="music_spotify_check_failed">"Spotify 检查失败：%1$s"</string>
     <string name="music_share_page_title">"Nuvio 音乐"</string>
     <string name="music_share_download_all">"全部下载（.zip）"</string>
     <string name="music_share_footer">"只有此网络中的设备能打开此页面。在电视上停止共享即可关闭。"</string>
@@ -444,8 +430,6 @@
     <string name="music_share_volume">"音量"</string>
     <string name="music_home_building">"正在根据你的播放和喜好生成精选…"</string>
     <string name="music_home_from_youtube">"来自 YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify 已连接。"</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify 已断开连接。"</string>
     <string name="music_integrations_signed_in_as">"已登录为 %1$s。"</string>
     <string name="music_integrations_signed_in_off">"已登录为 %1$s，当前已关闭。"</string>
     <string name="music_integrations_scrobbling_as">"正在以 %1$s 记录播放。"</string>
@@ -472,7 +456,6 @@
     <string name="music_settings_content_description">"音乐设置"</string>
     <string name="music_spotify_reading_library">"正在读取你的 Spotify 音乐库…"</string>
     <string name="music_player_radio_failed">"无法开启电台。"</string>
-    <string name="music_spotify_link_first">"请先关联 Spotify。"</string>
     <string name="music_drive_cant_reach_google">"无法连接 Google。请重试。"</string>
     <string name="music_drive_signin_not_started">"Google 未启动登录。"</string>
     <string name="music_drive_declined">"Google 云端硬盘访问被拒绝。"</string>
@@ -507,13 +490,9 @@
     <string name="music_navidrome_album_failed">"无法加载该专辑。"</string>
     <string name="music_navidrome_playlist_failed">"无法加载该播放列表。"</string>
     <string name="music_navidrome_connect_failed">"无法连接。"</string>
-    <string name="music_spotify_library_sync_failed">"无法同步 Spotify 音乐库。"</string>
     <string name="music_youtube_music_busy">"YouTube Music 繁忙；等待 20 秒。"</string>
     <string name="music_youtube_music_limited">"YouTube Music 暂时限制了请求。请等几分钟后再次同步。已添加的曲目不受影响。"</string>
-    <string name="music_spotify_syncing">"正在同步 Spotify…"</string>
     <string name="music_optional">"可选"</string>
-    <string name="music_spotify_playlist_progress">"%1$s（%2$d/%3$d）…"</string>
-    <string name="music_spotify_track_progress">"%1$s：%2$d/%3$d…"</string>
     <string name="music_err_addon_manifest">无法读取扩展的清单文件。</string>
     <string name="music_err_addon_url">这不是有效的扩展网址。</string>
     <string name="music_err_addon_bitchord">此扩展需要通过 BitChord 应用验证，Nuvio 无法提供。</string>
@@ -568,7 +547,6 @@
     <string name="music_progress_reading_own_library">正在读取你的 Spotify 音乐库…</string>
     <string name="music_progress_reading_library">正在读取 %1$s 的音乐库…</string>
     <string name="music_progress_count">%1$s（%2$s/%3$s）…</string>
-    <string name="music_spotify_sync_added">已添加 %1$s 首喜欢的歌曲和 %2$s 首歌单曲目（来自 %3$s 个 Spotify 歌单）。</string>
     <string name="music_mix_because">因为你听过 %1$s</string>
     <string name="music_mix_daily">每日合辑 %1$s</string>
     <string name="music_tab_discover">"发现"</string>
@@ -588,7 +566,6 @@
     <string name="music_welcome_youtube">"连接 YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"你的播放列表、喜欢的歌曲和推荐"</string>
     <string name="music_welcome_spotify">"连接 Spotify"</string>
-    <string name="music_welcome_spotify_hint">"将你的播放列表和喜欢的歌曲复制到音乐"</string>
     <string name="music_welcome_skip">"暂时跳过"</string>
     <string name="music_welcome_skip_hint">"稍后可通过账号和设置按钮完成这两项"</string>
     <string name="music_column_song">"歌曲"</string>

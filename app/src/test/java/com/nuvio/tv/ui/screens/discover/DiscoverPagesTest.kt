@@ -1,5 +1,15 @@
 package com.nuvio.tv.ui.screens.discover
 
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
+import com.nuvio.tv.mobile.LocalMobileBarRoom
+import com.nuvio.tv.mobile.LocalPhoneNav
+import com.nuvio.tv.mobile.MobileBarRoom
+import com.nuvio.tv.mobile.mobilePage
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.runtime.LaunchedEffect
 import org.junit.Assert.assertFalse
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
@@ -20,6 +30,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -32,6 +43,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
@@ -61,6 +73,8 @@ import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsState
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
+import com.nuvio.tv.ui.components.picture
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
@@ -88,7 +102,9 @@ import java.time.LocalDate
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class DiscoverPagesTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val tablet = TabletPill()
+    private var onTablet = false
 
     private fun art(name: String, w: Int, h: Int, a: Int, b: Int): String {
         val file = File.createTempFile(name, ".png")
@@ -158,8 +174,7 @@ class DiscoverPagesTest {
             decades = listOf(DiscoverTasteBar("1980", .1f), DiscoverTasteBar("1990", .3f), DiscoverTasteBar("2000", .5f), DiscoverTasteBar("2010", .9f), DiscoverTasteBar("2020", .7f)),
             countries = listOf(DiscoverTasteBar("US", .9f), DiscoverTasteBar("GB", .3f), DiscoverTasteBar("CA", .1f)),
             directors = List(8) { DiscoverTastePerson(it, "Director $it") },
-            actors = List(8) { DiscoverTastePerson(50 + it, "Actor $it") },
-            latelyGenre = 35, latelyCountry = "GB"
+            actors = List(8) { DiscoverTastePerson(50 + it, "Actor $it") }
         ),
         done = 9, total = 9, titlesUsed = 90, watchedCount = 240,
         shaping = List(12) { DiscoverShapingTitle("tt$it", "series", "Shaping $it", poster, DiscoverRating.LOVE) },
@@ -204,7 +219,7 @@ class DiscoverPagesTest {
 
     private val ratings = mockk<DiscoverRatingViewModel>(relaxed = true)
 
-    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(30); compose.waitForIdle() }
+    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(5); compose.waitForIdle() }
     private fun press(keys: List<Key>) = keys.forEach { key -> compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle(3) }
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
@@ -228,6 +243,7 @@ class DiscoverPagesTest {
             NuvioTheme {
                 back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                    val page = @androidx.compose.runtime.Composable {
                     DiscoverScreen(
                         onOpenTitle = { id, _ -> opened = id },
                         onOpenPicker = {},
@@ -239,9 +255,71 @@ class DiscoverPagesTest {
                         posterOptions = posters,
                         ratings = ratings
                     )
+                    }
+                    if (fromSearch) FromSearch(page) else if (onTablet) tablet.Page(page) else page()
                 }
             }
         }
+        settle(10)
+    }
+
+    @Test
+    fun `on a TV with Modern Sidebar the tabs stand beside the menu's pill`() {
+        onTablet = true
+        show()
+        tablet.assertClear(compose, "tv-discover", top = "Movies")
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet the tabs stand beside the menu's pill`() {
+        tablet.touch()
+        onTablet = true
+        show()
+        tablet.assertClear(compose, "discover", top = "Movies")
+        openChannels()
+        tablet.assertClear(compose, "discover-channels", top = "Movies")
+    }
+
+    private var fromSearch = false
+    private var onPhone = false
+
+    /** [page] opened from Search, as the app does it: with the Back button. */
+    @androidx.compose.runtime.Composable
+    private fun FromSearch(page: @androidx.compose.runtime.Composable () -> Unit) {
+        val nav = rememberNavController()
+        val frame: @androidx.compose.runtime.Composable (@androidx.compose.runtime.Composable () -> Unit) -> Unit = { if (onPhone) it() else tablet.Page(it) }
+        CompositionLocalProvider(LocalPhoneNav provides nav, LocalMobileBarRoom provides if (onPhone) MobileBarRoom(PHONE_BAR, top = 40.dp) else null) {
+            frame {
+                NavHost(nav, "home") {
+                    listOf("home", "search").forEach { route -> mobilePage(route) { Box(Modifier.fillMaxSize()) } }
+                    mobilePage("discover") { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { page() } }
+                }
+            }
+        }
+        LaunchedEffect(Unit) { nav.navigate("search"); nav.navigate("discover") }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet Your Taste opened from Search has the menu, Back and the tabs on one line`() {
+        tablet.touch()
+        onTablet = true
+        fromSearch = true
+        taste.update { it.copy(summary = it.summary.copy(backdrops = listOf(art("bright", 1280, 720, 0xFFFFFFFF.toInt(), 0xFFE8E8E8.toInt())))) }
+        state.update { it.copy(tab = DiscoverTab.Taste) }
+        show()
+        tablet.assertClear(compose, "discover-taste", top = "Movies")
+        fun at(node: androidx.compose.ui.test.SemanticsNodeInteraction) = node.fetchSemanticsNode().boundsInRoot
+        val back = at(compose.onNodeWithContentDescription("Back", useUnmergedTree = true))
+        val all = at(compose.onNodeWithText("All"))
+        val title = at(compose.onNodeWithText("Your Taste"))
+        assertTrue("$back $all $title", back.left >= tablet.pill.right && all.left >= back.right && title.top >= all.bottom + 8f)
+        assertEquals(all.center.y, back.center.y, 3f)
+    }
+
+    private fun openChannels() {
+        compose.onNodeWithText("Channels").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)
     }
 
@@ -279,6 +357,7 @@ class DiscoverPagesTest {
         press(listOf(Key.DirectionLeft, Key.DirectionUp))
         named("Add to Channel").performSemanticsAction(SemanticsActions.OnClick)
         settle()
+        compose.picture("discover channel")
         press(Key.DirectionDown)
         compose.onNodeWithText("New Custom Channel").assertExists()
         press(Key.Back)
@@ -324,6 +403,7 @@ class DiscoverPagesTest {
         press(listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionRight, Key.DirectionRight))
         compose.onNodeWithText("Change Country").assertIsFocused()
         press(Key.DirectionCenter)
+        compose.picture("discover country")
         compose.onNodeWithText("Canada").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)
         verify { countryModel.choose("CA") }
@@ -398,6 +478,7 @@ class DiscoverPagesTest {
         named("Any length").performSemanticsAction(SemanticsActions.RequestFocus)
         press(Key.DirectionCenter)
         compose.onNodeWithText("Any length").assertIsFocused()
+        compose.picture("discover length")
         press(Key.DirectionDown)
         compose.onNodeWithText("Short").assertIsFocused()
         press(Key.DirectionCenter)
@@ -421,7 +502,7 @@ class DiscoverPagesTest {
     @Test
     fun `Your Taste opens on what shapes the picks, and Down walks to the way to the stats`() {
         showTaste()
-        wholeText("Your Taste", "You mostly watch Comedy and Animation from the 2010s and 2020s. Lately, more Comedy and more from United Kingdom.", "Directors & Creators", "Your Thumbs (12)", "Start Fresh", "Not For Me", "Haven't Seen It", "Press Down")
+        wholeText("Your Taste", "COMEDY • ANIMATION • 2010S • 2020S", "Directors & Creators", "Your Thumbs (12)", "Start Fresh", "Not For Me", "Haven't Seen It", "Press Down")
         assertTrue(compose.onNodeWithText("Start Fresh").getUnclippedBoundsInRoot().right <= 960.dp)
         val poster = named("Shaping 0").getUnclippedBoundsInRoot()
         val seen = compose.onNodeWithText("Not For Me").getUnclippedBoundsInRoot()
@@ -540,4 +621,76 @@ class DiscoverPagesTest {
         settle(10)
         compose.assertNothingCutOff { settle() }
     }
+
+    /** Every card of Your Stats on a tablet's one page, with nothing to scroll to and nothing under the menu's pill. */
+    private fun statsFitTablet(top: String?) {
+        tablet.touch()
+        onTablet = top != null
+        showTaste()
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)).assertCountEquals(0)
+        val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot()
+        listOf("Taste DNA", "December Rhythm", "Most Watched", "Decades", "From", "Canada", "Not For You").forEach {
+            val at = compose.onNodeWithText(it).getUnclippedBoundsInRoot()
+            assertTrue("$it at $at", at.bottom <= page.bottom && at.right <= page.right)
+        }
+        if (top != null) tablet.assertClear(compose, "stats", top)
+    }
+
+    @Test
+    @Config(qualifiers = "sw800dp-w800dp-h1130dp-port-xhdpi")
+    fun `Your Stats fits on one page on a tablet held upright`() = statsFitTablet(top = null)
+
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h720dp-land-xhdpi")
+    fun `Your Stats fits on one page on a tablet held sideways`() = statsFitTablet(top = "All Time")
+
+    /** An upright phone's Discover, opened from Search: under the clock, over the bottom bar. */
+    private fun phonePages(name: String) {
+        tablet.touch()
+        fromSearch = true
+        onPhone = true
+        taste.update { it.copy(summary = it.summary.copy(backdrops = listOf(backdrop))) }
+        show()
+        compose.onNodeWithContentDescription("Back", useUnmergedTree = true).assertDoesNotExist()
+        tablet.picture(compose, "$name-picks")
+        val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot().bottom - PHONE_BAR
+        assertTrue(named("Play").getUnclippedBoundsInRoot().top > page * .45f)
+        openChannels()
+        tablet.picture(compose, "$name-channels")
+        // The kinds of channel are a menu there, over its button.
+        compose.onNodeWithText("Moods").assertDoesNotExist()
+        compose.onNodeWithText("Classic TV").performClick()
+        settle(10)
+        tablet.picture(compose, "$name-channels-menu")
+        compose.onNodeWithText("Moods").assertExists()
+        compose.onNodeWithText("Around the World").performClick()
+        settle(10)
+        state.update { it.copy(tab = DiscoverTab.Taste) }
+        compose.runOnUiThread { back.onBackPressed() }
+        settle(10)
+        compose.onNodeWithContentDescription("Back", useUnmergedTree = true).assertDoesNotExist()
+        tablet.picture(compose, "$name-taste")
+        val stats = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
+        if (name != "small") assertTrue("$stats ends at the page's end, $page", stats.bottom > page - 24.dp)
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        tablet.picture(compose, "$name-stats")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h924dp-port-xhdpi")
+    fun `an upright phone has no Back button on Discover and Your Stats at the bottom of Your Taste`() = phonePages("phone")
+
+    // It scrolls to Your Stats: the picture keeps some room.
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xhdpi")
+    fun `a small phone too`() = phonePages("small")
+
+    @Test
+    @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi")
+    fun `and a tablet held upright`() = phonePages("tablet")
 }
+
+private val PHONE_BAR = 84.dp

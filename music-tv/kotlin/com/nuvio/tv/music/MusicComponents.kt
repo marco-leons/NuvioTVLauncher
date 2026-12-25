@@ -107,6 +107,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.spokenPlaying
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlin.math.max
 import kotlinx.coroutines.launch
@@ -215,24 +216,6 @@ internal fun MusicVinyl(
     }
 }
 
-/** A soft two-colour wash for the hero and the Now Playing screen. */
-@Composable
-internal fun MusicAuroraBackground(
-    modifier: Modifier = Modifier
-) {
-    val (first, second) = musicAuroraColors()
-    Box(
-        modifier.background(
-            Brush.linearGradient(
-                colors = listOf(
-                    first.copy(alpha = 0.20f),
-                    MusicPalette.background,
-                    second.copy(alpha = 0.13f)
-                )
-            )
-        )
-    )
-}
 
 /**
  * Service metadata often arrives as "Playlist • YouTube Music". The app is called Nuvio,
@@ -478,10 +461,14 @@ internal fun MusicTrackRow(
     trailing: (@Composable RowScope.() -> Unit)? = null,
     /** Artist and album in columns of their own instead of under the song's name ([MusicTrackColumnNames]). */
     columns: MusicTrackColumns? = null,
+    /** False: no place number, so the cover comes first; a larger [cover] suits that. */
+    numbered: Boolean = true,
+    cover: Dp = 44.dp
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
     var menu by remember { mutableStateOf(false) }
+    val openMenu = { if (!song.isUnmatchedSpotify) menu = true }
     val holdScope = androidx.compose.runtime.rememberCoroutineScope()
     val hold = remember { MusicHold() }
     Row(
@@ -490,15 +477,15 @@ internal fun MusicTrackRow(
             .height(64.dp)
             .onFocusChanged { focused = it.isFocused }
             .spokenPlaying(isCurrent)
-            .onPreviewKeyEvent { e -> hold.onKey(e, holdScope) { menu = true } }
-            .mobileHold { menu = true }
+            .onPreviewKeyEvent { e -> hold.onKey(e, holdScope, openMenu) }
+            .mobileHold(openMenu)
             .clickable(role = Role.Button, onClick = onClick)
             .musicHighlight(focused, RoundedCornerShape(10.dp), if (isCurrent) MusicPalette.accentSoft else Color.Transparent)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(Modifier.width(26.dp), contentAlignment = Alignment.Center) {
+        if (numbered) Box(Modifier.width(26.dp), contentAlignment = Alignment.Center) {
             if (isCurrent) {
                 Icon(
                     Icons.Default.GraphicEq,
@@ -518,7 +505,7 @@ internal fun MusicTrackRow(
             MusicArtwork(
                 url = song.thumbnailUrl,
                 name = song.title,
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(cover),
                 cornerRadius = 7.dp,
                 iconSize = 18.dp
             )
@@ -894,7 +881,8 @@ internal fun MusicTextField(
                             }
                             else -> false
                         }
-                    },
+                    }
+                    .textBoxKeys(),
                 decorationBox = { inner ->
                     if (value.isEmpty()) {
                         Text(

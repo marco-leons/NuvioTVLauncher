@@ -372,9 +372,11 @@ internal val MuiTopBarHeight: Dp
 private fun muiFit(): Float = if (LocalMuiScaled.current) LocalMuiK.current / ModernPrefs.sizeFactor else 1f
 
 
-internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 14.dp): Modifier =
-    if (!enabled) this else this.layout { measurable, constraints ->
-        val inset = (NavChrome.pillEndPx.intValue + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)
+@Composable
+internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 14.dp): Modifier {
+    val back = com.nuvio.tv.mobile.LocalBackBesidePill.current // A phone's Back button beside the pill
+    return if (!enabled) this else this.layout { measurable, constraints ->
+        val inset = (maxOf(NavChrome.pillEndPx.intValue, back?.intValue ?: 0) + gap.roundToPx() - startEdge.roundToPx()).coerceAtLeast(0)
         val placeable = measurable.measure(
             constraints.copy(
                 minWidth = (constraints.minWidth - inset).coerceAtLeast(0),
@@ -383,6 +385,7 @@ internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp =
         )
         layout(placeable.width + inset, placeable.height) { placeable.placeRelative(inset, 0) }
     }
+}
 
 /**
  * Sets how far down a screen's top bar starts. Without the floating pill it is [fallbackTop]; with it,
@@ -1406,7 +1409,7 @@ internal fun MuiTopRound(
         onLong = onLong, onClick = onClick,
     ) { focused ->
         val fg = muiButtonText(focused, selected)
-        val named = !iconOnly && (focused || showName)
+        val named = !iconOnly && (focused || showName || com.nuvio.tv.ui.components.LocalShowsName.current)
         Box {
             Row(
                 Modifier.height(MuiTopBarHeight).widthIn(min = MuiTopBarHeight).muiButton(focused, selected, Mui.Card)

@@ -7,7 +7,6 @@
 package com.nuvio.tv.music
 
 
-import com.nuvio.tv.youtube.focusSoon
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -29,9 +28,13 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
@@ -42,14 +45,18 @@ import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
+import com.nuvio.tv.youtube.focusSoon
+import kotlinx.coroutines.flow.first
 
 /** An album, playlist or artist: its header over the cover's colour (an artist's photo), its songs, then its other releases. */
 @Composable
@@ -76,7 +83,7 @@ internal fun MusicDetailScreen(
     }
     val artist = state.type == BrowseType.ARTIST
     val (tint, onArt) = rememberArtTint(state.thumbnailUrl)
-    pageArt.Show(photo = state.thumbnailUrl.takeIf { artist }, tint = tint, list = listState)
+    pageArt.Show(photo = state.thumbnailUrl.takeIf { artist }, tint = tint, list = listState, onBack = onBack)
     val playFocus = remember { FocusRequester() }
     val firstTrackFocus = remember { FocusRequester() }
     val backFocus = remember { FocusRequester() }
@@ -89,6 +96,18 @@ internal fun MusicDetailScreen(
         }
     }
     val columns = rememberTrackColumns(state.songs).takeIf { !artist }
+    val latest = remember(state.sections) { latestRelease(state.sections) }
+    val popular = popularShown(latest)
+    var allSongs by remember(state.browseId) { mutableStateOf(false) }
+    // The button stays until the highlight has left it, or that would jump to the top of the page.
+    var seeAll by remember(state.browseId) { mutableStateOf(true) }
+    val moreFocus = remember { FocusRequester() }
+    LaunchedEffect(allSongs) {
+        if (!allSongs) return@LaunchedEffect
+        snapshotFlow { listState.layoutInfo.visibleItemsInfo.any { it.key == "songs#0" } }.first { it }
+        focusSoon(moreFocus)
+        seeAll = false
+    }
 
     LazyColumn(
         state = listState,
@@ -122,7 +141,7 @@ internal fun MusicDetailScreen(
             ) {
                 if (state.songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, toSongs, onPlay = { onPlay(0) }, onShuffle = onShuffle)
-                    MusicDownloadAllButton(state.songs, toSongs)
+                    MusicDownloadAllButton(state.songs.filterNot { it.isUnmatchedSpotify }, toSongs)
                 }
                 val context = LocalContext.current
                 remember(context) { MusicHomePins.init(context) }
@@ -161,17 +180,27 @@ internal fun MusicDetailScreen(
             }
             state.songs.isEmpty() -> Unit
             artist -> {
-                item(key = "detail-popular") { MusicSectionHeader(title = stringResource(R.string.music_p2_popular), subtitle = null) }
-                val lines = state.songs.withIndex().chunked(ARTIST_SONG_COLUMNS)
-                itemsIndexed(lines, key = { line, _ -> "songs#$line" }) { _, line ->
-                    ArtistSongs(line, firstTrackFocus, onPlay)
+                item(key = "detail-popular") {
+                    ArtistPopular(state.songs.size, latest, onOpenLatest = {
+                        state.sections.forEach { shelf -> shelf.items.indexOf(latest).takeIf { it >= 0 }?.let { return@ArtistPopular onShelfItemClick(shelf, it) } }
+                    }) { index ->
+                        ArtistTrack(state.songs[index], index, onPlay, if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier)
+                    }
+                }
+                if (allSongs) {
+                    val lines = state.songs.withIndex().drop(popular).chunked(ARTIST_SONG_COLUMNS)
+                    itemsIndexed(lines, key = { line, _ -> "songs#$line" }) { _, line -> ArtistSongs(line, popular, moreFocus, second = if (latest == null) 1f else RELEASE_WIDTH, onPlay) }
+                }
+                if (seeAll && state.songs.size > popular) item(key = "detail-all") {
+                    Box(Modifier.padding(horizontal = 26.dp, vertical = 6.dp)) { MusicButton(stringResource(R.string.action_see_all), onClick = { allSongs = true }) }
                 }
             }
             else -> {
                 if (columns != null) item(key = "detail-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = 26.dp)) }
                 itemsIndexed(
                     items = state.songs,
-                    key = { index, song -> "${song.videoId}#$index" }
+                    // Not the song's id: a Spotify row gets its own while you stand on it.
+                    key = { index, _ -> "song#$index" }
                 ) { index, song ->
                     DetailTrack(song, index, columns, onPlay, Modifier.padding(horizontal = 26.dp).then(if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier))
                 }
@@ -212,24 +241,30 @@ internal fun MusicDetailScreen(
 
 private const val ARTIST_SONG_COLUMNS = 2
 
-/** One line of an artist's songs: two beside each other, or one above the other on a phone. */
+/**
+ * One line of the rest of an artist's songs, [from] on: two beside each other, the [second] as
+ * wide against the first as what stands beside the popular ones, or one above the other on a phone.
+ */
 @Composable
-private fun ArtistSongs(line: List<IndexedValue<Song>>, firstFocus: FocusRequester, onPlay: (Int) -> Unit) {
-    val songs: @Composable (Modifier) -> Unit = { width ->
-        line.forEach { (index, song) ->
-            DetailTrack(song, index, null, onPlay, if (index == 0) width.focusRequester(firstFocus) else width)
-        }
+private fun ArtistSongs(line: List<IndexedValue<Song>>, from: Int, firstFocus: FocusRequester, second: Float, onPlay: (Int) -> Unit) {
+    val track: @Composable (IndexedValue<Song>, Modifier) -> Unit = { (index, song), width ->
+        ArtistTrack(song, index, onPlay, if (index == from) width.focusRequester(firstFocus) else width)
     }
-    val page = Modifier.fillMaxWidth().padding(horizontal = 26.dp)
-    if (rememberIsCompact()) Column(page, verticalArrangement = Arrangement.spacedBy(8.dp)) { songs(Modifier) }
-    else Row(page, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-        songs(Modifier.weight(1f))
-        repeat(ARTIST_SONG_COLUMNS - line.size) { Spacer(Modifier.weight(1f)) }
+    if (rememberIsCompact()) Column(ArtistPageRow, verticalArrangement = Arrangement.spacedBy(2.dp)) { line.forEach { track(it, Modifier) } }
+    else Row(ArtistPageRow, horizontalArrangement = Arrangement.spacedBy(ARTIST_COLUMN_GAP)) {
+        track(line.first(), Modifier.weight(1f))
+        line.getOrNull(1)?.let { track(it, Modifier.weight(second)) } ?: Spacer(Modifier.weight(second))
     }
 }
 
+/** An artist's song: a larger cover first, without a number. */
 @Composable
-private fun DetailTrack(song: Song, index: Int, columns: MusicTrackColumns?, onPlay: (Int) -> Unit, modifier: Modifier) {
+private fun ArtistTrack(song: Song, index: Int, onPlay: (Int) -> Unit, modifier: Modifier) = DetailTrack(song, index, null, onPlay, modifier, numbered = false, cover = 52.dp)
+
+@Composable
+private fun DetailTrack(
+    song: Song, index: Int, columns: MusicTrackColumns?, onPlay: (Int) -> Unit, modifier: Modifier, numbered: Boolean = true, cover: Dp = 44.dp
+) {
     val playing by rememberPlayingSong()
     MusicTrackRow(
         song = song,
@@ -238,6 +273,9 @@ private fun DetailTrack(song: Song, index: Int, columns: MusicTrackColumns?, onP
         isPlaying = playing.running && playing.videoId == song.videoId,
         onClick = { onPlay(index) },
         columns = columns,
-        modifier = modifier
+        numbered = numbered,
+        cover = cover,
+        modifier = if (song.isMissingSpotify) modifier.alpha(0.5f) else modifier,
+        trailing = if (song.isMissingSpotify) ({ MuiText(stringResource(R.string.ambient_mode_album_missing), size = 13, color = MusicPalette.textMuted) }) else null
     )
 }

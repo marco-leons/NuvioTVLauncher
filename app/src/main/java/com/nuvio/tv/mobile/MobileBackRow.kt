@@ -29,7 +29,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
  * A phone has no Back key, so every page opened from another one has a Back button above it, and so has a page inside
- * a page (a nuTube channel, a game, Discover's lists). It does what the phone's own back gesture does.
+ * a page (a nuTube channel, a game). It does what the phone's own back gesture does. Not on [routesWithoutBackRow].
  */
 
 /** The app's page stack, on a phone only ([AppPages]); null on a TV, which has the Back key. */
@@ -69,6 +69,9 @@ private val routesWithOwnBack = routesHoldingLandscape + setOf(
     "profile_selection", "experience_mode_selection", "layout_selection",
 )
 
+/** Upright, these have no Back button: a picture fills the top of the page, and the phone's back gesture leaves it (John, Dec 25). */
+internal val routesWithoutBackRow = setOf("discover")
+
 /** The menu's pages: reached with the bottom bar or the side menu, they only have a Back button over another page. */
 private val menuRoutes = setOf(
     "home", "search", "discover", "library", "youtube", "music", "apps", "downloads", "live_tv", "recordings",
@@ -80,6 +83,19 @@ internal fun needsBackButton(route: String, previous: String?, start: String?): 
     val base = baseOf(route)
     if (base in routesWithOwnBack) return false
     return base !in menuRoutes || (previous != null && previous != start)
+}
+
+/** The side menu's pill shows on [route], opened from [previous]: on the menu's pages, but for Recordings opened from the guide. */
+internal fun pillShowsOn(route: String, previous: String?): Boolean {
+    val base = baseOf(route)
+    return (base in menuRoutes || base == "discover_mixes") && !(base == "recordings" && previous == "live_tv")
+}
+
+/** [pillShowsOn] for the page in [entry], as it was when it opened. */
+@Composable
+internal fun rememberPillShows(route: String, entry: NavBackStackEntry): Boolean {
+    val nav = LocalPhoneNav.current
+    return rememberSaveable(entry.id) { pillShowsOn(route, nav?.previousBackStackEntry?.destination?.route) }
 }
 
 /** [needsBackButton] for the page in [entry], as it was when it opened. Always false on a TV. */

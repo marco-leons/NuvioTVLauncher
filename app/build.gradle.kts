@@ -406,6 +406,8 @@ android {
         unitTests.isReturnDefaultValues = true
         // Robolectric tests read the app's own strings (Sports labels, storage names).
         unitTests.isIncludeAndroidResources = true
+        // Three test JVMs side by side where there are 4 cores (the full run: 16 minutes down to 10); fewer on smaller machines.
+        unitTests.all { it.maxParallelForks = (Runtime.getRuntime().availableProcessors() - 1).coerceIn(1, 3) }
     }
 }
 
@@ -431,23 +433,22 @@ android.defaultConfig.buildConfigField(
 val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrNull() ?: 0
 android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String?)?.toInt()
     ?: ((android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber)
-(findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() }?.let {
-    android.defaultConfig.versionName = it
-}
+// The launcher's own version, shown in the app. The Release workflow passes the version typed there, so keep the two the same.
+val launcherVersion = "1.3.0-beta.1"
+android.defaultConfig.versionName = (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() } ?: launcherVersion
 
 // Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Launcher Test") on their own update track.
 // Version code: 200000000 + minutes since 2026, so every new test build is newer than the last.
-// Version name: "1.1.0-test.<minutes>+beta.9" (the Nuvio base after the "+"), which the updater compares
-// by the build number even when the Nuvio base changes.
+// Version name: "1.3.0-test.<minutes>+beta.1" (the launcher's own beta after the "+"), which the updater compares
+// by the version and then the build number.
 // They update from the tester-only service, using the key in the LIVETV_TESTER_KEY secret (never in the code),
 // and show a TEST band on their icon and banner (src/livetvTest/res).
 val livetvIsTestBuild = (findProperty("livetvTestBuild") as String?)?.toBoolean() == true
 val livetvTesterKey = if (livetvIsTestBuild) {
     (System.getenv("LIVETV_TESTER_KEY") ?: localProperties.getProperty("LIVETV_TESTER_KEY", "")).trim()
 } else ""
-// Our own builds carry the app key (GitHub secret LIVETV_APP_KEY, never in the code), which our
-// livetv-cloud service asks for before it hands out cloud sync and the sports files. Builds
-// without it fall back to the old public addresses.
+// The app key (GitHub secret LIVETV_APP_KEY, never in the code), which the livetv-cloud service asks for
+// before it hands out the sports files. Builds without it read the public files.
 val livetvAppKey = (System.getenv("LIVETV_APP_KEY") ?: localProperties.getProperty("LIVETV_APP_KEY", "")).trim()
 android.defaultConfig.buildConfigField("String", "LIVETV_APP_KEY", buildConfigString(livetvAppKey))
 android.defaultConfig.buildConfigField("String", "NUVIO_CHANNEL", "\"${if (livetvIsTestBuild) "test" else "stable"}\"")
@@ -455,13 +456,15 @@ android.defaultConfig.buildConfigField("String", "TEST_UPDATES_URL", "\"https://
 android.defaultConfig.buildConfigField("String", "TESTER_KEY", buildConfigString(livetvTesterKey))
 if (livetvIsTestBuild) {
     // 1767225600 = 2026-01-01 00:00 UTC, in seconds.
-    val minutesSince2026: Int = ((System.currentTimeMillis() / 1000L - 1767225600L) / 60L).toInt()
+    // The workflow passes one time to both of its Gradle runs, so the second doesn't compile everything again.
+    val minutesSince2026: Int = (findProperty("livetvTestMinutes") as String?)?.toIntOrNull()
+        ?: ((System.currentTimeMillis() / 1000L - 1767225600L) / 60L).toInt()
     android.defaultConfig.versionCode = 200_000_000 + minutesSince2026
     if ((findProperty("livetvVersionName") as String?).isNullOrBlank()) {
         val base = android.defaultConfig.versionName ?: "0.0.0"
         val core = base.substringBefore('-').substringBefore('+')
-        val nuvioPart = base.substringAfter('-', "").substringBefore('+')
-        android.defaultConfig.versionName = "$core-test.$minutesSince2026" + if (nuvioPart.isNotEmpty()) "+$nuvioPart" else ""
+        val betaPart = base.substringAfter('-', "").substringBefore('+')
+        android.defaultConfig.versionName = "$core-test.$minutesSince2026" + if (betaPart.isNotEmpty()) "+$betaPart" else ""
     }
     android.sourceSets.getByName("release").res.srcDir("src/livetvTest/res")
 }
@@ -482,8 +485,9 @@ androidComponents {
     }
     // Only the full flavor ships the in-app updater.
     onVariants(selector().withFlavor("distribution" to "full")) { variant ->
-        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway.
-        if (variant.debuggable) return@onVariants
+        // AGP makes no ART profile for debuggable variants, and ART ignores .dm files for them anyway. Debug builds are
+        // left out even when they are not debuggable: with it, every test run dexed the whole app first.
+        if (variant.debuggable || variant.buildType == "debug") return@onVariants
         val variantName = variant.name.replaceFirstChar { it.uppercase() }
         val embedTask = tasks.register<EmbedUpdateDexMetadataTask>("embed${variantName}UpdateDexMetadata") {
             dexMetadataDirectory.from(provider {
@@ -647,6 +651,8 @@ dependencies {
     implementation(libs.okhttp)
     // Bounded-time matching for native stream profile rules.
     implementation(libs.re2j)
+    // Seek thumbnails: Seekr's ready-made pictures (seekr.tv), with the user's own key.
+    implementation(libs.seekr.core)
     implementation(libs.okhttp.logging)
     // Live TV: recording to a network folder (NAS / shared folder on a computer)
     implementation(libs.smbj)
@@ -806,5 +812,5 @@ extra["dvrSdk"] = android.sdkDirectory.absolutePath
 extra["dvrNdk"] = android.ndkVersion
 extra["dvrMpvVersion"] = dvrMpvVersion
 apply(from = rootProject.file("native/dvr/android.gradle.kts"))
-// Launcher layer: app id, update repo, default account server and extra dependencies (see LAUNCHER_RULES.md).
+// Launcher layer: app id, update repo, default account server and extra dependencies (see docs/LAUNCHER_RULES.md).
 apply(from = "launcher.gradle")

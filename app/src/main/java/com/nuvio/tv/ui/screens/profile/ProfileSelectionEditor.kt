@@ -79,6 +79,7 @@ import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.ProfileEditorTab
 import com.nuvio.tv.ui.components.ProfileEditorTabs
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal data class KeyboardVisibilityState(
     val isVisible: Boolean,
@@ -825,6 +826,7 @@ private fun ProfileNameField(
                     val native = event.nativeKeyEvent
                     if (rightFocusRequester != null &&
                         native.action == AndroidKeyEvent.ACTION_DOWN &&
+                        native.flags and AndroidKeyEvent.FLAG_SOFT_KEYBOARD == 0 && // The keyboard's own arrow moves in the name
                         native.keyCode == moveToAvatarsKey
                     ) {
                         rightFocusRequester.requestFocus()
@@ -839,7 +841,8 @@ private fun ProfileNameField(
                 .onFocusChanged {
                     isFocused = it.isFocused
                     if (it.isFocused) onFocused()
-                },
+                }
+                .textBoxKeys(),
             textStyle = TextStyle(
                 color = Color.White,
                 fontSize = 16.sp,

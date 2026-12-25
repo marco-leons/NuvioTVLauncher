@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -51,7 +52,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * A button with a name. [selected]: it is on, or the choice in use (a tab's look). [primary]: the main action of a
- * pop-up, in the accent colour. [lift] false keeps a focused button its own size, where growing would cover or cut something.
+ * pop-up, in the accent colour. [danger]: it deletes something, in dark red. [lift] false keeps a focused button its own size, where growing would cover or cut something.
  */
 @Composable
 fun NuvioActionButton(
@@ -69,9 +70,12 @@ fun NuvioActionButton(
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     /** For the name only (a progress line under it). */
-    textModifier: Modifier = Modifier
+    textModifier: Modifier = Modifier,
+    danger: Boolean = false,
+    /** 2 where two buttons share a narrow pop-up, so a long translation wraps instead of being cut. */
+    maxLines: Int = 1
 ) = NuvioButtonSurface(
-    onClick, modifier, selected, primary, enabled, lift, onLongClick,
+    onClick, modifier, selected, primary, enabled, lift, onLongClick, danger = danger,
     contentPadding = when {
         compact -> PaddingValues(horizontal = NuvioTheme.spacing.md)
         icon != null -> ButtonDefaults.ButtonWithIconContentPadding
@@ -86,7 +90,10 @@ fun NuvioActionButton(
         leading()
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
     }
-    Text(text, textModifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(
+        text, textModifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
+        textAlign = if (maxLines > 1) TextAlign.Center else null
+    )
     if (trailing != null) {
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
         trailing()
@@ -110,7 +117,7 @@ fun NuvioRoundButton(
     content: (@Composable () -> Unit)? = null
 ) {
     var focused by remember { mutableStateOf(false) }
-    val wide = named && focused
+    val wide = named && (focused || LocalShowsName.current)
     NuvioButtonSurface(
         onClick,
         modifier
@@ -144,6 +151,7 @@ fun NuvioButtonSurface(
     lift: Boolean = true,
     onLongClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    danger: Boolean = false,
     content: @Composable RowScope.() -> Unit
 ) {
     var width by remember { mutableStateOf(0.dp) }
@@ -159,7 +167,7 @@ fun NuvioButtonSurface(
                 role = Role.Button
                 if (selected) this.selected = true
             },
-        colors = nuvioButtonColors(selected, primary),
+        colors = nuvioButtonColors(selected, primary, danger),
         shape = ButtonDefaults.shape(skinControlShape()),
         border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, skinControlShape())),
         scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width, NuvioTheme.skin.parts.buttonLift) else 1f),
@@ -171,14 +179,29 @@ fun NuvioButtonSurface(
 /** A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one. */
 internal val LocalButtonRest = androidx.compose.runtime.compositionLocalOf<androidx.compose.ui.graphics.Color?> { null }
 
+/** True on a page with a colour of its own (Now Playing): buttons and tabs at rest are glass that lets it through, like the Home hero's. */
+internal val LocalGlassButtons = androidx.compose.runtime.compositionLocalOf { false }
+
+/** How much white a glass button lays over the page. */
+internal const val GLASS_BUTTON_ALPHA = 0.16f
+
+/** The same for a button that is on, or the tab you are on. */
+internal const val GLASS_SELECTED_ALPHA = 0.34f
+
+/** The fill of a button or tab at rest: glass where the page asks for it ([LocalGlassButtons]), otherwise [usual]. */
+@Composable
+internal fun buttonRest(usual: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color =
+    if (LocalGlassButtons.current) NuvioTheme.colors.TextPrimary.copy(alpha = GLASS_BUTTON_ALPHA) else usual
+
 /** A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = false): ButtonColors = ButtonDefaults.colors(
+internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = false, danger: Boolean = false): ButtonColors = ButtonDefaults.colors(
     containerColor = when {
+        danger -> NuvioTheme.colors.DangerContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> LocalButtonRest.current ?: NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: buttonRest(NuvioButtonColors.container)
     },
     contentColor = when {
         primary -> NuvioTheme.colors.OnSecondary
@@ -212,7 +235,7 @@ fun NuvioButtonLook(
         focused -> NuvioButtonColors.focusedContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> LocalButtonRest.current ?: NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: buttonRest(NuvioButtonColors.container)
     }
     val ink = when {
         focused -> NuvioButtonColors.focusedContent

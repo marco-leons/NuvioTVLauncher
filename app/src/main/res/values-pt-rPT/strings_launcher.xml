@@ -50,8 +50,8 @@
     <string name="app_background_default">"Usar fundo predefinido"</string>
     <string name="app_action_hide_from_home">"Ocultar do Início"</string>
     <string name="app_action_hide_from_page">"Ocultar da página de apps"</string>
-    <string name="app_action_pin_to_menu">"Fixar app no menu"</string>
-    <string name="app_action_unpin_from_menu">"Desafixar app do menu"</string>
+    <string name="app_action_pin_to_sidebar">"Fixar na barra lateral"</string>
+    <string name="app_action_unpin_from_sidebar">"Desafixar da barra lateral"</string>
     <string name="launcher_app_open_failed">"Não é possível abrir essa app"</string>
     <string name="app_action_info">"Detalhes da app (desinstalar)"</string>
     <string name="app_action_move">"Mover"</string>
@@ -112,6 +112,7 @@
     <string name="self_setup_step_notifications">"A permitir as notificações…"</string>
     <string name="self_setup_step_checks">"A verificar o que esta TV reproduz e a velocidade da sua internet…"</string>
     <string name="self_setup_step_signin">"Inicie sessão no Nuvio no telemóvel ou ignore esse passo lá."</string>
+    <string name="self_setup_step_accounts">"Ligue as suas contas no telemóvel ou ignore-as lá."</string>
     <string name="self_setup_needs_code">"Introduza o código de emparelhamento no telemóvel."</string>
     <string name="self_setup_done">"Concluído. Prima Início para experimentar."</string>
     <string name="self_setup_failed">"A configuração falhou: %1$s"</string>
@@ -298,6 +299,7 @@
     <string name="launcher_settings_keep_override">"Manter substituição ligada"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube e Música"</string>
     <string name="launcher_settings_sync_part_description">"Os mosaicos de apps e a sua ordem, as apps ocultas e com nome alterado, o relógio, o menu lateral e os cartões do Início, e as definições do nuTube e da Música. As sessões iniciadas ficam em cada TV."</string>
+    <string name="discover_sync_part_description">"As tuas classificações, misturas, perguntas guardadas e as definições de Descobrir, para cada perfil. A chave de IA fica em cada dispositivo."</string>
     <string name="button_mapper_configured_remote_buttons">"Botões configurados do comando"</string>
     <string name="button_mapper_home_default_active">"Início (ativo por predefinição)"</string>
     <string name="button_mapper_maintenance">"Manutenção"</string>
@@ -413,11 +415,9 @@
     <string name="preflight_item_pairing">Emparelhamento do telemóvel</string>
     <string name="preflight_pairing_body">Vá a %1$s → Opções de programador → Depuração sem fios e escolha Emparelhar dispositivo com código de emparelhamento. Deixe o código no ecrã e escreva-o no telemóvel.</string>
     <string name="setup_sync_title">Sincronização da configuração</string>
-    <string name="setup_sync_body">A sua conta Nuvio traz a configuração do launcher, da TV em direto, da Música e do nuTube para esta TV e mantém iguais todas as TVs onde iniciar sessão.</string>
     <string name="setup_sync_working">A trazer a configuração para esta TV…</string>
     <string name="setup_sync_background">Continuar enquanto sincroniza</string>
     <string name="setup_sync_done">A sua configuração chegou</string>
-    <string name="setup_sync_done_body">A sincronização está ativada. As alterações feitas aqui são guardadas na sua conta.</string>
     <string name="setup_sync_not_done">Configuração ainda não sincronizada</string>
     <string name="setup_sync_not_done_body">Não foi possível confirmar que a configuração chegou a esta TV. Verifique a ligação à Internet da TV e tente novamente.</string>
     <string name="setup_sync_retry">Tentar novamente</string>
@@ -559,9 +559,9 @@
     <string name="ambient_mode_album_all">Todas as fotos</string>
     <string name="ambient_mode_album_missing">Não encontrado</string>
     <string name="side_menu_line_above_nutube">Linha acima do nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">A linha fina acima do nuTube no menu lateral. Quando desligada, as páginas ficam um pouco mais juntas.</string>
+    <string name="side_menu_line_above_nutube_desc">"A linha fina acima do nuTube no menu lateral."</string>
     <string name="side_menu_logo">Logótipo</string>
-    <string name="side_menu_logo_desc">O logótipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone da app. Quando desligado, as páginas preenchem o menu.</string>
+    <string name="side_menu_logo_desc">"O logótipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone da app."</string>
     <string name="launcher_settings_clock_box">Caixa à volta da hora e do tempo</string>
     <string name="launcher_settings_clock_box_desc">Mostra a hora e o tempo juntos no Início, numa caixa como a do botão de definições.</string>
     <string name="settings_section_tabs">Mostrar secções como separadores</string>

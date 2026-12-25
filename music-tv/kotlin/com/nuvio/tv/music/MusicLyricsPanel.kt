@@ -61,7 +61,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.lyrics.LyricLine
 import com.nuvio.tv.R
 import com.nuvio.tv.core.performance.PerformanceMode
-import com.nuvio.tv.ui.components.listTopFade
+import com.nuvio.tv.ui.components.listEdgeFade
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -157,15 +157,15 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
-        modifier = Modifier.weight(1f).fillMaxWidth().listTopFade(listState),
+        modifier = Modifier.weight(1f).fillMaxWidth().listEdgeFade(listState),
         contentPadding = PaddingValues(bottom = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item(key = "lyrics-untimed") {
             Text(
                 text = stringResource(R.string.music_p2_lyrics_aren_t_time_synced),
-                color = MusicPalette.textMuted,
-                fontSize = MusicType.Tiny
+                color = MusicLook.OnImage.copy(alpha = 0.6f),
+                fontSize = MusicType.Small
             )
         }
         itemsIndexed(lines, key = { index, _ -> index }) { _, line ->

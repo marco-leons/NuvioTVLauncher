@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,15 +59,13 @@ internal fun RadioActionBar(countryCode: String, playing: RadioStation?, onPickC
     var picking by remember { mutableStateOf(false) }
 
     Row(
-        Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = 26.dp),
+        Modifier.fillMaxWidth().mobileScrollX(fade = true).padding(horizontal = 26.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        MusicButton(
-            stringResource(R.string.radio_country_button, RadioLibrary.countryName(countryCode)),
-            onClick = onPickCountry,
-            icon = Icons.Default.Public
-        )
+        MenuButton(onPickCountry) { place, open ->
+            MusicButton(stringResource(R.string.radio_country_button, RadioLibrary.countryName(countryCode)), open, place, icon = Icons.Default.Public)
+        }
         if (playing != null) {
             BarDivider()
             BarText(playing.name, playing.place, Modifier.weight(1f, fill = false))
@@ -96,11 +95,9 @@ internal fun RadioActionBar(countryCode: String, playing: RadioStation?, onPickC
                 active = liked || likeBusy,
                 onClick = { RadioSongLike.toggleOnAir(context, playback.song) }
             )
-            MusicRoundButton(
-                icon = Icons.Default.PlaylistAdd,
-                label = stringResource(R.string.music_p2_add_to_playlist),
-                onClick = { picking = true }
-            )
+            MenuButton({ picking = true }) { place, open ->
+                MusicRoundButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_p2_add_to_playlist), open, place)
+            }
         }
     }
     if (picking) MusicPlaylistPicker(
