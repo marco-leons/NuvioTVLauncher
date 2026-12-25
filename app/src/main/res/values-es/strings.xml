@@ -1696,8 +1696,6 @@
     <string name="addon_confirm_total_addons">Total de complementos: %1$d</string>
     <string name="addon_confirm_total_catalogs">Total de catálogos: %1$d</string>
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
-    <string name="catalog_order_title">Reordenar catálogos del inicio</string>
-    <string name="catalog_order_subtitle">Esto controla el orden de filas de catálogo en inicio (Clásico + Moderno + Cuadrícula).</string>
     <string name="catalog_order_follow_addons">Seguir el orden de los complementos</string>
     <string name="catalog_order_follow_addons_desc">Los catálogos siguen el orden del manifiesto del complemento. Las colecciones aún se pueden mover entre complementos.</string>
     <string name="catalog_order_empty">No hay catálogos de inicio disponibles aún.</string>

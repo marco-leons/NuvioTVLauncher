@@ -84,7 +84,6 @@
     <string name="home_rows_vod_continue_title">Fortsæt med at se On Demand</string>
     <string name="home_rows_add_pick_subtitle">Vælg en. Den bliver sin egen række på Home.</string>
     <string name="home_rows_add_position">%1$d af %2$d</string>
-    <string name="home_rows_add_keys_main">OK for at vælge · Tilbage for at lukke</string>
     <string name="home_rows_add_keys_pick">OK for at tilføje · Tilbage for at gå tilbage</string>
     <string name="home_rows_pick_playlist_group_hint">En gruppe fra en af dine playlister</string>
     <string name="home_rows_pick_my_group_hint">En gruppe, du selv har lavet</string>

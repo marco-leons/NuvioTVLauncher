@@ -900,8 +900,6 @@
     <string name="addon_confirm_confirm">Подтвердить</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Порядок каталогов на главном экране</string>
-    <string name="catalog_order_subtitle">Это управляет порядком строк каталогов на Главном экране (Классический + Современный + Сетка).</string>
     <string name="catalog_order_empty">Пока нет каталогов для главного экрана.</string>
     <string name="catalog_order_disabled_on_home">Отключено на главном экране</string>
     <string name="catalog_order_enable">Включить</string>

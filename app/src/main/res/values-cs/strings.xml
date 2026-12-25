@@ -1240,8 +1240,6 @@
     <string name="addon_confirm_total_catalogs">Celkem katalogů: %1$d</string>
     <string name="addon_catalogs_types">Katalogy: %1$d - Typy: %2$s</string>
 
-    <string name="catalog_order_title">Změnit pořadí domovských katalogů</string>
-    <string name="catalog_order_subtitle">Toto řídí pořadí řádků katalogů na Domově (Klasický + Moderní + Mřížka).</string>
     <string name="catalog_order_follow_addons">Následovat pořadí doplňků</string>
     <string name="catalog_order_follow_addons_desc">Katalogy následují pořadí manifestu doplňků. Kolekce lze stále přesouvat mezi doplňky.</string>
     <string name="catalog_order_empty">Zatím žádné dostupné domovské katalogy.</string>

@@ -1655,8 +1655,6 @@
     <string name="addon_confirm_total_addons">Total addon-uri: %1$d</string>
     <string name="addon_confirm_total_catalogs">Total cataloage: %1$d</string>
     <string name="addon_catalogs_types">Cataloage: %1$d - Tipuri: %2$s</string>
-    <string name="catalog_order_title">Reordonează cataloagele de pe Acasă</string>
-    <string name="catalog_order_subtitle">Aceasta controlează ordinea rândurilor de cataloage pe Acasă (Clasic + Modern + Grilă).</string>
     <string name="catalog_order_follow_addons">Urmează ordinea addon-urilor</string>
     <string name="catalog_order_follow_addons_desc">Cataloagele urmează ordinea din manifestul addon-urilor. Colecțiile pot fi mutate în continuare între addon-uri.</string>
     <string name="catalog_order_empty">Nu există încă cataloage disponibile pentru Acasă.</string>

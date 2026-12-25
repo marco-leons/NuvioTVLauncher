@@ -85,7 +85,6 @@
     <string name="home_rows_vod_continue_title">Nastavi gledanje On Demand</string>
     <string name="home_rows_add_pick_subtitle">Izaberite jedno. Postaje sopstveni red na početnoj.</string>
     <string name="home_rows_add_position">%1$d od %2$d</string>
-    <string name="home_rows_add_keys_main">OK za izbor · Nazad za zatvaranje</string>
     <string name="home_rows_add_keys_pick">OK za dodavanje · Nazad za povratak</string>
     <string name="home_rows_pick_playlist_group_hint">Grupa iz bilo koje od Vaših plejlista</string>
     <string name="home_rows_pick_my_group_hint">Grupa koju ste sami napravili</string>

@@ -86,7 +86,6 @@
     <string name="home_rows_vod_continue_title">"Pokračovat ve sledování On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"Vyberte jednu. Stane se samostatnou řadou na Domů."</string>
     <string name="home_rows_add_position">"%1$d z %2$d"</string>
-    <string name="home_rows_add_keys_main">"OK vybere · Zpět zavře"</string>
     <string name="home_rows_add_keys_pick">"OK přidá · Zpět vrátí"</string>
     <string name="home_rows_pick_playlist_group_hint">"Skupina z kteréhokoli playlistu"</string>
     <string name="home_rows_pick_my_group_hint">"Skupina, kterou jste vytvořili"</string>

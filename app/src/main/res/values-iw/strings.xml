@@ -1719,8 +1719,6 @@
     <string name="addon_confirm_total_catalogs">סה״כ קטלוגים: %1$d</string>
     <string name="addon_catalogs_types">קטלוגים: %1$d - סוגים: %2$s</string>
 
-    <string name="catalog_order_title">סידור מחדש של קטלוגי הבית</string>
-    <string name="catalog_order_subtitle">קובע את סדר שורות הקטלוג בבית (קלאסי + מודרני + רשת).</string>
     <string name="catalog_order_follow_addons">לפי סדר התוספים</string>
     <string name="catalog_order_follow_addons_desc">הקטלוגים מסודרים לפי סדר המניפסט של התוסף. עדיין אפשר להזיז אוספים בין תוספים.</string>
     <string name="catalog_order_empty">אין קטלוגי בית זמינים עדיין.</string>

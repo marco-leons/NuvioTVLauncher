@@ -1534,8 +1534,6 @@
     <string name="addon_confirm_total_addons">Общо добавки: %1$d</string>
     <string name="addon_confirm_total_catalogs">Общо каталози: %1$d</string>
     <string name="addon_catalogs_types">Каталози: %1$d - Типове: %2$s</string>
-    <string name="catalog_order_title">Пренареждане на начални каталози</string>
-    <string name="catalog_order_subtitle">Това контролира реда на редовете в каталога на началната страница (Класически + Модерни + Мрежа).</string>
     <string name="catalog_order_follow_addons">Следвайте реда на добавките</string>
     <string name="catalog_order_follow_addons_desc">Каталозите следват реда на манифеста на добавките. Колекциите все още могат да се местят между добавките.</string>
     <string name="catalog_order_empty">Все още няма налични каталози за дома.</string>

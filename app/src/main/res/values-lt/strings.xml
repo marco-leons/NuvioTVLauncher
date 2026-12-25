@@ -531,8 +531,6 @@
     <string name="addon_confirm_reject">Atmesti</string>
     <string name="addon_confirm_confirm">Patvirtinti</string>
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Keisti pradinio ekrano katalogų tvarką</string>
-    <string name="catalog_order_subtitle">Valdo katalogų eiliškumą pradiniame ekrane (Klasikinis + Modernus + Tinklelis).</string>
     <string name="catalog_order_empty">Kol kas pradinio ekrano katalogų nėra.</string>
     <string name="catalog_order_disabled_on_home">Išjungta pradiniame ekrane</string>
     <string name="catalog_order_enable">Įjungti</string>

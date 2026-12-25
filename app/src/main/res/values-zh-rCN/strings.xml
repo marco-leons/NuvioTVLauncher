@@ -1483,8 +1483,6 @@
     <string name="addon_confirm_total_catalogs">目录总数：%1$d</string>
     <string name="addon_catalogs_types">目录：%1$d - 类型：%2$s</string>
 
-    <string name="catalog_order_title">重新排序首页目录</string>
-    <string name="catalog_order_subtitle">这控制首页上的目录行顺序 (经典 + 现代 + 网格)。</string>
     <string name="catalog_order_follow_addons">遵循扩展顺序</string>
     <string name="catalog_order_follow_addons_desc">目录遵循扩展清单顺序。收藏仍可在扩展之间移动。</string>
     <string name="catalog_order_empty">暂无可用的首页目录。</string>

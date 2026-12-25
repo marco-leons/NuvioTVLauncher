@@ -62,7 +62,6 @@
     <string name="home_rows_vod_continue_title">"繼續觀看 On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"選一個。它會成為首頁上獨立的一列。"</string>
     <string name="home_rows_add_position">"%1$d / %2$d"</string>
-    <string name="home_rows_add_keys_main">"OK 選擇 · 返回 關閉"</string>
     <string name="home_rows_add_keys_pick">"OK 新增 · 返回 上一步"</string>
     <string name="home_rows_pick_playlist_group_hint">"來自任一播放清單的群組"</string>
     <string name="home_rows_pick_my_group_hint">"你自己建立的群組"</string>

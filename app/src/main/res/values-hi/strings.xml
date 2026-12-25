@@ -536,8 +536,6 @@
     <string name="addon_confirm_reject">अस्वीकार करें</string>
     <string name="addon_confirm_confirm">पुष्टि करें</string>
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">होम कैटलॉग क्रम बदलें</string>
-    <string name="catalog_order_subtitle">यह होम पर कैटलॉग रो का क्रम नियंत्रित करता है (Classic + Modern + Grid)।</string>
     <string name="catalog_order_empty">अभी कोई होम कैटलॉग उपलब्ध नहीं है।</string>
     <string name="catalog_order_disabled_on_home">होम पर अक्षम</string>
     <string name="catalog_order_enable">सक्षम करें</string>

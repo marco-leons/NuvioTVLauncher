@@ -1483,8 +1483,6 @@
     <string name="addon_confirm_total_catalogs">目錄總數：%1$d</string>
     <string name="addon_catalogs_types">目錄：%1$d - 類型：%2$s</string>
 
-    <string name="catalog_order_title">重新排序首頁目錄</string>
-    <string name="catalog_order_subtitle">這控制首頁上的目錄列順序 (經典 + 現代 + 網格)。</string>
     <string name="catalog_order_follow_addons">遵循擴充套件順序</string>
     <string name="catalog_order_follow_addons_desc">目錄遵循擴充套件清單順序。收藏仍可在擴充套件之間移動。</string>
     <string name="catalog_order_empty">尚無可用的首頁目錄。</string>

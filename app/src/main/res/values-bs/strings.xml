@@ -733,8 +733,6 @@
     <string name="addon_confirm_confirm">Potvrdi</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Redoslijed Početnih Kataloga</string>
-    <string name="catalog_order_subtitle">Ovo kontroliše redoslijed redova kataloga na početnoj (Klasično + Moderno + Mreža).</string>
     <string name="catalog_order_empty">Još nema dostupnih početnih kataloga.</string>
     <string name="catalog_order_disabled_on_home">Onemogućeno na početnoj</string>
     <string name="catalog_order_enable">Omogući</string>

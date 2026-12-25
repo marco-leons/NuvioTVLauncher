@@ -62,7 +62,6 @@
     <string name="home_rows_vod_continue_title">"On Demand'i izlemeye devam et"</string>
     <string name="home_rows_add_pick_subtitle">"Birini seçin. Ana sayfada kendi satırı olur."</string>
     <string name="home_rows_add_position">"%1$d / %2$d"</string>
-    <string name="home_rows_add_keys_main">"Seçmek için OK · Kapatmak için Geri"</string>
     <string name="home_rows_add_keys_pick">"Eklemek için OK · Geri dönmek için Geri"</string>
     <string name="home_rows_pick_playlist_group_hint">"Oynatma listelerinizden herhangi birinden bir grup"</string>
     <string name="home_rows_pick_my_group_hint">"Kendi oluşturduğunuz bir grup"</string>

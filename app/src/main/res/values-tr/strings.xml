@@ -1665,8 +1665,6 @@
     <string name="addon_pending_collections_replace">%1$d koleksiyon mevcut koleksiyonların yerine geçecek</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Ana Sayfa Kataloglarını Yeniden Sırala</string>
-    <string name="catalog_order_subtitle">Bu seçenek, Ana sayfadaki katalog satırı sırasını (Klasik/Modern/Izgara) kontrol eder.</string>
     <string name="catalog_order_follow_addons">Eklenti sırasını takip et</string>
     <string name="catalog_order_follow_addons_desc">Kataloglar eklenti manifest sırasına göre dizilir. Koleksiyonlar yine eklentiler arasında taşınabilir.</string>
     <string name="catalog_order_empty">Henüz mevcut ana sayfa kataloğu yok.</string>

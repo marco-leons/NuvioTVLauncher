@@ -1109,8 +1109,6 @@
     <string name="addon_pending_collections_replace">%1$d koleksi akan menggantikan koleksi saat ini</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Susun Ulang Katalog Beranda</string>
-    <string name="catalog_order_subtitle">Ini mengontrol urutan baris katalog di Beranda (Klasik + Modern + Grid).</string>
     <string name="catalog_order_follow_addons">Ikuti urutan addon</string>
     <string name="catalog_order_follow_addons_desc">Katalog mengikuti urutan manifest addon. Koleksi tetap bisa dipindahkan antar addon.</string>
     <string name="catalog_order_empty">Belum ada katalog beranda tersedia.</string>

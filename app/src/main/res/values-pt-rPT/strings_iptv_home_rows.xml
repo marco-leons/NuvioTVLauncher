@@ -85,7 +85,6 @@
     <string name="home_rows_vod_continue_title">Continuar a ver On Demand</string>
     <string name="home_rows_add_pick_subtitle">Escolha um. Torna-se a sua própria linha no Home.</string>
     <string name="home_rows_add_position">%1$d de %2$d</string>
-    <string name="home_rows_add_keys_main">OK para escolher · Voltar para fechar</string>
     <string name="home_rows_add_keys_pick">OK para adicionar · Voltar para regressar</string>
     <string name="home_rows_pick_playlist_group_hint">Um grupo de qualquer uma das suas playlists</string>
     <string name="home_rows_pick_my_group_hint">Um grupo criado por si</string>

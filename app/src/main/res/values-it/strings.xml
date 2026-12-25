@@ -1387,8 +1387,6 @@
     <string name="addon_confirm_total_addons">Totale addon: %1$d</string>
     <string name="addon_confirm_total_catalogs">Totale cataloghi: %1$d</string>
     <string name="addon_catalogs_types">Cataloghi: %1$d - Tipi: %2$s</string>
-    <string name="catalog_order_title">Riordina cataloghi home</string>
-    <string name="catalog_order_subtitle">Controlla l\'ordine delle righe dei cataloghi nella Home (Classica + Moderna + Griglia).</string>
     <string name="catalog_order_follow_addons">Segui l\'ordine degli addon</string>
     <string name="catalog_order_follow_addons_desc">I cataloghi seguono l\'ordine del manifest degli addon. Le collezioni possono comunque essere spostate tra gli addon.</string>
     <string name="catalog_order_empty">Nessun catalogo home ancora disponibile.</string>

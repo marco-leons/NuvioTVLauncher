@@ -653,8 +653,6 @@
     <string name="addon_confirm_confirm">Bekreft</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Omorganiser hjemmekatalogier</string>
-    <string name="catalog_order_subtitle">Dette kontrollerer katalogradrekkefølgen på hjemmet (Klassisk + moderne + rutenett).</string>
     <string name="catalog_order_empty">Ingen hjemmekatalogier tilgjengelig ennå.</string>
     <string name="catalog_order_disabled_on_home">Deaktivert på hjemmet</string>
     <string name="catalog_order_enable">Aktiver</string>

@@ -1121,8 +1121,6 @@
     <string name="addon_pending_collections_replace">%1$d kolekcií nahradí aktuálne kolekcie</string>
 
     
-    <string name="catalog_order_title">Zmeniť poradie katalógov</string>
-    <string name="catalog_order_subtitle">Ovláda poradie katalógov na domovskej obrazovke (Klasické + Moderné + Mriežka).</string>
     <string name="catalog_order_follow_addons">Sledovať poradie doplnkov</string>
     <string name="catalog_order_follow_addons_desc">Katalógy sledujú poradie manifestu doplnkov. Kolekcie je stále možné presúvať medzi doplnkami.</string>
     <string name="catalog_order_empty">Zatiaľ nie sú dostupné žiadne katalógy.</string>

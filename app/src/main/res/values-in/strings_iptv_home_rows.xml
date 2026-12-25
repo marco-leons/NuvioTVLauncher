@@ -62,7 +62,6 @@
     <string name="home_rows_vod_continue_title">"Lanjutkan Menonton On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"Pilih satu. Ini menjadi baris sendiri di Beranda."</string>
     <string name="home_rows_add_position">"%1$d dari %2$d"</string>
-    <string name="home_rows_add_keys_main">"OK untuk memilih · Kembali untuk menutup"</string>
     <string name="home_rows_add_keys_pick">"OK untuk menambah · Kembali untuk kembali"</string>
     <string name="home_rows_pick_playlist_group_hint">"Grup dari playlist mana pun milik Anda"</string>
     <string name="home_rows_pick_my_group_hint">"Grup yang Anda buat sendiri"</string>

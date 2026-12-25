@@ -1631,8 +1631,6 @@
     <string name="addon_confirm_total_addons">Total de extensões: %1$d</string>
     <string name="addon_confirm_total_catalogs">Total de catálogos: %1$d</string>
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
-    <string name="catalog_order_title">Reordenar catálogos do Início</string>
-    <string name="catalog_order_subtitle">Isto controla a ordem das filas de catálogos no Início (Clássico + Moderno + Grelha).</string>
     <string name="catalog_order_follow_addons">Seguir a ordem das extensões</string>
     <string name="catalog_order_follow_addons_desc">Os catálogos seguem a ordem do manifesto da extensão. As coleções ainda podem ser movidas entre extensões.</string>
     <string name="catalog_order_empty">Ainda não há catálogos de Início disponíveis.</string>

@@ -1281,8 +1281,6 @@
     <string name="addon_confirm_total_addons">Shtesa gjithsej: %1$d</string>
     <string name="addon_confirm_total_catalogs">Katalogë gjithsej: %1$d</string>
     <string name="addon_catalogs_types">Katalogë: %1$d - Lloje: %2$s</string>
-    <string name="catalog_order_title">Riorganizo katalogët e Faqes kryesore</string>
-    <string name="catalog_order_subtitle">Kjo kontrollon renditjen e rreshtave të katalogëve në Faqen kryesore (Klasike + Moderne + Rrjetë).</string>
     <string name="catalog_order_follow_addons">Ndiq renditjen e shtesave</string>
     <string name="catalog_order_follow_addons_desc">Katalogët ndjekin renditjen e manifestit të shtesës. Koleksionet mund të zhvendosen ende midis shtesave.</string>
     <string name="catalog_order_empty">Ende nuk ka katalogë të faqes kryesore.</string>
