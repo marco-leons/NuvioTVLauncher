@@ -2,15 +2,13 @@ package com.nuvio.tv.livetv.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
-import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.core.homerows.HomeRowPlace
 import com.nuvio.tv.livetv.ui.RowGroupOption
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -23,8 +21,7 @@ import javax.inject.Inject
 @HiltViewModel
 class HomeRowsSetupViewModel @Inject constructor(
     private val homeRows: HomeLiveRows,
-    private val layoutPrefs: LayoutPreferenceDataStore,
-    private val syncService: HomeCatalogSettingsSyncService,
+    private val place: HomeRowPlace,
     choices: HomeRowChoices,
     private val prefs: com.nuvio.tv.livetv.data.LiveTvPreferences,
     private val profiles: com.nuvio.tv.core.profile.ProfileManager
@@ -84,9 +81,7 @@ class HomeRowsSetupViewModel @Inject constructor(
     fun add(row: HomeLiveRow) {
         viewModelScope.launch {
             homeRows.add(row)
-            val order = layoutPrefs.homeCatalogOrderKeys.first()
-            layoutPrefs.setHomeCatalogOrderKeys(listOf(row.key) + order.filterNot { it == row.key })
-            syncService.triggerPush()
+            place.putFirst(row.key)
         }
     }
 
@@ -98,11 +93,7 @@ class HomeRowsSetupViewModel @Inject constructor(
     fun remove(row: HomeLiveRow) {
         viewModelScope.launch {
             homeRows.remove(row.id)
-            val order = layoutPrefs.homeCatalogOrderKeys.first()
-            if (row.key in order) layoutPrefs.setHomeCatalogOrderKeys(order.filterNot { it == row.key })
-            val disabled = layoutPrefs.disabledHomeCatalogKeys.first()
-            if (row.key in disabled) layoutPrefs.setDisabledHomeCatalogKeys(disabled.filterNot { it == row.key })
-            syncService.triggerPush()
+            place.forget(row.key)
         }
     }
 }

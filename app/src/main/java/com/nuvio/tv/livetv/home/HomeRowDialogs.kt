@@ -14,19 +14,8 @@ import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.RadioButtonChecked
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.LibraryMusic
-import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.NewReleases
-import androidx.compose.material.icons.filled.PlayCircleOutline
-import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.runtime.Composable
@@ -63,64 +52,55 @@ import kotlinx.coroutines.delay
 /** The edit dialog's "Choose several…" entry (opens the tick-box list; never saved). */
 private const val SEVERAL = "\u0000several"
 
-private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT, MUSIC_PLAYLIST }
-
 @Composable
 internal fun Heading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.sm))
 
 /**
- * Reorder Home Catalogs › Add a row: one wide list of what a row can show, each with its full
- * name and a line saying what it is: Live TV (Favorites, Recently watched, a playlist group or
- * one of your own groups), Sports (every sport, or one sport or league) and On Demand (a movie or
- * series category, what was added last, or what you're watching). Choices that need one more
- * pick (a group, a league, a category) open that list in the same dialog; Back goes back to the
- * first list, and Back again closes it.
+ * Add Row's last steps for a row of the app's own: [list] picks what it shows (a group, a league, a category), or [row]
+ * is picked already; then its card shape. Back from the shapes goes back to the list, and from the list to Add Row.
  */
 @Composable
-fun AddHomeRowDialog(
+internal fun HomeRowPickDialog(
+    list: HomeRowList?,
+    row: HomeLiveRow?,
     viewModel: HomeRowsSetupViewModel,
     onDismiss: () -> Unit
 ) {
     val groups by viewModel.groups.collectAsStateWithLifecycle()
-    val favorites by viewModel.favoritesCount.collectAsStateWithLifecycle()
     val sportsChoices by viewModel.sportsChoices.collectAsStateWithLifecycle()
     val vodGroups by viewModel.vodGroups.collectAsStateWithLifecycle()
-    var step by remember { mutableStateOf<PickerOption?>(null) }
-    val playlists = rememberMusicRowChoices(wanted = step == PickerOption.MUSIC_PLAYLIST)
-    // Where Back from a second list puts the focus (the choice that opened it).
-    var returnTo by remember { mutableStateOf<String?>(null) }
+    val playlists = rememberMusicRowChoices(wanted = list == HomeRowList.MUSIC_PLAYLIST)
     var position by remember { mutableStateOf(1) }
     var total by remember { mutableStateOf(0) }
     val focus = remember { HashMap<String, FocusRequester>() }
     fun requester(key: String) = focus.getOrPut(key) { FocusRequester() }
     // The row picked, waiting for its card shape (the last step).
-    var pending by remember { mutableStateOf<HomeLiveRow?>(null) }
+    var pending by remember { mutableStateOf(row) }
     fun add(row: HomeLiveRow) { position = 1; pending = row }
     fun finish(shape: String) { pending?.let { viewModel.add(it.copy(shape = shape)) }; onDismiss() }
-    fun openList(option: PickerOption, from: String) { returnTo = from; position = 1; step = option }
     // Several sports and leagues in one row (issue #108): Nuvio's tick-box list over this one.
     var mixing by remember { mutableStateOf(false) }
     if (mixing) SportsRowMixDialog(sportsChoices, "", onPick = { add(HomeLiveRow.sports(it)) }, onDismiss = { mixing = false })
 
     NuvioDialog(
-        onDismiss = { if (pending != null) pending = null else if (step != null) step = null else onDismiss() },
-        title = if (pending != null) stringResource(R.string.home_rows_shape_step_title) else when (step) {
-            null -> stringResource(R.string.home_rows_add_title)
-            PickerOption.PLAYLIST_GROUP -> stringResource(R.string.home_rows_pick_playlist_group_title)
-            PickerOption.MY_GROUP -> stringResource(R.string.home_rows_pick_my_group_title)
-            PickerOption.SPORTS_ONE -> stringResource(R.string.home_rows_pick_sports_one_title)
-            PickerOption.VOD_GROUP -> stringResource(R.string.home_rows_pick_vod_group_title)
-            PickerOption.VOD_RECENT -> stringResource(R.string.home_rows_pick_vod_recent)
-            PickerOption.MUSIC_PLAYLIST -> stringResource(R.string.home_rows_pick_music_playlist)
+        onDismiss = { if (pending != null && list != null) pending = null else onDismiss() },
+        title = if (pending != null) stringResource(R.string.home_rows_shape_step_title) else when (list) {
+            null -> ""
+            HomeRowList.PLAYLIST_GROUP -> stringResource(R.string.home_rows_pick_playlist_group_title)
+            HomeRowList.MY_GROUP -> stringResource(R.string.home_rows_pick_my_group_title)
+            HomeRowList.SPORTS_ONE -> stringResource(R.string.home_rows_pick_sports_one_title)
+            HomeRowList.VOD_GROUP -> stringResource(R.string.home_rows_pick_vod_group_title)
+            HomeRowList.VOD_RECENT -> stringResource(R.string.home_rows_pick_vod_recent)
+            HomeRowList.MUSIC_PLAYLIST -> stringResource(R.string.home_rows_pick_music_playlist)
         },
-        subtitle = stringResource(if (pending != null) R.string.home_rows_shape_step_subtitle else if (step == null) R.string.home_rows_add_subtitle else R.string.home_rows_add_pick_subtitle),
+        subtitle = stringResource(if (pending != null) R.string.home_rows_shape_step_subtitle else R.string.home_rows_add_pick_subtitle),
         width = 680.dp,
         usePlatformDefaultWidth = false,
         contentSpacing = NuvioTheme.spacing.md
     ) {
         val listState = rememberLazyListState()
         val shapeRecommended = pending?.let(::recommendedShape)
-        LaunchedEffect(step, pending == null) {
+        LaunchedEffect(pending == null) {
             if (pending != null) {
                 // The card shape: starts on the one that suits the row best.
                 listState.scrollToItem(0)
@@ -128,11 +108,9 @@ fun AddHomeRowDialog(
                 runCatching { requester("shape_" + (shapeRecommended ?: HomeLiveRow.SHAPE_AUTO)).requestFocus() }
                 return@LaunchedEffect
             }
-            // Back from a second list lands on the choice that opened it.
-            val key = if (step == null) returnTo ?: "fav" else "first"
-            listState.scrollToItem(if (step == null) (MAIN_INDEX[key] ?: 0).minus(1).coerceAtLeast(0) else 0)
+            listState.scrollToItem(0)
             delay(80)
-            runCatching { requester(key).requestFocus() }
+            runCatching { requester("first").requestFocus() }
         }
         Box(Modifier.fillMaxWidth().height(430.dp)) {
             LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
@@ -142,39 +120,33 @@ fun AddHomeRowDialog(
                     requester = ::requester,
                     onFocused = { pos, count -> position = pos; total = count },
                     onPick = ::finish
-                ) else when (step) {
-                    null -> mainChoices(
-                        favorites = favorites,
-                        requester = ::requester,
-                        onFocused = { pos, count -> position = pos; total = count },
-                        onAdd = ::add,
-                        onOpen = ::openList
-                    )
-                    PickerOption.PLAYLIST_GROUP, PickerOption.MY_GROUP -> groupChoices(
-                        groups = groups.filter { (it.playlist != null) == (step == PickerOption.PLAYLIST_GROUP) },
+                ) else when (list) {
+                    null -> Unit
+                    HomeRowList.PLAYLIST_GROUP, HomeRowList.MY_GROUP -> groupChoices(
+                        groups = groups.filter { (it.playlist != null) == (list == HomeRowList.PLAYLIST_GROUP) },
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onPick = { add(HomeLiveRow.channels(it.id)) }
                     )
-                    PickerOption.SPORTS_ONE -> sportsChoiceItems(
+                    HomeRowList.SPORTS_ONE -> sportsChoiceItems(
                         choices = sportsChoices,
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onSeveral = { mixing = true },
                         onPick = { add(HomeLiveRow.sports(it.source)) }
                     )
-                    PickerOption.VOD_GROUP -> vodGroupChoices(
+                    HomeRowList.VOD_GROUP -> vodGroupChoices(
                         groups = vodGroups,
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onPick = { add(HomeLiveRow.vod(it.source, it.rawName)) }
                     )
-                    PickerOption.VOD_RECENT -> vodRecentChoices(
+                    HomeRowList.VOD_RECENT -> vodRecentChoices(
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
                         onPick = { add(HomeLiveRow.vod(it)) }
                     )
-                    PickerOption.MUSIC_PLAYLIST -> musicRowChoices(
+                    HomeRowList.MUSIC_PLAYLIST -> musicRowChoices(
                         choices = playlists,
                         first = requester("first"),
                         onFocused = { pos, count -> position = pos; total = count },
@@ -201,7 +173,7 @@ fun AddHomeRowDialog(
                 modifier = Modifier.weight(1f)
             )
             Text(
-                text = stringResource(if (step == null && pending == null) R.string.home_rows_add_keys_main else R.string.home_rows_add_keys_pick),
+                text = stringResource(R.string.home_rows_add_keys_pick),
                 style = MaterialTheme.typography.labelMedium,
                 color = NuvioTheme.colors.TextTertiary
             )
@@ -279,7 +251,7 @@ internal fun Choice(
     value: String? = null,
     opensList: Boolean = false,
     modifier: Modifier = Modifier,
-    onFocused: () -> Unit,
+    onFocused: () -> Unit = {},
     onClick: () -> Unit
 ) {
     SettingsActionRow(
@@ -292,182 +264,6 @@ internal fun Choice(
         trailingIcon = if (opensList) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Default.Add,
         modifier = modifier
     )
-}
-
-/** Where each first-list choice sits in the list (headings included). */
-private val MAIN_INDEX = mapOf(
-    "fav" to 1, "recent" to 2, "group" to 3, "mine" to 4,
-    "sports_all" to 6, "sports_one" to 7,
-    "vod_group" to 9, "vod_recent" to 10, "vod_continue" to 11,
-    "downloads" to 13, "recordings" to 14
-) + NuTubeHomeRows.ALL.mapIndexed { i, f -> "nutube_${f.source}" to 16 + i } +
-    MusicHomeFeed.ALL.mapIndexed { i, f -> "music_${f.source}" to 16 + NuTubeHomeRows.ALL.size + i } +
-    ("music_playlist" to 16 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size)
-
-private fun LazyListScope.mainChoices(
-    favorites: Int,
-    requester: (String) -> FocusRequester,
-    onFocused: (Int, Int) -> Unit,
-    onAdd: (HomeLiveRow) -> Unit,
-    onOpen: (PickerOption, String) -> Unit
-) {
-    val count = 12 + NuTubeHomeRows.ALL.size + MusicHomeFeed.ALL.size
-    item(key = "h_live") { Heading(stringResource(R.string.home_rows_section_live)) }
-    item(key = "fav") {
-        Choice(
-            icon = Icons.Default.Star,
-            title = stringResource(R.string.home_rows_pick_favorites),
-            subtitle = stringResource(R.string.home_rows_pick_favorites_hint),
-            value = pluralStringResource(R.plurals.iptv_quick_channels_count, favorites, favorites),
-            modifier = Modifier.focusRequester(requester("fav")),
-            onFocused = { onFocused(1, count) },
-            onClick = { onAdd(HomeLiveRow.channels(ChannelGroup.FAVORITES)) }
-        )
-    }
-    item(key = "recent") {
-        Choice(
-            icon = Icons.Default.History,
-            title = stringResource(R.string.home_rows_pick_recent),
-            subtitle = stringResource(R.string.home_rows_pick_recent_hint),
-            modifier = Modifier.focusRequester(requester("recent")),
-            onFocused = { onFocused(2, count) },
-            onClick = { onAdd(HomeLiveRow.channels(ChannelGroup.RECENT)) }
-        )
-    }
-    item(key = "group") {
-        Choice(
-            icon = Icons.AutoMirrored.Filled.List,
-            title = stringResource(R.string.home_rows_pick_playlist_group),
-            subtitle = stringResource(R.string.home_rows_pick_playlist_group_hint),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("group")),
-            onFocused = { onFocused(3, count) },
-            onClick = { onOpen(PickerOption.PLAYLIST_GROUP, "group") }
-        )
-    }
-    item(key = "mine") {
-        Choice(
-            icon = Icons.Default.Folder,
-            title = stringResource(R.string.home_rows_pick_my_group),
-            subtitle = stringResource(R.string.home_rows_pick_my_group_hint),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("mine")),
-            onFocused = { onFocused(4, count) },
-            onClick = { onOpen(PickerOption.MY_GROUP, "mine") }
-        )
-    }
-    item(key = "h_sports") { Heading(stringResource(R.string.home_rows_section_sports)) }
-    item(key = "sports_all") {
-        Choice(
-            icon = Icons.Default.LiveTv,
-            title = stringResource(R.string.home_rows_pick_sports_all),
-            subtitle = stringResource(R.string.home_rows_pick_sports_all_hint),
-            modifier = Modifier.focusRequester(requester("sports_all")),
-            onFocused = { onFocused(5, count) },
-            onClick = { onAdd(HomeLiveRow.sports()) }
-        )
-    }
-    item(key = "sports_one") {
-        Choice(
-            icon = Icons.Default.EmojiEvents,
-            title = stringResource(R.string.home_rows_pick_sports_one),
-            subtitle = stringResource(R.string.home_rows_pick_sports_one_hint),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("sports_one")),
-            onFocused = { onFocused(6, count) },
-            onClick = { onOpen(PickerOption.SPORTS_ONE, "sports_one") }
-        )
-    }
-    item(key = "h_vod") { Heading(stringResource(R.string.home_rows_section_vod)) }
-    item(key = "vod_group") {
-        Choice(
-            icon = Icons.Default.Movie,
-            title = stringResource(R.string.home_rows_pick_vod_group),
-            subtitle = stringResource(R.string.home_rows_pick_vod_group_hint),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("vod_group")),
-            onFocused = { onFocused(7, count) },
-            onClick = { onOpen(PickerOption.VOD_GROUP, "vod_group") }
-        )
-    }
-    item(key = "vod_recent") {
-        Choice(
-            icon = Icons.Default.NewReleases,
-            title = stringResource(R.string.home_rows_pick_vod_recent),
-            subtitle = stringResource(R.string.home_rows_pick_vod_recent_hint),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("vod_recent")),
-            onFocused = { onFocused(8, count) },
-            onClick = { onOpen(PickerOption.VOD_RECENT, "vod_recent") }
-        )
-    }
-    item(key = "vod_continue") {
-        Choice(
-            icon = Icons.Default.PlayCircleOutline,
-            title = stringResource(R.string.home_rows_vod_continue_title),
-            subtitle = stringResource(R.string.home_rows_pick_vod_continue_hint),
-            modifier = Modifier.focusRequester(requester("vod_continue")),
-            onFocused = { onFocused(9, count) },
-            onClick = { onAdd(HomeLiveRow.vod(HomeLiveRow.VOD_CONTINUE)) }
-        )
-    }
-    item(key = "h_saved") { Heading(stringResource(R.string.home_rows_section_saved)) }
-    item(key = "downloads") {
-        Choice(
-            icon = Icons.Default.Download,
-            title = stringResource(R.string.home_rows_downloads_title),
-            subtitle = stringResource(R.string.home_rows_pick_downloads_hint),
-            modifier = Modifier.focusRequester(requester("downloads")),
-            onFocused = { onFocused(10, count) },
-            onClick = { onAdd(HomeLiveRow.downloads()) }
-        )
-    }
-    item(key = "recordings") {
-        Choice(
-            icon = Icons.Default.RadioButtonChecked,
-            title = stringResource(R.string.home_rows_recordings_title),
-            subtitle = stringResource(R.string.home_rows_pick_recordings_hint),
-            modifier = Modifier.focusRequester(requester("recordings")),
-            onFocused = { onFocused(11, count) },
-            onClick = { onAdd(HomeLiveRow.recordings()) }
-        )
-    }
-    item(key = "h_apps") { Heading(stringResource(R.string.home_rows_section_nutube_music)) }
-    NuTubeHomeRows.ALL.forEachIndexed { i, feed ->
-        item(key = "nutube_${feed.source}") {
-            Choice(
-                icon = feed.icon,
-                title = stringResource(feed.title),
-                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
-                modifier = Modifier.focusRequester(requester("nutube_${feed.source}")),
-                onFocused = { onFocused(12 + i, count) },
-                onClick = { onAdd(HomeLiveRow.nuTube(feed.source)) }
-            )
-        }
-    }
-    MusicHomeFeed.ALL.forEachIndexed { i, feed ->
-        item(key = "music_${feed.source}") {
-            Choice(
-                icon = feed.icon,
-                title = stringResource(feed.title),
-                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
-                modifier = Modifier.focusRequester(requester("music_${feed.source}")),
-                onFocused = { onFocused(12 + NuTubeHomeRows.ALL.size + i, count) },
-                onClick = { onAdd(HomeLiveRow.music(feed.source)) }
-            )
-        }
-    }
-    item(key = "music_playlist") {
-        Choice(
-            icon = Icons.Default.LibraryMusic,
-            title = stringResource(R.string.home_rows_pick_music_playlist),
-            subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.home_rows_pick_music_playlist_hint)),
-            opensList = true,
-            modifier = Modifier.focusRequester(requester("music_playlist")),
-            onFocused = { onFocused(count, count) },
-            onClick = { onOpen(PickerOption.MUSIC_PLAYLIST, "music_playlist") }
-        )
-    }
 }
 
 internal fun LazyListScope.emptyNote(text: @Composable () -> String) {

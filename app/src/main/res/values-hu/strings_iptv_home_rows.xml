@@ -84,7 +84,6 @@
     <string name="home_rows_vod_continue_title">On Demand nézés folytatása</string>
     <string name="home_rows_add_pick_subtitle">Válassz egyet. Saját sora lesz a kezdőlapon.</string>
     <string name="home_rows_add_position">%1$d / %2$d</string>
-    <string name="home_rows_add_keys_main">OK: választás · Vissza: bezárás</string>
     <string name="home_rows_add_keys_pick">OK: hozzáadás · Vissza: vissza</string>
     <string name="home_rows_pick_playlist_group_hint">Csoport bármelyik lejátszási listádból</string>
     <string name="home_rows_pick_my_group_hint">Saját készítésű csoportod</string>

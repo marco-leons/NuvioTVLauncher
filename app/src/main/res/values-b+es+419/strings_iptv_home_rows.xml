@@ -104,7 +104,6 @@
     <string name="home_rows_option_remove">"Quitar esta fila"</string>
     <string name="home_rows_vod_continue_title">"Seguir viendo On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"Elige uno. Se convierte en su propia fila en Inicio."</string>
-    <string name="home_rows_add_keys_main">"OK para elegir · Atrás para cerrar"</string>
     <string name="home_rows_add_keys_pick">"OK para agregar · Atrás para volver"</string>
     <string name="home_rows_pick_playlist_group_hint">"Un grupo de cualquiera de tus playlists"</string>
     <string name="home_rows_pick_my_group_hint">"Un grupo que creaste tú"</string>

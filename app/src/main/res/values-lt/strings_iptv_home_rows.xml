@@ -86,7 +86,6 @@
     <string name="home_rows_vod_continue_title">Tęsti žiūrėjimą (On Demand)</string>
     <string name="home_rows_add_pick_subtitle">Pasirinkite vieną. Ji taps atskira eilute pagrindiniame ekrane.</string>
     <string name="home_rows_add_position">%1$d iš %2$d</string>
-    <string name="home_rows_add_keys_main">OK – pasirinkti · Atgal – uždaryti</string>
     <string name="home_rows_add_keys_pick">OK – pridėti · Atgal – grįžti</string>
     <string name="home_rows_pick_playlist_group_hint">Grupė iš bet kurio jūsų grojaraščio</string>
     <string name="home_rows_pick_my_group_hint">Jūsų pačių sukurta grupė</string>

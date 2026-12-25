@@ -84,7 +84,6 @@
     <string name="home_rows_vod_continue_title">On Demand দেখা চালিয়ে যান</string>
     <string name="home_rows_add_pick_subtitle">একটি বেছে নিন। এটি হোমে এর নিজের রো হয়ে যায়।</string>
     <string name="home_rows_add_position">%2$dটির মধ্যে %1$dটি</string>
-    <string name="home_rows_add_keys_main">বেছে নিতে OK · বন্ধ করতে Back</string>
     <string name="home_rows_add_keys_pick">যোগ করতে OK · ফিরে যেতে Back</string>
     <string name="home_rows_pick_playlist_group_hint">আপনার যেকোনো প্লেলিস্টের একটি গ্রুপ</string>
     <string name="home_rows_pick_my_group_hint">আপনার নিজের তৈরি একটি গ্রুপ</string>

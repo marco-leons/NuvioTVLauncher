@@ -15,9 +15,9 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.nuvio.tv.domain.model.HomeLayout
-import com.nuvio.tv.livetv.home.AddHomeRowDialog
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.livetv.home.HomeRowOptionsDialog
+import com.nuvio.tv.livetv.home.HomeRowPickDialog
 import com.nuvio.tv.livetv.home.HomeRowsSetupViewModel
 import com.nuvio.tv.livetv.home.MusicHomeFeed
 import com.nuvio.tv.livetv.home.MusicRowChoice
@@ -26,6 +26,7 @@ import com.nuvio.tv.livetv.home.MusicRowSection
 import com.nuvio.tv.livetv.home.musicRowChoices
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.screens.addon.ArrangeHomeViewModel
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderUiState
@@ -44,7 +45,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
-/** Reorder Home Catalogs and the pop-ups it opens: every row is in full view when highlighted. */
+/** Arrange Home and the pop-ups it opens: every row is in full view when highlighted. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -92,7 +93,7 @@ class HomeRowDialogsLayoutTest {
 
     @Test fun `the Live TV row`() = check { LiveTvHomeRowDialog(rows) {} }
 
-    @Test fun `adding a row`() = check { AddHomeRowDialog(rows) {} }
+    @Test fun `a row's card shape`() = check { HomeRowPickDialog(null, music, rows) {} }
 
     @Test fun `a music row's options`() = check { HomeRowOptionsDialog(music, rows) {} }
 
@@ -113,13 +114,16 @@ class HomeRowDialogsLayoutTest {
         val order = mockk<CatalogOrderViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(CatalogOrderUiState(isLoading = false, items = (0..5).map {
                 CatalogOrderItem(
-                    key = "$it", disableKey = "$it", catalogName = "A Catalog With Quite A Long Name $it", addonName = "Some Add-on", typeLabel = "Movie",
+                    key = "$it", disableKey = "$it", catalogName = "A Catalog With Quite A Long Name $it", addonName = "Some Add-on", addonId = "addon", typeLabel = "Movie",
                     isDisabled = it == 2, canMoveUp = it > 0, canMoveDown = it < 5, canMove = true, liveRow = music.takeIf { _ -> it == 0 }
                 )
             }))
         }
+        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) {
+            every { pictures } returns MutableStateFlow(mapOf("1" to List(5) { "file:///none$it.jpg" }))
+        }
         val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
-        check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}) } }
+        check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}, arrange = arrange) } }
     }
 }

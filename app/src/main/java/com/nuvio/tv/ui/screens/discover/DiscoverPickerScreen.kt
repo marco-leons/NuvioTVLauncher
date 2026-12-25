@@ -125,8 +125,9 @@ fun DiscoverPickerScreen(
     }
 }
 
+/** One line of a page's list of groups, picked by moving onto it; [across]: as wide as the list. */
 @Composable
-private fun DiscoverGroupItem(label: String, selected: Boolean, onFocused: () -> Unit, modifier: Modifier = Modifier, across: Boolean = true) {
+internal fun DiscoverGroupItem(label: String, selected: Boolean, onFocused: () -> Unit, modifier: Modifier = Modifier, across: Boolean = true) {
     val shape = RoundedCornerShape(NuvioTheme.radii.full)
     val secondary = NuvioTheme.colors.Secondary
     Card(

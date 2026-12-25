@@ -1299,8 +1299,13 @@ private fun PlaybackNavHost(
         settingsComposable(Screen.CatalogOrder.route) {
             CatalogOrderScreen(
                 onBackPress = { navController.popBackStack() },
+                onAddRow = { navController.navigate(Screen.AddRow.route) },
                 onNavigateToCollections = { navController.navigate(Screen.Collections.route) }
             )
+        }
+
+        settingsComposable(Screen.AddRow.route) {
+            com.nuvio.tv.ui.screens.addrow.AddRowScreen(onBack = { navController.popBackStack() })
         }
 
         settingsComposable(Screen.Collections.route) {

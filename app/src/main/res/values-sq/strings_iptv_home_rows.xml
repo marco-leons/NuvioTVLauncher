@@ -84,7 +84,6 @@
     <string name="home_rows_vod_continue_title">Vazhdo shikimin On Demand</string>
     <string name="home_rows_add_pick_subtitle">Zgjidh një. Bëhet rreshti i vet në faqen kryesore.</string>
     <string name="home_rows_add_position">%1$d nga %2$d</string>
-    <string name="home_rows_add_keys_main">OK për të zgjedhur · Kthehu për ta mbyllur</string>
     <string name="home_rows_add_keys_pick">OK për të shtuar · Kthehu për t\'u kthyer</string>
     <string name="home_rows_pick_playlist_group_hint">Një grup nga cilado prej listave të tua të kanaleve</string>
     <string name="home_rows_pick_my_group_hint">Një grup që e ke bërë vetë</string>

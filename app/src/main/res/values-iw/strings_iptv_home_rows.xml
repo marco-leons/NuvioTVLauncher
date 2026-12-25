@@ -62,7 +62,6 @@
     <string name="home_rows_vod_continue_title">"המשך צפייה On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"בחרו אחד. הוא יהפוך לשורה משלו בדף הבית."</string>
     <string name="home_rows_add_position">"%1$d מתוך %2$d"</string>
-    <string name="home_rows_add_keys_main">"OK לבחירה · חזרה לסגירה"</string>
     <string name="home_rows_add_keys_pick">"OK להוספה · חזרה לחזור"</string>
     <string name="home_rows_pick_playlist_group_hint">"קבוצה מכל אחת מרשימות ההשמעה שלך"</string>
     <string name="home_rows_pick_my_group_hint">"קבוצה שיצרת בעצמך"</string>

@@ -84,7 +84,6 @@
     <string name="home_rows_vod_continue_title">Продължи гледането в On Demand</string>
     <string name="home_rows_add_pick_subtitle">Изберете едно. То става отделен ред на началния екран.</string>
     <string name="home_rows_add_position">%1$d от %2$d</string>
-    <string name="home_rows_add_keys_main">OK за избор · Назад за затваряне</string>
     <string name="home_rows_add_keys_pick">OK за добавяне · Назад за връщане</string>
     <string name="home_rows_pick_playlist_group_hint">Група от някой от Вашите плейлисти</string>
     <string name="home_rows_pick_my_group_hint">Група, създадена от Вас</string>

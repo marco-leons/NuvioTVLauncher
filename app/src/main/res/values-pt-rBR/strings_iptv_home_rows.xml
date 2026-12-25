@@ -120,7 +120,6 @@
     <string name="home_rows_option_remove">"Remover esta fileira"</string>
     <string name="home_rows_vod_continue_title">"Continuar assistindo On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"Escolha uma. Ela vira uma fileira própria na Tela inicial."</string>
-    <string name="home_rows_add_keys_main">"OK para escolher · Voltar para fechar"</string>
     <string name="home_rows_add_keys_pick">"OK para adicionar · Voltar para retornar"</string>
     <string name="home_rows_pick_playlist_group_hint">"Um grupo de qualquer uma das suas playlists"</string>
     <string name="home_rows_pick_my_group_hint">"Um grupo que você mesmo criou"</string>
