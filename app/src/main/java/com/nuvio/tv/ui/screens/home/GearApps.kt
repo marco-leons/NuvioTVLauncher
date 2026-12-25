@@ -140,7 +140,8 @@ internal fun RecentAppsLine(
                     onClick = { onOpen(app.packageName) },
                     onLongClick = { onLongClick(app.packageName) },
                     modifier = Modifier.weight(1f).height(48.dp).then(if (index == 0) firstModifier else Modifier),
-                    shape = RoundedCornerShape(NuvioTheme.radii.md)
+                    shape = RoundedCornerShape(NuvioTheme.radii.md),
+                    outlined = true
                 ) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { MenuAppIcon(app, 32.dp) }
                 }
@@ -150,12 +151,18 @@ internal fun RecentAppsLine(
     }
 }
 
-/** The frame of a carried tile or pin: the same accent as an app being moved. */
+/** The frame of a carried tile or pin (the same accent as an app being moved), or of a highlighted [outlined] one. */
 @Composable
-private fun gearTileBorder(moving: Boolean, shape: Shape): Border =
-    if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = shape) else Border.None
+private fun gearTileBorder(moving: Boolean, outlined: Boolean, shape: Shape): Border = when {
+    moving -> Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = shape)
+    outlined -> Border(BorderStroke(3.dp, NuvioButtonColors.focusedContainer), shape = shape)
+    else -> Border.None
+}
 
-/** What the gear panel is built of: Nuvio's button colours, white with dark text when highlighted. [moving]: it is being carried. */
+/**
+ * What the gear panel is built of: Nuvio's button colours, white with dark text when highlighted. [moving]: it is being
+ * carried. [outlined]: the highlight is only a border, so an app's logo keeps the background it was drawn for.
+ */
 @Composable
 internal fun GearTile(
     onClick: () -> Unit,
@@ -164,6 +171,7 @@ internal fun GearTile(
     onLongClick: (() -> Unit)? = null,
     rest: Color = NuvioButtonColors.container,
     moving: Boolean = false,
+    outlined: Boolean = false,
     lift: Float = 1f,
     content: @Composable ColumnScope.() -> Unit
 ) = Card(
@@ -174,10 +182,10 @@ internal fun GearTile(
     colors = CardDefaults.colors(
         containerColor = rest,
         contentColor = NuvioButtonColors.content,
-        focusedContainerColor = NuvioButtonColors.focusedContainer,
-        focusedContentColor = NuvioButtonColors.focusedContent
+        focusedContainerColor = if (outlined) rest else NuvioButtonColors.focusedContainer,
+        focusedContentColor = if (outlined) NuvioButtonColors.content else NuvioButtonColors.focusedContent
     ),
-    border = CardDefaults.border(focusedBorder = gearTileBorder(moving, shape)),
+    border = CardDefaults.border(focusedBorder = gearTileBorder(moving, outlined, shape)),
     scale = CardDefaults.scale(focusedScale = lift),
     content = content
 )
@@ -202,7 +210,8 @@ internal fun GearPinsRow(pins: List<MenuApp>, carrying: String?, onOpen: (MenuAp
                     modifier = Modifier.weight(1f).height(48.dp),
                     shape = RoundedCornerShape(NuvioTheme.radii.md),
                     rest = NuvioButtonColors.content.copy(alpha = 0.12f),
-                    moving = carrying == app.packageName
+                    moving = carrying == app.packageName,
+                    outlined = true
                 ) {
                     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { MenuAppIcon(app, 32.dp) }
                 }
