@@ -19,7 +19,8 @@ import com.nuvio.tv.youtube.NuTubeLinks
 /** Opens the links to Music, Live TV, nuTube and search ([AreaLink]). */
 internal object AreaLinks {
     private val players = setOf(
-        Screen.Player.route, Screen.LiveTvPlayer.route, Screen.LiveTvMultiview.route, Screen.SportsMultiview.route
+        Screen.Player.route, Screen.LiveTvPlayer.route, Screen.LiveTvMultiview.route, Screen.SportsMultiview.route,
+        Screen.TwitchPlayer.route
     )
 
     suspend fun open(context: Context, nav: NavHostController, link: AreaLink) {
@@ -34,6 +35,7 @@ internal object AreaLinks {
             is AreaLink.NuTubeVideo -> nuTube(nav, NuTubeLinks.Link.Video(link.id))
             is AreaLink.NuTubePlaylist -> nuTube(nav, NuTubeLinks.Link.Playlist(link.id, play = true))
             is AreaLink.NuTubeChannel -> nuTube(nav, NuTubeLinks.Link.Channel(link.id))
+            is AreaLink.Twitch -> nuTube(nav, NuTubeLinks.Link.Twitch(link.login))
             is AreaLink.MusicPlaylist, is AreaLink.MusicSong, is AreaLink.MusicPlay -> music(context, nav, link)
             is AreaLink.LiveTv -> Unit
         }

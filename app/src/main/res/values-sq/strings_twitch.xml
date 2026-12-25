@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Llogaria Twitch</string>
+    <string name="nutube_twitch_followed">Kanalet që ndiqni drejtpërdrejt</string>
+    <string name="nutube_twitch_popular">Më të shikuarat tani</string>
+    <string name="nutube_twitch_categories">Kategoritë</string>
+    <string name="nutube_twitch_viewers">%1$s shikues</string>
+    <string name="nutube_twitch_link">Lidhni llogarinë tuaj Twitch</string>
+    <string name="nutube_twitch_sign_in">Hyni në Twitch për të parë transmetime të drejtpërdrejta</string>
+    <string name="nutube_twitch_open_app">Hap në aplikacionin Twitch</string>
+    <string name="nutube_twitch_no_app">Aplikacioni Twitch nuk është i instaluar në këtë pajisje.</string>
+    <string name="nutube_twitch_failed">%1$s nuk u luajt dot</string>
+    <string name="nutube_twitch_failed_detail">Kontrolloni lidhjen dhe që Android System WebView të jetë i përditësuar.</string>
+    <string name="nutube_twitch_unmute">Aktivizo zërin</string>
+    <string name="nutube_twitch_show_chat">Shfaq bisedën</string>
+    <string name="nutube_twitch_hide_chat">Fshih bisedën</string>
+    <string name="nutube_twitch_pointer">Shfaq një tregues</string>
+    <string name="nutube_twitch_pointer_detail">Për butonat e vetë Twitch, si një paralajmërim për përmbajtjen.</string>
+</resources>

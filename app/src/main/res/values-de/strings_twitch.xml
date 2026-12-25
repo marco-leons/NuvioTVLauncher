@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch-Konto</string>
+    <string name="nutube_twitch_followed">Live-Kanäle, denen du folgst</string>
+    <string name="nutube_twitch_popular">Gerade am meisten gesehen</string>
+    <string name="nutube_twitch_categories">Kategorien</string>
+    <string name="nutube_twitch_viewers">%1$s Zuschauer</string>
+    <string name="nutube_twitch_link">Verknüpfe dein Twitch-Konto</string>
+    <string name="nutube_twitch_sign_in">Melde dich bei Twitch an, um Livestreams zu sehen</string>
+    <string name="nutube_twitch_open_app">In der Twitch-App öffnen</string>
+    <string name="nutube_twitch_no_app">Die Twitch-App ist auf diesem Gerät nicht installiert.</string>
+    <string name="nutube_twitch_failed">%1$s konnte nicht abgespielt werden</string>
+    <string name="nutube_twitch_failed_detail">Prüfe deine Verbindung und ob Android System WebView aktuell ist.</string>
+    <string name="nutube_twitch_unmute">Ton einschalten</string>
+    <string name="nutube_twitch_show_chat">Chat anzeigen</string>
+    <string name="nutube_twitch_hide_chat">Chat ausblenden</string>
+    <string name="nutube_twitch_pointer">Zeiger anzeigen</string>
+    <string name="nutube_twitch_pointer_detail">Für Twitchs eigene Tasten, etwa bei einer Inhaltswarnung.</string>
+</resources>

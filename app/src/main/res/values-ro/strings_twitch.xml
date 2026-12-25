@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Cont Twitch</string>
+    <string name="nutube_twitch_followed">Canale urmărite, în direct</string>
+    <string name="nutube_twitch_popular">Cele mai vizionate acum</string>
+    <string name="nutube_twitch_categories">Categorii</string>
+    <string name="nutube_twitch_viewers">%1$s spectatori</string>
+    <string name="nutube_twitch_link">Conectează-ți contul Twitch</string>
+    <string name="nutube_twitch_sign_in">Conectează-te la Twitch ca să vezi transmisiuni în direct</string>
+    <string name="nutube_twitch_open_app">Deschide în aplicația Twitch</string>
+    <string name="nutube_twitch_no_app">Aplicația Twitch nu este instalată pe acest dispozitiv.</string>
+    <string name="nutube_twitch_failed">%1$s nu a putut fi redat</string>
+    <string name="nutube_twitch_failed_detail">Verifică conexiunea și dacă Android System WebView este actualizat.</string>
+    <string name="nutube_twitch_unmute">Activează sunetul</string>
+    <string name="nutube_twitch_show_chat">Afișează chatul</string>
+    <string name="nutube_twitch_hide_chat">Ascunde chatul</string>
+    <string name="nutube_twitch_pointer">Afișează un indicator</string>
+    <string name="nutube_twitch_pointer_detail">Pentru butoanele Twitch, cum ar fi un avertisment de conținut.</string>
+</resources>

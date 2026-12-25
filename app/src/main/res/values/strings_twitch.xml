@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nuTube's Twitch tab and player (youtube/twitch) -->
+<resources>
+    <string name="nutube_tab_twitch" translatable="false">Twitch</string>
+    <string name="nutube_twitch_account">Twitch Account</string>
+    <string name="nutube_twitch_followed">Live Channels You Follow</string>
+    <string name="nutube_twitch_popular">Most Watched Now</string>
+    <string name="nutube_twitch_categories">Categories</string>
+    <string name="nutube_twitch_viewers">%1$s viewers</string>
+    <string name="nutube_twitch_link">Link Your Twitch Account</string>
+    <string name="nutube_twitch_sign_in">Sign in to Twitch to watch live streams</string>
+    <string name="nutube_twitch_open_app">Open in Twitch App</string>
+    <string name="nutube_twitch_no_app">The Twitch app isn\'t installed on this device.</string>
+    <string name="nutube_twitch_failed">Couldn\'t play %1$s</string>
+    <string name="nutube_twitch_failed_detail">Check your connection, and that Android System WebView is up to date.</string>
+    <string name="nutube_twitch_unmute">Unmute</string>
+    <string name="nutube_twitch_show_chat">Show Chat</string>
+    <string name="nutube_twitch_hide_chat">Hide Chat</string>
+    <string name="nutube_twitch_pointer">Show a Pointer</string>
+    <string name="nutube_twitch_pointer_detail">For Twitch\'s own buttons, like a content warning.</string>
+</resources>

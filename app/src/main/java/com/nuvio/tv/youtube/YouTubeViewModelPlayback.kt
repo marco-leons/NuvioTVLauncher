@@ -13,6 +13,7 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.BROKEN_CLIENTS
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.MAX_HISTORY
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.PREFETCH_DELAY_MS
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
+import com.nuvio.tv.youtube.twitch.openTwitch
 
 suspend fun YouTubeViewModel.previewVideo(item: YtItem): YtPlayable? = lookup(item).await().getOrNull()
 /**
@@ -286,6 +287,7 @@ private fun YouTubeViewModel.asOpened(item: YtItem, found: YtPlayable): YtPlayab
 }
 /** OK on a card: a Short plays in the Shorts player, any other video in Nuvio's ([onOpen]); the rest open as pages. */
 fun YouTubeViewModel.openCard(item: YtItem, from: List<YtItem>, onOpen: (YtItem) -> Unit) {
+    if (item.twitchId != null) return openTwitch(item, onOpen)
     if (item.kind == YtKind.VIDEO && item.isShorts && !item.isLive) openShort(item, from) else start(item, from, onOpen)
 }
 /** Opens [item] in the Shorts player; [from] is the list Up and Down go through. */

@@ -16,6 +16,7 @@ as `%20`. A link opened while the profile picker is showing waits until a profil
 | `nuvio://nutube/video/<id>` | Plays a video |
 | `nuvio://nutube/playlist/<id>` | Plays a playlist from the start, in order |
 | `nuvio://nutube/channel/<id>` | Opens a channel's page (the id starting with `UC`) |
+| `nuvio://nutube/twitch/<name>` | Plays a Twitch channel's live stream (the name in its twitch.tv address) |
 | `nuvio://nutube/search?q=<text>` | nuTube's search |
 
 Two standard Android requests work too: `android.intent.action.SEARCH` (the main search) and

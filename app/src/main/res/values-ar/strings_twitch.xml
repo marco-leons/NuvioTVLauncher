@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">حساب Twitch</string>
+    <string name="nutube_twitch_followed">قنوات تتابعها تبث الآن</string>
+    <string name="nutube_twitch_popular">الأكثر مشاهدة الآن</string>
+    <string name="nutube_twitch_categories">الفئات</string>
+    <string name="nutube_twitch_viewers">%1$s مشاهد</string>
+    <string name="nutube_twitch_link">ربط حسابك على Twitch</string>
+    <string name="nutube_twitch_sign_in">سجّل الدخول إلى Twitch لمشاهدة البث المباشر</string>
+    <string name="nutube_twitch_open_app">فتح في تطبيق Twitch</string>
+    <string name="nutube_twitch_no_app">تطبيق Twitch غير مثبّت على هذا الجهاز.</string>
+    <string name="nutube_twitch_failed">تعذّر تشغيل %1$s</string>
+    <string name="nutube_twitch_failed_detail">تحقّق من اتصالك ومن أن Android System WebView محدّث.</string>
+    <string name="nutube_twitch_unmute">إلغاء كتم الصوت</string>
+    <string name="nutube_twitch_show_chat">إظهار الدردشة</string>
+    <string name="nutube_twitch_hide_chat">إخفاء الدردشة</string>
+    <string name="nutube_twitch_pointer">إظهار مؤشر</string>
+    <string name="nutube_twitch_pointer_detail">لأزرار Twitch نفسها، مثل تحذير المحتوى.</string>
+</resources>

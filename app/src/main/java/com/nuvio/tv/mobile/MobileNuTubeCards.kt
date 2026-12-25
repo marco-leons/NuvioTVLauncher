@@ -60,6 +60,7 @@ import com.nuvio.tv.youtube.YtItem
 import com.nuvio.tv.youtube.YtKind
 import com.nuvio.tv.youtube.cardInfoLines
 import com.nuvio.tv.youtube.openChannel
+import com.nuvio.tv.youtube.pictureFits
 import com.nuvio.tv.youtube.toggleChannelPin
 import com.nuvio.tv.youtube.toggleChannelSubscribe
 
@@ -223,7 +224,7 @@ private fun VideoPicture(item: YtItem, modifier: Modifier, shape: Shape?, large:
         val sharper = item.videoId?.takeIf { large && !missing && !item.isLive && usual != null && "/vi/$it/" in usual }?.let { "https://i.ytimg.com/vi/$it/hq720.jpg" }
         AsyncImage(
             sharper ?: usual, contentDescription = null,
-            contentScale = if (item.isShorts) ContentScale.Fit else ContentScale.Crop,
+            contentScale = if (item.pictureFits) ContentScale.Fit else ContentScale.Crop,
             onError = { if (sharper != null) missing = true },
             modifier = Modifier.fillMaxSize()
         )

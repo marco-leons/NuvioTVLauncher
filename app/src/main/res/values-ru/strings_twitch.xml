@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Аккаунт Twitch</string>
+    <string name="nutube_twitch_followed">Отслеживаемые каналы в эфире</string>
+    <string name="nutube_twitch_popular">Самые популярные сейчас</string>
+    <string name="nutube_twitch_categories">Категории</string>
+    <string name="nutube_twitch_viewers">Зрители: %1$s</string>
+    <string name="nutube_twitch_link">Привяжите аккаунт Twitch</string>
+    <string name="nutube_twitch_sign_in">Войдите в Twitch, чтобы смотреть прямые трансляции</string>
+    <string name="nutube_twitch_open_app">Открыть в приложении Twitch</string>
+    <string name="nutube_twitch_no_app">Приложение Twitch не установлено на этом устройстве.</string>
+    <string name="nutube_twitch_failed">Не удалось воспроизвести %1$s</string>
+    <string name="nutube_twitch_failed_detail">Проверьте подключение и обновлён ли Android System WebView.</string>
+    <string name="nutube_twitch_unmute">Включить звук</string>
+    <string name="nutube_twitch_show_chat">Показать чат</string>
+    <string name="nutube_twitch_hide_chat">Скрыть чат</string>
+    <string name="nutube_twitch_pointer">Показать указатель</string>
+    <string name="nutube_twitch_pointer_detail">Для кнопок самого Twitch, например предупреждения о содержимом.</string>
+</resources>

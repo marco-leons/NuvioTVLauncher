@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch アカウント</string>
+    <string name="nutube_twitch_followed">フォロー中のライブチャンネル</string>
+    <string name="nutube_twitch_popular">今いちばん見られている配信</string>
+    <string name="nutube_twitch_categories">カテゴリー</string>
+    <string name="nutube_twitch_viewers">視聴者 %1$s 人</string>
+    <string name="nutube_twitch_link">Twitch アカウントを連携</string>
+    <string name="nutube_twitch_sign_in">ライブ配信を見るには Twitch にログインしてください</string>
+    <string name="nutube_twitch_open_app">Twitch アプリで開く</string>
+    <string name="nutube_twitch_no_app">このデバイスには Twitch アプリがインストールされていません。</string>
+    <string name="nutube_twitch_failed">%1$s を再生できませんでした</string>
+    <string name="nutube_twitch_failed_detail">接続と、Android System WebView が最新かどうかを確認してください。</string>
+    <string name="nutube_twitch_unmute">ミュート解除</string>
+    <string name="nutube_twitch_show_chat">チャットを表示</string>
+    <string name="nutube_twitch_hide_chat">チャットを非表示</string>
+    <string name="nutube_twitch_pointer">ポインターを表示</string>
+    <string name="nutube_twitch_pointer_detail">コンテンツの警告など、Twitch 側のボタンを押すときに使います。</string>
+</resources>

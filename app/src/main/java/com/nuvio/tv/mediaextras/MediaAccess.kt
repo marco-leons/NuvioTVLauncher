@@ -42,7 +42,7 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
     // A nuTube video carried on has its own rules (NuTubeBackground), but Live TV stops that too.
     LaunchedEffect(route, music) {
         val live = route == Screen.LiveTvPlayer.route || route == Screen.LiveTvMultiview.route ||
-            route == Screen.SportsMultiview.route
+            route == Screen.SportsMultiview.route || route == Screen.TwitchPlayer.route
         if (live) NuTubeBackground.stop()
         if (route != Screen.Music.route && !NuTubeBackground.isCarrying &&
             (route == Screen.Player.route || live)) music.pause()

@@ -6,6 +6,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.youtube.twitch.twitchCard
 
 /** Something to open on the nuTube page from outside it: a link, a search result, a downloaded video's channel. */
 object NuTubeLinks {
@@ -15,6 +16,8 @@ object NuTubeLinks {
         data class Playlist(val id: String, val title: String = "", val play: Boolean = false) : Link
         data class Channel(val id: String, val name: String = "") : Link
         data class Search(val query: String) : Link
+        /** Plays a Twitch channel's live stream. */
+        data class Twitch(val login: String) : Link
     }
 
     /** What the nuTube page opens next; it takes this back to null. Set it, then open the page. */
@@ -25,6 +28,8 @@ object NuTubeLinks {
         YtKind.CHANNEL -> item.channelId?.let { Link.Channel(it, item.title) }
         YtKind.PLAYLIST -> item.source.playlistId?.let { Link.Playlist(it, item.title) }
         YtKind.VIDEO -> item.videoId?.let { Link.Video(it) }
+        YtKind.TWITCH_LIVE -> item.twitchId?.let { Link.Twitch(it) }
+        YtKind.TWITCH_CATEGORY -> null
     }
 }
 
@@ -40,6 +45,11 @@ internal fun YouTubeViewModel.openLink(
     when (link) {
         is NuTubeLinks.Link.Search -> search(link.query)
         is NuTubeLinks.Link.Channel -> openLinkedChannel(link)
+        is NuTubeLinks.Link.Twitch -> {
+            // Under the player, for Back: the page's usual feed, unless a page is already there.
+            if (_state.value.isEmpty && _state.value.subTitle == null) selectTab(_state.value.tab)
+            onPlay(twitchCard(link.login))
+        }
         is NuTubeLinks.Link.Playlist -> {
             openPlaylistById(link.id, link.title)
             val opening = loadJob

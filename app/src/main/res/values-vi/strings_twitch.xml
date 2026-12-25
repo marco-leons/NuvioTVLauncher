@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Tài khoản Twitch</string>
+    <string name="nutube_twitch_followed">Kênh bạn theo dõi đang phát trực tiếp</string>
+    <string name="nutube_twitch_popular">Đang được xem nhiều nhất</string>
+    <string name="nutube_twitch_categories">Danh mục</string>
+    <string name="nutube_twitch_viewers">%1$s người xem</string>
+    <string name="nutube_twitch_link">Liên kết tài khoản Twitch</string>
+    <string name="nutube_twitch_sign_in">Đăng nhập Twitch để xem phát trực tiếp</string>
+    <string name="nutube_twitch_open_app">Mở trong ứng dụng Twitch</string>
+    <string name="nutube_twitch_no_app">Ứng dụng Twitch chưa được cài trên thiết bị này.</string>
+    <string name="nutube_twitch_failed">Không phát được %1$s</string>
+    <string name="nutube_twitch_failed_detail">Hãy kiểm tra kết nối và xem Android System WebView đã được cập nhật chưa.</string>
+    <string name="nutube_twitch_unmute">Bật tiếng</string>
+    <string name="nutube_twitch_show_chat">Hiện trò chuyện</string>
+    <string name="nutube_twitch_hide_chat">Ẩn trò chuyện</string>
+    <string name="nutube_twitch_pointer">Hiện con trỏ</string>
+    <string name="nutube_twitch_pointer_detail">Dành cho các nút của chính Twitch, như cảnh báo nội dung.</string>
+</resources>

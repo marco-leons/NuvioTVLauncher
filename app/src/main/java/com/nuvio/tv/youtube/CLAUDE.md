@@ -16,5 +16,7 @@ before touching it.
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page
   (`NuTubeSubscriptions`), pictures while seeking (`NuTubeSeekPictures`) and downloads (shown on the shared Downloads page).
+- Twitch (`twitch/`): the Twitch tab's rows and pages use the feed's own cards (`TwitchTab`, kinds `TWITCH_LIVE` and `TWITCH_CATEGORY`, `videoId` null); sign-in `TwitchAuth` (the only place that may refresh the token), lists `TwitchRepository`.
+  Streams play only in Twitch's embedded web player (`TwitchPlayer`, `TwitchPlayerScreen`). Its rules: at least 400 x 300, nothing drawn over it, no changes to its ads or buttons; so options, chat and phone buttons stand beside it.
 - Captions: `YouTubeCaption*`, `YouTubeAutoCaptions`; live chat `YouTubeChatOverlay`; SponsorBlock, Up Next, thumbnails.
 - Colours: `NuTubeColors`. Settings: `YouTubeSettings`. Strings: `res/values/strings_youtube.xml`.

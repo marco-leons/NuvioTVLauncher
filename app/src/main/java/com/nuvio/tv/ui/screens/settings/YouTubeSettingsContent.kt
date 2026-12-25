@@ -174,6 +174,7 @@ internal fun YouTubeSettingsContent(
                     )
                 }
             }
+            com.nuvio.tv.youtube.twitch.TwitchSettingsRow()
         }
 
         if (tabs.shows("playback")) SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
