@@ -28,5 +28,4 @@
     <string name="iptv_player_notice_thumbs_paused">"Seek thumbnails paused to keep playback smooth (low memory)"</string>
     <string name="iptv_player_a11y_sources">"Sources"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
-    <string name="iptv_player_a11y_back">"Back"</string>
 </resources>

@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s இப்போது சரியாக வேலை செய்யவில்லை. அதே விளையாட்டைக் காட்டும் %2$s-க்கு மாற்றப்பட்டது.</string>
     <string name="iptv_player_notice_thumbs_paused">இயக்கம் சீராக இருக்க தேடல் சிறுபடங்கள் இடைநிறுத்தப்பட்டன (குறைந்த நினைவகம்)</string>
     <string name="iptv_player_a11y_sources">மூலங்கள்</string>
-    <string name="iptv_player_a11y_back">பின்</string>
     <string name="iptv_player_notice_torrent_only">"இது பியர்-டு-பியர் டோரண்ட்டாக மட்டுமே கிடைக்கும், பட்டியல் சேனல்களால் அதை இன்னும் இயக்க முடியாது"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

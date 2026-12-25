@@ -27,6 +27,5 @@
     <string name="iptv_player_notice_thumbs_paused">為保持播放流暢已暫停進度縮圖（記憶體不足）</string>
     <string name="iptv_player_a11y_sources">來源</string>
     <string name="iptv_player_a11y_now">%1$s，%2$s</string>
-    <string name="iptv_player_a11y_back">"返回"</string>
     <string name="iptv_player_notice_torrent_only">"此影片僅有點對點種子，清單頻道目前無法播放"</string>
 </resources>

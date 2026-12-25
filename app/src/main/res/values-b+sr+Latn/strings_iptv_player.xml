@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s trenutno ne radi. Prebačeno na %2$s, prikazuje istu utakmicu.</string>
     <string name="iptv_player_notice_thumbs_paused">Sličice za premotavanje pauzirane da bi reprodukcija bila glatka (malo memorije)</string>
     <string name="iptv_player_a11y_sources">Izvori</string>
-    <string name="iptv_player_a11y_back">Nazad</string>
     <string name="iptv_player_notice_torrent_only">"Ovaj naslov je dostupan samo kao peer-to-peer torent, koji kanali sa lista još ne mogu da puštaju"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

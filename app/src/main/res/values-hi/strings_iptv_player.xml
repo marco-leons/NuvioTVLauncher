@@ -25,7 +25,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s अभी ठीक से काम नहीं कर रहा। %2$s पर बदल दिया गया, वही गेम दिखा रहा है।</string>
     <string name="iptv_player_notice_thumbs_paused">प्लेबैक सुचारू रखने के लिए खोज थंबनेल रुके हुए हैं (कम मेमोरी)</string>
     <string name="iptv_player_a11y_sources">सोर्स</string>
-    <string name="iptv_player_a11y_back">वापस</string>
     <string name="iptv_player_notice_torrent_only">"यह टाइटल सिर्फ़ पीयर-टू-पीयर टोरेंट के रूप में उपलब्ध है, जिसे लिस्ट चैनल अभी नहीं चला सकते"</string>
     <string name="iptv_player_live">"लाइव"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>

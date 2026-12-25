@@ -200,6 +200,9 @@ class PlayerViewModel @Inject constructor(
 
     fun currentPartyStream() = controller.currentPartyStream()
 
+    /** What plays now, to cast it from a phone. */
+    internal fun castRequest() = controller.castRequest()
+
     private val postPlayRecommendationController = PostPlayRecommendationController(
         playbackController = controller,
         playerSettingsDataStore = playerSettingsDataStore,

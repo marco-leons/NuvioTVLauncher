@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s não está funcionando agora. Trocado para %2$s, mostrando o mesmo jogo.</string>
     <string name="iptv_player_notice_thumbs_paused">Miniaturas de busca pausadas para manter a reprodução suave (memória baixa)</string>
     <string name="iptv_player_a11y_sources">Fontes</string>
-    <string name="iptv_player_a11y_back">"Voltar"</string>
     <string name="iptv_player_notice_torrent_only">"Este título só existe como torrent peer-to-peer, que os canais de listas ainda não reproduzem"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

@@ -1409,7 +1409,7 @@ fun PlayerScreen(
         if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
             onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) exitPlayer() },
             upright = uprightNow,
-            onFullScreen = if (!uprightSetting || playerPanelOpen) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) })
+            onFullScreen = if (!uprightSetting || playerPanelOpen) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) }), cast = viewModel.castPick(exitPlayer)
         )
 
         if (uiState.playerStatsHudEnabled && uiState.playerStatsHudButtonAvailable && uiState.error == null) {

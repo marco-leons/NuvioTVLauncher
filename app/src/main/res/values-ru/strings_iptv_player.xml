@@ -25,7 +25,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s сейчас не работает. Переключено на %2$s — та же игра.</string>
     <string name="iptv_player_notice_thumbs_paused">Миниатюры перемотки приостановлены для плавного воспроизведения (мало памяти)</string>
     <string name="iptv_player_a11y_sources">Источники</string>
-    <string name="iptv_player_a11y_back">"Назад"</string>
     <string name="iptv_player_notice_torrent_only">"Это есть только в виде P2P-торрента, а каналы из списков пока не умеют их воспроизводить"</string>
     <string name="iptv_player_rec">"● REC"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>

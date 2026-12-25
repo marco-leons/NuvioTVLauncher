@@ -24,7 +24,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s nuk po funksionon tani. U kalua te %2$s, që tregon të njëjtën ndeshje.</string>
     <string name="iptv_player_notice_thumbs_paused">Miniaturat e kërkimit u ndalën për ta mbajtur luajtjen të qetë (memorie e ulët)</string>
     <string name="iptv_player_a11y_sources">Burimet</string>
-    <string name="iptv_player_a11y_back">Kthehu</string>
     <string name="iptv_player_notice_torrent_only">"Ky titull ofrohet vetëm si torrent peer-to-peer, të cilin kanalet nga listat ende nuk e luajnë dot"</string>
     <string name="iptv_player_audio">"Audio"</string>
     <string name="iptv_player_live">"DIREKT"</string>

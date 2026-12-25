@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Casting from the phone and tablet app (core/cast, mobile/MobileCast*.kt). -->
+<resources>
+    <string name="cast_button">Cast</string>
+    <string name="cast_to">Cast To</string>
+    <string name="cast_searching">Looking for screens on your Wi-Fi…</string>
+    <string name="cast_none_found">No screens found yet. Check that this phone and the screen are on the same Wi-Fi.</string>
+    <string name="cast_connecting">Connecting to %1$s…</string>
+    <string name="cast_playing_on">Playing on %1$s</string>
+    <string name="cast_watch_here">Watch Here</string>
+    <string name="cast_listen_here">Listen Here</string>
+    <string name="cast_stop">Stop Casting</string>
+    <string name="cast_play">Play</string>
+    <string name="cast_pause">Pause</string>
+    <string name="cast_back_10">Back 10 Seconds</string>
+    <string name="cast_forward_30">Forward 30 Seconds</string>
+    <string name="cast_position">Playback position</string>
+    <string name="cast_volume">Volume</string>
+    <string name="cast_open_controls">Open the cast controls</string>
+    <string name="cast_live">Live</string>
+    <string name="cast_error_stream">This screen can’t play this stream. Try another source.</string>
+    <string name="cast_error_format">Cast devices can’t play this kind of file. Try another source.</string>
+    <string name="cast_error_connection">Couldn’t connect to the screen.</string>
+    <string name="cast_error_network">Connect this phone to the same Wi-Fi as the screen.</string>
+    <string name="cast_error_phone_only">This source only plays on this phone. Pick another source to cast it.</string>
+    <string name="cast_error_protected">Protected channels can’t be cast.</string>
+</resources>

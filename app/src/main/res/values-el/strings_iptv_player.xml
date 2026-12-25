@@ -25,7 +25,6 @@
     <string name="iptv_player_notice_switched_same_game">Το %1$s δεν δουλεύει σωστά αυτή τη στιγμή. Αλλάξαμε στο %2$s, που δείχνει τον ίδιο αγώνα.</string>
     <string name="iptv_player_notice_thumbs_paused">Οι μικρογραφίες αναζήτησης τέθηκαν σε παύση για ομαλή αναπαραγωγή (χαμηλή μνήμη)</string>
     <string name="iptv_player_a11y_sources">Πηγές</string>
-    <string name="iptv_player_a11y_back">Πίσω</string>
     <string name="iptv_player_notice_torrent_only">"Αυτός ο τίτλος υπάρχει μόνο ως torrent peer-to-peer, που τα κανάλια λίστας δεν παίζουν ακόμα"</string>
     <string name="iptv_player_rec">"● REC"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>

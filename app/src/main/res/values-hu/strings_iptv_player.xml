@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s most nem működik. Átváltva a(z) %2$s csatornára, ugyanazt a meccset mutatja.</string>
     <string name="iptv_player_notice_thumbs_paused">A keresési miniatűrök szüneteltetve a gördülékeny lejátszás érdekében (kevés memória)</string>
     <string name="iptv_player_a11y_sources">Források</string>
-    <string name="iptv_player_a11y_back">Vissza</string>
     <string name="iptv_player_notice_torrent_only">"Ez a cím csak peer-to-peer torrentként érhető el, amit a listacsatornák még nem tudnak lejátszani"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>
