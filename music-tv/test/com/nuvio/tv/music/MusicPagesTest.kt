@@ -191,7 +191,7 @@ class MusicPagesTest {
                 MusicLibraryScreen(
                     liked = songs, recents = songs, playlists = (1..6).map { StoredPlaylist("p$it", "Playlist $it", songs.map { song -> song.toStored() }) }, accountName = null, accountLiked = emptyList(),
                     accountPlaylists = emptyList(), spotifyPlaylists = emptyList(), onOpenSpotifyPlaylist = {}, accountLoading = false, onRefreshAccount = {},
-                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> },
+                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> }, onStationPlayed = {},
                 )
             } } } }
         }
@@ -215,7 +215,7 @@ class MusicPagesTest {
     }
 
     @Test fun `the library with Spotify's playlists`() = check {
-        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> })
+        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> }, {})
     }
 
     private fun spotifySession(cookie: String?) {
