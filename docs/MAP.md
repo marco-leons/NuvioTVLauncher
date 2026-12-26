@@ -122,6 +122,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverLeaveOut.kt`: DiscoverLeaveOut
 - `DiscoverLeaveOutLanguages.kt`: DiscoverLanguageChoice, DISCOVER_LANGUAGE_INDIAN, DISCOVER_LEAVE_OUT_LANGUAGES, discoverLeaveOutLanguageCodes()
 - `DiscoverLimitFit.kt`: DiscoverLimit, discoverLimit(), discoverFamilyLimit(), discoverRowLimit(), discoverKeepFitting(), fittingLimit()
+- `DiscoverListPicks.kt`: DiscoverSpareTime, DiscoverMoodFit, discoverFitsTime(), discoverMoodFit(), DiscoverListPick, DiscoverListLook, DiscoverListSearch, discoverListCandidates(), DiscoverListPicker
 - `DiscoverLocalAwards.kt`: DiscoverLocalAward, DISCOVER_LOCAL_AWARDS, discoverRelevantAwards(), discoverAwardKeys(), discoverAwardWinners(), discoverAcclaimOrder(), DiscoverAwardFile
 - `DiscoverMixCatalogProvider.kt`: DiscoverMixCatalogProvider, DiscoverMixHomeWords, discoverMoreMixesShows(), discoverMixCollection(), DiscoverMixCatalogModule
 - `DiscoverMixLibrary.kt`: DiscoverMixLibrary
@@ -741,6 +742,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixViewModel.kt`: comingWithout(), mixQueueTiles(), DiscoverMixUiState, DiscoverMixViewModel
 - `DiscoverNavViewModel.kt`: DiscoverNavViewModel
 - `DiscoverPageParts.kt`: DISCOVER_BACKDROP_WIDTH, DISCOVER_TILE_IMAGE_WIDTH, DiscoverBackdrop(), DiscoverWord(), discoverCentredStyle(), discoverCardColors(), discoverCardBorder(), DiscoverCircle(), CIRCLE, DiscoverTabItem, +6
+- `DiscoverPickForMe.kt`: discoverPickEntryKey(), DiscoverPickForMe()
+- `DiscoverPickForMeViewModel.kt`: DiscoverPickStep, DiscoverPickProblem, DiscoverPickForMeState, DiscoverPickForMeViewModel
 - `DiscoverPickerScreen.kt`: DiscoverPickerScreen()
 - `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
 - `DiscoverPicksScreens.kt`: DISCOVER_QUICK_START_COUNT, DiscoverQuickState, DiscoverQuickStartViewModel, DiscoverQuickStartGate(), DiscoverQuickStartScreen(), DiscoverWordsState, DiscoverWordsViewModel, DiscoverWordsScreen()
@@ -1182,6 +1185,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverLeaveOutLanguagesTest.kt`: DiscoverLeaveOutLanguagesTest
 - `DiscoverLeaveOutTest.kt`: DiscoverLeaveOutTest
 - `DiscoverLimitFitTest.kt`: DiscoverLimitFitTest
+- `DiscoverListPicksTest.kt`: DiscoverListPicksTest
 - `DiscoverLocalAwardsTest.kt`: DiscoverLocalAwardsTest
 - `DiscoverMixCatalogTest.kt`: DiscoverMixCatalogTest
 - `DiscoverMixSuggestionsTest.kt`: DiscoverMixSuggestionsTest
@@ -1978,10 +1982,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
-
-## tv/core/discover
-
-- `DiscoverListPicks.kt`: DiscoverSpareTime, DiscoverMoodFit, discoverFitsTime(), discoverMoodFit(), DiscoverListPick, DiscoverListLook, DiscoverListSearch, discoverListCandidates(), DiscoverListPicker
 
 ## tv/core/image
 
@@ -3438,11 +3438,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
-
-## tv/ui/screens/discover
-
-- `DiscoverPickForMe.kt`: discoverPickEntryKey(), DiscoverPickForMe()
-- `DiscoverPickForMeViewModel.kt`: DiscoverPickStep, DiscoverPickProblem, DiscoverPickForMeState, DiscoverPickForMeViewModel
 
 ## tv/ui/screens/home
 

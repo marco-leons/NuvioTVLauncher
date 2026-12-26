@@ -519,7 +519,8 @@ fun DiscoverScreen(
                                 item.key.startsWith(TAB_TUNE) -> DiscoverTune.entries.firstOrNull { it.code == item.key.removePrefix(TAB_TUNE) }?.let(viewModel::pressTune)
                             }
                         },
-                        down = entry(DISCOVER_FOCUS_PLAY)
+                        down = entry(DISCOVER_FOCUS_PLAY),
+                        startAt = TAB_PICK.takeIf { viewModel.focusKey == it }
                     )
                 }
                 Box(heroBox.weight(1f), contentAlignment = heroPlace) {

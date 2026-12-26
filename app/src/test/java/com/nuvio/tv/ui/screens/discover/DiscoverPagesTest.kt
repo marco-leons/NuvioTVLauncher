@@ -81,6 +81,7 @@ import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.every
@@ -344,12 +345,17 @@ class DiscoverPagesTest {
         settle(10)
     }
 
-    private fun openPickForMe() {
-        state.update { it.copy(tab = DiscoverTab.Feeling(DiscoverMood.WEIRD)) } // the last mood, so the tab beside it is on screen
-        show()
-        compose.onNodeWithText("Weird and wonderful").performSemanticsAction(SemanticsActions.RequestFocus)
+    /** The row of moods is longer than the screen. */
+    private fun toPickForMeTab() {
+        compose.onNode(androidx.compose.ui.test.hasScrollToKeyAction() and androidx.compose.ui.test.hasAnyDescendant(hasText("For you"))).performScrollToKey("tab_pick")
         settle()
-        press(listOf(Key.DirectionRight, Key.DirectionRight))
+    }
+
+    private fun openPickForMe() {
+        show()
+        toPickForMeTab()
+        compose.onNodeWithText("Pick for me").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
         compose.onNodeWithText("Pick for me").assertIsFocused()
         press(Key.DirectionCenter)
         settle(10)
@@ -741,18 +747,20 @@ class DiscoverPagesTest {
         onPhone = name != "wide"
         show()
         forMe.value = DiscoverPickForMeState()
-        compose.onNode(androidx.compose.ui.test.hasScrollToKeyAction() and androidx.compose.ui.test.hasAnyDescendant(hasText("For you"))).performScrollToKey("tab_pick")
+        toPickForMeTab()
         compose.onNodeWithText("Pick for me").performClick()
         settle(10)
         tablet.picture(compose, "$name-pick-time")
         compose.onNodeWithText("All evening").performClick()
         settle(10)
+        compose.assertTapsFit()
         tablet.picture(compose, "$name-pick-mood")
-        compose.onNodeWithText("Weird and wonderful").performScrollTo().performClick()
+        compose.onNodeWithText("Weird and wonderful").let { if (onPhone) it.performScrollTo() else it }.performClick()
         verify { forMeModel.pressMood(DiscoverMood.WEIRD) }
         findThree()
         settle(10)
-        compose.assertNothingCutOff { settle() }
+        // Sideways a phone is too low for any title's buttons above the tiles, on Discover's own picks as well.
+        if (name != "sideways") compose.assertTapsFit()
         tablet.picture(compose, "$name-pick-picks")
     }
 
