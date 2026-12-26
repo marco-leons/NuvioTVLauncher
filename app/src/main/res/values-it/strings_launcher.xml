@@ -276,6 +276,10 @@
     <string name="launcher_settings_keep_override_desc">"Riattiva il controllo se Android lo disattiva."</string>
     <string name="launcher_settings_smooth_volume">"Tasti volume graduali"</string>
     <string name="launcher_settings_smooth_volume_desc">"Tenere premuto il volume lo cambia in modo graduale mentre il controllo è attivo. Lascialo disattivato con una soundbar o un ricevitore: cambia anche il volume del dispositivo."</string>
+    <string name="launcher_settings_turn_on">All\'accensione della TV</string>
+    <string name="launcher_settings_turn_on_desc">Un\'app o un ingresso HDMI che si apre quando la TV si avvia o si riattiva. Home apre sempre Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Anche dopo lo standby</string>
+    <string name="launcher_settings_turn_on_standby_desc">Se disattivato si apre solo dopo un riavvio; alla riattivazione resta ciò che era sullo schermo.</string>
     <string name="launcher_settings_wake_recovery">"Ripristino al risveglio"</string>
     <string name="launcher_settings_wake_recovery_desc">"Per le TV in cui Home non risponde al telecomando dopo lo standby finché non si preme di nuovo. Tiene attivo il controllo del tasto Home per ripristinare la Home a ogni risveglio e riapre l\'app che stavi guardando. Richiede il controllo attivo."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Lascia i tasti del telecomando alla TV"</string>

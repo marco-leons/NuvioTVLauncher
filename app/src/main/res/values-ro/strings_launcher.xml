@@ -274,6 +274,10 @@
     <string name="launcher_settings_keep_override_desc">"Repornește preluarea dacă Android o oprește."</string>
     <string name="launcher_settings_smooth_volume">"Butoane de volum line"</string>
     <string name="launcher_settings_smooth_volume_desc">"Ținând apăsat, volumul se schimbă lin cât timp preluarea este pornită. Lasă oprit cu un soundbar sau receiver: schimbă și volumul dispozitivului."</string>
+    <string name="launcher_settings_turn_on">La pornirea televizorului</string>
+    <string name="launcher_settings_turn_on_desc">O aplicație sau o intrare HDMI care se deschide când televizorul pornește sau se reactivează. Home deschide în continuare Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Și după standby</string>
+    <string name="launcher_settings_turn_on_standby_desc">Dezactivat: se deschide doar după o repornire, iar la reactivare rămâne ce era pe ecran.</string>
     <string name="launcher_settings_wake_recovery">"Recuperare la trezire"</string>
     <string name="launcher_settings_wake_recovery_desc">"Pentru TV-urile unde Acasă nu răspunde la telecomandă după standby până nu apeși din nou Home. Ține pornită preluarea butonului Home ca să readucă pagina Acasă după fiecare trezire și redeschide aplicația pe care o urmăreai. Necesită preluarea pornită."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Lasă butoanele telecomenzii TV-ului"</string>

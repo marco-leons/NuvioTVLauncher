@@ -272,6 +272,10 @@
     <string name="launcher_settings_keep_override_desc">"Slår på övertagandet igen om Android stänger av det."</string>
     <string name="launcher_settings_smooth_volume">"Mjuka volymknappar"</string>
     <string name="launcher_settings_smooth_volume_desc">"När du håller in volymen ändras den mjukt så länge övertagandet är på. Låt det vara av med soundbar eller receiver: det ändrar även boxens egen volym."</string>
+    <string name="launcher_settings_turn_on">När TV:n slås på</string>
+    <string name="launcher_settings_turn_on_desc">En app eller HDMI-ingång som öppnas när TV:n startar eller vaknar. Home öppnar fortfarande Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Även efter standby</string>
+    <string name="launcher_settings_turn_on_standby_desc">Av: öppnas bara efter en omstart, så TV:n behåller det som var på skärmen när den vaknar.</string>
     <string name="launcher_settings_wake_recovery">"Återställning vid uppvakning"</string>
     <string name="launcher_settings_wake_recovery_desc">"För TV-apparater där Hem inte svarar på fjärrkontrollen efter standby förrän du trycker på Home igen. Håller övertagandet av Home-knappen igång för att ta tillbaka Hem efter varje uppvakning, och öppnar appen du tittade på. Kräver att övertagandet är på."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Låt TV:n sköta fjärrkontrollens knappar"</string>

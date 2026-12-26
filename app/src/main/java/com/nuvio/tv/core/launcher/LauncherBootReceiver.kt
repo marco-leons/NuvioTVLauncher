@@ -50,7 +50,9 @@ class LauncherBootReceiver : BroadcastReceiver() {
                 HomeKeeper.start(context)
                 // The service takes over by itself when it is bound; this is only the backup.
                 val serviceBound = LauncherAccessibilityService.isOperational.value
-                if (!serviceBound && (fallbackAllowed || defaultHome)) {
+                if (TurnOnStart.openedThisBoot(context)) {
+                    Log.i(TAG, "Skipping home relaunch: the app or input for turning on is open")
+                } else if (!serviceBound && (fallbackAllowed || defaultHome)) {
                     val appContext = context.applicationContext
                     relaunch(appContext, attempt = 0)
                     // Other launchers (e.g. the stock one) can start their own screens right after an
@@ -58,8 +60,8 @@ class LauncherBootReceiver : BroadcastReceiver() {
                     val handler = Handler(Looper.getMainLooper())
                     RETRY_DELAYS_MS.forEachIndexed { index, delay ->
                         handler.postDelayed({
-                            if (HomeForegroundDelivery.isResumed) {
-                                Log.i(TAG, "Retry ${index + 1} skipped: Nuvio already in foreground")
+                            if (HomeForegroundDelivery.isResumed || TurnOnStart.openedThisBoot(appContext)) {
+                                Log.i(TAG, "Retry ${index + 1} skipped: Nuvio already in foreground, or what opens at turning on")
                             } else {
                                 relaunch(appContext, attempt = index + 1)
                             }

@@ -279,6 +279,10 @@
     <string name="launcher_settings_keep_override_desc">"Zet de overname weer aan als Android die uitzet."</string>
     <string name="launcher_settings_smooth_volume">"Vloeiende volumeknoppen"</string>
     <string name="launcher_settings_smooth_volume_desc">"Volume ingedrukt houden verandert het vloeiend zolang de overname aan staat. Laat dit uit bij een soundbar of receiver: het verandert ook het volume van het apparaat zelf."</string>
+    <string name="launcher_settings_turn_on">Als de tv aangaat</string>
+    <string name="launcher_settings_turn_on_desc">Een app of HDMI-ingang die opent als de tv opstart of uit stand-by komt. Home opent nog steeds Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Ook na stand-by</string>
+    <string name="launcher_settings_turn_on_standby_desc">Uit: opent alleen na opnieuw opstarten. Uit stand-by zie je dan weer wat er op het scherm stond.</string>
     <string name="launcher_settings_wake_recovery">"Herstel na ontwaken"</string>
     <string name="launcher_settings_wake_recovery_desc">"Voor tv\'s waar Home na stand-by niet reageert tot je nog eens op Home drukt. Houdt de overname van de Home-knop actief om Home na elk ontwaken te herstellen en opent de app die je bekeek opnieuw. De overname moet aan staan."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Knoppen aan de tv overlaten"</string>

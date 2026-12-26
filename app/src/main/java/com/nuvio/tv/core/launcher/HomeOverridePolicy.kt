@@ -68,7 +68,10 @@ internal object HomeOverridePolicy {
 
     /** True when the override does nothing on this TV. */
     fun unneeded(context: Context): Boolean =
-        mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !WakeHomeRecovery.enabled(context) // Wake-up Recovery needs it
+        mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !neededForWaking(context)
+
+    /** Wake-up Recovery needs it, and so does opening something over another app as the TV wakes. */
+    fun neededForWaking(context: Context): Boolean = WakeHomeRecovery.enabled(context) || TurnOnStart.opensOnWake(context)
 
     /**
      * Called when the service connects. Only switches off where the app can switch it back on by itself

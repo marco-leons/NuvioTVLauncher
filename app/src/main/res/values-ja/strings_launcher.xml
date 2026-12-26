@@ -274,6 +274,10 @@
     <string name="launcher_settings_keep_override_desc">"Androidが引き継ぎをオフにしたら、オンに戻します。"</string>
     <string name="launcher_settings_smooth_volume">"滑らかな音量ボタン"</string>
     <string name="launcher_settings_smooth_volume_desc">"引き継ぎがオンの間、音量ボタンの長押しで滑らかに変わります。サウンドバーやレシーバーを使う場合はオフのままにしてください。デバイス自体の音量も変わります。"</string>
+    <string name="launcher_settings_turn_on">テレビの電源を入れたとき</string>
+    <string name="launcher_settings_turn_on_desc">テレビの起動時やスタンバイからの復帰時に開くアプリまたはHDMI入力です。Homeを押すと今までどおりNuvioが開きます。</string>
+    <string name="launcher_settings_turn_on_standby">スタンバイからの復帰時も</string>
+    <string name="launcher_settings_turn_on_standby_desc">オフにすると再起動後にだけ開き、復帰時は前の画面のままになります。</string>
     <string name="launcher_settings_wake_recovery">"スリープ復帰時の回復"</string>
     <string name="launcher_settings_wake_recovery_desc">"スタンバイ後、もう一度Homeを押すまでホームがリモコンに反応しないテレビ向けです。Homeボタンの引き継ぎを維持し、復帰のたびにホームを取り戻して、見ていたアプリを開き直します。引き継ぎがオンである必要があります。"</string>
     <string name="launcher_settings_leave_keys_to_tv">"リモコンのボタンをテレビに任せる"</string>

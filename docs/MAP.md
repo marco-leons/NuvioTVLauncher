@@ -503,6 +503,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSportsTables.kt`: MuiTables()
 - `MuiTopLine.kt`: MuiTopLine()
 
+## tv/livetv/multiview
+
+- `MultiviewNuTube.kt`: MultiviewNuTubeTab, MultiviewNuTubeFocus, NuTubePickerItem, nuTubePickerItems(), nuTubePickerTabs(), MultiviewNuTubePanel()
+- `NuTubePanes.kt`: NuTubePanes
+
 ## tv/livetv/ondemand
 
 - `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
@@ -890,7 +895,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarOrder.kt`: HomeProfile, LocalHomeProfile, HomeTopBarItem, HomeTopBarOrder, rememberHomeTopBarOrder()
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
-- `HomeTvInputs.kt`: loadPassthroughInputs(), rememberTvInputsOpener()
+- `HomeTvInputs.kt`: loadPassthroughInputs(), openInput(), inputLabel(), rememberTvInputsOpener()
 - `HomeViewModelBuiltInRows.kt`: observeBuiltInRowChangesPipeline()
 - `HomeViewModelCatalogMerge.kt`: mergeRefreshedCatalogRow(), refreshVisibleCatalogsPipeline()
 - `HomeViewModelCwEnrichment.kt`: enrichVisibleContinueWatchingItems(), enrichPremiereNextUpItem(), applyContinueWatchingEnrichmentOverlay(), clearStaleFullyWatchedForAiredNextUp(), hasEpisodeAired()
@@ -2145,6 +2150,10 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
+## tv/core/launcher
+
+- `TurnOnStart.kt`: TurnOnStartEntryPoint, TurnOnTarget, TurnOnStart
+
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -3028,7 +3037,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewDecoderReport.kt`: MultiviewDecoderReport
 - `MultiviewDesign.kt`: MultiviewPanelShape, MultiviewNeutralTag, multiviewPanel(), MultiviewChip(), multiviewShowTimes(), MultiviewProgress(), MultiviewPane(), MultiviewLayoutIcon(), MultiviewLayoutButton()
 - `MultiviewInitialChannels.kt`: MultiviewInitialChannels
-- `MultiviewNuTube.kt`: MultiviewNuTubeTab, MultiviewNuTubeFocus, NuTubePickerItem, nuTubePickerItems(), nuTubePickerTabs(), MultiviewNuTubePanel()
 - `MultiviewPicker.kt`: isPickerKey(), isPickerOk(), keepRowVisible(), MultiviewChannelPicker(), MultiviewLayoutChoice, MULTIVIEW_LAYOUT_CHOICES, multiviewLayoutTitle(), MultiviewLayoutPicker(), MultiviewLayoutMemory, MultiviewHdrWindowMemory, +1
 - `MultiviewPlaybackDiagnostics.kt`: MultiviewPlaybackDiagnostics
 - `MultiviewPlaybackSession.kt`: MultiviewPaneState, MultiviewState, MultiviewPlaybackSession, StalkerPlayerEntryPoint, MultiviewPlaybackErrors
@@ -3039,7 +3047,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewUiPolicy.kt`: MultiviewPaneBounds, MultiviewDirection, multiviewPaneBounds(), multiviewVisiblePane(), multiviewNextPane(), MULTIVIEW_OVERLAY_MS, multiviewOverlaysStay(), multiviewPaneKeepsLabel(), multiviewPaneUsesVideoWindow(), MULTIVIEW_MAX_GRID_WINDOWS, +13
 - `MultiviewVideoWindows.kt`: MultiviewVideoWindows
 - `MultiviewViewModel.kt`: MultiviewViewModel
-- `NuTubePanes.kt`: NuTubePanes
 
 ## tv/livetv/ondemand
 
@@ -4001,6 +4008,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingSettingsScreen.kt`: TrackingSettingsScreen(), TrackingSettingsContent(), TrackingSettingsOverview(), TrackingSettingsTestTags
 - `TrackingSettingsViewModel.kt`: TrackingSettingsUiState, SimklTrackingPreferences, trackingSettingsUiState(), TrackingSettingsViewModel
 - `TraktViewModel.kt`: TraktConnectionMode, TraktUiState, TraktViewModel
+- `TurnOnStartSettings.kt`: TurnOnStartSettings(), TurnOnTargetDialog()
 - `TvSetupSection.kt`: PlaybackTvSetupSection(), TvSetupViewModel
 - `UpdateChannelSettings.kt`: UpdateChannelSettings(), UpdateChannelPicker()
 - `UsenetDiagnosticsCard.kt`: usenetDiagnosticsCardItems(), UsenetDiagnosticsCard()

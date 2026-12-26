@@ -189,6 +189,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
         )
 
+        if (tabs.shows("home")) TurnOnStartSettings() // What opens when the TV turns on (TurnOnStart.kt)
+
         Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
         // Per profile, unlike hiding the row in Layout → Home Content (shared by profiles that use the main add-ons).
         PageToggle(

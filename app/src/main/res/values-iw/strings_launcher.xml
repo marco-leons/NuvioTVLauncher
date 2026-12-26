@@ -278,6 +278,10 @@
     <string name="launcher_settings_keep_override_desc">"מפעיל שוב את העקיפה אם Android מכבה אותה."</string>
     <string name="launcher_settings_smooth_volume">"לחצני עוצמה חלקים"</string>
     <string name="launcher_settings_smooth_volume_desc">"החזקת לחצן העוצמה משנה אותה בצורה חלקה כשהעקיפה פועלת. השאירו כבוי עם מקרן קול או רסיבר: זה משנה גם את העוצמה של המכשיר עצמו."</string>
+    <string name="launcher_settings_turn_on">כשהטלוויזיה נדלקת</string>
+    <string name="launcher_settings_turn_on_desc">אפליקציה או כניסת HDMI שנפתחת כשהטלוויזיה מופעלת או מתעוררת. לחיצה על Home עדיין פותחת את Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">גם אחרי מצב המתנה</string>
+    <string name="launcher_settings_turn_on_standby_desc">כשהאפשרות כבויה, זה נפתח רק אחרי הפעלה מחדש, וכשהטלוויזיה מתעוררת נשאר מה שהיה על המסך.</string>
     <string name="launcher_settings_wake_recovery">"שחזור אחרי התעוררות"</string>
     <string name="launcher_settings_wake_recovery_desc">"לטלוויזיות שבהן מסך הבית לא מגיב לשלט אחרי המתנה עד שלוחצים שוב Home. שומר על עקיפת לחצן Home פעילה כדי להחזיר את מסך הבית אחרי כל התעוררות, ומחזיר את האפליקציה שצפיתם בה. דורש שהעקיפה תהיה פעילה."</string>
     <string name="launcher_settings_leave_keys_to_tv">"להשאיר את לחצני השלט לטלוויזיה"</string>

@@ -279,6 +279,10 @@
     <string name="launcher_settings_keep_override_desc">"Android kapatırsa devralmayı yeniden açar."</string>
     <string name="launcher_settings_smooth_volume">"Yumuşak Ses Tuşları"</string>
     <string name="launcher_settings_smooth_volume_desc">"Devralma açıkken sesi basılı tutmak onu yumuşakça değiştirir. Soundbar veya alıcı varsa kapalı bırak: cihazın kendi sesini de değiştirir."</string>
+    <string name="launcher_settings_turn_on">TV Açıldığında</string>
+    <string name="launcher_settings_turn_on_desc">TV başladığında veya uyandığında açılan uygulama ya da HDMI girişi. Home tuşu yine Nuvio\'yu açar.</string>
+    <string name="launcher_settings_turn_on_standby">Bekleme Modundan Sonra da</string>
+    <string name="launcher_settings_turn_on_standby_desc">Kapalıyken yalnızca yeniden başlatmadan sonra açılır; TV uyandığında ekranda ne varsa o kalır.</string>
     <string name="launcher_settings_wake_recovery">"Uyanma Sonrası Kurtarma"</string>
     <string name="launcher_settings_wake_recovery_desc">"Beklemeden sonra Home\'a yeniden basılana kadar Ana sayfanın kumandaya yanıt vermediği TV\'ler için. Home tuşunu devralmayı çalışır tutar, her uyanışta Ana sayfayı geri getirir ve izlediğin uygulamayı yeniden açar. Devralmanın açık olması gerekir."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Kumanda Tuşlarını TV\'ye Bırak"</string>

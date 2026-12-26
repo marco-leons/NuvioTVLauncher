@@ -272,6 +272,10 @@
     <string name="launcher_settings_keep_override_desc">"Vėl įjungia perėmimą, jei Android jį išjungia."</string>
     <string name="launcher_settings_smooth_volume">"Tolygūs garsumo mygtukai"</string>
     <string name="launcher_settings_smooth_volume_desc">"Laikant garsumo mygtuką garsas keičiasi tolygiai, kol perėmimas įjungtas. Su garso juosta ar imtuvu palikite išjungtą: keičiasi ir paties įrenginio garsumas."</string>
+    <string name="launcher_settings_turn_on">Įjungus televizorių</string>
+    <string name="launcher_settings_turn_on_desc">Programa arba HDMI įvestis, kuri atidaroma televizoriui įsijungus ar pabudus. Pradžios mygtukas ir toliau atidaro „Nuvio“.</string>
+    <string name="launcher_settings_turn_on_standby">Ir po budėjimo režimo</string>
+    <string name="launcher_settings_turn_on_standby_desc">Išjungta: atidaroma tik paleidus iš naujo, o pažadinus televizorių lieka tai, kas buvo ekrane.</string>
     <string name="launcher_settings_wake_recovery">"Atkūrimas pabudus"</string>
     <string name="launcher_settings_wake_recovery_desc">"Televizoriams, kuriuose po budėjimo Pagrindinis nereaguoja į pultelį, kol vėl nepaspaudžiamas pradžios mygtukas. Palaiko pradžios mygtuko perėmimą, kad po kiekvieno pabudimo grąžintų Pagrindinį, ir vėl atidaro žiūrėtą programą. Perėmimas turi būti įjungtas."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Palikti pultelio mygtukus TV"</string>

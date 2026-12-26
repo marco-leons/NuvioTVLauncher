@@ -119,6 +119,7 @@ class LauncherHost(
                 .onFailure { LauncherSetup.recordRoleRequestResult(activity, launchFailed = true) }
         }
         HomeForegroundDelivery.attach(this, ::handleHomeKeyPress)
+        TurnOnStart.nuvioResumed(activity)
         if (pendingScreensaver) {
             pendingScreensaver = false
             // Not at once: coming back to the front (and to Home) ends a screensaver.

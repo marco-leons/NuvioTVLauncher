@@ -40,7 +40,7 @@ internal class WakeHomeRecovery(private val service: AccessibilityService, priva
             when (intent.action) {
                 Intent.ACTION_SCREEN_OFF -> {
                     sleeping = true
-                    appAtSleep = foregroundApp
+                    appAtSleep = foregroundApp.takeUnless { TurnOnStart.opensOnWake(service) } // Else that opens instead
                     restoreUntil = 0L
                     handler.removeCallbacks(check)
                     return
