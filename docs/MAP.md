@@ -811,7 +811,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
-- `ArrangeHomeParts.kt`: RowPictures(), RowActions, RowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
+- `ArrangeHomeParts.kt`: RowPictures(), NoRowMenu(), RowActions, RowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
 - `ArrangeHomeViewModel.kt`: ROW_PICTURES, ArrangeHomeViewModel, canRemove, canRename
 
 ## tv/ui/screens/addrow

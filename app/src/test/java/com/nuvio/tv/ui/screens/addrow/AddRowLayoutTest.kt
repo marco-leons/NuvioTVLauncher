@@ -7,10 +7,22 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.pressKey
+import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.core.discover.DiscoverSliceGroup
 import com.nuvio.tv.core.homerows.CollectionPack
 import com.nuvio.tv.core.homerows.HomeListKind
@@ -36,6 +48,7 @@ import io.mockk.verify
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.ExternalResource
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -43,11 +56,16 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
 /** Add Row's pages with long names and full rows, on a TV and on an upright phone. */
+@OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AddRowLayoutTest {
-    @get:Rule val compose = createComposeRule()
+    /** As on a TV, where a highlight whose card goes away falls on the first thing on the page. Before the page is there. */
+    @get:Rule(order = 0) val byRemote = object : ExternalResource() {
+        override fun before() = InstrumentationRegistry.getInstrumentation().setInTouchMode(false)
+    }
+    @get:Rule(order = 1) val compose = createComposeRule()
 
     private val remote = object : InputModeManager {
         override val inputMode = InputMode.Keyboard
@@ -96,8 +114,8 @@ class AddRowLayoutTest {
     private fun onTv(page: AddRowPage) = onTv {
         when (page) {
             AddRowPage.DISCOVER -> AddDiscoverRows(adding, slices)
-            AddRowPage.PUBLIC_LISTS -> AddPublicLists(adding)
-            AddRowPage.COLLECTIONS -> AddCollections(adding, order, packs)
+            AddRowPage.PUBLIC_LISTS -> AddPublicLists(adding) {}
+            AddRowPage.COLLECTIONS -> AddCollections(adding, order, packs) {}
             AddRowPage.OWN -> AddOwnFilters(adding)
             else -> AddAddonRows(order)
         }
@@ -131,6 +149,26 @@ class AddRowLayoutTest {
         }
         settle()
         compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `a pack opens with OK and Back returns to its card`() {
+        asTelevision()
+        val keys = SemanticsMatcher("takes keys") { it.config.contains(SemanticsProperties.Focused) }
+        fun item(text: String) = compose.onNode(hasText(text) and keys)
+        fun press(key: Key) { compose.onRoot().performKeyInput { pressKey(key) }; settle() }
+        compose.setContent {
+            NuvioTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { AddRowScreen({}, adding, slices, order, ownRows, packs) } }
+        }
+        settle()
+        repeat(AddRowPage.COLLECTIONS.ordinal) { press(Key.DirectionDown) }
+        item(CollectionPack.KAPTAIN.title).performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        press(Key.DirectionCenter)
+        item("Add All").assertIsFocused()
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        item(CollectionPack.KAPTAIN.title).assertIsFocused()
     }
 
     @Test

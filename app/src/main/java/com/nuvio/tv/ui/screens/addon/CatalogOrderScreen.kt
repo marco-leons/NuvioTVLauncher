@@ -451,7 +451,7 @@ private fun CatalogOrderCard(
                     ) {
                         Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(R.string.arrange_home_row_menu))
                     }
-                }
+                } else if (pictures.isNotEmpty() && !rememberIsCompact()) NoRowMenu()
                 val toggleLabel = stringResource(
                     if (item.isDisabled) R.string.catalog_order_enable else R.string.catalog_order_disable
                 )

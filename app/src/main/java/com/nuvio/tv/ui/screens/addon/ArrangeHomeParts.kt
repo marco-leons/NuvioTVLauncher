@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,10 +29,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -72,6 +76,12 @@ internal fun RowPictures(pictures: List<String>) {
             )
         }
     }
+}
+
+/** The room of the three dots on a row without them, so its pictures stand under those of the other rows. */
+@Composable
+internal fun NoRowMenu() = NuvioRowButton(onClick = {}, modifier = Modifier.alpha(0f).focusProperties { canFocus = false }.clearAndSetSemantics {}, enabled = false) {
+    Icon(Icons.Default.MoreVert, contentDescription = null)
 }
 
 /** What can be done with a row besides moving it and turning it off; null for a row with nothing more. */
