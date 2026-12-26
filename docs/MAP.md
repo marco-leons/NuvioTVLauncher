@@ -445,6 +445,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarRepositoryLive.kt`: liveKey(), knownLiveTitle(), liveTitle(), isLiveBellOn(), toggleLiveBell(), showInfo(), movieDates(), publishHome()
 - `CalendarRepositoryRecording.kt`: isRecording(), record(), channelOf(), channelFor(), episodeKey(), channelsOf(), bestHit(), recordingOf(), recordingById(), recordingUrl(), +7
 - `CalendarType.kt`: CalendarType
+- `MuiCalGamePicture.kt`: muiGameTitle(), MuiCalGameArt()
 - `MuiCalendarPhone.kt`: MuiCalGroup, MuiCalPhoneCards(), MuiWeekPhone(), MuiMonthPhone()
 
 ## tv/livetv/data
@@ -598,11 +599,18 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sync
 
+- `DeviceSecret.kt`: DeviceSecret, AndroidDeviceSecret
 - `DiscoverSync.kt`: DiscoverSync, DiscoverList
 - `DriveSetupFile.kt`: DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
 - `NuTubeListMerge.kt`: NuTubeListMerge
+- `SetupDevices.kt`: SetupDevice, SetupDevices
+- `SetupLock.kt`: SetupLock
+- `SetupServer.kt`: SetupRefused, url64(), fromUrl64(), SetupServer
+- `SetupStore.kt`: DriveSave, DriveCopy, SetupStore
+- `SetupVault.kt`: SetupJoin, SetupApproval, SetupVault
+- `SetupVaultDialogs.kt`: SyncDialog(), SetupJoinDialog(), SetupApproveDialog(), SetupCodeDialog(), SetupDevicesDialog(), SetupMovedDialog()
 
 ## tv/livetv/thumbs
 
@@ -644,6 +652,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
+- `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
 - `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), +1
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
@@ -659,6 +668,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHold.kt`: mobileHold()
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
+- `MobileLinkSignIn.kt`: MobileLinkSignIn()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
@@ -693,6 +703,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
+- `SignInPage.kt`: SignInPage
 
 ## tv/mobile/alerts
 
@@ -738,6 +749,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSettingsDrop.kt`: SettingsButtonPlace, rememberSettingsButton(), NuvioSettingsDropDown(), endCircle()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, nuvioLift(), NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), +3
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
+- `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
@@ -1454,6 +1466,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/calendar
 
+- `MuiCalGamePictureTest.kt`: MuiCalGamePictureTest
 - `MuiCalendarPageTest.kt`: MuiCalendarPageTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/data
@@ -1504,6 +1517,9 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
+- `SetupLockTest.kt`: SetupLockTest
+- `SetupVaultDialogsTest.kt`: SetupVaultDialogsTest
+- `SetupVaultServerTest.kt`: SetupVaultServerTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/thumbs
 
@@ -1515,6 +1531,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/mobile
 
+- `BackdropFacesTest.kt`: BackdropFacesTest
 - `BackdropFocusTest.kt`: BackdropFocusTest
 - `MenuPillRoomTest.kt`: MenuPillRoomTest
 - `MobileBottomBarTest.kt`: MobileBottomBarTest
@@ -1533,6 +1550,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
+- `PhoneRowsFitTest.kt`: PhoneRowsFitTest
 - `RowDragTest.kt`: RowDragTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
@@ -1552,6 +1570,10 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioLibraryTest.kt`: RadioLibraryTest
 - `RadioStationTest.kt`: RadioStationTest
 
+## app/src/test/java/com/nuvio/tv/settings/sharing
+
+- `SharingTransactionsTest.kt`: SharingTransactionsTest
+
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
@@ -1563,6 +1585,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioRowPartsTest.kt`: NuvioRowPartsTest
 - `NuvioSettingsDropTest.kt`: NuvioSettingsDropTest
 - `NuvioTileTest.kt`: NuvioTileTest
+- `OpenLinkTest.kt`: OpenLinkTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 
@@ -1577,6 +1600,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
+- `LinkSignInWaitTest.kt`: LinkSignInWaitTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/addrow
 
@@ -1649,6 +1673,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
+- `SetupSyncRowsTest.kt`: SetupSyncRowsTest
 - `ThemePicturesTest.kt`: ThemePicturesTest
 - `ThemeSamplePageTest.kt`: ThemeSamplePageTest
 - `ThemeUploadPageTest.kt`: ThemeUploadPageTest
@@ -1709,6 +1734,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
+- `YouTubeSignInWaitTest.kt`: YouTubeSignInWaitTest
 
 ## app/src/test/java/com/nuvio/tv/youtube/twitch
 
@@ -2894,7 +2920,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarScreen.kt`: focusRing(), homeMark(), cardFocus(), keepFocusIn(), CalendarScreen()
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel
-- `MuiCalGamePicture.kt`: muiGameTitle(), MuiCalGameArt()
 - `MuiCalendar.kt`: MuiCalFilter, MuiCalTabItem, MuiCalRow, MuiCalSection, MuiCalendarChrome(), MuiCalEmpty(), muiAirTime(), muiTag(), muiSubtitle(), muiRow(), +14
 
 ## tv/livetv/crash
@@ -3314,7 +3339,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CloudPreferencePatch.kt`: CloudPreferencePatch
 - `CloudSpotTags.kt`: CloudSpotTags
 - `CloudSyncHost.kt`: CloudSyncEntryPoint, CloudSyncHost(), rememberCloudSync(), CloudSyncQuestion()
-- `DeviceSecret.kt`: DeviceSecret, AndroidDeviceSecret
 - `DeviceSettingsBackup.kt`: DeviceSettingsBackup
 - `DriveBackupRead.kt`: DriveBackupRead
 - `GuideBadgeSync.kt`: GuideBadgeSync
@@ -3322,13 +3346,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, CloudChoice, LiveTvCloudSync
 - `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
-- `SetupDevices.kt`: SetupDevice, SetupDevices
-- `SetupLock.kt`: SetupLock
-- `SetupServer.kt`: SetupRefused, url64(), fromUrl64(), SetupServer
-- `SetupStore.kt`: DriveSave, DriveCopy, SetupStore
 - `SetupSyncProjection.kt`: SetupSyncProjection
-- `SetupVault.kt`: SetupJoin, SetupApproval, SetupVault
-- `SetupVaultDialogs.kt`: SyncDialog(), SetupJoinDialog(), SetupApproveDialog(), SetupCodeDialog(), SetupDevicesDialog(), SetupMovedDialog()
 - `SportsFollowsSync.kt`: SportsFollowsSync
 - `SyncParts.kt`: SyncPart, SyncParts
 - `TvPreferenceSettingsSync.kt`: TvPreferenceSettingsSync, TvSettingsFields
@@ -3411,12 +3429,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `BackdropFaces.kt`: BackdropFace, findBackdropFaces(), withFaces(), wellInside()
-- `MobileLinkSignIn.kt`: MobileLinkSignIn()
-- `SignInPage.kt`: SignInPage
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3476,7 +3488,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MonochromePosterPlaceholder.kt`: MonochromePosterPlaceholder()
 - `NuvioDialog.kt`: NuvioDialog()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
-- `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `P2pConsentDialog.kt`: P2pConsentDialog()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
 - `PlayManualOverrideDialog.kt`: PlayManualOverrideDialog()
