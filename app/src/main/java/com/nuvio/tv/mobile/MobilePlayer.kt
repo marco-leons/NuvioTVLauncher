@@ -74,7 +74,7 @@ fun rememberMobilePictureInPicture(activity: Activity?, playing: Boolean): Boole
  * ([onFullScreen], null when it can't), and Cast ([cast]). [upright] is how it is playing now.
  */
 @Composable
-fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScreen: (() -> Unit)?, cast: CastPick? = null) {
+internal fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScreen: (() -> Unit)?, cast: CastPick? = null) {
     val edge = NuvioTheme.spacing.sm
     MobilePlayerButton(
         Icons.AutoMirrored.Filled.ArrowBack,

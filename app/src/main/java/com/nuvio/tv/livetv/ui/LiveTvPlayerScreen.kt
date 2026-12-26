@@ -78,6 +78,7 @@ import com.nuvio.tv.livetv.record.RecordingCommercials
 import com.nuvio.tv.livetv.record.recordingCommercialBreaks
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.player.castRequest
+import com.nuvio.tv.mobile.MobilePlayerButtons
 import com.nuvio.tv.livetv.model.PanelRowLists
 import com.nuvio.tv.livetv.model.matchFrameRate
 import com.nuvio.tv.livetv.player.LiveFrameRateStabilizer
@@ -1396,7 +1397,7 @@ fun LiveTvPlayerScreen(
         }
         // On a phone there is no Back key, so a button sends one (closes the bar or a panel, then leaves)
         if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && (bannerVisible || panelFull || listVisible || rowPills || recentFocus != null)) {
-            com.nuvio.tv.mobile.MobilePlayerButtons(
+            MobilePlayerButtons(
                 onBack = { if (listVisible) channelOverlay = ChannelOverlay.NONE else onBack() }, // leaves the player; a channel list is closed first
                 upright = false, onFullScreen = null,
                 cast = com.nuvio.tv.mobile.CastPick(request = { viewModel.playback.castRequest(nowProgram?.title) }, leave = { onStop(); viewModel.playback.stop() })

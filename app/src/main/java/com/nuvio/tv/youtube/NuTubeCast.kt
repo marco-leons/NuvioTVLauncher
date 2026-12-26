@@ -33,8 +33,8 @@ internal object NuTubeCast {
 
     private suspend fun next(context: Context, finished: String): CastRequest? {
         NuTubeQueue.remove(finished)
-        val item = NuTubeQueue.after(finished) ?: return null
-        val found = NuTubeStreamRefresh.lookup(item.videoId)?.getOrNull() ?: return null
+        val following = NuTubeQueue.after(finished)?.videoId ?: return null
+        val found = NuTubeStreamRefresh.lookup(following)?.getOrNull() ?: return null
         return request(context, PlayTarget.NuTube(found.videoId, found.title, found.poster), found.isLive) {
             CastProbe.media(found.url, found.headers, live = found.isLive, ownServer = true)
         }
