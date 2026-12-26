@@ -243,6 +243,19 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
 
+## tv/core/phonelink
+
+- `PairedDevices.kt`: PairedDevice, PairedDevices
+- `PhoneLinkConnection.kt`: PhoneLinkConnection, text()
+- `PhoneLinkFeature.kt`: PhoneLinkFeature, PhoneLinkPeer, PhoneLinkException, PhoneLinkModule
+- `PhoneLinkHost.kt`: PairedPhone, PhoneLinkHost, deviceName()
+- `PhoneLinkIdentity.kt`: PhoneLinkIdentity, open(), peerCertificate(), toHex()
+- `PhoneLinkPairing.kt`: PhoneLinkPairing
+- `PhoneLinkServer.kt`: PhonePairingPrompt, PhoneLinkServer, cleanName()
+- `TvFinder.kt`: TvNetworkName, TvAnnouncement, TvFinder
+- `TvLink.kt`: LinkedTv, TvLinkState, TvMessage, TvLink
+- `TvLinkDialer.kt`: TvLinkDialer, TvPairing
+
 ## tv/core/player
 
 - `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
@@ -291,6 +304,17 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
+
+## tv/core/tvremote
+
+- `AndroidTvPairing.kt`: AndroidTvPairing
+- `AndroidTvRemote.kt`: AndroidTvRemote
+- `AndroidTvWire.kt`: ProtoWriter, ProtoMessage
+- `OwnWindows.kt`: OwnWindows
+- `TvKeys.kt`: TvKeys
+- `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
+- `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
+- `TvTextBox.kt`: TextBoxState, TvTextBox
 
 ## tv/core/util
 
@@ -526,8 +550,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRepositoryLifecycle.kt`: awaitFirstRound(), followedGameOn(), setViewScope(), setViewing(), setForeground(), refreshNow(), allEspnLeagues(), followedLeagueIds(), isMine(), alertLeagueIds(), +5
 - `SportsRepositoryMatching.kt`: matchLoop(), MatchStamp, matchInputs(), readMatchStamp(), writeMatchStamp(), kickMatch(), matchOrDefer(), watching(), videoBusy(), awaitVideoIdle(), +12
 - `SportsRepositoryScores.kt`: rebuildLiveScores(), watchDelayedScores(), noticeScoring(), mayHaveTable(), tableLeagues(), parseTable(), loadTeamTables(), teamFor(), teamGames(), teams(), +6
-- `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), isReminded(), toggleReminder(), +14
-- `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), focused, focusLeague(), leagueSettled(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), +15
+- `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), remindsOf(), isReminded(), +15
+- `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), focused, focusLeague(), leagueSettled(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), +16
 - `SportsStrings.kt`: SportsStrings, sportsText()
 - `SportsType.kt`: SportsType
 
@@ -604,6 +628,9 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons()
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
+- `MobileRemote.kt`: TvRemoteEntryPoint, MobileRemote, PhoneRemoteHost(), RemoteStep
+- `MobileRemoteKeys.kt`: takeVolumeKey(), rememberRemoteTouchpad(), RemoteKey(), RemoteWideButton(), RemoteIconButton(), RemoteDpad(), RemoteTouchpad(), RemoteTextField()
+- `MobileRemoteTvs.kt`: RemoteSteps(), CodeField()
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
 - `MobileScaffold.kt`: MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
@@ -624,6 +651,21 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
+
+## tv/mobile/alerts
+
+- `PhoneAlert.kt`: AlertSource, PhoneAlert
+- `PhoneAlertNotifier.kt`: PhoneAlertNotifier
+- `PhoneAlertOpenActivity.kt`: PhoneAlertOpenActivity
+- `PhoneAlertPlanner.kt`: PhoneAlertPlanner
+- `PhoneAlertReceiver.kt`: PhoneAlertReceiver
+- `PhoneAlertRefreshJob.kt`: PhoneAlertRefreshJob, refreshGames()
+- `PhoneAlertSources.kt`: planAlerts()
+- `PhoneAlerts.kt`: PhoneAlerts
+- `PhoneAlertsHost.kt`: PhoneAlertsHost()
+- `PhoneAlertsLink.kt`: PhoneAlertsLink, PhoneAlertsModule, PhoneAlertsEntryPoint
+- `PhoneAlertsSettings.kt`: PhoneAlertsSettings, PhoneAlertsSettingsHost(), PhoneAlertsDialog()
+- `TwitchAlerts.kt`: TwitchAlerts
 
 ## tv/ui/components
 
@@ -995,6 +1037,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PageCardSettings.kt`: PageCardSettings()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
 - `PerformanceModeRow.kt`: PerformanceModeRow()
+- `PhoneLinkSettings.kt`: PhoneLinkEntryPoint, PhoneLinkSettings(), PhonePairingCode()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
@@ -1260,6 +1303,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PerformanceModeTest.kt`: PerformanceModeTest
 
+## app/src/test/java/com/nuvio/tv/core/phonelink
+
+- `PhoneLinkTest.kt`: PhoneLinkTest
+
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
@@ -1275,6 +1322,12 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
+
+## app/src/test/java/com/nuvio/tv/core/tvremote
+
+- `AndroidTvRemoteTest.kt`: AndroidTvRemoteTest
+- `TvKeysTest.kt`: TvKeysTest
+- `TvTextBoxTest.kt`: TvTextBoxTest
 
 ## app/src/test/java/com/nuvio/tv/core/util
 
@@ -1394,6 +1447,13 @@ shared helpers: `docs/HELPERS.md`.
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
+
+## app/src/test/java/com/nuvio/tv/mobile/alerts
+
+- `PhoneAlertPlannerTest.kt`: PhoneAlertPlannerTest
+- `PhoneAlertsLinkTest.kt`: PhoneAlertsLinkTest
+- `PhoneAlertsTest.kt`: PhoneAlertsTest
+- `TwitchAlertsTest.kt`: TwitchAlertsTest
 
 ## app/src/test/java/com/nuvio/tv/radio
 
