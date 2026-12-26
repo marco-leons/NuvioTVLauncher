@@ -145,7 +145,6 @@ internal fun BackupPhoneDialog(
     onDismiss: () -> Unit
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
-    val closeFocus = remember { FocusRequester() }
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.BackupPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
@@ -174,14 +173,25 @@ internal fun BackupPhoneDialog(
         noNetwork = h == null
         onDispose { h?.stop() }
     }
+    PhonePageDialog(
+        context.getString(R.string.iptv_backup_with_phone), handle?.url, noNetwork,
+        context.getString(R.string.iptv_backup_phone_steps), context.getString(R.string.iptv_backup_private_note), onDismiss
+    )
+}
+
+/** A dialog with a QR code that opens a page of this TV on a phone at home; [noNetwork] says there is no such page. */
+@Composable
+internal fun PhonePageDialog(title: String, url: String?, noNetwork: Boolean, steps: String, note: String?, onDismiss: () -> Unit) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val closeFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
         delay(80)
         runCatching { closeFocus.requestFocus() }
     }
-    val qrBitmap = remember(handle?.url) {
-        handle?.url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 420, margin = 1) }.getOrNull() }
+    val qrBitmap = remember(url) {
+        url?.let { runCatching { com.nuvio.tv.core.qr.QrCodeGenerator.generate(it, 420, margin = 1) }.getOrNull() }
     }
-    NuvioDialog(onDismiss = onDismiss, title = context.getString(R.string.iptv_backup_with_phone), width = 620.dp) {
+    NuvioDialog(onDismiss = onDismiss, title = title, width = 620.dp) {
         if (noNetwork) {
             Text(
                 text = context.getString(R.string.iptv_settings_connect_this_tv_to_your_home_wi_fi),
@@ -207,11 +217,11 @@ internal fun BackupPhoneDialog(
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
                     Text(
-                        text = context.getString(R.string.iptv_backup_phone_steps),
+                        text = steps,
                         style = MaterialTheme.typography.bodyMedium,
                         color = NuvioTheme.colors.TextSecondary
                     )
-                    handle?.url?.let {
+                    url?.let {
                         Text(
                             text = context.getString(R.string.iptv_settings_phone_address, it.removePrefix("http://")),
                             style = MaterialTheme.typography.bodySmall,
@@ -220,8 +230,8 @@ internal fun BackupPhoneDialog(
                     }
                 }
             }
-            Text(
-                text = context.getString(R.string.iptv_backup_private_note),
+            if (note != null) Text(
+                text = note,
                 style = MaterialTheme.typography.bodySmall,
                 color = NuvioTheme.colors.TextSecondary,
                 modifier = Modifier.fillMaxWidth()

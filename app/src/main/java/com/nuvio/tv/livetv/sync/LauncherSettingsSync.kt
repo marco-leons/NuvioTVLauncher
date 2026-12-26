@@ -184,7 +184,7 @@ internal object LauncherSettingsSync {
     }
 
     /** The stores that read their file once and keep it in memory. */
-    private fun reloadStores(context: Context) {
+    internal fun reloadStores(context: Context) {
         com.nuvio.tv.core.apps.AppTileShapeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowSize.reload(context)
         com.nuvio.tv.core.apps.AppsRowOrientation.reload(context)

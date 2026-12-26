@@ -176,7 +176,7 @@ private fun buildCatalogEntries(addons: List<Addon>): List<HomeCatalogSyncEntry>
     return entries
 }
 
-private fun CatalogDescriptor.shouldShowOnHomeForSync(): Boolean {
+internal fun CatalogDescriptor.shouldShowOnHomeForSync(): Boolean {
     if (isSearchOnlyCatalog()) return false
     if (hasExplicitShowInHome) return showInHome
     return isHomeRequestEligible()

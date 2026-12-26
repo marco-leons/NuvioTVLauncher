@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.1.
 
+- Share Your Setup: make a code with your theme, Home rows and collections that a friend can load, without your accounts in it (Settings > Account & Profiles > Backups). Loading one keeps your own rows, and Put My Old Setup Back undoes it.
 - App Folders: hold OK on an app and choose Put in Folder. A folder can be moved, renamed, hidden, pinned and locked like an app.
 - Lock an app or a folder with a PIN: hold OK on it and choose Lock with PIN. It uses the Parental Controls PIN and counts in every profile. With the Nuvio accessibility service on, apps opened outside Nuvio ask for it too.
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.

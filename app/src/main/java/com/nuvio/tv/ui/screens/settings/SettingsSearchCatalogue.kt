@@ -55,6 +55,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_backup_save_on_tv, R.string.iptv_backup_save_on_tv_description)
         row(R.string.iptv_backup_restore_on_tv, R.string.iptv_backup_restore_on_tv_description)
         row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
+        row(R.string.share_setup_make, R.string.share_setup_make_summary)
+        row(R.string.share_setup_load, R.string.share_setup_load_summary)
     }
     group(SettingsCategory.SHARING, SharingSections.CHOICES, string(R.string.sharing_section_choices)) {
         row(R.string.sharing_section_choices, R.string.sharing_section_choices_summary)

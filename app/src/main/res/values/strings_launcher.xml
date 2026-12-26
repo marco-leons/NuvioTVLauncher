@@ -822,4 +822,57 @@
     <string name="radio_favorite">Favorite</string>
     <string name="radio_favorited">Favorited</string>
     <string name="radio_stations">Radio Stations</string>
+
+    <!-- Share Your Setup: a setup as a code -->
+    <string name="share_setup_title">Share Your Setup</string>
+    <string name="share_setup_make">Share My Setup</string>
+    <string name="share_setup_make_summary">Make a code with your theme, Home rows and collections that a friend can load.</string>
+    <string name="share_setup_load">Load a Setup</string>
+    <string name="share_setup_load_summary">Use a code from a friend. You choose which parts to use.</string>
+    <string name="share_setup_undo">Put My Old Setup Back</string>
+    <string name="share_setup_undo_summary">Goes back to how it was before the last code you loaded.</string>
+    <string name="share_setup_undo_confirm">Rows, collections and looks from the code are taken out again, and your own come back as they were. Changes you made to them since then are lost.</string>
+    <string name="share_setup_undo_button">Put Back</string>
+    <string name="share_setup_not_a_code">That isn\'t a complete setup code. Copy the whole code and try again.</string>
+    <string name="share_setup_failed">That didn\'t work. Please try again.</string>
+    <string name="share_setup_loaded">The setup is loaded.</string>
+    <string name="share_setup_undone">Your old setup is back.</string>
+    <string name="share_setup_part_theme">Theme</string>
+    <string name="share_setup_part_theme_summary">Theme, colors and font.</string>
+    <string name="share_setup_part_look">Look</string>
+    <string name="share_setup_part_look_summary">Home layout, cards, side menu and app tiles.</string>
+    <string name="share_setup_part_rows">Home Rows</string>
+    <string name="share_setup_part_collections">Collections</string>
+    <string name="share_setup_part_apps">App Order and Folders</string>
+    <string name="share_setup_part_apps_summary">Shows which apps you have. Hidden and locked apps are left out.</string>
+    <string name="share_setup_row_apps">Apps</string>
+    <string name="share_setup_row_unnamed">Row</string>
+    <string name="share_setup_rows_to_share">Rows to Share</string>
+    <string name="share_setup_rows_to_share_summary">Leave out rows you\'d rather keep to yourself.</string>
+    <string name="share_setup_rows_count">%1$d of %2$d</string>
+    <string name="share_setup_private">Accounts, logins, PINs, add-on addresses and IPTV playlists are never in the code.</string>
+    <string name="share_setup_make_button">Make Code</string>
+    <string name="share_setup_ready">Your Code Is Ready</string>
+    <string name="share_setup_ready_phone">Send it to a friend. They load it in Settings, under Share Your Setup.</string>
+    <string name="share_setup_send">Send Code</string>
+    <string name="share_setup_ready_tv">Scan this with your phone, copy the code there and send it to a friend. Keep this open until you have copied it.</string>
+    <string name="share_setup_page_copy">Copy Code</string>
+    <string name="share_setup_page_hint">Copy the code and send it to a friend. They load it in Nuvio\'s settings, under Share Your Setup.</string>
+    <string name="share_setup_page_copied">Copied. Now paste it into a message to your friend.</string>
+    <string name="share_setup_paste">Paste the setup code here</string>
+    <string name="share_setup_check">Continue</string>
+    <string name="share_setup_check_tv">Sent. Now choose on the TV what to use.</string>
+    <string name="share_setup_load_tv">Scan this with your phone and paste the code there. Your phone must be on the same Wi-Fi.</string>
+    <string name="share_setup_load_keeps">Your own rows and collections stay.</string>
+    <string name="share_setup_rows_follow_main">This profile uses the main profile\'s Home rows. Open the main profile to load rows.</string>
+    <string name="share_setup_missing_addons">Some rows only show after you install these add-ons: %1$s</string>
+    <string name="share_setup_use">Use This Setup</string>
+    <plurals name="share_setup_rows">
+        <item quantity="one">%d row</item>
+        <item quantity="other">%d rows</item>
+    </plurals>
+    <plurals name="share_setup_collections">
+        <item quantity="one">%d collection</item>
+        <item quantity="other">%d collections</item>
+    </plurals>
 </resources>

@@ -14,6 +14,9 @@ import java.net.Socket
  */
 object ReportServer {
 
+    /** The page's own words; [copied] is shown after copying. */
+    class Labels(val copy: String, val hint: String, val copied: String)
+
     class Handle(val url: String, private val socket: ServerSocket) {
         fun stop() { runCatching { socket.close() } }
     }
@@ -22,15 +25,16 @@ object ReportServer {
      * Starts serving [text] (read again on every page load); null when there's no home network.
      * [short]: a version that fits one Discord message, offered first when given.
      * [context]: when given, the page's wording comes from resources; otherwise English.
+     * [labels]: the wording for something else than a report (a code to copy); no download then.
      */
-    fun start(title: String, short: (() -> String)? = null, text: () -> String, context: Context? = null): Handle? {
+    fun start(title: String, short: (() -> String)? = null, text: () -> String, context: Context? = null, labels: Labels? = null): Handle? {
         val ip = localAddress() ?: return null
         val server = bind() ?: return null
         val token = randomToken()
         Thread {
             while (!server.isClosed) {
                 val client = try { server.accept() } catch (e: Exception) { break }
-                Thread { serve(client, token, title, short, text, context) }.apply { isDaemon = true; start() }
+                Thread { serve(client, token, title, short, text, context, labels) }.apply { isDaemon = true; start() }
             }
         }.apply { isDaemon = true; name = "report-server"; start() }
         return Handle("http://$ip:${server.localPort}/$token", server)
@@ -58,7 +62,7 @@ object ReportServer {
         (found.firstOrNull { it.first.startsWith("wlan") || it.first.startsWith("eth") } ?: found.firstOrNull())?.second
     }.getOrNull()
 
-    private fun serve(client: Socket, token: String, title: String, short: (() -> String)?, text: () -> String, context: Context? = null) {
+    private fun serve(client: Socket, token: String, title: String, short: (() -> String)?, text: () -> String, context: Context? = null, labels: Labels? = null) {
         runCatching {
             client.use { c ->
                 c.soTimeout = 5_000
@@ -76,7 +80,7 @@ object ReportServer {
                     out.write(body)
                 }
                 when {
-                    path == token -> send("200 OK", "text/html", page(token, title, short?.invoke(), text(), context))
+                    path == token -> send("200 OK", "text/html", page(token, title, short?.invoke(), text(), context, labels))
                     path == "$token/report.txt" && request.startsWith("GET ") -> send(
                         "200 OK", "text/plain", text(),
                         "Content-Disposition: attachment; filename=\"nuvio-iptv-report.txt\"\r\n"
@@ -90,7 +94,7 @@ object ReportServer {
 
     private fun esc(s: String) = s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
-    private fun page(token: String, title: String, short: String?, text: String, context: Context? = null): String {
+    private fun page(token: String, title: String, short: String?, text: String, context: Context? = null, labels: Labels? = null): String {
         // The page's wording, in the app's language when a Context was given.
         fun label(res: Int, english: String): String = context?.getString(res) ?: english
         fun labelArgs(res: Int, english: String, vararg args: Any): String =
@@ -98,14 +102,14 @@ object ReportServer {
         val copyShort = label(com.nuvio.tv.R.string.iptv_report_copy_short, "Copy short report")
         val shortHint = label(com.nuvio.tv.R.string.iptv_report_short_hint, "fits in one Discord message and keeps everything important. Send the full one only if you're asked for it.")
         val copyFull = label(com.nuvio.tv.R.string.iptv_report_copy_full, "Copy full report")
-        val copyReport = label(com.nuvio.tv.R.string.iptv_report_copy, "Copy report")
+        val copyReport = labels?.copy ?: label(com.nuvio.tv.R.string.iptv_report_copy, "Copy report")
         // The hint names the button in bold; %1$s is the button's own label.
-        val copyHint = labelArgs(com.nuvio.tv.R.string.iptv_report_copy_hint, "Tap %1\$s, then paste it into your message to the developer.", "<b>${esc(copyReport)}</b>")
+        val copyHint = labels?.hint?.let(::esc) ?: labelArgs(com.nuvio.tv.R.string.iptv_report_copy_hint, "Tap %1\$s, then paste it into your message to the developer.", "<b>${esc(copyReport)}</b>")
         val download = label(com.nuvio.tv.R.string.iptv_report_download, "Download full report (.txt)")
         val reload = label(com.nuvio.tv.R.string.iptv_report_reload, "Reload")
         val showFull = label(com.nuvio.tv.R.string.iptv_report_show_full, "Show the full report")
         // For the copy feedback in the script: %1$d is the character count, filled in by JS.
-        val copiedTemplate = label(com.nuvio.tv.R.string.iptv_report_copied, "Copied (%1\$d characters). Now paste it into your message.")
+        val copiedTemplate = labels?.copied ?: label(com.nuvio.tv.R.string.iptv_report_copied, "Copied (%1\$d characters). Now paste it into your message.")
         val copyManually = label(com.nuvio.tv.R.string.iptv_report_copy_manually, "Press and hold the text, choose Select all, then Copy.")
         // Inside a JS single-quoted string: escape backslashes and quotes (a translation may
         // carry an apostrophe).
@@ -129,7 +133,7 @@ textarea{width:100%;box-sizing:border-box;margin-top:10px;height:55vh;background
 ${if (short != null) """<p><b>${esc(copyShort)}</b> ${esc(shortHint)}</p>
 <button onclick="copyIt('s')">${esc(copyShort)}</button><button class="alt" onclick="copyIt('r')">${esc(copyFull)}</button>""" else """<p>${copyHint}</p>
 <button onclick="copyIt('r')">${esc(copyReport)}</button>"""}
-<a class="download" href="/$token/report.txt" download>${esc(download)}</a> <a href="">${esc(reload)}</a>
+${if (labels == null) """<a class="download" href="/$token/report.txt" download>${esc(download)}</a> """ else ""}<a href="">${esc(reload)}</a>
 <div id="msg"></div>
 ${if (short != null) """<textarea id="s" readonly>${esc(short)}</textarea>
 <p><a href="#" onclick="document.getElementById('full').style.display='block';this.style.display='none';return false">${esc(showFull)}</a></p>

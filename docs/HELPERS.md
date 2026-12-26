@@ -8,6 +8,9 @@ to change a line, change the KDoc.
 
 - `AppBackgroundDialog.kt`
   - `AppBackgroundDialog()`: "Change background" for one app (long-press menu): pick a picture from the picture browser that fills Home while this app is highlighted on the Apps row, or...
+- `AppFolderDialogs.kt`
+  - `AppFolderRows()`: The folder rows of an app's menu: put it in one or take it out; on a folder, choose its apps or remove it.
+  - `FolderAppsDialog()`: Every app with a switch: on is in [folder].
 - `AppIconChoiceDialog.kt`
   - `AppIconChoiceDialog()`: "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any icon from an installed ic...
 - `AppMoveMode.kt`
