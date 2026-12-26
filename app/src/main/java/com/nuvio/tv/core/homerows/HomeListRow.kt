@@ -68,6 +68,18 @@ data class HomeListRow(
         }
 }
 
+private const val FOLDER_LIST = "mdblist"
+
+/** The catalog id of an MDBList list inside a collection's folder, where no kept row stands for it. */
+internal fun folderListId(owner: String, slug: String, name: String): String = "$FOLDER_LIST/$owner/$slug/$name"
+
+/** The list a [folderListId] names, or null for any other id. */
+internal fun folderList(catalogId: String): HomeListRow? {
+    val parts = catalogId.split("/", limit = 4)
+    if (parts.size < 4 || parts[0] != FOLDER_LIST) return null
+    return HomeListRow(name = parts[3].take(HOME_ROW_NAME_LIMIT), kind = HomeListKind.MDBLIST, owner = parts[1], slug = parts[2]).takeIf { it.usable() }
+}
+
 private val rowJson = Json { ignoreUnknownKeys = true; encodeDefaults = false }
 private val SLUG = Regex("[A-Za-z0-9_.~-]+")
 private val ROW_ID = Regex("[A-Za-z0-9-]{1,40}")

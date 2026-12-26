@@ -14,8 +14,10 @@ import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.Addon
+import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.AddonResource
 import com.nuvio.tv.domain.model.CatalogDescriptor
+import com.nuvio.tv.domain.model.CatalogExtra
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaPreview
@@ -74,24 +76,34 @@ class HomeListCatalogProvider @Inject constructor(
 
     override fun ownsAddon(addonId: String?): Boolean = addonId == ADDON_ID
 
-    private fun addonFor(rows: List<HomeListRow>): List<Addon> {
-        if (rows.isEmpty()) return emptyList()
-        return listOf(
-            Addon(
-                id = ADDON_ID,
-                name = appContext.withAppLocale().getString(R.string.add_row_own_rows),
-                version = "1",
-                description = null,
-                logo = null,
-                baseUrl = BASE_URL,
-                catalogs = rows.map {
-                    CatalogDescriptor(type = ContentType.UNKNOWN, rawType = ROW_TYPE, id = it.id, name = it.name, showInHome = true)
-                },
-                types = listOf(ContentType.MOVIE, ContentType.SERIES),
-                resources = listOf(AddonResource(name = "catalog", types = emptyList(), idPrefixes = null))
+    override fun folderAddon(source: AddonCatalogCollectionSource): Addon? {
+        val list = source.takeIf { it.addonId == ADDON_ID }?.let { folderList(it.catalogId) } ?: return null
+        return addon(
+            CatalogDescriptor(
+                type = ContentType.fromString(source.type), rawType = source.type, id = source.catalogId, name = list.name,
+                extra = listOf(CatalogExtra("skip")), pageSize = HOME_LIST_PAGE
             )
         )
     }
+
+    private fun addonFor(rows: List<HomeListRow>): List<Addon> {
+        if (rows.isEmpty()) return emptyList()
+        return listOf(addon(*rows.map {
+            CatalogDescriptor(type = ContentType.UNKNOWN, rawType = ROW_TYPE, id = it.id, name = it.name, showInHome = true)
+        }.toTypedArray()))
+    }
+
+    private fun addon(vararg catalogs: CatalogDescriptor) = Addon(
+        id = ADDON_ID,
+        name = appContext.withAppLocale().getString(R.string.add_row_own_rows),
+        version = "1",
+        description = null,
+        logo = null,
+        baseUrl = BASE_URL,
+        catalogs = catalogs.toList(),
+        types = listOf(ContentType.MOVIE, ContentType.SERIES),
+        resources = listOf(AddonResource(name = "catalog", types = emptyList(), idPrefixes = null))
+    )
 
     override suspend fun catalog(
         addonBaseUrl: String,
@@ -105,7 +117,7 @@ class HomeListCatalogProvider @Inject constructor(
         posterPattern: String
     ): CatalogRow {
         val page = skip / HOME_LIST_PAGE + 1
-        val found = store.row(catalogId)?.let { load(it, page) } ?: HomeListPage(emptyList(), hasMore = false)
+        val found = (folderList(catalogId) ?: store.row(catalogId))?.let { load(it, page) } ?: HomeListPage(emptyList(), hasMore = false)
         return CatalogRow(
             addonId = addonId,
             addonName = addonName,

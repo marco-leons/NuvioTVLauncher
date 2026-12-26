@@ -49,9 +49,9 @@ private const val POSTERS_MOST = 5
 private val PICTURES_HEIGHT = 104.dp
 private val MARK = 28.dp
 
-/** One thing that can be a row: a strip of its [pictures], its name, a [line] saying what it is, and whether it is on Home. */
+/** One thing that can be a row: a strip of its [pictures], its name, a [line] saying what it is, and whether it is on Home. [opens]: it leads to more cards instead. */
 @Composable
-internal fun AddRowCard(title: String, line: String, pictures: List<String>, added: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+internal fun AddRowCard(title: String, line: String, pictures: List<String>, added: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, opens: Boolean = false) {
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
     NuvioTile(onClick = onClick, modifier = modifier.fillMaxWidth().semantics { selected = added }, shape = shape) {
         Column(Modifier.fillMaxWidth().background(NuvioTheme.colors.BackgroundCard)) {
@@ -80,7 +80,7 @@ internal fun AddRowCard(title: String, line: String, pictures: List<String>, add
                         overflow = TextOverflow.Ellipsis
                     )
                 }
-                AddRowMark(added)
+                if (!opens) AddRowMark(added)
             }
         }
     }

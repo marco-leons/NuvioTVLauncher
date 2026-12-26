@@ -69,7 +69,8 @@ internal fun FolderDetailViewModel.loadFolder() {
             return@launch
         }
 
-        val addons = addonRepository.getInstalledAddons().first().enabledAddons()
+        val addons = addonRepository.getInstalledAddons().first().enabledAddons() +
+            folder.sources.filterIsInstance<AddonCatalogCollectionSource>().mapNotNull(builtInCatalogs::folderAddon)
         val homeLayout = layoutPreferenceDataStore.selectedLayout.first()
         val homeImdbRatingsVisibility = layoutPreferenceDataStore.homeImdbRatingsVisibility.first()
         val posterLabelsEnabled = layoutPreferenceDataStore.posterLabelsEnabled.first()

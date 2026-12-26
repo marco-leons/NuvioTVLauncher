@@ -139,7 +139,7 @@ internal fun FolderDetailViewModel.loadSourceForTab(tabIndex: Int, source: Colle
 }
 internal fun FolderDetailViewModel.loadAddonCatalogForTab(tabIndex: Int, source: AddonCatalogCollectionSource) {
     viewModelScope.launch {
-        val addons = addonRepository.getInstalledAddons().first().enabledAddons()
+        val addons = addonRepository.getInstalledAddons().first().enabledAddons() + listOfNotNull(builtInCatalogs.folderAddon(source))
         val addon = addons.find { it.id == source.addonId }
 
         if (addon == null) {

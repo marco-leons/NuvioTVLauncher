@@ -21,6 +21,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +31,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.catalog.BuiltInCatalogs
 import com.nuvio.tv.core.discover.DiscoverSliceGroup
+import com.nuvio.tv.core.homerows.CollectionPack
 import com.nuvio.tv.core.homerows.PublicListCard
 import com.nuvio.tv.core.homerows.PublicListSite
 import com.nuvio.tv.livetv.home.HomeLiveRow
@@ -93,24 +95,35 @@ internal fun AddPublicLists(viewModel: AddRowViewModel) = AddRowPageColumn {
     }
 }
 
-/** Film series, and above them the collections the viewer made. */
+/** The collections the viewer made, the packs others share, and film series. */
 @Composable
-internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewModel) = AddRowPageColumn {
-    LaunchedEffect(Unit) { viewModel.openSeries() }
+internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewModel, packs: CollectionPacksViewModel) = AddRowPageColumn {
+    LaunchedEffect(Unit) { viewModel.openSeries(); packs.open() }
+    var openPack by rememberSaveable { mutableStateOf<CollectionPack?>(null) }
+    openPack?.let { pack ->
+        AddPackCollections(pack, packs, onBack = { openPack = null })
+        return@AddRowPageColumn
+    }
+    val packStates by packs.states.collectAsState()
     val state by viewModel.series.collectAsState()
     val added by viewModel.added.collectAsState()
     val home by order.uiState.collectAsState()
     val own = remember(home.items) { home.items.filter { it.isOwnCollection } }
     val yours = stringResource(R.string.add_row_your_collections)
+    val shared = stringResource(R.string.add_row_packs)
     val series = stringResource(R.string.add_row_film_series)
     AddRowSearch(state.query, stringResource(R.string.add_row_search_series)) { viewModel.findSeries(it) }
-    val showOwn = own.isNotEmpty() && state.query.isBlank()
-    if (state.cards.isEmpty() && !showOwn) AddRowResults(state, onRetry = { viewModel.findSeries(state.query, now = true) }) {}
+    val searching = state.query.isNotBlank()
+    if (searching && state.cards.isEmpty()) AddRowResults(state, onRetry = { viewModel.findSeries(state.query, now = true) }) {}
     else AddRowGrid {
-        if (showOwn) {
-            heading(yours)
-            homeItems(own, order)
-            heading(series)
+        if (!searching) {
+            if (own.isNotEmpty()) {
+                heading(yours)
+                homeItems(own, order)
+            }
+            heading(shared)
+            packCards(packStates, onOpen = { openPack = it }, onRetry = packs::open)
+            if (state.cards.isNotEmpty()) heading(series)
         }
         listCards(state.cards, added, viewModel)
     }
