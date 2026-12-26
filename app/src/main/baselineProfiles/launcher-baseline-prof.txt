@@ -80,6 +80,10 @@ Lcom/nuvio/tv/core/discover/*DiscoverMixCatalogProvider*;
 HSPLcom/nuvio/tv/core/discover/*DiscoverMixCatalogProvider*;->**(**)**
 Lcom/nuvio/tv/core/discover/*DiscoverFolderSupport*;
 HSPLcom/nuvio/tv/core/discover/*DiscoverFolderSupport*;->**(**)**
+Lcom/nuvio/tv/core/homerows/*HomeListCatalogProvider*;
+HSPLcom/nuvio/tv/core/homerows/*HomeListCatalogProvider*;->**(**)**
+Lcom/nuvio/tv/core/homerows/*HomeListRowsStore*;
+HSPLcom/nuvio/tv/core/homerows/*HomeListRowsStore*;->**(**)**
 Lcom/nuvio/tv/data/local/*DiscoverStore*;
 HSPLcom/nuvio/tv/data/local/*DiscoverStore*;->**(**)**
 Lcom/nuvio/tv/data/local/*DiscoverMixStore*;
