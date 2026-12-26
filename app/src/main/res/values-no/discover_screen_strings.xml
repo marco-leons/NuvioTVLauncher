@@ -191,4 +191,11 @@
     <string name="discover_country_empty">Ingenting å vise for %1$s akkurat nå</string>
     <string name="discover_country_empty_sub">Prøv igjen senere, eller bytt land.</string>
     <string name="discover_regional">"Regionalt"</string>
+    <string name="discover_pick_for_me">Velg for meg</string>
+    <string name="discover_pick_time_question">Hvor mye tid har du?</string>
+    <string name="discover_pick_evening">Hele kvelden</string>
+    <string name="discover_pick_any_mood">Hva som helst</string>
+    <string name="discover_pick_nothing_sub">Velg mer tid eller en annen stemning.</string>
+    <string name="discover_pick_empty">Det er ingenting igjen på listene dine</string>
+    <string name="discover_pick_empty_sub">Legg til filmer og serier i biblioteket, så kan de dukke opp her.</string>
 </resources>

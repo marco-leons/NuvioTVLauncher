@@ -188,4 +188,11 @@
     <string name="discover_country_empty">%1$s 目前没有可显示的内容</string>
     <string name="discover_country_empty_sub">请稍后重试或更改国家/地区。</string>
     <string name="discover_regional">"地区"</string>
+    <string name="discover_pick_for_me">帮我挑</string>
+    <string name="discover_pick_time_question">你有多少时间？</string>
+    <string name="discover_pick_evening">整个晚上</string>
+    <string name="discover_pick_any_mood">都可以</string>
+    <string name="discover_pick_nothing_sub">选择更长的时间或换一种心情。</string>
+    <string name="discover_pick_empty">你的列表里没有可看的了</string>
+    <string name="discover_pick_empty_sub">把电影和剧集添加到你的媒体库，它们就可能出现在这里。</string>
 </resources>

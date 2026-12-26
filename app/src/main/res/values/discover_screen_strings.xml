@@ -191,4 +191,11 @@
     <string name="discover_country_setting">Show My Country in Discover</string>
     <string name="discover_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your Android TV is set to; Change Country on the page picks another.</string>
     <string name="licenses_attributions_justwatch_body">Streaming availability data from JustWatch.</string>
+    <string name="discover_pick_for_me">Pick for me</string>
+    <string name="discover_pick_time_question">How much time do you have?</string>
+    <string name="discover_pick_evening">All evening</string>
+    <string name="discover_pick_any_mood">Anything</string>
+    <string name="discover_pick_nothing_sub">Choose more time or another mood.</string>
+    <string name="discover_pick_empty">Nothing left on your lists</string>
+    <string name="discover_pick_empty_sub">Add movies and shows to your library, and they can come up here.</string>
 </resources>

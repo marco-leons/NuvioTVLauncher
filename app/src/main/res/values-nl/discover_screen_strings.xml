@@ -191,4 +191,11 @@
     <string name="discover_country_empty">Nu niets te tonen voor %1$s</string>
     <string name="discover_country_empty_sub">Probeer het later opnieuw of wijzig het land.</string>
     <string name="discover_regional">"Regionaal"</string>
+    <string name="discover_pick_for_me">Kies voor mij</string>
+    <string name="discover_pick_time_question">Hoeveel tijd heb je?</string>
+    <string name="discover_pick_evening">De hele avond</string>
+    <string name="discover_pick_any_mood">Maakt niet uit</string>
+    <string name="discover_pick_nothing_sub">Kies meer tijd of een andere stemming.</string>
+    <string name="discover_pick_empty">Er staat niets meer op je lijsten</string>
+    <string name="discover_pick_empty_sub">Voeg films en series toe aan je bibliotheek, dan kunnen ze hier verschijnen.</string>
 </resources>

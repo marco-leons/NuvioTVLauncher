@@ -194,4 +194,11 @@
     <string name="discover_country_empty">Trenutačno nema ničega za %1$s</string>
     <string name="discover_country_empty_sub">Pokušaj kasnije ili promijeni zemlju.</string>
     <string name="discover_regional">"Regionalno"</string>
+    <string name="discover_pick_for_me">Izaberi za mene</string>
+    <string name="discover_pick_time_question">Koliko vremena imaš?</string>
+    <string name="discover_pick_evening">Cijelo veče</string>
+    <string name="discover_pick_any_mood">Bilo šta</string>
+    <string name="discover_pick_nothing_sub">Izaberi više vremena ili drugo raspoloženje.</string>
+    <string name="discover_pick_empty">Na tvojim listama nema više ničega</string>
+    <string name="discover_pick_empty_sub">Dodaj filmove i serije u biblioteku i mogu se pojaviti ovdje.</string>
 </resources>

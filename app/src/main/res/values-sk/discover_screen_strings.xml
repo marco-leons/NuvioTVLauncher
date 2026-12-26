@@ -197,4 +197,11 @@
     <string name="discover_country_empty">Pre %1$s teraz niet čo zobraziť</string>
     <string name="discover_country_empty_sub">Skúste to neskôr alebo zmeňte krajinu.</string>
     <string name="discover_regional">"Regionálne"</string>
+    <string name="discover_pick_for_me">Vyber za mňa</string>
+    <string name="discover_pick_time_question">Koľko máš času?</string>
+    <string name="discover_pick_evening">Celý večer</string>
+    <string name="discover_pick_any_mood">Čokoľvek</string>
+    <string name="discover_pick_nothing_sub">Zvoľ viac času alebo inú náladu.</string>
+    <string name="discover_pick_empty">Na tvojich zoznamoch už nič nie je</string>
+    <string name="discover_pick_empty_sub">Pridaj si do knižnice filmy a seriály a môžu sa objaviť tu.</string>
 </resources>

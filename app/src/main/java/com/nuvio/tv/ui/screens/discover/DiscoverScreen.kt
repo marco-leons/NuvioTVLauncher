@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Groups
@@ -117,6 +118,7 @@ private const val TAB_TASTE = "tab_taste"
 private const val TAB_MOOD = "mood_"
 private const val TAB_TUNE = "tune_"
 private const val TAB_SURPRISE = "tab_surprise"
+private const val TAB_PICK = "tab_pick"
 private const val TAB_FILTERS = "tab_filters"
 private const val ASK_INPUT = "ask_input"
 private const val CHOOSING_LENGTH = "length"
@@ -192,6 +194,16 @@ fun DiscoverScreen(
     LaunchedEffect(countryOpen) { if (countryOpen) countryModel.refresh() }
     LaunchedEffect(countryState.on) { if (!countryState.on) countryOpen = false }
     BackHandler(enabled = countryOpen) { countryOpen = false }
+    var pickOpen by rememberSaveable { mutableStateOf(false) }
+    val pickModel = if (pickOpen) hiltViewModel<DiscoverPickForMeViewModel>() else null
+    val pickState = pickModel?.state?.collectAsStateWithLifecycle()?.value
+    LaunchedEffect(pickModel, state.answers.family, state.kids) { pickModel?.setFamily(state.answers.family, state.kids) }
+    BackHandler(enabled = pickOpen) {
+        if (pickModel?.back() != true) {
+            viewModel.focusKey = TAB_PICK
+            pickOpen = false
+        }
+    }
     // One modifier per key, kept: a new one on every pass would stop each word, tab and tile from skipping.
     val focusModifiers = remember { HashMap<String, Modifier>() }
     fun focus(key: String): Modifier = focusModifiers.getOrPut(key) {
@@ -204,7 +216,7 @@ fun DiscoverScreen(
     BackHandler(enabled = showThumbs) { showThumbs = false }
     BackHandler(enabled = !showThumbs && (state.surprise || state.moreLike != null || state.asking)) { viewModel.backToMoods() }
     // Each of these is left with Back (the handlers around here).
-    com.nuvio.tv.mobile.MobileInnerPage((mixesOpen && !startOnMixes) || countryOpen || showThumbs || state.surprise || state.moreLike != null || state.asking || (!startOnTaste && state.tab == DiscoverTab.Taste))
+    com.nuvio.tv.mobile.MobileInnerPage((mixesOpen && !startOnMixes) || countryOpen || pickOpen || showThumbs || state.surprise || state.moreLike != null || state.asking || (!startOnTaste && state.tab == DiscoverTab.Taste))
     LaunchedEffect(state.askFailure) { if (state.askFailure == AskFailure.NO_KEY) onAsk?.invoke() }
 
     LaunchedEffect(Unit) {
@@ -215,8 +227,8 @@ fun DiscoverScreen(
     }
     BackHandler(enabled = !showThumbs && !statsOpen && !startOnTaste && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null && !state.asking) { viewModel.leaveTaste() }
     BackHandler(enabled = statsOpen && !showThumbs) { statsOpen = false }
-    LaunchedEffect(state.surprise, state.moreLike != null, state.asking, state.pinFor, showThumbs, statsOpen, state.tab == DiscoverTab.Taste, mixesOpen, countryOpen) {
-        if (state.pinFor != null || showThumbs || statsOpen || state.asking || mixesOpen || countryOpen) return@LaunchedEffect
+    LaunchedEffect(state.surprise, state.moreLike != null, state.asking, state.pinFor, showThumbs, statsOpen, state.tab == DiscoverTab.Taste, mixesOpen, countryOpen, pickOpen) {
+        if (state.pinFor != null || showThumbs || statsOpen || state.asking || mixesOpen || countryOpen || pickOpen) return@LaunchedEffect
         val first = if (state.surprise) DISCOVER_FOCUS_THREE_MORE else DISCOVER_FOCUS_FOR_YOU
         repeat(FOCUS_TRIES) {
             val target = requesters[viewModel.focusPending ?: viewModel.focusKey] ?: requesters[first]
@@ -282,7 +294,11 @@ fun DiscoverScreen(
         val compact = maxHeight < COMPACT_PAGE
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
-            picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
+            picture = when {
+                onTaste -> taste?.summary?.backdrops?.firstOrNull()
+                pickOpen -> settledMixArt(pickState?.focusedPick?.backdrop ?: state.hero?.pick?.backdrop)
+                else -> state.hero?.pick?.backdrop
+            },
             wide = onTaste,
             phoneShare = if (onTaste) PHONE_PICTURE_TASTE else PHONE_PICTURE
         )
@@ -329,12 +345,14 @@ fun DiscoverScreen(
                     onTaste -> null
                     mixesOpen -> readyState?.let { entry(discoverReadyTabKey(it)) }
                     countryOpen -> entry(discoverCountryTabKey(countryState))
+                    pickOpen -> pickState?.let { entry(discoverPickEntryKey(it)) }
                     state.asking -> entry(ASK_INPUT)
                     else -> (tabs.firstOrNull { it.selected } ?: tabs.firstOrNull())?.let { entry(it.key) }
                 },
                 onWatch = {
                     mixesOpen = false
                     countryOpen = false
+                    pickOpen = false
                     // From Your Taste a kind goes to its picks. Pressing the kind already on would switch it off.
                     if (onTaste) viewModel.focusTab(DiscoverTab.ForYou)
                     if (state.answers.watch != it) viewModel.pressWatch(it)
@@ -343,6 +361,7 @@ fun DiscoverScreen(
                     {
                         mixesOpen = false
                         countryOpen = false
+                        pickOpen = false
                         viewModel.openAsk()
                     }
                 },
@@ -358,17 +377,20 @@ fun DiscoverScreen(
                 onOpenTaste = {
                     mixesOpen = false
                     countryOpen = false
+                    pickOpen = false
                     viewModel.focusTab(DiscoverTab.Taste)
                 },
                 mixesOn = mixesOpen,
                 onMixes = {
                     countryOpen = false
+                    pickOpen = false
                     mixesOpen = true
                 },
                 regional = countryState.on,
                 countryOn = countryOpen,
                 onCountry = {
                     mixesOpen = false
+                    pickOpen = false
                     countryOpen = true
                 }
             )
@@ -426,6 +448,34 @@ fun DiscoverScreen(
                     onLongPress = { posterOptions.controller.show(it.pick.toPreview(), null) }
                 )
                 key(countryState.country) { DiscoverCountryFirstFocus(countryState, viewModel.focusKey, entry) }
+            } else if (pickOpen) {
+                if (pickModel != null && pickState != null) DiscoverPickForMe(
+                    state = pickState,
+                    viewModel = pickModel,
+                    kids = state.kids,
+                    family = state.answers.family,
+                    page = heroBox.weight(1f),
+                    place = heroPlace,
+                    tileHeight = stripHeight,
+                    focus = ::focus,
+                    entry = entry,
+                    lastFocus = viewModel.focusKey,
+                    onOpen = ::openPick,
+                    onLongPress = { posterOptions.controller.show(it.toPreview(), null) }
+                ) { shown, logo ->
+                    DiscoverHeroBlock(
+                        shown = shown,
+                        logo = logo,
+                        compact = compact,
+                        ratingsOn = discoverProfile.settings.ratingsEnabled,
+                        rating = discoverProfile.rating("tmdb:${shown.pick.tmdbId}"),
+                        focus = ::focus,
+                        controller = posterOptions.controller,
+                        onOpen = { openPick(shown.pick) },
+                        onRate = { rate(shown.pick, it) },
+                        kind = stringResource(R.string.discover_pick_for_me)
+                    )
+                }
             } else if (onTaste) {
                 if (taste != null && tasteModel != null) DiscoverTastePage(
                     state = taste,
@@ -463,6 +513,7 @@ fun DiscoverScreen(
                             when {
                                 state.asking -> viewModel.backToMoods()
                                 item.key == TAB_SURPRISE -> viewModel.surprise()
+                                item.key == TAB_PICK -> pickOpen = true
                                 item.key == TAB_FILTERS -> onOpenPicker()
                                 item.key == DISCOVER_FOCUS_THREE_MORE -> viewModel.threeMore()
                                 item.key.startsWith(TAB_TUNE) -> DiscoverTune.entries.firstOrNull { it.code == item.key.removePrefix(TAB_TUNE) }?.let(viewModel::pressTune)
@@ -580,6 +631,7 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
             add(DiscoverTabItem(TAB_MOOD + mood.code, stringResource(mood.labelRes), tab == DiscoverTab.Feeling(mood)))
         }
         add(DiscoverTabItem(TAB_SURPRISE, stringResource(R.string.discover_tile_surprise), false, Icons.Default.AutoAwesome))
+        add(DiscoverTabItem(TAB_PICK, stringResource(R.string.discover_pick_for_me), false, Icons.AutoMirrored.Filled.PlaylistPlay))
         add(DiscoverTabItem(TAB_FILTERS, stringResource(R.string.discover_more_filters), false, Icons.Default.Tune))
     }
 }
@@ -670,7 +722,7 @@ internal fun DiscoverTopRow(
 
 /** What the page says in place of a title. */
 @Composable
-private fun DiscoverPageMessage(text: String, more: String? = null) {
+internal fun DiscoverPageMessage(text: String, more: String? = null) {
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
         Text(text, style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
         more?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary) }

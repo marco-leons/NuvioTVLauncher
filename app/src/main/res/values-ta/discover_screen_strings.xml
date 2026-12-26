@@ -190,4 +190,11 @@
     <string name="discover_country_setting">Discover-இல் என் நாட்டைக் காட்டு</string>
     <string name="discover_country_setting_sub">ஸ்ட்ரீம் செய்ய முதல் 10, திரையரங்குகளில் உள்ளவை, உங்கள் நாட்டில் தயாரானவை. உங்கள் Android TV-இல் அமைத்த நாட்டுடன் தொடங்கும்; பக்கத்தில் \'நாட்டை மாற்று\' வேறொன்றைத் தேர்ந்தெடுக்கும்.</string>
     <string name="discover_regional">"பிராந்தியம்"</string>
+    <string name="discover_pick_for_me">எனக்காகத் தேர்ந்தெடு</string>
+    <string name="discover_pick_time_question">உங்களுக்கு எவ்வளவு நேரம் உள்ளது?</string>
+    <string name="discover_pick_evening">மாலை முழுவதும்</string>
+    <string name="discover_pick_any_mood">எதுவானாலும்</string>
+    <string name="discover_pick_nothing_sub">அதிக நேரத்தை அல்லது வேறு மனநிலையைத் தேர்ந்தெடுக்கவும்.</string>
+    <string name="discover_pick_empty">உங்கள் பட்டியல்களில் எதுவும் மீதமில்லை</string>
+    <string name="discover_pick_empty_sub">உங்கள் நூலகத்தில் படங்களையும் தொடர்களையும் சேர்த்தால், அவை இங்கே வரலாம்.</string>
 </resources>

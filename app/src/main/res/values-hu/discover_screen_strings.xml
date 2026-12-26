@@ -191,4 +191,11 @@
     <string name="discover_country_empty">Jelenleg nincs mit mutatni itt: %1$s</string>
     <string name="discover_country_empty_sub">Próbáld újra később, vagy válts országot.</string>
     <string name="discover_regional">"Regionális"</string>
+    <string name="discover_pick_for_me">Válassz helyettem</string>
+    <string name="discover_pick_time_question">Mennyi időd van?</string>
+    <string name="discover_pick_evening">Egész este</string>
+    <string name="discover_pick_any_mood">Bármi</string>
+    <string name="discover_pick_nothing_sub">Válassz több időt vagy másik hangulatot.</string>
+    <string name="discover_pick_empty">Nem maradt semmi a listáidon</string>
+    <string name="discover_pick_empty_sub">Adj filmeket és sorozatokat a könyvtáradhoz, és itt megjelenhetnek.</string>
 </resources>

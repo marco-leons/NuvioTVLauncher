@@ -186,4 +186,11 @@
     <string name="discover_country_setting_sub">Un Top 10 en streaming, lo que está en cines y lo que se hace en el país configurado en tu Android TV</string>
     <string name="licenses_attributions_justwatch_body">Datos de disponibilidad en streaming de JustWatch.</string>
     <string name="discover_regional">"Regional"</string>
+    <string name="discover_pick_for_me">Elige por mí</string>
+    <string name="discover_pick_time_question">¿Cuánto tiempo tienes?</string>
+    <string name="discover_pick_evening">Toda la noche</string>
+    <string name="discover_pick_any_mood">Lo que sea</string>
+    <string name="discover_pick_nothing_sub">Elige más tiempo u otro ánimo.</string>
+    <string name="discover_pick_empty">No queda nada en tus listas</string>
+    <string name="discover_pick_empty_sub">Agrega películas y series a tu biblioteca y podrán aparecer aquí.</string>
 </resources>

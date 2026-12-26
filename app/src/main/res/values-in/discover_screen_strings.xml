@@ -188,4 +188,11 @@
     <string name="discover_country_empty">Tidak ada yang bisa ditampilkan untuk %1$s saat ini</string>
     <string name="discover_country_empty_sub">Coba lagi nanti, atau ubah negara.</string>
     <string name="discover_regional">"Regional"</string>
+    <string name="discover_pick_for_me">Pilihkan untuk saya</string>
+    <string name="discover_pick_time_question">Berapa banyak waktu Anda?</string>
+    <string name="discover_pick_evening">Sepanjang malam</string>
+    <string name="discover_pick_any_mood">Apa saja</string>
+    <string name="discover_pick_nothing_sub">Pilih waktu lebih lama atau suasana lain.</string>
+    <string name="discover_pick_empty">Tidak ada lagi di daftar Anda</string>
+    <string name="discover_pick_empty_sub">Tambahkan film dan serial ke pustaka Anda, dan semuanya bisa muncul di sini.</string>
 </resources>

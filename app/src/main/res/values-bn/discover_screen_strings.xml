@@ -190,4 +190,11 @@
     <string name="discover_country_setting">Discover-এ আমার দেশ দেখান</string>
     <string name="discover_country_setting_sub">স্ট্রিম করার শীর্ষ ১০, প্রেক্ষাগৃহে যা চলছে ও আপনার দেশে যা নির্মিত। আপনার Android TV-তে সেট করা দেশ দিয়ে শুরু হয়; পাতার \'দেশ বদলান\' দিয়ে অন্যটি বাছুন।</string>
     <string name="discover_regional">"আঞ্চলিক"</string>
+    <string name="discover_pick_for_me">আমার জন্য বেছে দিন</string>
+    <string name="discover_pick_time_question">আপনার হাতে কত সময় আছে?</string>
+    <string name="discover_pick_evening">পুরো সন্ধ্যা</string>
+    <string name="discover_pick_any_mood">যেকোনো কিছু</string>
+    <string name="discover_pick_nothing_sub">আরও বেশি সময় বা অন্য মেজাজ বেছে নিন।</string>
+    <string name="discover_pick_empty">আপনার তালিকায় আর কিছু নেই</string>
+    <string name="discover_pick_empty_sub">আপনার লাইব্রেরিতে সিনেমা ও সিরিজ যোগ করুন, সেগুলো এখানে আসতে পারে।</string>
 </resources>

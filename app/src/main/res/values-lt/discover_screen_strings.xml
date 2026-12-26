@@ -197,4 +197,11 @@
     <string name="discover_country_empty">Šiuo metu nėra ką rodyti: %1$s</string>
     <string name="discover_country_empty_sub">Bandykite vėliau arba pakeiskite šalį.</string>
     <string name="discover_regional">"Regioniniai"</string>
+    <string name="discover_pick_for_me">Parink man</string>
+    <string name="discover_pick_time_question">Kiek turi laiko?</string>
+    <string name="discover_pick_evening">Visas vakaras</string>
+    <string name="discover_pick_any_mood">Bet kas</string>
+    <string name="discover_pick_nothing_sub">Pasirink daugiau laiko arba kitą nuotaiką.</string>
+    <string name="discover_pick_empty">Tavo sąrašuose nieko nebeliko</string>
+    <string name="discover_pick_empty_sub">Pridėk filmų ir serialų į biblioteką, ir jie galės pasirodyti čia.</string>
 </resources>

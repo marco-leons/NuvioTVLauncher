@@ -191,4 +191,11 @@
     <string name="discover_country_empty">Şu anda %1$s için gösterilecek bir şey yok</string>
     <string name="discover_country_empty_sub">Daha sonra tekrar deneyin veya ülkeyi değiştirin.</string>
     <string name="discover_regional">"Bölgesel"</string>
+    <string name="discover_pick_for_me">Benim için seç</string>
+    <string name="discover_pick_time_question">Ne kadar vaktin var?</string>
+    <string name="discover_pick_evening">Bütün akşam</string>
+    <string name="discover_pick_any_mood">Ne olursa</string>
+    <string name="discover_pick_nothing_sub">Daha fazla süre ya da başka bir ruh hali seç.</string>
+    <string name="discover_pick_empty">Listelerinde bir şey kalmadı</string>
+    <string name="discover_pick_empty_sub">Kitaplığına film ve dizi ekle, burada çıkabilirler.</string>
 </resources>

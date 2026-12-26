@@ -188,4 +188,11 @@
     <string name="discover_country_empty">%1$sで表示できるものは今ありません</string>
     <string name="discover_country_empty_sub">後でもう一度試すか、国を変更してください。</string>
     <string name="discover_regional">"地域"</string>
+    <string name="discover_pick_for_me">選んでもらう</string>
+    <string name="discover_pick_time_question">時間はどのくらいありますか？</string>
+    <string name="discover_pick_evening">夜ずっと</string>
+    <string name="discover_pick_any_mood">なんでも</string>
+    <string name="discover_pick_nothing_sub">時間を長くするか、別の気分を選んでください。</string>
+    <string name="discover_pick_empty">リストに残っている作品はありません</string>
+    <string name="discover_pick_empty_sub">ライブラリに映画や番組を追加すると、ここに出てきます。</string>
 </resources>
