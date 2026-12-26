@@ -897,7 +897,7 @@
     <string name="iptv_settings_off">"Uit"</string>
     <string name="iptv_settings_calendar_subtitle_off">"Uit: geen bellen op programmapagina\'s, geen kaarten met nieuwe afleveringen op Home"</string>
     <string name="iptv_settings_calendar_subtitle_always">"Releasedatums van je programma\'s en films, bellen op programmapagina\'s en kaarten met nieuwe afleveringen op Home"</string>
-    <string name="iptv_settings_calendar_subtitle_automatic">"Verschijnt vanzelf in het menu zodra je programma\'s (kijkgeschiedenis, Bibliotheek of een bel) afleveringen krijgen"</string>
+    <string name="iptv_settings_calendar_subtitle_automatic">"Verschijnt vanzelf in het menu zodra er iets uitkomt van je programma\'s of films (kijkgeschiedenis, Bibliotheek of een bel)"</string>
     <string name="iptv_settings_always_in_the_menu">"Altijd in het menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"De gids, Opnames, de Live TV-rij op Home en zenders in Zoeken"</string>
     <string name="iptv_settings_sports_subtitle">"De Sportpagina, wedstrijdherinneringen en scores op de infobalk"</string>
@@ -926,15 +926,15 @@
     <string name="iptv_settings_on_demand_on_description">"In het menu, in Zoeken en in de streamlijst"</string>
     <string name="iptv_settings_on_demand_no_menu_description">"Geen pagina in het menu; nog wel in Zoeken en in de streamlijst"</string>
     <string name="iptv_settings_on_demand_off_description">"Nergens: geen pagina, geen zoekresultaten, niet in de streamlijst"</string>
-    <string name="iptv_settings_calendar_automatic_description">"In het menu zodra je programma\'s afleveringen krijgen"</string>
+    <string name="iptv_settings_calendar_automatic_description">"In het menu zodra er iets uitkomt van je programma\'s of films"</string>
     <string name="iptv_settings_calendar_always_description">"Inclusief Vandaag op tv, voordat je iets volgt"</string>
     <string name="iptv_settings_calendar_off_description">"Geen Agenda, geen bellen, geen kaarten met nieuwe afleveringen op Home"</string>
     <string name="iptv_settings_calendar_subtitle">"Wanneer de nieuwe afleveringen van je programma\'s en je films uitkomen (programma\'s waarvan je de bel hebt aangezet, je Bibliotheek en wat je kijkt)"</string>
     <string name="iptv_settings_on_home">"Op Home"</string>
     <string name="iptv_settings_new_episode_cards">"Kaarten met nieuwe afleveringen"</string>
     <string name="iptv_settings_new_episode_cards_subtitle">"Een kaart in Verder kijken als er een nieuwe aflevering is van een programma waarvan je de bel hebt aangezet. OK zoekt de bronnen ervan."</string>
-    <string name="iptv_settings_your_shows_in_upcoming_row">"Je programma\'s in de rij Binnenkort"</string>
-    <string name="iptv_settings_your_shows_in_upcoming_row_subtitle">"De volgende afleveringen van je programma\'s in de komende week, in de rij Binnenkort op Home"</string>
+    <string name="iptv_settings_your_shows_in_upcoming_row">"Je programma\'s en films in de rij Binnenkort"</string>
+    <string name="iptv_settings_your_shows_in_upcoming_row_subtitle">"Nieuwe afleveringen en films uit je lijsten in de komende week, in de rij Binnenkort op Home"</string>
     <string name="iptv_settings_the_calendar">"De Agenda"</string>
     <string name="iptv_settings_games_for_teams_you_follow">"Wedstrijden van teams die je volgt"</string>
     <string name="iptv_settings_games_for_teams_you_follow_subtitle">"De wedstrijden van je sportteams, met de zender die ze toont (geen hele competities). Scores volgen Scores verbergen in de sportinstellingen"</string>

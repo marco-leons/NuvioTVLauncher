@@ -85,10 +85,10 @@ class CalendarRepository @Inject constructor(
     val state: StateFlow<CalendarState> = _state.asStateFlow()
 
     /**
-     * Your shows (watch history, Library, bells) have episodes on the Calendar: the Calendar
+     * Your shows or movies (watch history, Library, bells) are on the Calendar: the Calendar
      * shows up in the side menu by itself.
      */
-    val hasShows: StateFlow<Boolean> = _state.map { st -> st.entries.any { it.kind == CalendarKind.EPISODE } }
+    val hasReleases: StateFlow<Boolean> = _state.map { st -> st.entries.any { it.kind != CalendarKind.GAME } }
         .distinctUntilChanged()
         .stateIn(scope, SharingStarted.Eagerly, false)
 

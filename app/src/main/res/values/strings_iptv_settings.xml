@@ -920,7 +920,7 @@
     <string name="iptv_settings_off">"Off"</string>
     <string name="iptv_settings_calendar_subtitle_off">"Off: no bells on show pages, no new-episode cards on Home"</string>
     <string name="iptv_settings_calendar_subtitle_always">"Release dates of your shows and movies, bells on show pages and new-episode cards on Home"</string>
-    <string name="iptv_settings_calendar_subtitle_automatic">"Shows up in the menu by itself once your shows (watch history, Library or a bell) have episodes coming"</string>
+    <string name="iptv_settings_calendar_subtitle_automatic">"Shows up in the menu by itself once your shows or movies (watch history, Library or a bell) have releases coming"</string>
     <string name="iptv_settings_always_in_the_menu">"Always in the menu"</string>
     <string name="iptv_settings_live_tv_subtitle">"The guide, Recordings, the Live TV row on Home and channels in Search"</string>
     <string name="iptv_settings_sports_subtitle">"The Sports page, game reminders and scores on the info bar"</string>
@@ -949,15 +949,15 @@
     <string name="iptv_settings_on_demand_on_description">"In the menu, in Search and in the stream list"</string>
     <string name="iptv_settings_on_demand_no_menu_description">"No page in the menu; still in Search and in the stream list"</string>
     <string name="iptv_settings_on_demand_off_description">"Nowhere: no page, no Search results, not in the stream list"</string>
-    <string name="iptv_settings_calendar_automatic_description">"In the menu once your shows have episodes coming"</string>
+    <string name="iptv_settings_calendar_automatic_description">"In the menu once your shows or movies have releases coming"</string>
     <string name="iptv_settings_calendar_always_description">"Including Airing Today, before you follow anything"</string>
     <string name="iptv_settings_calendar_off_description">"No Calendar, no bells, no new-episode cards on Home"</string>
     <string name="iptv_settings_calendar_subtitle">"When your shows\' new episodes and your movies come out (shows whose bell you rang, your Library, and what you\'re watching)"</string>
     <string name="iptv_settings_on_home">"On Home"</string>
     <string name="iptv_settings_new_episode_cards">"New Episode Cards"</string>
     <string name="iptv_settings_new_episode_cards_subtitle">"A card in Continue Watching when a new episode of a show whose bell you rang is out. OK finds its sources."</string>
-    <string name="iptv_settings_your_shows_in_upcoming_row">"Your Shows in the Upcoming Row"</string>
-    <string name="iptv_settings_your_shows_in_upcoming_row_subtitle">"The next episodes of your shows in the coming week, in Home\'s Upcoming row"</string>
+    <string name="iptv_settings_your_shows_in_upcoming_row">"Your Shows and Movies in the Upcoming Row"</string>
+    <string name="iptv_settings_your_shows_in_upcoming_row_subtitle">"New episodes and movies from your lists in the coming week, in Home\'s Upcoming row"</string>
     <string name="iptv_settings_the_calendar">"The Calendar"</string>
     <string name="iptv_settings_games_for_teams_you_follow">"Games for Teams You Follow"</string>
     <string name="iptv_settings_games_for_teams_you_follow_subtitle">"Your Sports teams\' games, with the channel showing them (not whole leagues). Scores follow Hide Scores in Sports settings"</string>

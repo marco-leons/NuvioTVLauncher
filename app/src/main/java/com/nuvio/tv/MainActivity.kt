@@ -1225,9 +1225,9 @@ open class MainActivity : ComponentActivity() {
                     val hasCalendarFollows by remember { derivedStateOf { calendarFollows.isNotEmpty() } }
                     val calendarOff = com.nuvio.tv.livetv.calendar.SideMenuPages.CALENDAR in
                         hiddenPages
-                    // ...or once your shows (watch history, Library) have episodes on it.
-                    val calendarHasShows = calendarRepository.get().hasShows.collectAsState().value
-                    val calendarInSidebar = !calendarOff && (hasCalendarFollows || calendarHasShows || liveTvSettingsNow.calendarInMenu)
+                    // ...or once your shows or movies (watch history, Library) are on it.
+                    val calendarHasReleases = calendarRepository.get().hasReleases.collectAsState().value
+                    val calendarInSidebar = !calendarOff && (hasCalendarFollows || calendarHasReleases || liveTvSettingsNow.calendarInMenu)
                     // Home can be taken off the menu once the app opens on another page.
                     // Anything that would go back to Home then goes to that page instead.
                     val startRouteNow = com.nuvio.tv.livetv.startup.StartPage.routeFor(liveTvSettingsNow, sportsInSidebar)

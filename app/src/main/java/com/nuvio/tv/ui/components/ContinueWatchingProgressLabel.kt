@@ -14,6 +14,10 @@ internal fun formatContinueWatchingProgressLabel(
 ): String {
     // A Calendar card for a movie you rang the bell on, now out to watch at home.
     if (progress.source == com.nuvio.tv.livetv.calendar.CalendarHomeFeed.SOURCE) return outNowLabel
+    // A movie in the Upcoming row: the day it comes out.
+    if (progress.source == com.nuvio.tv.livetv.calendar.CalendarHomeFeed.SOURCE_UPCOMING) {
+        return com.nuvio.tv.livetv.calendar.CalendarHomeFeed.upcomingMovieDate(progress.lastWatched)
+    }
     val effectiveDuration = progress.duration
     val effectivePosition = if (progress.position > 0L) {
         progress.position

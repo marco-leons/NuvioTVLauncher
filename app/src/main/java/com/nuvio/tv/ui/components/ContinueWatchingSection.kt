@@ -552,7 +552,7 @@ fun ContinueWatchingCard(
         }
     }
     val remainingText = progress?.let {
-        remember(it.position, it.duration, it.progressPercent) {
+        remember(it.position, it.duration, it.progressPercent, it.source, it.lastWatched) {
             formatContinueWatchingProgressLabel(
                 progress = it,
                 resumeLabel = strResume,

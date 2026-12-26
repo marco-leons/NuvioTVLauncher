@@ -133,5 +133,10 @@ internal fun CalendarRepository.publishHome() {
         .filter { it.kind == CalendarKind.MOVIE && it.followed && CalendarTag.AT_HOME in it.tags && !it.watched &&
             !it.day.isAfter(today) && !it.day.isBefore(today.minusDays(14)) }
         .distinctBy { it.contentId }
-    CalendarHomeFeed.publish(context.withAppLocale(), released, upcoming, movies)
+    // Movies on your lists coming out this week, in theaters or at home: the first of the two.
+    val upcomingMovies = if (!s.calendarUpcomingRow) emptyList() else _state.value.entries
+        .filter { it.kind == CalendarKind.MOVIE && !it.watched && whenOf(it) > now && !it.day.isAfter(today.plusDays(7)) }
+        .sortedBy { whenOf(it) }
+        .distinctBy { it.contentId }
+    CalendarHomeFeed.publish(context.withAppLocale(), released, upcoming, movies, upcomingMovies)
 }
