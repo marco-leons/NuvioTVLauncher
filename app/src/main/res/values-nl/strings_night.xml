@@ -13,5 +13,5 @@
     <string name="night_quiet">Zachtere luide scènes</string>
     <string name="night_quiet_desc">In films, live-tv en nuTube. Nuvio decodeert dan Dolby en DTS, dus er is geen Atmos.</string>
     <string name="night_apps">Ook andere apps dimmen</string>
-    <string name="night_apps_desc">Heeft de toegankelijkheidsservice van Nuvio nodig. Zet dit uit als video's in andere apps haperen.</string>
+    <string name="night_apps_desc">Heeft de toegankelijkheidsservice van Nuvio nodig. Zet dit uit als video\'s in andere apps haperen.</string>
 </resources>
