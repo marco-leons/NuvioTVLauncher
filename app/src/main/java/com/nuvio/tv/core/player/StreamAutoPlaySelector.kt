@@ -164,7 +164,7 @@ object StreamAutoPlaySelector {
             } else {
                 selectedPlugins.isEmpty() || stream.addonName in selectedPlugins
             }
-        }
+        }.lighterFirst()
         // Binge group matching takes priority over mode and source filters — even in MANUAL mode,
         // a persisted binge group should auto-play without showing the picker.
         // Search ALL streams, not just candidateStreams, since binge group reuse should

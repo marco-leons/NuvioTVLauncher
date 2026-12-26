@@ -158,6 +158,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.sports.SportsStrings.init(this)
         com.nuvio.tv.data.local.BadStreamLinks.init(this)
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)
+        com.nuvio.tv.core.player.LighterSources.init(this)
         com.nuvio.tv.livetv.sports.SportsLeagueLogos.install(this)
         com.nuvio.tv.core.player.PlaybackDeviceSupport.init(this)
         // The decoder and screen checks query the system once; do that now, off the main thread, so the first sort isn't slow.
@@ -206,6 +207,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         LocaleCache.localeTag = tag ?: ""
         com.nuvio.tv.core.night.NightSchedule.start(this)
         com.nuvio.tv.core.launcher.DataUsed.start(this)
+        com.nuvio.tv.core.color.ColorHelp.start(this)
+        com.nuvio.tv.livetv.ondemand.NewEpisodeDownloads.start(this)
         // Keep the chosen YouTube content region ready before the first feed request.
         com.nuvio.tv.youtube.YouTubeContentRegion.apply(this)
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate done")

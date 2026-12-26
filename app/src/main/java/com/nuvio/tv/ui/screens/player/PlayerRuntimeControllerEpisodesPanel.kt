@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
+import com.nuvio.tv.core.player.lighterFirst
 import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
@@ -434,13 +435,13 @@ internal fun PlayerRuntimeController.replacePreparedFlatStreams(
     ).firstOrNull()?.streams ?: streams
 }
 
-// Links marked dead on this TV leave the sources panel too.
+// Links marked dead on this TV leave the sources panel too, and with Lighter Sources on the heavy ones go last.
 internal fun List<Stream>.filterByAddon(addonName: String?): List<Stream> =
     (if (addonName == null) {
         this
     } else {
         filter { it.addonGroupName == addonName }
-    }).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
+    }).filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }.lighterFirst()
 
 internal fun PlayerRuntimeController.reloadEpisodeStreams() {
     val state = _uiState.value

@@ -26,9 +26,10 @@ class StreamListOrder private constructor(
             streams: List<Stream>,
             rules: DebridStreamPreferences?,
             lowQuality: LowQualityGroups,
+            minutes: Int? = null,
             keyOf: (Stream) -> String
         ): StreamListOrder {
-            val order = StreamQualityRank.order(streams, rules, lowQuality)
+            val order = StreamQualityRank.order(streams, rules, lowQuality, minutes)
             val position = HashMap<String, Int>(streams.size * 2)
             order.bestFirst.forEachIndexed { rank, index -> position.putIfAbsent(keyOf(streams[index]), rank) }
             val hidden = order.hidden.mapTo(HashSet()) { keyOf(streams[it]) }

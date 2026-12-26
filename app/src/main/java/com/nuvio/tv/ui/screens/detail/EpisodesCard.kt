@@ -100,6 +100,7 @@ internal fun EpisodeCard(
     imdbRating: Double? = null,
     isMarkedWatched: Boolean = false,
     isMarkedRewatched: Boolean = false,
+    isFiller: Boolean = false,
     blurUnwatched: Boolean = false,
     suppressMarquee: Boolean = false,
     cardMetrics: EpisodeCardMetrics,
@@ -269,9 +270,11 @@ internal fun EpisodeCard(
     }
     val strEpisode = stringResource(R.string.episodes_episode)
     val strUnavailable = stringResource(R.string.episodes_unavailable)
-    val episodeCode = remember(episode.episode, strEpisode) {
+    val strFiller = stringResource(R.string.episode_filler)
+    val episodeCode = remember(episode.episode, strEpisode, isFiller, strFiller) {
         val prefix = strEpisode.uppercase(Locale.getDefault())
-        episode.episode?.let { number -> "$prefix $number" } ?: prefix
+        val code = episode.episode?.let { number -> "$prefix $number" } ?: prefix
+        if (isFiller) "$code · ${strFiller.uppercase(Locale.getDefault())}" else code
     }
 
     val primaryColor = NuvioTheme.colors.Secondary

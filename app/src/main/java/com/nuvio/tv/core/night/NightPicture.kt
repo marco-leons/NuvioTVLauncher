@@ -112,7 +112,7 @@ internal object NightPicture {
 
     /** Every window of the app that's showing: its screens, dialogs and menus. */
     @SuppressLint("PrivateApi", "DiscouragedPrivateApi")
-    private fun windowRoots(): List<View> = runCatching {
+    internal fun windowRoots(): List<View> = runCatching {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) WindowInspector.getGlobalWindowViews()
         else {
             // The same list, before Android had a public way to ask for it.

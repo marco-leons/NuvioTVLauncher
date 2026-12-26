@@ -70,8 +70,9 @@ class PhoneLinkServer(
         shownPrompt.value = null
     }
 
-    /** To every connected phone; false when there is none. */
-    fun send(type: String, body: JsonObject): Boolean = open.values.map { it.send(type, body) }.any { it }
+    /** To every connected phone, or only the one with the id [to]; false when there is none. */
+    fun send(type: String, body: JsonObject, to: String? = null): Boolean =
+        (if (to == null) open.values.toList() else listOfNotNull(open[to])).map { it.send(type, body) }.any { it }
 
     fun disconnect(id: String) { open[id]?.close() }
 

@@ -89,6 +89,7 @@ fun EpisodesRow(
     isInteractive: Boolean = true
 ) {
     val dedupedEpisodes = remember(episodes) { episodes.distinctBy { it.id } }
+    val filler = com.nuvio.tv.data.repository.rememberFiller(dedupedEpisodes)
     var focusedEpisodeId by remember { mutableStateOf<String?>(null) }
     var optionsEpisode by remember { mutableStateOf<Video?>(null) }
     // Record and the Live TV options for the episode whose menu is open.
@@ -264,6 +265,7 @@ fun EpisodesRow(
                 imdbRating = imdbRating,
                 isMarkedWatched = isMarkedWatched,
                 isMarkedRewatched = isMarkedRewatched,
+                isFiller = episode.episode in filler,
                 blurUnwatched = blurUnwatchedEpisodes,
                 suppressMarquee = isOverlayOpen,
                 cardMetrics = cardMetrics,

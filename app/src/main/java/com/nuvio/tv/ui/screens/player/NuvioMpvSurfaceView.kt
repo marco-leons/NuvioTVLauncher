@@ -970,6 +970,7 @@ class NuvioMpvSurfaceView @JvmOverloads constructor(
         setVo(if (hi10pGnextSoftwareFallbackActive) MPV_VIDEO_OUTPUT_GPU_NEXT else MPV_VIDEO_OUTPUT_GPU)
         mpv.setOptionString("gpu-context", "android")
         mpv.setOptionString("opengl-es", "yes")
+        com.nuvio.tv.core.color.ColorHelp.mpvShader(context)?.let { mpv.setOptionString("glsl-shaders", it) }
         mpv.setOptionString("user-agent", PlayerMediaSourceFactory.DEFAULT_USER_AGENT)
         // Preserve native ASS/SSA styling behavior on MPV.
         mpv.setOptionString("sub-ass-override", "no")

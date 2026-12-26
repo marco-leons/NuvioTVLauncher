@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 58 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 59 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -74,6 +74,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LicensesAttributionsScreen.kt`
   - `SettingsDesignSystem.kt`
   - `SupportersContributorsScreen.kt`
+  - `TestPictures.kt`
   - `ThemeSamplePage.kt`
   - `ThemeUploadPage.kt`
 - `ui/screens/stream/`
@@ -89,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 334 in 199 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 336 in 201 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -119,6 +120,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
   - `MuiProviderTitle.kt`
+  - `NewEpisodeShowsRow.kt`
   - `OnDemandHomeScreen.kt` ×2
   - `OnDemandPlay.kt`
   - `PlaylistDownloadActions.kt`
@@ -240,6 +242,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ButtonCaptureDialog.kt` ×7
   - `ButtonMapperScreen.kt`
   - `ChannelRowSettings.kt` ×2
+  - `CheckMyDevice.kt`
   - `CustomThemeEditor.kt`
   - `DebridSettingsAuth.kt` ×2
   - `DebridSettingsDialogs.kt`
@@ -330,7 +333,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 241 in 61 files.
+`NuvioMenuRow`. 242 in 62 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -343,6 +346,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiNuvioMenus.kt` ×2
   - `MuiSearch.kt` ×3
 - `livetv/ondemand/`
+  - `NewEpisodeShowsRow.kt`
   - `PlaylistDownloadsScreen.kt` ×4
 - `livetv/record/`
   - `RecordingsDialogs.kt`
@@ -543,7 +547,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 62 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -579,6 +583,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
 - `livetv/ui/`
   - `LiveTvOverlayMode.kt`
 - `mobile/`
+  - `MobileListen.kt`
   - `MobileNuTubeCards.kt` ×3
   - `MobileRemote.kt`
   - `MobileRemoteKeys.kt` ×5

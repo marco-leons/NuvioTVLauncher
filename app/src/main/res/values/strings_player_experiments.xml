@@ -27,4 +27,66 @@
     <string name="player_buttons_hidden_note">Not in the player until you show it again.</string>
     <string name="player_buttons_more_note">What comes after the arrow stays out of sight until you press it.</string>
     <string name="player_buttons_reset">Reset</string>
+
+    <string name="lighter_sources">Lighter Sources First</string>
+    <string name="lighter_sources_sub">Sources too heavy for your internet go to the end of the list, and don\'t play by themselves while there is a lighter one. Nuvio learns the speed while you watch, or from Check My Device.</string>
+
+    <string name="mark_filler">Mark Filler Episodes</string>
+    <string name="mark_filler_sub">On an anime\'s page, episodes that aren\'t part of the story say Filler. This comes from MyAnimeList, which gets the show\'s number there.</string>
+    <string name="episode_filler">Filler</string>
+
+    <string name="new_episode_downloads">Download New Episodes</string>
+    <string name="new_episode_downloads_sub">New episodes of the shows you pick download by themselves once they are out, in the best quality that fits. While Nuvio plays something or another app is open, it waits.</string>
+    <string name="new_episode_shows">Shows to Download</string>
+    <string name="new_episode_shows_sub">Pick from the shows on your Calendar. Only episodes from that day on are downloaded.</string>
+    <string name="new_episode_shows_folder">Choose where downloads go first, then pick the shows.</string>
+    <string name="new_episode_shows_empty">There are no shows on your Calendar yet. Start watching one, or press the bell on its page.</string>
+    <string name="new_episode_shows_picked">On</string>
+
+    <string name="listen_on_phone">Listen on Your Phone</string>
+    <string name="listen_on_phone_sub">The picture on the TV, the sound in your phone\'s headphones. Open the remote in Nuvio on your phone and choose Listen on This Phone. The TV is silent meanwhile. It doesn\'t work with the MPV player.</string>
+    <string name="listen_start">Listen on This Phone</string>
+    <string name="listen_stop">Stop Listening</string>
+    <string name="listen_notification">Listening to your TV</string>
+    <string name="listen_waiting">Waiting for sound from the TV. Start a movie, episode or channel there. It doesn\'t work with the MPV player.</string>
+    <string name="listen_out_of_reach">The TV uses tunneled playback, which keeps the sound on the TV. Turn that off in the TV\'s playback settings.</string>
+    <string name="listen_switched_off">Turn on Listen on Your Phone on the TV first, in Experimental.</string>
+    <string name="listen_failed">The TV can\'t be reached, so its sound is back on the TV.</string>
+    <string name="listen_timing">Sound and picture</string>
+    <string name="listen_timing_later">Sound %1$d ms later</string>
+    <string name="listen_timing_earlier">Sound %1$d ms earlier</string>
+    <string name="listen_earlier">Play the sound earlier</string>
+    <string name="listen_later">Play the sound later</string>
+
+    <string name="color_help">Colors for Color Blindness</string>
+    <string name="color_help_sub">Moves the colors you can\'t tell apart to ones you can. It works in every app if you did the setup with your phone, otherwise in Nuvio and its videos, from the next one you start. HDR videos can then play without HDR.</string>
+    <string name="color_help_off">Off</string>
+    <string name="color_help_red">Red (Protanopia)</string>
+    <string name="color_help_green">Green (Deuteranopia)</string>
+    <string name="color_help_blue">Blue (Tritanopia)</string>
+
+    <string name="check_device">Check My Device</string>
+    <string name="check_device_sub">Tests your internet, sound and TV, and suggests the right settings.</string>
+    <string name="check_device_internet">Internet Speed</string>
+    <string name="check_device_internet_testing">Testing for about 10 seconds…</string>
+    <string name="check_device_internet_failed">The test didn\'t work. Press OK to try again.</string>
+    <string name="check_device_mbps">%1$d Mbps</string>
+    <string name="check_device_speed_huge">Fast enough for the biggest 4K files. Press OK to test again.</string>
+    <string name="check_device_speed_4k">Good for 4K. The very biggest files can stop now and then. Press OK to test again.</string>
+    <string name="check_device_speed_hd">Good for HD and small 4K files. Press OK to test again.</string>
+    <string name="check_device_speed_small">Good for small HD files. Press OK to test again.</string>
+    <string name="check_device_lighter">Suggested at this speed: sources too heavy for your internet go to the end of the list.</string>
+    <string name="check_device_left">Left Speaker</string>
+    <string name="check_device_right">Right Speaker</string>
+    <string name="check_device_speaker_sub">Press OK and listen: the sound should come from this side.</string>
+
+    <string name="test_pictures">Test Pictures</string>
+    <string name="test_pictures_sub">Three pictures to set your TV\'s brightness, contrast and motion by, in the TV\'s own menu.</string>
+    <string name="test_pictures_next">Next Picture</string>
+    <string name="test_picture_brightness">Brightness</string>
+    <string name="test_picture_brightness_about">There are six dark squares on black. If you miss some on the left, turn the TV\'s brightness up until you can just see them. If the black looks gray, turn it down.</string>
+    <string name="test_picture_contrast">Contrast</string>
+    <string name="test_picture_contrast_about">There are six light squares on white. If you miss some on the right, turn the TV\'s contrast down until you can just see them.</string>
+    <string name="test_picture_motion">Motion</string>
+    <string name="test_picture_motion_about">The bar should glide without jumps or a trail behind it. If it doesn\'t, try the TV\'s motion setting or its game mode.</string>
 </resources>

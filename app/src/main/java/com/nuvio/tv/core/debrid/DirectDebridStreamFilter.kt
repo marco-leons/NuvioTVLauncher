@@ -507,7 +507,7 @@ object DirectDebridStreamFilter {
             normalized == "hlg"
     }
 
-    private fun streamSize(stream: Stream): Long? =
+    internal fun streamSize(stream: Stream): Long? =
         StreamTextSizeParser.effectiveSizeBytes(stream)
 
     private fun streamSearchText(stream: Stream): String {

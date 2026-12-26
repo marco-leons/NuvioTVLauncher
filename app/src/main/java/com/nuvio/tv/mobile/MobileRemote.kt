@@ -69,6 +69,7 @@ import com.nuvio.tv.core.launcher.MappablePage
 import com.nuvio.tv.core.phonelink.PhoneLinkException
 import com.nuvio.tv.core.phonelink.TvLink
 import com.nuvio.tv.core.phonelink.TvLinkState
+import com.nuvio.tv.core.phonesound.PhoneSoundPlayer
 import com.nuvio.tv.core.tvremote.EverywhereState
 import com.nuvio.tv.core.tvremote.RemoteState
 import com.nuvio.tv.core.tvremote.TvRemote
@@ -89,6 +90,7 @@ import kotlinx.coroutines.launch
 internal interface TvRemoteEntryPoint {
     fun tvLink(): TvLink
     fun tvRemote(): TvRemote
+    fun phoneSound(): PhoneSoundPlayer
 }
 
 /** The phone as the TV's remote. Setting [open] shows it over whatever page is up. */
@@ -126,15 +128,16 @@ private fun MobileRemotePage(onClose: () -> Unit) {
     val chosen by link.selectedId.collectAsState()
     var step by remember { mutableStateOf<RemoteStep?>(RemoteStep.Tvs.takeIf { link.selectedId.value == null }) }
     MobileTouchDialog(onClose, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        RemoteLayout(remote, connection, chosen != null) { step = it }
+        RemoteLayout(remote, connection, chosen != null, entry.phoneSound()) { step = it }
         RemoteSteps(step, link, remote) { step = it }
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun RemoteLayout(remote: TvRemote, connection: TvLinkState, chosen: Boolean, onStep: (RemoteStep) -> Unit) {
+private fun RemoteLayout(remote: TvRemote, connection: TvLinkState, chosen: Boolean, sound: PhoneSoundPlayer, onStep: (RemoteStep) -> Unit) {
     val state by remote.state.collectAsState()
+    val listening by sound.state.collectAsState()
     val connected = connection is TvLinkState.Connected
     val page = remember { FocusRequester() }
     val field = remember { FocusRequester() }
@@ -144,13 +147,14 @@ private fun RemoteLayout(remote: TvRemote, connection: TvLinkState, chosen: Bool
     LaunchedEffect(typing, state.box == null) { if (!typing) requestFocusWhenReady(page) }
     BoxWithConstraints(
         Modifier.fillMaxSize().background(NuvioTheme.colors.Background).systemBarsPadding().imePadding()
-            .onPreviewKeyEvent { connected && remote.takeVolumeKey(it.nativeKeyEvent) }
+            .onPreviewKeyEvent { connected && !listening.listening && remote.takeVolumeKey(it.nativeKeyEvent) }
             .focusRequester(page).focusable() // theme-check: ok: a phone's page, it only listens for the volume buttons
     ) {
         val wide = maxWidth > maxHeight
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             RemoteTop(remote, connection, state, chosen, field, onStep)
             RemoteNotice(connection, state, onStep)
+            ListenHere(sound, connection)
             val box = state.box
             val onHome = { onStep(RemoteStep.Home) }.takeIf { (connection as? TvLinkState.Connected)?.features.orEmpty().contains(TvHomeFeature.PREFIX) }
             if (connected && box != null) RemoteTextField(box, remote, field, Modifier.padding(horizontal = NuvioTheme.spacing.lg))

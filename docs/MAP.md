@@ -208,6 +208,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AskService.kt`: AskTransport, OkHttpAskTransport, AskItem, AskSummaryOutcome, AskOutcome, AskTitleLookup, TmdbAskTitleLookup, AskEngine, askReserveMicroUsd(), plausibleYear(), +2
 - `AskSpend.kt`: AskMeter, AskSpend, askWithinLimit(), askMicroUsdPerToken(), askReplyCostMicroUsd()
 - `AskTitleMatch.kt`: normaliseTitle(), AskSeen, askSeenName(), bestTitleMatch()
+- `AskWatching.kt`: RecapMaterial, AskTranslation, buildRecapPrompt(), parseRecap(), buildTranslatePrompt(), parseTranslation()
 
 ## tv/core/discover/sync
 
@@ -300,7 +301,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/night
 
-- `NightAudio.kt`: canBeDecodedForNight(), NightAudioSink, followNightAudio()
+- `NightAudio.kt`: soundMustBeDecoded, canBeDecodedForNight(), NightAudioSink, followNightAudio()
 - `NightPicture.kt`: NightPicture
 - `NightSchedule.kt`: NightSchedule
 
@@ -949,6 +950,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
 - `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS
+- `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
 - `ScreensaverExperimentalSettings.kt`: SCREENSAVER_EXPERIMENTS
 
 ## tv/ui/screens/home
@@ -1038,6 +1040,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
+- `PauseCast.kt`: CAST_WITH_PHOTOS, EpisodeCast, pauseCast, loadEpisodeCast(), PauseCastPhotos()
+- `PlayerButtons.kt`: PlayerButton, PlayerButtonLayout, PlayerButtons
+- `PlayerButtonsEditor.kt`: PlayerButtonsEditor()
+- `PlayerButtonsRow.kt`: PlayerButtonAction, PlayerButtonsRow()
 - `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
 - `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
@@ -1058,14 +1064,17 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerNuTubeRefresh.kt`: nuTubeVideoId(), tryNuTubeStreamRefresh(), nuTubeErrorMessage()
 - `PlayerRuntimeControllerNuTubeStart.kt`: startNuTubePlayback()
 - `PlayerRuntimeControllerOverlays.kt`: scheduleHideControls(), showSubtitleDelayOverlay(), hideSubtitleDelayOverlay(), adjustSubtitleDelay(), resetSubtitleDelay(), setSubtitleDelayMs(), scheduleHideSubtitleDelayOverlay(), schedulePauseOverlay(), cancelPauseOverlay(), onUserInteraction(), +1
+- `PlayerRuntimeControllerRecap.kt`: RECAP_IN_PLAYER, PlayerRecap, RECAP_SPOKEN_LIMIT, spokenSoFar(), earlierEpisodes(), showRecap(), closeRecap()
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
+- `PlayerRuntimeControllerSkipBackSubtitles.kt`: SUBTITLES_ON_SKIP_BACK, SKIP_BACK_REACH_MS, skipBackSubtitlesUntil(), SkipBackSubtitles, showSubtitlesForSkipBack()
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
 - `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
 - `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
+- `PlayerRuntimeControllerTranslatedSubtitles.kt`: TRANSLATED_SUBTITLES, isTranslated, isTranslatedSubtitle, TRANSLATE_LINES, TRANSLATE_LINES_NOW, nextLinesToTranslate(), translationLocale(), offerTranslatedSubtitle(), startTranslatedSubtitle(), translatedCues(), +1
 - `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
 - `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
@@ -1075,7 +1084,9 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSurfaces.kt`: MpvPlayerSurface(), ExoPlayerSurface(), SUBTITLE_CONTROLS_LIFT, SUBTITLE_CONTROLS_GAP, SUBTITLE_TITLE_MARGIN, reportRightEdge(), reportSubtitleClearance(), measureSubtitleBlockPx(), setAssOverlayVisibility()
 - `PlayerTimeFormat.kt`: formatTime()
 - `PlayerVideoZoom.kt`: VideoZoom, VideoZoomAxis, SurfaceZoomTransform, VideoZoomPolicy
+- `PlayerWatchingAids.kt`: PlayerWatchingAids, PlayerAskEntryPoint, playerAsk(), readableSubtitles(), subtitlesToRead(), spokenLines(), embeddedSpokenLines()
 - `PrefetchWindowStore.kt`: PrefetchWindowStore
+- `RecapDialog.kt`: rememberRecapReady(), RecapDialog()
 - `SecondSubtitleAuto.kt`: watchSecondSubtitleAuto()
 - `SevenBandEqualizerAudioProcessor.kt`: SevenBandEqualizerAudioProcessor
 - `SubtitleSelectionCards.kt`: SubtitleLanguageCard(), SubtitleOptionCard(), OverlayLoadingCard(), OverlayEmptyCard(), OverlaySectionCard()
@@ -1158,6 +1169,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
+- `ArrangeStrip.kt`: movedTo()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
 - `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), recentAppsActionOption(), nowPlayingActionOptions()
@@ -1434,6 +1446,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AskRecipeTest.kt`: AskRecipeTest
 - `AskSpendTest.kt`: AskSpendTest
 - `AskSwitchTest.kt`: AskSwitchTest
+- `AskWatchingTest.kt`: AskWatchingTest
 
 ## app/src/test/java/com/nuvio/tv/core/discover/sync
 
@@ -1741,6 +1754,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ExperimentalSettingsScreenTest.kt`: ExperimentalSettingsScreenTest
 - `HomeExperimentsTest.kt`: HomeExperimentsTest
+- `PlayerExperimentsTest.kt`: PlayerExperimentsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
@@ -1771,6 +1785,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
+- `WatchingAidsRulesTest.kt`: WatchingAidsRulesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
 
@@ -2257,6 +2272,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PremiumizeCloudLibraryProviderApi.kt`: PremiumizeCloudLibraryProviderApi, premiumizeCloudItemsFromFiles()
 - `TorboxCloudLibraryProviderApi.kt`: TorboxCloudLibraryProviderApi, toCloudLibraryItem(), toCloudLibraryFile(), torboxRequestIdParameterName(), scalarString(), isPlayableCloudFile()
 
+## tv/core/color
+
+- `ColorHelp.kt`: ColorSight, COLOR_HELP, ColorHelp
+
 ## tv/core/debrid
 
 - `DebridDeviceAuth.kt`: DebridDeviceAuthorization, DebridDeviceAuthorizationTokenResult
@@ -2304,10 +2323,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
-## tv/core/discover/ask
-
-- `AskWatching.kt`: RecapMaterial, AskTranslation, buildRecapPrompt(), parseRecap(), buildTranslatePrompt(), parseTranslation()
-
 ## tv/core/image
 
 - `CollectionCoverNetworkClient.kt`: collectionCover(), CollectionCoverNetworkClient
@@ -2349,6 +2364,16 @@ shared helpers: `docs/HELPERS.md`.
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync
 - `StalkerPartyPrivacy.kt`: redactStalkerPartyMedia()
 
+## tv/core/phonesound
+
+- `PhoneSound.kt`: LISTEN_ON_PHONE, SoundPiece, SoundClock, PhoneSound
+- `PhoneSoundFeature.kt`: PhoneSoundFeature, PhoneSoundModule
+- `PhoneSoundPlayer.kt`: ListenState, PhoneSoundPlayer
+- `PhoneSoundService.kt`: PhoneSoundService
+- `PhoneSoundSink.kt`: PhoneSoundSink
+- `PhoneSoundTrack.kt`: PhoneSoundTrack
+- `SoundTiming.kt`: TvClock, SoundAligner
+
 ## tv/core/player
 
 - `AdaptiveVodBufferLimit.kt`: AdaptiveVodBufferLimit
@@ -2374,6 +2399,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LetterboxDetector.kt`: LetterboxDetector, LetterboxSampler, LetterboxTracker
 - `LetterboxRenderPolicy.kt`: PlayerWindowBackdrop
 - `LibassWorkerPolicy.kt`: LibassWorkerPolicy
+- `LighterSources.kt`: LIGHTER_SOURCES, LighterSources, lighterFirst()
 - `LocalTrailerPlayerPool.kt`: LocalTrailerPlayerPool
 - `MatroskaAfrProbe.kt`: MatroskaAfrProbe
 - `MovieStartupTrace.kt`: MovieSourceFailure, MovieStartupStep, MovieStartupTrace
@@ -2836,6 +2862,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonEpisodeListService.kt`: AddonEpisodeListService
 - `AddonEventDispatcher.kt`: AddonPlayerAction, AddonLibraryAction, AddonPlayerEventTarget, ADDON_PLAYER_RESOURCE, ADDON_LIBRARY_RESOURCE, isTrackingAddon, AddonEventDispatcher, libraryVideoIdChunks(), buildAddonEventUrl()
 - `AddonRepositoryImpl.kt`: AddonRepositoryImpl
+- `AnimeFiller.kt`: MARK_FILLER, AnimeFiller, AnimeFillerEntryPoint, rememberFiller()
 - `CatalogRepositoryImpl.kt`: CatalogRepositoryImpl
 - `EpisodeRatingsAlignment.kt`: AddonEpisodeAirDate, ExternalEpisodeRating, alignEpisodeRatings()
 - `GitHubContributorsRepository.kt`: GitHubContributor, GitHubContributorsRepository
@@ -3221,6 +3248,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiDownloads.kt`: MUI_DL_ALL, MUI_DL_MOVIES, MUI_DL_SERIES, MUI_DL_VIDEOS, MUI_DL_MUSIC, MuiDownloadsHeader(), MuiDownloadingNow(), MuiDownloadsTab()
 - `MuiProviderTitle.kt`: MuiProviderTitle()
 - `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiPlaylistButton(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
+- `NewEpisodeDownloads.kt`: NEW_EPISODE_DOWNLOADS, NewEpisodeShows, pickId, NewEpisodeDownloads
+- `NewEpisodeShowsRow.kt`: NewEpisodeShowsRow()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
@@ -3553,6 +3582,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `MobileListen.kt`: ListenHere(), ListenCard()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3764,10 +3797,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
 
-## tv/ui/screens/experimental
-
-- `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
-
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
@@ -3872,7 +3901,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ParallelRangeDataSource.kt`: ParallelRangeDataSource
 - `ParallelRangeRetryAfter.kt`: ParallelRangeRetryAfter
 - `ParentalGuideOverlay.kt`: ParentalGuideOverlay()
-- `PauseCast.kt`: CAST_WITH_PHOTOS, EpisodeCast, pauseCast, loadEpisodeCast(), PauseCastPhotos()
 - `PauseOverlay.kt`: PauseOverlay(), mergePauseCast()
 - `PeakLimiter.kt`: PeakLimiter
 - `PlaybackConnectionEvents.kt`: PlaybackConnectionEventListener, PlaybackConnectionEvents
@@ -3886,9 +3914,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerAutoplaySessionRules.kt`: nextConsecutiveAutoPlayCount()
 - `PlayerBadges.kt`: rememberPlayerBadges(), PlayerBadges()
 - `PlayerBitrateEstimator.kt`: PlayerBitrateEstimator
-- `PlayerButtons.kt`: PlayerButton, PlayerButtonLayout, PlayerButtons
-- `PlayerButtonsEditor.kt`: PlayerButtonsEditor()
-- `PlayerButtonsRow.kt`: PlayerButtonAction, PlayerButtonsRow()
 - `PlayerChapters.kt`: PlayerChapter, PlayerChapters
 - `PlayerContentEndPolicy.kt`: ContentEndSegmentTypes, contentEndPercent(), CONTENT_END_TOLERANCE_SECONDS, contentEndWithTolerance(), currentContentEndPercent()
 - `PlayerControlFocus.kt`: PlayerControlFocus, controlsVisible()
@@ -3929,11 +3954,9 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerObservers.kt`: SubtitleFetchRequest, buildSubtitleFetchRequest(), fetchAddonSubtitlesNow(), fetchAddonSubtitles(), refreshSubtitlesForCurrentEpisode(), withStreamSidecarSubtitles(), filterToVisibleAddonSubtitles(), observeBlurUnwatchedEpisodes(), observeEpisodeOptionsOverlayStyle(), observeEpisodeWatchProgress(), +28
 - `PlayerRuntimeControllerParty.kt`: partyKey, canUseParty, isPartySynced, isPartyControlLocked, partyBlocksControl(), showPartyMessage(), showPartyPanel(), dismissPartyPanel(), toggleOwnPlayback(), ownSeekTarget(), +9
 - `PlayerRuntimeControllerPlaybackEvents.kt`: WATCH_PROGRESS_SAVE_INTERVAL_MS, skipActiveInterval(), skipInterval(), resetPostPlayStateAfterPlaybackEnded(), shouldResetPostPlayStateAfterPlaybackEnded(), shouldTreatAsNaturalPlaybackCompletion(), isShortPlaceholderDuration(), skipYouTubeSponsorSegment(), captureOnDemandPlaybackMemorySnapshot(), capturePlaybackMemorySnapshot(), +8
-- `PlayerRuntimeControllerRecap.kt`: RECAP_IN_PLAYER, PlayerRecap, RECAP_SPOKEN_LIMIT, spokenSoFar(), earlierEpisodes(), showRecap(), closeRecap()
 - `PlayerRuntimeControllerRemote.kt`: setRemotePaused(), cancelRemoteNativeGesture()
 - `PlayerRuntimeControllerScrobble.kt`: preparePlaybackBeforeStart(), warmTraktEpisodeMappingForCurrentPlayback(), currentEpisodeMappingCacheKey()
 - `PlayerRuntimeControllerServer.kt`: reportServerPlayback(), stopServerPlayback(), isServerStream, hasBurnedInServerSubtitle, serverPlaybackSummary(), newerServerProgress(), serverImdbId(), streamAddonsFor(), streamSourceOrder(), serverSourceNames(), +5
-- `PlayerRuntimeControllerSkipBackSubtitles.kt`: SUBTITLES_ON_SKIP_BACK, SKIP_BACK_REACH_MS, skipBackSubtitlesUntil(), SkipBackSubtitles, showSubtitlesForSkipBack()
 - `PlayerRuntimeControllerSourceFallback.kt`: scheduleSourceStartupTimeout(), restartSourceFallback(), showErrorUnlessSourceFallback(), tryFallbackToNextSourceAfterError(), nextSourceFallbackCandidate(), sourceFallbackKey()
 - `PlayerRuntimeControllerStartup.kt`: attachHostActivity(), startInitialPlaybackIfNeeded(), currentHostActivity()
 - `PlayerRuntimeControllerStillWatching.kt`: shouldEnterStillWatchingPrompt(), enterStillWatchingPromptMode(), onStillWatchingContinue(), onDismissStillWatchingPrompt(), exitFromStillWatching()
@@ -3945,7 +3968,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerTorrent.kt`: startTorrentStream(), stopTorrentStream(), observeTorrentState(), launchTorrentSourceStream()
 - `PlayerRuntimeControllerTrackSelection.kt`: filterEpisodeStreamsByAddon(), showControlsTemporarily(), showSeekOverlayTemporarily(), selectAudioTrack(), rememberAudioSelection(), applyAddonSubtitleOverride(), applyAddonSubtitleOverrideByLanguage(), selectSubtitleTrack(), rememberInternalSubtitleSelection(), disableSubtitles(), +14
 - `PlayerRuntimeControllerTracks.kt`: updateAvailableTracks(), maybeAdjustLibassPipelineForTracks(), H265_NAL_UNIT_TYPE_SPS, applyPersistedTrackPreference()
-- `PlayerRuntimeControllerTranslatedSubtitles.kt`: TRANSLATED_SUBTITLES, isTranslated, isTranslatedSubtitle, TRANSLATE_LINES, TRANSLATE_LINES_NOW, nextLinesToTranslate(), translationLocale(), offerTranslatedSubtitle(), startTranslatedSubtitle(), translatedCues(), +1
 - `PlayerRuntimeControllerUsenet.kt`: resolveUsenetForSwitch()
 - `PlayerScreen.kt`: PLAYER_CONTROLS_FADE_DURATION_MS, playerBackTreatsSkipAsAutoPlay(), playerBackOpensCurrentEpisodeStreams(), PlayerScreen()
 - `PlayerScrobblePolicy.kt`: trackingActionForNonPlayingState(), shouldSendPauseScrobble(), shouldSendStopScrobble(), isSessionlessStop(), shouldSendStartAboveCompletionBar()
@@ -3964,7 +3986,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerUiState.kt`: PlayerExitReason, PlaybackIssueReportStatus, PostPlayMode, PlayerUiState, clearFrameRateDetection(), showEpisodeAutoPlayLoadingOverlay, finishEpisodeAutoPlaySearch(), PlaybackTimelineState, TrackInfo, TrackRole, +9
 - `PlayerViewModel.kt`: PlayerViewModel
 - `PlayerWatchStats.kt`: updateWatchStatsPlayback(), updateExoWatchStats(), refreshMpvWatchStats(), pauseWatchStatsPlayback(), resetWatchStatsPlayback(), vodWatchActivity()
-- `PlayerWatchingAids.kt`: PlayerWatchingAids, PlayerAskEntryPoint, playerAsk(), readableSubtitles(), subtitlesToRead(), spokenLines(), embeddedSpokenLines()
 - `PlayerWebhookSession.kt`: PlayerWebhookSession, needsWebhookChapters(), updatePlaybackWebhook()
 - `PostPlayOverlay.kt`: PostPlayOverlay()
 - `PostPlayRecommendationController.kt`: PostPlayRecommendationController
@@ -3973,7 +3994,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PostPlayRecommendationPlayerWindow.kt`: PostPlayRecommendationPlayerWindow()
 - `PostPlayRecommendationState.kt`: PostPlayRecommendation, PostPlayRecommendationUiState, returnToPlayer(), blocksPostPlayRecommendation(), POST_PLAY_RECOMMENDATION_PREFETCH_PROGRESS, POST_PLAY_RECOMMENDATION_PREFETCH_REMAINING_MS, POST_PLAY_RECOMMENDATION_TRAILER_COUNTDOWN_SECONDS, POST_PLAY_RECOMMENDATION_TRANSITION_MS, shouldPrefetchPostPlayRecommendation(), postPlayRecommendationCountdownSeconds(), +4
 - `PostPlayRecommendationTiming.kt`: postPlayRecommendationPrefetchProgress(), shouldShowPostPlayRecommendation()
-- `RecapDialog.kt`: rememberRecapReady(), RecapDialog()
 - `RedirectPinningDataSource.kt`: RedirectPinningDataSource
 - `RewrappableExtractor.kt`: RewrappableExtractor, replaceInnermostExtractor()
 - `SafeMediaSessionPlayer.kt`: SafeMediaSessionPlayer
@@ -4096,12 +4116,12 @@ shared helpers: `docs/HELPERS.md`.
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
 - `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, localizedName()
-- `ArrangeStrip.kt`: movedTo()
 - `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()
 - `ChannelRowSettings.kt`: ChannelRowDialog()
+- `CheckMyDevice.kt`: CheckMyDeviceRow(), LineVerdict, InternetRow(), SoundCheck(), toneSamples()
 - `ContentDiscoverySettingsContent.kt`: ContentDiscoverySettingsContent()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
 - `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
@@ -4178,6 +4198,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SupporterMembershipPanel.kt`: PatreonMembershipUrl, SupporterMembershipPanel()
 - `SupportersContributorsScreen.kt`: SupportersContributorsScreen()
 - `SupportersContributorsViewModel.kt`: SupportersContributorsTab, SupportersContributorsUiState, SupportersContributorsViewModel
+- `TestPictures.kt`: TestPicture, TestPicturesRow(), TestPictures(), squareLevels()
 - `ThemeColorPicker.kt`: ThemeColorPicker()
 - `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent()
 - `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel

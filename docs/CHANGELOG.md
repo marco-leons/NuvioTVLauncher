@@ -130,6 +130,12 @@ Everything since 1.3.0-beta.1.
 - Experimental: the pause screen can show who is in the episode, with photos. Off by default.
 - The player's buttons can be moved and hidden, for each profile: Experimental > Settings > Player Buttons.
 - Mute an app's notifications: hold OK on a notification, or on the app. Muted apps are listed in Experimental > Settings.
+- Experimental: Lighter Sources First puts sources that are too heavy for your internet at the end of the list, and doesn't play them by itself while there is a lighter one.
+- Experimental: Mark Filler Episodes shows which episodes of an anime aren't part of the story.
+- Experimental: Download New Episodes. Pick shows from your Calendar and their new episodes download by themselves once they are out.
+- Experimental: Check My Device tests your internet, speakers and TV in one go and suggests the right settings. It also has test pictures to set your TV's brightness, contrast and motion by.
+- Experimental: Listen on Your Phone plays the TV's sound in your phone's headphones while the picture stays on the TV. Start it from the remote on your phone.
+- Experimental: Colors for Color Blindness, with filters for red, green and blue.
 
 ## 1.3.0-beta.1
 

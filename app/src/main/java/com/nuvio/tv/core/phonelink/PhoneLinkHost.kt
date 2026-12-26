@@ -82,8 +82,8 @@ class PhoneLinkHost @Inject constructor(
         if (on) start() else scope.launch { shut() }
     }
 
-    /** To every connected phone; false when there is none. */
-    fun send(type: String, body: JsonObject): Boolean = running.value?.send(type, body) == true
+    /** To every connected phone, or only the one with the id [to]; false when there is none. */
+    fun send(type: String, body: JsonObject, to: String? = null): Boolean = running.value?.send(type, body, to) == true
 
     /** Takes a phone off the list: it has to pair again. */
     fun forget(id: String) {

@@ -86,7 +86,7 @@ internal fun LiveTvPlaybackController.buildPlayer(buffer: AdaptiveLiveBuffer = a
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
                 .setAudioProcessors(arrayOf(com.nuvio.tv.ui.screens.player.NightModeAudioProcessor()))
                 .build()
-            val night = com.nuvio.tv.core.night.NightAudioSink(sink)
+            val night = com.nuvio.tv.core.night.NightAudioSink(if (pane) sink else com.nuvio.tv.core.phonesound.PhoneSoundSink(sink))
             if (!pane) nightAudioSink = night
             return buffer.wrapAudioSink(night, enableAudioTrackPlaybackParams)
         }
@@ -158,6 +158,7 @@ internal fun LiveTvPlaybackController.buildPlayer(buffer: AdaptiveLiveBuffer = a
             /* handleAudioFocus = */ !pane
         )
         .build()
+        .also { com.nuvio.tv.core.color.ColorHelp.applyTo(it) }
         .also { if (!pane) bindLivePlayer(it) }
 }
 

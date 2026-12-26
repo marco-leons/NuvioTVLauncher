@@ -13,7 +13,7 @@ One encrypted connection between the app on a phone and the app on a TV, shared 
 
 1. TV: write a `PhoneLinkFeature` with a `prefix` ("play") and bind it `@Binds @IntoSet` (see `TvRemoteModule`). It gets
    every `play.*` message, in order and on a background thread; no page has to be open. Return the answer or null, throw
-   `PhoneLinkException(code)` for an error. `PhoneLinkHost.send` tells every connected phone something.
+   `PhoneLinkException(code)` for an error. `PhoneLinkHost.send` tells every connected phone something, or only the one named in `to`.
 2. Phone: `TvLink.request("play.start", body)` connects to the last TV by itself and fails within about 7 seconds.
    `hold` keeps the connection open, `messages("play")` is what the TV sends unasked, and `TvLinkState.Connected.features`
    says whether that TV's version knows the prefix.

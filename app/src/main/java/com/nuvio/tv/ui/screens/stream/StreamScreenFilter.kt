@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.stream
 
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.player.lighterFirst
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.flattenInSearchOrder
 import kotlinx.coroutines.cancel
@@ -16,7 +17,7 @@ internal fun StreamScreenViewModel.arrangeUsenetOutcomes(unplayable: com.nuvio.t
             unplayable::played, availableFirst, unplayable::sibling)
         if (groups == state.addonStreams) return@updateUiStateIfChanged state
         val allStreams = groups.flattenInSearchOrder()
-        val fullFiltered = state.selectedAddonFilter?.let { filter -> allStreams.filter { it.addonGroupName == filter } } ?: allStreams
+        val fullFiltered = (state.selectedAddonFilter?.let { filter -> allStreams.filter { it.addonGroupName == filter } } ?: allStreams).lighterFirst(runtime)
         streamFilterFullList = fullFiltered
         val pageEnd = state.filteredStreams.size.coerceAtLeast(STREAM_FILTER_PAGE_SIZE.coerceAtMost(fullFiltered.size))
             .coerceAtMost(fullFiltered.size)
@@ -50,17 +51,17 @@ internal fun StreamScreenViewModel.filterByAddon(addonName: String?) {
 internal fun StreamScreenViewModel.viewOf(all: List<Stream>, addonName: String?): List<Stream> {
     val chosen = (if (addonName == null) all else all.filter { it.addonGroupName == addonName })
         .filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }
-    if (!listSortBestFirst || all.isEmpty()) return groupStreamsByProvider(chosen)
+    if (!listSortBestFirst || all.isEmpty()) return groupStreamsByProvider(chosen).lighterFirst(runtime)
     val order = listOrder
     if (order == null || !order.covers(all)) scheduleListOrder(all)
-    return order?.takeIf { it.covers(chosen) }?.apply(chosen) ?: groupStreamsByProvider(chosen)
+    return order?.takeIf { it.covers(chosen) }?.apply(chosen) ?: groupStreamsByProvider(chosen).lighterFirst(runtime)
 }
 internal fun StreamScreenViewModel.scheduleListOrder(all: List<Stream>) {
     synchronized(listOrderLock) {
         listOrderJob?.cancel()
         listOrderJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.Default) {
             delay(150) // links arrive in bursts: rank once they settle
-            val order = com.nuvio.tv.core.player.StreamListOrder.of(all, listQualityRules, listLowQuality) { it.badgeMergeKey() }
+            val order = com.nuvio.tv.core.player.StreamListOrder.of(all, listQualityRules, listLowQuality, runtime) { it.badgeMergeKey() }
             ensureActive()
             listOrder = order
             updateUiStateIfChanged { state ->

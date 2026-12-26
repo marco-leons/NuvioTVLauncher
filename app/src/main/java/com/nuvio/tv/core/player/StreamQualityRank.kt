@@ -37,7 +37,8 @@ object StreamQualityRank {
     fun order(
         streams: List<Stream>,
         rules: DebridStreamPreferences? = null,
-        lowQuality: LowQualityGroups = LowQualityGroups.PUSH_DOWN
+        lowQuality: LowQualityGroups = LowQualityGroups.PUSH_DOWN,
+        minutes: Int? = null
     ): Order {
         val effective = rules ?: QualityRules.DEFAULT
         val facts = streams.map { DirectDebridStreamFilter.factsFor(it, effective) }
@@ -54,6 +55,7 @@ object StreamQualityRank {
             // Above what this box decodes (4K on a 1080p-only box): kept in the list, but always after the links it can play.
             if (facts[i].resolution == DebridStreamResolution.P2160 && !PlaybackDeviceSupport.decodes4k) s += 4
             if (lowQuality == LowQualityGroups.PUSH_DOWN && lq[i]) s += 1
+            if (LighterSources.on && LighterSources.isTooHeavy(streams[i], minutes)) s += 4
             s
         }
         val scores = DoubleArray(streams.size) { DeviceMatchScore.score(streams[it], facts[it]) }

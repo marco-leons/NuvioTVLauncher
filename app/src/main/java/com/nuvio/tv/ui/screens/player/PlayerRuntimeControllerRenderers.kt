@@ -131,7 +131,7 @@ internal class SubtitleOffsetRenderersFactory(
             .setEnableFloatOutput(enableFloatOutput)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
             .setAudioProcessors(arrayOf(gainAudioProcessor, nightModeAudioProcessor))
-        val baseAudioSink = builder.build()
+        val baseAudioSink = com.nuvio.tv.core.phonesound.PhoneSoundSink(builder.build())
         // Arc-style HBR output: TrueHD is packed as Dolby MAT (or IEC 61937 MAT bursts),
         // and DTS-HD is packaged into IEC 61937 bursts on a compatible HDMI route.
         // The inner sink retains DefaultAudioSink as its safe decode/PCM fallback.

@@ -302,7 +302,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 )
             }
             // Software decoders can't tunnel: a stream rebuilt on one plays untunneled.
-            val tunnelingActive = playerSettings.effectiveTunnelingEnabled && !tunnelingBlockedByUsbAudio &&
+            val tunnelingActive = playerSettings.effectiveTunnelingEnabled && !tunnelingBlockedByUsbAudio && !com.nuvio.tv.core.color.ColorHelp.inPlayers &&
                 forceSoftwareVideoForStreamUrl != currentStreamUrl
             if (rememberAudioDelayPerDeviceEnabled) {
                 applyStoredAudioDelayForCurrentRouteIfEnabled()
@@ -1228,7 +1228,6 @@ internal fun PlayerRuntimeController.initializePlayer(
                     if (shouldApplyEffects) {
                         val effect = com.nuvio.tv.libass.media.effect.AssVideoEffectAsync(handler)
                         activeAssVideoEffect = effect
-                        _exoPlayer?.setVideoEffects(listOf(effect))
                     } else {
                         activeAssVideoEffect = null
                     }
@@ -1238,6 +1237,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                 }
             }
 
+            _exoPlayer?.let { com.nuvio.tv.core.color.ColorHelp.applyTo(it, activeAssVideoEffect.takeIf { useLibass }) }
             _exoPlayer?.apply {
                 val audioAttributes = AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA)

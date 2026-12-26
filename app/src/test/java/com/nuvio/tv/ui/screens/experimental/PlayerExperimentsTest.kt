@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -27,8 +28,10 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.R
+import com.nuvio.tv.core.phonesound.ListenState
 import com.nuvio.tv.core.profile.ActiveProfile
 import com.nuvio.tv.domain.model.MetaCastMember
+import com.nuvio.tv.mobile.ListenCard
 import com.nuvio.tv.ui.screens.player.CAST_WITH_PHOTOS
 import com.nuvio.tv.ui.screens.player.PauseOverlay
 import com.nuvio.tv.ui.screens.player.PlayerButton
@@ -39,6 +42,12 @@ import com.nuvio.tv.ui.screens.player.PlayerButtonsEditor
 import com.nuvio.tv.ui.screens.player.PlayerButtonsRow
 import com.nuvio.tv.ui.screens.player.PlayerRecap
 import com.nuvio.tv.ui.screens.player.RecapDialog
+import com.nuvio.tv.ui.screens.settings.InternetRow
+import com.nuvio.tv.ui.screens.settings.LineVerdict
+import com.nuvio.tv.ui.screens.settings.SoundCheck
+import com.nuvio.tv.ui.screens.settings.TestPictures
+import com.nuvio.tv.ui.screens.settings.TestPicturesRow
+import com.nuvio.tv.ui.screens.settings.toneSamples
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.savePicture
@@ -91,6 +100,72 @@ class PlayerExperimentsTest {
         settle()
         compose.savePicture("player-experiments")
         compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `the internet and sound rows of Check My Device are whole`() {
+        compose.setContent {
+            NuvioTheme {
+                SettingsTheme {
+                    Column(Modifier.fillMaxSize().padding(48.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        InternetRow(testing = true, speed = null) {}
+                        InternetRow(testing = false, speed = 48.6) {}
+                        SoundCheck()
+                        TestPicturesRow()
+                    }
+                }
+            }
+        }
+        settle()
+        compose.savePicture("check-my-device")
+        compose.onNode(hasText("49 Mbps")).assertExists()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `the test pictures follow each other, each with its explanation whole`() {
+        var done = false
+        compose.setContent { NuvioTheme { TestPictures { done = true } } }
+        settle()
+        for (title in listOf("Brightness", "Contrast", "Motion")) {
+            compose.onNode(hasText(title)).assertExists()
+            compose.savePicture("test-picture-${title.lowercase()}")
+            compose.assertNothingCutOff { settle() }
+            compose.onNode(hasText("Next Picture") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+            settle()
+        }
+        compose.onNode(hasText("Brightness")).assertExists()
+        compose.onNode(hasText("Done") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        assertTrue(done)
+    }
+
+    @Test
+    fun `what a speed is enough for, and a test sound in one speaker`() {
+        assertEquals(listOf(LineVerdict.SMALL, LineVerdict.HD, LineVerdict.UHD, LineVerdict.HUGE), listOf(8.0, 20.0, 60.0, 300.0).map(LineVerdict::of))
+        val left = toneSamples(left = true)
+        assertTrue(left.filterIndexed { i, _ -> i % 2 == 0 }.any { it > 5_000 })
+        assertTrue(left.filterIndexed { i, _ -> i % 2 == 1 }.all { it.toInt() == 0 })
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "w360dp-h740dp-port-xhdpi", application = android.app.Application::class)
+    fun `listening on the phone is whole, and its timing moves`() {
+        var later = 0
+        compose.setContent {
+            NuvioTheme {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ListenCard(ListenState.SWITCHED_OFF, 0, {}, {})
+                    ListenCard(ListenState.PLAYING, 75, {}, { later = it })
+                }
+            }
+        }
+        settle()
+        compose.savePicture("listen-on-phone")
+        compose.onNode(hasText("Stop Listening")).assertExists()
+        compose.onNode(hasText("Sound 75 ms later")).assertExists()
+        compose.onNode(hasContentDescription("Play the sound later")).assertExists()
+        compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().forEach { assertTrue(it.boundsInRoot.right <= compose.activity.resources.displayMetrics.widthPixels) }
+        assertEquals(0, later)
     }
 
     @Test

@@ -6,8 +6,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.audio.AudioOffloadSupport
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
-import com.nuvio.tv.core.night.NightSchedule
 import com.nuvio.tv.core.night.canBeDecodedForNight
+import com.nuvio.tv.core.night.soundMustBeDecoded
 
 /**
  * Audio sink wrapper that forces a decode-to-PCM path when:
@@ -127,8 +127,8 @@ internal class PlaybackSpeedAwareAudioSink(
         if (bluetoothForcePcm || forcePcmForCurrentSession) {
             return true
         }
-        // Night Mode turns loud scenes down, which only works on decoded sound.
-        if (NightSchedule.lowersLoudScenes.value && canBeDecodedForNight(format)) {
+        // Night Mode turns loud scenes down, and a phone that listens gets the sound: both only work on decoded sound.
+        if (soundMustBeDecoded && canBeDecodedForNight(format)) {
             return true
         }
         // Non-1x speed cannot be applied to bitstream passthrough tracks.

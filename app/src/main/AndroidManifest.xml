@@ -177,6 +177,12 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- A phone playing the TV's sound (core/phonesound). -->
+        <service
+            android:name=".core.phonesound.PhoneSoundService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <!-- Keeps audio playing while the music screens are closed. -->
         <service
             android:name=".music.MusicPlaybackService"
