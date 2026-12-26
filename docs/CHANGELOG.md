@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.1.
 
+- Phone and tablet app: a Cast button in the Player, Live TV, Music and nuTube. Cast to a Chromecast, Google TV or any other Google Cast device, with a bar at the bottom to pause, skip, change the volume or stop.
+- Send to TV: cast to a TV that runs Nuvio and it plays with the TV's own player from the same spot. Watch Here or Listen Here brings it back to the phone where the TV was.
 - Phone app: use your phone as the TV's remote and keyboard (More > TV Remote). Type searches and passwords on the phone, use arrows or a touchpad, and open Live TV, Search and other pages directly. Connect once with the code on the TV.
 - Phone remote: Use in All Apps also controls and types in the TV's other apps, through Google's own remote service on the TV.
 - The TV's list of connected phones is in Settings > Launcher > Phone Remote, where you can also turn it off.
