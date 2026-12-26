@@ -15,7 +15,8 @@ private const val GITHUB = "https://raw.githubusercontent.com/"
 
 /** Collections people made for Nuvio and share, read from their makers' own addresses. [catalogs]: what the add-on catalogs in them show. */
 enum class CollectionPack(val title: String, val maker: String, val file: String, val catalogs: String? = null) {
-    KAPTAIN("Kaptain's Mega Collection", "Kaptain", GITHUB + "ImKaptain/nuvio-assets/main/nuvio-share-hub/collections/nuvio_mega_collection.json"),
+    // The gist takes everything from TMDB and Trakt; the copy in Kaptain's nuvio-assets repository leans on add-ons again.
+    KAPTAIN("Kaptain's Mega Collection", "Kaptain", "https://gist.githubusercontent.com/ImKaptain/c3dd37db5ee2721149687b9fd71c93eb/raw"),
     KOLLECTION(
         "The Kollection", "Kaoxt", GITHUB + "Kaoxt/The-Kollection/main/nuvio-collections-profile-1-2026-06-20%20(1).json",
         GITHUB + "Kaoxt/The-Kollection/main/runtime/kaoxt-aio-catalogs.json"
