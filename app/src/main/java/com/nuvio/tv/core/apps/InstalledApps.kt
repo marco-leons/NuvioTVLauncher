@@ -13,6 +13,7 @@ import android.provider.Settings
 import android.util.LruCache
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.core.graphics.drawable.toBitmap
+import com.nuvio.tv.ui.screens.apps.AppFolderActivity
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -65,7 +67,13 @@ data class InstalledApp(
     /** Pinned to the side menu, like a taskbar shortcut (this profile). */
     val pinned: Boolean = false,
     /** The user hid this app from the gear panel's Apps (this profile). Settings > Hidden apps brings it back. */
-    val hiddenInGear: Boolean = false
+    val hiddenInGear: Boolean = false,
+    /** Set for a folder's tile, which stands among the apps under the folder's id: what is in it on this device. */
+    val folder: AppFolder? = null,
+    /** The folder this app is in; it shows there and not among the tiles. */
+    val inFolder: String? = null,
+    /** Opens only with the PIN (itself, or the folder it is in). */
+    val locked: Boolean = false
 ) {
     /** Hidden from at least one place: listed in Settings > Hidden apps. */
     val hiddenAnywhere: Boolean get() = hidden || hiddenOnPage || hiddenInGear
@@ -125,6 +133,10 @@ class InstalledAppsRepository @Inject constructor(
     // Apps pinned to the side menu (package names), in the order they were pinned.
     private val savedPinned = MutableStateFlow(AppOrder.decode(prefs.getString(KEY_PINNED, null)))
 
+    private val savedFolders = MutableStateFlow(AppFolders.decode(prefs.getString(AppFolders.KEY, null)))
+    /** The folders of the profile in use. Changed through InstalledAppsFolders.kt. */
+    val folders: StateFlow<List<AppFolder>> = savedFolders.asStateFlow()
+
     init {
         // Switching profile loads that profile's arrangement.
         kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
@@ -160,12 +172,14 @@ class InstalledAppsRepository @Inject constructor(
         savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
         savedHiddenGear.value = AppHidden.decode(next.getString(KEY_HIDDEN_GEAR, null))
         savedPinned.value = pinnedIn(next)
+        savedFolders.value = AppFolders.decode(next.getString(AppFolders.KEY, null))
+        AppLocks.foldersChanged()
     }
     val order: StateFlow<List<String>> = savedOrder.asStateFlow()
     val selectedIconPack: StateFlow<String?> = savedPack.asStateFlow()
 
     /** Emits the current list at once, then again whenever the set of apps or their order changes. */
-    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned, savedHiddenGear) { values ->
+    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned, savedHiddenGear, savedFolders, AppLocks.flow(context), AppPin.flow(context)) { values ->
         @Suppress("UNCHECKED_CAST")
         val list = values[0] as List<InstalledApp>
         @Suppress("UNCHECKED_CAST")
@@ -183,17 +197,68 @@ class InstalledAppsRepository @Inject constructor(
         val pinned = (values[7] as List<String>).toSet()
         @Suppress("UNCHECKED_CAST")
         val hiddenGear = values[8] as Set<String>
+        @Suppress("UNCHECKED_CAST")
+        val folders = values[9] as List<AppFolder>
+        val hasPin = values[11] as Boolean? != false
         AppOrder.apply(
-            list.map { app ->
+            withFolders(list, folders).map { app ->
                 val named = labels[app.packageName]?.let { app.copy(label = it) } ?: app
-                named.copy(iconKey = IconChoice.key(pack, icons[app.packageName]), hidden = app.packageName in hidden, hiddenOnPage = app.packageName in hiddenPage, pinned = app.packageName in pinned, hiddenInGear = app.packageName in hiddenGear)
-            },
+                named.copy(iconKey = IconChoice.key(pack, icons[app.packageName]), hidden = app.packageName in hidden, hiddenOnPage = app.packageName in hiddenPage, pinned = app.packageName in pinned, hiddenInGear = app.packageName in hiddenGear,
+                    locked = hasPin && AppLocks.isLocked(context, app.packageName))
+            }.let { all -> withFolderIcons(all) },
             order
         )
     }
 
-    /** The apps the Home row shows: [apps] without the ones the user hid. */
-    val homeApps: Flow<List<InstalledApp>> = apps.map { list -> list.filterNot { it.hidden } }
+    /** The apps and a tile for each folder that has any of them. */
+    private fun withFolders(list: List<InstalledApp>, folders: List<AppFolder>): List<InstalledApp> {
+        if (folders.isEmpty()) return list
+        val here = list.map { it.packageName }.toSet()
+        val tiles = folders.map { it.copy(apps = it.apps.filter(here::contains)) }.filter { it.apps.isNotEmpty() }
+            .map { InstalledApp(packageName = it.id, label = it.name, isTvApp = false, folder = it) }
+        return list.map { app -> AppFolders.of(folders, app.packageName)?.let { app.copy(inFolder = it.id) } ?: app } + tiles
+    }
+
+    /** A folder's picture is made of its apps' icons, so it changes with them. */
+    private fun withFolderIcons(all: List<InstalledApp>): List<InstalledApp> {
+        val icons = all.associate { it.packageName to it.iconKey }
+        return all.map { app ->
+            app.folder?.let { folder -> app.copy(iconKey = folder.apps.take(AppFolderArt.SHOWN).joinToString("|") { it + icons[it] }) } ?: app
+        }
+    }
+
+    /** The tiles the Home row shows: [apps] without the ones the user hid or put in a folder. */
+    val homeApps: Flow<List<InstalledApp>> = apps.map { list -> list.tiles().filterNot { it.hidden } }
+
+    /** Every app and folder in the order they are kept, on every page. */
+    internal suspend fun allIds(): List<String> = apps.first().map { it.packageName }
+
+    internal fun saveOrder(order: List<String>) {
+        prefs.edit().putString(KEY_ORDER, AppOrder.encode(order)).apply()
+        savedOrder.value = order
+    }
+
+    internal fun saveFolders(folders: List<AppFolder>) {
+        val gone = savedFolders.value.map { it.id } - folders.map { it.id }.toSet()
+        prefs.edit().putString(AppFolders.KEY, AppFolders.encode(folders)).apply()
+        savedFolders.value = folders
+        gone.forEach { id ->
+            AppLocks.setLocked(context, id, false)
+            if (id in savedPinned.value) setPinned(id, false)
+        }
+        AppLocks.foldersChanged()
+    }
+
+    /** Whether [id] itself was locked, and there is a PIN to ask for. */
+    internal suspend fun isLocked(id: String): Boolean = locks(id) && AppPin.awaitSet(context)
+
+    /** Whether [id] itself was locked. */
+    internal fun locks(id: String): Boolean = id in AppLocks.get(context)
+
+    /** Whether [id] is locked, itself or through a folder of any profile. */
+    internal fun opensLocked(id: String): Boolean = AppLocks.isLocked(context, id)
+
+    internal suspend fun pinMatches(pin: String): Boolean = AppPin.matches(context, pin)
 
     /** Hides [app] from the Home row ([hidden] true) or shows it there again. Nothing is uninstalled. */
     fun setHidden(app: InstalledApp, hidden: Boolean) {
@@ -303,6 +368,10 @@ class InstalledAppsRepository @Inject constructor(
 
     /** Gives [app] the name [name] on the Apps page and the Home row; blank puts the app's own name back. */
     fun rename(app: InstalledApp, name: String?) {
+        if (app.folder != null) {
+            val clean = AppFolders.cleanName(name.orEmpty()).ifEmpty { return }
+            return saveFolders(savedFolders.value.map { if (it.id == app.packageName) it.copy(name = clean) else it })
+        }
         val updated = AppLabels.set(savedLabels.value, app.packageName, name)
         prefs.edit().putString(KEY_LABELS, AppLabels.encode(updated)).apply()
         savedLabels.value = updated
@@ -313,10 +382,9 @@ class InstalledAppsRepository @Inject constructor(
      * row) the app swaps places with the next app that is shown there, not with a hidden one in between.
      */
     fun move(shown: List<InstalledApp>, app: InstalledApp, delta: Int, skipHidden: Boolean = false, skipHiddenOnPage: Boolean = false) {
-        val hidden = shown.filter { (skipHidden && it.hidden) || (skipHiddenOnPage && it.hiddenOnPage) }.map { it.packageName }.toSet()
+        val hidden = shown.filter { (skipHidden && it.hidden) || (skipHiddenOnPage && it.hiddenOnPage) || it.inFolder != null }.map { it.packageName }.toSet()
         val updated = AppOrder.move(shown.map { it.packageName }, app.packageName, delta, hidden) ?: return
-        prefs.edit().putString(KEY_ORDER, AppOrder.encode(updated)).apply()
-        savedOrder.value = updated
+        saveOrder(updated)
     }
 
     private fun installed(): Flow<List<InstalledApp>> = callbackFlow {
@@ -379,6 +447,12 @@ class InstalledAppsRepository @Inject constructor(
     suspend fun image(app: InstalledApp, tileShape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? {
         val cacheKey = AppTileImages.key(app, tileShape)
         images.get(cacheKey)?.let { return it }
+        app.folder?.let { folder ->
+            val icons = folder.apps.take(AppFolderArt.SHOWN).mapNotNull { id ->
+                image(InstalledApp(id, id, isTvApp = false, componentName = context.openIntent(id)?.component, iconKey = IconChoice.key(savedPack.value, savedIcons.value[id])), AppTileShape.ROUNDED_SQUARE)
+            }
+            return withContext(Dispatchers.Default) { AppFolderArt.tile(icons, tileShape.round) }.also { images.put(cacheKey, it) }
+        }
         return withContext(Dispatchers.IO) {
             chosenIcon(app.packageName, app.componentName)?.let { picked ->
                 val art = if (tileShape.usesIcon) AppTileArt.prepare(picked, tileShape.round) else picked
@@ -428,6 +502,10 @@ class InstalledAppsRepository @Inject constructor(
 
     /** Opens the app [packageName] (also a side-menu shortcut), a locked one after its PIN. False when it has nothing to open. */
     fun launch(packageName: String): Boolean {
+        if (AppFolders.isFolder(packageName)) {
+            if (savedFolders.value.none { it.id == packageName }) return false
+            return AppGate.holds(context, packageName) { launch(packageName) } || AppFolderActivity.open(context, packageName)
+        }
         val intent = context.openIntent(packageName) ?: return false
         if (AppGate.holds(context, packageName) { launch(packageName) }) return true
         return runCatching {
@@ -440,6 +518,8 @@ class InstalledAppsRepository @Inject constructor(
      * Null when the app isn't installed (a pinned app that was removed).
      */
     suspend fun menuApp(packageName: String): MenuApp? = withContext(Dispatchers.IO) {
+        if (AppFolders.isFolder(packageName)) return@withContext savedFolders.value.firstOrNull { it.id == packageName }
+            ?.let { MenuApp(packageName, it.name, AppFolderArt.glyph, glyph = true) }
         val info = runCatching { pm.getApplicationInfo(packageName, 0) }.getOrNull() ?: return@withContext null
         val label = savedLabels.value[packageName] ?: pm.getApplicationLabel(info).toString()
         // Kept by the icon chosen in Apps too, so a new choice is loaded.

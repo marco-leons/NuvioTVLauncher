@@ -49,6 +49,7 @@ import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.cameras.CamerasPanel
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
+import com.nuvio.tv.core.apps.tiles
 import com.nuvio.tv.ui.components.InstalledAppActionsDialog
 import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
@@ -85,7 +86,7 @@ fun HomeSettingsDrawer(
     val partyAvailable by partyViewModel.party.available.collectAsStateWithLifecycle()
     val allApps by appsViewModel.apps.collectAsStateWithLifecycle()
     // Apps hidden from this panel are listed in Settings > Hidden apps, where they're brought back.
-    val apps = remember(allApps) { allApps.filterNot { it.hiddenInGear } }
+    val apps = remember(allApps) { allApps.tiles().filterNot { it.hiddenInGear } }
     var mode by remember(startInApps) { mutableStateOf(if (startInApps) DrawerMode.APPS else DrawerMode.MENU) }
     var actionsFor by remember { mutableStateOf<InstalledApp?>(null) }
     var cameFrom by remember { mutableStateOf<HomeQuickTile?>(null) }
@@ -170,8 +171,8 @@ fun HomeSettingsDrawer(
                                         RecentAppsLine(
                                             recent,
                                             firstModifier = Modifier.focusRequester(first),
-                                            onOpen = { pkg -> apps.firstOrNull { it.packageName == pkg }?.let { if (appsViewModel.launch(it)) onDismiss() } },
-                                            onLongClick = { pkg -> actionsFor = apps.firstOrNull { it.packageName == pkg } }
+                                            onOpen = { pkg -> allApps.firstOrNull { it.packageName == pkg }?.let { if (appsViewModel.launch(it)) onDismiss() } },
+                                            onLongClick = { pkg -> actionsFor = allApps.firstOrNull { it.packageName == pkg } }
                                         )
                                         DrawerAppsHeading(R.string.gear_panel_all_apps, Modifier.padding(top = 8.dp))
                                     }
@@ -195,8 +196,7 @@ fun HomeSettingsDrawer(
             }
         }
         actionsFor?.let { app ->
-            val index = apps.indexOfFirst { it.packageName == app.packageName }
-            if (index < 0) actionsFor = null else InstalledAppActionsDialog(
+            if (allApps.none { it.packageName == app.packageName }) actionsFor = null else InstalledAppActionsDialog(
                 app = app,
                 canMove = apps.size > 1,
                 onMove = {
@@ -211,6 +211,7 @@ fun HomeSettingsDrawer(
                 onSetHiddenOnPage = if (app.hiddenOnPage) { { appsViewModel.setHiddenOnPage(app, it) } } else null,
                 onSetHiddenInGear = { appsViewModel.setHiddenInGear(app, it) },
                 onSetPinned = { appsViewModel.setPinned(app, it) },
+                folders = appsViewModel.folderActions(app),
                 canPinToGear = true,
                 onDismiss = { actionsFor = null },
                 onHome = onDismiss

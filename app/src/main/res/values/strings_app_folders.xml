@@ -7,4 +7,15 @@
     <string name="app_pin_differs">The two PINs are not the same. Choose one again.</string>
     <string name="app_action_lock">Lock with PIN</string>
     <string name="app_action_unlock">Remove Lock</string>
+    <string name="app_badge_locked">Locked</string>
+    <string name="app_folder_put_in">Put in Folder</string>
+    <string name="app_folder_take_out">Take Out of Folder</string>
+    <string name="app_folder_new">New Folder</string>
+    <string name="app_folder_new_name">Name the Folder</string>
+    <string name="app_folder_default_name">Folder</string>
+    <string name="app_folder_rename">Rename Folder</string>
+    <string name="app_folder_choose_apps">Choose Apps</string>
+    <string name="app_folder_choose_apps_sub">Switch on the apps you want in this folder.</string>
+    <string name="app_folder_remove">Remove Folder</string>
+    <string name="app_folder_remove_sub">Its apps go back to where the folder was. Nothing is uninstalled.</string>
 </resources>

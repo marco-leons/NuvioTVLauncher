@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Lock
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
@@ -186,10 +187,21 @@ fun InstalledAppCard(
                             style = MaterialTheme.typography.titleSmall,
                             color = NuvioTheme.colors.TextPrimary,
                             maxLines = 2, // A long name wraps onto a second line (the settings panel's small pills) before it is cut
-                            modifier = Modifier.weight(1f).padding(end = if (showHiddenBadges) 0.dp else 10.dp)
+                            modifier = Modifier.weight(1f).padding(end = if (showHiddenBadges || app.locked) 0.dp else 10.dp)
                         )
                         // Inside the pill, after the name: over its corner they sat on the focus ring.
-                        HiddenBadges(app, showHiddenBadges, Modifier.padding(end = 10.dp))
+                        TileBadges(app, showHiddenBadges, Modifier.padding(end = 10.dp))
+                    }
+                } else if (app.folder != null && !tileShape.usesIcon) {
+                    // A banner has no name of its own on Home, and a folder's icons don't say it.
+                    Column(Modifier.fillMaxSize().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Box(Modifier.weight(1f).aspectRatio(1f, matchHeightConstraintsFirst = true)) {
+                            image?.let { Image(it.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(NuvioTheme.radii.md))) }
+                        }
+                        if (!showLabel) Text(
+                            app.label, style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextPrimary,
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.padding(top = 4.dp)
+                        )
                     }
                 } else {
                     image?.let {
@@ -203,12 +215,12 @@ fun InstalledAppCard(
                     }
                 }
                 // Shapes with a corner: inside it. A circle has none (it trimmed one badge and hid the other).
-                if (!isPill && !isCircle) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).padding(6.dp))
+                if (!isPill && !isCircle) TileBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
         }
         // A circle's badges sit in the corner of its square, outside the circle, where nothing trims them; above the
         // card, which raises itself over its neighbours while highlighted and grew over the first badge.
-        if (isCircle) HiddenBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).zIndex(2f))
+        if (isCircle) TileBadges(app, showHiddenBadges, Modifier.align(Alignment.BottomEnd).zIndex(2f))
         }
         // On Home, a name shown only for the highlighted icon tile may be wider than the tile (only one shows
         // at a time), so it isn't cut down to a few letters; names always shown stay within their tile, on two lines.
@@ -231,19 +243,20 @@ fun InstalledAppCard(
 
 private const val DIMMED_ALPHA = 0.45f
 
-/** Where the app is hidden (Home row, Apps page), when the screen shows it. */
+/** That the app is locked, and where it is hidden (Home row, Apps page) when the screen shows that. */
 @Composable
-private fun HiddenBadges(app: com.nuvio.tv.core.apps.InstalledApp, show: Boolean, modifier: Modifier) {
-    if (!show || !(app.hidden || app.hiddenOnPage)) return
+private fun TileBadges(app: com.nuvio.tv.core.apps.InstalledApp, show: Boolean, modifier: Modifier) {
+    if (!app.locked && !(show && (app.hidden || app.hiddenOnPage))) return
     Row(modifier = modifier, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        if (app.hidden) HiddenBadge(Icons.Default.Home, stringResource(R.string.app_badge_hidden_home))
-        if (app.hiddenOnPage) HiddenBadge(Icons.Default.Apps, stringResource(R.string.app_badge_hidden_page))
+        if (app.locked) TileBadge(Icons.Default.Lock, stringResource(R.string.app_badge_locked), crossed = false)
+        if (show && app.hidden) TileBadge(Icons.Default.Home, stringResource(R.string.app_badge_hidden_home))
+        if (show && app.hiddenOnPage) TileBadge(Icons.Default.Apps, stringResource(R.string.app_badge_hidden_page))
     }
 }
 
-/** A small dark circle with [icon] crossed out: the app is hidden from that place. */
+/** A small dark circle with [icon] in it, [crossed] out when the app is hidden from that place. */
 @Composable
-private fun HiddenBadge(icon: ImageVector, description: String) {
+private fun TileBadge(icon: ImageVector, description: String, crossed: Boolean = true) {
     Box(
         modifier = Modifier
             .size(22.dp)
@@ -259,6 +272,7 @@ private fun HiddenBadge(icon: ImageVector, description: String) {
                 .size(14.dp)
                 .drawWithContent {
                     drawContent()
+                    if (!crossed) return@drawWithContent
                     // The slash: a dark edge under a white line, so it reads on the white icon.
                     val from = Offset(size.width * 0.9f, size.height * 0.1f)
                     val to = Offset(size.width * 0.1f, size.height * 0.9f)

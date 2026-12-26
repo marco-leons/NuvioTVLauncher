@@ -150,6 +150,16 @@
             android:taskAffinity=""
             android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
 
+        <!-- An open folder of apps, over Home or another app, the same way. -->
+        <activity
+            android:name=".ui.screens.apps.AppFolderActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|uiMode|keyboard|keyboardHidden|navigation|layoutDirection|fontScale|locale"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleInstance"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar.Fullscreen" />
+
         <activity android:name=".MainActivity">
             <!-- Makes the app selectable as the device's Home app (same as FLauncher / ArcLauncher). -->
             <intent-filter>
