@@ -21,6 +21,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -47,6 +48,7 @@ import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
@@ -110,44 +112,81 @@ internal fun RenameRowDialog(item: CatalogOrderItem, onSave: (String?) -> Unit, 
     }
 }
 
+/** One line of [SortNames]; [on] is null for one that has no switch. */
+internal data class SortName(val key: String, val name: String, val detail: String = "", val on: Boolean? = null, val canMove: Boolean = true)
+
 /** The Apps row opened: its apps in Home's order, moved like the rows. Each step is kept at once; Back while moving puts the app back. */
 @Composable
 internal fun SortAppsPage(viewModel: ArrangeHomeViewModel, onBack: () -> Unit) {
     val apps by viewModel.apps.collectAsState()
     var moving by remember { mutableStateOf<String?>(null) }
-    var from by remember { mutableStateOf(0) }
+    var from by remember { mutableIntStateOf(0) }
     val side = if (rememberIsCompact()) NuvioTheme.spacing.lg else NuvioTheme.spacing.xxxl
-    val scroll = rememberScrollState()
     BackHandler(enabled = moving == null, onBack = onBack)
     fun at(key: String) = apps.indexOfFirst { it.packageName == key }
-    TvReorderList(
-        items = apps,
-        key = { it.packageName },
-        canMove = { moving == null },
-        movingKey = moving,
-        onStartMove = { from = at(it); moving = it },
+    SortNames(
+        names = apps.map { SortName(it.packageName, it.label) },
+        moving = moving,
+        onStart = { from = at(it); moving = it },
         onMoveBy = viewModel::moveApp,
-        onConfirmMove = { moving = null },
-        onCancelMove = {
+        onDrop = { moving = null },
+        onCancel = {
             moving?.let { key ->
                 val now = at(key)
                 repeat(kotlin.math.abs(from - now)) { viewModel.moveApp(key, if (from < now) -1 else 1) }
             }
             moving = null
         },
+        padding = PaddingValues(start = side, end = side, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxxl),
+        header = { Box(Modifier.padding(bottom = NuvioTheme.spacing.lg)) { NuvioPageTop(stringResource(R.string.arrange_home_sort_apps)) } }
+    )
+}
+
+/** Names in an order of the user's own: picked up by the lines at the end, with a switch where one can be off. */
+@Composable
+internal fun SortNames(
+    names: List<SortName>,
+    moving: String?,
+    onStart: (String) -> Unit,
+    onMoveBy: (String, Int) -> Int?,
+    onDrop: () -> Unit,
+    onCancel: () -> Unit,
+    padding: PaddingValues,
+    onToggle: (String) -> Unit = {},
+    header: (@Composable () -> Unit)? = null
+) {
+    val scroll = rememberScrollState()
+    TvReorderList(
+        items = names,
+        key = { it.key },
+        canMove = { it.canMove && moving == null },
+        movingKey = moving,
+        onStartMove = onStart,
+        onMoveBy = onMoveBy,
+        onConfirmMove = { onDrop() },
+        onCancelMove = onCancel,
         modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll),
         scrollState = scroll,
         rowSpacing = NuvioTheme.spacing.md,
-        contentPadding = PaddingValues(start = side, end = side, top = NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xxxl),
-        header = { Box(Modifier.padding(bottom = NuvioTheme.spacing.lg)) { NuvioPageTop(stringResource(R.string.arrange_home_sort_apps)) } },
+        contentPadding = padding,
+        header = header,
         useHeaderAwareBringIntoView = true,
         scrollToTopOnEdgeItem = true
-    ) { app, isMoving, onStart, onConfirm ->
+    ) { line, isMoving, onStartMove, onConfirm ->
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             Column(Modifier.weight(1f)) {
-                Text(app.label, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(
+                    line.name, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    color = if (line.on == false) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.TextPrimary
+                )
+                if (line.detail.isNotBlank()) Text(
+                    line.detail, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis, color = NuvioTheme.colors.TextSecondary
+                )
             }
-            NuvioRowButton(onClick = if (isMoving) onConfirm else onStart, modifier = Modifier.rowDragHandle(), strong = isMoving) {
+            if (line.on != null) NuvioSwitchButton(on = line.on, onToggle = { if (moving == null) onToggle(line.key) })
+            NuvioRowButton(
+                onClick = if (isMoving) onConfirm else onStartMove, modifier = Modifier.rowDragHandle(), enabled = isMoving || line.canMove, strong = isMoving
+            ) {
                 Icon(Icons.Default.Reorder, contentDescription = stringResource(R.string.cd_reorder))
             }
         }
