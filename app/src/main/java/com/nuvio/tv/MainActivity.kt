@@ -839,6 +839,7 @@ open class MainActivity : ComponentActivity() {
                         (splashCovering && hasSelectedProfileThisSession && !startupLoadingState.guideReady && it.key != Key.Back) || (intro?.playing == true && !startupLoadingState.guideReady && it.key != Key.Back) ||
                             com.nuvio.tv.launcher.SidebarPageMenuRequest.handleKey(it.nativeKeyEvent) // Side-menu Move
                     }) {
+                    com.nuvio.tv.mobile.PhoneRemoteHost()
 
                     var startupDestination = StartupDestination.Loading
                     val surfaceContentReady = hasSeenAuthQrOnFirstLaunch != null &&
