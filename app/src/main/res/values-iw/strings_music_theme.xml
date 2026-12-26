@@ -76,6 +76,7 @@
     <string name="music_source_download">"הורדה"</string>
     <string name="music_source_addon">"תוסף"</string>
     <string name="music_lyrics_none">"לא נמצאו מילות שיר לרצועה הזו."</string>
+    <string name="music_karaoke">קריוקי</string>
     <string name="music_quality_low">"נמוכה"</string>
     <string name="music_quality_medium">"בינונית"</string>
     <string name="music_quality_high">"גבוהה"</string>

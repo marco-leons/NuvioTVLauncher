@@ -838,6 +838,8 @@ internal class NowPlayingPanels {
     /** Upright: what takes the artwork's place. */
     var inPlaceOfArt by mutableStateOf<NowPlayingTab?>(null)
     var lyricsExpanded by mutableStateOf(false)
+    /** Karaoke Mode ([MusicKaraoke]), which stays open from song to song. */
+    var karaoke by mutableStateOf(false)
 }
 
 // Keep Back registration in the dialog window, outside the rapidly recomposing
@@ -854,6 +856,7 @@ internal fun MusicNowPlayingDialog(
         onDismiss = {
             when {
                 panels.showPlaylistPicker -> panels.showPlaylistPicker = false
+                panels.karaoke -> panels.karaoke = false
                 panels.lyricsExpanded -> panels.lyricsExpanded = false
                 panels.inPlaceOfArt != null -> panels.inPlaceOfArt = null
                 else -> onClose()

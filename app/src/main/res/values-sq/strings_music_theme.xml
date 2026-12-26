@@ -60,6 +60,7 @@
     <string name="music_source_download">"Shkarko"</string>
     <string name="music_source_addon">"Shtesa"</string>
     <string name="music_lyrics_none">"Nuk u gjet tekst për këtë këngë."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"E ulët"</string>
     <string name="music_quality_medium">"Mesatare"</string>
     <string name="music_quality_high">"E lartë"</string>

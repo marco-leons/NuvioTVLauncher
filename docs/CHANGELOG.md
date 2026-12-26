@@ -75,6 +75,7 @@ Everything since 1.3.0-beta.1.
 - First-time setup: one Google sign-in on your phone connects nuTube and Music together, for your main profile.
 - Setup Sync is only offered to people signed in to Nuvio. Skip both the launcher setup and the Nuvio sign-in, and you go straight to Home.
 - First-time setup: in languages with long texts, the buttons under the QR code are no longer squashed.
+- Music: Karaoke, the microphone button in Now Playing. Large lyrics in time with the song that stay open from song to song, with a countdown to the singing, both voices of a duet, and the next song with the friend who added it in Party.
 
 ## 1.3.0-beta.1
 

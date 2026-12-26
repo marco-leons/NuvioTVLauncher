@@ -60,6 +60,7 @@
     <string name="music_source_download">"Letöltés"</string>
     <string name="music_source_addon">"Kiegészítő"</string>
     <string name="music_lyrics_none">"Ehhez a számhoz nincs dalszöveg."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Alacsony"</string>
     <string name="music_quality_medium">"Közepes"</string>
     <string name="music_quality_high">"Magas"</string>

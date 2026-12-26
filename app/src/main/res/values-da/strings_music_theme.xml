@@ -63,6 +63,7 @@
     <string name="music_local_scan_failed">"Scanning efter lokal musik mislykkedes."</string>
     <string name="music_source_addon">"Addon"</string>
     <string name="music_lyrics_none">"Ingen sangtekst fundet til nummeret."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low_detail">"~96 kbps · sparer data"</string>
     <string name="music_quality_medium_detail">"~192 kbps"</string>
     <string name="music_quality_high_detail">"Bedst mulige"</string>

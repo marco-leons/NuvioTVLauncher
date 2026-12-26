@@ -60,6 +60,7 @@
     <string name="music_source_download">"İndirme"</string>
     <string name="music_source_addon">"Eklenti"</string>
     <string name="music_lyrics_none">"Bu parça için şarkı sözü bulunamadı."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Düşük"</string>
     <string name="music_quality_medium">"Orta"</string>
     <string name="music_quality_high">"Yüksek"</string>

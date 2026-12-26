@@ -92,6 +92,7 @@
     <string name="music_source_download">"تنزيل"</string>
     <string name="music_source_addon">"إضافة"</string>
     <string name="music_lyrics_none">"لم يتم العثور على كلمات لهذا المقطع."</string>
+    <string name="music_karaoke">كاريوكي</string>
     <string name="music_quality_low">"منخفضة"</string>
     <string name="music_quality_medium">"متوسطة"</string>
     <string name="music_quality_high">"عالية"</string>

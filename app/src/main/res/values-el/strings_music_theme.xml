@@ -60,6 +60,7 @@
     <string name="music_source_download">"Λήψη"</string>
     <string name="music_source_addon">"Πρόσθετο"</string>
     <string name="music_lyrics_none">"Δεν βρέθηκαν στίχοι για αυτό το κομμάτι."</string>
+    <string name="music_karaoke">Καραόκε</string>
     <string name="music_quality_low">"Χαμηλή"</string>
     <string name="music_quality_medium">"Μέτρια"</string>
     <string name="music_quality_high">"Υψηλή"</string>

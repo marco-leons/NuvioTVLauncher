@@ -60,6 +60,7 @@
     <string name="music_source_download">"Download"</string>
     <string name="music_source_addon">"Addon"</string>
     <string name="music_lyrics_none">"Kein Songtext für diesen Titel gefunden."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Niedrig"</string>
     <string name="music_quality_medium">"Mittel"</string>
     <string name="music_quality_high">"Hoch"</string>

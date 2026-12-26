@@ -68,6 +68,7 @@
     <string name="music_source_download">"Descărcare"</string>
     <string name="music_source_addon">"Add-on"</string>
     <string name="music_lyrics_none">"Nu s-au găsit versuri pentru această piesă."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Scăzută"</string>
     <string name="music_quality_medium">"Medie"</string>
     <string name="music_quality_high">"Ridicată"</string>

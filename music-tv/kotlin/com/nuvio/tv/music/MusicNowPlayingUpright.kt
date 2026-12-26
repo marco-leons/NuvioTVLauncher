@@ -26,6 +26,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.FormatQuote
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.Person
@@ -174,6 +175,7 @@ internal fun NowPlayingUpright(
             if (song != null && song.localUri == null && station == null) SheetRow(Icons.Outlined.Radio, stringResource(R.string.music_p2_radio)) { close { MusicPlayer.startRadio(song) } }
             if (station == null) {
                 SheetRow(Icons.Default.Fullscreen, stringResource(R.string.music_p2_canvas_lyrics)) { close { panels.lyricsExpanded = true } }
+                SheetRow(Icons.Default.Mic, stringResource(R.string.music_karaoke)) { close { panels.karaoke = true } }
                 SheetRow(Icons.Outlined.Info, stringResource(R.string.music_p2_info)) { close { panels.lyricsExpanded = false; panels.inPlaceOfArt = NowPlayingTab.INFO } }
             }
             SheetRow(Icons.Default.Tune, stringResource(R.string.music_settings_screen_title)) { close(onOpenSettings) }

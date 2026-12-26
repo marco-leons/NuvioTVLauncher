@@ -52,6 +52,7 @@
     <string name="music_source_download">"下载"</string>
     <string name="music_source_addon">"扩展"</string>
     <string name="music_lyrics_none">"未找到此曲目的歌词。"</string>
+    <string name="music_karaoke">卡拉OK</string>
     <string name="music_quality_low">"低"</string>
     <string name="music_quality_medium">"中"</string>
     <string name="music_quality_high">"高"</string>

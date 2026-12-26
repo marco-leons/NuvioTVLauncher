@@ -52,6 +52,7 @@
     <string name="music_source_download">"Tải xuống"</string>
     <string name="music_source_addon">"Tiện ích"</string>
     <string name="music_lyrics_none">"Không tìm thấy lời cho bài này."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Thấp"</string>
     <string name="music_quality_medium">"Trung bình"</string>
     <string name="music_quality_high">"Cao"</string>

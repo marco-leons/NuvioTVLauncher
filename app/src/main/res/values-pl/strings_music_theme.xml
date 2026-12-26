@@ -76,6 +76,7 @@
     <string name="music_source_download">"Pobrane"</string>
     <string name="music_source_addon">"Dodatek"</string>
     <string name="music_lyrics_none">"Nie znaleziono tekstu tego utworu."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Niska"</string>
     <string name="music_quality_medium">"Średnia"</string>
     <string name="music_quality_high">"Wysoka"</string>

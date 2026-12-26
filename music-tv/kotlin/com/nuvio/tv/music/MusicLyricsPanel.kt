@@ -51,6 +51,7 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.ResolvedTextDirection
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -58,6 +59,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
+import com.music.bitchord.data.lyrics.LyricAlignment
 import com.music.bitchord.data.lyrics.LyricLine
 import com.nuvio.tv.R
 import com.nuvio.tv.core.performance.PerformanceMode
@@ -67,15 +69,20 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-/** How large lyrics are: under the player on a phone, beside it, or over the whole screen (and beside it on a tablet). */
-internal enum class LyricsSize(val sung: TextUnit, val untimed: TextUnit, val gap: Dp) {
+/**
+ * How large lyrics are: under the player on a phone, beside it, over the whole screen (and beside it on a tablet), or to
+ * sing along to. [around] is how many lines show on each side of the one being sung; with [voices] a duet's second voice
+ * is on the other side, and backing vocals are under their line.
+ */
+internal enum class LyricsSize(val sung: TextUnit, val untimed: TextUnit, val gap: Dp, val around: Int = 2, val voices: Boolean = false) {
     SMALL(MusicType.Headline, MusicType.Title, 12.dp),
     SIDE(MusicType.Display, MusicType.Large, 22.dp),
-    FULL(MusicType.Hero, MusicType.Headline, 28.dp)
+    FULL(MusicType.Hero, MusicType.Headline, 28.dp),
+    KARAOKE(MusicType.Hero * 1.35f, MusicType.Headline, 32.dp, around = 1, voices = true)
 }
 
-/** How many lines show on each side of the one being sung. */
-private const val LINES_AROUND = 2
+/** Backing vocals are this much smaller than the line they are sung over. */
+private const val BACKING_SIZE = 0.55f
 
 /** How long the lines take to move up by one. */
 private const val LINE_CHANGE_MS = 350
@@ -93,11 +100,11 @@ internal fun lyricInFocus(lines: List<LyricLine>, positionMs: Long): Int {
     return before.coerceAtMost((lines.count { !it.isGap } - 1).coerceAtLeast(0))
 }
 
-/** How much smaller lyrics are drawn (1 = not at all) so that any five lines, long ones on two rows, fit in the height. */
-internal fun lyricFit(heights: (scale: Float) -> List<Float>, gap: Float, room: Float): Float = FITS.firstOrNull { scale ->
+/** How much smaller lyrics are drawn (1 = not at all) so that any line with [around] on each side, long ones on two rows, fit in the height. */
+internal fun lyricFit(heights: (scale: Float) -> List<Float>, gap: Float, room: Float, around: Int = 2): Float = FITS.firstOrNull { scale ->
     val tall = heights(scale)
     tall.indices.all { at ->
-        fun side(step: Int) = tall[at] / 2 + (1..LINES_AROUND).sumOf { tall.getOrNull(at + it * step)?.plus(gap * scale)?.toDouble() ?: 0.0 }
+        fun side(step: Int) = tall[at] / 2 + (1..around).sumOf { tall.getOrNull(at + it * step)?.plus(gap * scale)?.toDouble() ?: 0.0 }
         maxOf(side(-1), side(1)) <= room / 2
     }
 } ?: FITS.last()
@@ -181,7 +188,7 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
 }
 
 /**
- * Lyrics that follow the song: the line being sung in the middle, large and sharp, with two before and two after it, each
+ * Lyrics that follow the song: the line being sung in the middle, large and sharp, with the ones before and after it, each
  * more out of focus. Everything is drawn from one number, where the song is among the lines, so no line can lag or flash.
  */
 @Composable
@@ -193,13 +200,13 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
     val light by PerformanceMode.active.collectAsState()
     val at = remember(read) { Animatable(focus.toFloat()) }
     LaunchedEffect(at, focus) {
-        if (light || abs(focus - at.value) > LINES_AROUND) at.snapTo(focus.toFloat()) else at.animateTo(focus.toFloat(), tween(LINE_CHANGE_MS))
+        if (light || abs(focus - at.value) > size.around) at.snapTo(focus.toFloat()) else at.animateTo(focus.toFloat(), tween(LINE_CHANGE_MS))
     }
     val inFocus = read[focus]
     val share = inFocus.sungShare(positionMs, lines.getOrNull(lines.indexOf(inFocus) + 1)?.timeMs)
     // The player reports its position a few times a second; in between, the light travels instead of stepping.
     val sweep = key(read, focus) { animateFloatAsState(share, tween(durationMillis = 200, easing = LinearEasing), label = "lyric-sweep") }
-    val shown by remember(at) { derivedStateOf { floor(at.value).toInt() - LINES_AROUND..ceil(at.value).toInt() + LINES_AROUND } }
+    val shown by remember(at, size) { derivedStateOf { floor(at.value).toInt() - size.around..ceil(at.value).toInt() + size.around } }
     BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
         val width = constraints.maxWidth
         val height = constraints.maxHeight
@@ -209,22 +216,42 @@ private fun ColumnScope.SungLyrics(lines: List<LyricLine>, positionMs: Long, siz
         val fit = remember(read, width, height, size, density, style.fontFamily) {
             val onOneRow = read.map { measurer.measure(it.text, style, softWrap = false, maxLines = 1).size }
             lyricFit(
-                heights = { scale -> onOneRow.map { row -> row.height * scale * if (row.width * scale <= width) 1f else ceil(row.width * scale * 1.1f / width) } },
-                gap = with(density) { size.gap.toPx() }, room = height.toFloat()
+                heights = { scale ->
+                    onOneRow.mapIndexed { index, row ->
+                        val backing = if (size.voices && read[index].background != null) row.height * scale * BACKING_SIZE else 0f
+                        backing + row.height * scale * if (row.width * scale <= width) 1f else ceil(row.width * scale * 1.1f / width)
+                    }
+                },
+                gap = with(density) { size.gap.toPx() }, room = height.toFloat(), around = size.around
             )
         }
         Layout(
             modifier = Modifier.fillMaxSize(),
             content = {
                 for (index in shown.first.coerceAtLeast(0)..shown.last.coerceAtMost(read.lastIndex)) key(index) {
-                    SungLine(
-                        text = read[index].text,
-                        style = style.copy(fontSize = size.sung * fit),
-                        light = light,
-                        away = { index - at.value },
-                        sung = { if (index < focus) 1f else if (index == focus) sweep.value else 0f },
-                        modifier = Modifier.layoutId(index)
-                    )
+                    val line = read[index]
+                    val end = size.voices && line.alignment == LyricAlignment.End
+                    val lineStyle = style.copy(fontSize = size.sung * fit, textAlign = if (end) TextAlign.End else TextAlign.Start)
+                    Column(Modifier.layoutId(index)) {
+                        SungLine(
+                            text = line.text,
+                            style = lineStyle,
+                            light = light,
+                            away = { index - at.value },
+                            sung = { if (index < focus) 1f else if (index == focus) sweep.value else 0f }
+                        )
+                        line.background?.takeIf { size.voices }?.let { backing ->
+                            // On its own time: it often goes on after the next line has started.
+                            val backingSweep = animateFloatAsState(backing.sungShare(positionMs, null), tween(durationMillis = 200, easing = LinearEasing), label = "backing-sweep")
+                            SungLine(
+                                text = backing.text,
+                                style = lineStyle.copy(fontSize = lineStyle.fontSize * BACKING_SIZE),
+                                light = light,
+                                away = { index - at.value },
+                                sung = { backingSweep.value }
+                            )
+                        }
+                    }
                 }
             }
         ) { measurables, room ->
@@ -270,21 +297,21 @@ private fun FloatArray.at(away: Float): Float {
 
 /** One line, [away] lines from the one in focus, of which [sung] (0 to 1) has been sung. */
 @Composable
-private fun SungLine(text: String, style: TextStyle, light: Boolean, away: () -> Float, sung: () -> Float, modifier: Modifier) {
+private fun SungLine(text: String, style: TextStyle, light: Boolean, away: () -> Float, sung: () -> Float) {
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
-    val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    val right = (LocalLayoutDirection.current == LayoutDirection.Rtl) != (style.textAlign == TextAlign.End)
     Text(
         text = text,
         // Drawn below, where its focus can change without laying the text out again.
         color = Color.Transparent,
         style = style,
         onTextLayout = { layout = it },
-        modifier = modifier
+        modifier = Modifier
             .fillMaxWidth()
             .graphicsLayer {
                 scaleX = 1f - 0.06f * abs(away()).coerceAtMost(1f)
                 scaleY = scaleX
-                transformOrigin = TransformOrigin(if (rtl) 1f else 0f, 0.5f)
+                transformOrigin = TransformOrigin(if (right) 1f else 0f, 0.5f)
             }
             .drawBehind {
                 val drawn = layout ?: return@drawBehind
