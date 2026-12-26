@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"انقطع الاتصال بهذا البث. أعد المحاولة أو اختر قناة أخرى."</string>
     <string name="iptv_multiview_error_start">"تعذّر على هذا التلفزيون بدء هذا البث. جرّب قناة أخرى."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: تشغيل في P%1$d · رجوع: إغلاق"</string>
+    <string name="iptv_multiview_queue_added_nutube">"تمت الإضافة إلى العرض المتعدد (%1$d من %2$d). افتحه من زر العرض المتعدد أعلى nuTube."</string>
 </resources>

@@ -15,6 +15,7 @@ object MultiviewQueue {
     const val MAX = 4
     private val keys = ArrayList<String>()
     private var primary: Pair<Int, String>? = null
+    private var fromNuTube = false
 
     /** Snapshot the playing channel before navigation can release the single player. */
     @Synchronized
@@ -25,6 +26,13 @@ object MultiviewQueue {
     @Synchronized
     internal fun takePrimary(profileId: Int): String? =
         primary.also { primary = null }?.takeIf { it.first == profileId }?.second
+
+    /** nuTube's Multiview button: the list opens on nuTube, and leaving Multiview goes back there. */
+    @Synchronized
+    internal fun openingFromNuTube() { fromNuTube = true }
+
+    @Synchronized
+    internal fun takeFromNuTube(): Boolean = fromNuTube.also { fromNuTube = false }
 
     /** Returns how many are set aside now, or -1 when Multiview is already full. */
     @Synchronized
@@ -47,6 +55,7 @@ object MultiviewQueue {
         LiveTvNotice.show(when {
             count < 0 -> c.getString(R.string.iptv_multiview_queue_full, MAX)
             before -> c.getString(R.string.iptv_multiview_queue_already, count, MAX)
+            NuTubePanes.isKey(original) -> c.getString(R.string.iptv_multiview_queue_added_nutube, count, MAX)
             else -> c.getString(R.string.iptv_multiview_queue_added, count, MAX)
         })
     }

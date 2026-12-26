@@ -927,7 +927,8 @@ private fun PlaybackNavHost(
             WithPageCards(Screen.YouTube.route) {
                 com.nuvio.tv.youtube.YouTubeScreen(
                     onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
-                    onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
+                    onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) },
+                    onOpenMultiview = { navController.navigate(Screen.LiveTvMultiview.route) { launchSingleTop = true } }
                 )
             }
         }

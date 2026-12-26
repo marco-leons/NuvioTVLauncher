@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"Връзката с този поток прекъсна. Опитайте отново или изберете друг канал."</string>
     <string name="iptv_multiview_error_start">"Телевизорът не можа да стартира този поток. Опитайте друг канал."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: пускане в P%1$d · Назад: затваряне"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Добавено в Мултиизглед (%1$d от %2$d). Отворете го с бутона Мултиизглед в горната част на nuTube."</string>
 </resources>

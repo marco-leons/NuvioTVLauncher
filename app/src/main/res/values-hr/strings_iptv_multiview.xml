@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"Izgubljena je veza s ovim streamom. Pokušaj ponovno ili odaberi drugi kanal."</string>
     <string name="iptv_multiview_error_start">"TV nije mogao pokrenuti ovaj stream. Probaj drugi kanal."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: reproduciraj u P%1$d · Natrag: zatvori"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Dodano u Višestruki prikaz (%1$d od %2$d). Otvori ga gumbom Višestruki prikaz na vrhu nuTubea."</string>
 </resources>

@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"З\'єднання з потоком втрачено. Повторіть спробу або виберіть інший канал."</string>
     <string name="iptv_multiview_error_start">"Телевізор не зміг запустити цей потік. Спробуйте інший канал."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: відтворити в P%1$d · Назад: закрити"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Додано до мультіперегляду (%1$d з %2$d). Відкрийте його кнопкою «Мультіперегляд» угорі nuTube."</string>
 </resources>

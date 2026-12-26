@@ -34,6 +34,8 @@ internal fun YouTubeItemMenuDialog(
     onBlockChannel: () -> Unit,
     onRemoveFromPlaylist: () -> Unit,
     onDownload: () -> Unit,
+    /** Null where Multiview can't be used: a phone, or a card that isn't a video. */
+    onAddToMultiview: (() -> Unit)? = null,
     /** On Home: the card's row, which the menu can hide (NuTubePins.kt). */
     rowTitle: String? = null,
     onHideRow: () -> Unit = {}
@@ -110,6 +112,7 @@ internal fun YouTubeItemMenuDialog(
                 )
                 if (isChannel) NuvioMenuRow(stringResource(R.string.nutube_open_channel), onClick = onOpenItem)
                 NuTubeQueueRows(menu.item, onDone = onClose)
+                if (onAddToMultiview != null) NuvioMenuRow(stringResource(R.string.iptv_menu_add_to_multiview), onClick = onAddToMultiview)
                 if (menu.item.kind == YtKind.PLAYLIST) {
                     NuvioMenuRow(stringResource(R.string.nutube_open_playlist), onClick = onOpenItem)
                     NuvioMenuRow(

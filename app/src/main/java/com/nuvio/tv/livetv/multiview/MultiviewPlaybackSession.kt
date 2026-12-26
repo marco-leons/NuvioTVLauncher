@@ -32,6 +32,9 @@ import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
+import com.nuvio.tv.youtube.NuTubeStreamRefresh
+import com.nuvio.tv.youtube.YouTubeSettings
+import com.nuvio.tv.youtube.mediaHttpStatus
 import com.nuvio.vpn.android.VpnPlaybackProtection
 import com.nuvio.vpn.android.VpnPlaybackDiagnostics
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -538,6 +541,8 @@ private class AndroidMultiviewPanePlayer(
     private var streamMime: String? = null
     private var hlsFallback: LiveStreamFormats.HlsFallback? = null
     private var formatGuess = 0
+    /** nuTube: YouTube refused the links this pane was playing. */
+    private var linksRefused = false
     private var diagnosticUrl: String? = null
     private var diagnosticReader: MultiviewPlaybackDiagnostics.Reader? = null
     private val listener = object : Player.Listener {
@@ -561,10 +566,11 @@ private class AndroidMultiviewPanePlayer(
             if (released) return
             diagnosticReader?.failed(error.errorCode)
             val message = appContext.withAppLocale().getString(MultiviewPlaybackErrors.describe(error))
+            noteNuTubePosition()
             // A failed pane must not retain an adaptive manifest refresh or provider connection.
             player.stop()
             player.clearMediaItems()
-            if (tryOtherFormat(error)) return
+            if (tryOtherFormat(error) || tryNewNuTubeLinks(error)) return
             if (MultiviewPlaybackErrors.isRetryable(error) && scheduleReconnect(error.errorCodeName)) return
             fail(message, error.errorCodeName)
         }
@@ -588,7 +594,7 @@ private class AndroidMultiviewPanePlayer(
      */
     private fun tryOtherFormat(error: PlaybackException): Boolean {
         val ch = channel ?: return false
-        if (ch.stalkerRef != null || com.nuvio.tv.livetv.data.AddonChannels.isRef(ch.url)) return false
+        if (ch.stalkerRef != null || com.nuvio.tv.livetv.data.AddonChannels.isRef(ch.url) || NuTubePanes.videoIdOf(ch) != null) return false
         val url = streamUrl ?: ch.url
         val alternate = hlsFallback?.afterFailure(LiveStreamFormats.isMalformedManifest(error), url)
         if (alternate != null) {
@@ -603,6 +609,24 @@ private class AndroidMultiviewPanePlayer(
         player.playWhenReady = wantPlaying && this.error == null
         onChanged()
         return true
+    }
+
+    /** YouTube can refuse a video's links while it plays (HTTP 403): new ones go on from the same place, as in nuTube's player. */
+    private fun tryNewNuTubeLinks(error: PlaybackException): Boolean {
+        val ch = channel ?: return false
+        val videoId = NuTubePanes.videoIdOf(ch) ?: return false
+        if (error.mediaHttpStatus() != 403 || !NuTubeStreamRefresh.takeAttempt(videoId)) return false
+        LiveTvLoadReport.add("Multiview: YouTube refused ${ch.name}'s links; asking for new ones")
+        linksRefused = true
+        connect(ch)
+        return true
+    }
+
+    /** Before a nuTube video's player is stopped: where it was (only a finished video repeats; live streams have no place to keep). */
+    private fun noteNuTubePosition() {
+        val ch = channel ?: return
+        if (NuTubePanes.videoIdOf(ch) == null || player.mediaItemCount == 0 || player.repeatMode != Player.REPEAT_MODE_ONE) return
+        NuTubePanes.savePosition(ch.key, player.currentPosition, player.duration)
     }
 
     private fun fail(message: String, code: String? = null) {
@@ -836,7 +860,9 @@ private class AndroidMultiviewPanePlayer(
         reconnecting = false
         isHdr = false
         forgetSmoothness()
-        hlsFallback = if (channel.stalkerRef == null && !com.nuvio.tv.livetv.data.AddonChannels.isRef(channel.url)) {
+        linksRefused = false
+        hlsFallback = if (channel.stalkerRef == null && !com.nuvio.tv.livetv.data.AddonChannels.isRef(channel.url) &&
+            NuTubePanes.videoIdOf(channel) == null) {
             LiveStreamFormats.HlsFallback(channel.key, channel.url)
         } else null
         streamUrl = hlsFallback?.source?.url ?: channel.url
@@ -867,8 +893,10 @@ private class AndroidMultiviewPanePlayer(
         val expected = ++generation
         error = null
         val addon = com.nuvio.tv.livetv.data.AddonChannels.isRef(channel.url)
-        resolving = channel.stalkerRef != null || addon
-        if (addon) {
+        val nuTubeId = NuTubePanes.videoIdOf(channel)
+        resolving = channel.stalkerRef != null || addon || nuTubeId != null
+        if (nuTubeId != null) connectNuTube(channel, nuTubeId, expected)
+        else if (addon) {
             // An add-on channel: its link is asked from the add-on (the next one on a reconnect).
             player.stop()
             player.clearMediaItems()
@@ -927,6 +955,42 @@ private class AndroidMultiviewPanePlayer(
                 player.stop()
                 player.clearMediaItems()
                 fail("This TV couldn't start this stream. Try another channel.", failure.javaClass.simpleName)
+            }
+        }
+    }
+
+    /** A nuTube video or live stream: its links are looked up now, and again (new ones) on a reconnect. */
+    private fun connectNuTube(channel: LiveChannel, videoId: String, expected: Long) {
+        player.stop()
+        player.clearMediaItems()
+        onChanged()
+        val attempt = reconnectAttempt
+        val refused = linksRefused
+        linksRefused = false
+        resolveJob = scope.launch {
+            try {
+                val playable = NuTubePanes.lookup(videoId, newLinks = attempt > 0, refused = refused)
+                if (released || expected != generation) return@launch
+                resolving = false
+                diagnosticUrl = playable.url
+                // Finished videos play round and round: a pane that stopped would be in the way.
+                player.repeatMode = if (playable.isLive) Player.REPEAT_MODE_OFF else Player.REPEAT_MODE_ONE
+                player.trackSelectionParameters = player.trackSelectionParameters.buildUpon()
+                    .setPreferredVideoMimeTypes(*YouTubeSettings.codecMimeOrder(appContext).toTypedArray()).build()
+                val startAt = if (playable.isLive) C.TIME_UNSET else NuTubePanes.startPosition(channel.key)
+                player.setMediaSource(live.withAudioSync(NuTubePanes.mediaSource(playable), channel.key), startAt)
+                player.prepare()
+                player.playWhenReady = wantPlaying && error == null
+                onChanged()
+            } catch (cancelled: kotlinx.coroutines.CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                if (released || expected != generation) return@launch
+                resolving = false
+                // nuTube's own reasons ("This video is private") are already in the user's language; the rest means nothing to them.
+                val reason = (failure as? IllegalStateException)?.message?.takeIf { it.isNotBlank() }
+                    ?: appContext.withAppLocale().getString(R.string.iptv_multiview_error_failed)
+                if (attempt == 0 || !scheduleReconnect("couldn't get the video's links")) fail(reason, failure.javaClass.simpleName)
             }
         }
     }
@@ -1001,6 +1065,7 @@ private class AndroidMultiviewPanePlayer(
 
     override fun release() {
         if (released) return
+        noteNuTubePosition()
         unlink()
         mediaPolicy?.retire()
         mediaPolicy = null

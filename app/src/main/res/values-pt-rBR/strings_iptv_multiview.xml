@@ -76,4 +76,6 @@
     <string name="iptv_multiview_hint_channels">"OK: abrir ou tocar em P%1$d · Esquerda: recolher · Voltar: fechar"</string>
     <string name="iptv_multiview_queue_full">"A Multivisão já tem %1$d canais. Abra a Multivisão para trocá-los."</string>
     <string name="iptv_multiview_queue_added">"Adicionado à Multivisão (%1$d de %2$d). Abra a Multivisão pela linha superior do guia."</string>
+    <string name="iptv_multiview_hint_nutube">"OK: reproduzir em P%1$d · Voltar: fechar"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Adicionado à Multivisão (%1$d de %2$d). Abra-a com o botão Multivisão no topo do nuTube."</string>
 </resources>

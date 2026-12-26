@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_start">"このテレビでストリームを開始できませんでした。別のチャンネルをお試しください。"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
+    <string name="iptv_multiview_hint_nutube">"OK：P%1$dで再生 · 戻る：閉じる"</string>
+    <string name="iptv_multiview_queue_added_nutube">"マルチビューに追加しました（%1$d／%2$d）。nuTubeの上部にあるマルチビューボタンから開けます。"</string>
 </resources>

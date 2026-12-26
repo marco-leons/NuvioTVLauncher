@@ -72,6 +72,7 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.mobileTapWithin
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.YouTubeViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -101,12 +102,13 @@ fun MultiviewScreen(
     // Channels set aside with "Add to Multiview" (or the play bar's Multiview button).
     val queued = remember { MultiviewQueue.take() }
     val openingChannel = remember { MultiviewQueue.takePrimary(openingProfile) }
+    val fromNuTube = remember { MultiviewQueue.takeFromNuTube() }
     val request = remember { if (startOnSports) SportsWatchLaunch.take() else null }
     val originalKey = remember {
         val playing = viewModel.playback.state.value
         val liveKey = playing.takeIf {
             it.catchupTitle == null && viewModel.playback.recordingPlayback.value == null
-        }?.channelKey
+        }?.channelKey.takeUnless { fromNuTube }
         (restore?.originalKey ?: request?.channelKey ?: openingChannel ?: liveKey)?.let(ChannelPlacement::baseKeyOf)
     }
     val originalEvent = remember {
@@ -143,6 +145,14 @@ fun MultiviewScreen(
         }
     }
     val loadingGames = sportsUsed && !sportsWaited && sportsRows.none { it.games.isNotEmpty() } && (sportsBusy || !sportsSawBusy)
+    // nuTube's own model finds the videos and their links. Like the Sports one, it is made once it's needed.
+    var nuTubeMode by remember { mutableStateOf(fromNuTube) }
+    var nuTubeUsed by remember {
+        mutableStateOf(fromNuTube || initialChannels.keys.any(NuTubePanes::isKey) || restore?.channels?.any(NuTubePanes::isKey) == true)
+    }
+    val nuTube: YouTubeViewModel? = if (nuTubeUsed) hiltViewModel<YouTubeViewModel>() else null
+    val nuTubeOffered by viewModel.nuTubeOffered.collectAsStateWithLifecycle()
+    val nuTubePicked = NuTubePanes.picked.collectAsStateWithLifecycle().value[openingProfile].orEmpty()
     val keepListOpen by viewModel.keepListOpen.collectAsStateWithLifecycle()
     val hideScores = sports?.settings?.collectAsStateWithLifecycle()?.value?.hideScores ?: false
     // Kept current every composition: the session asks it when a pane's channel won't play.
@@ -164,7 +174,8 @@ fun MultiviewScreen(
             ),
             mayPlayChannel = { channel ->
                 viewModel.activeProfileId.value == openingProfile &&
-                    (viewModel.allowedChannels.value.any { it == channel } || sportsRef[0]?.mayPlay(channel) == true)
+                    (viewModel.allowedChannels.value.any { it == channel } || sportsRef[0]?.mayPlay(channel) == true ||
+                        NuTubePanes.mayPlay(openingProfile, channel))
             },
             autoReconnect = { viewModel.autoReconnect.value },
             findBackup = { paneId, failed, tried -> backupRef[0]?.invoke(paneId, failed, tried) })
@@ -172,12 +183,13 @@ fun MultiviewScreen(
     val state by session.state.collectAsStateWithLifecycle()
     val soundPaused = state.isForeground && state.panes.any { it.channelKey != null } && !state.hasAudioFocus
     val allowedChannels by viewModel.allowedChannels.collectAsStateWithLifecycle()
-    // Playlist channels plus what Sports adds (its own sources), for validating and showing the panes.
-    val validChannels = remember(allowedChannels, sportsAllowed) {
-        if (sportsAllowed.isEmpty()) allowedChannels else (allowedChannels + sportsAllowed).distinctBy { it.key }
+    // Playlist channels plus what Sports adds (its own sources) and nuTube's videos, for validating and showing the panes.
+    val validChannels = remember(allowedChannels, sportsAllowed, nuTubePicked) {
+        val extra = sportsAllowed + nuTubePicked
+        if (extra.isEmpty()) allowedChannels else (allowedChannels + extra).distinctBy { it.key }
     }
     fun validNow(): List<LiveChannel> {
-        val extra = sportsRef[0]?.allowedChannels?.value.orEmpty()
+        val extra = sportsRef[0]?.allowedChannels?.value.orEmpty() + NuTubePanes.picked.value[openingProfile].orEmpty()
         val live = viewModel.allowedChannels.value
         return if (extra.isEmpty()) live else (live + extra).distinctBy { it.key }
     }
@@ -249,7 +261,8 @@ fun MultiviewScreen(
     // A pane whose channel won't play: the game's next stream (a game pane), else a copy of the
     // channel from another playlist. Follows the "Backup channel" setting, like the single player.
     backupRef[0] = { paneId, failed, tried ->
-        if (!viewModel.autoBackup.value) null
+        // Another copy of a nuTube video would only be a channel that happens to have its name.
+        if (!viewModel.autoBackup.value || NuTubePanes.isKey(failed.key)) null
         else nextStreams(paneId)?.let { (eventId, candidates) ->
             candidates.asSequence().filter { it.channel.key !in tried }
                 .mapNotNull { sports?.resolve(eventId, it.channel.key)?.channel }
@@ -270,7 +283,8 @@ fun MultiviewScreen(
             leaveChangedProfile()
             return
         }
-        val selected = session.returnPane()
+        // A nuTube video has no Live TV full screen to go to: leaving on one goes back to where you came from.
+        val selected = session.returnPane()?.takeUnless { NuTubePanes.isKey(session.state.value.panes[it].channelKey) }
         val channelKey = selected?.let { session.state.value.panes[it].channelKey } ?: originalKey
         val eventId = (if (selected != null) paneEvents[selected] else originalEvent)
             ?: games.firstOrNull { game -> game.channels.any { it.channel.key == channelKey } }?.event?.id
@@ -330,7 +344,7 @@ fun MultiviewScreen(
             leaveChangedProfile()
         }
     }
-    LaunchedEffect(allowedChannels, sportsAllowed) {
+    LaunchedEffect(allowedChannels, sportsAllowed, nuTubePicked) {
         if (profileExitRequested[0] || viewModel.activeProfileId.value != openingProfile) return@LaunchedEffect
         // Includes parental and visibility filtering; refreshes changed source details by key.
         session.validateAllowedChannels(validChannels)
@@ -346,6 +360,7 @@ fun MultiviewScreen(
         val assigned = initialChannels.assignReady { pane, key ->
             val channel = allowedChannels.firstOrNull { it.key == key }
                 ?: sportsAllowed.firstOrNull { it.key == key }?.takeIf { sports?.mayPlay(it) == true }
+                ?: nuTubePicked.firstOrNull { it.key == key }
                 ?: return@assignReady false
             session.assignChannel(pane, channel)
             val accepted = session.state.value.panes.getOrNull(pane)?.channelKey == key
@@ -390,7 +405,8 @@ fun MultiviewScreen(
         val pane = state.panes.getOrNull(fullPane ?: state.focusedPane)
         val channelKey = pane?.channelKey
         val activity = remember(channelKey, validChannels, profileId) {
-            validChannels.firstOrNull { it.key == channelKey && profileId == openingProfile }
+            // Live TV's numbers count channels, not nuTube's videos.
+            validChannels.firstOrNull { it.key == channelKey && profileId == openingProfile && !NuTubePanes.isKey(channelKey) }
                 ?.watchStatsActivity(profileId)
         }
         DisposableEffect(viewing) { onDispose { viewing.close() } }
@@ -688,7 +704,27 @@ fun MultiviewScreen(
             onSportsMode = { on ->
                 if (on) sportsUsed = true
                 sportsMode = on
+                nuTubeMode = false
             },
+            nuTube = if (!nuTubeOffered) null else MultiviewNuTubeTab(
+                on = nuTubeMode,
+                viewModel = nuTube,
+                onShow = {
+                    nuTubeUsed = true
+                    nuTubeMode = true
+                },
+                onPick = { item ->
+                    val playingHere = item.videoId != null &&
+                        state.panes.getOrNull(editedPane)?.channelKey == NuTubePanes.keyOf(item.videoId)
+                    if (viewModel.activeProfileId.value != openingProfile) { leaveChangedProfile(); editorOpen = false }
+                    else NuTubePanes.pick(openingProfile, item)?.let {
+                        initialChannels.cancel(editedPane)
+                        paneEvents.remove(editedPane)
+                        session.assignChannel(editedPane, it)
+                        if (!keepListOpen || playingHere) editorOpen = false
+                    }
+                },
+            ),
             rows = sportsRows,
             filters = sportsFilters,
             filterKey = sportsFilterKey,

@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"与此直播流的连接已断开。请重试或选择其他频道。"</string>
     <string name="iptv_multiview_error_start">"此电视无法启动此直播流。请尝试其他频道。"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK：在 P%1$d 播放 · 返回：关闭"</string>
+    <string name="iptv_multiview_queue_added_nutube">"已添加到多画面（%1$d / %2$d）。请用 nuTube 顶部的多画面按钮打开。"</string>
 </resources>

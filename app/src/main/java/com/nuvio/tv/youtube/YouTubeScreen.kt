@@ -2,7 +2,9 @@ package com.nuvio.tv.youtube
 
 import com.nuvio.tv.mobile.MobileNuTubeChannel
 import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.livetv.multiview.MultiviewQueue
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberMultiviewOffered
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import androidx.compose.ui.platform.LocalConfiguration
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -38,6 +40,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -115,7 +118,8 @@ private val CHANNEL_BACKDROP_HEIGHT = 340.dp
 fun YouTubeScreen(
     onPlay: (YtItem) -> Unit,
     onPlayId: (videoId: String, title: String, picture: String?) -> Unit,
-    viewModel: YouTubeViewModel = hiltViewModel()
+    viewModel: YouTubeViewModel = hiltViewModel(),
+    onOpenMultiview: () -> Unit = {}
 ) {
     val state by viewModel.state.collectAsState()
     val error by viewModel.error.collectAsState()
@@ -409,6 +413,15 @@ fun YouTubeScreen(
                     }
                 }
                 if (upright) searchBox()
+                if (!upright && rememberMultiviewOffered()) IconChip(
+                    Icons.Default.GridView,
+                    stringResource(R.string.sharing_sec_multiview),
+                    downFocusRequester = searchDownFocus
+                ) {
+                    collapseSearch()
+                    MultiviewQueue.openingFromNuTube()
+                    onOpenMultiview()
+                }
                 // Your YouTube profile picture shows who is signed in; the quick settings open round it.
                 val profilePicture = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
                 var settingsOpen by remember { mutableStateOf(false) }

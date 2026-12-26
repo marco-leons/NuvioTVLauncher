@@ -7,10 +7,13 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -29,10 +32,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import coil3.compose.AsyncImage
+import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
  * The Modern Interface's look for Multiview's channel / game picker and its top bar (boards
@@ -209,6 +216,35 @@ internal fun MuiPickerStream(logo: String?, name: String, sub: String, tag: Stri
                     .padding(horizontal = 6.dp, vertical = 2.dp),
             )
         }
+    }
+}
+
+/** A nuTube video in the picker: its picture (with the length, or LIVE, on it), title and channel. */
+@Composable
+internal fun MuiPickerVideo(
+    picture: String?,
+    badge: String?,
+    title: String,
+    line: String,
+    lineAccent: Boolean,
+    playingHere: Boolean,
+    on: Boolean,
+    onClick: () -> Unit,
+) {
+    PickerRow(on, lineAccent, 72.dp, 0.dp, onClick, null) {
+        Box(Modifier.height(54.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(NuvioTheme.radii.xs)).background(Mui.Raised)) {
+            AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            if (!badge.isNullOrBlank()) MuiText(
+                badge, size = 10, strong = true,
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .background(LiveLook.Shade.copy(alpha = 0.8f)).padding(horizontal = 6.dp, vertical = 1.dp),
+            )
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            MuiText(title, size = 14, strong = on || playingHere, maxLines = 2)
+            if (line.isNotBlank()) MuiText(line, size = 12, color = if (lineAccent) Mui.accent else Mui.Dim)
+        }
+        if (playingHere) Icon(Icons.Default.PlayArrow, null, tint = Mui.accent, modifier = Modifier.size(20.dp))
     }
 }
 

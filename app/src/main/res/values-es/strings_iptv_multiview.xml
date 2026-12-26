@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_start">"Esta TV no pudo iniciar esta emisión. Prueba otro canal."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: reproducir en P%1$d · Atrás: cerrar"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Añadido a Multivista (%1$d de %2$d). Ábrela con el botón Multivista en la parte superior de nuTube."</string>
 </resources>

@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"與此串流的連線已中斷。請重試或選擇其他頻道。"</string>
     <string name="iptv_multiview_error_start">"此電視無法啟動此串流。請嘗試其他頻道。"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK：在 P%1$d 播放 · 返回：關閉"</string>
+    <string name="iptv_multiview_queue_added_nutube">"已新增到多畫面（%1$d / %2$d）。請用 nuTube 頂部的多畫面按鈕開啟。"</string>
 </resources>

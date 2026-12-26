@@ -130,6 +130,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverLeaveOut.kt`: DiscoverLeaveOut
 - `DiscoverLeaveOutLanguages.kt`: DiscoverLanguageChoice, DISCOVER_LANGUAGE_INDIAN, DISCOVER_LEAVE_OUT_LANGUAGES, discoverLeaveOutLanguageCodes()
 - `DiscoverLimitFit.kt`: DiscoverLimit, discoverLimit(), discoverFamilyLimit(), discoverRowLimit(), discoverKeepFitting(), fittingLimit()
+- `DiscoverListPicks.kt`: DiscoverSpareTime, DiscoverMoodFit, discoverFitsTime(), discoverMoodFit(), DiscoverListPick, DiscoverListLook, DiscoverListSearch, discoverListCandidates(), DiscoverListPicker
 - `DiscoverLocalAwards.kt`: DiscoverLocalAward, DISCOVER_LOCAL_AWARDS, discoverRelevantAwards(), discoverAwardKeys(), discoverAwardWinners(), discoverAcclaimOrder(), DiscoverAwardFile
 - `DiscoverMixCatalogProvider.kt`: DiscoverMixCatalogProvider, DiscoverMixHomeWords, discoverMoreMixesShows(), discoverMixCollection(), DiscoverMixCatalogModule
 - `DiscoverMixLibrary.kt`: DiscoverMixLibrary
@@ -830,6 +831,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixViewModel.kt`: comingWithout(), mixQueueTiles(), DiscoverMixUiState, DiscoverMixViewModel
 - `DiscoverNavViewModel.kt`: DiscoverNavViewModel
 - `DiscoverPageParts.kt`: DISCOVER_BACKDROP_WIDTH, DISCOVER_TILE_IMAGE_WIDTH, DiscoverBackdrop(), DiscoverWord(), discoverCentredStyle(), discoverCardColors(), discoverCardBorder(), DiscoverCircle(), CIRCLE, DiscoverTabItem, +6
+- `DiscoverPickForMe.kt`: discoverPickEntryKey(), DiscoverPickForMe()
+- `DiscoverPickForMeViewModel.kt`: DiscoverPickStep, DiscoverPickProblem, DiscoverPickForMeState, DiscoverPickForMeViewModel
 - `DiscoverPickerScreen.kt`: DiscoverPickerScreen(), DiscoverGroupItem()
 - `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
 - `DiscoverPicksScreens.kt`: DISCOVER_QUICK_START_COUNT, DiscoverQuickState, DiscoverQuickStartViewModel, DiscoverQuickStartGate(), DiscoverQuickStartScreen(), DiscoverWordsState, DiscoverWordsViewModel, DiscoverWordsScreen()
@@ -1289,6 +1292,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverLeaveOutLanguagesTest.kt`: DiscoverLeaveOutLanguagesTest
 - `DiscoverLeaveOutTest.kt`: DiscoverLeaveOutTest
 - `DiscoverLimitFitTest.kt`: DiscoverLimitFitTest
+- `DiscoverListPicksTest.kt`: DiscoverListPicksTest
 - `DiscoverLocalAwardsTest.kt`: DiscoverLocalAwardsTest
 - `DiscoverMixCatalogTest.kt`: DiscoverMixCatalogTest
 - `DiscoverMixSuggestionsTest.kt`: DiscoverMixSuggestionsTest
@@ -1570,6 +1574,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixOwnTest.kt`: DiscoverMixOwnTest
 - `DiscoverMixViewModelTest.kt`: DiscoverMixViewModelTest
 - `DiscoverPagesTest.kt`: DiscoverPagesTest
+- `DiscoverPickForMeViewModelTest.kt`: DiscoverPickForMeViewModelTest
 - `DiscoverPickerViewModelTest.kt`: DiscoverPickerViewModelTest
 - `DiscoverReadyTilesTest.kt`: DiscoverReadyTilesTest
 - `DiscoverRowTurnTest.kt`: DiscoverRowTurnTest
@@ -2128,10 +2133,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
-
-## tv/core/discover
-
-- `DiscoverListPicks.kt`: DiscoverSpareTime, DiscoverMoodFit, discoverFitsTime(), discoverMoodFit(), DiscoverListPick, DiscoverListLook, DiscoverListSearch, discoverListCandidates(), DiscoverListPicker
 
 ## tv/core/image
 
@@ -3007,7 +3008,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiLeagueNetworks.kt`: MuiLeagueNetworks(), MuiNetworkPicker(), MuiNetworkMenu(), MuiSportsVideo()
 - `MuiLiveTv.kt`: MuiLiveTvScreen(), qualityLabel(), categoryIcon(), MuiQualityBadge(), MuiCategoryFocus, MuiGroupEntry, muiGroupEntries(), muiSelectedIndex(), muiEmptyChannelsText()
 - `MuiMenus.kt`: MuiReorderMenu(), MuiChannelOptions()
-- `MuiMultiview.kt`: MuiPickerHost(), muiPickerPanel(), MuiMiniPill(), MuiLayoutPill(), MuiPickerHead(), MuiPickerGroup(), MuiPickerChannel(), MuiPickerStream(), MuiPickerOption(), MuiPickerGame(), +1
+- `MuiMultiview.kt`: MuiPickerHost(), muiPickerPanel(), MuiMiniPill(), MuiLayoutPill(), MuiPickerHead(), MuiPickerGroup(), MuiPickerChannel(), MuiPickerStream(), MuiPickerVideo(), MuiPickerOption(), +2
 - `MuiMySports.kt`: SPOTLIGHT_H, MuiMySpotlight(), matchTitle(), SPOTLIGHT_CREST, PANEL_CREST, readySpotlight(), SpotlightTableState, rememberSpotlightTable(), SpotlightChip(), SpotlightTable(), +3
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
@@ -3027,7 +3028,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewDecoderReport.kt`: MultiviewDecoderReport
 - `MultiviewDesign.kt`: MultiviewPanelShape, MultiviewNeutralTag, multiviewPanel(), MultiviewChip(), multiviewShowTimes(), MultiviewProgress(), MultiviewPane(), MultiviewLayoutIcon(), MultiviewLayoutButton()
 - `MultiviewInitialChannels.kt`: MultiviewInitialChannels
-- `MultiviewPicker.kt`: MultiviewChannelPicker(), MultiviewLayoutChoice, MULTIVIEW_LAYOUT_CHOICES, multiviewLayoutTitle(), MultiviewLayoutPicker(), MultiviewLayoutMemory, MultiviewHdrWindowMemory, MultiviewCollapseMemory
+- `MultiviewNuTube.kt`: MultiviewNuTubeTab, MultiviewNuTubeFocus, NuTubePickerItem, nuTubePickerItems(), nuTubePickerTabs(), MultiviewNuTubePanel()
+- `MultiviewPicker.kt`: isPickerKey(), isPickerOk(), keepRowVisible(), MultiviewChannelPicker(), MultiviewLayoutChoice, MULTIVIEW_LAYOUT_CHOICES, multiviewLayoutTitle(), MultiviewLayoutPicker(), MultiviewLayoutMemory, MultiviewHdrWindowMemory, +1
 - `MultiviewPlaybackDiagnostics.kt`: MultiviewPlaybackDiagnostics
 - `MultiviewPlaybackSession.kt`: MultiviewPaneState, MultiviewState, MultiviewPlaybackSession, StalkerPlayerEntryPoint, MultiviewPlaybackErrors
 - `MultiviewQueue.kt`: MultiviewQueue
@@ -3037,6 +3039,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewUiPolicy.kt`: MultiviewPaneBounds, MultiviewDirection, multiviewPaneBounds(), multiviewVisiblePane(), multiviewNextPane(), MULTIVIEW_OVERLAY_MS, multiviewOverlaysStay(), multiviewPaneKeepsLabel(), multiviewPaneUsesVideoWindow(), MULTIVIEW_MAX_GRID_WINDOWS, +13
 - `MultiviewVideoWindows.kt`: MultiviewVideoWindows
 - `MultiviewViewModel.kt`: MultiviewViewModel
+- `NuTubePanes.kt`: NuTubePanes
 
 ## tv/livetv/ondemand
 
@@ -3588,11 +3591,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
-
-## tv/ui/screens/discover
-
-- `DiscoverPickForMe.kt`: discoverPickEntryKey(), DiscoverPickForMe()
-- `DiscoverPickForMeViewModel.kt`: DiscoverPickStep, DiscoverPickProblem, DiscoverPickForMeState, DiscoverPickForMeViewModel
 
 ## tv/ui/screens/home
 

@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_start">"Η τηλεόραση δεν μπόρεσε να ξεκινήσει τη ροή. Δοκιμάστε άλλο κανάλι."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: αναπαραγωγή στο P%1$d · Πίσω: κλείσιμο"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Προστέθηκε στο Multiview (%1$d από %2$d). Ανοίξτε το με το κουμπί Multiview στο επάνω μέρος του nuTube."</string>
 </resources>

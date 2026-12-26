@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.multiview
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.livetv.data.EpgDatabase
 import com.nuvio.tv.livetv.data.LiveTvChannelStore
 import com.nuvio.tv.livetv.data.LiveTvPreferences
@@ -125,6 +126,10 @@ class MultiviewViewModel @Inject constructor(
 
     /** "Keep list open when changing channel" (Settings → Live TV): the channel picker stays after a pick. */
     val keepListOpen: StateFlow<Boolean> = preferences.settings.map { it.overlayKeepOpen }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** nuTube is on the side menu, so its videos are offered too. */
+    val nuTubeOffered: StateFlow<Boolean> = preferences.settings.map { SideMenuPages.YOUTUBE !in SideMenuPages.hidden(it.sideMenuHidden) }
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     /** The Live TV "Backup channel" setting (switch to another copy when a channel won't play). */
