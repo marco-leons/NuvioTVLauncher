@@ -67,18 +67,21 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/apps
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
+- `AppFolderArt.kt`: AppFolderArt
 - `AppFolders.kt`: AppFolder, FolderResult, AppFolders
 - `AppGate.kt`: AppPass, AppGate, openIntent()
 - `AppLocks.kt`: AppLocks
 - `AppPin.kt`: AppPinEntryPoint, AppPin
 - `AppTileArt.kt`: AppTileArt
 - `AppTileShape.kt`: AppTileShape, AppTileShapeStore, AppsRowSize, rememberAppsRowSize(), AppNameMode, AppNameModeStore, rememberAppNameMode(), rememberAppTileShape()
+- `AppsArrangement.kt`: AppsArrangement, arrangementToShare(), addArrangement(), snapshot(), restore()
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
 - `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
 - `AppsRowVisibility.kt`: AppsRowVisibility
 - `IconPackManager.kt`: IconPackInfo, IconPackEntry, IconPackData, IconPackManager
 - `InstalledApps.kt`: MenuApp, InstalledApp, AppTileImages, InstalledAppsRepository, IconChoice, AppOrder, AppHidden, AppLabels
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
+- `InstalledAppsFolders.kt`: tiles(), createFolder(), moveToFolder(), takeOutOfFolder(), setFolderOrder(), setHomeOrder(), setFolderApps(), appsIn(), choicesFor()
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppFolderActions, AppIconChooser
 - `MainColour.kt`: mainColour()
@@ -273,6 +276,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/profile
 
 - `ActiveProfile.kt`: ActiveProfile
+- `KidsTime.kt`: KidsTime
+- `KidsTimeRules.kt`: KidsLimits, KidsTimeUp, KidsTimeRules
 - `ProfileGuard.kt`: ProfileGuardStore, SettingsUnlock, ProfileGuardViewModel
 
 ## tv/core/ratinglimit
@@ -631,6 +636,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
+- `AppFolderDialogs.kt`: AppFolderRows(), FolderAppsDialog()
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `AppPinDialog.kt`: AppPinDialog(), AppPinEntry()
@@ -701,6 +707,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/apps
 
+- `AppFolderActivity.kt`: AppFolderActivity
+- `AppFolderPanel.kt`: AppFolderPanel()
 - `AppPinActivity.kt`: AppPinActivity
 - `AppsScreen.kt`: AppsScreen()
 
@@ -956,6 +964,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `KidsTimeDialogs.kt`: KidsTimeLimitsDialog(), KidsTimeUpHost()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), OverlayButton()
 - `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
@@ -1161,6 +1170,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/apps
 
+- `AppFoldersTest.kt`: AppFoldersTest
 - `AppTileShapeTest.kt`: AppTileShapeTest
 - `HiddenAppsTest.kt`: HiddenAppsTest
 - `IconChoiceTest.kt`: IconChoiceTest
@@ -1257,6 +1267,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
+
+## app/src/test/java/com/nuvio/tv/core/profile
+
+- `KidsTimeRulesTest.kt`: KidsTimeRulesTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
