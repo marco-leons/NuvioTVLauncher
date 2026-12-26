@@ -426,11 +426,10 @@ class InstalledAppsRepository @Inject constructor(
     /** Opens the app. False when it has nothing to open (for example it was just removed). */
     fun launch(app: InstalledApp): Boolean = launch(app.packageName)
 
-    /** Opens the app [packageName] (also a side-menu shortcut). False when it has nothing to open. */
+    /** Opens the app [packageName] (also a side-menu shortcut), a locked one after its PIN. False when it has nothing to open. */
     fun launch(packageName: String): Boolean {
-        val intent = pm.getLeanbackLaunchIntentForPackage(packageName)
-            ?: pm.getLaunchIntentForPackage(packageName)
-            ?: return false
+        val intent = context.openIntent(packageName) ?: return false
+        if (AppGate.holds(context, packageName) { launch(packageName) }) return true
         return runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         }.isSuccess.also { opened -> if (opened) RecentApps.note(context, packageName) }
@@ -452,8 +451,8 @@ class InstalledAppsRepository @Inject constructor(
         MenuApp(packageName, label, icon?.bitmap, icon?.glyph == true)
     }
 
-    /** The system's page for the app: Force stop, Uninstall, Clear data. */
-    fun openAppInfo(app: InstalledApp): Boolean = runCatching {
+    /** The system's page for the app: Force stop, Uninstall, Clear data. It has an Open button, so a locked app's asks for the PIN. */
+    fun openAppInfo(app: InstalledApp): Boolean = AppGate.holds(context, app.packageName) { openAppInfo(app) } || runCatching {
         context.startActivity(
             Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${app.packageName}"))
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

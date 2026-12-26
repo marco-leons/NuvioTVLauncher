@@ -382,6 +382,7 @@ object NowPlaying {
 
     private fun launchApp(packageName: String) {
         val context = appContext ?: return
+        if (com.nuvio.tv.core.apps.AppGate.holds(context, packageName) { launchApp(packageName) }) return
         val pm = context.packageManager
         val intent = pm.getLeanbackLaunchIntentForPackage(packageName) ?: pm.getLaunchIntentForPackage(packageName) ?: return
         runCatching { context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
@@ -423,6 +424,7 @@ object NowPlaying {
      * app that has a phone version in it too ([hasPhoneVersion]).
      */
     fun open(context: Context, packageName: String, fallback: () -> Boolean): Boolean {
+        if (com.nuvio.tv.core.apps.AppGate.holds(context, packageName) { open(context.applicationContext, packageName, fallback) }) return true
         val c = shown?.takeIf { it.packageName == packageName && !hasPhoneVersion(context, packageName) }
         val pending = c?.sessionActivity
         if (pending != null) {

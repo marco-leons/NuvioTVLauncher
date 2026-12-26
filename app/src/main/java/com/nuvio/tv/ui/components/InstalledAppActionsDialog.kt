@@ -24,6 +24,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.home.HomeGearPins
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.core.apps.AppLocks
+import com.nuvio.tv.core.apps.AppPin
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
@@ -111,8 +113,25 @@ fun InstalledAppActionsDialog(
         NuvioMenuRow(stringResource(R.string.app_action_rename), modifier = if (movable) Modifier else Modifier.focusRequester(first), onClick = { renaming = true })
         if (iconChooser != null) NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
         if (canChangeBackground) NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
+        AppLockRow(app.packageName, onDone = onDismiss)
         NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
     }
+}
+
+/** Locks the app or folder [id], or takes its lock off after the PIN. The first lock also chooses the PIN. */
+@Composable
+internal fun AppLockRow(id: String, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val locks by remember { AppLocks.flow(context) }.collectAsState()
+    val hasPin by remember { AppPin.flow(context) }.collectAsState(initial = null)
+    val locked = hasPin != false && id in locks.orEmpty()
+    var asking by remember { mutableStateOf(false) }
+    val apply = { AppLocks.setLocked(context, id, !locked); onDone() }
+    NuvioMenuRow(
+        stringResource(if (locked) R.string.app_action_unlock else R.string.app_action_lock),
+        onClick = { if (locked || hasPin != true) asking = true else apply() }
+    )
+    if (asking) AppPinDialog(stringResource(R.string.app_action_unlock), subtitle = null, onUnlocked = apply, onDismiss = { asking = false })
 }
 
 /** The colours of those buttons, for the other dialogs of the Apps menus. */

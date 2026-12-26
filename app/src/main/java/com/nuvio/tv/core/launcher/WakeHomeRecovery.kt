@@ -116,6 +116,7 @@ internal class WakeHomeRecovery(private val service: AccessibilityService, priva
         val inTime = SystemClock.elapsedRealtime() < restoreUntil
         clearWakeTarget()
         if (!inTime) return false
+        if (com.nuvio.tv.core.apps.AppGate.holds(service, pkg) { com.nuvio.tv.launcher.launcherApps(service).launch(pkg) }) return true
         val pm = service.packageManager
         val launch = pm.getLeanbackLaunchIntentForPackage(pkg) ?: pm.getLaunchIntentForPackage(pkg) ?: return false
         return runCatching {

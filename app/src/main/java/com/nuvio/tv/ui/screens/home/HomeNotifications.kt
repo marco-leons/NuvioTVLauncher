@@ -338,6 +338,7 @@ internal fun NotificationCard(
 }
 
 internal fun activateNotification(context: Context, item: LauncherNotificationItem) {
+    if (com.nuvio.tv.core.apps.AppGate.holds(context, item.packageName) { activateNotification(context.applicationContext, item) }) return
     val sentPendingIntent = runCatching {
         val pendingIntent = item.contentIntent ?: return@runCatching false
         if (Build.VERSION.SDK_INT >= 34) {

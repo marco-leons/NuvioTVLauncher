@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_pin_open_sub">Locked. Enter the PIN to open it.</string>
+    <string name="app_pin_unlock">Unlock</string>
+    <string name="app_pin_choose_sub">One PIN for everything you lock, in every profile. Live TV\'s Parental Controls use it too.</string>
+    <string name="app_pin_again">Enter the PIN Again</string>
+    <string name="app_pin_differs">The two PINs are not the same. Choose one again.</string>
+    <string name="app_action_lock">Lock with PIN</string>
+    <string name="app_action_unlock">Remove Lock</string>
+</resources>
