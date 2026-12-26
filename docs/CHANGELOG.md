@@ -91,6 +91,7 @@ Everything since 1.3.0-beta.1.
 - Add Row: collections other people share. Pick from Kaptain's Mega Collection, The Kollection and Nuvio Perfect Collections, one collection at a time or all at once, without setting up AIOMetadata. Signed in to Nuvio, you get their newest versions from nuvio.tv.
 - Phones: arrange the TV's Home from TV Remote. Drag its rows or its apps, or turn a row off, and the TV follows.
 - Reorder Home Catalogs is now Arrange Home: each row shows its first posters, and its menu renames it, takes it off or sorts the apps of the Apps row.
+- Music: Karaoke, the microphone button in Now Playing. Large lyrics in time with the song that stay open from song to song, with a countdown to the singing, both voices of a duet, and the next song with the friend who added it in Party.
 
 ## 1.3.0-beta.1
 

@@ -68,6 +68,7 @@
     <string name="music_source_download">"Preuzimanje"</string>
     <string name="music_source_addon">"Dodatak"</string>
     <string name="music_lyrics_none">"Za ovu pjesmu nije pronađen tekst."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Niska"</string>
     <string name="music_quality_medium">"Srednja"</string>
     <string name="music_quality_high">"Visoka"</string>

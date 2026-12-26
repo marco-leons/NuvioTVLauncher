@@ -52,6 +52,7 @@
     <string name="music_source_download">"Unduhan"</string>
     <string name="music_source_addon">"Addon"</string>
     <string name="music_lyrics_none">"Lirik lagu ini tidak ditemukan."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Rendah"</string>
     <string name="music_quality_medium">"Sedang"</string>
     <string name="music_quality_high">"Tinggi"</string>

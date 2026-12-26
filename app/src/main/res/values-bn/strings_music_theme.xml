@@ -60,6 +60,7 @@
     <string name="music_source_download">"ডাউনলোড"</string>
     <string name="music_source_addon">"অ্যাডন"</string>
     <string name="music_lyrics_none">"এই ট্র্যাকের কোনো লিরিক্স পাওয়া যায়নি।"</string>
+    <string name="music_karaoke">কারাওকে</string>
     <string name="music_quality_low">"কম"</string>
     <string name="music_quality_medium">"মাঝারি"</string>
     <string name="music_quality_high">"উচ্চ"</string>

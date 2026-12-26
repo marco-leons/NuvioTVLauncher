@@ -64,6 +64,7 @@
     <string name="music_local_needs_access">"संगीत फ़ाइलें स्कैन करने के लिए स्टोरेज की पहुँच चाहिए।"</string>
     <string name="music_local_scan_failed">"लोकल संगीत स्कैन विफल।"</string>
     <string name="music_lyrics_none">"इस ट्रैक के लिरिक्स नहीं मिले।"</string>
+    <string name="music_karaoke">कराओके</string>
     <string name="music_quality_low_detail">"~96 kbps · डेटा बचाता है"</string>
     <string name="music_quality_medium_detail">"~192 kbps"</string>
     <string name="music_quality_high_detail">"उपलब्ध में सबसे अच्छा"</string>

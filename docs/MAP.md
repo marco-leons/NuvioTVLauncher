@@ -256,6 +256,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LineSpeedTest.kt`: LineSpeedTest
 
+## tv/core/night
+
+- `NightAudio.kt`: canBeDecodedForNight(), NightAudioSink, followNightAudio()
+- `NightPicture.kt`: NightPicture
+- `NightSchedule.kt`: NightSchedule
+
 ## tv/core/notification
 
 - `LauncherNotificationListenerService.kt`: LauncherNotificationItem, LauncherNotificationListenerService
@@ -1088,6 +1094,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), PhonePageDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
 - `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
+- `NightModeSettings.kt`: NightModeSettingsCard(), nightModeStatus()
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings()
@@ -1367,6 +1374,10 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingLikeTest.kt`: NowPlayingLikeTest
 - `NowPlayingOpenTest.kt`: NowPlayingOpenTest
 - `SleepTimerTest.kt`: SleepTimerTest
+
+## app/src/test/java/com/nuvio/tv/core/night
+
+- `NightScheduleTest.kt`: NightScheduleTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
 
@@ -2172,12 +2183,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SafeApiCall.kt`: safeApiCall()
 - `SourceNetworkRecovery.kt`: SourceNetworkRecovery, SourceNetworkRecoveryState
 - `StreamSpeedTester.kt`: StreamSpeedTester
-
-## tv/core/night
-
-- `NightAudio.kt`: canBeDecodedForNight(), NightAudioSink, followNightAudio()
-- `NightPicture.kt`: NightPicture
-- `NightSchedule.kt`: NightSchedule
 
 ## tv/core/party
 
@@ -3963,7 +3968,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
-- `NightModeSettings.kt`: NightModeSettingsCard(), nightModeStatus()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()

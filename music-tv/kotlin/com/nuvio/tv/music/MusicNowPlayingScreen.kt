@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Fullscreen
 import androidx.compose.material.icons.filled.FullscreenExit
 import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
@@ -175,6 +176,7 @@ internal fun MusicNowPlayingScreen(
     LaunchedEffect(song?.videoId) {
         panels.lyricsExpanded = false
         nowTab = tabs.first()
+        if (station != null) panels.karaoke = false
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
     }
@@ -188,6 +190,9 @@ internal fun MusicNowPlayingScreen(
             }
         }
     }
+
+    // Into Karaoke Mode and back out of it, the remote is on Play.
+    LaunchedEffect(panels.karaoke) { playFocus.tryRequestFocus() }
 
     val like: () -> Unit = { if (station != null) RadioSongLike.toggleOnAir(context, station) else song?.let(MusicLikes::toggle) }
     val openVideo: (() -> Unit)? = state.videoSong?.takeIf { state.videoAvailable && song?.localUri == null }?.let { video ->
@@ -210,6 +215,7 @@ internal fun MusicNowPlayingScreen(
                     if (panels.lyricsExpanded) nowTab = NowPlayingTab.LYRICS
                 }
             )
+            if (station == null) MusicRoundButton(Icons.Default.Mic, stringResource(R.string.music_karaoke), { panels.karaoke = true })
             MusicRoundButton(
                 icon = Icons.Default.Tune,
                 label = stringResource(R.string.music_settings_screen_title),
@@ -224,7 +230,8 @@ internal fun MusicNowPlayingScreen(
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint, song?.thumbnailUrl)
 
-        if (onPhone) NowPlayingUpright(
+        if (panels.karaoke) MusicKaraoke(state, lyricsState, playFocus, onClose = { panels.karaoke = false })
+        else if (onPhone) NowPlayingUpright(
             state = state, lyrics = lyricsState, panels = panels, station = station,
             album = albumName, liked = isLiked, download = download, playFocus = playFocus, onArt = onArt,
             onLike = like, onClose = onClose, onOpenVideo = openVideo, onOpenSettings = onOpenSettings, onSettingsAt = { button, at -> phoneButton = button; topButtonsAt = at },
@@ -460,7 +467,7 @@ internal fun MusicNowPlayingScreen(
 
 /** Now Playing's buttons, as glass that takes on the song's colour ([LocalGlassButtons]). */
 @Composable
-private fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
+internal fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
 
 /**
  * The song's cover as frosted light behind its player, changing slowly from song to song: a tiny copy, blurred once per

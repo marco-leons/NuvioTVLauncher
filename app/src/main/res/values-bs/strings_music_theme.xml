@@ -72,6 +72,7 @@
     <string name="music_source_download">"Preuzimanje"</string>
     <string name="music_source_addon">"Addon"</string>
     <string name="music_lyrics_none">"Za ovu pjesmu nije pronađen tekst."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low_detail">"~96 kbps · štedi podatke"</string>
     <string name="music_quality_medium_detail">"~192 kbps"</string>
     <string name="music_quality_high_detail">"Najbolja dostupna"</string>

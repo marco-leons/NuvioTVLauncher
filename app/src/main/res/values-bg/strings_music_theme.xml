@@ -60,6 +60,7 @@
     <string name="music_source_download">"Изтегляне"</string>
     <string name="music_source_addon">"Добавка"</string>
     <string name="music_lyrics_none">"Няма намерен текст за тази песен."</string>
+    <string name="music_karaoke">Караоке</string>
     <string name="music_quality_low">"Ниско"</string>
     <string name="music_quality_medium">"Средно"</string>
     <string name="music_quality_high">"Високо"</string>

@@ -68,6 +68,7 @@
     <string name="music_source_download">"Téléchargement"</string>
     <string name="music_source_addon">"Addon"</string>
     <string name="music_lyrics_none">"Aucune parole trouvée pour cette piste."</string>
+    <string name="music_karaoke">Karaoké</string>
     <string name="music_quality_low">"Basse"</string>
     <string name="music_quality_medium">"Moyenne"</string>
     <string name="music_quality_high">"Haute"</string>

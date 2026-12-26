@@ -76,6 +76,7 @@
     <string name="music_source_download">"Stiahnuté"</string>
     <string name="music_source_addon">"Doplnok"</string>
     <string name="music_lyrics_none">"Pre túto skladbu sa nenašiel text."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Nízka"</string>
     <string name="music_quality_medium">"Stredná"</string>
     <string name="music_quality_high">"Vysoká"</string>

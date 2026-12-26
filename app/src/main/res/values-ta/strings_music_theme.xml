@@ -64,6 +64,7 @@
     <string name="music_source_download">"பதிவிறக்கு"</string>
     <string name="music_source_addon">"ஆடான்"</string>
     <string name="music_lyrics_none">"இப்பாடலுக்கு வரிகள் இல்லை."</string>
+    <string name="music_karaoke">கரோக்கி</string>
     <string name="music_quality_low_detail">"~96 kbps · தரவு சேமிப்பு"</string>
     <string name="music_quality_medium_detail">"~192 kbps"</string>
     <string name="music_quality_high_detail">"கிடைப்பதில் சிறந்தது"</string>

@@ -89,6 +89,7 @@
 
     <!-- Lyrics tab -->
     <string name="music_lyrics_none">No lyrics found for this track.</string>
+    <string name="music_karaoke">Karaoke</string>
 
     <!-- Settings: audio quality -->
     <string name="music_quality_low">Low</string>

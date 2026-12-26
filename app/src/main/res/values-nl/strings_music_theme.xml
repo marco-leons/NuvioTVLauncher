@@ -60,6 +60,7 @@
     <string name="music_source_download">"Download"</string>
     <string name="music_source_addon">"Add-on"</string>
     <string name="music_lyrics_none">"Geen songtekst gevonden voor dit nummer."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Laag"</string>
     <string name="music_quality_medium">"Gemiddeld"</string>
     <string name="music_quality_high">"Hoog"</string>

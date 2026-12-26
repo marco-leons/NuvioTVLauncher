@@ -68,6 +68,7 @@
     <string name="music_source_download">"Download"</string>
     <string name="music_source_addon">"Extensão"</string>
     <string name="music_lyrics_none">"Não foi encontrada letra para esta faixa."</string>
+    <string name="music_karaoke">Karaoke</string>
     <string name="music_quality_low">"Baixa"</string>
     <string name="music_quality_medium">"Média"</string>
     <string name="music_quality_high">"Alta"</string>
