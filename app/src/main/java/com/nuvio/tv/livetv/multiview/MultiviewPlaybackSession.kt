@@ -299,7 +299,8 @@ class MultiviewPlaybackSession(
         val eligible = (0 until core.layout.paneCount).filter { id ->
             val channel = core.channelAt(id)
             val playback = core.playbackAt(id)
-            channel != null && playback.isHdr && playback.error == null &&
+            // In a reaction layout only the big picture may have a window, as one that fills the screen.
+            channel != null && core.layout.smallCorner == null && playback.isHdr && playback.error == null &&
                 !MultiviewVideoWindows.inVideoWindow(channel.drm != null) &&
                 !MultiviewVideoWindows.fewVideoWindows
         }
@@ -478,6 +479,13 @@ private class LivePane(
     override fun onEvents(player: Player, events: Player.Events) = changed()
     override fun prepare(channel: LiveChannel) = error("Live stream is already prepared")
     override fun setPlaying(playing: Boolean) { player.playWhenReady = playing }
+    private var large = false
+    override fun setLarge(large: Boolean) {
+        if (this.large == large) return
+        this.large = large
+        audible = null // The next setAudible asks for the new size even when the sound stays as it is.
+    }
+
     override fun setAudible(audible: Boolean) {
         if (this.audible == audible) return
         this.audible = audible
@@ -485,7 +493,7 @@ private class LivePane(
         player.trackSelectionParameters = originalTracks.buildUpon()
             .setTrackTypeDisabled(C.TRACK_TYPE_AUDIO, !audible)
             .setTrackTypeDisabled(C.TRACK_TYPE_TEXT, true)
-            .setMaxVideoSize(if (audible) 1280 else 960, if (audible) 720 else 540)
+            .setMaxVideoSize(if (large) 1920 else if (audible) 1280 else 960, if (large) 1080 else if (audible) 720 else 540)
             .build()
         if (audible) player.volume = originalVolume
     }
@@ -1016,6 +1024,9 @@ private class AndroidMultiviewPanePlayer(
         player.prepare()
     }
 
+    private var large = false
+    override fun setLarge(large: Boolean) { this.large = large }
+
     override fun setAudible(audible: Boolean) {
         if (released) return
         val enableAudio = audible && error == null
@@ -1026,7 +1037,7 @@ private class AndroidMultiviewPanePlayer(
             // The pane being watched gets the sharper picture; the others take a smaller version
             // when the stream offers one, which leaves the box's video chip and the connection
             // more room. Streams with only one version (most IPTV channels) are not changed.
-            .setMaxVideoSize(if (audible) 1280 else 960, if (audible) 720 else 540)
+            .setMaxVideoSize(if (large) 1920 else if (audible) 1280 else 960, if (large) 1080 else if (audible) 720 else 540)
             .build()
         if (enableAudio) player.volume = 1f
     }

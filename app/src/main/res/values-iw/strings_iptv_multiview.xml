@@ -78,4 +78,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_nutube">"OK: ניגון ב-P%1$d · חזרה: סגירה"</string>
     <string name="iptv_multiview_queue_added_nutube">"נוסף ל-Multiview (%1$d מתוך %2$d). פתחו אותו בלחצן Multiview בחלק העליון של nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">תגובה</string>
 </resources>

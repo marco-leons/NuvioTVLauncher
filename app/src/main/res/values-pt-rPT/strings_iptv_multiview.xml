@@ -78,4 +78,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_nutube">"OK: reproduzir em P%1$d · Voltar: fechar"</string>
     <string name="iptv_multiview_queue_added_nutube">"Adicionado ao Multiview (%1$d de %2$d). Abra-o com o botão Multiview no topo do nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">Reação</string>
 </resources>

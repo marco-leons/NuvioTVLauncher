@@ -1461,4 +1461,5 @@
     <string name="iptv_sports_hint_autoplay">المباريات المباشرة: OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة</string>
     <string name="iptv_sports_hint_autoplay_rows">المباريات المباشرة: OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة  ·  ◀ ▶ للتنقل في الصف</string>
     <string name="iptv_sports_hub_live_autoplay">OK للمشاهدة بملء الشاشة  ·  اضغط مطولًا على OK لمعلومات المباراة</string>
+<string name="iptv_multiview_layout_reaction">ردة فعل</string>
 </resources>

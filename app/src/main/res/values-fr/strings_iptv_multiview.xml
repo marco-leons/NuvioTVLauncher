@@ -78,4 +78,5 @@
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_hint_nutube">"OK : lire dans P%1$d · Retour : fermer"</string>
     <string name="iptv_multiview_queue_added_nutube">"Ajouté à Multivue (%1$d sur %2$d). Ouvrez-la avec le bouton Multivue en haut de nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">Réaction</string>
 </resources>

@@ -78,4 +78,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_nutube">"OK: afspelen in P%1$d · Terug: sluiten"</string>
     <string name="iptv_multiview_queue_added_nutube">"Toegevoegd aan Multiview (%1$d van %2$d). Open het met de Multiview-knop bovenaan nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">Reactie</string>
 </resources>

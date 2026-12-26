@@ -78,4 +78,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_nutube">"OK: P%1$d-এ চালান · পিছনে: বন্ধ করুন"</string>
     <string name="iptv_multiview_queue_added_nutube">"মাল্টিভিউতে যোগ করা হয়েছে (%2$d-এর মধ্যে %1$d)। nuTube-এর উপরে থাকা মাল্টিভিউ বোতাম দিয়ে এটি খুলুন।"</string>
+    <string name="iptv_multiview_layout_reaction">রিঅ্যাকশন</string>
 </resources>

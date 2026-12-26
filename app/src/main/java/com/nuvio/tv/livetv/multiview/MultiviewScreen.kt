@@ -531,7 +531,7 @@ fun MultiviewScreen(
             } else false
         }
     ) {
-        BoxWithConstraints(Modifier.fillMaxSize().padding(if (fullPane != null) 0.dp else 6.dp)) {
+        BoxWithConstraints(Modifier.fillMaxSize().padding(if (fullPane != null || state.layout.smallCorner != null) 0.dp else 6.dp)) {
             val availableWidth = maxWidth
             val availableHeight = maxHeight
             val bounds = multiviewPaneBounds(state.layout)
@@ -540,6 +540,7 @@ fun MultiviewScreen(
                 key(pane.player ?: pane.id) {
                     val isFull = fullPane == pane.id
                     val rect = if (isFull) MultiviewPaneBounds(pane.id, 0f, 0f, 1f, 1f) else bounds.first { it.id == pane.id }
+                    val small = state.layout.smallCorner != null && pane.id == 1 && !isFull
                     // Hold OK: full screen (and back). A short OK still does what it always did.
                     var okDown by remember { mutableStateOf(false) }
                     var okHeld by remember { mutableStateOf(false) }
@@ -551,6 +552,8 @@ fun MultiviewScreen(
                         pane = pane,
                         overlaysShown = overlaysShown,
                         fullScreen = isFull,
+                        overOther = small,
+                        coveredCorner = state.layout.smallCorner.takeIf { pane.id == 0 && fullPane == null },
                         // Two video windows cannot be stacked reliably, so the covered one is put away.
                         hideVideo = fullPane != null && !isFull,
                         hint = when {
@@ -573,8 +576,8 @@ fun MultiviewScreen(
                         emptyHint = if (sportsMode) stringResource(R.string.iptv_bar_mv_pick_game) else stringResource(R.string.iptv_bar_mv_pick_channel),
                         modifier = Modifier.offset(availableWidth * rect.left, availableHeight * rect.top)
                             .width(availableWidth * (rect.right - rect.left))
-                            .height(availableHeight * (rect.bottom - rect.top)).padding(if (isFull) 0.dp else 4.dp)
-                            .zIndex(if (isFull) 1f else 0f)
+                            .height(availableHeight * (rect.bottom - rect.top)).padding(if (isFull || state.layout.smallCorner != null) 0.dp else 4.dp)
+                            .zIndex(if (isFull) 1f else if (small) 0.5f else 0f)
                             .focusRequester(paneFocus[pane.id])
                             .focusProperties { canFocus = !editorOpen && !layoutOpen && (fullPane == null || isFull) }
                             .onFocusChanged { if (it.isFocused && !editorOpen && !layoutOpen) session.focusPane(pane.id) }

@@ -78,4 +78,5 @@
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_hint_nutube">"OK: leisti P%1$d · Atgal: uždaryti"</string>
     <string name="iptv_multiview_queue_added_nutube">"Pridėta į Multiview (%1$d iš %2$d). Atidarykite jį mygtuku „Multiview“ nuTube viršuje."</string>
+    <string name="iptv_multiview_layout_reaction">Reakcija</string>
 </resources>
