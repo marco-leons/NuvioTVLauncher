@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Pojačaj tihe zvukove</string>
+    <string name="night_desc">Tamnija, toplija slika i tiše glasne scene za kasne večeri.</string>
+    <string name="night_on_until">Uključeno do %1$s</string>
+    <string name="night_from">Od %1$s</string>
+    <string name="night_scheduled">Uključi po rasporedu</string>
+    <string name="night_scheduled_desc">Samo se uključuje i isključuje svaki dan.</string>
+    <string name="night_start">Počinje u</string>
+    <string name="night_end">Završava u</string>
+    <string name="night_dim">Tamnija slika</string>
+    <string name="night_warm">Toplija slika</string>
+    <string name="night_quiet">Tiše glasne scene</string>
+    <string name="night_quiet_desc">U filmovima, TV-u uživo i nuTubeu. Nuvio za to vrijeme dekodira Dolby i DTS, pa nema Atmosa.</string>
+    <string name="night_apps">Zatamni i druge aplikacije</string>
+    <string name="night_apps_desc">Potrebna je Nuviova usluga pristupačnosti. Isključi ako video u drugim aplikacijama trza.</string>
+</resources>

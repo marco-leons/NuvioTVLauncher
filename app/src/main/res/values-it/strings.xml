@@ -3002,7 +3002,6 @@
     <string name="audio_night_mode">Modalità notturna</string>
     <string name="audio_night_mode_sub">Alza i dialoghi e i suoni deboli, così puoi tenere il volume basso</string>
     <string name="audio_night_mode_desc">Alza i dialoghi e i suoni deboli; le scene forti restano come sono state mixate. Funziona sull\'audio decodificato dall\'app. Dolby e DTS inviati a un ricevitore o a una soundbar in passthrough restano invariati.</string>
-    <string name="audio_night_mode_value">Modalità notturna: %1$s</string>
     <string name="audio_night_mode_off">Disattivata</string>
     <string name="audio_night_mode_light">Leggera</string>
     <string name="audio_night_mode_light_desc">Incremento delicato, fino a +6 dB</string>

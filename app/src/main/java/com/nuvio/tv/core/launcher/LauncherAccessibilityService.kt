@@ -13,6 +13,7 @@ import android.util.Log
 import android.view.KeyEvent
 import android.view.accessibility.AccessibilityEvent
 import com.nuvio.tv.MainActivity
+import com.nuvio.tv.core.night.NightPicture
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
@@ -62,6 +63,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             if (fireCover == null) wake = WakeHomeRecovery(this) { launchHome(SystemClock.uptimeMillis()) }.also { it.attach() }
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
             operational.value = true
+            NightPicture.attach(this)
             HomeKeeper.note(this)
             openAfterBoot()
             // With this launcher as the Home app (and no mapped button needing it) this service only costs frame time.
@@ -235,6 +237,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         val pkg = event.packageName?.toString() ?: return
         val className = event.className?.toString() ?: return
         wake?.onWindow(pkg, className)
+        NightPicture.refresh()
         if (pkg == packageName) {
             delivery.onOtherApplicationWindow()
             if (className == MainActivity::class.java.name) com.nuvio.tv.core.apps.AppGate.nuvioInFront()
@@ -302,6 +305,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         fireCover = null
         wake?.detach()
         wake = null
+        NightPicture.detach(this)
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {
@@ -321,6 +325,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         fireCover = null
         wake?.detach()
         wake = null
+        NightPicture.detach(this)
         cancelHomeRecheck()
         operational.value = false
         if (activeServiceRef?.get() === this) {

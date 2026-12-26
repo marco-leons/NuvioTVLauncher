@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.sync
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.nuvio.tv.core.night.NightSchedule
 import com.nuvio.tv.core.profile.ProfileManager
 import org.json.JSONArray
 import org.json.JSONObject
@@ -39,6 +40,7 @@ internal object LauncherSettingsSync {
         Store("launcher_apps_row_backdrop", local = setOf("wallpaper_file")),
         Store("launcher_clock"),
         Store("launcher_weather"),
+        Store(NightSchedule.PREFS, local = setOf(NightSchedule.KEY_HAND_ON, NightSchedule.KEY_HAND_ENDS)),
         Store("launcher_now_playing"),
         Store("launcher_home_sports", local = setOf("dismissed")),
         Store("launcher_profile_idle"),
@@ -197,6 +199,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
         com.nuvio.tv.ui.screens.home.HomeTopBarOrder.reload(context)
+        android.os.Handler(android.os.Looper.getMainLooper()).post { NightSchedule.reload() }
         com.nuvio.tv.ui.screens.home.HomeQuickTiles.reload(context)
         com.nuvio.tv.ui.screens.home.HomeGearPins.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)

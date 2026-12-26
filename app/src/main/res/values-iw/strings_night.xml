@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">הגברת צלילים שקטים</string>
+    <string name="night_desc">תמונה כהה וחמה יותר וסצנות רועשות שקטות יותר לשעות הערב המאוחרות.</string>
+    <string name="night_on_until">פעיל עד %1$s</string>
+    <string name="night_from">החל מ-%1$s</string>
+    <string name="night_scheduled">הפעלה לפי לוח זמנים</string>
+    <string name="night_scheduled_desc">נדלק ונכבה מעצמו בכל יום.</string>
+    <string name="night_start">מתחיל ב-</string>
+    <string name="night_end">מסתיים ב-</string>
+    <string name="night_dim">תמונה כהה יותר</string>
+    <string name="night_warm">תמונה חמה יותר</string>
+    <string name="night_quiet">סצנות רועשות שקטות יותר</string>
+    <string name="night_quiet_desc">בסרטים, בשידור חי וב-nuTube. בזמן הזה Nuvio מפענח Dolby ו-DTS, ולכן אין Atmos.</string>
+    <string name="night_apps">עמעום גם של אפליקציות אחרות</string>
+    <string name="night_apps_desc">דורש את שירות הנגישות של Nuvio. כבו אם סרטונים באפליקציות אחרות מגמגמים.</string>
+</resources>

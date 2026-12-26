@@ -807,7 +807,6 @@
     <string name="audio_night_mode">Modo nocturno</string>
     <string name="audio_night_mode_sub">Realza los diálogos y los sonidos suaves para que puedas mantener el volumen bajo</string>
     <string name="audio_night_mode_desc">Realza los diálogos y los sonidos suaves; las escenas fuertes conservan su mezcla original. Funciona con el audio que decodifica la app. El audio Dolby y DTS enviado a un receptor o una barra de sonido como passthrough se mantiene sin cambios.</string>
-    <string name="audio_night_mode_value">Modo nocturno: %1$s</string>
     <string name="audio_night_mode_off">Desactivado</string>
     <string name="audio_night_mode_light">Suave</string>
     <string name="audio_night_mode_light_desc">Realce ligero, hasta +6 dB</string>

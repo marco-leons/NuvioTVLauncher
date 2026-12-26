@@ -644,7 +644,6 @@
     <string name="audio_preferred_lang">"Idioma de áudio preferido"</string>
     <string name="audio_skip_silence">"Ignorar silêncio"</string>
     <string name="audio_night_mode">"Modo noturno"</string>
-    <string name="audio_night_mode_value">"Modo noturno: %1$s"</string>
     <string name="audio_night_mode_off">"Desativado"</string>
     <string name="audio_night_mode_light">"Suave"</string>
     <string name="audio_night_mode_light_desc">"Realce ligeiro, até +6 dB"</string>

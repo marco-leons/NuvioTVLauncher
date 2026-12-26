@@ -6,6 +6,8 @@ import androidx.media3.common.PlaybackParameters
 import androidx.media3.exoplayer.audio.AudioOffloadSupport
 import androidx.media3.exoplayer.audio.AudioSink
 import androidx.media3.exoplayer.audio.ForwardingAudioSink
+import com.nuvio.tv.core.night.NightSchedule
+import com.nuvio.tv.core.night.canBeDecodedForNight
 
 /**
  * Audio sink wrapper that forces a decode-to-PCM path when:
@@ -66,6 +68,9 @@ internal class PlaybackSpeedAwareAudioSink(
 
     fun isBluetoothForcePcm(): Boolean = bluetoothForcePcm
 
+    /** Dolby or DTS is going out as it is, undecoded. */
+    fun playsUndecoded(): Boolean = currentInputFormat?.let(::isEncodedPassthroughCandidate) == true
+
     override fun setListener(listener: AudioSink.Listener) {
         this.listener = listener
         super.setListener(listener)
@@ -120,6 +125,10 @@ internal class PlaybackSpeedAwareAudioSink(
         }
         // Bluetooth: always decode to PCM (Media3 DEFAULT_AUDIO_CAPABILITIES policy).
         if (bluetoothForcePcm || forcePcmForCurrentSession) {
+            return true
+        }
+        // Night Mode turns loud scenes down, which only works on decoded sound.
+        if (NightSchedule.lowersLoudScenes.value && canBeDecodedForNight(format)) {
             return true
         }
         // Non-1x speed cannot be applied to bitstream passthrough tracks.

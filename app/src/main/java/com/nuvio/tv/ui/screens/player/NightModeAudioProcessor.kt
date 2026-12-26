@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.BaseAudioProcessor
+import com.nuvio.tv.core.night.NightSchedule
 import com.nuvio.tv.data.local.NightMode
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
@@ -18,11 +19,17 @@ import kotlin.math.pow
  * mixed level. The lift fades out near silence so hiss and room noise stay where they are.
  * A peak limiter after the gain catches overs.
  *
+ * Separate from that, while [NightSchedule] says so ([lowersLoudScenes]), loud passages are turned down and everything
+ * under them is left alone. Both can be on at once. It stays in the chain while off, passing the sound on untouched,
+ * so either one can start in the middle of a film.
+ *
  * Works on the final PCM, after any downmix, for every decoder and channel layout. All channels
  * share one detector and one gain, so the balance and the stereo image are kept. No lookahead:
  * Media3 does not account for processor latency, so a delay line would shift audio against video.
  */
-internal class NightModeAudioProcessor : BaseAudioProcessor() {
+internal class NightModeAudioProcessor(
+    private val lowersLoudScenes: () -> Boolean = { NightSchedule.lowersLoudScenes.value }
+) : BaseAudioProcessor() {
 
     private class Preset(val makeupDb: Float, val ratio: Float) {
         // Gain is back to unity at 0 dBFS: makeup + (1/ratio - 1) * (0 - threshold) = 0.
@@ -54,10 +61,6 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
 
     fun isNightModeEnabled(): Boolean = mode != NightMode.OFF
 
-    override fun isActive(): Boolean {
-        return super.isActive() && isNightModeEnabled()
-    }
-
     override fun onConfigure(inputAudioFormat: AudioProcessor.AudioFormat): AudioProcessor.AudioFormat {
         return when (inputAudioFormat.encoding) {
             C.ENCODING_PCM_16BIT,
@@ -71,8 +74,11 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
 
         val outputBuffer = replaceOutputBuffer(inputBuffer.remaining())
         val preset = presetFor(mode)
+        val lowersLoud = lowersLoudScenes()
         val channelCount = inputAudioFormat.channelCount
-        if (preset == null || channelCount <= 0) {
+        // Switched off, the gain first runs back to nothing, so the sound doesn't jump.
+        if (channelCount <= 0 || (preset == null && !lowersLoud && abs(gainDb) < SETTLED_DB)) {
+            resetDynamics()
             outputBuffer.put(inputBuffer)
             outputBuffer.flip()
             return
@@ -102,7 +108,7 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
 
             // The gain curve is evaluated once per block and ramped linearly in between.
             if (blockPosition == 0) {
-                val targetDb = liftFor(envelope, preset)
+                val targetDb = (preset?.let { liftFor(envelope, it) } ?: 0f) + (if (lowersLoud) cutFor(envelope) else 0f)
                 val gainCoefficient = if (targetDb < gainDb) gainAttack else gainRelease
                 gainDb = targetDb + gainCoefficient * (gainDb - targetDb)
                 gainStep = (dbToLinear(gainDb) - gainLinear) / BLOCK_FRAMES
@@ -179,6 +185,10 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
         // Full lift above LIFT_FADE_START_DB, none below LIFT_FADE_END_DB (peak level).
         private const val LIFT_FADE_START_DB = -50f
         private const val LIFT_FADE_END_DB = -65f
+        private const val SETTLED_DB = 0.05f
+        // Speech in a film mostly peaks around -18 dBFS or below; at full scale the cut is 13.5 dB.
+        private const val LOUD_THRESHOLD_DB = -18f
+        private const val LOUD_RATIO = 4f
 
         private val LIGHT = Preset(makeupDb = 6f, ratio = 2f)
         private val MEDIUM = Preset(makeupDb = 10f, ratio = 3f)
@@ -199,17 +209,25 @@ internal class NightModeAudioProcessor : BaseAudioProcessor() {
         /** Soft-knee upward compression; returns the lift in dB (zero or positive) for a peak level. */
         private fun liftFor(level: Float, preset: Preset): Float {
             val levelDb = 20f * log10(max(level, LEVEL_FLOOR))
-            val overDb = levelDb - preset.thresholdDb
-            val slope = 1f / preset.ratio - 1f
+            val reduction = reductionDb(levelDb - preset.thresholdDb, preset.ratio)
+            val makeupWeight = ((levelDb - LIFT_FADE_END_DB) / (LIFT_FADE_START_DB - LIFT_FADE_END_DB))
+                .coerceIn(0f, 1f)
+            return (preset.makeupDb * makeupWeight + reduction).coerceAtLeast(0f)
+        }
+
+        /** What a loud peak [level] is turned down by, in dB (zero or negative). */
+        internal fun cutFor(level: Float): Float =
+            reductionDb(20f * log10(max(level, LEVEL_FLOOR)) - LOUD_THRESHOLD_DB, LOUD_RATIO)
+
+        /** Soft-knee compression at [overDb] over the threshold (zero or negative). */
+        private fun reductionDb(overDb: Float, ratio: Float): Float {
+            val slope = 1f / ratio - 1f
             val halfKnee = KNEE_DB / 2f
-            val reduction = when {
+            return when {
                 overDb <= -halfKnee -> 0f
                 abs(overDb) < halfKnee -> slope * (overDb + halfKnee).pow(2) / (2f * KNEE_DB)
                 else -> slope * overDb
             }
-            val makeupWeight = ((levelDb - LIFT_FADE_END_DB) / (LIFT_FADE_START_DB - LIFT_FADE_END_DB))
-                .coerceIn(0f, 1f)
-            return (preset.makeupDb * makeupWeight + reduction).coerceAtLeast(0f)
         }
     }
 }

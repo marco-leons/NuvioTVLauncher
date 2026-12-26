@@ -838,7 +838,6 @@
     <string name="audio_night_mode">ナイトモード</string>
     <string name="audio_night_mode_sub">セリフと小さな音を持ち上げ、音量を低く抑えられます</string>
     <string name="audio_night_mode_desc">セリフと小さな音を持ち上げます。大きなシーンはミックスされたままです。アプリがデコードした音声で機能します。レシーバーやサウンドバーにパススルーで送信されるDolbyとDTSはそのままです。</string>
-    <string name="audio_night_mode_value">ナイトモード: %1$s</string>
     <string name="audio_night_mode_off">オフ</string>
     <string name="audio_night_mode_light">弱</string>
     <string name="audio_night_mode_light_desc">穏やかな持ち上げ、最大+6 dB</string>

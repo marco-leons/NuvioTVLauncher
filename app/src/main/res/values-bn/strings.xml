@@ -2782,7 +2782,6 @@
     <string name="audio_night_mode">নাইট মোড</string>
     <string name="audio_night_mode_sub">ডায়লগ ও শান্ত শব্দগুলো বৃদ্ধি করে, যাতে আপনি ভলিউম কম রাখতে পারেন</string>
     <string name="audio_night_mode_desc">ডায়লগ ও শান্ত শব্দগুলো বৃদ্ধি করে; তীব্র শব্দের দৃশ্যগুলো আগের মতোই থাকে। অ্যাপ দ্বারা ডিকোড করা অডিওতে কাজ করে। পাসথ্রু হিসেবে রিসিভার বা সাউন্ডবারে পাঠানো Dolby ও DTS অপরিবর্তিত থাকে।</string>
-    <string name="audio_night_mode_value">নাইট মোড: %1$s</string>
     <string name="audio_night_mode_off">বন্ধ</string>
     <string name="audio_night_mode_light">হালকা</string>
     <string name="audio_night_mode_light_desc">মৃদু বৃদ্ধি, +6 dB পর্যন্ত</string>

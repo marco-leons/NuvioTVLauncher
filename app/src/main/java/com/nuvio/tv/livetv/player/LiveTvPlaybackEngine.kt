@@ -78,13 +78,17 @@ internal fun LiveTvPlaybackController.buildPlayer(buffer: AdaptiveLiveBuffer = a
             // Without a Context, the sink keeps these PCM-only capabilities. Builder(context)
             // replaces them with the device's HDMI capabilities, allowing passthrough again.
             @Suppress("DEPRECATION")
-            val sink = if (passthrough) super.buildAudioSink(context, enableFloatOutput, enableAudioTrackPlaybackParams)
+            val builder = if (passthrough) androidx.media3.exoplayer.audio.DefaultAudioSink.Builder(context)
             else androidx.media3.exoplayer.audio.DefaultAudioSink.Builder()
                 .setAudioCapabilities(androidx.media3.exoplayer.audio.AudioCapabilities.DEFAULT_AUDIO_CAPABILITIES)
+            val sink = builder
                 .setEnableFloatOutput(enableFloatOutput)
                 .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+                .setAudioProcessors(arrayOf(com.nuvio.tv.ui.screens.player.NightModeAudioProcessor()))
                 .build()
-            return sink?.let { buffer.wrapAudioSink(it, enableAudioTrackPlaybackParams) }
+            val night = com.nuvio.tv.core.night.NightAudioSink(sink)
+            if (!pane) nightAudioSink = night
+            return buffer.wrapAudioSink(night, enableAudioTrackPlaybackParams)
         }
 
         // Amlogic: H.264 channels that don't announce a frame rate get the one their video

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Realçar sons baixos</string>
+    <string name="night_desc">Uma imagem mais escura e quente e cenas altas mais suaves para o fim da noite.</string>
+    <string name="night_on_until">Ligado até %1$s</string>
+    <string name="night_from">A partir de %1$s</string>
+    <string name="night_scheduled">Ligar por horário</string>
+    <string name="night_scheduled_desc">Liga e desliga sozinho todos os dias.</string>
+    <string name="night_start">Começa às</string>
+    <string name="night_end">Termina às</string>
+    <string name="night_dim">Imagem mais escura</string>
+    <string name="night_warm">Imagem mais quente</string>
+    <string name="night_quiet">Cenas altas mais suaves</string>
+    <string name="night_quiet_desc">Em filmes, TV ao vivo e nuTube. Enquanto isso, o Nuvio decodifica Dolby e DTS, então não há Atmos.</string>
+    <string name="night_apps">Escurecer outros apps também</string>
+    <string name="night_apps_desc">Precisa do serviço de acessibilidade do Nuvio. Desligue se os vídeos de outros apps travarem.</string>
+</resources>

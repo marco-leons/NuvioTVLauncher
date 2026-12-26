@@ -460,7 +460,6 @@
     <string name="audio_night_mode">Nattläge</string>
     <string name="audio_night_mode_sub">Förstärker dialog och svaga ljud så att du kan hålla volymen låg</string>
     <string name="audio_night_mode_desc">Förstärker dialog och svaga ljud. Högljudda scener behåller sin ursprungliga mixning. Påverkar ljud som avkodas av appen. Dolby- och DTS-ljud som skickas direkt till en receiver eller soundbar påverkas inte.</string>
-    <string name="audio_night_mode_value">Nattläge: %1$s</string>
     <string name="audio_night_mode_off">Av</string>
     <string name="audio_night_mode_light">Lätt</string>
     <string name="audio_night_mode_light_desc">Lätt förstärkning, upp till +6 dB</string>

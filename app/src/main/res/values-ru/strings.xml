@@ -2953,7 +2953,6 @@
     <string name="audio_night_mode">"Ночной режим"</string>
     <string name="audio_night_mode_sub">"Усиливает диалоги и тихие звуки, чтобы можно было слушать тихо"</string>
     <string name="audio_night_mode_desc">"Усиливает диалоги и тихие звуки; громкие сцены остаются как есть. Работает со звуком, декодируемым приложением. Dolby и DTS, передаваемые на ресивер или саундбар напрямую, не меняются."</string>
-    <string name="audio_night_mode_value">"Ночной режим: %1$s"</string>
     <string name="audio_night_mode_off">"Выкл."</string>
     <string name="audio_night_mode_light">"Слабый"</string>
     <string name="audio_night_mode_light_desc">"Мягкое усиление, до +6 дБ"</string>

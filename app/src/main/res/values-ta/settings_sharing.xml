@@ -464,7 +464,7 @@
     <string name="sharing_f_profile_player_settings_map_dv7_to_hevc">Dolby Vision 7 ஐ HEVC ஆக இயக்கவும்</string>
     <string name="sharing_f_profile_player_settings_max_buffer_ms">அதிகபட்ச பஃபர் கால அளவு</string>
     <string name="sharing_f_profile_player_settings_min_buffer_ms">குறைந்தபட்ச பஃபர் கால அளவு</string>
-    <string name="sharing_f_profile_player_settings_night_mode">@string/audio_night_mode</string>
+    <string name="sharing_f_profile_player_settings_night_mode">@string/audio_boost_quiet</string>
     <string name="sharing_f_profile_player_settings_parallel_chunk_size_kb">இணையான துண்டு அளவு (KB)</string>
     <string name="sharing_f_profile_player_settings_parallel_chunk_size_mb">இணையான துண்டு அளவு (MB)</string>
     <string name="sharing_f_profile_player_settings_parallel_connection_count">@string/playback_net_parallel</string>

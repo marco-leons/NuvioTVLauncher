@@ -804,7 +804,6 @@
     <string name="audio_night_mode">Gece Modu</string>
     <string name="audio_night_mode_sub">Sesi düşük seviyede tutabilmeniz için diyalogları ve kısık sesleri yükseltir</string>
     <string name="audio_night_mode_desc">Diyalogları ve kısık sesleri yükseltir; yüksek sesli sahneler ise mikslendiği gibi kalır. Uygulama tarafından kodu çözülen seslerde çalışır. Bir alıcıya veya soundbar\'a doğrudan aktarımla (passthrough) iletilen Dolby ve DTS sesler olduğu gibi bırakılır.</string>
-    <string name="audio_night_mode_value">Gece modu: %1$s</string>
     <string name="audio_night_mode_off">Kapalı</string>
     <string name="audio_night_mode_light">Hafif</string>
     <string name="audio_night_mode_light_desc">Hafif yükseltme, +6 dB\'ye kadar</string>

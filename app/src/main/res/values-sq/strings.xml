@@ -2758,7 +2758,6 @@
     <string name="audio_night_mode">"Mënyra e natës"</string>
     <string name="audio_night_mode_sub">"Ngre dialogun dhe tingujt e ulët, që ta mbash volumin ulët"</string>
     <string name="audio_night_mode_desc">"Ngre dialogun dhe tingujt e ulët; skenat e zhurmshme mbeten siç janë miksuar. Vepron mbi audion e dekoduar nga aplikacioni. Dolby dhe DTS që dërgohen si passthrough te një marrës ose soundbar lihen siç janë."</string>
-    <string name="audio_night_mode_value">"Mënyra e natës: %1$s"</string>
     <string name="audio_night_mode_off">"Joaktive"</string>
     <string name="audio_night_mode_light">"E lehtë"</string>
     <string name="audio_night_mode_light_desc">"Ngritje e butë, deri në +6 dB"</string>

@@ -3012,7 +3012,6 @@
     <string name="audio_night_mode">"夜间模式"</string>
     <string name="audio_night_mode_sub">"增强对白和较轻的声音，让你可以调低音量"</string>
     <string name="audio_night_mode_desc">"增强对白和较轻的声音；响亮的场景保持原混音效果。仅对由应用解码的音频生效。以直通方式发送到功放或回音壁的 Dolby 和 DTS 保持原样。"</string>
-    <string name="audio_night_mode_value">"夜间模式：%1$s"</string>
     <string name="audio_night_mode_off">"关闭"</string>
     <string name="audio_night_mode_light">"轻度"</string>
     <string name="audio_night_mode_light_desc">"轻微增强，最高 +6 dB"</string>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Forsterk svake lyder</string>
+    <string name="night_desc">Et mørkere, varmere bilde og lavere høylytte scener for sene kvelder.</string>
+    <string name="night_on_until">På til %1$s</string>
+    <string name="night_from">Fra %1$s</string>
+    <string name="night_scheduled">Slå på etter tidsplan</string>
+    <string name="night_scheduled_desc">Slår seg av og på selv hver dag.</string>
+    <string name="night_start">Starter kl.</string>
+    <string name="night_end">Slutter kl.</string>
+    <string name="night_dim">Mørkere bilde</string>
+    <string name="night_warm">Varmere bilde</string>
+    <string name="night_quiet">Lavere høylytte scener</string>
+    <string name="night_quiet_desc">I filmer, direkte-TV og nuTube. Nuvio dekoder Dolby og DTS imens, så det er ingen Atmos.</string>
+    <string name="night_apps">Demp andre apper også</string>
+    <string name="night_apps_desc">Krever Nuvios tilgjengelighetstjeneste. Slå av hvis videoer i andre apper hakker.</string>
+</resources>

@@ -606,6 +606,8 @@ class LiveTvPlaybackController @Inject constructor(
      * missing and the display was never switched.
      */
     internal val frameRateEstimator = LiveFrameRateEstimator()
+    /** The sound output of the player now (see NightAudio.kt). */
+    internal var nightAudioSink: com.nuvio.tv.core.night.NightAudioSink? = null
     val measuredFps: Float get() = frameRateEstimator.framesPerSecond
     internal val frameListener = androidx.media3.exoplayer.video.VideoFrameMetadataListener { presentationTimeUs, _, _, _ ->
         frameRateEstimator.onFrame(presentationTimeUs)
@@ -1371,6 +1373,7 @@ class LiveTvPlaybackController @Inject constructor(
 
     init {
         scope.launch { com.nuvio.tv.core.media.SleepTimer.fired.collect { stop() } }
+        scope.launch { com.nuvio.tv.core.night.followNightAudio({ _player }) { nightAudioSink?.playsUndecoded == true } }
         // This controller is application-scoped. Reopen active playback after a scope change
         // so a DefaultHttpDataSource opened before protection was enabled cannot keep reading.
         com.nuvio.vpn.android.VpnPlaybackProtection.observeSettings {

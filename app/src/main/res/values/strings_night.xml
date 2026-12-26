@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Boost Quiet Sounds</string>
+    <string name="night_desc">A dimmer, warmer picture and quieter loud scenes for late evenings.</string>
+    <string name="night_on_until">On until %1$s</string>
+    <string name="night_from">From %1$s</string>
+    <string name="night_scheduled">Turn On by Schedule</string>
+    <string name="night_scheduled_desc">Comes on and goes off by itself every day.</string>
+    <string name="night_start">Starts At</string>
+    <string name="night_end">Ends At</string>
+    <string name="night_dim">Dimmer Picture</string>
+    <string name="night_warm">Warmer Picture</string>
+    <string name="night_quiet">Quieter Loud Scenes</string>
+    <string name="night_quiet_desc">In films, Live TV and nuTube. Dolby and DTS are decoded by Nuvio meanwhile, so there is no Atmos.</string>
+    <string name="night_apps">Dim Other Apps Too</string>
+    <string name="night_apps_desc">Needs Nuvio\'s accessibility service. Turn this off if videos in other apps stutter.</string>
+</resources>

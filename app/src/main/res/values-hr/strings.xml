@@ -837,7 +837,6 @@
     <string name="audio_night_mode">Noćni način</string>
     <string name="audio_night_mode_sub">Pojačava dijaloge i tihe zvukove kako bi glasnoća mogla ostati niska</string>
     <string name="audio_night_mode_desc">Pojačava dijaloge i tihe zvukove; glasne scene ostaju onakve kakve su miksane. Radi na zvuku koji dekodira aplikacija. Dolby i DTS koji se kao passthrough šalju na prijemnik ili soundbar ostaju nepromijenjeni.</string>
-    <string name="audio_night_mode_value">Noćni način: %1$s</string>
     <string name="audio_night_mode_off">Isključeno</string>
     <string name="audio_night_mode_light">Blago</string>
     <string name="audio_night_mode_light_desc">Lagano pojačanje, do +6 dB</string>

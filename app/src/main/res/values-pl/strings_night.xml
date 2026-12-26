@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Wzmacnianie cichych dźwięków</string>
+    <string name="night_desc">Ciemniejszy, cieplejszy obraz i cichsze głośne sceny na późny wieczór.</string>
+    <string name="night_on_until">Włączony do %1$s</string>
+    <string name="night_from">Od %1$s</string>
+    <string name="night_scheduled">Włączaj według harmonogramu</string>
+    <string name="night_scheduled_desc">Codziennie włącza się i wyłącza sam.</string>
+    <string name="night_start">Początek o</string>
+    <string name="night_end">Koniec o</string>
+    <string name="night_dim">Ciemniejszy obraz</string>
+    <string name="night_warm">Cieplejszy obraz</string>
+    <string name="night_quiet">Cichsze głośne sceny</string>
+    <string name="night_quiet_desc">W filmach, telewizji na żywo i nuTube. Nuvio dekoduje wtedy Dolby i DTS, więc nie ma Atmos.</string>
+    <string name="night_apps">Przyciemniaj też inne aplikacje</string>
+    <string name="night_apps_desc">Wymaga usługi ułatwień dostępu Nuvio. Wyłącz, jeśli filmy w innych aplikacjach się zacinają.</string>
+</resources>

@@ -464,7 +464,7 @@
     <string name="sharing_f_profile_player_settings_map_dv7_to_hevc">Воспроизводить Dolby Vision 7 как HEVC</string>
     <string name="sharing_f_profile_player_settings_max_buffer_ms">Максимальная длительность буфера</string>
     <string name="sharing_f_profile_player_settings_min_buffer_ms">Минимальная длительность буфера</string>
-    <string name="sharing_f_profile_player_settings_night_mode">@string/audio_night_mode</string>
+    <string name="sharing_f_profile_player_settings_night_mode">@string/audio_boost_quiet</string>
     <string name="sharing_f_profile_player_settings_parallel_chunk_size_kb">Размер параллельного блока (КБ)</string>
     <string name="sharing_f_profile_player_settings_parallel_chunk_size_mb">Размер параллельного блока (МБ)</string>
     <string name="sharing_f_profile_player_settings_parallel_connection_count">@string/playback_net_parallel</string>

@@ -2681,7 +2681,6 @@
     <string name="audio_night_mode">"Nattilstand"</string>
     <string name="audio_night_mode_sub">"Løfter dialog og svage lyde, så du kan holde lydstyrken lav"</string>
     <string name="audio_night_mode_desc">"Løfter dialog og svage lyde; høje scener forbliver, som de blev mixet. Virker på lyd, der afkodes af appen. Dolby og DTS, der sendes til en receiver eller soundbar som passthrough, ændres ikke."</string>
-    <string name="audio_night_mode_value">"Nattilstand: %1$s"</string>
     <string name="audio_night_mode_light">"Let"</string>
     <string name="audio_night_mode_light_desc">"Blidt løft, op til +6 dB"</string>
     <string name="audio_night_mode_medium">"Middel"</string>

@@ -48,7 +48,7 @@ internal fun PlaybackAudioSection(
             enabled = enabled
         )
         SettingsActionRow(
-            title = stringResource(R.string.audio_night_mode),
+            title = stringResource(R.string.audio_boost_quiet),
             subtitle = stringResource(R.string.audio_night_mode_sub),
             value = nightModeLabel(settings.nightMode),
             enabled = enabled,
@@ -271,7 +271,7 @@ private fun NightModeDialog(
     )
 
     SettingsSingleChoiceDialog(
-        title = stringResource(R.string.audio_night_mode),
+        title = stringResource(R.string.audio_boost_quiet),
         subtitle = stringResource(R.string.audio_night_mode_desc),
         options = options,
         selectedValue = selectedMode,

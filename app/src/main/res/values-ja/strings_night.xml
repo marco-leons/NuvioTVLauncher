@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">小さい音を強調</string>
+    <string name="night_desc">夜遅くに向けて、画面を暗く暖かくし、大きな音の場面を静かにします。</string>
+    <string name="night_on_until">%1$s までオン</string>
+    <string name="night_from">%1$s から</string>
+    <string name="night_scheduled">スケジュールでオン</string>
+    <string name="night_scheduled_desc">毎日自動でオンとオフになります。</string>
+    <string name="night_start">開始時刻</string>
+    <string name="night_end">終了時刻</string>
+    <string name="night_dim">画面を暗く</string>
+    <string name="night_warm">画面を暖かく</string>
+    <string name="night_quiet">大きな音の場面を静かに</string>
+    <string name="night_quiet_desc">映画、ライブTV、nuTube で有効です。その間は Nuvio が Dolby と DTS をデコードするため、Atmos は使えません。</string>
+    <string name="night_apps">他のアプリも暗くする</string>
+    <string name="night_apps_desc">Nuvio のユーザー補助サービスが必要です。他のアプリの動画がカクつく場合はオフにしてください。</string>
+</resources>

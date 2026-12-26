@@ -2995,7 +2995,6 @@
     <string name="audio_night_mode">"Нощен режим"</string>
     <string name="audio_night_mode_sub">"Усилва диалога и тихите звуци, за да можете да държите звука нисък"</string>
     <string name="audio_night_mode_desc">"Усилва диалога и тихите звуци; силните сцени остават както са смесени. Действа върху звук, декодиран от приложението. Dolby и DTS, изпращани към ресийвър или саундбар чрез passthrough, не се променят."</string>
-    <string name="audio_night_mode_value">"Нощен режим: %1$s"</string>
     <string name="audio_night_mode_off">"Изключен"</string>
     <string name="audio_night_mode_light">"Лек"</string>
     <string name="audio_night_mode_light_desc">"Леко усилване, до +6 dB"</string>

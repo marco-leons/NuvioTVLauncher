@@ -820,7 +820,6 @@
     <string name="audio_night_mode">Chế độ ban đêm</string>
     <string name="audio_night_mode_sub">Tăng âm lượng lời thoại và các âm thanh nhỏ để bạn có thể giữ mức âm lượng thấp</string>
     <string name="audio_night_mode_desc">Tăng âm lượng lời thoại và các âm thanh nhỏ; cảnh âm lượng lớn vẫn giữ nguyên như bản phối. Áp dụng cho âm thanh giải mã bằng ứng dụng. Dolby và DTS truyền trực tiếp đến đầu thu hoặc loa thanh sẽ được giữ nguyên.</string>
-    <string name="audio_night_mode_value">Chế độ ban đêm: %1$s</string>
     <string name="audio_night_mode_off">Tắt</string>
     <string name="audio_night_mode_light">Nhẹ</string>
     <string name="audio_night_mode_light_desc">Tăng nhẹ, tối đa +6 dB</string>

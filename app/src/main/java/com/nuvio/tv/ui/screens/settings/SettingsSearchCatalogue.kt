@@ -223,6 +223,14 @@ internal fun settingsSearchCatalogue(
         row(R.string.ambient_mode_source, R.string.ambient_mode_source_subtitle)
         row(R.string.ambient_mode_album, R.string.ambient_mode_album_subtitle)
         row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
+        row(R.string.audio_night_mode, R.string.night_desc)
+        row(R.string.night_scheduled, R.string.night_scheduled_desc)
+        row(R.string.night_start)
+        row(R.string.night_end)
+        row(R.string.night_dim)
+        row(R.string.night_warm)
+        row(R.string.night_quiet, R.string.night_quiet_desc)
+        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.night_apps, R.string.night_apps_desc)
     }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)
@@ -401,7 +409,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.audio_preferred_lang)
             row(R.string.sub_secondary_lang)
             row(R.string.audio_skip_silence, R.string.audio_skip_silence_sub)
-            row(R.string.audio_night_mode, R.string.audio_night_mode_sub)
+            row(R.string.audio_boost_quiet, R.string.audio_night_mode_sub)
             row(R.string.audio_remember_delay_per_device, R.string.audio_remember_delay_per_device_sub)
             row(R.string.audio_decoder_priority)
             row(R.string.audio_enable_downmix_title, R.string.audio_enable_downmix_subtitle)

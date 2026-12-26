@@ -42,6 +42,7 @@ Read these before grepping; grep only inside the package they point to.
 | What every remote button does (update it when you change a key) | `guide/controls.md`; the other user guides are in `guide/` |
 | Checking the app by hand before a release | `docs/release_test_cases.csv` (a test list from the original Nuvio) |
 | TalkBack and screen reader names: what was checked, what is open | `docs/ACCESSIBILITY_HANDOVER.md` (notes from the original Nuvio, Oct 2026) |
+| Night Mode (dimmer and warmer picture, quieter loud scenes, schedule) | `core/night/` (`NightSchedule.kt` decides, `NightPicture.kt` draws, `NightAudio.kt` decodes Dolby/DTS meanwhile); the sound itself `ui/screens/player/NightModeAudioProcessor.kt`; page `ui/screens/settings/NightModeSettings.kt` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |

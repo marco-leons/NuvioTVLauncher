@@ -2251,7 +2251,6 @@
     <string name="audio_night_mode">"Nočni način"</string>
     <string name="audio_night_mode_sub">"Ojača dialoge in tihe zvoke, da lahko glasnost ostane nizka"</string>
     <string name="audio_night_mode_desc">"Ojača dialoge in tihe zvoke; glasni prizori ostanejo, kot so bili zmešani. Deluje na zvok, ki ga dekodira aplikacija. Dolby in DTS, poslana na sprejemnik ali zvočniško letev s prehodom, ostaneta nespremenjena."</string>
-    <string name="audio_night_mode_value">"Nočni način: %1$s"</string>
     <string name="audio_night_mode_light">"Rahel"</string>
     <string name="audio_night_mode_light_desc">"Nežno ojačanje, do +6 dB"</string>
     <string name="audio_night_mode_medium">"Srednji"</string>

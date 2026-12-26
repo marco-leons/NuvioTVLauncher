@@ -1306,7 +1306,6 @@
     <string name="audio_night_mode">Naktinis režimas</string>
     <string name="audio_night_mode_sub">Pagarsina dialogus ir tylius garsus, kad galėtumėte klausytis mažesniu garsumu</string>
     <string name="audio_night_mode_desc">Pagarsina dialogus ir tylius garsus; garsios scenos lieka tokios, kaip buvo sumaišytos. Veikia programos dekoduojamą garsą. „Dolby“ ir DTS garsas, tiesiogiai siunčiamas į imtuvą ar garso juostą, nekeičiamas.</string>
-    <string name="audio_night_mode_value">Naktinis režimas: %1$s</string>
     <string name="audio_night_mode_off">Išjungta</string>
     <string name="audio_night_mode_light">Silpnas</string>
     <string name="audio_night_mode_light_desc">Nedidelis pagarsinimas, iki +6 dB</string>

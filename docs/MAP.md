@@ -241,6 +241,7 @@ shared helpers: `docs/HELPERS.md`.
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
 - `StockLauncherSwitch.kt`: StockLauncherSwitch
+- `TurnOnStart.kt`: TurnOnStartEntryPoint, TurnOnTarget, TurnOnStart
 - `WakeFocusRescue.kt`: WakeFocusRescue
 - `WakeHomeRecovery.kt`: WakeHomeRecovery
 
@@ -1109,6 +1110,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
+- `TurnOnStartSettings.kt`: TurnOnStartSettings(), TurnOnTargetDialog()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
@@ -1356,6 +1358,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
 - `StockLauncherSwitchTest.kt`: StockLauncherSwitchTest
+- `TurnOnStartTest.kt`: TurnOnStartTest
 
 ## app/src/test/java/com/nuvio/tv/core/media
 
@@ -1639,6 +1642,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeSamplePageTest.kt`: ThemeSamplePageTest
 - `ThemeUploadPageTest.kt`: ThemeUploadPageTest
 - `TopBarEditorTest.kt`: TopBarEditorTest
+- `TurnOnStartSettingsTest.kt`: TurnOnStartSettingsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/setup
 
@@ -2150,10 +2154,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
 
-## tv/core/launcher
-
-- `TurnOnStart.kt`: TurnOnStartEntryPoint, TurnOnTarget, TurnOnStart
-
 ## tv/core/logging
 
 - `LogDiagnostics.kt`: rawForLog(), urlForLog(), bodySnippetForLog(), diagnosticSummary()
@@ -2172,6 +2172,12 @@ shared helpers: `docs/HELPERS.md`.
 - `SafeApiCall.kt`: safeApiCall()
 - `SourceNetworkRecovery.kt`: SourceNetworkRecovery, SourceNetworkRecoveryState
 - `StreamSpeedTester.kt`: StreamSpeedTester
+
+## tv/core/night
+
+- `NightAudio.kt`: canBeDecodedForNight(), NightAudioSink, followNightAudio()
+- `NightPicture.kt`: NightPicture
+- `NightSchedule.kt`: NightSchedule
 
 ## tv/core/party
 
@@ -3957,6 +3963,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `NightModeSettings.kt`: NightModeSettingsCard(), nightModeStatus()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
@@ -4008,7 +4015,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingSettingsScreen.kt`: TrackingSettingsScreen(), TrackingSettingsContent(), TrackingSettingsOverview(), TrackingSettingsTestTags
 - `TrackingSettingsViewModel.kt`: TrackingSettingsUiState, SimklTrackingPreferences, trackingSettingsUiState(), TrackingSettingsViewModel
 - `TraktViewModel.kt`: TraktConnectionMode, TraktUiState, TraktViewModel
-- `TurnOnStartSettings.kt`: TurnOnStartSettings(), TurnOnTargetDialog()
 - `TvSetupSection.kt`: PlaybackTvSetupSection(), TvSetupViewModel
 - `UpdateChannelSettings.kt`: UpdateChannelSettings(), UpdateChannelPicker()
 - `UsenetDiagnosticsCard.kt`: usenetDiagnosticsCardItems(), UsenetDiagnosticsCard()

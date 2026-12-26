@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">धीमी आवाज़ें बढ़ाएँ</string>
+    <string name="night_desc">देर शाम के लिए कम चमकीली, गर्म तस्वीर और तेज़ दृश्यों में धीमी आवाज़।</string>
+    <string name="night_on_until">%1$s तक चालू</string>
+    <string name="night_from">%1$s से</string>
+    <string name="night_scheduled">समय के अनुसार चालू करें</string>
+    <string name="night_scheduled_desc">हर दिन अपने आप चालू और बंद होता है।</string>
+    <string name="night_start">शुरू</string>
+    <string name="night_end">समाप्त</string>
+    <string name="night_dim">कम चमकीली तस्वीर</string>
+    <string name="night_warm">गर्म तस्वीर</string>
+    <string name="night_quiet">तेज़ दृश्यों में धीमी आवाज़</string>
+    <string name="night_quiet_desc">फ़िल्मों, लाइव टीवी और nuTube में। इस दौरान Nuvio Dolby और DTS को डिकोड करता है, इसलिए Atmos नहीं मिलता।</string>
+    <string name="night_apps">अन्य ऐप्स भी मंद करें</string>
+    <string name="night_apps_desc">Nuvio की सुलभता सेवा ज़रूरी है। अन्य ऐप्स के वीडियो अटकें तो इसे बंद करें।</string>
+</resources>

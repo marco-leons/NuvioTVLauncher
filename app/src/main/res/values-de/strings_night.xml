@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Leise Töne anheben</string>
+    <string name="night_desc">Ein dunkleres, wärmeres Bild und leisere laute Szenen für späte Abende.</string>
+    <string name="night_on_until">An bis %1$s</string>
+    <string name="night_from">Ab %1$s</string>
+    <string name="night_scheduled">Nach Zeitplan einschalten</string>
+    <string name="night_scheduled_desc">Schaltet sich jeden Tag von selbst ein und aus.</string>
+    <string name="night_start">Beginnt um</string>
+    <string name="night_end">Endet um</string>
+    <string name="night_dim">Dunkleres Bild</string>
+    <string name="night_warm">Wärmeres Bild</string>
+    <string name="night_quiet">Leisere laute Szenen</string>
+    <string name="night_quiet_desc">In Filmen, Live-TV und nuTube. Nuvio dekodiert dabei Dolby und DTS, daher gibt es kein Atmos.</string>
+    <string name="night_apps">Auch andere Apps abdunkeln</string>
+    <string name="night_apps_desc">Benötigt den Bedienungshilfe-Dienst von Nuvio. Ausschalten, wenn Videos in anderen Apps ruckeln.</string>
+</resources>

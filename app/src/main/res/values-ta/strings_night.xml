@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">மெல்லிய ஒலிகளை உயர்த்து</string>
+    <string name="night_desc">பின்னிரவுக்கு மங்கலான, இதமான படம் மற்றும் அமைதியான உரத்த காட்சிகள்.</string>
+    <string name="night_on_until">%1$s வரை இயக்கத்தில்</string>
+    <string name="night_from">%1$s முதல்</string>
+    <string name="night_scheduled">அட்டவணைப்படி இயக்கு</string>
+    <string name="night_scheduled_desc">தினமும் தானாகவே இயங்கி அணையும்.</string>
+    <string name="night_start">தொடக்கம்</string>
+    <string name="night_end">முடிவு</string>
+    <string name="night_dim">மங்கலான படம்</string>
+    <string name="night_warm">இதமான படம்</string>
+    <string name="night_quiet">அமைதியான உரத்த காட்சிகள்</string>
+    <string name="night_quiet_desc">திரைப்படங்கள், நேரலை TV மற்றும் nuTube-இல். அப்போது Nuvio Dolby, DTS ஒலியை டிகோட் செய்வதால் Atmos இருக்காது.</string>
+    <string name="night_apps">பிற ஆப்ஸையும் மங்கலாக்கு</string>
+    <string name="night_apps_desc">Nuvio-இன் அணுகல்தன்மை சேவை தேவை. பிற ஆப்ஸில் வீடியோ தடைபட்டால் இதை அணைக்கவும்.</string>
+</resources>

@@ -940,6 +940,7 @@ class PlayerRuntimeController(
         observeDeviceLocalReleaseDecoderOnBackground()
         observePlayerStatsHud()
         observeStreamDelayTrackSelection()
+        scope.launch { com.nuvio.tv.core.night.followNightAudio({ _exoPlayer }) { playbackSpeedAwareAudioSink?.playsUndecoded() == true } }
     }
 
     // The stream delay hint can be scoped to a language: re-apply it whenever the selected tracks change.

@@ -810,7 +810,6 @@
     <string name="audio_night_mode">Mod de noapte</string>
     <string name="audio_night_mode_sub">Amplifică dialogurile și sunetele încete, ca să poți ține volumul scăzut</string>
     <string name="audio_night_mode_desc">Amplifică dialogurile și sunetele încete; scenele zgomotoase rămân așa cum au fost mixate. Funcționează pe audio decodat de aplicație. Semnalul Dolby și DTS trimis ca passthrough către receiver sau soundbar rămâne nemodificat.</string>
-    <string name="audio_night_mode_value">Mod de noapte: %1$s</string>
     <string name="audio_night_mode_off">Oprit</string>
     <string name="audio_night_mode_light">Ușor</string>
     <string name="audio_night_mode_light_desc">Amplificare ușoară, până la +6 dB</string>

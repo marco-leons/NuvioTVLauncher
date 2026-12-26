@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Sustiprinti tylius garsus</string>
+    <string name="night_desc">Tamsesnis, šiltesnis vaizdas ir tylesnės garsios scenos vėlyviems vakarams.</string>
+    <string name="night_on_until">Įjungta iki %1$s</string>
+    <string name="night_from">Nuo %1$s</string>
+    <string name="night_scheduled">Įjungti pagal tvarkaraštį</string>
+    <string name="night_scheduled_desc">Kasdien įsijungia ir išsijungia pats.</string>
+    <string name="night_start">Pradžia</string>
+    <string name="night_end">Pabaiga</string>
+    <string name="night_dim">Tamsesnis vaizdas</string>
+    <string name="night_warm">Šiltesnis vaizdas</string>
+    <string name="night_quiet">Tylesnės garsios scenos</string>
+    <string name="night_quiet_desc">Filmuose, tiesioginėje TV ir nuTube. Tuo metu Nuvio dekoduoja Dolby ir DTS, todėl nėra Atmos.</string>
+    <string name="night_apps">Pritemdyti ir kitas programas</string>
+    <string name="night_apps_desc">Reikia Nuvio pritaikymo neįgaliesiems paslaugos. Išjunkite, jei kitų programų vaizdo įrašai stringa.</string>
+</resources>

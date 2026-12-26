@@ -1424,7 +1424,6 @@
     <string name="audio_night_mode">"नाइट मोड"</string>
     <string name="audio_night_mode_sub">"संवाद और धीमी आवाज़ें बढ़ाता है, ताकि आप वॉल्यूम कम रख सकें"</string>
     <string name="audio_night_mode_desc">"संवाद और धीमी आवाज़ें बढ़ाता है; तेज़ दृश्य मिक्स के अनुसार ही रहते हैं। ऐप द्वारा डिकोड ऑडियो पर काम करता है। रिसीवर या साउंडबार को पासथ्रू भेजे गए Dolby और DTS वैसे ही रहते हैं।"</string>
-    <string name="audio_night_mode_value">"नाइट मोड: %1$s"</string>
     <string name="audio_night_mode_light">"हल्का"</string>
     <string name="audio_night_mode_light_desc">"हल्का उभार, +6 dB तक"</string>
     <string name="audio_night_mode_medium">"मध्यम"</string>
