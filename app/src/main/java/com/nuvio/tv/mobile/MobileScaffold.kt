@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
+import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -236,6 +237,9 @@ internal fun MobileMoreSheet(
                 ) else settings.painter()?.let { Icon(it, contentDescription = null, tint = NuvioTheme.colors.TextSecondary) }
             }
             if (pages.isNotEmpty()) Box(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.xs).height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.Border))
+        }
+        MobileSheetRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_remote_title), onClick = { close { MobileRemote.open = true } }) {
+            Icon(Icons.Default.SettingsRemote, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
         }
         pages.forEach { item ->
             val selected = item.route == selectedRoute
