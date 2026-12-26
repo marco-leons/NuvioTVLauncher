@@ -45,6 +45,12 @@ import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Wallpaper
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalDensity
+import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -211,7 +217,7 @@ internal fun HomeQuickSettingsPanel(
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
-    Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    QuickSettingsColumn(modifier) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 // The weather to the right of the time, split by a thin divider; the date under both, as wide as they are.
@@ -274,7 +280,7 @@ internal fun HomeQuickSettingsPanel(
                 onDismiss()
             })
         }
-        val musicOn by produceState(true) { value = GearPage.MUSIC in GearPage.available(context) }
+        val musicOn by produceState(true) { runCatching { value = GearPage.MUSIC in GearPage.available(context) } }
         var sleepTimerOpen by remember { mutableStateOf(false) }
         if (sleepTimerOpen) GearSleepTimerMenu(onDismiss = { sleepTimerOpen = false }, onHome = onDismiss)
         val tiles = listOf(
@@ -649,3 +655,13 @@ internal fun activeAudioOutputName(context: Context): String? = runCatching {
     }
     external?.productName?.toString()?.takeIf { it.isNotBlank() }
 }.getOrNull()
+
+/** The panel's scrolling column: scrolled down, a tile keeps enough room round it for its whole highlight. */
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun QuickSettingsColumn(modifier: Modifier, content: @Composable ColumnScope.() -> Unit) {
+    val room = with(LocalDensity.current) { NuvioTheme.spacing.sm.toPx() }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides remember(room) { NuvioScrollDefaults.keepRoom(room) }) {
+        Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+    }
+}

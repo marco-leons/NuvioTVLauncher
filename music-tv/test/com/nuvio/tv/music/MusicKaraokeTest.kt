@@ -7,12 +7,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.core.app.ApplicationProvider
 import com.music.bitchord.data.lyrics.LyricAlignment
 import com.music.bitchord.data.lyrics.LyricLine
@@ -112,7 +114,7 @@ class MusicKaraokeTest {
         settle()
     }
 
-    private fun tap(label: String) { compose.onNodeWithContentDescription(label).performClick(); settle() }
+    private fun tap(label: String) { compose.onNodeWithContentDescription(label).performSemanticsAction(SemanticsActions.OnClick); settle() }
 
     @Test fun `it opens from Now Playing, stays open for the next song and goes back`() {
         playing(0, 8_500)

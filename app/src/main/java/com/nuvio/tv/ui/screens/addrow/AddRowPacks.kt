@@ -60,7 +60,7 @@ internal fun AddPackCollections(pack: CollectionPack, viewModel: CollectionPacks
     BackHandler(onBack = onBack)
     LaunchedEffect(pack) { first.requestFocusAfterFrames() }
     Row(
-        Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg),
+        Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.xs), // Room for the highlight
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

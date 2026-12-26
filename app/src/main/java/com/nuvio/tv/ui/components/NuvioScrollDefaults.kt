@@ -31,4 +31,13 @@ object NuvioScrollDefaults {
             return distance
         }
     }
+
+    /** Scrolls no further than needed, with [room] px kept free round what is highlighted, so its highlight isn't cut off. */
+    fun keepRoom(room: Float) = object : BringIntoViewSpec {
+        override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float = when {
+            offset - room < 0f -> offset - room
+            offset + size + room > containerSize -> offset + size + room - containerSize
+            else -> 0f
+        }
+    }
 }

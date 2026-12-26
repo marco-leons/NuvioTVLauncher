@@ -1,5 +1,7 @@
 package com.nuvio.tv.core.cast
 
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import com.nuvio.tv.MainDispatcherRule
 import com.nuvio.tv.R
 import com.nuvio.tv.core.party.PartyMedia
@@ -12,8 +14,9 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class CastControllerTest {
-    @get:Rule val main = MainDispatcherRule()
+    @get:Rule val main = MainDispatcherRule(UnconfinedTestDispatcher())
 
     private class Screen(name: String, host: String, kind: CastDevice.Kind = CastDevice.Kind.GOOGLE_CAST) : CastRoute {
         val device = CastDevice(name, name, kind, host)

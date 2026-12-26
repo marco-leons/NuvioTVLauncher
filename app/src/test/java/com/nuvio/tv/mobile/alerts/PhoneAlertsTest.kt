@@ -9,9 +9,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performScrollTo
 import com.nuvio.tv.livetv.data.BackgroundWork
-import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -110,7 +109,7 @@ class PhoneAlertsTest {
 
     @Test fun `every switch fits on a small phone`() {
         compose.setContent { NuvioTheme { PhoneAlertsDialog(hasTv = false, twitchSignedIn = false) {} } }
-        listOf("Shows", "Matches", "Twitch", "Connect Your TV").forEach { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
-        compose.assertNothingCutOff { compose.waitForIdle() }
+        listOf("Shows", "Matches", "Twitch", "Connect Your TV").forEach { compose.onNodeWithText(it).assertIsDisplayed() }
+        compose.assertTapsFit()
     }
 }

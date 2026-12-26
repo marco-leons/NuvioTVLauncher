@@ -8,7 +8,6 @@ import com.nuvio.tv.core.phonelink.TvLink
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import kotlinx.serialization.json.buildJsonObject
@@ -35,7 +34,7 @@ class PhoneAlertsLinkTest {
     private val peer = PhoneLinkPeer("id", "Other")
     private val alert = PhoneAlert("show|a|5", AlertSource.REMINDER, "News", Long.MAX_VALUE, Long.MAX_VALUE, "nuvio://livetv/channel/a", "One")
 
-    @Before fun begin() { Dispatchers.setMain(UnconfinedTestDispatcher()) }
+    @Before fun begin() { Dispatchers.setMain(Dispatchers.Unconfined) }
 
     @After fun leave() {
         HomeForegroundDelivery.detach(this)

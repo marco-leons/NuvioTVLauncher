@@ -26,6 +26,8 @@ import com.nuvio.tv.launcher.NowPlayingControl
 import com.nuvio.tv.launcher.NowPlayingControls
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.ondemand.VodDownloads
+import com.nuvio.tv.livetv.ondemand.VodDownloadsEntryPoint
 import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.screens.settings.GearPinsDialog
@@ -45,8 +47,9 @@ import org.robolectric.shadows.ShadowLooper
 
 /** Stands in for the app's Hilt component, for composables that ask it for a store. */
 class LayoutTestApp : android.app.Application(), dagger.hilt.internal.GeneratedComponentManager<Any> {
-    private val component = object : HomeCardSizeEntryPoint, LauncherEntryPoint, AppPinEntryPoint, dagger.hilt.internal.GeneratedComponent {
+    private val component = object : HomeCardSizeEntryPoint, LauncherEntryPoint, AppPinEntryPoint, VodDownloadsEntryPoint, dagger.hilt.internal.GeneratedComponent {
         override fun layoutPreferences() = mockk<LayoutPreferenceDataStore>(relaxed = true) { every { posterCardWidthDp } returns flowOf(126) }
+        override fun vodDownloads() = mockk<VodDownloads>(relaxed = true) { every { entries(any()) } returns kotlinx.coroutines.flow.MutableStateFlow(emptyList()) }
         override fun installedAppsRepository() = mockk<InstalledAppsRepository>(relaxed = true)
         override fun liveTvPreferences() = mockk<LiveTvPreferences>(relaxed = true) { every { settings } returns flowOf(LiveTvSettings()) }
     }

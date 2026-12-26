@@ -62,7 +62,8 @@ class GuestModeTest {
         YouTubeMediaItem.fromIds(id, null).apply { this.title = title; author = "Channel" }.toVideoItem()!!
 
     @Before fun open() {
-        mockkObject(DeviceIpAddress, GuestVideos)
+        mockkObject(DeviceIpAddress, GuestVideos, MusicSecurePreferencesStore.Companion)
+        every { MusicSecurePreferencesStore.create(any(), any()) } answers { context.getSharedPreferences(secondArg(), 0) } // There is no key store here
         every { DeviceIpAddress.get(any()) } returns "127.0.0.1"
         every { GuestVideos.find(any(), any()) } returns listOf(video("aaaaaaaaaaa"), video("bbbbbbbbbbb"))
         val opening = CoroutineScope(Dispatchers.Main).launch { MusicRuntime.attach(1, AccountScope.MUSIC) {} }

@@ -230,14 +230,14 @@ class NuTubeRemoteKeysTest {
         press(Key.DirectionRight)
         assertEquals("Home", focused())
         val names = mutableListOf<String>()
-        repeat(YtTab.entries.size) {
+        repeat(YtTab.entries.size + 1) { // And Multiview, after the tabs
             press(Key.DirectionRight)
             names += focused()
         }
-        assertEquals("every tab, then the profile: $names", profile, focusedBounds())
-        assertEquals(YtTab.entries.size, names.distinct().size)
+        assertEquals("every tab, Multiview, then the profile: $names", profile, focusedBounds())
+        assertEquals(YtTab.entries.size + 1, names.distinct().size)
         // And back, through the tabs that had scrolled out of sight.
-        press(Key.DirectionLeft, times = YtTab.entries.size + 1)
+        press(Key.DirectionLeft, times = YtTab.entries.size + 2)
         assertEquals("Search", focused())
     }
 

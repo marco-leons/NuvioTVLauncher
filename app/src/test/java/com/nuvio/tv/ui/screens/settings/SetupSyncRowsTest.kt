@@ -92,8 +92,15 @@ class SetupSyncRowsTest {
             every { cloudSync } returns cloud
             every { settings } returns MutableStateFlow(LiveTvSettings())
         }
+        val share = mockk<ShareSetupViewModel>(relaxed = true) {
+            every { mine } returns MutableStateFlow(null)
+            every { received } returns MutableStateFlow(null)
+            every { message } returns MutableStateFlow(null)
+            every { this@mockk.busy } returns MutableStateFlow(false)
+            every { canUndo } returns MutableStateFlow(false)
+        }
         SharingLaunch.pending.value = SharingLaunch.Mode.SYNC
-        show { SharingSettingsContent(onBack = {}, vm = sharing, live = live) }
+        show { SharingSettingsContent(onBack = {}, vm = sharing, live = live, setup = share) }
     }
 
     private fun row(text: String) {

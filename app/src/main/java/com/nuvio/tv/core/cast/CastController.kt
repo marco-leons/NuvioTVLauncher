@@ -182,8 +182,10 @@ object CastController {
         val request = now.request ?: return
         if (now.device?.kind == CastDevice.Kind.NUVIO_TV) return // The TV keeps it itself
         if (request.live || now.playback.positionMs <= 0 || now.playback.durationMs <= 0) return
-        savedAtMs = now.playback.positionMs
-        request.onProgress(if (now.playback.phase == CastPlayback.Phase.ENDED) now.playback.durationMs else savedAtMs, now.playback.durationMs)
+        val ended = now.playback.phase == CastPlayback.Phase.ENDED
+        if (ended && savedAtMs == now.playback.durationMs) return // Stopping after the end doesn't save it again
+        savedAtMs = if (ended) now.playback.durationMs else now.playback.positionMs
+        request.onProgress(savedAtMs, now.playback.durationMs)
     }
 
     private fun fail(@StringRes message: Int) = _state.update { it.copy(error = message, playback = it.playback.copy(phase = CastPlayback.Phase.FAILED)) }

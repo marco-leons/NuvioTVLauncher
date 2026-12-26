@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.ui.screens.addon.ArrangeHomeViewModel
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import androidx.activity.ComponentActivity
@@ -107,6 +108,7 @@ class RowDragTest {
     }
 
     private fun page() {
+        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) { every { pictures } returns MutableStateFlow(emptyMap()) }
         val rows = mockk<HomeRowsSetupViewModel>(relaxed = true) {
             every { this@mockk.rows } returns MutableStateFlow(emptyList())
             every { emptyRowIds } returns MutableStateFlow(emptySet())
@@ -115,7 +117,7 @@ class RowDragTest {
         }
         val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
-        show { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}) } }
+        show { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}, arrange = arrange) } }
         // Past the header, so the rows fill the page.
         finger { down(Offset(300f, 700f)); repeat(10) { moveBy(Offset(0f, -50f)) }; repeat(3) { advanceEventTime(100); move() }; up() }
         settle()
