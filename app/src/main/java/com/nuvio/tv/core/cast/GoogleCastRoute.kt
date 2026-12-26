@@ -96,7 +96,8 @@ internal class GoogleCastRoute(private val context: Context, private val scope: 
 
     override fun connect(device: CastDevice) {
         val route = routes().firstOrNull { it.id == device.id }
-        if (route == null) _playback.update { it.copy(phase = CastPlayback.Phase.FAILED) } else router.selectRoute(route)
+        _playback.value = CastPlayback(if (route == null) CastPlayback.Phase.FAILED else CastPlayback.Phase.LOADING) // Also so that failing twice is told twice
+        if (route != null) router.selectRoute(route)
     }
 
     private fun attach(started: CastSession) {
