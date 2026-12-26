@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Experimental's menu (launcher/ExperimentalMenu.kt). -->
+    <string name="experimental_nav_label">Experimental</string>
+    <string name="experimental_sub">New features that are still being tried out</string>
+    <string name="experimental_smart_home">Smart Home</string>
+    <string name="experimental_app_store">App Store</string>
+</resources>

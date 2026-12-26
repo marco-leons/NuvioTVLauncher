@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">تجريبي</string>
+    <string name="experimental_sub">ميزات جديدة ما زالت قيد التجربة</string>
+    <string name="experimental_smart_home">المنزل الذكي</string>
+    <string name="experimental_app_store">متجر التطبيقات</string>
+</resources>

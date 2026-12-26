@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">試験運用</string>
+    <string name="experimental_sub">まだ試験中の新機能</string>
+    <string name="experimental_smart_home">スマートホーム</string>
+    <string name="experimental_app_store">アプリストア</string>
+</resources>

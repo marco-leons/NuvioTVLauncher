@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">實驗功能</string>
+    <string name="experimental_sub">仍在試用中的新功能</string>
+    <string name="experimental_smart_home">智慧家庭</string>
+    <string name="experimental_app_store">應用程式商店</string>
+</resources>

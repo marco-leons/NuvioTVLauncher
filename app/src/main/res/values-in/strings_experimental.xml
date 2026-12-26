@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Eksperimental</string>
+    <string name="experimental_sub">Fitur baru yang masih diuji coba</string>
+    <string name="experimental_smart_home">Rumah Pintar</string>
+    <string name="experimental_app_store">Toko Aplikasi</string>
+</resources>

@@ -105,7 +105,7 @@ internal fun LegacySidebarScaffold(
     onNavigate: (String) -> Unit,
     onExitApp: () -> Unit,
     launcherMode: () -> Boolean = { false },
-    onToggleLiveTvGroup: () -> Unit = {},
+    onToggleGroup: () -> Unit = {},
     onSidebarExpandedChange: (Boolean) -> Unit = {}
 ) {
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
@@ -185,31 +185,20 @@ internal fun LegacySidebarScaffold(
     if (launcherMode() && drawerState.currentValue == DrawerValue.Open && currentRoute in rootRoutes) {
         BackHandler {
             if (longPressBackHeld.value) return@BackHandler
-            // In the Live TV list, Back returns to the main menu first.
-            if (drawerItems.any { it.isGroup && it.groupOpen }) { onToggleLiveTvGroup(); return@BackHandler }
+            // In Experimental's menu, Back returns to the main menu first.
+            if (drawerItems.any { it.isGroup && it.groupOpen }) { com.nuvio.tv.launcher.leaveSidebarGroup(drawerItems, drawerItemFocusRequesters, onToggleGroup); return@BackHandler }
             pendingContentFocusTransfer = true
             drawerState.setValue(DrawerValue.Closed)
         }
     }
 
-    // Back in the Live TV list returns to the main menu.
-    val liveTvListShowing = drawerItems.any { it.isGroup && it.groupOpen }
-    BackHandler(enabled = currentRoute in rootRoutes && drawerState.currentValue == DrawerValue.Open && liveTvListShowing) {
+    // Back in Experimental's menu returns to the main menu.
+    val groupListShowing = drawerItems.any { it.isGroup && it.groupOpen }
+    BackHandler(enabled = currentRoute in rootRoutes && drawerState.currentValue == DrawerValue.Open && groupListShowing) {
         if (longPressBackHeld.value) return@BackHandler
-        onToggleLiveTvGroup()
+        com.nuvio.tv.launcher.leaveSidebarGroup(drawerItems, drawerItemFocusRequesters, onToggleGroup)
     }
-    // Opening the Live TV list puts the highlight on its first page (or the one
-    // you're on).
-    var pendingLiveTvListFocus by remember { mutableStateOf(false) }
-    LaunchedEffect(drawerItems, pendingLiveTvListFocus) {
-        if (!pendingLiveTvListFocus) return@LaunchedEffect
-        val pages = drawerItems.filter { it.isChild }
-        if (pages.isEmpty()) return@LaunchedEffect
-        val target = pages.firstOrNull { it.route == selectedDrawerRoute } ?: pages.first()
-        repeat(2) { withFrameNanos { } }
-        runCatching { drawerItemFocusRequesters[target.route]?.requestFocus() }
-        pendingLiveTvListFocus = false
-    }
+    val focusRoute = com.nuvio.tv.launcher.sidebarGroupFocus(drawerItems, selectedDrawerRoute, drawerItemFocusRequesters, menuOpen = drawerState.currentValue == DrawerValue.Open)
 
     LaunchedEffect(drawerState.currentValue, pendingContentFocusTransfer) {
         if (!pendingContentFocusTransfer || drawerState.currentValue != DrawerValue.Closed) {
@@ -240,7 +229,7 @@ internal fun LegacySidebarScaffold(
 
     SidebarFocusRecoveryEffect(
         drawerItems = drawerItems,
-        selectedDrawerRoute = selectedDrawerRoute,
+        selectedDrawerRoute = focusRoute,
         drawerItemFocusRequesters = drawerItemFocusRequesters,
         sidebarOwnsFocus = showSidebar && drawerState.currentValue == DrawerValue.Open,
         sidebarHasFocus = drawerHasFocus
@@ -330,6 +319,11 @@ internal fun LegacySidebarScaffold(
                                             com.nuvio.tv.launcher.LauncherMenuActions.open(it)
                                             return@LegacySidebarButton
                                         }
+                                        // Experimental opens its menu; that menu's top row goes back.
+                                        if (item.isGroup) {
+                                            onToggleGroup()
+                                            return@LegacySidebarButton
+                                        }
                                         onNavigate(item.route)
                                         navigateToDrawerRoute(
                                             navController = navController,
@@ -395,7 +389,8 @@ internal fun LegacySidebarScaffold(
                                     verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                                     horizontalAlignment = Alignment.Start
                                 ) {
-                                    drawerItems.filter { !it.pinnedBottom }.forEach { renderItem(it) }
+                                    // Keyed here too, so an entry that moves (Experimental, when its menu opens) keeps the highlight.
+                                    drawerItems.filter { !it.pinnedBottom }.forEach { key(it.route) { renderItem(it) } }
                                 }
                             }
                         }
@@ -504,7 +499,7 @@ internal fun LegacySidebarScaffold(
                     navController = navController,
                     startDestination = startDestination,
                     hideBuiltInHeaders = hideBuiltInHeaders,
-                    discoverInMenu = drawerItems.any { it.route == Screen.Discover.route }
+                    discoverInMenu = com.nuvio.tv.launcher.rememberDiscoverInMenu(drawerItems)
                 )
             }
             com.nuvio.tv.mobile.MobileMenuBackdrop(drawerState.currentValue == DrawerValue.Open) { drawerState.setValue(DrawerValue.Closed) }

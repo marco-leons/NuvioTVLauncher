@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Эксперименты</string>
+    <string name="experimental_sub">Новые функции, которые ещё проверяются</string>
+    <string name="experimental_smart_home">Умный дом</string>
+    <string name="experimental_app_store">Магазин приложений</string>
+</resources>

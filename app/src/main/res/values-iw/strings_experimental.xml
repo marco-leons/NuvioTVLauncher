@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">ניסיוני</string>
+    <string name="experimental_sub">תכונות חדשות שעדיין נמצאות בניסוי</string>
+    <string name="experimental_smart_home">בית חכם</string>
+    <string name="experimental_app_store">חנות אפליקציות</string>
+</resources>

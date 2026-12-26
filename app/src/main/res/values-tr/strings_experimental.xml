@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Deneysel</string>
+    <string name="experimental_sub">Hâlâ denenmekte olan yeni özellikler</string>
+    <string name="experimental_smart_home">Akıllı Ev</string>
+    <string name="experimental_app_store">Uygulama Mağazası</string>
+</resources>

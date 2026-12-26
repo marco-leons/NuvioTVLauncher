@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Experimentální</string>
+    <string name="experimental_sub">Nové funkce, které se teprve zkoušejí</string>
+    <string name="experimental_smart_home">Chytrá domácnost</string>
+    <string name="experimental_app_store">Obchod s aplikacemi</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">சோதனை முயற்சி</string>
+    <string name="experimental_sub">இன்னும் சோதிக்கப்பட்டு வரும் புதிய அம்சங்கள்</string>
+    <string name="experimental_smart_home">ஸ்மார்ட் ஹோம்</string>
+    <string name="experimental_app_store">ஆப் ஸ்டோர்</string>
+</resources>

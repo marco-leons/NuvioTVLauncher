@@ -119,7 +119,7 @@ internal fun ModernSidebarScaffold(
     onNavigate: (String) -> Unit,
     onExitApp: () -> Unit,
     launcherMode: () -> Boolean = { false },
-    onToggleLiveTvGroup: () -> Unit = {},
+    onToggleGroup: () -> Unit = {},
     onSidebarExpandedChange: (Boolean) -> Unit = {}
 ) {
     // Full screen now happens inside the Live TV screen (one video view that just
@@ -295,31 +295,20 @@ internal fun ModernSidebarScaffold(
     if (launcherMode() && isSidebarExpanded && !sidebarCollapsePending && currentRoute in rootRoutes) {
         BackHandler {
             if (longPressBackHeld.value) return@BackHandler
-            // In the Live TV list, Back returns to the main menu first.
-            if (drawerItems.any { it.isGroup && it.groupOpen }) { onToggleLiveTvGroup(); return@BackHandler }
+            // In Experimental's menu, Back returns to the main menu first.
+            if (drawerItems.any { it.isGroup && it.groupOpen }) { com.nuvio.tv.launcher.leaveSidebarGroup(drawerItems, drawerItemFocusRequesters, onToggleGroup); return@BackHandler }
             pendingContentFocusTransfer = true
             sidebarCollapsePending = true
         }
     }
 
-    // Back in the Live TV list returns to the main menu.
-    val liveTvListShowing = drawerItems.any { it.isGroup && it.groupOpen }
-    BackHandler(enabled = currentRoute in rootRoutes && isSidebarExpanded && !sidebarCollapsePending && liveTvListShowing) {
+    // Back in Experimental's menu returns to the main menu.
+    val groupListShowing = drawerItems.any { it.isGroup && it.groupOpen }
+    BackHandler(enabled = currentRoute in rootRoutes && isSidebarExpanded && !sidebarCollapsePending && groupListShowing) {
         if (longPressBackHeld.value) return@BackHandler
-        onToggleLiveTvGroup()
+        com.nuvio.tv.launcher.leaveSidebarGroup(drawerItems, drawerItemFocusRequesters, onToggleGroup)
     }
-    // Opening the Live TV list puts the highlight on its first page (or the one
-    // you're on).
-    var pendingLiveTvListFocus by remember { mutableStateOf(false) }
-    LaunchedEffect(drawerItems, pendingLiveTvListFocus) {
-        if (!pendingLiveTvListFocus) return@LaunchedEffect
-        val pages = drawerItems.filter { it.isChild }
-        if (pages.isEmpty()) return@LaunchedEffect
-        val target = pages.firstOrNull { it.route == selectedDrawerRoute } ?: pages.first()
-        repeat(2) { withFrameNanos { } }
-        runCatching { drawerItemFocusRequesters[target.route]?.requestFocus() }
-        pendingLiveTvListFocus = false
-    }
+    val focusRoute = com.nuvio.tv.launcher.sidebarGroupFocus(drawerItems, selectedDrawerRoute, drawerItemFocusRequesters, menuOpen = isSidebarExpanded && !sidebarCollapsePending)
 
     LaunchedEffect(isSidebarExpanded, sidebarCollapsePending, pendingContentFocusTransfer, showSidebar) {
         if (!showSidebar || !pendingContentFocusTransfer || isSidebarExpanded || sidebarCollapsePending) {
@@ -350,7 +339,7 @@ internal fun ModernSidebarScaffold(
 
     SidebarFocusRecoveryEffect(
         drawerItems = drawerItems,
-        selectedDrawerRoute = selectedDrawerRoute,
+        selectedDrawerRoute = focusRoute,
         drawerItemFocusRequesters = drawerItemFocusRequesters,
         sidebarOwnsFocus = showSidebar && isSidebarExpanded && !sidebarCollapsePending,
         sidebarHasFocus = sidebarHasFocus
@@ -462,7 +451,7 @@ internal fun ModernSidebarScaffold(
                     navController = navController,
                     startDestination = startDestination,
                     hideBuiltInHeaders = hideBuiltInHeaders,
-                    discoverInMenu = drawerItems.any { it.route == Screen.Discover.route }
+                    discoverInMenu = com.nuvio.tv.launcher.rememberDiscoverInMenu(drawerItems)
                 )
             }
         }
@@ -575,10 +564,9 @@ internal fun ModernSidebarScaffold(
                                 com.nuvio.tv.launcher.LauncherMenuActions.open(it)
                                 return@click
                             }
-                            // Live TV opens its list; its "‹ Live TV" row goes back.
-                            if (targetRoute == LIVE_TV_GROUP_ROUTE) {
-                                if (drawerItems.none { it.isGroup && it.groupOpen }) pendingLiveTvListFocus = true
-                                onToggleLiveTvGroup()
+                            // Experimental opens its menu; that menu's top row goes back.
+                            if (drawerItems.any { it.isGroup && it.route == targetRoute }) {
+                                onToggleGroup()
                                 return@click
                             }
                             keyboardController?.hide()

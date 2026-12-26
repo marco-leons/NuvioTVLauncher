@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">प्रयोगात्मक</string>
+    <string name="experimental_sub">नए फ़ीचर जिन्हें अभी आज़माया जा रहा है</string>
+    <string name="experimental_smart_home">स्मार्ट होम</string>
+    <string name="experimental_app_store">ऐप स्टोर</string>
+</resources>

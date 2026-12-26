@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">পরীক্ষামূলক</string>
+    <string name="experimental_sub">নতুন ফিচার, যেগুলো এখনও পরীক্ষা করা হচ্ছে</string>
+    <string name="experimental_smart_home">স্মার্ট হোম</string>
+    <string name="experimental_app_store">অ্যাপ স্টোর</string>
+</resources>

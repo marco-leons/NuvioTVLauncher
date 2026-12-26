@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Thử nghiệm</string>
+    <string name="experimental_sub">Các tính năng mới vẫn đang được thử</string>
+    <string name="experimental_smart_home">Nhà thông minh</string>
+    <string name="experimental_app_store">Kho ứng dụng</string>
+</resources>

@@ -169,6 +169,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         SideMenuPages.RADIO -> PageRow(
             stringResource(R.string.radio_nav_label), stringResource(R.string.side_menu_radio_sub), id !in hidden
         ) { setHidden(id, id !in hidden) }
+        SideMenuPages.EXPERIMENTAL -> PageRow(
+            stringResource(R.string.experimental_nav_label), stringResource(R.string.experimental_sub), id !in hidden
+        ) { setHidden(id, id !in hidden) }
         else -> PageRow(id, "", true) {}
     }
 

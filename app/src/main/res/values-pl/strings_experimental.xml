@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Eksperymentalne</string>
+    <string name="experimental_sub">Nowe funkcje, które są jeszcze wypróbowywane</string>
+    <string name="experimental_smart_home">Inteligentny dom</string>
+    <string name="experimental_app_store">Sklep z aplikacjami</string>
+</resources>

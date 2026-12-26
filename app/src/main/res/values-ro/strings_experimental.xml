@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Experimental</string>
+    <string name="experimental_sub">Funcții noi, încă în probe</string>
+    <string name="experimental_smart_home">Casă inteligentă</string>
+    <string name="experimental_app_store">Magazin de aplicații</string>
+</resources>

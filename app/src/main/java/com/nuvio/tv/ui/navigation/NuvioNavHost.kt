@@ -168,7 +168,7 @@ fun NuvioNavHost(
 // Root destinations carry the legacy sidebar inset themselves so the NavHost container
 // keeps a constant width while navigating between root and non-root routes.
 // [margin]: how far in the page starts its content by itself (insetForMargin).
-private fun NavGraphBuilder.rootComposable(
+internal fun NavGraphBuilder.rootComposable(
     route: String,
     margin: Dp = HOME_MARGIN,
     content: @Composable (NavBackStackEntry) -> Unit
@@ -663,6 +663,7 @@ private fun PlaybackNavHost(
         playerDestination(navController, discoverMixNav, navController::openPartyMedia)
 
         discoverPages(navController)
+        experimentalPages(navController)
 
         rootComposable(Screen.Search.route) { backStackEntry ->
             val searchViewModel: com.nuvio.tv.ui.screens.search.SearchViewModel =

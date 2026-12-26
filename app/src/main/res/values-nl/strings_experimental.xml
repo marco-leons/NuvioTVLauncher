@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Experimenteel</string>
+    <string name="experimental_sub">Nieuwe functies die nog worden uitgeprobeerd</string>
+    <string name="experimental_smart_home">Smart Home</string>
+    <string name="experimental_app_store">Appwinkel</string>
+</resources>

@@ -327,17 +327,19 @@ object SideMenuPages {
     private const val RADIO_ON = "radio_on"
     /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
+    /** Opens a side menu of its own (launcher/ExperimentalMenu.kt). In the order only once that has a page. */
+    const val EXPERIMENTAL = "experimental"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
         HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
-    )
+    ) + listOfNotNull(EXPERIMENTAL.takeIf { com.nuvio.tv.launcher.ExperimentalPage.built.isNotEmpty() })
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps", EXPERIMENTAL to "Experimental"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */

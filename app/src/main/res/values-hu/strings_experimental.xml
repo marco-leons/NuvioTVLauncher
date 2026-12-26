@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Kísérleti</string>
+    <string name="experimental_sub">Új funkciók, amelyeket még próbálgatunk</string>
+    <string name="experimental_smart_home">Okosotthon</string>
+    <string name="experimental_app_store">Alkalmazásbolt</string>
+</resources>

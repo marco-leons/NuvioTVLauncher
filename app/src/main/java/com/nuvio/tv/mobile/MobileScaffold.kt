@@ -43,9 +43,9 @@ import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** Every page the menu shows, as the mobile view can list them (no groups, children, apps, or the Apps page). */
+/** Every page the menu shows, as the mobile view can list them (no children, apps, or the Apps page). */
 private fun pageItems(all: List<DrawerItem>): List<DrawerItem> =
-    all.filter { !it.isGroup && !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
+    all.filter { !it.isChild && it.appPackage == null && it.route != com.nuvio.tv.ui.navigation.Screen.Apps.route }
 
 /** How many pages the bar has beside More: any more and their names don't fit under them. */
 private const val BAR_PAGES = 4
@@ -121,6 +121,8 @@ fun MobileScaffold(
     val ownMenus by PhoneOwnMenu.state.collectAsState()
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    var showExperimental by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+    val select: (DrawerItem) -> Unit = { if (it.isGroup) showExperimental = true else onSelect(it) }
     val pages = pageItems(items)
     val more = morePages(pages, ownOrder)
     val settingsItem = items.firstOrNull { it.route == com.nuvio.tv.ui.navigation.Screen.Settings.route }
@@ -130,9 +132,13 @@ fun MobileScaffold(
             settings = settingsItem,
             profile = activeProfile,
             selectedRoute = litRoute,
-            onSelect = { showMore = false; onSelect(it) },
+            onSelect = { showMore = false; select(it) },
             onDismiss = { showMore = false },
         )
+    }
+    if (showExperimental) MobileSheet(onDismiss = { showExperimental = false }) { close ->
+        val experimental = com.nuvio.tv.launcher.rememberExperimentalMenu().filter { it.isChild }
+        SheetPages(experimental, currentRoute) { close { showExperimental = false; onSelect(it) } }
     }
     // The bar's own height, once drawn; before that, what it will be.
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -171,7 +177,7 @@ fun MobileScaffold(
                 MobileCastBar()
                 MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
-                    onSelect = onSelect, onMore = { showMore = true }
+                    onSelect = select, onMore = { showMore = true }
                 )
             }
         }
@@ -241,12 +247,16 @@ internal fun MobileMoreSheet(
         MobileSheetRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_remote_title), onClick = { close { MobileRemote.open = true } }) {
             Icon(Icons.Default.SettingsRemote, contentDescription = null, tint = NuvioTheme.colors.TextSecondary)
         }
-        pages.forEach { item ->
-            val selected = item.route == selectedRoute
-            MobileSheetRow(item.label, selected, onClick = { close { onSelect(item) } }) {
-                item.painter()?.let { Icon(it, contentDescription = null, tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary) }
-            }
-        }
+        SheetPages(pages, selectedRoute) { close { onSelect(it) } }
+    }
+}
+
+/** A sheet's list of [pages]. */
+@Composable
+internal fun SheetPages(pages: List<DrawerItem>, selectedRoute: String?, onSelect: (DrawerItem) -> Unit) = pages.forEach { item ->
+    val selected = item.route == selectedRoute
+    MobileSheetRow(item.label, selected, onClick = { onSelect(item) }) {
+        item.painter()?.let { Icon(it, contentDescription = null, tint = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary) }
     }
 }
 

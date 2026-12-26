@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_nav_label">Eksperimentale</string>
+    <string name="experimental_sub">Veçori të reja që ende po provohen</string>
+    <string name="experimental_smart_home">Shtëpia inteligjente</string>
+    <string name="experimental_app_store">Dyqani i aplikacioneve</string>
+</resources>

@@ -204,7 +204,7 @@ data class DrawerItem(
     val label: String,
     val iconRes: Int? = null,
     val icon: ImageVector? = null,
-    // The menu's Live TV entry (opens a list: Guide, On Demand and Recordings).
+    // The menu's Experimental entry (launcher/ExperimentalMenu.kt).
     /** Opens its own list (or, as that list's top row, goes back) instead of opening a page. */
     val isGroup: Boolean = false,
     /** The group's list is showing (this is its "‹ back" row). */
@@ -233,9 +233,6 @@ data class DrawerItem(
 
 /** Side-menu routes that open an app rather than a page. */
 internal const val APP_SHORTCUT_ROUTE_PREFIX = "launcher_app:"
-
-/** The menu entry that holds Guide, On Demand and Recordings. */
-internal const val LIVE_TV_GROUP_ROUTE = "livetv_menu_group"
 
 private data class MainUiPrefs(
     val theme: AppTheme = AppTheme.WHITE,
@@ -1254,9 +1251,7 @@ open class MainActivity : ComponentActivity() {
                     // The menu's order and the pages taken off it (Settings → Sidebar).
                     val sideMenuOrder = liveTvSettingsNow.sideMenuOrder
                     val sideMenuLine = liveTvSettingsNow.sideMenuLine
-                    // (The Live TV sub-list is gone: every page is in the one menu again. These stay
-                    // so the menus' wiring is unchanged; nothing opens a sub-list any more.)
-                    var liveTvGroupOpen by remember { mutableStateOf(false) }
+                    var menuGroupOpen by remember { mutableStateOf(false) }
                     var sidebarOpenNow by remember { mutableStateOf(false) }
                     val rootRoutes = remember(liveTvInSidebar, onDemandInSidebar, recordingsFromGuide) {
                         buildSet {
@@ -1276,6 +1271,7 @@ open class MainActivity : ComponentActivity() {
                             add(Screen.Library.route)
                             add(Screen.Apps.route)
                             add(Screen.Settings.route)
+                            addAll(com.nuvio.tv.launcher.ExperimentalPage.routes)
                             addAll(DISCOVER_PAGES) // Keeps the side menu, also when Discover is opened from Search or Home
                         }
                     }
@@ -1294,7 +1290,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavLive = com.nuvio.tv.launcher.liveMenuNames()
                     // Home first and Settings at the bottom; the pages between in the
                     // order set in Settings → Sidebar, with a thin line above Live TV's own pages.
-                    val drawerItems = remember(
+                    val mainDrawerItems = remember(
                         strNavHome, strNavDiscover,
                         strNavSearch,
                         strNavLibrary,
@@ -1337,6 +1333,7 @@ open class MainActivity : ComponentActivity() {
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = liveTvSettingsNow.sideMenuNuTubeLine, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = RADIO_MENU_ROUTE, label = strNavLive.radio, icon = Icons.Default.Radio, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.EXPERIMENTAL -> if (id !in hiddenPages) launcherMenu.experimentalEntry else null
                             else -> null
                         }
                         buildList {
@@ -1362,14 +1359,16 @@ open class MainActivity : ComponentActivity() {
                             )
                         }
                     }
+                    // Experimental opened: its own menu, in place of this one (a phone held upright shows it as a sheet).
+                    val drawerItems = if (menuGroupOpen && !com.nuvio.tv.mobile.rememberUprightLayout()) launcherMenu.experimentalMenu else mainDrawerItems
                     // Recordings belongs to Live TV in the menu, and Discover to Search while it has no entry of its own.
                     val menuRoute = if (currentRoute == Screen.Recordings.route && (recordingsFromGuide || !recordingsInSidebar)) Screen.LiveTv.route
                     else if (currentRoute !in DISCOVER_PAGES) currentRoute
                     else if (discoverLocation == DiscoverLocation.IN_SIDEBAR) Screen.Discover.route else Screen.Search.route
-                    val selectedDrawerRoute = drawerItems.firstOrNull { item ->
-                        menuRoute == item.route || menuRoute?.startsWith("${item.route}/") == true
-                    }?.route
-                    val selectedDrawerItem = drawerItems.firstOrNull { it.route == selectedDrawerRoute } ?: drawerItems.first()
+                    val selectedDrawerRoute = (drawerItems.firstOrNull { it.route == menuRoute } ?: drawerItems.firstOrNull { item ->
+                        menuRoute?.startsWith("${item.route}/") == true
+                    })?.route
+                    val selectedDrawerItem = mainDrawerItems.firstOrNull { it.route == selectedDrawerRoute } ?: mainDrawerItems.first()
 
                     val confirmExitEnabled by profileManager.confirmExitEnabled.collectAsState()
                     var backPressedOnce by remember { mutableStateOf(false) }
@@ -1485,11 +1484,11 @@ open class MainActivity : ComponentActivity() {
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
                                         launcherMode = { launcher.suppressAppExit() }, // Back never exits, so it works as the launcher even before Home is confirmed
-                                        onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
+                                        onToggleGroup = { menuGroupOpen = !menuGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
                                             // Closed: ready for next time (unchanged when opening).
-                                            if (!expanded) liveTvGroupOpen = false
+                                            if (!expanded) menuGroupOpen = false
                                         }
                                     )
                                 } else {
@@ -1506,11 +1505,11 @@ open class MainActivity : ComponentActivity() {
                                         onNavigate = { optimisticRoute = it },
                                         onExitApp = handleExitApp,
                                         launcherMode = { launcher.suppressAppExit() }, // Back never exits, so it works as the launcher even before Home is confirmed
-                                        onToggleLiveTvGroup = { liveTvGroupOpen = !liveTvGroupOpen },
+                                        onToggleGroup = { menuGroupOpen = !menuGroupOpen },
                                         onSidebarExpandedChange = { expanded ->
                                             sidebarOpenNow = expanded
                                             // Closed: ready for next time (unchanged when opening).
-                                            if (!expanded) liveTvGroupOpen = false
+                                            if (!expanded) menuGroupOpen = false
                                         }
                                     )
                                 }

@@ -32,7 +32,7 @@ import kotlinx.coroutines.launch
  * Holding OK on a page in the side menu (Home, Search, Live TV, ...) opens its menu: Move and Hide From
  * Menu, the same as Settings › Sidebar › Pages. Move works as on the Apps row: it picks the page
  * up, Up and Down carry it, and OK or Back puts it down. Pinned apps keep their own menu
- * ([LauncherSidebarAppMenu]), whose Move does the same here. Settings and the Live TV list's pages have
+ * ([LauncherSidebarAppMenu]), whose Move does the same here. Settings and Experimental's pages have
  * no menu. The side menus publish what they show ([publish]) so a step goes over pages that are hidden;
  * [SidebarPageMenu] (one hook in MainActivity) shows the menu and saves the order.
  */
@@ -100,14 +100,14 @@ object SidebarPageMenuRequest {
     fun longClickFor(item: DrawerItem?): (() -> Unit)? {
         item ?: return null
         item.appPackage?.let { pkg -> return { LauncherSidebarAppMenuRequest.show(pkg) } }
-        if (item.isChild || item.pinnedBottom) return null
+        if (item.isChild || item.groupOpen || item.pinnedBottom) return null
         val id = PAGE_BY_ROUTE[item.route] ?: return null
         return { _page.value = id }
     }
 
     fun idOf(item: DrawerItem): String? = when {
         item.appPackage != null -> LauncherMenuOrder.appId(item.appPackage)
-        item.isChild || item.pinnedBottom -> null
+        item.isChild || item.groupOpen || item.pinnedBottom -> null
         else -> PAGE_BY_ROUTE[item.route]
     }
 
@@ -126,6 +126,7 @@ object SidebarPageMenuRequest {
         Screen.YouTube.route to SideMenuPages.YOUTUBE,
         Screen.Music.route to SideMenuPages.MUSIC,
         com.nuvio.tv.RADIO_MENU_ROUTE to SideMenuPages.RADIO,
+        EXPERIMENTAL_ROUTE to SideMenuPages.EXPERIMENTAL,
     )
 }
 
@@ -164,6 +165,7 @@ fun SidebarPageMenu() {
         SideMenuPages.YOUTUBE -> com.nuvio.tv.NUTUBE_LABEL
         SideMenuPages.MUSIC -> stringResource(R.string.music_nav_label)
         SideMenuPages.RADIO -> stringResource(R.string.radio_nav_label)
+        SideMenuPages.EXPERIMENTAL -> stringResource(R.string.experimental_nav_label)
         else -> SideMenuPages.NAMES[id] ?: id
     }
 

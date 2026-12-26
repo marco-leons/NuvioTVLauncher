@@ -436,6 +436,8 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconSplash.kt`: AppIconSplash
 - `AreaLinks.kt`: AreaLinks
+- `ExperimentalMenu.kt`: EXPERIMENTAL_ROUTE, ExperimentalPage, rememberExperimentalMenu(), experimentalMenu(), sidebarGroupFocus(), leaveSidebarGroup(), rememberDiscoverInMenu()
+- `ExperimentalSettings.kt`: ExperimentalSwitch, ExperimentalSettings
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuLogo.kt`: LauncherMenuLogo, MENU_LOGO_HEIGHT, rememberMenuLogoShown(), MenuLogo()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
@@ -706,7 +708,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileRemoteTvs.kt`: RemoteSteps()
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
+- `MobileScaffold.kt`: MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), SheetPages(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
@@ -794,6 +796,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CastNavigation.kt`: openCastHere(), openPlayTarget(), TvPlaybackEffects()
 - `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverMixesPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
+- `ExperimentalNavGraph.kt`: experimentalPages()
 - `NuTubePlayerTransition.kt`: NuTubePlayerTransition
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
@@ -901,6 +904,10 @@ shared helpers: `docs/HELPERS.md`.
 - `AskSearchLine.kt`: askLineWanted(), askLineSentence(), AskAccessViewModel, AskSearchLine()
 - `AskViewModel.kt`: AskStage, AskStarter, AskAsked, AskUiState, displayName(), AskViewModel, ARG_QUESTION, unquoted(), failureText()
 - `AskVoice.kt`: AskVoice, rememberAskVoice(), askMicHears(), askOnDeviceGivesUp(), askWordsTail(), joinAskWords(), askVoiceShouldStop()
+
+## tv/ui/screens/experimental
+
+- `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen()
 
 ## tv/ui/screens/home
 
@@ -1486,6 +1493,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/launcher
 
+- `ExperimentalMenuTest.kt`: ExperimentalMenuTest
 - `ManifestComponentNamesTest.kt`: ManifestComponentNamesTest
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `PipFrameTest.kt`: PipFrameTest
@@ -1664,6 +1672,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover/ask
 
 - `AskFocusTest.kt`: AskFocusTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/experimental
+
+- `ExperimentalSettingsScreenTest.kt`: ExperimentalSettingsScreenTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
@@ -2140,7 +2152,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
-- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
+- `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +3
 - `ModernSidebarBlurPanel.kt`: ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
@@ -3568,7 +3580,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost(), rootComposable()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()

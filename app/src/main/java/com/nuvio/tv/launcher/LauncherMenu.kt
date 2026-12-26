@@ -3,6 +3,8 @@ package com.nuvio.tv.launcher
 import android.annotation.SuppressLint
 import android.content.Context
 import android.widget.Toast
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
@@ -159,8 +161,16 @@ class LauncherMenu(
     private val items: Map<String, DrawerItem>,
     private val playingApp: String?,
     /** Music or nuTube (SideMenuPages ids) while Nuvio's own audio plays or is paused there. */
-    val playingPage: String?
+    val playingPage: String?,
+    /** Experimental's own menu: its top row, which goes back, then its pages. */
+    val experimentalMenu: List<DrawerItem> = emptyList()
 ) {
+    /** The entry that opens [experimentalMenu]; null while that has no pages. */
+    val experimentalEntry: DrawerItem? = experimentalMenu.firstOrNull()?.let {
+        DrawerItem(route = EXPERIMENTAL_ROUTE, label = it.label, icon = Icons.Default.AutoAwesome, isGroup = true)
+    }
+
+
     /** The page order with pinned apps in it. */
     fun order(saved: String): List<String> = LauncherMenuOrder.orderWithApps(saved, pinned)
 
@@ -218,7 +228,8 @@ fun rememberLauncherMenu(): LauncherMenu {
     val apps by produceState(initialValue = emptyList<Pair<MenuApp, ImageBitmap?>>(), packages, labels, iconPicks, iconPack) {
         value = packages.mapNotNull { pkg -> repo.menuApp(pkg)?.let { it to it.icon?.asImageBitmap() } }
     }
-    return remember(pinned, apps, menuNames, playingApp, playingLeaving, dotApp, playingPage) {
+    val experimentalMenu = rememberExperimentalMenu()
+    return remember(pinned, apps, menuNames, playingApp, playingLeaving, dotApp, playingPage, experimentalMenu) {
         val items = apps.associate { (app, icon) ->
             app.packageName to DrawerItem(
                 route = APP_SHORTCUT_ROUTE_PREFIX + app.packageName,
@@ -231,7 +242,7 @@ fun rememberLauncherMenu(): LauncherMenu {
                 appLeaving = if (app.packageName == playingApp && app.packageName !in pinned) playingLeaving else null
             )
         }
-        LauncherMenu(pinned, items, playingApp, playingPage)
+        LauncherMenu(pinned, items, playingApp, playingPage, experimentalMenu)
     }
 }
 
