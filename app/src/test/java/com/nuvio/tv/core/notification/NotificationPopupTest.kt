@@ -1,19 +1,24 @@
 package com.nuvio.tv.core.notification
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.View
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import java.util.concurrent.TimeUnit
 
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
@@ -44,5 +49,21 @@ class NotificationPopupTest {
             val picture = Bitmap.createBitmap(card.width, card.height, Bitmap.Config.ARGB_8888).also { card.draw(Canvas(it)) }
             File(folder, "popup.png").outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 90, it) }
         }
+    }
+
+    @Test
+    fun `a camera goes above the words, and is let go when the next card comes`() {
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val gone = mutableListOf<String>()
+        val picture = View(context).apply { minimumWidth = 640; minimumHeight = 360 }
+        fun item(title: String) = LauncherNotificationItem(title, "app", "door", null, title, "", 0L, true)
+        NotificationPopup.show(activity, item("First"), picture, onGone = { gone += "first" })
+        ShadowLooper.idleMainLooper()
+        assertTrue("on screen", picture.isAttachedToWindow)
+        NotificationPopup.show(activity, item("Second"), onGone = { gone += "second" })
+        assertFalse(picture.isAttachedToWindow)
+        assertEquals(listOf("first"), gone)
+        ShadowLooper.idleMainLooper(20, TimeUnit.SECONDS)
+        assertEquals(listOf("first", "second"), gone)
     }
 }

@@ -4,6 +4,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -17,6 +18,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.cameras.CamerasPanel
+import com.nuvio.tv.ui.screens.collection.requestFocusWhenReady
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinPanel
 
@@ -32,12 +34,14 @@ internal fun MobileCamerasHost() {
     DisposableEffect(Unit) { onDispose { MobileCameras.open = false } }
 }
 
-/** The cameras on a phone, opened from its Settings list: a TV has them behind the gear on Home, which a phone hasn't. */
+/** The cameras in a pop-up: from a phone's Settings list, as the gear on Home that a TV has them behind isn't there, and from the Smart Home page. */
 @Composable
 internal fun MobileCamerasDialog(onDismiss: () -> Unit) {
     MobileTouchDialog(onDismissRequest = onDismiss) {
+        val first = remember { FocusRequester() }
+        LaunchedEffect(Unit) { requestFocusWhenReady(first) }
         Box(Modifier.widthIn(max = 480.dp).fillMaxWidth().skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner))) {
-            CamerasPanel(firstFocus = remember { FocusRequester() }, onDismiss = onDismiss)
+            CamerasPanel(firstFocus = first, onDismiss = onDismiss)
         }
     }
 }

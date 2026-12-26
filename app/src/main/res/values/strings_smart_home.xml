@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Smart Home page (ui/screens/smarthome) and its settings. ntfy is a name. -->
+    <string name="smart_google_home_sub">Lights, plugs, thermostats and more</string>
+    <string name="smart_google_home_missing">This TV doesn\'t have Google\'s Home panel. Use the Google Home app on your phone instead.</string>
+    <string name="smart_google_home_failed">Couldn\'t open Google Home</string>
+    <string name="smart_cameras_none">Add a camera from your network</string>
+    <plurals name="smart_cameras_count">
+        <item quantity="one">%1$d camera</item>
+        <item quantity="other">%1$d cameras</item>
+    </plurals>
+
+    <string name="smart_alerts">Alerts</string>
+    <string name="smart_alerts_about">Anything that can send to ntfy can show an alert on this TV: a phone, a computer, or a doorbell that supports it. It is free and needs no account.</string>
+    <string name="smart_alerts_recent">Recent Alerts</string>
+    <string name="smart_alerts_none">Nothing has come in yet</string>
+    <string name="smart_topic_add">Add a Topic</string>
+    <string name="smart_topic_new">Make a New Topic</string>
+    <string name="smart_topic_new_sub">With a name nobody can guess</string>
+    <string name="smart_topic_type">Type a Topic</string>
+    <string name="smart_topic_type_sub">One you already use, on ntfy.sh or your own server. Anyone who knows its name can read it.</string>
+    <string name="smart_topic_hint">my-topic or https://my-server/my-topic</string>
+    <string name="smart_topic_wrong">A topic\'s name only has letters, numbers, dashes and underscores.</string>
+    <string name="smart_topic_camera">Camera to Open</string>
+    <string name="smart_topic_camera_none">None</string>
+    <string name="smart_topic_camera_sub">When an alert comes in, this camera shows in a small window</string>
+    <string name="smart_topic_opens">Opens %1$s</string>
+    <string name="smart_topic_code">Show the Code for Your Phone</string>
+    <string name="smart_topic_code_sub">Scan this with your phone to send an alert, or use this address in whatever should send them.</string>
+    <string name="smart_topic_test">Send a Test Alert</string>
+    <string name="smart_topic_test_text">This is a test</string>
+    <string name="smart_topic_test_failed">Couldn\'t reach the server. Check the internet connection, or try again later.</string>
+    <string name="smart_topic_remove">Remove This Topic</string>
+    <string name="smart_alert_camera">Open the Camera</string>
+
+    <string name="smart_alerts_over_apps">Alerts Over Other Apps</string>
+    <string name="smart_alerts_over_apps_sub">An alert, and its camera, also shows in the corner while another app is on screen. The remote keeps working in that app.</string>
+</resources>

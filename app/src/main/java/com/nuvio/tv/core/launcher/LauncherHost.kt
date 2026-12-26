@@ -106,6 +106,7 @@ class LauncherHost(
         com.nuvio.tv.core.profile.KidsTime.start(activity)
         com.nuvio.tv.core.badges.BadgeNews.start(activity)
         LauncherWatchedGameAlerts.start(activity)
+        com.nuvio.tv.core.smarthome.HomeAlertWatch.start(activity) { ambient().isShowing.value }
         if (savedInstanceState == null) {
             captureHomeRequestIntent(intent, fromNewIntent = false)
             captureAppsRequest(intent)

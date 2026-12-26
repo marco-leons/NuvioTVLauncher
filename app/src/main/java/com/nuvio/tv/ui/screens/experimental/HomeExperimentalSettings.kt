@@ -49,13 +49,8 @@ private fun NotificationRows() {
     val context = LocalContext.current
     val popups by remember { NOTIFICATION_POPUPS.on(context) }.collectAsState()
     var access by remember { mutableStateOf(LauncherNotificationListenerService.isAccessGranted(context)) }
-    var service by remember { mutableStateOf(LauncherAccessibilityService.isServiceEnabled(context)) }
-    LaunchedEffect(popups) {
-        if (popups && !service) service = AccessibilityWatchdog.ensureEnabled(context)
-    }
     LifecycleResumeEffect(Unit) {
         access = LauncherNotificationListenerService.isAccessGranted(context)
-        service = LauncherAccessibilityService.isServiceEnabled(context)
         onPauseOrDispose { }
     }
     if (!access) SettingsActionRow(
@@ -63,12 +58,27 @@ private fun NotificationRows() {
         subtitle = stringResource(R.string.notification_popups_need_access),
         onClick = { LauncherNotificationListenerService.openAccessSettings(context) }
     )
-    if (popups && !service) SettingsActionRow(
+    AccessibilityServiceRow(popups)
+    MutedAppsRow()
+}
+
+/** For something that shows over other apps: turns Nuvio's accessibility service on once it is [needed], or has a row to do it by hand. */
+@Composable
+internal fun AccessibilityServiceRow(needed: Boolean) {
+    val context = LocalContext.current
+    var service by remember { mutableStateOf(LauncherAccessibilityService.isServiceEnabled(context)) }
+    LaunchedEffect(needed) {
+        if (needed && !service) service = AccessibilityWatchdog.ensureEnabled(context)
+    }
+    LifecycleResumeEffect(Unit) {
+        service = LauncherAccessibilityService.isServiceEnabled(context)
+        onPauseOrDispose { }
+    }
+    if (needed && !service) SettingsActionRow(
         title = stringResource(R.string.notification_popups_service),
         subtitle = stringResource(R.string.notification_popups_need_service),
         onClick = { LauncherAccessibilityService.openAccessibilitySettings(context) }
     )
-    MutedAppsRow()
 }
 
 @Composable

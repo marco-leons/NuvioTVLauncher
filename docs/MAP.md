@@ -401,6 +401,13 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupShareFilter.kt`: SetupShareFilter
 - `SetupShareStore.kt`: SetupShareStore
 
+## tv/core/smarthome
+
+- `AlertCameraPicture.kt`: AlertCameraPicture
+- `HomeAlertWatch.kt`: HomeAlertWatch
+- `HomeAlerts.kt`: ALERTS_OVER_APPS, AlertTopic, HomeAlert, AlertBook, HomeAlerts, topicFrom(), newTopic()
+- `Ntfy.kt`: NtfyLine, Ntfy
+
 ## tv/core/tmdb
 
 - `TmdbMetadataEntity.kt`: fetchEntityBrowse(), fetchEntityHeader(), fetchEntityRailPage(), mapEntityDiscoverResult(), buildEntityMediaOrder(), normalizeEntitySourceType(), movieSortBy(), tvSortBy(), buildShowYearRange()
@@ -410,6 +417,18 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchEpisodeCast(), EPISODE_CAST, episodeCast(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
+
+## tv/core/today
+
+- `CalendarFile.kt`: AgendaEvent, CalendarFile
+- `News.kt`: NewsSite, Headline, Comment, News
+- `RainRadar.kt`: RadarFrame, MapTile, RainRadar
+- `SharedLists.kt`: ListItem, HouseLists, HouseList, ListChange, toBody(), houseLists(), SharedLists, ListsFeature, ListsModule
+- `TodayHttp.kt`: TodayHttp, forUrl()
+- `TodaySettings.kt`: TodayPart, TodayChoices, TravelChoices, TodayKeys, TodaySettings, TodayModule
+- `TodayWeather.kt`: WeatherHour, WeatherDay, Forecast, Pollen, AirLevel, Air, TodayWeather
+- `TodoistTasks.kt`: TodoistTask, TodoistTasks
+- `Travel.kt`: Spot, Drive, Vehicle, Departure, Travel
 
 ## tv/core/tvremote
 
@@ -981,10 +1000,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/experimental
 
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
-- `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS
+- `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS, AccessibilityServiceRow()
 - `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
 - `ProfilesExperimentalSettings.kt`: ProfilesExperimentsEntryPoint, PROFILE_EXPERIMENTS
 - `ScreensaverExperimentalSettings.kt`: SCREENSAVER_EXPERIMENTS
+- `SmartHomeExperimentalSettings.kt`: SMART_HOME_EXPERIMENTS
+- `TodayExperimentalSettings.kt`: TODAY_EXPERIMENTS
 
 ## tv/ui/screens/home
 
@@ -1277,6 +1298,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupSuggestions.kt`: SetupSuggestions()
 - `SetupSyncPage.kt`: SetupSyncPage()
 
+## tv/ui/screens/smarthome
+
+- `SmartHomeDialogs.kt`: AddTopicDialog(), TopicDialog(), TopicCode(), AlertDialog()
+- `SmartHomeScreen.kt`: SmartHomeActions, SmartHomeScreen(), SmartHomeContent(), whenOf()
+
 ## tv/ui/screens/stream
 
 - `StreamBestPick.kt`: StreamBestPickViewModel, StreamBestPickCard()
@@ -1291,6 +1317,20 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamScreenResolve.kt`: resolveStreamForPlayback(), resolveForPlayback(), resolveAutoPlayStreamForPlayback(), prepareServerStream(), resolveYouTubeStreamForPlayback(), onPlaybackErrorShown(), preparePlayback(), preparePlaybackForStream()
 - `StreamScreenSections.kt`: LeftContentSection(), RightStreamSection()
 - `StreamScreenSourceChips.kt`: shouldAttemptEmbeddedMetaStreamLookup(), updateSourceChipsForFetchStart(), updateSourceChipsForEmbedded(), mergeSourceChipStatuses(), noteOnDemandOnly(), markRemainingSourceChipsAsError(), scheduleErrorChipRemoval(), getEmbeddedStreamsFromMeta(), loadMissingMetaDetailsIfNeeded(), extractRuntimeMinutes()
+
+## tv/ui/screens/today
+
+- `RadarMap.kt`: RadarMap()
+- `TodayAgendaTab.kt`: AgendaTab(), agendaDays(), eventTitle(), eventStart()
+- `TodayDayTab.kt`: DayTab()
+- `TodayListsTab.kt`: ListsTab(), AddForm(), listName()
+- `TodayNewsTab.kt`: NewsTab(), HeadlineRow(), HeadlineDialog()
+- `TodayParts.kt`: TodayPanel(), Line(), SmallLine(), Credit(), LookedPage(), clock(), hourName(), dayName()
+- `TodayScreen.kt`: TodayTab, has(), TodayActions, TodayScreen(), TodayContent()
+- `TodaySetup.kt`: TodaySetup, TodaySetupEntryPoint, rememberTodaySetup(), todaySetupValues(), TodaySetupDialog(), partName(), PartsDialog(), StopsDialog(), PlacesDialog(), SitesDialog(), +4
+- `TodayTravelTab.kt`: TravelTab(), DepartureRow(), DriveRow()
+- `TodayViewModel.kt`: Looked, TodayState, TodayViewModel
+- `TodayWeatherTab.kt`: WeatherTab(), WeatherNow(), PollenLine(), skyName(), airName()
 
 ## tv/ui/theme
 
@@ -1584,6 +1624,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SetupCodeTest.kt`: SetupCodeTest
 
+## app/src/test/java/com/nuvio/tv/core/smarthome
+
+- `HomeAlertsTest.kt`: HomeAlertsTest
+
 ## app/src/test/java/com/nuvio/tv/core/sync
 
 - `LauncherHomeCatalogSyncTest.kt`: LauncherHomeCatalogSyncTest
@@ -1591,6 +1635,12 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
+
+## app/src/test/java/com/nuvio/tv/core/today
+
+- `CalendarFileTest.kt`: CalendarFileTest
+- `TodaySettingsTest.kt`: TodaySettingsTest
+- `TodaySourcesTest.kt`: TodaySourcesTest
 
 ## app/src/test/java/com/nuvio/tv/core/tvremote
 
@@ -1881,6 +1931,14 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 - `SetupPhoneAccountsTest.kt`: SetupPhoneAccountsTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/smarthome
+
+- `SmartHomePageTest.kt`: SmartHomePageTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/today
+
+- `TodayPageTest.kt`: TodayPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
