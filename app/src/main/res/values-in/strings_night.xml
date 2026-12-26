@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Perkuat Suara Pelan</string>
+    <string name="night_desc">Gambar lebih redup dan hangat serta adegan keras lebih pelan untuk larut malam.</string>
+    <string name="night_on_until">Aktif hingga %1$s</string>
+    <string name="night_from">Mulai %1$s</string>
+    <string name="night_scheduled">Aktifkan Sesuai Jadwal</string>
+    <string name="night_scheduled_desc">Aktif dan nonaktif sendiri setiap hari.</string>
+    <string name="night_start">Mulai Pukul</string>
+    <string name="night_end">Berakhir Pukul</string>
+    <string name="night_dim">Gambar Lebih Redup</string>
+    <string name="night_warm">Gambar Lebih Hangat</string>
+    <string name="night_quiet">Adegan Keras Lebih Pelan</string>
+    <string name="night_quiet_desc">Di film, TV langsung, dan nuTube. Selama itu Nuvio mendekode Dolby dan DTS, jadi tidak ada Atmos.</string>
+    <string name="night_apps">Redupkan Aplikasi Lain Juga</string>
+    <string name="night_apps_desc">Memerlukan layanan aksesibilitas Nuvio. Matikan jika video di aplikasi lain tersendat.</string>
+</resources>

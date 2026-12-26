@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Усилване на тихите звуци</string>
+    <string name="night_desc">По-тъмна и по-топла картина и по-тихи шумни сцени за късните вечери.</string>
+    <string name="night_on_until">Включен до %1$s</string>
+    <string name="night_from">От %1$s</string>
+    <string name="night_scheduled">Включване по график</string>
+    <string name="night_scheduled_desc">Включва се и се изключва сам всеки ден.</string>
+    <string name="night_start">Начало в</string>
+    <string name="night_end">Край в</string>
+    <string name="night_dim">По-тъмна картина</string>
+    <string name="night_warm">По-топла картина</string>
+    <string name="night_quiet">По-тихи шумни сцени</string>
+    <string name="night_quiet_desc">Във филми, телевизия на живо и nuTube. През това време Nuvio декодира Dolby и DTS, затова няма Atmos.</string>
+    <string name="night_apps">Затъмняване и на други приложения</string>
+    <string name="night_apps_desc">Нужна е услугата за достъпност на Nuvio. Изключете, ако видеото в други приложения насича.</string>
+</resources>

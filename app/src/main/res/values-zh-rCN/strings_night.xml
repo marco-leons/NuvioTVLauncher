@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">增强轻声</string>
+    <string name="night_desc">为深夜准备：画面更暗更暖，响亮场景更安静。</string>
+    <string name="night_on_until">开启至 %1$s</string>
+    <string name="night_from">%1$s 开始</string>
+    <string name="night_scheduled">按时间表开启</string>
+    <string name="night_scheduled_desc">每天自动开启和关闭。</string>
+    <string name="night_start">开始时间</string>
+    <string name="night_end">结束时间</string>
+    <string name="night_dim">更暗的画面</string>
+    <string name="night_warm">更暖的画面</string>
+    <string name="night_quiet">降低响亮场景音量</string>
+    <string name="night_quiet_desc">适用于电影、直播电视和 nuTube。期间由 Nuvio 解码 Dolby 和 DTS，因此没有 Atmos。</string>
+    <string name="night_apps">同时调暗其他应用</string>
+    <string name="night_apps_desc">需要 Nuvio 的无障碍服务。如果其他应用中的视频卡顿，请关闭此项。</string>
+</resources>

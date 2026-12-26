@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Halk hangok kiemelése</string>
+    <string name="night_desc">Sötétebb, melegebb kép és halkabb hangos jelenetek késő estére.</string>
+    <string name="night_on_until">Bekapcsolva eddig: %1$s</string>
+    <string name="night_from">Ettől: %1$s</string>
+    <string name="night_scheduled">Bekapcsolás időzítve</string>
+    <string name="night_scheduled_desc">Minden nap magától be- és kikapcsol.</string>
+    <string name="night_start">Kezdés</string>
+    <string name="night_end">Befejezés</string>
+    <string name="night_dim">Sötétebb kép</string>
+    <string name="night_warm">Melegebb kép</string>
+    <string name="night_quiet">Halkabb hangos jelenetek</string>
+    <string name="night_quiet_desc">Filmekben, élő TV-ben és a nuTube-ban. Közben a Nuvio dekódolja a Dolby és DTS hangot, ezért nincs Atmos.</string>
+    <string name="night_apps">Más appok sötétítése is</string>
+    <string name="night_apps_desc">A Nuvio kisegítő szolgáltatása kell hozzá. Kapcsold ki, ha más appok videói akadoznak.</string>
+</resources>

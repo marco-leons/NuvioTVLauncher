@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.1.
 
+- Night Mode (Settings > Appearance > Night Mode, and a tile in Quick Settings): a dimmer, warmer picture and quieter loud scenes, on a schedule or whenever you want. It can dim other apps too. The old Night Mode in the audio settings is now called Boost Quiet Sounds.
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Kısık Sesleri Yükselt</string>
+    <string name="night_desc">Geç saatler için daha loş, daha sıcak görüntü ve daha kısık gürültülü sahneler.</string>
+    <string name="night_on_until">%1$s saatine kadar açık</string>
+    <string name="night_from">%1$s itibarıyla</string>
+    <string name="night_scheduled">Programa Göre Aç</string>
+    <string name="night_scheduled_desc">Her gün kendiliğinden açılır ve kapanır.</string>
+    <string name="night_start">Başlangıç Saati</string>
+    <string name="night_end">Bitiş Saati</string>
+    <string name="night_dim">Daha Loş Görüntü</string>
+    <string name="night_warm">Daha Sıcak Görüntü</string>
+    <string name="night_quiet">Daha Kısık Gürültülü Sahneler</string>
+    <string name="night_quiet_desc">Filmlerde, canlı TV'de ve nuTube'da. Bu sırada Dolby ve DTS'yi Nuvio çözer, bu yüzden Atmos olmaz.</string>
+    <string name="night_apps">Diğer Uygulamaları da Karart</string>
+    <string name="night_apps_desc">Nuvio'nun erişilebilirlik hizmeti gerekir. Diğer uygulamalarda videolar takılırsa kapatın.</string>
+</resources>

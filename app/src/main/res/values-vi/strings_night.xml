@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Tăng âm thanh nhỏ</string>
+    <string name="night_desc">Hình ảnh tối và ấm hơn, cảnh ồn nhỏ tiếng hơn cho buổi tối muộn.</string>
+    <string name="night_on_until">Bật đến %1$s</string>
+    <string name="night_from">Từ %1$s</string>
+    <string name="night_scheduled">Bật theo lịch</string>
+    <string name="night_scheduled_desc">Tự bật và tắt mỗi ngày.</string>
+    <string name="night_start">Bắt đầu lúc</string>
+    <string name="night_end">Kết thúc lúc</string>
+    <string name="night_dim">Hình ảnh tối hơn</string>
+    <string name="night_warm">Hình ảnh ấm hơn</string>
+    <string name="night_quiet">Cảnh ồn nhỏ tiếng hơn</string>
+    <string name="night_quiet_desc">Trong phim, truyền hình trực tiếp và nuTube. Khi đó Nuvio giải mã Dolby và DTS nên không có Atmos.</string>
+    <string name="night_apps">Làm tối cả ứng dụng khác</string>
+    <string name="night_apps_desc">Cần dịch vụ trợ năng của Nuvio. Tắt nếu video trong ứng dụng khác bị giật.</string>
+</resources>

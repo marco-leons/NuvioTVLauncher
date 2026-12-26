@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Zachte geluiden versterken</string>
+    <string name="night_desc">Een donkerder, warmer beeld en zachtere luide scènes voor de late avond.</string>
+    <string name="night_on_until">Aan tot %1$s</string>
+    <string name="night_from">Vanaf %1$s</string>
+    <string name="night_scheduled">Volgens schema aanzetten</string>
+    <string name="night_scheduled_desc">Gaat elke dag vanzelf aan en uit.</string>
+    <string name="night_start">Begint om</string>
+    <string name="night_end">Eindigt om</string>
+    <string name="night_dim">Donkerder beeld</string>
+    <string name="night_warm">Warmer beeld</string>
+    <string name="night_quiet">Zachtere luide scènes</string>
+    <string name="night_quiet_desc">In films, live-tv en nuTube. Nuvio decodeert dan Dolby en DTS, dus er is geen Atmos.</string>
+    <string name="night_apps">Ook andere apps dimmen</string>
+    <string name="night_apps_desc">Heeft de toegankelijkheidsservice van Nuvio nodig. Zet dit uit als video's in andere apps haperen.</string>
+</resources>

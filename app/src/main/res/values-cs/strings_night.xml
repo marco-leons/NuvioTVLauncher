@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Zesílit tiché zvuky</string>
+    <string name="night_desc">Tmavší, teplejší obraz a tišší hlasité scény pro pozdní večery.</string>
+    <string name="night_on_until">Zapnuto do %1$s</string>
+    <string name="night_from">Od %1$s</string>
+    <string name="night_scheduled">Zapínat podle plánu</string>
+    <string name="night_scheduled_desc">Každý den se samo zapne a vypne.</string>
+    <string name="night_start">Začátek</string>
+    <string name="night_end">Konec</string>
+    <string name="night_dim">Tmavší obraz</string>
+    <string name="night_warm">Teplejší obraz</string>
+    <string name="night_quiet">Tišší hlasité scény</string>
+    <string name="night_quiet_desc">Ve filmech, živé TV a nuTube. Nuvio přitom dekóduje Dolby a DTS, takže není Atmos.</string>
+    <string name="night_apps">Ztmavit i jiné aplikace</string>
+    <string name="night_apps_desc">Vyžaduje službu přístupnosti Nuvio. Vypněte, pokud se videa v jiných aplikacích sekají.</string>
+</resources>

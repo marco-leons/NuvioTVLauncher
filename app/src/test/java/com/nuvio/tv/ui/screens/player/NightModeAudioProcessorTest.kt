@@ -3,8 +3,8 @@ package com.nuvio.tv.ui.screens.player
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import com.nuvio.tv.data.local.NightMode
+import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.nio.ByteBuffer
@@ -61,16 +61,33 @@ class NightModeAudioProcessorTest {
     }
 
     @Test
-    fun `processor is only active with a night mode level`() {
-        val processor = NightModeAudioProcessor()
-        processor.configure(FLOAT_STEREO)
-        processor.flush()
-        assertFalse(processor.isActive)
+    fun `switched off it passes the sound on untouched`() {
+        val input = sine(peakDb = -6f, seconds = 0.5f)
+        assertArrayEquals(input, process(activeProcessor(NightMode.OFF), input), 0f)
+    }
 
-        processor.setMode(NightMode.MEDIUM)
-        processor.configure(FLOAT_STEREO)
-        processor.flush()
-        assertTrue(processor.isActive)
+    @Test
+    fun `quieter loud scenes leaves speech alone and turns loud peaks down`() {
+        assertEquals(0f, NightModeAudioProcessor.cutFor(dbToLevel(-21f)), 0.01f)
+        assertEquals(-9f, NightModeAudioProcessor.cutFor(dbToLevel(-6f)), 0.01f)
+        assertEquals(-13.5f, NightModeAudioProcessor.cutFor(1f), 0.01f)
+    }
+
+    @Test
+    fun `quieter loud scenes can start and stop in the middle of a film`() {
+        var night = false
+        val processor = activeProcessor(NightMode.OFF) { night }
+        val tone = sine(peakDb = -6f, seconds = 2f)
+        val lastSecond = SAMPLE_RATE * CHANNELS until 2 * SAMPLE_RATE * CHANNELS
+
+        process(processor, tone)
+        night = true
+        val quieter = process(processor, tone).sliceArray(lastSecond)
+        assertEquals(-9f, rmsDb(quieter) - rmsDb(tone), 1f)
+
+        night = false
+        process(processor, tone)
+        assertArrayEquals(tone, process(processor, tone), 0f)
     }
 
     @Test
@@ -91,8 +108,8 @@ class NightModeAudioProcessorTest {
         assertTrue("peak $peak", peak <= 0.891f + 0.001f)
     }
 
-    private fun activeProcessor(mode: NightMode): NightModeAudioProcessor {
-        return NightModeAudioProcessor().apply {
+    private fun activeProcessor(mode: NightMode, lowersLoudScenes: () -> Boolean = { false }): NightModeAudioProcessor {
+        return NightModeAudioProcessor(lowersLoudScenes).apply {
             setMode(mode)
             configure(FLOAT_STEREO)
             flush()

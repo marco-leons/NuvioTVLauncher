@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Përforco tingujt e ulët</string>
+    <string name="night_desc">Pamje më e errët dhe më e ngrohtë dhe skena të zhurmshme më të qeta për mbrëmjet vonë.</string>
+    <string name="night_on_until">Aktive deri në %1$s</string>
+    <string name="night_from">Nga %1$s</string>
+    <string name="night_scheduled">Aktivizo sipas orarit</string>
+    <string name="night_scheduled_desc">Aktivizohet dhe çaktivizohet vetë çdo ditë.</string>
+    <string name="night_start">Fillon në</string>
+    <string name="night_end">Mbaron në</string>
+    <string name="night_dim">Pamje më e errët</string>
+    <string name="night_warm">Pamje më e ngrohtë</string>
+    <string name="night_quiet">Skena të zhurmshme më të qeta</string>
+    <string name="night_quiet_desc">Në filma, TV drejtpërdrejt dhe nuTube. Ndërkohë Nuvio dekodon Dolby dhe DTS, ndaj nuk ka Atmos.</string>
+    <string name="night_apps">Errëso edhe aplikacionet e tjera</string>
+    <string name="night_apps_desc">Kërkon shërbimin e qasshmërisë së Nuvio. Çaktivizoje nëse videot në aplikacionet e tjera ngecin.</string>
+</resources>

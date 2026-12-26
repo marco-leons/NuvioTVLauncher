@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Ενίσχυση χαμηλών ήχων</string>
+    <string name="night_desc">Πιο σκοτεινή και θερμή εικόνα και πιο ήσυχες δυνατές σκηνές για αργά το βράδυ.</string>
+    <string name="night_on_until">Ενεργή έως %1$s</string>
+    <string name="night_from">Από %1$s</string>
+    <string name="night_scheduled">Ενεργοποίηση με πρόγραμμα</string>
+    <string name="night_scheduled_desc">Ενεργοποιείται και απενεργοποιείται μόνη της κάθε μέρα.</string>
+    <string name="night_start">Έναρξη στις</string>
+    <string name="night_end">Λήξη στις</string>
+    <string name="night_dim">Πιο σκοτεινή εικόνα</string>
+    <string name="night_warm">Πιο θερμή εικόνα</string>
+    <string name="night_quiet">Πιο ήσυχες δυνατές σκηνές</string>
+    <string name="night_quiet_desc">Σε ταινίες, ζωντανή TV και nuTube. Στο μεταξύ το Nuvio αποκωδικοποιεί Dolby και DTS, οπότε δεν υπάρχει Atmos.</string>
+    <string name="night_apps">Σκοτείνιασμα και άλλων εφαρμογών</string>
+    <string name="night_apps_desc">Χρειάζεται την υπηρεσία προσβασιμότητας του Nuvio. Απενεργοποιήστε το αν κολλάνε τα βίντεο σε άλλες εφαρμογές.</string>
+</resources>

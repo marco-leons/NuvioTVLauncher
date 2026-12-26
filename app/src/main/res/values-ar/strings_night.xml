@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">تعزيز الأصوات الهادئة</string>
+    <string name="night_desc">صورة أخفت وأدفأ ومشاهد صاخبة أهدأ لساعات المساء المتأخرة.</string>
+    <string name="night_on_until">مفعّل حتى %1$s</string>
+    <string name="night_from">من %1$s</string>
+    <string name="night_scheduled">التشغيل حسب جدول</string>
+    <string name="night_scheduled_desc">يعمل ويتوقف تلقائيًا كل يوم.</string>
+    <string name="night_start">يبدأ في</string>
+    <string name="night_end">ينتهي في</string>
+    <string name="night_dim">صورة أخفت</string>
+    <string name="night_warm">صورة أدفأ</string>
+    <string name="night_quiet">مشاهد صاخبة أهدأ</string>
+    <string name="night_quiet_desc">في الأفلام والبث المباشر وnuTube. يفك Nuvio ترميز Dolby وDTS أثناء ذلك، لذا لا يتوفر Atmos.</string>
+    <string name="night_apps">تعتيم التطبيقات الأخرى أيضًا</string>
+    <string name="night_apps_desc">يتطلب خدمة إمكانية الوصول الخاصة بـ Nuvio. أوقفه إذا تقطعت مقاطع الفيديو في التطبيقات الأخرى.</string>
+</resources>

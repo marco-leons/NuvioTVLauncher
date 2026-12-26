@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Підсилення тихих звуків</string>
+    <string name="night_desc">Темніша й тепліша картинка та тихіші гучні сцени для пізнього вечора.</string>
+    <string name="night_on_until">Увімкнено до %1$s</string>
+    <string name="night_from">З %1$s</string>
+    <string name="night_scheduled">Вмикати за розкладом</string>
+    <string name="night_scheduled_desc">Щодня сам вмикається й вимикається.</string>
+    <string name="night_start">Початок</string>
+    <string name="night_end">Кінець</string>
+    <string name="night_dim">Темніша картинка</string>
+    <string name="night_warm">Тепліша картинка</string>
+    <string name="night_quiet">Тихіші гучні сцени</string>
+    <string name="night_quiet_desc">У фільмах, прямому ефірі та nuTube. Nuvio тим часом декодує Dolby і DTS, тому Atmos недоступний.</string>
+    <string name="night_apps">Затемнювати й інші застосунки</string>
+    <string name="night_apps_desc">Потрібна служба доступності Nuvio. Вимкніть, якщо відео в інших застосунках смикається.</string>
+</resources>

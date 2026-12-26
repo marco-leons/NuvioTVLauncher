@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="audio_boost_quiet">Amplifică sunetele slabe</string>
+    <string name="night_desc">O imagine mai întunecată și mai caldă și scene zgomotoase mai domoale pentru serile târzii.</string>
+    <string name="night_on_until">Pornit până la %1$s</string>
+    <string name="night_from">De la %1$s</string>
+    <string name="night_scheduled">Pornește după program</string>
+    <string name="night_scheduled_desc">Pornește și se oprește singur în fiecare zi.</string>
+    <string name="night_start">Începe la</string>
+    <string name="night_end">Se termină la</string>
+    <string name="night_dim">Imagine mai întunecată</string>
+    <string name="night_warm">Imagine mai caldă</string>
+    <string name="night_quiet">Scene zgomotoase mai domoale</string>
+    <string name="night_quiet_desc">În filme, TV în direct și nuTube. Între timp Nuvio decodează Dolby și DTS, deci nu există Atmos.</string>
+    <string name="night_apps">Întunecă și alte aplicații</string>
+    <string name="night_apps_desc">Necesită serviciul de accesibilitate Nuvio. Oprește dacă videoclipurile din alte aplicații sacadează.</string>
+</resources>
