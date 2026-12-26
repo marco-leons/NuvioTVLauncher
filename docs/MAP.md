@@ -107,6 +107,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudDebridModule.kt`: CloudDebridModule
 - `MusicGeminiModule.kt`: MusicGeminiModule
+- `TwitchModule.kt`: TwitchModule
 
 ## tv/core/discover
 
@@ -1133,6 +1134,18 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
 - `YouTubeVoiceSearch.kt`: YouTubeVoiceSearch, rememberYouTubeVoiceSearch(), listeningGlow()
 
+## tv/youtube/twitch
+
+- `TwitchAccountViewModel.kt`: TwitchAccountState, TwitchAccountViewModel
+- `TwitchAuth.kt`: TwitchAccountStorage, TwitchAuth
+- `TwitchHttp.kt`: TwitchReply, TwitchHttp, TwitchJson, OkHttpTwitchHttp
+- `TwitchModels.kt`: TwitchStream, TwitchCategory, TwitchCode, TwitchSignedOutException, TwitchAccount, DeviceCodeReply, TokenReply, ValidateReply, ErrorReply, PageReply, +3
+- `TwitchPlayer.kt`: TwitchQuality, TwitchPlayer, twitchPage(), player, openTwitchApp()
+- `TwitchPlayerScreen.kt`: twitchPlayer(), TwitchPlayerScreen()
+- `TwitchRepository.kt`: TwitchRepository
+- `TwitchSignIn.kt`: TwitchSignInControls, rememberTwitchSignIn(), TwitchSignIn(), TwitchCardMenu(), TwitchSettingsRow()
+- `TwitchTab.kt`: TWITCH_MAX_AGE_MS, TwitchEntryPoint, twitchFeed(), refreshTwitch(), twitchAccountIs(), openTwitch(), searchHere(), twitchCard()
+
 ## playstore/tv/core/launcher
 
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
@@ -1539,6 +1552,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
+
+## app/src/test/java/com/nuvio/tv/youtube/twitch
+
+- `TwitchAuthTest.kt`: TwitchAuthTest
+- `TwitchRepositoryTest.kt`: TwitchRepositoryTest
 
 ## mediaservicecore/j2v8
 
