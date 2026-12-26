@@ -2,8 +2,11 @@ package com.nuvio.tv.mobile
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
@@ -48,10 +51,10 @@ import com.nuvio.tv.core.phonelink.TvLinkState
 import com.nuvio.tv.core.tvremote.EverywhereState
 import com.nuvio.tv.core.tvremote.TvRemote
 import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.nuvioFieldLook
 import com.nuvio.tv.ui.screens.collection.requestFocusWhenReady
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.textBoxKeys
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
@@ -140,7 +143,7 @@ private fun RemoteAddress(link: TvLink, onFound: (LinkedTv) -> Unit, onDismiss: 
             }
         }
     }
-    NuvioDialog(onDismiss, stringResource(R.string.phone_remote_address), stringResource(R.string.phone_remote_address_help)) {
+    RemoteSheet(stringResource(R.string.phone_remote_address), stringResource(R.string.phone_remote_address_help), onDismiss) {
         CodeField(address, { address = it; error = null }, KeyboardType.Uri, spaced = false, look)
         RemoteError(error)
         RemoteDialogButtons(stringResource(R.string.servers_connect).takeIf { address.isNotBlank() && !busy }, look, onDismiss)
@@ -205,7 +208,7 @@ private fun <P : Any> RemoteCode(
             }
         }
     }
-    NuvioDialog(onEnd, title, subtitle) {
+    RemoteSheet(title, subtitle, onEnd) {
         if (pairing != null) CodeField(code, type, if (letters) KeyboardType.Ascii else KeyboardType.Number, spaced = true)
         else if (error == null) Text(stringResource(R.string.phone_remote_connecting), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
         RemoteError(error)
@@ -216,8 +219,21 @@ private fun <P : Any> RemoteCode(
     }
 }
 
+/** Something to type, in a sheet that stays above the keyboard. */
 @Composable
-internal fun CodeField(value: String, onChange: (String) -> Unit, type: KeyboardType, spaced: Boolean, onDone: () -> Unit = {}) {
+private fun RemoteSheet(title: String, subtitle: String?, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) = MobileSheet(onDismiss) {
+    Column(
+        Modifier.fillMaxWidth().imePadding().padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+    ) {
+        Text(title, Modifier.spokenHeading(), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
+        if (subtitle != null) Text(subtitle, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+        content()
+    }
+}
+
+@Composable
+private fun CodeField(value: String, onChange: (String) -> Unit, type: KeyboardType, spaced: Boolean, onDone: () -> Unit = {}) {
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) {

@@ -1408,6 +1408,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
+- `MobileRemoteTest.kt`: RemoteTestApp, MobileRemoteTest, PhonePairingCodeTest
 - `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest

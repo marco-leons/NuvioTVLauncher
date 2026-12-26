@@ -38,6 +38,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
 | `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
 | `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
+| `MobileRemote.kt`, `MobileRemoteKeys.kt`, `MobileRemoteTvs.kt` | The phone as the TV's remote and keyboard (`MobileRemote.open`): the page, its buttons, touchpad and text field, and the list of TVs with pairing. The connection is `core/phonelink`, the buttons go through `core/tvremote` |
 | `MobileNuTubeFeed.kt`, `MobileNuTubeCards.kt` | nuTube's pages upright, laid out as the YouTube app's: one large video under the other (`MobileNuTubePages`), Shorts and channels in rows, a channel's top (`MobileNuTubeChannel`). What a page lists is worked out in `youtube/NuTubePhoneFeed.kt` |
 | `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
 
