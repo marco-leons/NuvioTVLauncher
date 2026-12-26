@@ -134,11 +134,12 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val roleIgnored = remember { com.nuvio.tv.core.launcher.DebuggingStatus.homeRoleIgnored(context) }
 
     val tabs = rememberSettingsTabs(
-        listOf(
+        listOfNotNull(
             "home" to stringResource(R.string.launcher_settings_home_button),
             "apps" to stringResource(R.string.launcher_settings_section_apps),
             "playing" to stringResource(R.string.launcher_settings_section_now_playing),
             "clock" to stringResource(R.string.launcher_settings_section_clock_weather),
+            ("phone_remote" to stringResource(R.string.phone_remote_section)).takeUnless { com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context) },
             "troubleshooting" to stringResource(R.string.launcher_settings_troubleshooting),
         )
     )

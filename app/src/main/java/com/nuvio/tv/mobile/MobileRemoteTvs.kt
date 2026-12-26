@@ -217,7 +217,7 @@ private fun <P : Any> RemoteCode(
 }
 
 @Composable
-private fun CodeField(value: String, onChange: (String) -> Unit, type: KeyboardType, spaced: Boolean, onDone: () -> Unit = {}) {
+internal fun CodeField(value: String, onChange: (String) -> Unit, type: KeyboardType, spaced: Boolean, onDone: () -> Unit = {}) {
     val focus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     LaunchedEffect(Unit) {
