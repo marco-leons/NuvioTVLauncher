@@ -30,7 +30,7 @@ internal const val EXPERIMENTAL_ROUTE = "experimental"
  * page there and set [isBuilt] here to put it in the menu. Until then it shows nowhere.
  */
 enum class ExperimentalPage(val route: String, @param:StringRes val label: Int, val icon: ImageVector, private val isBuilt: Boolean = false) {
-    TODAY("$EXPERIMENTAL_ROUTE/today", R.string.calendar_today, Icons.Default.WbSunny),
+    TODAY("$EXPERIMENTAL_ROUTE/today", R.string.calendar_today, Icons.Default.WbSunny, isBuilt = true),
     SMART_HOME("$EXPERIMENTAL_ROUTE/smart_home", R.string.experimental_smart_home, Icons.Default.Lightbulb),
     WEB("$EXPERIMENTAL_ROUTE/web", R.string.cloud_library_type_web, Icons.Default.Language),
     GAMING("$EXPERIMENTAL_ROUTE/gaming", R.string.nutube_tab_gaming, Icons.Default.SportsEsports),

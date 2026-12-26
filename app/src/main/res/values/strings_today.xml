@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Today page (ui/screens/today) and its settings. Names of sites and services are names. -->
+    <string name="today_travel">Travel</string>
+    <string name="today_trending">Trending This Week</string>
+    <string name="today_shows">New Episodes and Games</string>
+    <string name="today_headlines">Headlines</string>
+    <string name="today_failed">Couldn\'t load this</string>
+    <string name="today_failed_sub">Check the internet connection, or try again later.</string>
+    <string name="today_old">These may be out of date. The newest couldn\'t be loaded.</string>
+
+    <string name="today_sky_clear">Clear</string>
+    <string name="today_sky_partly">Partly Cloudy</string>
+    <string name="today_sky_cloudy">Cloudy</string>
+    <string name="today_sky_fog">Fog</string>
+    <string name="today_sky_rain">Rain</string>
+    <string name="today_sky_snow">Snow</string>
+    <string name="today_sky_thunder">Thunderstorms</string>
+    <string name="today_degrees">%1$d°</string>
+    <string name="today_percent">%1$d%%</string>
+    <string name="today_high_low">%1$d° / %2$d°</string>
+    <string name="today_feels">Feels like %1$d°</string>
+    <string name="today_rain_chance">%1$d%% chance of rain</string>
+    <string name="today_humidity">Humidity %1$d%%</string>
+    <string name="today_wind">Wind %1$d %2$s</string>
+    <string name="today_sun">Sun %1$s to %2$s</string>
+    <string name="today_next_hours">Next 24 Hours</string>
+    <string name="today_air">Air Quality</string>
+    <string name="today_air_index">%1$s (%2$d)</string>
+    <string name="today_air_good">Good</string>
+    <string name="today_air_fair">Fair</string>
+    <string name="today_air_moderate">Moderate</string>
+    <string name="today_air_poor">Poor</string>
+    <string name="today_air_very_poor">Very Poor</string>
+    <string name="today_air_extremely_poor">Extremely Poor</string>
+    <string name="today_fine_dust">Fine dust %1$d µg/m³</string>
+    <string name="today_uv">UV %1$d</string>
+    <string name="today_pollen">Pollen: %1$s</string>
+    <string name="today_pollen_alder">Alder</string>
+    <string name="today_pollen_birch">Birch</string>
+    <string name="today_pollen_grass">Grass</string>
+    <string name="today_pollen_mugwort">Mugwort</string>
+    <string name="today_pollen_olive">Olive</string>
+    <string name="today_pollen_ragweed">Ragweed</string>
+    <string name="today_weather_credit">Weather: Open-Meteo. Air: Copernicus Atmosphere Monitoring Service (CAMS).</string>
+    <string name="today_radar_credit">© OpenStreetMap contributors. Weather data by RainViewer (rainviewer.com)</string>
+
+    <string name="today_all_day">All day</string>
+    <string name="today_agenda_none">Nothing planned today</string>
+    <string name="today_agenda_none_weeks">Nothing planned in the next two weeks</string>
+    <string name="today_from_to">%1$s to %2$s</string>
+    <string name="today_no_title">No title</string>
+    <plurals name="today_more">
+        <item quantity="one">%1$d more</item>
+        <item quantity="other">%1$d more</item>
+    </plurals>
+
+    <string name="today_shopping">Shopping</string>
+    <string name="today_chores">Chores</string>
+    <string name="today_todoist" translatable="false">Todoist</string>
+    <string name="today_list_empty">Nothing on this list</string>
+    <string name="today_list_empty_tv">Add something here, or from your phone: open this page in Nuvio Launcher on the phone you use as a remote.</string>
+    <string name="today_list_empty_phone">Add something, and everyone at home sees it.</string>
+    <string name="today_list_add">Add</string>
+    <string name="today_list_add_title">Add to %1$s</string>
+    <string name="today_list_add_hint">Milk, bread…</string>
+    <string name="today_list_chore_hint">Take out the trash…</string>
+    <string name="today_list_clear">Remove Ticked Off</string>
+    <string name="today_list_on">On %1$s</string>
+    <string name="today_list_unreachable">Can\'t reach %1$s</string>
+    <string name="today_list_unreachable_sub">Is it on, and does it have the newest Nuvio Launcher?</string>
+    <string name="today_list_done">Done</string>
+    <string name="today_list_open">To do</string>
+    <plurals name="today_list_count">
+        <item quantity="one">%1$d to do</item>
+        <item quantity="other">%1$d to do</item>
+    </plurals>
+    <plurals name="today_shopping_count">
+        <item quantity="one">%1$d thing to buy</item>
+        <item quantity="other">%1$d things to buy</item>
+    </plurals>
+    <string name="today_tasks_none">All done for today</string>
+    <string name="today_task_overdue">Since %1$s</string>
+
+    <string name="today_travel_empty">See when your train or bus leaves</string>
+    <string name="today_travel_empty_sub">Pick your station or stop. Add home and work for the driving time.</string>
+    <string name="today_travel_add_stop">Add a Station or Stop</string>
+    <string name="today_from_home">From Home</string>
+    <string name="today_minutes">%1$d min</string>
+    <string name="today_hours">%1$d h %2$d min</string>
+    <string name="today_km">%1$d km</string>
+    <string name="today_drive_sub">By car, without traffic</string>
+    <string name="today_departures_none">No departures soon</string>
+    <string name="today_departure_late">+%1$d</string>
+    <string name="today_departure_cancelled">Cancelled</string>
+    <string name="today_departure_platform">Platform %1$s</string>
+    <string name="today_departure_line">%1$s to %2$s</string>
+    <string name="today_travel_credit">Times: Transitous (transitous.org/sources). Driving: OSRM and FOSSGIS, © OpenStreetMap contributors (openstreetmap.org/fixthemap)</string>
+
+    <string name="today_news_empty">Pick the sites you read</string>
+    <string name="today_news_empty_sub">Their newest stories show here.</string>
+    <string name="today_news_pick">Pick Sites</string>
+    <string name="today_news_all">All</string>
+    <string name="today_news_play">Play Video</string>
+    <string name="today_news_comments">Comments (%1$d)</string>
+    <string name="today_news_comments_none">No comments yet</string>
+    <string name="today_news_points">%1$d points</string>
+    <string name="today_news_video_failed">The video doesn\'t play here. Open the page to see it.</string>
+    <string name="today_news_scan">Scan to read it on your phone</string>
+
+    <string name="today_settings_parts">Shown on the Page</string>
+    <string name="today_settings_parts_sub">The parts of the Today page for this profile</string>
+    <string name="today_settings_stops">Stations and Stops</string>
+    <string name="today_settings_stops_sub">Up to three, with their next trains and buses</string>
+    <string name="today_settings_places">Home and Places</string>
+    <string name="today_settings_places_sub">How long the drive is from home, without traffic</string>
+    <string name="today_settings_news">News Sites</string>
+    <string name="today_settings_news_sub">Sites, subreddits and Hacker News for this profile</string>
+    <string name="today_settings_calendar">Calendar</string>
+    <string name="today_settings_calendar_sub">Shows your agenda from a private calendar link. It can\'t change anything.</string>
+    <string name="today_settings_todoist_sub">See today\'s tasks and tick them off, with your own free key</string>
+    <string name="today_settings_none">None</string>
+    <string name="today_settings_connected">Connected</string>
+    <string name="today_settings_all_parts">Everything</string>
+    <string name="today_home">Home</string>
+    <string name="today_home_remove">Remove Home and Places</string>
+    <string name="today_place_add">Add a Place</string>
+    <string name="today_home_pick">Pick Your Address</string>
+    <string name="today_remove">Remove</string>
+    <string name="today_search">Search</string>
+    <string name="today_search_stop_hint">Name of the station or stop</string>
+    <string name="today_search_place_hint">Street and town, or the name of a place</string>
+    <string name="today_search_none">Nothing found</string>
+    <string name="today_site_add">Add a Site</string>
+    <string name="today_site_add_sub">Any site with an RSS feed, or a subreddit such as r/androidtv</string>
+    <string name="today_refused">That address refused to answer</string>
+    <string name="today_site_hint">Address, or r/name</string>
+    <string name="today_site_none">No news feed found there</string>
+    <string name="today_calendar_about">Paste the calendar\'s private link that ends in .ics. In Google Calendar on a computer: Settings, your calendar, Secret address in iCal format. The link stays on this device, encrypted.</string>
+    <string name="today_calendar_hint">Private calendar link</string>
+    <string name="today_calendar_wrong">There is no calendar at that link</string>
+    <string name="today_todoist_about">In Todoist on a computer: Settings, Integrations, Developer, then copy the API token. It stays on this device, encrypted.</string>
+    <string name="today_todoist_hint">API token</string>
+    <string name="today_todoist_wrong">Todoist didn\'t accept that key</string>
+    <string name="today_checking">Checking…</string>
+    <string name="today_connect">Connect</string>
+    <string name="today_disconnect">Disconnect</string>
+</resources>

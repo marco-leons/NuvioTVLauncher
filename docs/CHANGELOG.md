@@ -115,6 +115,7 @@ Everything since 1.3.0-beta.1.
 - Reorder Home Catalogs is now Arrange Home: each row shows its first posters, and its menu renames it, takes it off or sorts the apps of the Apps row.
 - Music: Karaoke, the microphone button in Now Playing. Large lyrics in time with the song that stay open from song to song, with a countdown to the singing, both voices of a duet, and the next song with the friend who added it in Party.
 - Experimental, in the side menu: an App Store that installs and updates apps from GitHub, F-Droid and IzzyOnDroid, with 2,900 apps to browse. Apps that are only on Google Play open their page in the Play Store app. Updates are only offered when they come from the same maker as the app you have.
+- Experimental, in the side menu: a Today page with the weather for the week, a rain radar, air quality and pollen, new episodes and your teams' games, trending titles, your calendar, today's Todoist tasks, a family shopping and chores list you can add to from your phone, the next trains and buses from your station, driving times, and news from the sites you pick, subreddits and Hacker News.
 - Experimental: aerial videos can play at the top of Home, where the carousel of titles is. Off by default.
 - Experimental: a sky behind Home that follows the time of day. Off by default.
 - Experimental: titles you have finished can be dimmed on Home's rows, or left out. Off by default.

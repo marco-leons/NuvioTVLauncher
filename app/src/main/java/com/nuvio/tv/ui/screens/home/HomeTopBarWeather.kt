@@ -59,41 +59,46 @@ internal object HomeWeather {
         if (System.currentTimeMillis() - fetchedAt < REFRESH_MS && _now.value != null) return
         withContext(Dispatchers.IO) {
             runCatching {
-                val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-                var lat = prefs.getString("lat", null)?.toDoubleOrNull()
-                var lon = prefs.getString("lon", null)?.toDoubleOrNull()
-                var country = prefs.getString("country", null)
-                if (lat == null || lon == null || country == null) {
-                    val loc = runCatching { JSONObject(get("https://ipapi.co/json/")) }.getOrElse { JSONObject(get("https://ipwho.is/")) }
-                    lat = loc.getDouble("latitude")
-                    lon = loc.getDouble("longitude")
-                    country = loc.optString("country_code")
-                    prefs.edit().putString("lat", lat.toString()).putString("lon", lon.toString()).putString("country", country).apply()
-                }
-                // Where the TV actually is decides °C/°F (TVs are often left on English (US) everywhere), unless set.
-                val unit = when (prefs.getString(KEY_UNITS, null)) {
-                    "c" -> "celsius"
-                    "f" -> "fahrenheit"
-                    else -> if ((country ?: "").ifBlank { Locale.getDefault().country }.uppercase() in FAHRENHEIT_COUNTRIES) "fahrenheit" else "celsius"
-                }
+                val place = place(context)
+                val unit = if (place.fahrenheit) "fahrenheit" else "celsius"
                 val current = JSONObject(
-                    get("https://api.open-meteo.com/v1/forecast?latitude=$lat&longitude=$lon&current=temperature_2m,weather_code,is_day&temperature_unit=$unit")
+                    get("https://api.open-meteo.com/v1/forecast?latitude=${place.lat}&longitude=${place.lon}&current=temperature_2m,weather_code,is_day&temperature_unit=$unit")
                 ).getJSONObject("current")
                 val code = current.optInt("weather_code")
                 val day = current.optInt("is_day", 1) == 1
                 _now.value = Now(
                     degrees = Math.round(current.getDouble("temperature_2m")).toInt(),
-                    icon = when {
-                        code >= 51 -> Icons.Default.Grain
-                        code >= 2 -> Icons.Default.Cloud
-                        day -> Icons.Default.WbSunny
-                        else -> Icons.Default.NightsStay
-                    },
+                    icon = weatherIcon(code, day),
                     code = code
                 )
                 fetchedAt = System.currentTimeMillis()
             }
         }
+    }
+
+    /** Where the weather is for: the city typed in Settings, or where the TV's internet connection is. Off the main thread. */
+    internal data class Place(val lat: Double, val lon: Double, val country: String, val fahrenheit: Boolean)
+
+    /** Looks the place up the first time, and throws when it can't be found. */
+    internal suspend fun place(context: Context): Place = withContext(Dispatchers.IO) {
+        val prefs = prefs(context)
+        var lat = prefs.getString("lat", null)?.toDoubleOrNull()
+        var lon = prefs.getString("lon", null)?.toDoubleOrNull()
+        var country = prefs.getString("country", null)
+        if (lat == null || lon == null || country == null) {
+            val loc = runCatching { JSONObject(get("https://ipapi.co/json/")) }.getOrElse { JSONObject(get("https://ipwho.is/")) }
+            lat = loc.getDouble("latitude")
+            lon = loc.getDouble("longitude")
+            country = loc.optString("country_code")
+            prefs.edit().putString("lat", lat.toString()).putString("lon", lon.toString()).putString("country", country).apply()
+        }
+        // Where the TV actually is decides °C/°F (TVs are often left on English (US) everywhere), unless set.
+        val fahrenheit = when (prefs.getString(KEY_UNITS, null)) {
+            "c" -> false
+            "f" -> true
+            else -> country.ifBlank { Locale.getDefault().country }.uppercase() in FAHRENHEIT_COUNTRIES
+        }
+        Place(lat, lon, country.uppercase(), fahrenheit)
     }
 
     private const val KEY_UNITS = "units"
@@ -149,6 +154,14 @@ internal object HomeWeather {
     }
 
     private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH")
+}
+
+/** The icon for a kind of weather as Open-Meteo numbers it. */
+internal fun weatherIcon(code: Int, day: Boolean): ImageVector = when {
+    code >= 51 -> Icons.Default.Grain
+    code >= 2 -> Icons.Default.Cloud
+    day -> Icons.Default.WbSunny
+    else -> Icons.Default.NightsStay
 }
 
 /** Keeps [HomeWeather] fresh while Home's top bar is up. Composed only while a weather reading is switched on (Home's or Ambient Mode's), so with both off nothing is fetched. */

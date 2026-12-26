@@ -114,6 +114,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SevenBandEqualizerSettings.kt`: EqualizerOwner, SevenBandPreset, SevenBandEqualizerProfile, SevenBandEqualizerSettings
 
+## tv/core/badges
+
+- `BadgeFinder.kt`: BadgeFinder
+- `BadgeNews.kt`: BadgeNews
+- `Badges.kt`: BADGES, Badge, ShowFacts, FilmSeries, watchedEpisodes(), showBadge(), filmBadge(), toJson(), toShowFacts(), toFilmSeries()
+
 ## tv/core/cast
 
 - `CastController.kt`: CastState, CastEntryPoint, CastController
@@ -315,6 +321,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MutedApps.kt`: MutedApps
 - `NotificationPopup.kt`: NOTIFICATION_POPUPS, NotificationPopup
 
+## tv/core/party
+
+- `PartyVote.kt`: PARTY_VOTE, PartyBallot, PartyCandidate, partyCandidates(), partyWinner(), partyEpisode()
+
 ## tv/core/performance
 
 - `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
@@ -376,6 +386,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/ratinglimit
 
+- `AgeLimitLists.kt`: ageLimitNeedsPin(), ratedTitle(), withinAgeLimit(), libraryWithinAgeLimit()
 - `RatingLimit.kt`: RatingLimit, ratingRank(), usFilmCertification(), RatingLimitEntryPoint, ratingLimitGate(), ratingLimitGateOrNull(), ratingTitleKey()
 - `RatingLimitGate.kt`: TitleRating, RatedTitle, RatingLimitGate
 
@@ -583,6 +594,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NewEpisodeDownloads.kt`: NEW_EPISODE_DOWNLOADS, NewEpisodeShows, pickId, NewEpisodeDownloads
 - `NewEpisodeShowsRow.kt`: NewEpisodeShowsRow()
+- `OnDemandAgeLimit.kt`: VodPage, firstPage(), withinAgeLimit(), vodRating(), ageLimitCode(), observeAgeLimit()
 - `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
 - `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
 - `OnDemandDatabaseImport.kt`: categoryName(), fingerprint(), replace(), removeExcept()
@@ -841,6 +853,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
+- `AgeLimitGuard.kt`: NUTUBE_TYPE, AgeLimitEntryPoint, ageLimitAllows()
 - `CastNavigation.kt`: openCastHere(), openPlayTarget(), TvPlaybackEffects()
 - `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverMixesPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
 - `ExperimentalNavGraph.kt`: experimentalPages()
@@ -970,6 +983,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
 - `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS
 - `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
+- `ProfilesExperimentalSettings.kt`: ProfilesExperimentsEntryPoint, PROFILE_EXPERIMENTS
 - `ScreensaverExperimentalSettings.kt`: SCREENSAVER_EXPERIMENTS
 
 ## tv/ui/screens/home
@@ -1008,8 +1022,9 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), BAR_GAP, barGap(), ScreensaverClock(), HomeTopBarClock(), +2
 - `HomeTopBarOrder.kt`: HomeProfile, LocalHomeProfile, HomeTopBarItem, HomeTopBarOrder, rememberHomeTopBarOrder()
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
-- `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
+- `HomeTopBarWeather.kt`: HomeWeather, weatherIcon(), HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
 - `HomeTvInputs.kt`: loadPassthroughInputs(), openInput(), inputLabel(), rememberTvInputsOpener()
+- `HomeViewModelAgeLimit.kt`: progressWithinAgeLimit(), ageLimitCode(), observeAgeLimitPipeline()
 - `HomeViewModelBuiltInRows.kt`: observeBuiltInRowChangesPipeline()
 - `HomeViewModelCatalogMerge.kt`: mergeRefreshedCatalogRow(), refreshVisibleCatalogsPipeline()
 - `HomeViewModelCwEnrichment.kt`: enrichVisibleContinueWatchingItems(), enrichPremiereNextUpItem(), applyContinueWatchingEnrichmentOverlay(), clearStaleFullyWatchedForAiredNextUp(), hasEpisodeAired()
@@ -1045,6 +1060,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PartyDrawerContent.kt`: PartyDrawerContent()
 - `PartyJoin.kt`: PartyJoinState, rememberPartyJoinState(), PartyJoinKeypad()
+- `PartyVoteDialog.kt`: PartyVoteViewModel, PartyVoteRow(), PartyVoteDialog()
 
 ## tv/ui/screens/player
 
@@ -1172,6 +1188,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `AgeLimitsDialog.kt`: AgeLimitsDialog()
 - `KidsTimeDialogs.kt`: KidsTimeLimitsDialog(), KidsTimeUpHost()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), OverlayButton()
@@ -1415,6 +1432,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppStoreTest.kt`: AppStoreTest
 
+## app/src/test/java/com/nuvio/tv/core/badges
+
+- `BadgesTest.kt`: BadgesTest
+
 ## app/src/test/java/com/nuvio/tv/core/cast
 
 - `CastControllerTest.kt`: CastControllerTest
@@ -1526,6 +1547,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NotificationPopupTest.kt`: NotificationPopupTest
 
+## app/src/test/java/com/nuvio/tv/core/party
+
+- `PartyVoteTest.kt`: PartyVoteTest
+
 ## app/src/test/java/com/nuvio/tv/core/performance
 
 - `PerformanceModeTest.kt`: PerformanceModeTest
@@ -1546,6 +1571,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/profile
 
 - `KidsTimeRulesTest.kt`: KidsTimeRulesTest
+
+## app/src/test/java/com/nuvio/tv/core/ratinglimit
+
+- `AgeLimitTest.kt`: AgeLimitTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
@@ -1790,6 +1819,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperimentalSettingsScreenTest.kt`: ExperimentalSettingsScreenTest
 - `HomeExperimentsTest.kt`: HomeExperimentsTest
 - `PlayerExperimentsTest.kt`: PlayerExperimentsTest
+- `ProfileExperimentsTest.kt`: ProfileExperimentsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
@@ -2285,12 +2315,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DeviceSessionRegistration.kt`: DeviceClientMetadata, DeviceSessionRegistration, buildDeviceRegistrationParams(), currentDeviceClientMetadata(), selectDeviceName(), formatDeviceName()
 - `SupabaseAuthSession.kt`: importTokenResponse(), toUserSession()
 
-## tv/core/badges
-
-- `BadgeFinder.kt`: BadgeFinder
-- `BadgeNews.kt`: BadgeNews
-- `Badges.kt`: BADGES, Badge, ShowFacts, FilmSeries, watchedEpisodes(), showBadge(), filmBadge(), toJson(), toShowFacts(), toFilmSeries()
-
 ## tv/core/build
 
 - `TrailerPlaybackMode.kt`: TrailerPlaybackMode
@@ -2399,7 +2423,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PartyRepository.kt`: PartyRepository, normalizePartyCode(), isValidPartyCode(), formatPartyCode(), PARTY_CODE_LENGTH, PARTY_CODE_ALPHABET
 - `PartySourceMatch.kt`: matches()
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync
-- `PartyVote.kt`: PARTY_VOTE, PartyBallot, PartyCandidate, partyCandidates(), partyWinner(), partyEpisode()
 - `StalkerPartyPrivacy.kt`: redactStalkerPartyMedia()
 
 ## tv/core/player
@@ -2494,10 +2517,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/qr
 
 - `QrCodeGenerator.kt`: QrCodeGenerator
-
-## tv/core/ratinglimit
-
-- `AgeLimitLists.kt`: ageLimitNeedsPin(), ratedTitle(), withinAgeLimit(), libraryWithinAgeLimit()
 
 ## tv/core/recommendations
 
@@ -3279,7 +3298,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProviderTitle.kt`: MuiProviderTitle()
 - `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiPlaylistButton(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
-- `OnDemandAgeLimit.kt`: VodPage, firstPage(), withinAgeLimit(), vodRating(), ageLimitCode(), observeAgeLimit()
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
 - `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), PlaylistPicker(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
@@ -3708,7 +3726,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
-- `AgeLimitGuard.kt`: NUTUBE_TYPE, AgeLimitEntryPoint, ageLimitAllows()
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost(), rootComposable()
@@ -3823,10 +3840,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
 
-## tv/ui/screens/experimental
-
-- `ProfilesExperimentalSettings.kt`: ProfilesExperimentsEntryPoint, PROFILE_EXPERIMENTS
-
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
@@ -3847,7 +3860,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeScreenFocusState.kt`: HomeScreenFocusState
 - `HomeUiState.kt`: HomeUiState, ContinueWatchingItem, shuffleFocusKey, opensDetails(), NextUpInfo, HomeRow, GridItem, HomeEvent, isUpcoming(), canMarkWatched(), +2
 - `HomeViewModel.kt`: HomeViewModel
-- `HomeViewModelAgeLimit.kt`: progressWithinAgeLimit(), ageLimitCode(), observeAgeLimitPipeline()
 - `HomeViewModelCatalogPipeline.kt`: OpeningCatalogLoad, observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), +8
 - `HomeViewModelCatalogUtils.kt`: catalogKey(), buildHomeCatalogLoadSignature(), registerCatalogLoadJob(), cancelInFlightCatalogLoads(), hasAnyCatalogRows(), hasRenderableCatalogRows(), isCatalogOrderEmpty(), hasCatalogOrderEntries(), readCatalogRow(), replaceCatalogRow(), +21
 - `HomeViewModelContinueWatching.kt`: CW_MAX_RECENT_PROGRESS_ITEMS, CW_MAX_NEXT_UP_LOOKUPS, CW_MAX_NEXT_UP_CONCURRENCY, CW_MAX_ENRICHMENT_CONCURRENCY, CW_PROGRESS_DEBOUNCE_MS, ProgressSnapshot, ContinueWatchingSettingsSnapshot, CwDebugSession, deduplicateInProgress(), shouldTreatAsInProgressForContinueWatching(), +5
@@ -3885,7 +3897,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PartySettingsContent.kt`: PartySettingsContent()
 - `PartyUi.kt`: PartyPresenceState, PartyAvatar(), AvatarStack(), OpenSeat(), SeatsHero(), PulsingDot(), PartyNote(), ExperimentalNote(), presenceState(), behindMs(), +4
 - `PartyViewModel.kt`: PartyViewModel
-- `PartyVoteDialog.kt`: PartyVoteViewModel, PartyVoteRow(), PartyVoteDialog()
 
 ## tv/ui/screens/player
 
@@ -4128,7 +4139,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
-- `AgeLimitsDialog.kt`: AgeLimitsDialog()
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()

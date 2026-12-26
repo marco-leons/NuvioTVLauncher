@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 341 in 204 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 347 in 208 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -310,6 +310,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PreflightChecklist.kt`
   - `SetupComputerSteps.kt`
   - `SetupHelpDialog.kt`
+- `ui/screens/today/`
+  - `TodayAgendaTab.kt`
+  - `TodayListsTab.kt`
+  - `TodayNewsTab.kt` ×2
+  - `TodaySetup.kt` ×2
 - `youtube/`
   - `NuTubeQueue.kt`
   - `NuTubeSheet.kt`
@@ -336,7 +341,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 252 in 66 files.
+`NuvioMenuRow`. 263 in 68 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -416,6 +421,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeSettingsContent.kt` ×3
 - `ui/screens/setup/`
   - `HomeProblemDialog.kt` ×4
+- `ui/screens/today/`
+  - `TodayScreen.kt`
+  - `TodaySetup.kt` ×10
 - `youtube/`
   - `NuTubeQueue.kt` ×3
   - `NuTubeSheet.kt`
@@ -434,7 +442,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 31 in 19 files.
+`NuvioTab`, `NuvioTabSurface`. 32 in 20 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -461,6 +469,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/settings/`
   - `SettingsTabs.kt`
   - `ThemeSamplePage.kt` ×5
+- `ui/screens/today/`
+  - `TodayScreen.kt`
 - `youtube/`
   - `YouTubeScreenChips.kt`
 - `music/`
@@ -556,7 +566,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 62 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 121 in 64 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -631,6 +641,9 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `SettingsDesignSystem.kt`
   - `SettingsPickerDialogs.kt`
   - `SettingsValueRows.kt`
+- `ui/screens/today/`
+  - `RadarMap.kt` ×2
+  - `TodayParts.kt`
 - `youtube/`
   - `NuTubeChannelPage.kt`
   - `NuTubeComments.kt`
@@ -726,7 +739,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 184 in 86 files.
+Other values of the theme (`NuvioTheme.skin`). 188 in 89 files.
 
 - `./`
   - `MainActivity.kt`
@@ -826,6 +839,10 @@ Other values of the theme (`NuvioTheme.skin`). 184 in 86 files.
   - `ThemeSamplePage.kt`
   - `ThemeUploadPage.kt` ×2
   - `TopBarEditor.kt` ×6
+- `ui/screens/today/`
+  - `RadarMap.kt`
+  - `TodayNewsTab.kt` ×2
+  - `TodayParts.kt`
 - `ui/theme/`
   - `NuvioButtonColors.kt` ×2
 - `youtube/`
