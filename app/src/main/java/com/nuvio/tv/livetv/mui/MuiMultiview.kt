@@ -232,7 +232,7 @@ internal fun MuiPickerVideo(
     onClick: () -> Unit,
 ) {
     PickerRow(on, lineAccent, 72.dp, 0.dp, onClick, null) {
-        Box(Modifier.height(54.dp).aspectRatio(16f / 9f).clip(NuvioTheme.shapes.chip).background(Mui.Raised)) {
+        Box(Modifier.height(54.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(NuvioTheme.radii.xs)).background(Mui.Raised)) {
             AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             if (!badge.isNullOrBlank()) MuiText(
                 badge, size = 10, strong = true,
