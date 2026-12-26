@@ -1634,6 +1634,10 @@ shared helpers: `docs/HELPERS.md`.
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
 - `LinkSignInWaitTest.kt`: LinkSignInWaitTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/addon
+
+- `ArrangeHomeViewModelTest.kt`: ArrangeHomeViewModelTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/addrow
 
 - `AddRowLayoutTest.kt`: AddRowLayoutTest
