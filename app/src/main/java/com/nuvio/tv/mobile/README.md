@@ -8,7 +8,8 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | File here | What it holds |
 |---|---|
 | `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()`, `rememberIsPhoneDevice()` (a phone, or a tablet with a real touchscreen) |
-| `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same form signs in from Settings |
+| `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same page signs in from Settings |
+| `MobileLinkSignIn.kt` | The sign-in itself: a short code, approved on Nuvio's page in the browser, so the password never reaches the app |
 | `MobileSetupSync.kt` | Setup Sync's page after signing in, in the same look (`SetupSyncPage` calls it) |
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: four pages with their names (Home, Search, Library, Live TV; nuTube, Sports, Music or Calendar step in for one that is off the menu), then More (`MobileMoreSheet`): the profile with Settings, and the other pages. Apps page left out; Search below the status bar |
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
@@ -23,6 +24,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), a page's top row starts beside it (`besideMenuPill`) or the page below it (`underMenuPill`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
 | `MobileHomeHero.kt` | `MobileHomeHero`: the top of Home upright, a layout of its own (picture, text, View Details, dots). What it shows comes from `PhoneHero` in `ui/screens/home/PhoneHero.kt` |
 | `MobileHeroTurn.kt` | Which title that hero shows (`MobileHeroTurn`), and turning it as a finger drags (`mobileHeroDrag`) |
+| `BackdropFaces.kt` | The faces in a picture, from Android's own face finder, counted into `BackdropFocus.kt`'s choice |
 | `BackdropFocus.kt` | Finds the subject of a wide picture, so an upright phone shows that part of it (`rememberBackdropFocusState`, `focusedAlignment`) |
 | `MobileHomeRows.kt` | The ">" at the end of a row's title line (`MobileRowArrow`); a collection page's top (`MobileFolderHeader`) |
 | `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero (sideways); `rememberTouchHome`: Home's hero and rows scroll as one page |
@@ -75,7 +77,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/detail/MetaDetailsScreen.kt`, `MetaDetailsBackdrop.kt` | `mobileScrollX()` on the details tab row, `mobileTap` on each tab, and a tap-to-close surface over the trailer (both the controls surface and the hero trailer without controls) |
 | `ui/screens/setup/LauncherHostCompose.kt` | `LauncherSetupGate` returns early in the mobile view (and marks the setup done): no launcher setup |
 | `ui/screens/home/LauncherHomeOverlays.kt` | The Home top bar (bell, settings gear, clock) is not drawn in the mobile view |
-| `ui/screens/account/AuthQrSignInScreen.kt` | `mobileOpenLink` on the "go to nuvio.tv/link" line (a phone cannot scan its own QR), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
+| `ui/screens/account/AuthQrSignInScreen.kt` | an Open button under the QR code (`OpenLinkButton`, on every device), and `mobileTap` on its three buttons (Refresh QR / Sign out, Continue without account, email sign-in) |
 | `ui/screens/ExperienceModeSelectionScreen.kt` | `mobileTap` on the two cards, `mobileHomeRowPadding` for the side margin |
 | `ui/screens/player/PlayerScreen.kt`, `PlayerProgressControls.kt`, `PlayerIndicators.kt`, `PlayerDialogs.kt` | `mobileTap` on the player root (tap toggles the controls); `mobileTap` on the shared control, overlay and dialog buttons and the option cards; `SkipIntroButton.kt` has one too; `mobileSeek` + `mobileSeekHeight` on the progress bar (tap or drag to seek) |
 | `ui/screens/settings/SettingsDesignSystem.kt`, `SettingsValueRows.kt` | `mobileTap` on the shared settings cards (rail items, tabs, toggle, action, option, multi-select and value rows), so most settings pages take taps |
@@ -127,10 +129,10 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/settings/SettingsDesignSystem.kt`, `ui/components/GridContentCard.kt` | Phone: no focus ring; long Settings row titles wrap |
 | `ui/theme/Theme.kt`, `ui/components/NuvioDialog.kt` | Phone touch bridge (`mobileSemanticTap`): a tap nothing else handled triggers the TV widget's click action under the finger |
 | `ui/navigation/NuvioNavHost.kt` (FolderDetail) | Phone: provides `LocalMobileSeeAll` so a folder's row ">" opens the list |
-| `youtube/YouTubeScreenPanels.kt` (`SignInPanel`), `music/MusicAccountScreen.kt` | Phone: sign-in shows code boxes and a tappable link (`MobileSignIn`) instead of a QR code |
+| `youtube/YouTubeScreenPanels.kt` (`SignInPanel`), `music/MusicAccountScreen.kt` | Phone: YouTube's page opens by itself over the app with the code copied (`MobileSignIn`), and the app comes back when it's approved (`SignInPage`, for any sign-in page) |
 | `youtube/YouTubeSettings.kt` | Phone: nuTube grids and rows are two posters wide |
 | `ui/screens/collection/FolderDetailScreen.kt` | Phone: a folder row's ">" opens that row's items as a grid (`MobileFolderSeeAll`) |
-| `ui/screens/account/AuthQrSignInScreen.kt` | Phone and tablet: `MobileWelcome` (email and password, or a link) instead of the QR code |
+| `ui/screens/account/AuthQrSignInScreen.kt` | Phone and tablet: `MobileWelcome` (a code approved on Nuvio's page in the browser; a password only for someone's own server) instead of the QR code |
 | `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own |
 | `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, nuTube, Sports, About, ...) sit below the status bar |
 | `ui/screens/player/PlayerScreen.kt` | Phone: player locks to landscape and restores the orientation on exit; touch (tap, seek, back) works in landscape too (`rememberIsPhoneDevice`) |

@@ -16,7 +16,11 @@ Everything since 1.3.0-beta.1.
 - Phone app: notifications for what you follow. You get one before a show with a reminder or a new episode with the bell on, before your teams play, and when a Twitch channel you follow goes live. A tap opens it on your TV, or on the phone if the TV is off. Choose which you want in Settings › Notifications.
 - nuTube has a Twitch tab: the channels you follow that are live, the most watched streams, categories and search. Streams play in Twitch's own player, with the chat beside it if you like. Sign in with a code from twitch.tv/activate, once on each device and profile.
 - Night Mode (Settings > Appearance > Night Mode, and a tile in Quick Settings): a dimmer, warmer picture and quieter loud scenes, on a schedule or whenever you want. It can dim other apps too. The old Night Mode in the audio settings is now called Boost Quiet Sounds.
-- Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
+- Setup Sync works again, on our own server (the one it used before no longer accepts this app: error 410). Your setup is locked on your device before it is saved, so only your own devices can open it, and nobody else, including us. If you synced before, it carries on by itself on your first device; approve the others once by comparing a number.
+- Setup Sync: save a recovery code in Settings › Account & Profiles › Sync to your other devices. It opens your saved setup if you lose all your devices, and nothing else can. The page warns you while you have none.
+- Setup Sync: Your Devices shows which devices sync and removes one you lost, so it can no longer open your saved setup.
+- Setup Sync: changes from your other devices also arrive soon after you come back to the app or wake the TV.
+- Saving a backup while Setup Sync is updating this device no longer closes the app.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.
 - OK on the Now Playing card, and Open in Music on a song on Home, open Music's player instead of the Music or Radio page.
@@ -60,9 +64,18 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: nuTube's Subscriptions has your channels in a row at the top, and a channel's page has its picture, name and Subscribe at the top.
 - Phones, and tablets held upright: nuTube's tabs come first, and Search opens across the whole top line.
 - Phones, and tablets held upright: tapping the nuTube tab you are on goes back to the top, and Back from a channel or playlist returns to where you were.
+- Phones and tablets: signing in to YouTube for nuTube or Music opens YouTube's page by itself with the code copied, no longer fails with a lost connection while you are away from the app, and brings you back when it's approved.
+- Setup on your phone: a cleaner look, a short explanation on every step and a bar that shows how far along you are.
+- Setup on your phone: one tap on Connect or Turn On Sync copies the code and opens the sign-in page.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
+- Calendar: games look as they do on Sports, with the teams' colors blended, bigger logos, the league's logo and full team names. They follow the card design picked in Sports settings.
+- nuTube: the tab you are on is always in view when the page opens, also when it is far along the row.
+- Phones, and tablets held upright: Cloud Library's Refresh is an icon, so the Downloads button beside it fits.
+- Phones, and tablets held upright: the message about a playlist or guide that couldn't update fits the screen.
+- Phones, and tablets held upright: Discover's tabs are easier to read over a bright picture.
+- On Demand: the Tidy View switch stays easy to see when it is highlighted, and the settings button is a gear like everywhere else.
 - Phones and tablets: the title and buttons over a Short are easier to read on a bright video.
 - Themes you add on one device are kept when another device on the same profile has themes of its own.
 - nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
@@ -74,9 +87,14 @@ Everything since 1.3.0-beta.1.
 - Setup Sync and backups now include the channels you pinned in nuTube and the nuTube rows you hid.
 - A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
 - Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
+- Every QR code now has a button that opens its page on the same device, on TVs, tablets and phones.
+- Buttons in the Glass theme are easier to read when they aren't highlighted.
 - Music's quick settings open as one shape around the buttons at the top, like nuTube's.
+- Phones and tablets: you now sign in on Nuvio's own page in your browser with a short code, so your Nuvio password is never typed into this app.
+- Phones and tablets: Nuvio's sign-in page opens by itself, and the app comes back once you've signed in, without a connection error.
+- Developer settings no longer have a box for signing in with a Nuvio password.
 - Phones, and tablets held upright: Music's player has a new layout, with the artwork large in the middle, the line being sung under the song, and the player's buttons at the bottom.
-- Phones, and tablets held upright: Music's player keeps clear of the clock and the camera at the top of the screen.
+- Phones and tablets: Music's player keeps clear of the clock and the camera at the top of the screen.
 - Phones, and tablets held upright: Lyrics, Up Next and Info open in place of the artwork, and Download, Pin, Radio, Open Artist, Open Album and Music Settings are behind the three dots.
 - Phones, and tablets held upright: what is playing is a bar at the bottom of Music's pages, with Play and Pause, instead of a button at the top left.
 - Phones, and tablets held upright: Liked Songs, albums and playlists have one line at the top, with Back first, instead of three buttons under each other.

@@ -21,7 +21,7 @@ import com.nuvio.tv.youtube.YouTubeAccountViewModel
 /**
  * Once [ready] (the Nuvio sign-in is done or skipped), offers [accounts] on the setup's phone page, one after the other, without anything on the TV: the phone says yes or
  * no ([PhoneAccountBridge]) and opens the service's own sign-in page, while the TV waits for the service's answer.
- * [onSync] gets the answer about Setup Sync: true once it's connected. Calls [onFinished] after the last one.
+ * [onSync] gets the answer about Setup Sync: true once it's connected, or with our own server as soon as the phone says yes. Calls [onFinished] after the last one.
  */
 @Composable
 internal fun SetupPhoneAccounts(
@@ -56,6 +56,16 @@ internal fun SetupPhoneAccounts(
 @Composable
 private fun SyncOffer(sync: LiveTvCloudSync, onNext: (Boolean) -> Unit) {
     val connection by sync.connection.collectAsStateWithLifecycle()
+    if (sync.vault != null) {
+        // Our own server has no page to open on the phone: a yes is all it takes. How it went, letting this TV in and the
+        // recovery code are for the TV alone (SetupSyncPage), as this page isn't private.
+        var yes by remember { mutableStateOf(false) }
+        AccountOffer(
+            account = PhoneAccount.SYNC, connected = yes || connection.connected, link = null, code = null, message = null, locked = true,
+            onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext, codeFirst = false
+        )
+        return
+    }
     AccountOffer(
         account = PhoneAccount.SYNC,
         connected = connection.connected,
@@ -85,7 +95,11 @@ private fun YouTubeOffer(viewModel: YouTubeAccountViewModel = hiltViewModel(), o
     )
 }
 
-/** One offer: [onStart] on a yes (again after a [message]), [onNext] with whether it's [connected] in the end. */
+/**
+ * One offer: [onNext] with whether it's [connected] in the end. [onStart] gets the service's code: with [codeFirst] as
+ * soon as the offer shows, so that one tap on the phone can open the service's page; otherwise on a yes. A yes after a
+ * [message] tries again.
+ */
 @Composable
 internal fun AccountOffer(
     account: PhoneAccount,
@@ -93,14 +107,16 @@ internal fun AccountOffer(
     link: String?,
     code: String?,
     message: String?,
+    locked: Boolean = false,
     onStart: () -> Unit,
     onCancel: () -> Unit,
-    onNext: (Boolean) -> Unit
+    onNext: (Boolean) -> Unit,
+    codeFirst: Boolean = true
 ) {
     val start by rememberUpdatedState(onStart)
     val cancel by rememberUpdatedState(onCancel)
     val next by rememberUpdatedState(onNext)
-    var started by remember { mutableStateOf(false) }
+    var started by remember { mutableStateOf(codeFirst) }
     var settled by remember { mutableStateOf(false) }
     fun settle(on: Boolean) {
         if (settled) return
@@ -109,10 +125,11 @@ internal fun AccountOffer(
     }
     LaunchedEffect(started, link, code, message) {
         PhoneAccountBridge.step.value =
-            if (started) PhoneAccountStep(account, true, link, code, message) else PhoneAccountStep(account)
+            if (started) PhoneAccountStep(account, true, link, code, message, locked) else PhoneAccountStep(account, locked = locked)
     }
     LaunchedEffect(connected) { if (connected) settle(true) }
     LaunchedEffect(Unit) {
+        if (codeFirst && !connected) start()
         PhoneAccountBridge.answers.collect { answer ->
             if (answer.account != account || settled) return@collect
             if (answer.yes) { started = true; start() } else settle(false)

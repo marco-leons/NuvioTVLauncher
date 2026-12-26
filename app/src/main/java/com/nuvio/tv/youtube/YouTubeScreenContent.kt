@@ -92,6 +92,7 @@ internal fun Content(
     viewModel: YouTubeViewModel,
     onPlay: (YtItem) -> Unit,
     onSignIn: () -> Unit,
+    onCheckSignIn: () -> Unit,
     onCancelSignIn: () -> Unit,
     pageStartInset: androidx.compose.ui.unit.Dp,
     pageEndInset: androidx.compose.ui.unit.Dp,
@@ -146,7 +147,7 @@ internal fun Content(
 
         // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
-        account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCancelSignIn)
+        account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCheckSignIn, onCancelSignIn)
 
         state.loading || com.nuvio.tv.launcher.NuTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
@@ -315,7 +316,8 @@ internal fun Content(
                     Box(Modifier.fillMaxWidth().padding(top = 2.dp)) {
                         CompositionLocalProvider(LocalBringIntoViewSpec provides rememberNuTubeRowScroll(defaultBringIntoViewSpec, rowState, FOCUS_ROOM)) { // Home's: the card stays at the row's start
                         LazyRow(
-                            modifier = Modifier.nuTubeRowEndFade(rowState).feedRow(nav, rowKey, feedScope),
+                            // A channel's first row sits on its picture, where a fade in the page's colour shows as a dark patch.
+                            modifier = (if (header != null && rowIndex == 0) Modifier.tabStripEdgeFade(rowState) else Modifier.nuTubeRowEndFade(rowState)).feedRow(nav, rowKey, feedScope),
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),

@@ -487,6 +487,7 @@ fun YouTubeScreen(
                 signInStarted = true
                 accountViewModel.startSignIn()
             },
+            onCheckSignIn = accountViewModel::checkSignIn,
             onCancelSignIn = {
                 signInStarted = false
                 accountViewModel.cancelSignIn()

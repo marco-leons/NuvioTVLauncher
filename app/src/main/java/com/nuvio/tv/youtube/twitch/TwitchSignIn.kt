@@ -56,8 +56,10 @@ internal fun TwitchSignIn(signIn: TwitchSignInControls, tabsFocus: FocusRequeste
         !signIn.state.checked -> Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
         code != null -> SignInPanel(
             YouTubeAccountState(code = code.userCode, url = ACTIVATE, link = code.link),
-            signIn.cancel,
-            stringResource(R.string.nutube_twitch_link)
+            onReturn = {}, // Twitch is asked every few seconds anyway
+            onCancel = signIn.cancel,
+            title = stringResource(R.string.nutube_twitch_link),
+            service = "Twitch"
         )
         else -> Message(
             stringResource(R.string.nutube_twitch_sign_in),
