@@ -6,6 +6,9 @@ import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.nuvio.tv.core.homerows.HOME_LIST_ROWS_FEATURE
+import com.nuvio.tv.core.homerows.HOME_LIST_ROW_PREFIX
+import com.nuvio.tv.core.homerows.decodeHomeListRow
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.ProfileDataStoreFactory
 import com.nuvio.tv.data.local.decodeDiscoverMix
@@ -20,7 +23,7 @@ import org.json.JSONObject
 
 /**
  * What a person put into Discover, for Setup Sync and backups, profile by profile: thumbs, its settings, own mixes,
- * hidden holiday rows, saved Ask rows and recent questions. The AI key, the queue for the trackers, ready-made mixes
+ * hidden holiday rows, saved Ask rows, recent questions and the rows from public lists and own filters on Home. The AI key, the queue for the trackers, ready-made mixes
  * and the suggestions themselves stay on each device.
  *
  * Every entry is a JSON object of id to value, so two devices' lists combine item by item (see [merge]).
@@ -236,6 +239,13 @@ internal enum class DiscoverList(val wire: String, val features: List<String>) {
         }
         private fun usable(row: JSONObject) = row.optString("id").isNotBlank() && row.optString("question").isNotBlank() &&
             row.has("name") && row.has("refreshedAt") && row.optJSONArray("items") != null
+    },
+    /** Rows from public lists, film series and own filters, added to Home in Add Row. */
+    LIST_ROWS("list_rows", listOf(HOME_LIST_ROWS_FEATURE)) {
+        override fun read(prefs: Preferences, feature: String) = prefixed(prefs, HOME_LIST_ROW_PREFIX) { id, raw -> decodeHomeListRow(raw)?.id == id }
+        override fun write(prefs: MutablePreferences, feature: String, items: Map<String, String>) =
+            writePrefixed(prefs, HOME_LIST_ROW_PREFIX, items) { id, raw -> decodeHomeListRow(raw)?.id == id }
+        override val sorted = true
     },
     RECENT("recent", listOf("discover_ask")) {
         override fun read(prefs: Preferences, feature: String): Map<String, String> {

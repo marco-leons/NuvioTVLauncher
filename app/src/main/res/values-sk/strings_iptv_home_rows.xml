@@ -86,7 +86,6 @@
     <string name="home_rows_vod_continue_title">Pokračovať v pozeraní On Demand</string>
     <string name="home_rows_add_pick_subtitle">Vyberte jednu možnosť. Stane sa vlastným riadkom v sekcii Domov.</string>
     <string name="home_rows_add_position">%1$d z %2$d</string>
-    <string name="home_rows_add_keys_main">OK na výber · Späť na zatvorenie</string>
     <string name="home_rows_add_keys_pick">OK na pridanie · Späť na návrat</string>
     <string name="home_rows_pick_playlist_group_hint">Skupina z ktoréhokoľvek z vašich playlistov</string>
     <string name="home_rows_pick_my_group_hint">Skupina, ktorú ste si vytvorili sami</string>

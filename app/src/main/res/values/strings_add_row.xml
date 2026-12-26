@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="add_row_title">Add Row</string>
+    <string name="add_row_subtitle">Pick a row to put it at the top of Home. Pick it again to take it off.</string>
+    <string name="add_row_public_lists">Public Lists</string>
+    <string name="add_row_make_your_own">Make Your Own</string>
+    <string name="add_row_addons">Your Add-ons</string>
+    <string name="add_row_live_sports">Live TV and Sports</string>
+    <string name="add_row_own_rows">Lists and Filters</string>
+    <string name="add_row_film_series">Film Series</string>
+    <string name="add_row_your_collections">Your Collections</string>
+    <string name="add_row_search_lists">Search lists, or paste a link from MDBList, Trakt or TMDB</string>
+    <string name="add_row_search_series">Search film series</string>
+    <string name="add_row_all_sites">All</string>
+    <string name="add_row_on_home">On Home</string>
+    <string name="add_row_none_found">Nothing Found</string>
+    <string name="add_row_none_found_sub">Try another word.</string>
+    <string name="add_row_failed">Couldn\'t Load This</string>
+    <string name="add_row_failed_sub">Check your connection and try again.</string>
+    <string name="add_row_bad_link">This list doesn\'t open. It may be private or gone.</string>
+    <string name="add_row_full">Home can\'t hold more rows from lists and filters. Take one off first.</string>
+    <string name="add_row_no_addons">Your add-ons have no catalogs.</string>
+    <string name="add_row_filter_show">Show</string>
+    <string name="add_row_filter_service">Streaming On</string>
+    <string name="add_row_filter_years">Years</string>
+    <string name="add_row_filter_rating">Rating</string>
+    <string name="add_row_filter_sort">Sort By</string>
+    <string name="add_row_movies_and_series">Movies and Series</string>
+    <string name="add_row_any">Any</string>
+    <string name="add_row_rating_from">%1$d and up</string>
+    <string name="add_row_sort_popular">Most Popular</string>
+    <string name="add_row_sort_rating">Best Rated</string>
+    <string name="add_row_sort_newest">Newest First</string>
+    <string name="add_row_add">Add to Home</string>
+    <string name="add_row_remove">Take Off Home</string>
+    <string name="add_row_preview_empty">No titles match these filters.</string>
+    <string name="arrange_home_title">Arrange Home</string>
+    <string name="arrange_home_subtitle">Your rows, from top to bottom as on Home. Move a row by the lines at its end.</string>
+    <string name="arrange_home_rename">Rename Row</string>
+    <string name="arrange_home_rename_reset">Use the Row\'s Own Name</string>
+    <string name="arrange_home_sort_apps">Sort Apps</string>
+    <string name="arrange_home_more">More Settings</string>
+    <string name="arrange_home_row_menu">More for This Row</string>
+    <string name="add_row_packs">Shared Collections</string>
+    <string name="add_row_pack_by">By %1$s</string>
+    <string name="add_row_pack_all">Add All</string>
+    <plurals name="add_row_collections">
+        <item quantity="one">%1$d collection</item>
+        <item quantity="other">%1$d collections</item>
+    </plurals>
+</resources>

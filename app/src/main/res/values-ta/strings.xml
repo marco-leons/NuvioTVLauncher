@@ -1002,8 +1002,6 @@
     <string name="addon_pending_collections_replace">%1$d தொகுப்பு(கள்) தற்போதைய தொகுப்புகளை மாற்றும்</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">முகப்பு பட்டியல்களை மறுவரிசைப்படுத்து</string>
-    <string name="catalog_order_subtitle">இது முகப்பில் பட்டியல் வரிசையை கட்டுப்படுத்தும் (கிளாசிக் + மாடர்ன் + கிரிட்).</string>
     <string name="catalog_order_follow_addons">ஆடான்கள் வரிசையைப் பின்பற்று</string>
     <string name="catalog_order_follow_addons_desc">பட்டியல்கள் ஆடான் மேனிபெஸ்ட் வரிசையைப் பின்பற்றும். தொகுப்புகளை இன்னும் ஆடான்களுக்கு இடையில் நகர்த்தலாம்.</string>
     <string name="catalog_order_empty">இன்னும் முகப்பு பட்டியல்கள் எதுவும் கிடைக்கவில்லை.</string>

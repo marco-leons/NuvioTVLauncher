@@ -1730,8 +1730,6 @@
     <string name="addon_confirm_total_catalogs">Catálogos: %1$d</string>
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
 
-    <string name="catalog_order_title">Reordenar Catálogos</string>
-    <string name="catalog_order_subtitle">Defina a ordem dos conteúdos na tela inicial.</string>
     <string name="catalog_order_follow_addons">Seguir ordem das Addons</string>
     <string name="catalog_order_follow_addons_desc">Catálogos seguem a ordem dos addons. Coleções podem mudar de addon.</string>
     <string name="catalog_order_empty">Nenhum catálogo disponível no momento.</string>

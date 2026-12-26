@@ -94,7 +94,6 @@
     <string name="home_rows_vod_continue_title">Continue Watching On Demand</string>
     <string name="home_rows_add_pick_subtitle">Pick one. It becomes its own row on Home.</string>
     <string name="home_rows_add_position">%1$d of %2$d</string>
-    <string name="home_rows_add_keys_main">OK to pick · Back to close</string>
     <string name="home_rows_add_keys_pick">OK to add · Back to go back</string>
     <string name="home_rows_pick_playlist_group_hint">A group from any of your playlists</string>
     <string name="home_rows_pick_my_group_hint">A group you made yourself</string>

@@ -22,6 +22,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.core.apps.AppFolderActions
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.livetv.home.LiveTvHomeActions
@@ -63,6 +64,7 @@ class InstalledAppMenuTest {
             every { this@mockk.apps } returns apps
             every { pageApps } returns apps
             every { homeApps } returns apps
+            every { folderActions(any(), any()) } returns AppFolderActions(emptyList(), apps, {}, {}, {}, {})
             coEvery { image(any(), any()) } returns icon
         }
     }
@@ -110,9 +112,9 @@ class InstalledAppMenuTest {
         }
     }
 
-    private val home = listOf("Move", "Hide from Home", "Pin to Sidebar", "Rename", "Change Icon", "Change Background", "App Details (Uninstall)")
-    private val page = listOf("Move", "Hide from Apps Page", "Pin to Sidebar", "Rename", "Change Icon", "App Details (Uninstall)")
-    private val gear = listOf("Move", "Hide from Quick Settings", "Pin to Sidebar", "Pin to Quick Settings", "Rename", "Change Icon", "App Details (Uninstall)")
+    private val home = listOf("Move", "Hide from Home", "Pin to Sidebar", "Rename", "Change Icon", "Change Background", "Put in Folder", "Lock with PIN", "App Details (Uninstall)")
+    private val page = listOf("Move", "Hide from Apps Page", "Pin to Sidebar", "Rename", "Change Icon", "Put in Folder", "Lock with PIN", "App Details (Uninstall)")
+    private val gear = listOf("Move", "Hide from Quick Settings", "Pin to Sidebar", "Pin to Quick Settings", "Rename", "Change Icon", "Put in Folder", "Lock with PIN", "App Details (Uninstall)")
 
     @Test fun `on Home`() { asTelevision(); home(); assertEquals(home, held("menu-home")) }
 

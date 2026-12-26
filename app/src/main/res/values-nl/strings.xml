@@ -1673,8 +1673,6 @@
     <string name="addon_confirm_total_addons">Totaal add-ons: %1$d</string>
     <string name="addon_confirm_total_catalogs">Totaal catalogi: %1$d</string>
     <string name="addon_catalogs_types">Catalogi: %1$d - Typen: %2$s</string>
-    <string name="catalog_order_title">Startcatalogi herschikken</string>
-    <string name="catalog_order_subtitle">Dit bepaalt de volgorde van catalogusrijen op het startscherm (Klassieke weergave + Moderne weergave + Rasterweergave).</string>
     <string name="catalog_order_follow_addons">Volgorde van add-ons volgen</string>
     <string name="catalog_order_follow_addons_desc">Catalogi volgen de volgorde van het add-onmanifest. Collecties kunnen nog steeds tussen add-ons worden verplaatst.</string>
     <string name="catalog_order_empty">Nog geen startcatalogi beschikbaar.</string>

@@ -8,6 +8,9 @@ to change a line, change the KDoc.
 
 - `AppBackgroundDialog.kt`
   - `AppBackgroundDialog()`: "Change background" for one app (long-press menu): pick a picture from the picture browser that fills Home while this app is highlighted on the Apps row, or...
+- `AppFolderDialogs.kt`
+  - `AppFolderRows()`: The folder rows of an app's menu: put it in one or take it out; on a folder, choose its apps or remove it.
+  - `FolderAppsDialog()`: Every app with a switch: on is in [folder].
 - `AppIconChoiceDialog.kt`
   - `AppIconChoiceDialog()`: "Change icon" for one app: follow the icon pack, use the app's own icon, pick an image from the in-app picture browser, or pick any icon from an installed ic...
 - `AppMoveMode.kt`
@@ -15,6 +18,9 @@ to change a line, change the KDoc.
   - `rememberAppMoveState()`
   - `appMoveKeys()`: Put on the list or grid that holds the apps.
   - `clampedStep()`: Steps [index] by [delta] but never past either end, so a long step near the edge still moves.
+- `AppPinDialog.kt`
+  - `AppPinDialog()`: Asks for the PIN of everything locked on this TV ([AppPin]) and calls [onUnlocked] once it is right.
+  - `AppPinEntry()`: The digits as dots in one box, with a button under it.
 - `AutoResizeText.kt`
   - `AutoResizeText()`: Single-line text that shrinks its font size to fit the available width instead of truncating with an ellipsis.
   - `WholeWordText()`: Text over a few lines that shrinks a little when a word is too long for its line, instead of breaking it in two ("Authenticato-r"); a longer word yet is cut...
@@ -104,7 +110,9 @@ to change a line, change the KDoc.
   - `ImdbRatingSourceLabel()`
 - `InstalledAppActionsDialog.kt`
   - `InstalledAppActionsDialog()`: Long-press on an app (a plain press opens it): move it (the Apps page and the Home row share one order; "Move" picks the app up and the D-pad carries it, lik...
+  - `AppLockRow()`: Locks the app or folder [id], or takes its lock off after the PIN.
   - `appMenuButtonColors()`: The colours of those buttons, for the other dialogs of the Apps menus.
+  - `AppNameDialog()`: A name for an app or folder, starting from [initial].
 - `InstalledAppCard.kt`
   - `InstalledAppCard()`: One app: its banner (or icon) with the name under it.
 - `InstalledAppsHomeRow.kt`
@@ -517,6 +525,8 @@ to change a line, change the KDoc.
   - `accentBrush()`
   - `createThemeBrush()`
   - `createFocusRingStyle()`
+- `LauncherOverlayTheme.kt`
+  - `LauncherOverlayTheme()`: The chosen theme for a small screen of its own over another app (Quick Settings, an app's PIN, a folder).
 - `LayoutMediaTokens.kt`
   - `NuvioLayoutTokens`
   - `NuvioMediaTokens`

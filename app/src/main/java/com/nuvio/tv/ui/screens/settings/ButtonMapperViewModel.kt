@@ -18,6 +18,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -32,6 +33,7 @@ class ButtonMapperViewModel @Inject constructor(
     val captureState: StateFlow<ButtonCaptureState> = captureController.state
     /** Every app on the device, for the "Open an app" choice. */
     val installedApps: StateFlow<List<InstalledApp>> = installedAppsRepository.apps
+        .map { list -> list.filter { it.folder == null } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     fun setMasterEnabled(enabled: Boolean) {

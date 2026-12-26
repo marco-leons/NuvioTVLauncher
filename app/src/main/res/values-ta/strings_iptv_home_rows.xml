@@ -84,7 +84,6 @@
     <string name="home_rows_vod_continue_title">On Demand இல் தொடர்ந்து பார்க்கவும்</string>
     <string name="home_rows_add_pick_subtitle">ஒன்றைத் தேர்ந்தெடுக்கவும். அது முகப்பில் அதன் சொந்த வரிசையாக மாறும்.</string>
     <string name="home_rows_add_position">%2$d இல் %1$d</string>
-    <string name="home_rows_add_keys_main">தேர்ந்தெடுக்க OK · மூட பின்</string>
     <string name="home_rows_add_keys_pick">சேர்க்க OK · திரும்பிச் செல்ல பின்</string>
     <string name="home_rows_pick_playlist_group_hint">உங்கள் பிளேலிஸ்ட்களில் எதிலிருந்தும் ஒரு குழு</string>
     <string name="home_rows_pick_my_group_hint">நீங்களே உருவாக்கிய குழு</string>

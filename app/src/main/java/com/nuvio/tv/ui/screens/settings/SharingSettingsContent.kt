@@ -65,7 +65,8 @@ internal fun SharingSettingsContent(
     initialFocusRequester: FocusRequester? = null,
     allowDetailAutofocus: Boolean = true,
     vm: SharingViewModel = hiltViewModel(),
-    live: LiveTvSettingsViewModel = hiltViewModel()
+    live: LiveTvSettingsViewModel = hiltViewModel(),
+    setup: ShareSetupViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
     val rules by vm.rules.collectAsState(); val profiles by vm.profileList.collectAsState()
@@ -99,6 +100,9 @@ internal fun SharingSettingsContent(
     var dialog by remember { mutableStateOf<SyncDialog?>(null) }
     var backupMessage by remember { mutableStateOf<String?>(null) }
     var pinWrong by remember { mutableStateOf(false) }
+    val setupMessage by setup.message.collectAsState(); val setupBusy by setup.busy.collectAsState(); val setupUndo by setup.canUndo.collectAsState()
+    var setupStep by remember { mutableStateOf<ShareSetupStep?>(null) }
+    LaunchedEffect(active) { setup.refresh() }
 
     val copyRow = remember { FocusRequester() }
     val viewFirst = remember { FocusRequester() }
@@ -326,6 +330,7 @@ internal fun SharingSettingsContent(
                         item(key = "backup_phone") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withLogins { dialog = SyncDialog.BackupPhone } }, modifier = indent)
                         }
+                        shareSetupRows(setupMessage, setupBusy, setupUndo, indent) { setup.clearMessage(); setupStep = it }
                     }
                     // ------------------------------------------------ Choices for each setting
                     if (!tabs.on) sectionHeader(SharingSections.CHOICES, context.getString(R.string.sharing_section_choices), context.getString(R.string.sharing_section_choices_summary),
@@ -409,6 +414,7 @@ internal fun SharingSettingsContent(
     }
 
     // ---------------------------------------------------------------- sync and backup dialogs
+    ShareSetupDialogs(setup, setupStep, onDone = { setupStep = null })
     drive.signIn?.let { prompt -> DriveSignInDialog(prompt = prompt, onCancel = { live.driveSync.cancelSignIn() }) }
     val close = { dialog = null }
     when (val d = dialog) {

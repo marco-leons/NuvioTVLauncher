@@ -33,6 +33,7 @@ internal object LauncherSettingsSync {
         Store("launcher_app_tile_shape"),
         Store("launcher_apps", perProfile = true),
         Store("launcher_apps_row", perProfile = true),
+        Store("launcher_app_locks"),
         // The picture itself is on this TV only.
         Store("launcher_apps_row_backdrop", local = setOf("wallpaper_file")),
         Store("launcher_clock"),
@@ -183,13 +184,14 @@ internal object LauncherSettingsSync {
     }
 
     /** The stores that read their file once and keep it in memory. */
-    private fun reloadStores(context: Context) {
+    internal fun reloadStores(context: Context) {
         com.nuvio.tv.core.apps.AppTileShapeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowSize.reload(context)
         com.nuvio.tv.core.apps.AppsRowOrientation.reload(context)
         com.nuvio.tv.core.apps.AppNameModeStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowBackdropStore.reload(context)
         com.nuvio.tv.core.apps.AppsRowVisibility.refresh()
+        com.nuvio.tv.core.apps.AppLocks.reload(context)
         com.nuvio.tv.core.apps.InstalledAppsRepository.settingsRestored.value++
         com.nuvio.tv.ui.screens.home.LauncherClockFormat.reload(context)
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)

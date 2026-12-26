@@ -1565,8 +1565,6 @@
   <string name="addon_pending_collections_updated">Οι συλλογές ενημερώθηκαν</string>
   <string name="addon_pending_collections_replace">%1$d συλλογές θα αντικαταστήσουν τις τρέχουσες συλλογές</string>
   <!-- CatalogOrderScreen -->
-  <string name="catalog_order_title">Αναδιάταξη καταλόγων αρχικής οθόνης</string>
-  <string name="catalog_order_subtitle">Ελέγχει τη σειρά των γραμμών καταλόγων στην Αρχική (Classic + Modern + Grid).</string>
   <string name="catalog_order_follow_addons">Ακολουθεί τη σειρά πρόσθετων</string>
   <string name="catalog_order_follow_addons_desc">Οι κατάλογοι ακολουθούν τη σειρά manifest των πρόσθετων. Οι συλλογές μπορούν ακόμη να μετακινηθούν μεταξύ πρόσθετων.</string>
   <string name="catalog_order_empty">Δεν υπάρχουν ακόμα διαθέσιμοι κατάλογοι αρχικής οθόνης.</string>

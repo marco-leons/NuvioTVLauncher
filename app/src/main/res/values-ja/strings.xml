@@ -1730,8 +1730,6 @@
     <string name="addon_confirm_total_catalogs">カタログの合計: %1$d</string>
     <string name="addon_catalogs_types">カタログ: %1$d - タイプ: %2$s</string>
 
-    <string name="catalog_order_title">ホームカタログを並び替え</string>
-    <string name="catalog_order_subtitle">ホームのカタログ行の順序を制御します(クラシック + モダン + グリッド)</string>
     <string name="catalog_order_follow_addons">アドオン順に従う</string>
     <string name="catalog_order_follow_addons_desc">カタログはアドオンマニフェストの順序に従います。コレクションはアドオン間で移動できます。</string>
     <string name="catalog_order_empty">ホームカタログはまだありません</string>

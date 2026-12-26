@@ -1173,8 +1173,6 @@
     <string name="addon_confirm_total_catalogs">Kataloger i alt: %1$d</string>
     <string name="addon_catalogs_types">Kataloger: %1$d – Typer: %2$s</string>
 
-    <string name="catalog_order_title">Omarranger hjem-kataloger</string>
-    <string name="catalog_order_subtitle">Dette styrer katalogrækkefølgen på Hjem (Klassisk + Moderne + Gitter).</string>
     <string name="catalog_order_follow_addons">Følg addon-rækkefølgen</string>
     <string name="catalog_order_follow_addons_desc">Kataloger følger addon-manifestets rækkefølge. Samlinger kan stadig flyttes mellem addons.</string>
     <string name="catalog_order_empty">Ingen hjem-kataloger tilgængelige endnu.</string>

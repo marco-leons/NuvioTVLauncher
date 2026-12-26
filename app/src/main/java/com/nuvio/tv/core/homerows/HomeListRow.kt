@@ -1,0 +1,159 @@
+package com.nuvio.tv.core.homerows
+
+import com.nuvio.tv.core.discover.DiscoverSlices
+import com.nuvio.tv.domain.model.TmdbCollectionFilters
+import com.nuvio.tv.domain.model.TmdbCollectionMediaType
+import com.nuvio.tv.domain.model.TmdbCollectionSort
+import com.nuvio.tv.domain.model.TmdbCollectionSource
+import com.nuvio.tv.domain.model.TmdbCollectionSourceType
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.encodeToString
+import kotlinx.serialization.json.Json
+import java.time.LocalDate
+
+internal const val HOME_ROW_NAME_LIMIT = 80
+private const val SLUG_LIMIT = 200
+private const val RAW_LIMIT = 4_000
+private const val FIRST_YEAR = 1880
+private const val LAST_YEAR = 2200
+private const val MOST_VOTES_TV = 50
+private const val MOST_VOTES_MOVIE = 200
+private const val FEWEST_VOTES = 5
+
+/** Where a row someone added from Add Row gets its titles. */
+@Serializable
+enum class HomeListKind { MDBLIST, TRAKT, TMDB_LIST, TMDB_COLLECTION, FILTER }
+
+/** What a row of the viewer's own filters shows. */
+@Serializable
+enum class HomeRowShow { ALL, MOVIES, SHOWS }
+
+@Serializable
+enum class HomeRowSort { POPULAR, RATING, NEWEST }
+
+/** The filters of Make Your Own. [genre] is the id of a genre in [DiscoverSlices]; [service] is TMDB's number of a streaming service. */
+@Serializable
+data class HomeRowFilter(
+    val show: HomeRowShow = HomeRowShow.ALL,
+    val genre: String? = null,
+    val service: Int? = null,
+    val region: String? = null,
+    val yearFrom: Int? = null,
+    val yearTo: Int? = null,
+    val minRating: Int? = null,
+    val language: String? = null,
+    val sort: HomeRowSort = HomeRowSort.POPULAR
+)
+
+/** One row added to Home from a public list, a film series or the viewer's own filters. */
+@Serializable
+data class HomeListRow(
+    val id: String = "",
+    val name: String,
+    val kind: HomeListKind,
+    /** MDBList: whose list it is, and its name in the address. */
+    val owner: String = "",
+    val slug: String = "",
+    /** Trakt's or TMDB's number of the list or the film series. */
+    val listId: Long = 0L,
+    val filter: HomeRowFilter? = null,
+    val addedAt: Long = 0L
+) {
+    /** The same for two rows that show the same thing, whatever they are called. */
+    val sourceKey: String
+        get() = when (kind) {
+            HomeListKind.MDBLIST -> "$kind:${owner.lowercase()}/${slug.lowercase()}"
+            HomeListKind.FILTER -> "$kind:$filter"
+            else -> "$kind:$listId"
+        }
+}
+
+private const val FOLDER_LIST = "mdblist"
+
+/** The catalog id of an MDBList list inside a collection's folder, where no kept row stands for it. */
+internal fun folderListId(owner: String, slug: String, name: String): String = "$FOLDER_LIST/$owner/$slug/$name"
+
+/** The list a [folderListId] names, or null for any other id. */
+internal fun folderList(catalogId: String): HomeListRow? {
+    val parts = catalogId.split("/", limit = 4)
+    if (parts.size < 4 || parts[0] != FOLDER_LIST) return null
+    return HomeListRow(name = parts[3].take(HOME_ROW_NAME_LIMIT), kind = HomeListKind.MDBLIST, owner = parts[1], slug = parts[2]).takeIf { it.usable() }
+}
+
+private val rowJson = Json { ignoreUnknownKeys = true; encodeDefaults = false }
+private val SLUG = Regex("[A-Za-z0-9_.~-]+")
+private val ROW_ID = Regex("[A-Za-z0-9-]{1,40}")
+private val REGION = Regex("[A-Z]{2}")
+private val LANGUAGE = Regex("[a-z]{2}")
+
+internal fun encodeHomeListRow(row: HomeListRow): String = rowJson.encodeToString(row)
+
+/** Null for anything that isn't a row this version can show: it may come from another device or from a shared setup. */
+internal fun decodeHomeListRow(raw: String): HomeListRow? {
+    if (raw.length > RAW_LIMIT) return null
+    val row = runCatching { rowJson.decodeFromString<HomeListRow>(raw) }.getOrNull() ?: return null
+    return row.takeIf { it.usable() }
+}
+
+internal fun HomeListRow.usable(): Boolean {
+    if (name.isBlank() || name.length > HOME_ROW_NAME_LIMIT || id.isNotEmpty() && !ROW_ID.matches(id)) return false
+    return when (kind) {
+        HomeListKind.MDBLIST -> listOf(owner, slug).all { it.length <= SLUG_LIMIT && SLUG.matches(it) && it.any(Char::isLetterOrDigit) }
+        HomeListKind.TRAKT -> listId > 0
+        HomeListKind.TMDB_LIST, HomeListKind.TMDB_COLLECTION -> listId in 1..Int.MAX_VALUE
+        HomeListKind.FILTER -> filter?.usable() == true
+    }
+}
+
+private fun HomeRowFilter.usable(): Boolean {
+    val years = FIRST_YEAR..LAST_YEAR
+    return (genre == null || DiscoverSlices.byId(genre) != null) &&
+        (service == null || service > 0) &&
+        (region == null || REGION.matches(region)) &&
+        (language == null || LANGUAGE.matches(language)) &&
+        (yearFrom == null || yearFrom in years) && (yearTo == null || yearTo in years) &&
+        (minRating == null || minRating in 1..9)
+}
+
+/** Whether [genre] has films, or series: TMDB has no series genre for a few of them. */
+internal fun HomeRowFilter.offers(type: TmdbCollectionMediaType): Boolean {
+    val movies = type == TmdbCollectionMediaType.MOVIE
+    val asked = show == HomeRowShow.ALL || show == (if (movies) HomeRowShow.MOVIES else HomeRowShow.SHOWS)
+    val slice = genre?.let(DiscoverSlices::byId) ?: return asked
+    return asked && (if (movies) slice.movie else slice.tv) != null
+}
+
+/** What TMDB is asked for: one question for films and one for series. */
+internal fun HomeRowFilter.sources(title: String, today: LocalDate = LocalDate.now()): List<TmdbCollectionSource> =
+    listOf(TmdbCollectionMediaType.MOVIE, TmdbCollectionMediaType.TV).filter(::offers).map { type ->
+        val movies = type == TmdbCollectionMediaType.MOVIE
+        val slice = genre?.let(DiscoverSlices::byId)
+        val genres = (if (movies) slice?.movie else slice?.tv)?.withGenres
+        val newest = sort == HomeRowSort.NEWEST
+        val until = yearTo?.let { LocalDate.of(it, 12, 31) }
+        TmdbCollectionSource(
+            sourceType = TmdbCollectionSourceType.DISCOVER,
+            title = title,
+            mediaType = type,
+            sortBy = when (sort) {
+                HomeRowSort.POPULAR -> TmdbCollectionSort.POPULAR_DESC
+                HomeRowSort.RATING -> TmdbCollectionSort.VOTE_AVERAGE_DESC
+                HomeRowSort.NEWEST -> if (movies) TmdbCollectionSort.RELEASE_DATE_DESC else TmdbCollectionSort.FIRST_AIR_DATE_DESC
+            }.value,
+            filters = TmdbCollectionFilters(
+                withGenres = genres,
+                releaseDateGte = yearFrom?.let { LocalDate.of(it, 1, 1).toString() },
+                releaseDateLte = (if (newest) minOf(until ?: today, today) else until)?.toString(),
+                voteAverageGte = minRating?.toDouble(),
+                // A title only a handful of people rated says nothing about how good it is.
+                voteCountGte = when {
+                    sort == HomeRowSort.RATING || minRating != null -> if (movies) MOST_VOTES_MOVIE else MOST_VOTES_TV
+                    newest -> FEWEST_VOTES
+                    else -> null
+                },
+                withOriginalLanguage = language,
+                watchRegion = region.takeIf { service != null },
+                withWatchProviders = service?.toString()
+            )
+        )
+    }

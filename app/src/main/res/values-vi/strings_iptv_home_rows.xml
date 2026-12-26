@@ -62,7 +62,6 @@
     <string name="home_rows_vod_continue_title">"Xem tiếp On Demand"</string>
     <string name="home_rows_add_pick_subtitle">"Chọn một mục. Nó sẽ thành một hàng riêng trên Trang chủ."</string>
     <string name="home_rows_add_position">"%1$d / %2$d"</string>
-    <string name="home_rows_add_keys_main">"OK để chọn · Quay lại để đóng"</string>
     <string name="home_rows_add_keys_pick">"OK để thêm · Quay lại để trở về"</string>
     <string name="home_rows_pick_playlist_group_hint">"Một nhóm từ bất kỳ danh sách phát nào của bạn"</string>
     <string name="home_rows_pick_my_group_hint">"Một nhóm bạn tự tạo"</string>

@@ -1725,8 +1725,6 @@
     <string name="addon_confirm_total_catalogs">Ukupno kataloga: %1$d</string>
     <string name="addon_catalogs_types">Katalozi: %1$d - Tipovi: %2$s</string>
 
-    <string name="catalog_order_title">Reorganizuj početne kataloge</string>
-    <string name="catalog_order_subtitle">Ovo kontroliše redosled redova kataloga na Početnoj (Klasični + Moderan + Mreža).</string>
     <string name="catalog_order_follow_addons">Prati redosled dodataka</string>
     <string name="catalog_order_follow_addons_desc">Katalozi prate manifest redosled dodataka. Kolekcije se i dalje mogu premeštati između dodataka.</string>
     <string name="catalog_order_empty">Još nema dostupnih početnih kataloga.</string>

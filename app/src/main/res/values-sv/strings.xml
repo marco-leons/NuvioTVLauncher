@@ -1211,8 +1211,6 @@
     <string name="addon_pending_collections_replace">Dina nuvarande samlingar kommer att ersättas. Antal nya samlingar: %1$d</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Ordna om katalogerna på startsidan</string>
-    <string name="catalog_order_subtitle">Bestäm i vilken ordning katalograderna visas på startsidan i klassisk layout, modern layout och rutnätslayout.</string>
     <string name="catalog_order_follow_addons">Följ tilläggens ordning</string>
     <string name="catalog_order_follow_addons_desc">Katalogerna följer ordningen i tilläggens manifest. Samlingar kan fortfarande flyttas mellan tillägg.</string>
     <string name="catalog_order_empty">Det finns ännu inga kataloger för startsidan.</string>

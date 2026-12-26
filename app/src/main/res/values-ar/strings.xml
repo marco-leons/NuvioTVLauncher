@@ -1517,8 +1517,6 @@
     <string name="addon_catalogs_types">القوائم: %1$d - الأنواع: %2$s</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">إعادة ترتيب القوائم الرئيسية</string>
-    <string name="catalog_order_subtitle">يتحكم في ترتيب صفوف القوائم على الصفحة الرئيسية (كلاسيكي + حديث + شبكي).</string>
     <string name="catalog_order_follow_addons">اتباع ترتيب الإضافات</string>
     <string name="catalog_order_follow_addons_desc">تتبع القوائم ترتيب بيان الإضافة، لكن ما زال بإمكانك نقل المجموعات بين الإضافات.</string>
     <string name="catalog_order_empty">لا توجد قوائم رئيسية متاحة بعد.</string>

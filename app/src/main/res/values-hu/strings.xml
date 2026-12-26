@@ -1687,8 +1687,6 @@
     <string name="addon_confirm_total_addons">Összes kiegészítő: %1$d</string>
     <string name="addon_confirm_total_catalogs">Összes katalógus: %1$d</string>
     <string name="addon_catalogs_types">Katalógusok: %1$d – Típusok: %2$s</string>
-    <string name="catalog_order_title">A kezdőlap katalógusainak sorrendje</string>
-    <string name="catalog_order_subtitle">A kezdőlap katalógusainak sorrendjét módosítja (Klasszikus + Modern + Rács).</string>
     <string name="catalog_order_follow_addons">Kiegészítők sorrendjének követése</string>
     <string name="catalog_order_follow_addons_desc">A katalógusok a kiegészítők manifest sorrendjét követik. A gyűjtemények továbbra is mozgathatók a kiegészítők között.</string>
     <string name="catalog_order_empty">Még nincsenek elérhető katalógusok.</string>

@@ -1465,8 +1465,6 @@
     <string name="addon_confirm_total_addons">মোট অ্যাডন: %1$d</string>
     <string name="addon_confirm_total_catalogs">মোট ক্যাটালগ: %1$d</string>
     <string name="addon_catalogs_types">ক্যাটালগ: %1$d - ধরন: %2$s</string>
-    <string name="catalog_order_title">হোম ক্যাটালগ রিঅর্ডার করুন</string>
-    <string name="catalog_order_subtitle">এটি হোমে (Classic + Modern + Grid) ক্যাটালগ সারির ক্রম নিয়ন্ত্রণ করে।</string>
     <string name="catalog_order_follow_addons">অ্যাডনের ক্রম অনুসরণ করুন</string>
     <string name="catalog_order_follow_addons_desc">ক্যাটালগগুলো অ্যাডন ম্যানিফেস্টের ক্রম অনুসরণ করে। কালেকশনগুলোকে এখনও অ্যাডনগুলোর মধ্যে সরানো যাবে।</string>
     <string name="catalog_order_empty">এখনও কোনো হোম ক্যাটালগ উপলব্ধ নেই।</string>

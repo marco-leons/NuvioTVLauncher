@@ -4,10 +4,12 @@ import android.graphics.Bitmap
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 /** Shared by the Apps page and the Home row. */
@@ -27,11 +29,27 @@ class InstalledAppsViewModel @Inject constructor(
 
     /** The apps the Apps page shows (apps hidden from the Home row are there, dimmed). */
     val pageApps: StateFlow<List<InstalledApp>> = apps
-        .map { list -> list.filterNot { it.hiddenOnPage } }
+        .map { list -> list.tiles().filterNot { it.hiddenOnPage } }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 
     suspend fun image(app: InstalledApp, shape: AppTileShape = AppTileShapeStore.shape.value): Bitmap? = repository.image(app, shape)
     fun launch(app: InstalledApp) = repository.launch(app)
+    /** Opens [app] from the open folder [folderId]: the PIN given for a locked folder is not asked again for its apps. */
+    fun launchFrom(folderId: String, app: InstalledApp): Boolean {
+        if (repository.locks(folderId)) AppGate.grant(app.packageName)
+        return repository.launch(app)
+    }
+    fun setFolderOrder(folderId: String, ids: List<String>) { viewModelScope.launch { repository.setFolderOrder(folderId, ids) } }
+
+    /** What the folder rows of [app]'s menu do. [onLeaving]: it is about to leave the row or page it was held on. */
+    fun folderActions(app: InstalledApp, onLeaving: () -> Unit = {}) = AppFolderActions(
+        folders = repository.folders.value,
+        choices = repository.choicesFor(app.packageName),
+        put = { folderId -> onLeaving(); viewModelScope.launch { repository.moveToFolder(app.packageName, folderId) } },
+        create = { name -> onLeaving(); viewModelScope.launch { repository.createFolder(name, app.packageName) } },
+        takeOut = { app.inFolder?.let { id -> viewModelScope.launch { repository.setFolderApps(id, repository.appsIn(id) - app.packageName) } } },
+        setApps = { apps -> viewModelScope.launch { repository.setFolderApps(app.packageName, apps) } }
+    )
     /** Moves [app] within the Home row: hidden apps are stepped over. */
     fun move(app: InstalledApp, delta: Int) = repository.move(apps.value, app, delta, skipHidden = true)
     /** Moves [app] within the Apps page: apps hidden from it are stepped over. */
@@ -61,6 +79,18 @@ class InstalledAppsViewModel @Inject constructor(
         setGlobalPack = { repository.setIconPack(it) }
     )
 }
+
+/** The folder rows of an app's menu, so the menu stays free of Android and Hilt. The menu asks for the PIN where one is needed. */
+class AppFolderActions(
+    val folders: List<AppFolder>,
+    /** What can go in the folder that was held. */
+    val choices: Flow<List<InstalledApp>>,
+    val put: (folderId: String) -> Unit,
+    val create: (name: String) -> Unit,
+    val takeOut: () -> Unit,
+    /** Makes these the folder's apps; none removes it. */
+    val setApps: (List<String>) -> Unit
+)
 
 /** The actions behind the "Change icon" dialog, so the dialog itself stays free of Android and Hilt. */
 class AppIconChooser(

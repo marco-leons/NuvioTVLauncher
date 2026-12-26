@@ -4,6 +4,7 @@ import com.nuvio.tv.core.discover.DiscoverCatalogProvider
 import com.nuvio.tv.core.discover.DiscoverMixCatalogProvider
 import com.nuvio.tv.core.discover.ask.AskCatalogProvider
 import com.nuvio.tv.domain.model.Addon
+import com.nuvio.tv.domain.model.AddonCatalogCollectionSource
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.catalogRowLegacyKey
@@ -36,6 +37,9 @@ interface BuiltInCatalogProvider {
 
     /** The collection a folder page opens from, which may hold more folders than Home shows. */
     fun collectionForFolders(collectionId: String): Collection? = null
+
+    /** The add-on, with its one catalog, that a collection's folder shows from here without a row on Home. */
+    fun folderAddon(source: AddonCatalogCollectionSource): Addon? = null
 
     fun handles(baseUrl: String?): Boolean
 
@@ -73,6 +77,8 @@ class BuiltInCatalogs @Inject constructor(
 
     fun collectionForFolders(collectionId: String): Collection? =
         providers.firstNotNullOfOrNull { it.collectionForFolders(collectionId) }
+
+    fun folderAddon(source: AddonCatalogCollectionSource): Addon? = providers.firstNotNullOfOrNull { it.folderAddon(source) }
 
     fun withDefaultFirst(savedKeys: List<String>): List<String> {
         val placed = savedKeys.toMutableList()

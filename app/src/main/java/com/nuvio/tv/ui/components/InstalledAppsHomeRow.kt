@@ -171,6 +171,7 @@ fun InstalledAppsHomeRow(
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { viewModel.setPinned(app, it) },
             canChangeBackground = true,
+            folders = viewModel.folderActions(app) { hiddenFrom = app.packageName to index },
             onDismiss = { actionsFor = null }
         )
     }

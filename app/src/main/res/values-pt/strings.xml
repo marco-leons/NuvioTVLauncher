@@ -1278,7 +1278,6 @@
     <string name="addon_confirm_total_addons">"Total de extensões: %1$d"</string>
     <string name="addon_confirm_total_catalogs">"Total de catálogos: %1$d"</string>
     <string name="addon_catalogs_types">"Catálogos: %1$d - Tipos: %2$s"</string>
-    <string name="catalog_order_title">"Reordenar catálogos do Início"</string>
     <string name="catalog_order_follow_addons">"Seguir a ordem das extensões"</string>
     <string name="catalog_order_empty">"Ainda não há catálogos de Início disponíveis."</string>
     <string name="catalog_order_disabled_on_home">"Desativado no Início"</string>
@@ -2942,7 +2941,6 @@
     <string name="addon_confirm_subtitle">"Foram feitas as seguintes alterações a partir do telemóvel:"</string>
     <string name="addon_refresh_default_subtitle">"Obter as alterações mais recentes das extensões do perfil atual"</string>
     <string name="addon_pending_collections_replace">"%1$d coleção(ões) vão substituir as coleções atuais"</string>
-    <string name="catalog_order_subtitle">"Isto controla a ordem das filas de catálogos no ecrã principal (Clássico + Moderno + Grelha)."</string>
     <string name="catalog_order_follow_addons_desc">"Os catálogos seguem a ordem do manifesto da extensão. As coleções continuam a poder ser movidas entre extensões."</string>
     <string name="debrid_stale_stream">"Este resultado Debrid expirou. A atualizar os streams."</string>
     <string name="p2p_consent_body">"Este stream usa tecnologia peer-to-peer (P2P). Ao ativar o P2P, reconhece e aceita que:\n\n\u2022 O seu endereço IP ficará visível para outros pares na rede\n\u2022 É o único responsável pelos conteúdos a que acede\n\u2022 Confirma que tem o direito legal de ver este conteúdo na sua jurisdição\n\u2022 O Nuvio não aloja, distribui nem controla qualquer conteúdo P2P\n\u2022 O Nuvio não assume qualquer responsabilidade por consequências legais do seu uso de streaming P2P\n\nUse esta funcionalidade inteiramente por sua conta e risco. O P2P pode ser desativado a qualquer momento nas Definições."</string>

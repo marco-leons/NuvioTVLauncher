@@ -233,9 +233,12 @@ class LauncherAccessibilityService : AccessibilityService() {
         wake?.onWindow(pkg, className)
         if (pkg == packageName) {
             delivery.onOtherApplicationWindow()
+            if (className == MainActivity::class.java.name) com.nuvio.tv.core.apps.AppGate.nuvioInFront()
             return
         }
         com.nuvio.tv.core.apps.RecentApps.note(this, pkg)
+        val gate = com.nuvio.tv.core.apps.AppGate
+        if (gate.watches(this) && isApplicationActivity(pkg, className) && gate.cover(this, pkg)) return
         fireCover?.let { cover ->
             // Fire TV never makes this the Home app: Amazon's home is always covered and replaced.
             if (LauncherSetup.accessibilityFallbackAllowed(this)) cover.onWindow(pkg)
