@@ -663,6 +663,7 @@ fun PlayerRuntimeController.onEvent(
             } else {
                 SeekParameters.NEXT_SYNC
             }
+            showSubtitlesForSkipBack(target)
             seekPlaybackTo(target, seekParameters)
             updatePlaybackTimeline(currentPosition = target)
             scheduleProgressSyncAfterSeek()
@@ -704,6 +705,7 @@ fun PlayerRuntimeController.onEvent(
                     updatePlaybackTimeline(currentPosition = currentPlaybackPositionMs() ?: 0L)
                     return
                 }
+                showSubtitlesForSkipBack(target)
                 seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
                 updatePlaybackTimeline(currentPosition = target)
                 pendingPreviewSeekPosition = null
@@ -720,6 +722,7 @@ fun PlayerRuntimeController.onEvent(
             if (_playbackTimeline.value.isLive && !isYouTubeLive) return
             pendingPreviewSeekPosition = null
             val target = if (isPartyControlLocked) ownSeekTarget(event.position) ?: return else event.position
+            showSubtitlesForSkipBack(target)
             seekPlaybackTo(target, SeekParameters.CLOSEST_SYNC)
             updatePlaybackTimeline(currentPosition = target)
             scheduleProgressSyncAfterSeek()

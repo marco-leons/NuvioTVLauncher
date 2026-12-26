@@ -16,7 +16,7 @@ fun PlayerRuntimeController.scheduleHideControls() {
             !_uiState.value.showSubtitleTimingDialog &&
             !_uiState.value.showEpisodesPanel && !_uiState.value.showSourcesPanel &&
             !_uiState.value.showChaptersPanel &&
-            !_uiState.value.showPartyPanel &&
+            !_uiState.value.showPartyPanel && _uiState.value.recap == null &&
             !_uiState.value.showStreamInfoOverlay) {
             _uiState.update { it.copy(showControls = false) }
         }
@@ -121,13 +121,14 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
     }
 
     _uiState.update { it.copy(showPauseOverlay = false) }
+    loadEpisodeCast()
     pauseOverlayJob = scope.launch {
         delay(pauseOverlayDelayMs)
         val s = _uiState.value
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
             s.showSpeedDialog || s.showZoomDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
             s.showSourcesPanel || s.showChaptersPanel || s.showAudioOverlay || s.showYouTubePanel || s.showStreamInfoOverlay ||
-            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel
+            s.showSubtitleTimingDialog || s.showSubtitleDelayOverlay || s.showPartyPanel || s.recap != null
         if (!s.isPlaying && s.pauseOverlayEnabled && s.error == null && !anyPanelOpen) {
             _uiState.update { it.copy(showPauseOverlay = true, showControls = false) }
         }

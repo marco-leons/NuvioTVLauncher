@@ -8,7 +8,8 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonObject
 
-data class AskPrompt(val system: String, val user: String)
+/** What is sent, and the [schema] the answer has to follow. */
+data class AskPrompt(val system: String, val user: String, val schema: JsonObject = askAnswerSchema)
 
 internal const val ASK_MAX_QUESTION = 500
 internal const val ASK_MAX_LIKED = 30
@@ -70,7 +71,7 @@ internal fun buildAskPrompt(question: String, taste: AskTaste, answerLanguage: S
     return AskPrompt(system, user)
 }
 
-private fun strings(vararg values: String) = JsonArray(values.map(::JsonPrimitive))
+internal fun strings(vararg values: String) = JsonArray(values.map(::JsonPrimitive))
 
 internal val askAnswerSchema: JsonObject = buildJsonObject {
     put("type", "object")

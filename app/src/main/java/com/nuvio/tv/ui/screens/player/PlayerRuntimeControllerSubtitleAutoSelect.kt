@@ -6,6 +6,7 @@ import androidx.media3.common.Player
 import kotlinx.coroutines.flow.update
 
 internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailableTracks() {
+    offerTranslatedSubtitle()
     val subtitlesOffInSettings =
         _uiState.value.subtitleStyle.preferredLanguage.trim().equals("none", ignoreCase = true)
     if (com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(contentId) &&

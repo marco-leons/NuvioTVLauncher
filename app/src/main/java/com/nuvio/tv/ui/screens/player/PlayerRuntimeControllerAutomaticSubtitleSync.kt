@@ -58,7 +58,8 @@ internal fun PlayerRuntimeController.autoSyncExtractorsFactory(
     headers: Map<String, String>,
 ): ExtractorsFactory {
     AutoSyncPreferences.ensureLoaded(context)
-    if (!AutoSyncPreferences.isEnabled(context)) return delegate
+    // The recap and the translated subtitles read the video's own subtitles as they load.
+    if (!AutoSyncPreferences.isEnabled(context)) return if (TRANSLATED_SUBTITLES.on(context).value || RECAP_IN_PLAYER.on(context).value) AutoSyncExtractorsFactory(delegate, url) else delegate
     AudioSyncFallback.initialize(context)
     val audioDelegate = if (AudioSyncSettings.fallbackEnabled.value) {
         AudioSyncTaps.wrapExtractors(delegate, url)
@@ -114,7 +115,7 @@ internal fun PlayerRuntimeController.maybeRunAutomaticSubtitleSync(
 ) {
     AutoSyncPreferences.ensureLoaded(context)
     if (!AutoSyncPreferences.isEnabled(context)) return
-    if (selectedSubtitle.lang.isBlank()) return
+    if (selectedSubtitle.lang.isBlank() || selectedSubtitle.isTranslated) return
     if (!currentStreamUrl.startsWith("http://", ignoreCase = true) &&
         !currentStreamUrl.startsWith("https://", ignoreCase = true)
     ) {

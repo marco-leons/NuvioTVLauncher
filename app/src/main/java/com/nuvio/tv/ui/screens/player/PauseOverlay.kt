@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -166,6 +167,8 @@ private fun PauseMetadataView(
     cast: List<MetaCastMember>,
     onCastSelected: (MetaCastMember) -> Unit
 ) {
+    val castContext = LocalContext.current
+    val photos by remember { CAST_WITH_PHOTOS.on(castContext) }.collectAsState()
     Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.Bottom
@@ -256,13 +259,16 @@ private fun PauseMetadataView(
                         textDirection = description.contentTextDirection()
                     ),
                     color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 3,
+                    maxLines = if (photos) 2 else 3, // The photos need the room
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.padding(top = NuvioTheme.spacing.lg)
                 )
             }
 
-            if (cast.isNotEmpty()) {
+            if (cast.isNotEmpty() && photos) {
+                Spacer(modifier = Modifier.height(20.dp))
+                PauseCastPhotos(mergePauseCast(cast), onCastSelected)
+            } else if (cast.isNotEmpty()) {
                 Spacer(modifier = Modifier.height(20.dp))
 
                 Text(

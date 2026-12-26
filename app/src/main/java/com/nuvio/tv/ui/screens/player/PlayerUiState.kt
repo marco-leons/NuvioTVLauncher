@@ -82,6 +82,8 @@ data class PlayerUiState(
     val logo: String? = null,
     val description: String? = null,
     val castMembers: List<MetaCastMember> = emptyList(),
+    /** Who is in the episode playing, once it was looked up for the pause screen. */
+    val episodeCast: EpisodeCast? = null,
     val showControls: Boolean = true,
     val showSeekOverlay: Boolean = false,
     val pendingPreviewSeekPosition: Long? = null,
@@ -200,6 +202,8 @@ data class PlayerUiState(
     val episodeStreamsEpisode: Int? = null,
     val episodeStreamsTitle: String? = null,
     val showPartyPanel: Boolean = false,
+    /** The recap window, while it is open. */
+    val recap: PlayerRecap? = null,
     val partyBehind: Boolean = false,
     val partyBehindMs: Long? = null,
     // Stream sources side panel (for switching streams during playback)

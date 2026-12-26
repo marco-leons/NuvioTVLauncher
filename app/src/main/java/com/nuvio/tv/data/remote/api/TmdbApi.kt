@@ -94,6 +94,15 @@ interface TmdbApi {
         @Query("language") language: String? = null
     ): Response<TmdbAggregateCreditsResponse>
 
+    @GET("tv/{tv_id}/season/{season_number}/episode/{episode_number}/credits")
+    suspend fun getTvEpisodeCredits(
+        @Path("tv_id") tvId: Int,
+        @Path("season_number") season: Int,
+        @Path("episode_number") episode: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String? = null
+    ): Response<TmdbEpisodeCreditsResponse>
+
     @GET("movie/{movie_id}/images")
     suspend fun getMovieImages(
         @Path("movie_id") movieId: Int,
@@ -599,6 +608,13 @@ data class TmdbNetwork(
 data class TmdbCreditsResponse(
     @Json(name = "cast") val cast: List<TmdbCastMember>? = null,
     @Json(name = "crew") val crew: List<TmdbCrewMember>? = null
+)
+
+/** The regulars who are in an episode, and its guests. */
+@JsonClass(generateAdapter = true)
+data class TmdbEpisodeCreditsResponse(
+    @Json(name = "cast") val cast: List<TmdbCastMember>? = null,
+    @Json(name = "guest_stars") val guestStars: List<TmdbCastMember>? = null
 )
 
 @JsonClass(generateAdapter = true)

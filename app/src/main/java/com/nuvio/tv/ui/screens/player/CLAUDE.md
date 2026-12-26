@@ -7,6 +7,7 @@ Came with NuvioPlusIPTV (from NuvioTV). Files and declarations: `docs/MAP.md`.
 - `PlayerRuntimeController.kt` holds the state; each topic is its own `PlayerRuntimeController<Topic>.kt` file of
   extension functions (Initialization, Tracks, Streams, PlaybackEvents, Mpv, Scrobble, ErrorRecovery, ...).
   New behaviour goes in the topic's file, or a new topic file, not the controller itself.
+- A new button goes in the `PlayerButton` enum (`PlayerButtons.kt`) and gets its action in `PlayerControlsOverlay`'s `actions`; the viewer can move and hide it.
 - Engines: ExoPlayer (`PlayerMediaSourceFactory`, the `*DataSource` and `Bdav*` readers for discs) and mpv
   (`Mpv*`, `NuvioMpvSurfaceView`); `PlayerRuntimeControllerEngineFailover` switches between them.
 - Overlays and side panels: `*Overlay.kt`, `*SidePanel.kt`; subtitles `Subtitle*.kt`, `PlayerLibassCompat.kt`.

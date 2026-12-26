@@ -272,6 +272,20 @@ internal class AskEngine(
                 ?: AskSummaryOutcome.Failed(AskFailure.BAD_ANSWER)
         }
 
+    suspend fun recap(config: AskConfig, material: RecapMaterial, answerLanguage: String): AskSummaryOutcome =
+        when (val reply = reply(config, buildRecapPrompt(material, answerLanguage))) {
+            is AskReply.Failed -> AskSummaryOutcome.Failed(reply.failure)
+            is AskReply.Text -> parseRecap(reply.text)?.let { AskSummaryOutcome.Written(it) }
+                ?: AskSummaryOutcome.Failed(if (reply.cutOff) AskFailure.CUT_OFF else AskFailure.BAD_ANSWER)
+        }
+
+    suspend fun translate(config: AskConfig, lines: List<String>, language: String, title: String): AskTranslation =
+        when (val reply = reply(config, buildTranslatePrompt(lines, language, title))) {
+            is AskReply.Failed -> AskTranslation.Failed(reply.failure)
+            is AskReply.Text -> parseTranslation(reply.text, lines.size).takeIf { it.isNotEmpty() }?.let { AskTranslation.Lines(it) }
+                ?: AskTranslation.Failed(if (reply.cutOff) AskFailure.CUT_OFF else AskFailure.BAD_ANSWER)
+        }
+
     suspend fun testKey(config: AskConfig): AskKeyTest = try {
         AskConnectors.parseKeyTest(config, transport.send(AskConnectors.modelsRequest(config)))
     } catch (_: IOException) {
@@ -422,6 +436,21 @@ class AskService @Inject constructor(
         val taste = (tasteSources.firstOrNull()?.taste() ?: AskTaste()).copy(summary = null)
         if (taste.likedTitles.isEmpty() && taste.dislikedTitles.isEmpty()) return AskSummaryOutcome.Failed(AskFailure.NOTHING_FOUND)
         return engine.writeSummary(config, taste, answerLanguage())
+    }
+
+    /** Whether an AI is set up to ask. */
+    suspend fun ready(): Boolean = vault.current().activeConfig != null
+
+    /** What happened so far. Only [material] leaves the box: the title, earlier episodes' descriptions and lines that were already spoken. */
+    suspend fun recap(material: RecapMaterial): AskSummaryOutcome {
+        val config = vault.current().activeConfig ?: return AskSummaryOutcome.Failed(AskFailure.NO_KEY)
+        return engine.recap(config, material, answerLanguage())
+    }
+
+    /** Subtitle [lines] in the language of [locale], by their place in the list. Only the lines and the [title] leave the box. */
+    suspend fun translate(lines: List<String>, locale: Locale, title: String): AskTranslation {
+        val config = vault.current().activeConfig ?: return AskTranslation.Failed(AskFailure.NO_KEY)
+        return engine.translate(config, lines, askAnswerLanguage(locale), title)
     }
 
     private fun answerLanguage(): String {

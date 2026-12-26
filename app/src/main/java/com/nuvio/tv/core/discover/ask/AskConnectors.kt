@@ -77,9 +77,9 @@ internal object AskConnectors {
                 AskProvider.CHATGPT, AskProvider.OPENROUTER -> putJsonObject("response_format") {
                     put("type", "json_schema")
                     putJsonObject("json_schema") {
-                        put("name", "titles")
+                        put("name", "answer")
                         put("strict", true)
-                        put("schema", askAnswerSchema)
+                        put("schema", prompt.schema)
                     }
                 }
                 AskProvider.GROQ -> putJsonObject("response_format") { put("type", "json_object") }
@@ -105,7 +105,7 @@ internal object AskConnectors {
                 config.provider.effort?.let { put("effort", it) }
                 putJsonObject("format") {
                     put("type", "json_schema")
-                    put("schema", askAnswerSchema)
+                    put("schema", prompt.schema)
                 }
             }
         }
@@ -130,7 +130,7 @@ internal object AskConnectors {
             putJsonObject("generationConfig") {
                 put("maxOutputTokens", ASK_MAX_OUTPUT_TOKENS)
                 put("responseMimeType", "application/json")
-                put("responseJsonSchema", askAnswerSchema)
+                put("responseJsonSchema", prompt.schema)
                 config.provider.questionThinking?.takeIf { model == config.provider.questionModel }?.let {
                     putJsonObject("thinkingConfig") { put("thinkingLevel", it) }
                 }

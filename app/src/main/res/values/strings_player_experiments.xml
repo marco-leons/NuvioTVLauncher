@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_section_player">Player</string>
+
+    <string name="subtitles_on_skip_back">Subtitles When You Skip Back</string>
+    <string name="subtitles_on_skip_back_sub">With subtitles off, skipping back up to a minute shows them for the part you missed. They go away once you are back where you were.</string>
+
+    <string name="translated_subtitles">Translated Subtitles</string>
+    <string name="translated_subtitles_sub">When there are no subtitles in your language, AI translates the ones there are while you watch. The lines and the title go to the AI you set up in Discover, with your own key, which can cost money.</string>
+    <string name="translated_subtitles_name">Translated by AI</string>
+    <string name="translated_subtitles_stopped">Translating the subtitles stopped. %1$s</string>
+    <string name="translated_subtitles_nothing">The subtitles to translate from could not be read.</string>
+
+    <string name="recap_in_player">Recap Button</string>
+    <string name="recap_in_player_sub">A button in the player tells you what happened up to where you are, without spoilers. It reads the subtitles and the earlier episodes\' descriptions, with the AI you set up in Discover and your own key, which can cost money.</string>
+    <string name="recap_title">Recap Up to Here</string>
+    <string name="recap_writing">Writing the recap…</string>
+    <string name="recap_nothing_to_go_on">There is nothing to make a recap from: no subtitles that can be read, and no descriptions of earlier episodes.</string>
+
+    <string name="cast_with_photos">Cast When Paused</string>
+    <string name="cast_with_photos_sub">The pause screen shows who is in the episode or movie, with a photo, name and character.</string>
+
+    <string name="player_buttons">Player Buttons</string>
+    <string name="player_buttons_sub">Put the player\'s buttons in the order you like and hide the ones you don\'t use. Each profile has its own.</string>
+    <string name="player_buttons_front_note">Always in the row, when the video has it.</string>
+    <string name="player_buttons_behind_note">Shows after you press the arrow.</string>
+    <string name="player_buttons_hidden_note">Not in the player until you show it again.</string>
+    <string name="player_buttons_more_note">What comes after the arrow stays out of sight until you press it.</string>
+    <string name="player_buttons_reset">Reset</string>
+</resources>

@@ -89,7 +89,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 332 in 197 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 334 in 199 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -222,7 +222,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/party/`
   - `PartyDetails.kt` ×2
 - `ui/screens/player/`
+  - `PlayerButtonsEditor.kt`
   - `PlayerNuTubeQuality.kt`
+  - `RecapDialog.kt`
 - `ui/screens/plugin/`
   - `PluginScreen.kt`
 - `ui/screens/profile/`
@@ -512,6 +514,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconSplashPreview.kt`
   - `AppTileStyleDialog.kt`
+  - `ArrangeStrip.kt`
   - `DebridSettingsAuth.kt`
   - `DebridSettingsDialogs.kt`
   - `DiagnosticsCard.kt`
@@ -526,7 +529,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `SettingsSearchField.kt`
   - `SupportersContributorsScreen.kt` ×4
   - `ThemeSettingsScreen.kt`
-  - `TopBarEditor.kt`
   - `TrackingProviderDialogs.kt`
   - `UsenetSourcesCard.kt`
 - `ui/screens/stream/`

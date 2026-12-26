@@ -124,6 +124,11 @@ Everything since 1.3.0-beta.1.
 - Experimental: notifications can pop up for a moment over other apps. Off by default.
 - Experimental: the screensaver can show aerial videos, famous paintings, a sky with the weather outside, or only a clock that moves around a black screen. Off by default.
 - Experimental: after a while without the remote the picture dims, and then the TV goes to standby. Off by default.
+- Experimental: with subtitles off, skipping back shows them for the part you missed. Off by default.
+- Experimental: when there are no subtitles in your language, AI can translate the ones there are while you watch, with your own key. Off by default.
+- Experimental: a button in the player tells you what happened up to where you are, without spoilers, with your own AI key. Off by default.
+- Experimental: the pause screen can show who is in the episode, with photos. Off by default.
+- The player's buttons can be moved and hidden, for each profile: Experimental > Settings > Player Buttons.
 - Mute an app's notifications: hold OK on a notification, or on the app. Muted apps are listed in Experimental > Settings.
 
 ## 1.3.0-beta.1

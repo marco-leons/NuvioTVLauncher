@@ -47,6 +47,7 @@ internal object LauncherSettingsSync {
         Store("launcher_menu_names"),
         Store("launcher_menu_logo"),
         Store(com.nuvio.tv.launcher.ExperimentalSettings.PREFS),
+        Store(com.nuvio.tv.ui.screens.player.PlayerButtons.PREFS, perProfile = true),
         Store("launcher_muted_apps"),
         Store("launcher_settings_tabs"),
         Store("launcher_home_size"),
@@ -208,6 +209,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.launcher.LauncherMenuLogo.reload(context)
         com.nuvio.tv.launcher.ExperimentalSettings.reload(context)
+        com.nuvio.tv.ui.screens.player.PlayerButtons.reload()
         com.nuvio.tv.core.notification.MutedApps.reload(context)
         com.nuvio.tv.ui.screens.settings.SettingsTabsOption.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSize.reload(context)

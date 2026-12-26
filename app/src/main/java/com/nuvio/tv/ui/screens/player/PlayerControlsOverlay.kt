@@ -1,9 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
-import androidx.compose.ui.focus.focusProperties
 import com.nuvio.tv.ui.util.contentTextDirection
-import com.nuvio.tv.ui.util.towardEnd
-import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.runtime.mutableStateMapOf
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -11,8 +8,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.animation.slideInHorizontally
-import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -27,24 +22,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.Toc
 import androidx.compose.material.icons.automirrored.filled.List
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
-import androidx.compose.material.icons.automirrored.filled.VolumeUp
-import androidx.compose.material.icons.filled.Album
-import androidx.compose.material.icons.filled.AspectRatio
-import androidx.compose.material.icons.filled.ZoomIn
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.ClosedCaption
-import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Speed
-import androidx.compose.material.icons.filled.SwapHoriz
-import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -86,7 +67,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.material.icons.filled.PlaylistAdd
 
 /** How far above the controls the dark fade behind them starts. */
 private val CONTROLS_FADE_LEAD = 96.dp
@@ -183,11 +163,7 @@ internal fun PlayerControlsOverlay(
     }
     val customPlayPainter = rememberRawSvgPainter(R.raw.ic_player_play)
     val customPausePainter = rememberRawSvgPainter(R.raw.ic_player_pause)
-    val customSubtitlePainter = rememberRawSvgPainter(R.raw.ic_player_subtitles)
-    val customAudioPainter = rememberRawSvgPainter(R.raw.ic_player_audio_filled)
-    val customSourcePainter = rememberRawSvgPainter(R.raw.ic_player_source)
-    val customAspectPainter = rememberRawSvgPainter(R.raw.ic_player_aspect_ratio)
-    val customEpisodesPainter = rememberRawSvgPainter(R.raw.ic_player_episodes)
+    val recapReady = rememberRecapReady()
     var showEngineSwitchConfirm by remember { mutableStateOf(false) }
     val isLivePlayback = uiState.isLive || youtubeLive
     val topGradientBrush = remember {
@@ -461,224 +437,51 @@ internal fun PlayerControlsOverlay(
                         onFocused = onResetHideTimer
                     )
 
-                    if (showNextEpisodeButton) {
-                        ControlButton(
-                            icon = Icons.Default.SkipNext,
-                            contentDescription = stringResource(R.string.next_episode_label),
-                            onClick = onPlayNextEpisode,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (hasSubtitleControl) {
-                        ControlButton(
-                            icon = Icons.Default.ClosedCaption,
-                            iconPainter = customSubtitlePainter,
-                            contentDescription = stringResource(R.string.cd_subtitles),
-                            onClick = onShowSubtitleDialog,
-                            onLongClick = onToggleSubtitles,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (hasAudioControl) {
-                        ControlButton(
-                            icon = Icons.AutoMirrored.Filled.VolumeUp,
-                            iconPainter = customAudioPainter,
-                            contentDescription = stringResource(R.string.cd_audio_tracks),
-                            onClick = onShowAudioDialog,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (uiState.chapters.isNotEmpty() && !isLivePlayback) {
-                        ControlButton(
-                            icon = Icons.AutoMirrored.Filled.Toc,
-                            contentDescription = stringResource(R.string.player_chapters),
-                            onClick = onShowChaptersPanel,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (!showYouTubeButton) // nuTube: a YouTube video has no other sources
-                    ControlButton(
-                        icon = Icons.Default.SwapHoriz,
-                        iconPainter = customSourcePainter,
-                        contentDescription = stringResource(R.string.cd_sources),
-                        onClick = onShowSourcesPanel,
-                        upFocusRequester = progressUpTarget,
-                        onDownKey = onHideControls,
-                        onFocused = onResetHideTimer
-                    )
-
-                    // In the main row: a disc's extras are easy to miss behind the more-actions button.
-                    if (uiState.discTitles.size > 1 && uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER) {
-                        ControlButton(
-                            icon = Icons.Default.Album,
-                            contentDescription = stringResource(R.string.player_disc_titles),
-                            onClick = onShowDiscTitles,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (hasEpisodeContext) {
-                        ControlButton(
-                            icon = Icons.AutoMirrored.Filled.List,
-                            iconPainter = customEpisodesPainter,
-                            contentDescription = stringResource(R.string.cd_episodes),
-                            onClick = onShowEpisodesPanel,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer
-                        )
-                    }
-
-                    if (onShowPartyPanel != null) {
-                        ControlButton(
-                            icon = Icons.Rounded.Groups,
-                            contentDescription = stringResource(R.string.party_title),
-                            onClick = onShowPartyPanel,
-                            upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
-                            onFocused = onResetHideTimer,
-                            contentColor = if (partyActive) NuvioTheme.colors.Secondary else Color.White
-                        )
-                    }
-
-                    val moreDialogRtl = isRtlLayout()
-                    AnimatedVisibility(
-                        visible = uiState.showMoreDialog,
-                        modifier = Modifier.focusProperties { if (!uiState.showMoreDialog) canFocus = false },
-                        enter = slideInHorizontally(
-                            animationSpec = tween(NuvioMotion.tokens.durations.fast),
-                            initialOffsetX = { (it / 2).towardEnd(moreDialogRtl) }
-                        ) + fadeIn(animationSpec = tween(NuvioMotion.tokens.durations.fast)),
-                        exit = slideOutHorizontally(
-                            animationSpec = tween(160),
-                            targetOffsetX = { (it / 2).towardEnd(moreDialogRtl) }
-                        ) + fadeOut(animationSpec = tween(160))
-                    ) {
-                        Row(
-                            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            if (!showYouTubeButton) ControlButton( // nuTube shows Speed with its own buttons
-                                icon = Icons.Default.Speed,
-                                contentDescription = stringResource(R.string.cd_playback_speed),
-                                onClick = {
-                                    onShowSpeedDialog()
-                                },
-                                upFocusRequester = progressUpTarget,
-                                onDownKey = onHideControls,
-                                onFocused = onResetHideTimer
-                            )
-                            ControlButton(
-                                icon = Icons.Default.AspectRatio,
-                                iconPainter = customAspectPainter,
-                                contentDescription = stringResource(R.string.cd_aspect_ratio),
-                                onClick = {
-                                    onToggleAspectRatio()
-                                },
-                                upFocusRequester = progressUpTarget,
-                                onDownKey = onHideControls,
-                                onFocused = onResetHideTimer
-                            )
-                            if (showYouTubeButton && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) onYouTubeSavePlaylist?.let { savePlaylist ->
-                                ControlButton(
-                                    icon = Icons.Default.PlaylistAdd,
-                                    contentDescription = stringResource(R.string.nutube_save_to_playlist),
-                                    onClick = savePlaylist,
-                                    upFocusRequester = progressUpTarget,
-                                    onDownKey = onHideControls,
-                                    onFocused = onResetHideTimer
-                                )
-                            }
-                            // Manual zoom (width, height, position) on top of the aspect mode.
-                            ControlButton(
-                                icon = Icons.Default.ZoomIn,
-                                contentDescription = stringResource(R.string.player_zoom_title),
-                                onClick = onShowZoomDialog,
-                                upFocusRequester = progressUpTarget,
-                                onDownKey = onHideControls,
-                                onFocused = onResetHideTimer
-                            )
-                            if (!showYouTubeButton) ControlButton( // nuTube plays on one engine: nothing to switch
-                                icon = Icons.Default.SwapHoriz,
-                                contentDescription = stringResource(R.string.cd_switch_player_engine),
-                                onClick = { showEngineSwitchConfirm = true },
-                                upFocusRequester = progressUpTarget,
-                                onDownKey = onHideControls,
-                                onFocused = onResetHideTimer
-                            )
-                            onOpenInExternalPlayer?.let { openInExternalPlayer ->
-                                ControlButton(
-                                    icon = Icons.AutoMirrored.Filled.OpenInNew,
-                                    contentDescription = stringResource(R.string.cd_open_external_player),
-                                    onClick = openInExternalPlayer,
-                                    upFocusRequester = progressUpTarget,
-                                    onDownKey = onHideControls,
-                                    onFocused = onResetHideTimer
-                                )
-                            }
-                            ControlButton(
-                                icon = Icons.Default.Info,
-                                contentDescription = stringResource(R.string.cd_stream_info),
-                                onClick = {
-                                    onShowStreamInfo()
-                                },
-                                focusRequester = streamInfoFocusRequester,
-                                upFocusRequester = progressUpTarget,
-                                onDownKey = onHideControls,
-                                onFocused = onResetHideTimer
-                            )
-                            if (!uiState.isServerStream && uiState.currentStreamUrl != null) {
-                                ControlButton(
-                                    icon = Icons.Default.Close,
-                                    contentDescription = stringResource(R.string.player_mark_link_not_working),
-                                    // Asks first, so a stray press can't drop a working link.
-                                    onClick = { showMarkDeadLinkConfirm = true },
-                                    upFocusRequester = progressUpTarget,
-                                    onDownKey = onHideControls,
-                                    onFocused = onResetHideTimer
-                                )
-                            }
-                            if (uiState.playbackIssueReportsEnabled) {
-                                ReportControlButton(
-                                    reportId = uiState.playbackIssueReportId,
-                                    showReportId = reportCodeVisible,
-                                    onClick = onReportPlaybackIssue,
-                                    enabled = uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sending &&
-                                        uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sent,
-                                    upFocusRequester = progressUpTarget,
-                                    onDownKey = onHideControls,
-                                    onFocused = onResetHideTimer
-                                )
-                            }
+                    val actions = buildMap {
+                        fun add(button: PlayerButton, shown: Boolean = true, onLongClick: (() -> Unit)? = null, lit: Boolean = false, focusRequester: FocusRequester? = null, onClick: () -> Unit) {
+                            if (shown) put(button, PlayerButtonAction(onClick, onLongClick, lit, focusRequester))
                         }
+                        add(PlayerButton.NEXT_EPISODE, showNextEpisodeButton, onClick = onPlayNextEpisode)
+                        add(PlayerButton.SUBTITLES, hasSubtitleControl, onLongClick = onToggleSubtitles, onClick = onShowSubtitleDialog)
+                        add(PlayerButton.AUDIO, hasAudioControl, onClick = onShowAudioDialog)
+                        add(PlayerButton.CHAPTERS, uiState.chapters.isNotEmpty() && !isLivePlayback, onClick = onShowChaptersPanel)
+                        // nuTube: a YouTube video has no other sources, shows Speed with its own buttons and plays on one engine.
+                        add(PlayerButton.SOURCES, !showYouTubeButton, onClick = onShowSourcesPanel)
+                        add(PlayerButton.DISC_TITLES, uiState.discTitles.size > 1 && uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER, onClick = onShowDiscTitles)
+                        add(PlayerButton.EPISODES, hasEpisodeContext, onClick = onShowEpisodesPanel)
+                        onShowPartyPanel?.let { add(PlayerButton.WATCH_PARTY, lit = partyActive, onClick = it) }
+                        add(PlayerButton.RECAP, recapReady && !showYouTubeButton && !isLivePlayback) { viewModel.controller.showRecap(pause = !partyActive) }
+                        add(PlayerButton.SPEED, !showYouTubeButton, onClick = onShowSpeedDialog)
+                        add(PlayerButton.ASPECT_RATIO, onClick = onToggleAspectRatio)
+                        if (showYouTubeButton && !underVideo) onYouTubeSavePlaylist?.let { add(PlayerButton.SAVE_TO_PLAYLIST, onClick = it) }
+                        // Manual zoom (width, height, position) on top of the aspect mode.
+                        add(PlayerButton.ZOOM, onClick = onShowZoomDialog)
+                        add(PlayerButton.PLAYER_ENGINE, !showYouTubeButton) { showEngineSwitchConfirm = true }
+                        onOpenInExternalPlayer?.let { add(PlayerButton.EXTERNAL_PLAYER, onClick = it) }
+                        add(PlayerButton.STREAM_INFO, focusRequester = streamInfoFocusRequester, onClick = onShowStreamInfo)
+                        // Asks first, so a stray press can't drop a working link.
+                        add(PlayerButton.DEAD_LINK, !uiState.isServerStream && uiState.currentStreamUrl != null) { showMarkDeadLinkConfirm = true }
+                        add(PlayerButton.REPORT, uiState.playbackIssueReportsEnabled, onClick = onReportPlaybackIssue)
                     }
-
-                    ControlButton(
-                        icon = if (uiState.showMoreDialog) {
-                            Icons.AutoMirrored.Filled.KeyboardArrowLeft
-                        } else {
-                            Icons.AutoMirrored.Filled.KeyboardArrowRight
-                        },
-                        contentDescription = if (uiState.showMoreDialog) stringResource(R.string.cd_close_more_actions) else stringResource(R.string.cd_more_actions),
-                        onClick = onToggleMoreActions,
+                    PlayerButtonsRow(
+                        actions = actions,
+                        moreOpen = uiState.showMoreDialog,
+                        onToggleMore = onToggleMoreActions,
                         upFocusRequester = progressUpTarget,
-                        onDownKey = onHideControls,
-                        onFocused = onResetHideTimer
-                    )
+                        onHideControls = onHideControls,
+                        onResetHideTimer = onResetHideTimer
+                    ) {
+                        ReportControlButton(
+                            reportId = uiState.playbackIssueReportId,
+                            showReportId = reportCodeVisible,
+                            onClick = onReportPlaybackIssue,
+                            enabled = uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sending &&
+                                uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sent,
+                            upFocusRequester = progressUpTarget,
+                            onDownKey = onHideControls,
+                            onFocused = onResetHideTimer
+                        )
+                    }
                 }
 
                 // Right side - Time display only
@@ -687,6 +490,8 @@ internal fun PlayerControlsOverlay(
             }
         }
     }
+
+    uiState.recap?.let { RecapDialog(it, onClose = viewModel.controller::closeRecap) }
 
     if (showEngineSwitchConfirm) {
         val targetEngine = if (uiState.internalPlayerEngine == InternalPlayerEngine.MVP_PLAYER) {

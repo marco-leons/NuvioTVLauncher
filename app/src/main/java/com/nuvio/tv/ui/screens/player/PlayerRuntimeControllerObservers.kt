@@ -217,6 +217,7 @@ internal fun PlayerRuntimeController.refreshSubtitlesForCurrentEpisode() {
     resetSubtitleAutoSyncState()
     invalidateAutomaticSubtitleSyncPlayback() // AutoSync hook
     attachedAddonSubtitleKeys = emptySet()
+    watching.fetchedSubtitles = emptyList()
     stopSidecarAddonSubtitle(clearView = true)
     _uiState.update {
         it.copy(
@@ -231,6 +232,7 @@ internal fun PlayerRuntimeController.refreshSubtitlesForCurrentEpisode() {
 }
 
 internal fun PlayerRuntimeController.withStreamSidecarSubtitles(addonSubtitles: List<Subtitle>): List<Subtitle> {
+    watching.fetchedSubtitles = addonSubtitles
     if (streamSubtitles.isEmpty()) return filterToVisibleAddonSubtitles(addonSubtitles)
     return filterToVisibleAddonSubtitles(
         (streamSubtitles + addonSubtitles).distinctBy { addonSubtitleKey(it) }

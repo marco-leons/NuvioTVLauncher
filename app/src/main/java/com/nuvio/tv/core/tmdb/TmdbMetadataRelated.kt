@@ -1,8 +1,11 @@
 package com.nuvio.tv.core.tmdb
 
 import android.util.Log
+import com.nuvio.tv.data.remote.api.TmdbCastMember
+import com.nuvio.tv.data.remote.api.TmdbEpisodeCreditsResponse
 import com.nuvio.tv.data.remote.api.TmdbRecommendationResult
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import kotlinx.coroutines.CancellationException
@@ -81,6 +84,40 @@ suspend fun TmdbMetadataService.fetchEpisodeEnrichment(
         episodeInFlight.remove(cacheKey, requestDeferred)
     }
 }
+/** Who is in one episode: its regulars, then its guests; empty when TMDB doesn't know. */
+suspend fun TmdbMetadataService.fetchEpisodeCast(tmdbId: String, season: Int, episode: Int, language: String): List<MetaCastMember> = withContext(ioDispatcher) {
+    val id = tmdbId.toIntOrNull() ?: return@withContext emptyList()
+    val credits = try {
+        tmdbApi.getTvEpisodeCredits(id, season, episode, TMDB_API_KEY, normalizeTmdbLanguage(language)).body()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "Failed to fetch the cast of an episode: ${e.message}")
+        null
+    }
+    credits?.let { episodeCast(it) }.orEmpty()
+}
+
+/** As many as fit side by side on the pause screen. */
+internal const val EPISODE_CAST = 6
+
+/** Up to [EPISODE_CAST] people: half of them guests, more of either when the other has too few. */
+internal fun episodeCast(credits: TmdbEpisodeCreditsResponse): List<MetaCastMember> {
+    fun people(members: List<TmdbCastMember>?) = members.orEmpty().mapNotNull { member ->
+        val name = member.name?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+        MetaCastMember(
+            name = name,
+            character = member.character?.takeIf { it.isNotBlank() },
+            photo = member.profilePath?.takeIf { it.isNotBlank() }?.let { "https://image.tmdb.org/t/p/w185$it" },
+            tmdbId = member.id
+        )
+    }.distinctBy { it.tmdbId ?: it.name }
+    val regulars = people(credits.cast)
+    val guests = people(credits.guestStars).filterNot { guest -> regulars.any { it.tmdbId == guest.tmdbId && it.name == guest.name } }
+    val guestCount = minOf(guests.size, maxOf(EPISODE_CAST / 2, EPISODE_CAST - regulars.size))
+    return regulars.take(EPISODE_CAST - guestCount) + guests.take(guestCount)
+}
+
 suspend fun TmdbMetadataService.fetchMoreLikeThis(
     tmdbId: String,
     contentType: ContentType,

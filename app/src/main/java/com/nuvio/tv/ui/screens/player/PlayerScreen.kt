@@ -1383,7 +1383,7 @@ fun PlayerScreen(
             year = uiState.releaseYear,
             type = uiState.contentType,
             description = uiState.description,
-            cast = uiState.castMembers,
+            cast = uiState.pauseCast,
             showClock = !uiState.isLive,
             modifier = Modifier
                 .fillMaxSize()
