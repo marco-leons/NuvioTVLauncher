@@ -253,6 +253,12 @@ internal fun DiscoverHeroLogo(logo: String?, name: String, height: Dp) {
     }
 }
 
+/** A length as "48 min" or "1h 52m". */
+@Composable
+internal fun discoverMinutes(minutes: Int): String =
+    if (minutes < 60) stringResource(R.string.discover_meta_minutes, minutes)
+    else stringResource(R.string.discover_meta_hours, minutes / 60, minutes % 60)
+
 @Composable
 internal fun discoverMetaLine(shown: DiscoverShownPick): String {
     val pick = shown.pick
@@ -269,10 +275,7 @@ internal fun discoverMetaLine(shown: DiscoverShownPick): String {
             )
         }
         detail?.minutes?.takeIf { it > 0 }?.let { minutes ->
-            add(
-                if (minutes < 60) stringResource(R.string.discover_meta_minutes, minutes)
-                else stringResource(R.string.discover_meta_hours, minutes / 60, minutes % 60)
-            )
+            add(discoverMinutes(minutes))
         }
         detail?.rating?.let(::add)
         pick.rating?.takeIf { it > 0f }?.let { add(String.format(Locale.getDefault(), "%.1f", it)) }

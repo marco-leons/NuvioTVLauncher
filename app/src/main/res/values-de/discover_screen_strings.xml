@@ -191,4 +191,11 @@
     <string name="discover_country_empty">Für %1$s gibt es gerade nichts anzuzeigen</string>
     <string name="discover_country_empty_sub">Versuche es später erneut oder ändere das Land.</string>
     <string name="discover_regional">"Regional"</string>
+    <string name="discover_pick_for_me">Such für mich aus</string>
+    <string name="discover_pick_time_question">Wie viel Zeit hast du?</string>
+    <string name="discover_pick_evening">Den ganzen Abend</string>
+    <string name="discover_pick_any_mood">Egal was</string>
+    <string name="discover_pick_nothing_sub">Wähle mehr Zeit oder eine andere Stimmung.</string>
+    <string name="discover_pick_empty">Auf deinen Listen ist nichts mehr übrig</string>
+    <string name="discover_pick_empty_sub">Füge deiner Bibliothek Filme und Serien hinzu, dann können sie hier erscheinen.</string>
 </resources>

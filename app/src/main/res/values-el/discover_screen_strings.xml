@@ -191,4 +191,11 @@
     <string name="discover_country_empty">Δεν υπάρχει κάτι για %1$s αυτή τη στιγμή</string>
     <string name="discover_country_empty_sub">Δοκιμάστε αργότερα ή αλλάξτε χώρα.</string>
     <string name="discover_regional">"Τοπικά"</string>
+    <string name="discover_pick_for_me">Διάλεξε για μένα</string>
+    <string name="discover_pick_time_question">Πόσο χρόνο έχεις;</string>
+    <string name="discover_pick_evening">Όλο το βράδυ</string>
+    <string name="discover_pick_any_mood">Οτιδήποτε</string>
+    <string name="discover_pick_nothing_sub">Διάλεξε περισσότερο χρόνο ή άλλη διάθεση.</string>
+    <string name="discover_pick_empty">Δεν έμεινε τίποτα στις λίστες σου</string>
+    <string name="discover_pick_empty_sub">Πρόσθεσε ταινίες και σειρές στη βιβλιοθήκη σου και μπορεί να εμφανιστούν εδώ.</string>
 </resources>

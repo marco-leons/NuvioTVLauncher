@@ -14,6 +14,9 @@ import org.junit.Assert.assertFalse
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
 import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.core.discover.DiscoverListPick
+import com.nuvio.tv.core.discover.DiscoverMood
+import com.nuvio.tv.core.discover.DiscoverSpareTime
 import com.nuvio.tv.core.discover.DiscoverTime
 import com.nuvio.tv.core.discover.DiscoverWatch
 import com.nuvio.tv.core.discover.DiscoverTasteSummary
@@ -45,6 +48,8 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
@@ -76,6 +81,7 @@ import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.every
@@ -203,18 +209,34 @@ class DiscoverPagesTest {
         every { model.showRow(any()) } answers { tasteRow.value = TasteRowChoice(0, firstArg()) }
     }
 
+    private val forMe = MutableStateFlow(DiscoverPickForMeState())
+    private val forMeModel = mockk<DiscoverPickForMeViewModel>(relaxed = true).also { model ->
+        every { model.state } returns forMe
+        every { model.pressTime(any()) } answers { forMe.update { it.copy(step = DiscoverPickStep.MOOD, time = firstArg()) } }
+        every { model.focusPick(any()) } answers { forMe.update { it.copy(focused = firstArg<DiscoverPick>().key) } }
+        every { model.back() } answers {
+            val step = forMe.value.step
+            if (step != DiscoverPickStep.TIME) forMe.update { it.copy(step = if (step == DiscoverPickStep.PICKS) DiscoverPickStep.MOOD else DiscoverPickStep.TIME, picks = emptyList()) }
+            step != DiscoverPickStep.TIME
+        }
+    }
+    private fun findThree() = forMe.update { state ->
+        state.copy(step = DiscoverPickStep.PICKS, picks = List(3) { DiscoverListPick(pick(400 + it, tv = it == 1), 95 - it * 45, true, 1.0) }, more = true, turn = state.turn + 1, focused = null, loading = false)
+    }
+
     /** hiltViewModel() finds these already made. */
     private val owner = object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() }.also { owner ->
         val factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T =
-                listOf(countryModel, readyModel, addModel, tasteModel).first { modelClass.isInstance(it) } as T
+                listOf(countryModel, readyModel, addModel, tasteModel, forMeModel).first { modelClass.isInstance(it) } as T
         }
         val made = ViewModelProvider(owner, factory)
         made[DiscoverCountryViewModel::class.java]
         made[DiscoverReadyMixesViewModel::class.java]
         made[DiscoverAddToMixViewModel::class.java]
         made[DiscoverTasteViewModel::class.java]
+        made[DiscoverPickForMeViewModel::class.java]
     }
 
     private val ratings = mockk<DiscoverRatingViewModel>(relaxed = true)
@@ -321,6 +343,78 @@ class DiscoverPagesTest {
     private fun openChannels() {
         compose.onNodeWithText("Channels").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)
+    }
+
+    /** The row of moods is longer than the screen. */
+    private fun toPickForMeTab() {
+        compose.onNode(androidx.compose.ui.test.hasScrollToKeyAction() and androidx.compose.ui.test.hasAnyDescendant(hasText("For you"))).performScrollToKey("tab_pick")
+        settle()
+    }
+
+    private fun openPickForMe() {
+        show()
+        toPickForMeTab()
+        compose.onNodeWithText("Pick for me").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.onNodeWithText("Pick for me").assertIsFocused()
+        press(Key.DirectionCenter)
+        settle(10)
+    }
+
+    private fun goBack() {
+        compose.runOnUiThread { back.onBackPressed() }
+        settle(10)
+    }
+
+    @Test
+    fun `Pick for me asks the time and the mood, shows three titles and goes back a step at a time`() {
+        openPickForMe()
+        compose.onNodeWithText("30 min").assertIsFocused()
+        compose.assertNothingCutOff { settle() }
+        compose.picture("discover pick for me time")
+        press(listOf(Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
+        settle(10)
+        verify { forMeModel.pressTime(DiscoverSpareTime.HOUR_AND_HALF) }
+        compose.onNodeWithText("Anything").assertIsFocused()
+        compose.assertNothingCutOff { settle() }
+        compose.picture("discover pick for me mood")
+        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        verify { forMeModel.pressMood(DiscoverMood.FEEL_GOOD) }
+
+        findThree()
+        settle(10)
+        press(Key.DirectionRight)
+        assertEquals("tv:401", forMe.value.focused)
+        compose.assertNothingCutOff { settle() }
+        compose.picture("discover pick for me picks")
+        press(Key.DirectionCenter)
+        assertEquals("tmdb:401", opened)
+        press(Key.DirectionUp)
+        named("Play").assertIsFocused()
+        press(Key.DirectionDown)
+        press(listOf(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
+        verify { forMeModel.threeMore() }
+
+        goBack()
+        compose.onNodeWithText("What are you in the mood for?").assertExists()
+        goBack()
+        compose.onNodeWithText("1h 30m").assertDoesNotExist()
+        compose.onNodeWithText("90 min").assertIsFocused()
+        goBack()
+        compose.onNodeWithText("Pick for me").assertIsFocused()
+    }
+
+    @Test
+    fun `Pick for me says it when nothing fits, with focus still on the answers`() {
+        openPickForMe()
+        press(Key.DirectionCenter)
+        settle(10)
+        forMe.update { it.copy(moodChosen = true, problem = DiscoverPickProblem.NOTHING_FITS) }
+        settle()
+        compose.onNodeWithText("Nothing fits all of that").assertExists()
+        compose.onNodeWithText("Anything").assertIsFocused()
+        compose.assertNothingCutOff { settle() }
+        compose.picture("discover pick for me nothing")
     }
 
     @Test
@@ -645,6 +739,46 @@ class DiscoverPagesTest {
     @Test
     @Config(qualifiers = "sw800dp-w1280dp-h720dp-land-xhdpi")
     fun `Your Stats fits on one page on a tablet held sideways`() = statsFitTablet(top = "All Time")
+
+    /** Pick for me by finger: every answer can be reached and the three titles stand on the page. */
+    private fun pickForMeByFinger(name: String) {
+        tablet.touch()
+        fromSearch = true
+        onPhone = name != "wide"
+        show()
+        forMe.value = DiscoverPickForMeState()
+        toPickForMeTab()
+        compose.onNodeWithText("Pick for me").performClick()
+        settle(10)
+        tablet.picture(compose, "$name-pick-time")
+        compose.onNodeWithText("All evening").performClick()
+        settle(10)
+        compose.assertTapsFit()
+        tablet.picture(compose, "$name-pick-mood")
+        compose.onNodeWithText("Weird and wonderful").let { if (onPhone) it.performScrollTo() else it }.performClick()
+        verify { forMeModel.pressMood(DiscoverMood.WEIRD) }
+        findThree()
+        settle(10)
+        // Sideways a phone is too low for any title's buttons above the tiles, on Discover's own picks as well.
+        if (name != "sideways") compose.assertTapsFit()
+        tablet.picture(compose, "$name-pick-picks")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h924dp-port-xhdpi")
+    fun `Pick for me on an upright phone`() = pickForMeByFinger("phone")
+
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xhdpi")
+    fun `Pick for me on a small phone`() = pickForMeByFinger("small")
+
+    @Test
+    @Config(qualifiers = "w924dp-h411dp-land-xhdpi")
+    fun `Pick for me on a phone held sideways`() = pickForMeByFinger("sideways")
+
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h800dp-land-xhdpi")
+    fun `Pick for me on a tablet`() = pickForMeByFinger("wide")
 
     /** An upright phone's Discover, opened from Search: under the clock, over the bottom bar. */
     private fun phonePages(name: String) {

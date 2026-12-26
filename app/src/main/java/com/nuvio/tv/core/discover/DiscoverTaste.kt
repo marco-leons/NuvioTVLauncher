@@ -230,7 +230,7 @@ class DiscoverTasteRepository @Inject constructor(
     )
     private val lock = Mutex()
 
-    private fun file(profileId: Int) = File(context.filesDir, "discover/taste_$profileId.json")
+    private fun file(profileId: Int, kind: String = "taste") = File(context.filesDir, "discover/${kind}_$profileId.json")
 
     /** Only called while the page is open. Titles that fail are simply tried on the next visit. */
     suspend fun load(onProgress: (DiscoverTasteProgress) -> Unit) = lock.withLock {
@@ -267,10 +267,10 @@ class DiscoverTasteRepository @Inject constructor(
         }
     }
 
-    /** For the daily rebuild: the given titles, looked up only if they are not known yet. */
-    suspend fun fill(wanted: List<Pair<String, Boolean>>, now: Long, profileId: Int = profileManager.activeProfileId.value): Map<String, DiscoverTasteTitle> = lock.withLock {
+    /** The given titles, looked up only if they are not known yet. [kind] names the file that keeps them. */
+    suspend fun fill(wanted: List<Pair<String, Boolean>>, now: Long, profileId: Int = profileManager.activeProfileId.value, kind: String = "taste"): Map<String, DiscoverTasteTitle> = lock.withLock {
         withContext(discoverBackground) {
-            val target = file(profileId)
+            val target = file(profileId, kind)
             val known = runCatching { adapter.fromJson(target.readText()).orEmpty() }.getOrDefault(emptyList())
                 .associateBy { it.contentId }.toMutableMap()
             val missing = wanted.filter { known[it.first].needsLookUp(now) }
@@ -358,7 +358,7 @@ suspend fun discoverLookUpFacts(
         keywords = details.keywords?.let { it.keywords ?: it.results }.orEmpty().take(TOP_KEYWORDS),
         writers = writers,
         language = details.originalLanguage,
-        runtime = details.runtime ?: details.episodeRunTime?.firstOrNull(),
+        runtime = details.runtime ?: details.episodeRunTime?.firstOrNull() ?: details.lastEpisodeToAir?.runtime,
         votes = details.voteCount,
         collection = details.collection?.id,
         fetchedAt = now,

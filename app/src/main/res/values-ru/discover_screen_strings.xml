@@ -197,4 +197,11 @@
     <string name="discover_country_empty">Сейчас нечего показать: %1$s</string>
     <string name="discover_country_empty_sub">Повторите позже или смените страну.</string>
     <string name="discover_regional">"Региональное"</string>
+    <string name="discover_pick_for_me">Выбери за меня</string>
+    <string name="discover_pick_time_question">Сколько у вас времени?</string>
+    <string name="discover_pick_evening">Весь вечер</string>
+    <string name="discover_pick_any_mood">Что угодно</string>
+    <string name="discover_pick_nothing_sub">Выберите больше времени или другое настроение.</string>
+    <string name="discover_pick_empty">В ваших списках ничего не осталось</string>
+    <string name="discover_pick_empty_sub">Добавьте фильмы и сериалы в библиотеку, и они смогут появиться здесь.</string>
 </resources>

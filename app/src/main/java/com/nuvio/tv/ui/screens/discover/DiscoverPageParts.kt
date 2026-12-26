@@ -249,7 +249,7 @@ internal data class DiscoverTabItem(val key: String, val label: String, val sele
 
 /**
  * The second row of tabs, under the page's main ones.
- * [room]: what is left above and below for the focused tab to grow into.
+ * [room]: what is left above and below for the focused tab to grow into. [startAt]: the tab the row opens on, when it is coming back to one further along.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -262,9 +262,10 @@ internal fun DiscoverTabs(
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
     down: FocusRequester? = null,
-    room: Dp = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.sm, NuvioTheme.spacing.md)
+    room: Dp = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.sm, NuvioTheme.spacing.md),
+    startAt: String? = null
 ) {
-    val list = rememberLazyListState()
+    val list = rememberLazyListState(items.indexOfFirst { it.key == startAt }.coerceAtLeast(0))
     val scope = rememberCoroutineScope()
     val landing = if (selected === FocusRequester.Default) items.getOrNull(list.firstVisibleItemIndex)?.let(entry) ?: selected else selected
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole) DiscoverNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {

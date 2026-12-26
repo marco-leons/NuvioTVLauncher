@@ -203,4 +203,11 @@
     <string name="discover_country_empty">لا يوجد ما يُعرض في %1$s الآن</string>
     <string name="discover_country_empty_sub">حاول لاحقًا أو غيّر البلد.</string>
     <string name="discover_regional">"إقليمي"</string>
+    <string name="discover_pick_for_me">اختر لي</string>
+    <string name="discover_pick_time_question">كم لديك من الوقت؟</string>
+    <string name="discover_pick_evening">طوال المساء</string>
+    <string name="discover_pick_any_mood">أي شيء</string>
+    <string name="discover_pick_nothing_sub">اختر وقتًا أطول أو مزاجًا آخر.</string>
+    <string name="discover_pick_empty">لم يبقَ شيء في قوائمك</string>
+    <string name="discover_pick_empty_sub">أضف أفلامًا ومسلسلات إلى مكتبتك لتظهر هنا.</string>
 </resources>

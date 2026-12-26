@@ -191,4 +191,11 @@
     <string name="discover_country_empty">В момента няма какво да се покаже за %1$s</string>
     <string name="discover_country_empty_sub">Опитайте по-късно или сменете държавата.</string>
     <string name="discover_regional">"Регионални"</string>
+    <string name="discover_pick_for_me">Избери вместо мен</string>
+    <string name="discover_pick_time_question">С колко време разполагаш?</string>
+    <string name="discover_pick_evening">Цялата вечер</string>
+    <string name="discover_pick_any_mood">Каквото и да е</string>
+    <string name="discover_pick_nothing_sub">Избери повече време или друго настроение.</string>
+    <string name="discover_pick_empty">В списъците ти не остана нищо</string>
+    <string name="discover_pick_empty_sub">Добави филми и сериали в библиотеката си и те може да се появят тук.</string>
 </resources>

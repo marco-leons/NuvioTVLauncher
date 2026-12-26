@@ -194,4 +194,11 @@
     <string name="discover_country_empty">Nimic de afișat pentru %1$s momentan</string>
     <string name="discover_country_empty_sub">Încearcă mai târziu sau schimbă țara.</string>
     <string name="discover_regional">"Regional"</string>
+    <string name="discover_pick_for_me">Alege pentru mine</string>
+    <string name="discover_pick_time_question">Cât timp ai?</string>
+    <string name="discover_pick_evening">Toată seara</string>
+    <string name="discover_pick_any_mood">Orice</string>
+    <string name="discover_pick_nothing_sub">Alege mai mult timp sau altă stare.</string>
+    <string name="discover_pick_empty">Nu a mai rămas nimic pe listele tale</string>
+    <string name="discover_pick_empty_sub">Adaugă filme și seriale în bibliotecă și pot apărea aici.</string>
 </resources>

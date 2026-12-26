@@ -197,4 +197,11 @@
     <string name="discover_country_empty">אין כרגע מה להציג עבור %1$s</string>
     <string name="discover_country_empty_sub">נסו שוב מאוחר יותר או החליפו מדינה.</string>
     <string name="discover_regional">"אזורי"</string>
+    <string name="discover_pick_for_me">תבחרו בשבילי</string>
+    <string name="discover_pick_time_question">כמה זמן יש לך?</string>
+    <string name="discover_pick_evening">כל הערב</string>
+    <string name="discover_pick_any_mood">לא משנה מה</string>
+    <string name="discover_pick_nothing_sub">אפשר לבחור יותר זמן או מצב רוח אחר.</string>
+    <string name="discover_pick_empty">לא נשאר כלום ברשימות שלך</string>
+    <string name="discover_pick_empty_sub">הוספת סרטים וסדרות לספרייה תאפשר להם להופיע כאן.</string>
 </resources>

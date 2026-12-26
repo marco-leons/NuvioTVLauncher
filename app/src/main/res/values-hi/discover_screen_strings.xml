@@ -191,4 +191,11 @@
     <string name="discover_country_empty">अभी %1$s के लिए दिखाने को कुछ नहीं है</string>
     <string name="discover_country_empty_sub">बाद में फिर कोशिश करें या देश बदलें।</string>
     <string name="discover_regional">"क्षेत्रीय"</string>
+    <string name="discover_pick_for_me">मेरे लिए चुनें</string>
+    <string name="discover_pick_time_question">आपके पास कितना समय है?</string>
+    <string name="discover_pick_evening">पूरी शाम</string>
+    <string name="discover_pick_any_mood">कुछ भी</string>
+    <string name="discover_pick_nothing_sub">ज़्यादा समय या कोई और मूड चुनें।</string>
+    <string name="discover_pick_empty">आपकी सूचियों में कुछ नहीं बचा</string>
+    <string name="discover_pick_empty_sub">अपनी लाइब्रेरी में फ़िल्में और सीरीज़ जोड़ें, वे यहाँ आ सकती हैं।</string>
 </resources>

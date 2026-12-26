@@ -114,6 +114,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudDebridModule.kt`: CloudDebridModule
 - `MusicGeminiModule.kt`: MusicGeminiModule
+- `TwitchModule.kt`: TwitchModule
 
 ## tv/core/discover
 
@@ -680,6 +681,21 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
 
+## tv/mobile/alerts
+
+- `PhoneAlert.kt`: AlertSource, PhoneAlert
+- `PhoneAlertNotifier.kt`: PhoneAlertNotifier
+- `PhoneAlertOpenActivity.kt`: PhoneAlertOpenActivity
+- `PhoneAlertPlanner.kt`: PhoneAlertPlanner
+- `PhoneAlertReceiver.kt`: PhoneAlertReceiver
+- `PhoneAlertRefreshJob.kt`: PhoneAlertRefreshJob, refreshGames()
+- `PhoneAlertSources.kt`: planAlerts()
+- `PhoneAlerts.kt`: PhoneAlerts
+- `PhoneAlertsHost.kt`: PhoneAlertsHost()
+- `PhoneAlertsLink.kt`: PhoneAlertsLink, PhoneAlertsModule, PhoneAlertsEntryPoint
+- `PhoneAlertsSettings.kt`: PhoneAlertsSettings, PhoneAlertsSettingsHost(), PhoneAlertsDialog()
+- `TwitchAlerts.kt`: TwitchAlerts
+
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
@@ -806,7 +822,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DiscoverAddToMix.kt`: DiscoverAddToMixViewModel, discoverMixPreview(), HideDialogWindowWhile(), DiscoverAddToMixLine(), DiscoverAddToMixDialog(), DiscoverMixNameDialog()
 - `DiscoverCountryPage.kt`: DiscoverCountryState, DiscoverCountryViewModel, discoverCountryName(), discoverCountryRowName(), discoverCountryWhy(), DiscoverCountryTabs(), discoverCountryTabKey(), DiscoverCountryTiles(), DiscoverCountryFirstFocus()
-- `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverArtLabel(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
+- `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverArtLabel(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +4
 - `DiscoverKindTabs.kt`: DiscoverKindTabs()
 - `DiscoverMixNavViewModel.kt`: DiscoverMixNavViewModel
 - `DiscoverMixOwnScreen.kt`: POSTER_HEIGHT, DiscoverMixOwnState, DiscoverMixOwnViewModel, discoverFamilyRecipe(), OwnLine, DiscoverMixOwnScreen()
@@ -818,7 +834,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
 - `DiscoverPicksScreens.kt`: DISCOVER_QUICK_START_COUNT, DiscoverQuickState, DiscoverQuickStartViewModel, DiscoverQuickStartGate(), DiscoverQuickStartScreen(), DiscoverWordsState, DiscoverWordsViewModel, DiscoverWordsScreen()
 - `DiscoverReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, DiscoverReadyTileState, DiscoverReadyState, DiscoverReadyMixesViewModel, discoverDistinctArt(), discoverDistinctNames(), readyMixName(), DiscoverReadyHero(), discoverReadyTabKey(), +3
-- `DiscoverScreen.kt`: DiscoverFocusRoom, DiscoverEndRoom, DiscoverRowRoom, discoverReadingStyle(), DiscoverScreen(), DiscoverTopRow(), toPreview(), DiscoverPageTitle(), discoverRowBounds(), discoverRowExit(), +2
+- `DiscoverScreen.kt`: DiscoverFocusRoom, DiscoverEndRoom, DiscoverRowRoom, discoverReadingStyle(), DiscoverScreen(), DiscoverTopRow(), DiscoverPageMessage(), toPreview(), DiscoverPageTitle(), discoverRowBounds(), +3
 - `DiscoverScreenDialogs.kt`: DiscoverWhoLabel, discoverWhoLabel(), DiscoverLengthMenu(), DiscoverWhoDialog()
 - `DiscoverStatsPage.kt`: DiscoverStatsPage()
 - `DiscoverTasteScreen.kt`: genreName(), countryName(), decadeName(), DISCOVER_ROW_TITLES, DISCOVER_ROW_DIRECTORS, DISCOVER_ROW_ACTORS, DiscoverTastePage(), TASTE_STATS_KEY, DiscoverTasteDialogs(), DiscoverTrack()
@@ -1211,6 +1227,18 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeViewModelRows.kt`: toRows(), orderedHomeRows(), loadRows(), retryPage(), friendlyLoadError(), withRetry(), rows(), grid(), load(), deArrowCached(), +2
 - `YouTubeVoiceSearch.kt`: YouTubeVoiceSearch, rememberYouTubeVoiceSearch(), listeningGlow()
 
+## tv/youtube/twitch
+
+- `TwitchAccountViewModel.kt`: TwitchAccountState, TwitchAccountViewModel
+- `TwitchAuth.kt`: TwitchAccountStorage, TwitchAuth
+- `TwitchHttp.kt`: TwitchReply, TwitchHttp, TwitchJson, OkHttpTwitchHttp
+- `TwitchModels.kt`: TwitchStream, TwitchCategory, TwitchCode, TwitchSignedOutException, TwitchAccount, DeviceCodeReply, TokenReply, ValidateReply, ErrorReply, PageReply, +3
+- `TwitchPlayer.kt`: TwitchQuality, TwitchPlayer, twitchPage(), player, openTwitchApp()
+- `TwitchPlayerScreen.kt`: twitchPlayer(), TwitchPlayerScreen()
+- `TwitchRepository.kt`: TwitchRepository
+- `TwitchSignIn.kt`: TwitchSignInControls, rememberTwitchSignIn(), TwitchSignIn(), TwitchCardMenu(), TwitchSettingsRow()
+- `TwitchTab.kt`: TWITCH_MAX_AGE_MS, TwitchEntryPoint, twitchFeed(), refreshTwitch(), twitchAccountIs(), openTwitch(), searchHere(), twitchCard()
+
 ## playstore/tv/core/launcher
 
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
@@ -1488,6 +1516,13 @@ shared helpers: `docs/HELPERS.md`.
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
 - `TvHomeEditorTest.kt`: TvHomeEditorTest
 
+## app/src/test/java/com/nuvio/tv/mobile/alerts
+
+- `PhoneAlertPlannerTest.kt`: PhoneAlertPlannerTest
+- `PhoneAlertsLinkTest.kt`: PhoneAlertsLinkTest
+- `PhoneAlertsTest.kt`: PhoneAlertsTest
+- `TwitchAlertsTest.kt`: TwitchAlertsTest
+
 ## app/src/test/java/com/nuvio/tv/radio
 
 - `RadioLayoutTest.kt`: RadioLayoutTest
@@ -1649,6 +1684,11 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
+
+## app/src/test/java/com/nuvio/tv/youtube/twitch
+
+- `TwitchAuthTest.kt`: TwitchAuthTest
+- `TwitchRepositoryTest.kt`: TwitchRepositoryTest
 
 ## mediaservicecore/j2v8
 
@@ -2082,13 +2122,16 @@ shared helpers: `docs/HELPERS.md`.
 - `SupabaseModule.kt`: SupabaseModule
 - `TorrentModule.kt`: TorrentModule
 - `TrackingModule.kt`: TrackingModule
-- `TwitchModule.kt`: TwitchModule
 - `UsenetModule.kt`: UsenetModule
 
 ## tv/core/diagnostics
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
+
+## tv/core/discover
+
+- `DiscoverListPicks.kt`: DiscoverSpareTime, DiscoverMoodFit, discoverFitsTime(), discoverMoodFit(), DiscoverListPick, DiscoverListLook, DiscoverListSearch, discoverListCandidates(), DiscoverListPicker
 
 ## tv/core/image
 
@@ -3335,21 +3378,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile/alerts
-
-- `PhoneAlert.kt`: AlertSource, PhoneAlert
-- `PhoneAlertNotifier.kt`: PhoneAlertNotifier
-- `PhoneAlertOpenActivity.kt`: PhoneAlertOpenActivity
-- `PhoneAlertPlanner.kt`: PhoneAlertPlanner
-- `PhoneAlertReceiver.kt`: PhoneAlertReceiver
-- `PhoneAlertRefreshJob.kt`: PhoneAlertRefreshJob, refreshGames()
-- `PhoneAlertSources.kt`: planAlerts()
-- `PhoneAlerts.kt`: PhoneAlerts
-- `PhoneAlertsHost.kt`: PhoneAlertsHost()
-- `PhoneAlertsLink.kt`: PhoneAlertsLink, PhoneAlertsModule, PhoneAlertsEntryPoint
-- `PhoneAlertsSettings.kt`: PhoneAlertsSettings, PhoneAlertsSettingsHost(), PhoneAlertsDialog()
-- `TwitchAlerts.kt`: TwitchAlerts
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3560,6 +3588,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
+
+## tv/ui/screens/discover
+
+- `DiscoverPickForMe.kt`: discoverPickEntryKey(), DiscoverPickForMe()
+- `DiscoverPickForMeViewModel.kt`: DiscoverPickStep, DiscoverPickProblem, DiscoverPickForMeState, DiscoverPickForMeViewModel
 
 ## tv/ui/screens/home
 
@@ -4068,18 +4101,6 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
-
-## tv/youtube/twitch
-
-- `TwitchAccountViewModel.kt`: TwitchAccountState, TwitchAccountViewModel
-- `TwitchAuth.kt`: TwitchAccountStorage, TwitchAuth
-- `TwitchHttp.kt`: TwitchReply, TwitchHttp, TwitchJson, OkHttpTwitchHttp
-- `TwitchModels.kt`: TwitchStream, TwitchCategory, TwitchCode, TwitchSignedOutException, TwitchAccount, DeviceCodeReply, TokenReply, ValidateReply, ErrorReply, PageReply, +3
-- `TwitchPlayer.kt`: TwitchQuality, TwitchPlayer, twitchPage(), player, openTwitchApp()
-- `TwitchPlayerScreen.kt`: twitchPlayer(), TwitchPlayerScreen()
-- `TwitchRepository.kt`: TwitchRepository
-- `TwitchSignIn.kt`: TwitchSignInControls, rememberTwitchSignIn(), TwitchSignIn(), TwitchCardMenu(), TwitchSettingsRow()
-- `TwitchTab.kt`: TWITCH_MAX_AGE_MS, TwitchEntryPoint, twitchFeed(), refreshTwitch(), twitchAccountIs(), openTwitch(), searchHere(), twitchCard()
 
 ## app/src/main/java/com/nuvio/vpn/android
 

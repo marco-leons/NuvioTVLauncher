@@ -44,7 +44,7 @@ internal fun discoverDeleteProfileFiles(folder: File, profileId: Int?) {
         folder.deleteRecursively()
         return
     }
-    listOf("pool", "ai", "taste", "shown", "mood_ai").forEach { File(folder, "${it}_$profileId.json").delete() }
+    listOf("pool", "ai", "taste", "shown", "mood_ai", "lists").forEach { File(folder, "${it}_$profileId.json").delete() }
 }
 
 @Module

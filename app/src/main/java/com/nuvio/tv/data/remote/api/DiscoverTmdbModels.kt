@@ -18,6 +18,7 @@ data class DiscoverTitleFacts(
     @Json(name = "first_air_date") val firstAirDate: String? = null,
     @Json(name = "runtime") val runtime: Int? = null,
     @Json(name = "episode_run_time") val episodeRunTime: List<Int>? = null,
+    @Json(name = "last_episode_to_air") val lastEpisodeToAir: TmdbEpisodeToAir? = null,
     @Json(name = "vote_count") val voteCount: Int? = null,
     @Json(name = "original_language") val originalLanguage: String? = null,
     @Json(name = "production_countries") val productionCountries: List<TmdbCountry>? = null,
