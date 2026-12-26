@@ -384,13 +384,14 @@ class LauncherAccessibilityService : AccessibilityService() {
         /** Live binding/configuration, not proof this firmware actually delivers HOME keys. */
         internal val isOperational = operational.asStateFlow()
 
-        fun performGlobalBack(): Boolean = runCatching {
-            activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_BACK) == true
-        }.getOrDefault(false)
+        fun performGlobalBack(): Boolean = performGlobal(GLOBAL_ACTION_BACK)
 
         /** Android's recent apps screen (Button Mapper's Recent Apps); false where the TV has none or the override is off. */
-        fun performGlobalRecents(): Boolean = runCatching {
-            activeServiceRef?.get()?.performGlobalAction(GLOBAL_ACTION_RECENTS) == true
+        fun performGlobalRecents(): Boolean = performGlobal(GLOBAL_ACTION_RECENTS)
+
+        /** One of Android's `GLOBAL_ACTION_`s, in whichever app is in front; false while the override is off. */
+        fun performGlobal(action: Int): Boolean = runCatching {
+            activeServiceRef?.get()?.performGlobalAction(action) == true
         }.getOrDefault(false)
 
         /** Re-reads "Leave Remote Buttons to the TV" into the running service (LauncherKeyFilter). */

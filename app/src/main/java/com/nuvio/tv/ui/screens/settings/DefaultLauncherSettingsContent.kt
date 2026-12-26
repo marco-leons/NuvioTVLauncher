@@ -22,6 +22,7 @@ import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SportsScore
+import androidx.compose.material.icons.filled.Smartphone
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Schedule
@@ -133,11 +134,12 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val roleIgnored = remember { com.nuvio.tv.core.launcher.DebuggingStatus.homeRoleIgnored(context) }
 
     val tabs = rememberSettingsTabs(
-        listOf(
+        listOfNotNull(
             "home" to stringResource(R.string.launcher_settings_home_button),
             "apps" to stringResource(R.string.launcher_settings_section_apps),
             "playing" to stringResource(R.string.launcher_settings_section_now_playing),
             "clock" to stringResource(R.string.launcher_settings_section_clock_weather),
+            ("phone_remote" to stringResource(R.string.phone_remote_section)).takeUnless { com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context) },
             "troubleshooting" to stringResource(R.string.launcher_settings_troubleshooting),
         )
     )
@@ -346,6 +348,10 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
 
         Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Settings) {
             LauncherClockWeatherSettings()
+        }
+
+        if (!com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)) Section("phone_remote", R.string.phone_remote_section, R.string.phone_remote_section_desc, Icons.Default.Smartphone) {
+            PhoneLinkSettings()
         }
 
         Section("troubleshooting", R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc, Icons.Default.Build) {

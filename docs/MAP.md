@@ -287,6 +287,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/profile
 
 - `ActiveProfile.kt`: ActiveProfile
+- `KidsTime.kt`: KidsTime
+- `KidsTimeRules.kt`: KidsLimits, KidsTimeUp, KidsTimeRules
 - `ProfileGuard.kt`: ProfileGuardStore, SettingsUnlock, ProfileGuardViewModel
 
 ## tv/core/ratinglimit
@@ -992,6 +994,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `KidsTimeDialogs.kt`: KidsTimeLimitsDialog(), KidsTimeUpHost()
 - `ProfileIdleReturn.kt`: ProfileIdle, ProfileIdleStore, ProfileIdleReturn()
 - `ProfileSelectionEditor.kt`: KeyboardVisibilityState, CreateProfileOverlay(), rememberKeyboardVisibilityState(), EditProfileOverlay(), OverlayButton()
 - `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
@@ -1302,6 +1305,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
+
+## app/src/test/java/com/nuvio/tv/core/profile
+
+- `KidsTimeRulesTest.kt`: KidsTimeRulesTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
@@ -2039,6 +2046,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
+## tv/core/homerows
+
+- `TvHomeFeature.kt`: TvHomeRow, TvHomeApp, TvHomeState, TvHomeChange, TV_HOME_VERSION, toBody(), tvHomeState(), TvHomeFeature, TvHomeModule
+
 ## tv/core/image
 
 - `CollectionCoverNetworkClient.kt`: collectionCover(), CollectionCoverNetworkClient
@@ -2079,6 +2090,19 @@ shared helpers: `docs/HELPERS.md`.
 - `PartySourceMatch.kt`: matches()
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync
 - `StalkerPartyPrivacy.kt`: redactStalkerPartyMedia()
+
+## tv/core/phonelink
+
+- `PairedDevices.kt`: PairedDevice, PairedDevices
+- `PhoneLinkConnection.kt`: PhoneLinkConnection, text()
+- `PhoneLinkFeature.kt`: PhoneLinkFeature, PhoneLinkPeer, PhoneLinkException, PhoneLinkModule
+- `PhoneLinkHost.kt`: PairedPhone, PhoneLinkHost, deviceName()
+- `PhoneLinkIdentity.kt`: PhoneLinkIdentity, open(), peerCertificate(), toHex()
+- `PhoneLinkPairing.kt`: PhoneLinkPairing
+- `PhoneLinkServer.kt`: PhonePairingPrompt, PhoneLinkServer, cleanName()
+- `TvFinder.kt`: TvNetworkName, TvAnnouncement, TvFinder
+- `TvLink.kt`: LinkedTv, TvLinkState, TvMessage, TvLink
+- `TvLinkDialer.kt`: TvLinkDialer, TvPairing
 
 ## tv/core/player
 
@@ -2165,8 +2189,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/profile
 
-- `KidsTime.kt`: KidsTime
-- `KidsTimeRules.kt`: KidsLimits, KidsTimeUp, KidsTimeRules
 - `ProfileManager.kt`: ProfileManager
 - `ProfileScopedCredentialStore.kt`: ProfileScopedCredentialStore
 - `ProtectedProfilePreferences.kt`: ProtectedProfilePreferences
@@ -2302,6 +2324,17 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
+
+## tv/core/tvremote
+
+- `AndroidTvPairing.kt`: AndroidTvPairing
+- `AndroidTvRemote.kt`: AndroidTvRemote
+- `AndroidTvWire.kt`: ProtoWriter, ProtoMessage
+- `OwnWindows.kt`: OwnWindows
+- `TvKeys.kt`: TvKeys
+- `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
+- `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
+- `TvTextBox.kt`: TextBoxState, TvTextBox
 
 ## tv/core/usenet
 
@@ -3286,6 +3319,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `MobileRemote.kt`: TvRemoteEntryPoint, MobileRemote, PhoneRemoteHost(), RemoteStep
+- `MobileRemoteKeys.kt`: takeVolumeKey(), rememberRemoteTouchpad(), RemoteKey(), RemoteWideButton(), RemoteIconButton(), RemoteDpad(), RemoteTouchpad(), RemoteTextField()
+- `MobileRemoteTvs.kt`: RemoteSteps()
+- `MobileTvHome.kt`: TvHomeEditor, MobileTvHome(), TvHomeLayout()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3796,7 +3836,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
-- `KidsTimeDialogs.kt`: KidsTimeLimitsDialog(), KidsTimeUpHost()
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
@@ -3856,6 +3895,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `PhoneLinkSettings.kt`: PhoneLinkEntryPoint, PhoneLinkSettings(), PhonePairingCode()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()

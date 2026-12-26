@@ -83,6 +83,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var sharingAuth: dagger.Lazy<com.nuvio.tv.core.auth.AuthManager>
     @Inject lateinit var libraryStatusAutomation: dagger.Lazy<LibraryStatusAutomation>
     @Inject lateinit var homeCatalogPrefetcher: dagger.Lazy<HomeCatalogPrefetcher>
+    @Inject lateinit var phoneLinkHost: dagger.Lazy<com.nuvio.tv.core.phonelink.PhoneLinkHost>
 
     private val appStartupScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private val deferredServicesStarted = java.util.concurrent.atomic.AtomicBoolean(false)
@@ -92,6 +93,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         if (!deferredServicesStarted.compareAndSet(false, true)) return
         appStartupScope.launch { runCatching { androidTvChannelSyncService.get().start() } }
         appStartupScope.launch { runCatching { libraryStatusAutomation.get().start() } }
+        appStartupScope.launch { runCatching { phoneLinkHost.get().start() } }
     }
 
     companion object {
