@@ -94,7 +94,6 @@
     <string name="music_p2_working">"काम हो रहा है…"</string>
     <string name="music_share_previous">"पिछला"</string>
     <string name="music_tab_local">"लोकल"</string>
-    <string name="music_sidebar_party">"पार्टी"</string>
     <string name="music_section_jump_back_in">"फिर से सुनें"</string>
     <string name="music_section_songs_you_love">"आपके पसंदीदा गाने"</string>
     <string name="music_section_your_collection">"आपका कलेक्शन"</string>
@@ -339,7 +338,6 @@
     <string name="music_webdav_connect_button">"जोड़ें"</string>
     <string name="music_party_more_waiting">"+%1$d और इंतज़ार में"</string>
     <string name="music_party_approval_on">"मंज़ूरी: चालू"</string>
-    <string name="music_party_start_title">"लिसनिंग पार्टी शुरू करें"</string>
     <string name="music_party_queue_starts">"किसी मेहमान के कुछ जोड़ने पर कतार शुरू होती है।"</string>
     <string name="music_party_open_guests">"मेहमानों के लिए खुला"</string>
     <string name="music_party_step_scan">"स्कैन"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"कोई नेटवर्क पता नहीं"</string>
     <string name="music_party_step_scan_help">"फ़ोन का कैमरा टीवी की ओर करें।"</string>
     <string name="music_party_locked_status">"जोड़ना बंद है"</string>
-    <string name="music_party_start_help">"मेहमान एक QR कोड स्कैन करके फ़ोन पर संगीत कैटलॉग खोजते हैं और इस टीवी की कतार में गाने जोड़ते हैं। कोई ऐप या अकाउंट नहीं चाहिए।"</string>
     <string name="music_party_approve_decline">"मंज़ूर या अस्वीकार करें"</string>
     <string name="music_party_scan_join">"शामिल होने के लिए स्कैन करें"</string>
     <string name="music_party_qr">"पार्टी में शामिल होने का QR कोड"</string>
     <string name="music_party_waiting_first">"पहले गाने का इंतज़ार।"</string>
     <string name="music_party_start_button">"पार्टी शुरू करें"</string>
-    <string name="music_party_everyone">"इस Wi-Fi पर सभी गाने जोड़ सकते हैं।"</string>
     <string name="music_party_select_trash">"चलाने के लिए चुनें · हटाने के लिए कूड़ेदान"</string>
     <string name="music_party_step_add_help">"यह साझा कतार में जाता है।"</string>
     <string name="music_party_clear_up_next">"आगे की कतार साफ़ करें"</string>

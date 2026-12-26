@@ -120,6 +120,8 @@ internal object MusicLaunch {
     /** Open on the Radio tab (the side menu's Radio, a station's Now Playing). The Music page takes it back to false. */
     val radio = MutableStateFlow(false)
     fun openRadio() { radio.value = true }
+    /** Open on Guest Mode (its Quick Settings tile). The Music page takes it back to false. */
+    val party = MutableStateFlow(false)
     fun takeLocal(): Boolean = local.also { local = false }
 }
 

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Modaliteti i mysafirit</string>
+    <string name="guest_mode_everyone">Miqtë në këtë Wi-Fi mund të shtojnë këngë dhe video.</string>
+    <string name="guest_mode_help">Miqtë skanojnë kodin me telefon dhe shtojnë këngë e video nga nuTube në radhën e këtij televizori. Nuk u duhet aplikacion apo llogari dhe nuk hyjnë dot te cilësimet e tua.</string>
+    <string name="guest_mode_someone">Një mysafir</string>
+    <string name="guest_mode_added">%1$s shtoi %2$s</string>
+    <string name="guest_mode_wants">%1$s dëshiron të shtojë %2$s</string>
+</resources>

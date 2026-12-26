@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Režim za goste</string>
+    <string name="guest_mode_everyone">Prijatelji na ovoj Wi-Fi mreži mogu da dodaju pesme i video snimke.</string>
+    <string name="guest_mode_help">Prijatelji skeniraju kod telefonom i dodaju pesme i nuTube snimke u red na ovom TV-u. Ne treba im aplikacija ni nalog i ne mogu da uđu u tvoja podešavanja.</string>
+    <string name="guest_mode_someone">Gost</string>
+    <string name="guest_mode_added">%1$s dodaje: %2$s</string>
+    <string name="guest_mode_wants">%1$s želi da doda: %2$s</string>
+</resources>

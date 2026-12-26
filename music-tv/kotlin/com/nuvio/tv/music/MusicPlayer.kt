@@ -438,9 +438,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
     /**
      * Appends a song to the shared queue, starting playback when nothing is queued yet.
-     * Used by Party Mode, where additions arrive from phones rather than the TV screen.
+     * Used by Guest Mode, where additions arrive from phones rather than the TV screen. With [mayStart] off an empty
+     * queue waits for Play, because something else is on.
      */
-    fun enqueue(song: Song): QueueAddResult {
+    fun enqueue(song: Song, mayStart: Boolean = true): QueueAddResult {
         if (song.videoId.isBlank()) return QueueAddResult.INVALID
         if (player == null) appContext?.let { init(it) }
         val current = _state.value
@@ -448,6 +449,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             return QueueAddResult.ALREADY_QUEUED
         }
         if (current.queue.isEmpty() || current.index !in current.queue.indices) {
+            if (!mayStart) {
+                _state.update { it.copy(song = song, queue = listOf(song), index = 0, positionMs = 0L, durationMs = song.durationMillis(), error = null) }
+                originalQueue = listOf(song)
+                persistQueue()
+                return QueueAddResult.ADDED
+            }
             playQueue(listOf(song))
             return QueueAddResult.STARTED
         }

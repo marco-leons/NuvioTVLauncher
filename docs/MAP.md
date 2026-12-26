@@ -2766,7 +2766,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/trailer
 
-- `InAppYouTubeExtractor.kt`: StreamCandidate, PlaybackSourceKind, InAppYouTubeExtractor
+- `InAppYouTubeExtractor.kt`: StreamCandidate, PlaybackSourceKind, InAppYouTubeExtractor, youTubeVideoId()
 - `TrailerPlaybackSource.kt`: TrailerPlaybackSource, YouTubeVideoQuality, TrailerSubtitleTrack, pickTrailerSubtitle(), captionUrlAsVtt()
 - `TrailerService.kt`: TrailerService, normalizeTmdbTrailerLanguage(), normalizeTmdbMediaType(), rankTmdbVideoCandidates()
 - `VideoDecoderSupport.kt`: videoCodecsParam(), videoCodecMimeType(), VideoDecoderSupport
@@ -4115,7 +4115,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeChatOverlay.kt`: YouTubeChatOverlay()
 - `YouTubeCompatibility.kt`: YouTubeDeviceProfile, YouTubeCompatibility
 - `YouTubeMpdServer.kt`: YouTubeMpdServer
-- `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel
+- `YouTubePlayerViewModel.kt`: YtVideoInfo, YtPlaylistRow, withoutDuplicatePlaylists(), YtComment, YtChatLine, YtPlayerState, YouTubePlayerViewModel, toVideoItem()
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()

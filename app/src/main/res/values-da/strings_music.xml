@@ -95,7 +95,6 @@
     <string name="music_p2_working">"Arbejder…"</string>
     <string name="music_share_previous">"Forrige"</string>
     <string name="music_tab_local">"Lokal"</string>
-    <string name="music_sidebar_party">"Fest"</string>
     <string name="music_section_jump_back_in">"Fortsæt hvor du slap"</string>
     <string name="music_section_songs_you_love">"Sange, du elsker"</string>
     <string name="music_section_your_collection">"Din samling"</string>
@@ -339,7 +338,6 @@
     <string name="music_webdav_connect_button">"Tilslut"</string>
     <string name="music_party_more_waiting">"+%1$d mere venter"</string>
     <string name="music_party_approval_on">"Godkendelse: Til"</string>
-    <string name="music_party_start_title">"Start en lyttefest"</string>
     <string name="music_party_queue_starts">"Køen starter, når en gæst tilføjer noget."</string>
     <string name="music_party_open_guests">"Åben for gæster"</string>
     <string name="music_party_step_scan">"Scan"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Ingen netværksadresse"</string>
     <string name="music_party_step_scan_help">"Ret et telefonkamera mod tv\'et."</string>
     <string name="music_party_locked_status">"Tilføjelser låst"</string>
-    <string name="music_party_start_help">"Gæster scanner én QR-kode, søger i musikkataloget på telefonen og føjer sange til tv\'ets kø. Ingen app eller konto nødvendig."</string>
     <string name="music_party_approve_decline">"Godkend eller afvis"</string>
     <string name="music_party_scan_join">"Scan for at deltage"</string>
     <string name="music_party_qr">"QR-kode til at deltage i festen"</string>
     <string name="music_party_waiting_first">"Venter på den første sang."</string>
     <string name="music_party_start_button">"Start fest"</string>
-    <string name="music_party_everyone">"Alle på dette wi-fi kan tilføje sange."</string>
     <string name="music_party_select_trash">"Vælg for at afspille · papirkurven fjerner"</string>
     <string name="music_party_step_add_help">"Den lander i den fælles kø."</string>
     <string name="music_party_clear_up_next">"Ryd næste"</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">وضع الضيف</string>
+    <string name="guest_mode_everyone">يمكن للأصدقاء على شبكة Wi-Fi هذه إضافة أغانٍ ومقاطع فيديو.</string>
+    <string name="guest_mode_help">يمسح الأصدقاء الرمز بهواتفهم ويضيفون أغاني ومقاطع nuTube إلى قائمة انتظار هذا التلفاز. لا يحتاجون إلى تطبيق أو حساب، ولا يمكنهم الوصول إلى إعداداتك.</string>
+    <string name="guest_mode_someone">ضيف</string>
+    <string name="guest_mode_added">أضاف %1$s: %2$s</string>
+    <string name="guest_mode_wants">يريد %1$s إضافة %2$s</string>
+</resources>

@@ -6,7 +6,6 @@
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Rechercher</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Soirée</string>
     <string name="music_sidebar_integrations">Intégrations</string>
     <string name="music_sidebar_settings">Paramètres</string>
     <string name="music_section_jump_back_in">Reprendre</string>
@@ -285,7 +284,6 @@
     <string name="music_party_more_waiting">"+%1$d en attente"</string>
     <string name="music_party_unlock">"Déverrouiller"</string>
     <string name="music_party_approval_on">"Validation : oui"</string>
-    <string name="music_party_start_title">"Lancer une soirée d’écoute"</string>
     <string name="music_party_queue_starts">"La file démarre quand un invité ajoute quelque chose."</string>
     <string name="music_party_open_guests">"Ouvert aux invités"</string>
     <string name="music_party_step_scan">"Scanner"</string>
@@ -300,14 +298,12 @@
     <string name="music_party_no_network">"Aucune adresse réseau"</string>
     <string name="music_party_step_scan_help">"Pointez la caméra d’un téléphone vers le téléviseur."</string>
     <string name="music_party_locked_status">"Ajouts verrouillés"</string>
-    <string name="music_party_start_help">"Les invités scannent un QR code, cherchent le catalogue musical sur leur téléphone et ajoutent des chansons à la file de ce téléviseur. Aucune app ni compte nécessaire."</string>
     <string name="music_party_approve_decline">"Approuver ou refuser"</string>
     <string name="music_party_scan_join">"Scanner pour rejoindre"</string>
     <string name="music_party_skip">"Passer"</string>
     <string name="music_party_qr">"QR code pour rejoindre la soirée"</string>
     <string name="music_party_waiting_first">"En attente de la première chanson."</string>
     <string name="music_party_start_button">"Lancer la soirée"</string>
-    <string name="music_party_everyone">"Tout le monde sur ce Wi-Fi peut ajouter des chansons."</string>
     <string name="music_party_select_trash">"Sélectionner pour lire · corbeille pour retirer"</string>
     <string name="music_party_step_add_help">"Elle rejoint la file partagée."</string>
     <string name="music_party_clear_up_next">"Vider la file"</string>

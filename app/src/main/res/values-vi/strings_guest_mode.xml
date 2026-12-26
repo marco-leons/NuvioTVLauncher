@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Chế độ khách</string>
+    <string name="guest_mode_everyone">Bạn bè dùng Wi-Fi này có thể thêm bài hát và video.</string>
+    <string name="guest_mode_help">Bạn bè quét mã bằng điện thoại rồi thêm bài hát và video nuTube vào hàng chờ của TV này. Họ không cần ứng dụng hay tài khoản và không thể vào phần cài đặt của bạn.</string>
+    <string name="guest_mode_someone">Một vị khách</string>
+    <string name="guest_mode_added">%1$s đã thêm %2$s</string>
+    <string name="guest_mode_wants">%1$s muốn thêm %2$s</string>
+</resources>

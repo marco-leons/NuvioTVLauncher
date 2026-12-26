@@ -94,7 +94,6 @@
     <string name="music_settings_reset_rows">"Đặt lại các hàng Trang chủ"</string>
     <string name="music_settings_reset_rows_detail">"Đưa mọi hàng về vị trí thường lệ"</string>
     <string name="music_tab_local">"Trên máy"</string>
-    <string name="music_sidebar_party">"Tiệc"</string>
     <string name="music_section_jump_back_in">"Nghe tiếp"</string>
     <string name="music_section_songs_you_love">"Bài hát bạn yêu thích"</string>
     <string name="music_section_your_collection">"Bộ sưu tập của bạn"</string>
@@ -337,7 +336,6 @@
     <string name="music_navidrome_playlist">"Danh sách phát Navidrome"</string>
     <string name="music_party_more_waiting">"Còn +%1$d đang chờ"</string>
     <string name="music_party_approval_on">"Phê duyệt: Bật"</string>
-    <string name="music_party_start_title">"Mở tiệc nghe nhạc"</string>
     <string name="music_party_queue_starts">"Hàng chờ bắt đầu khi có khách thêm bài."</string>
     <string name="music_party_open_guests">"Đang mở cho khách"</string>
     <string name="music_party_step_scan">"Quét"</string>
@@ -351,13 +349,11 @@
     <string name="music_party_no_network">"Không có địa chỉ mạng"</string>
     <string name="music_party_step_scan_help">"Hướng camera điện thoại vào TV."</string>
     <string name="music_party_locked_status">"Đã khóa thêm bài"</string>
-    <string name="music_party_start_help">"Khách quét một mã QR, tìm trong danh mục nhạc trên điện thoại rồi thêm bài vào hàng chờ của TV này. Không cần ứng dụng hay tài khoản."</string>
     <string name="music_party_approve_decline">"Duyệt hoặc từ chối"</string>
     <string name="music_party_scan_join">"Quét để tham gia"</string>
     <string name="music_party_qr">"Mã QR tham gia tiệc"</string>
     <string name="music_party_waiting_first">"Đang chờ bài hát đầu tiên."</string>
     <string name="music_party_start_button">"Bắt đầu tiệc"</string>
-    <string name="music_party_everyone">"Mọi người trên Wi-Fi này đều thêm bài được."</string>
     <string name="music_party_select_trash">"Chọn để phát · thùng rác để xóa"</string>
     <string name="music_party_step_add_help">"Bài sẽ vào hàng chờ chung."</string>
     <string name="music_party_clear_up_next">"Xóa các bài tiếp theo"</string>

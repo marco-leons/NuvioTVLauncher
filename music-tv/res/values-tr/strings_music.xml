@@ -6,7 +6,6 @@
     <string name="music_tab_local">Yerel</string>
     <string name="music_tab_search">Ara</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Parti</string>
     <string name="music_sidebar_integrations">Entegrasyonlar</string>
     <string name="music_sidebar_settings">Ayarlar</string>
     <string name="music_section_jump_back_in">Kaldığın yerden</string>
@@ -285,7 +284,6 @@
     <string name="music_party_more_waiting">"+%1$d daha bekliyor"</string>
     <string name="music_party_unlock">"Kilidi aç"</string>
     <string name="music_party_approval_on">"Onay: açık"</string>
-    <string name="music_party_start_title">"Birlikte dinleme partisi başlat"</string>
     <string name="music_party_queue_starts">"Sıra, bir konuk bir şey eklediğinde başlar."</string>
     <string name="music_party_open_guests">"Konuklara açık"</string>
     <string name="music_party_step_scan">"Tara"</string>
@@ -300,14 +298,12 @@
     <string name="music_party_no_network">"Ağ adresi yok"</string>
     <string name="music_party_step_scan_help">"Telefon kamerasını televizyona doğrultun."</string>
     <string name="music_party_locked_status">"Eklemeler kilitli"</string>
-    <string name="music_party_start_help">"Konuklar bir QR kodunu tarar, telefonlarında müzik kataloğunda arar ve bu televizyonun sırasına şarkı ekler. Uygulama veya hesap gerekmez."</string>
     <string name="music_party_approve_decline">"Onayla veya reddet"</string>
     <string name="music_party_scan_join">"Katılmak için tara"</string>
     <string name="music_party_skip">"Atla"</string>
     <string name="music_party_qr">"Partiye katılma QR kodu"</string>
     <string name="music_party_waiting_first">"İlk şarkı bekleniyor."</string>
     <string name="music_party_start_button">"Partiyi başlat"</string>
-    <string name="music_party_everyone">"Bu Wi-Fi’deki herkes şarkı ekleyebilir."</string>
     <string name="music_party_select_trash">"Oynatmak için seç · kaldırmak için çöp kutusu"</string>
     <string name="music_party_step_add_help">"Paylaşılan sıraya girer."</string>
     <string name="music_party_clear_up_next">"Sırayı temizle"</string>

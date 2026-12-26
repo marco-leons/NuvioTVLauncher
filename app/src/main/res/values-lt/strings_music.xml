@@ -94,7 +94,6 @@
     <string name="music_settings_reset_rows">"Atkurti Pagrindinio eilutes"</string>
     <string name="music_settings_reset_rows_detail">"Grąžinti kiekvieną eilutę į įprastą vietą"</string>
     <string name="music_tab_local">"Vietinė"</string>
-    <string name="music_sidebar_party">"Vakarėlis"</string>
     <string name="music_section_jump_back_in">"Grįžkite prie"</string>
     <string name="music_section_songs_you_love">"Jums patinkančios dainos"</string>
     <string name="music_section_your_collection">"Jūsų kolekcija"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Navidrome grojaraštis"</string>
     <string name="music_party_more_waiting">"Dar laukia +%1$d"</string>
     <string name="music_party_approval_on">"Tvirtinimas: įjungtas"</string>
-    <string name="music_party_start_title">"Pradėkite klausymo vakarėlį"</string>
     <string name="music_party_queue_starts">"Eilė prasidės, kai svečias ką nors pridės."</string>
     <string name="music_party_open_guests">"Atvira svečiams"</string>
     <string name="music_party_step_scan">"Nuskaitymas"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Tinklo adreso nėra"</string>
     <string name="music_party_step_scan_help">"Nukreipkite telefono kamerą į televizorių."</string>
     <string name="music_party_locked_status">"Pridėjimas užrakintas"</string>
-    <string name="music_party_start_help">"Svečiai nuskaito vieną QR kodą, telefone ieško muzikos kataloge ir prideda dainų į šio televizoriaus eilę. Programos ar paskyros nereikia."</string>
     <string name="music_party_approve_decline">"Patvirtinti arba atmesti"</string>
     <string name="music_party_scan_join">"Nuskaitykite ir prisijunkite"</string>
     <string name="music_party_qr">"Prisijungimo prie vakarėlio QR kodas"</string>
     <string name="music_party_waiting_first">"Laukiama pirmos dainos."</string>
     <string name="music_party_start_button">"Pradėti vakarėlį"</string>
-    <string name="music_party_everyone">"Dainų gali pridėti visi šiame Wi-Fi."</string>
     <string name="music_party_select_trash">"Pasirinkite, kad grotų · šiukšliadėžė pašalina"</string>
     <string name="music_party_step_add_help">"Ji atsiduria bendroje eilėje."</string>
     <string name="music_party_clear_up_next">"Išvalyti tolesnius"</string>

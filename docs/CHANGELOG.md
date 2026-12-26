@@ -32,6 +32,7 @@ Everything since 1.3.0-beta.1.
 - Player: closing a video while Parallel Connections is still downloading frees all its memory.
 - Choose how low the selected row sits on Modern Home with a new slider, Selected Row Position (Settings > Layout > Home Layout).
 - Choose how long music that a video interrupted is kept on the Now Playing card: 1, 2, 4 or 8 hours (Settings > Launcher > Now Playing > Keep Music on Now Playing For).
+- Guest Mode: friends scan a code and add songs and nuTube videos to the TV's queue from their own phone, without the app or an account. It replaces Party in Music, and Quick Settings has a button for it. Videos they add stay out of your watch history.
 - Radio stations show up in Search, next to the music results. OK plays one.
 - Radio: your collections also show between the playlists in Music's Library. Turn it off in Music's settings.
 - Radio: search for a country in the country picker.

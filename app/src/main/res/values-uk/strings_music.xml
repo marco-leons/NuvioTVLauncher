@@ -96,7 +96,6 @@
     <string name="music_settings_reset_rows">"Скинути рядки Головної"</string>
     <string name="music_settings_reset_rows_detail">"Повернути кожен рядок на звичне місце"</string>
     <string name="music_tab_local">"Локальні"</string>
-    <string name="music_sidebar_party">"Вечірка"</string>
     <string name="music_section_jump_back_in">"Продовжити слухати"</string>
     <string name="music_section_songs_you_love">"Улюблені пісні"</string>
     <string name="music_section_your_collection">"Ваша колекція"</string>
@@ -339,7 +338,6 @@
     <string name="music_webdav_connect_button">"Підключити"</string>
     <string name="music_party_more_waiting">"Ще чекають: +%1$d"</string>
     <string name="music_party_approval_on">"Схвалення: увімк."</string>
-    <string name="music_party_start_title">"Почати музичну вечірку"</string>
     <string name="music_party_queue_starts">"Черга почнеться, коли гість щось додасть."</string>
     <string name="music_party_open_guests">"Відкрито для гостей"</string>
     <string name="music_party_step_scan">"Скануйте"</string>
@@ -353,13 +351,11 @@
     <string name="music_party_no_network">"Немає мережевої адреси"</string>
     <string name="music_party_step_scan_help">"Наведіть камеру телефона на телевізор."</string>
     <string name="music_party_locked_status">"Додавання замкнено"</string>
-    <string name="music_party_start_help">"Гості сканують один QR-код, шукають музику на телефоні та додають пісні в чергу цього телевізора. Без застосунку й облікового запису."</string>
     <string name="music_party_approve_decline">"Схваліть або відхиліть"</string>
     <string name="music_party_scan_join">"Скануйте, щоб приєднатися"</string>
     <string name="music_party_qr">"QR-код приєднання до вечірки"</string>
     <string name="music_party_waiting_first">"Чекаємо на першу пісню."</string>
     <string name="music_party_start_button">"Почати"</string>
-    <string name="music_party_everyone">"Додавати пісні можуть усі в цій Wi-Fi."</string>
     <string name="music_party_select_trash">"Вибір — відтворити · кошик — видалити"</string>
     <string name="music_party_step_add_help">"Вона потрапить у спільну чергу."</string>
     <string name="music_party_clear_up_next">"Очистити чергу"</string>

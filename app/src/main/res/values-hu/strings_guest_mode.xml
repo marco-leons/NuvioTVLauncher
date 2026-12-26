@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Vendég mód</string>
+    <string name="guest_mode_everyone">Az ezen a Wi-Fi-n lévő barátok dalokat és videókat adhatnak hozzá.</string>
+    <string name="guest_mode_help">A barátok beolvassák a kódot a telefonjukkal, és dalokat meg nuTube-videókat adnak a tévé várólistájához. Nem kell hozzá alkalmazás vagy fiók, és nem férnek hozzá a beállításaidhoz.</string>
+    <string name="guest_mode_someone">Egy vendég</string>
+    <string name="guest_mode_added">%1$s hozzáadta: %2$s</string>
+    <string name="guest_mode_wants">%1$s hozzá szeretné adni: %2$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Misafir Modu</string>
+    <string name="guest_mode_everyone">Bu Wi-Fi\'deki arkadaşlar şarkı ve video ekleyebilir.</string>
+    <string name="guest_mode_help">Arkadaşların kodu telefonlarıyla tarar ve bu TV\'nin sırasına şarkı ve nuTube videosu ekler. Uygulamaya veya hesaba ihtiyaçları yoktur ve ayarlarına giremezler.</string>
+    <string name="guest_mode_someone">Bir misafir</string>
+    <string name="guest_mode_added">%1$s ekledi: %2$s</string>
+    <string name="guest_mode_wants">%1$s eklemek istiyor: %2$s</string>
+</resources>

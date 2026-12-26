@@ -6,7 +6,6 @@
     <string name="music_tab_local">Lokaal</string>
     <string name="music_tab_search">Zoeken</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Feest</string>
     <string name="music_sidebar_integrations">Integraties</string>
     <string name="music_sidebar_settings">Instellingen</string>
     <string name="music_section_jump_back_in">Verder luisteren</string>
@@ -285,7 +284,6 @@
     <string name="music_party_more_waiting">"+%1$d wachten nog"</string>
     <string name="music_party_unlock">"Ontgrendelen"</string>
     <string name="music_party_approval_on">"Goedkeuring: aan"</string>
-    <string name="music_party_start_title">"Start een luisterfeest"</string>
     <string name="music_party_queue_starts">"De wachtrij begint wanneer een gast iets toevoegt."</string>
     <string name="music_party_open_guests">"Open voor gasten"</string>
     <string name="music_party_step_scan">"Scannen"</string>
@@ -300,14 +298,12 @@
     <string name="music_party_no_network">"Geen netwerkadres"</string>
     <string name="music_party_step_scan_help">"Richt een telefooncamera op de tv."</string>
     <string name="music_party_locked_status">"Toevoegingen vergrendeld"</string>
-    <string name="music_party_start_help">"Gasten scannen één QR-code, zoeken de muziekcatalogus op hun telefoon en voegen nummers toe aan de wachtrij van deze tv. Geen app of account nodig."</string>
     <string name="music_party_approve_decline">"Goedkeuren of weigeren"</string>
     <string name="music_party_scan_join">"Scan om mee te doen"</string>
     <string name="music_party_skip">"Overslaan"</string>
     <string name="music_party_qr">"QR-code om mee te doen"</string>
     <string name="music_party_waiting_first">"Wachten op het eerste nummer."</string>
     <string name="music_party_start_button">"Feest starten"</string>
-    <string name="music_party_everyone">"Iedereen op deze Wi-Fi kan nummers toevoegen."</string>
     <string name="music_party_select_trash">"Selecteer om af te spelen · prullenbak om te verwijderen"</string>
     <string name="music_party_step_add_help">"Het komt in de gedeelde wachtrij."</string>
     <string name="music_party_clear_up_next">"Wachtrij leegmaken"</string>

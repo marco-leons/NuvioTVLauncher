@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#08070b">
-  <title>Nuvio Launcher Party</title>
+  <title>Nuvio Launcher Guest Mode</title>
   <style>
     :root {
       --bg: #08070b;
@@ -106,6 +106,10 @@
     button:active { transform: scale(.98); }
     button:disabled { opacity: .55; cursor: default; }
     button.ghost { background: var(--raised); color: var(--text); border: 1px solid var(--border); font-weight: 700; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; }
+    .tabs button { flex: 1; }
+    .tabs button:not(.on) { background: var(--raised); color: var(--text); border: 1px solid var(--border); font-weight: 700; }
+    .wide .song .art { width: 86px; }
     #search-status { color: var(--muted); font-size: 11px; min-height: 15px; margin-top: 8px; }
     .song {
       display: flex; align-items: center; gap: 12px; padding: 10px 0;
@@ -136,13 +140,18 @@
 <body>
 <div class="wrap">
   <header>
-    <div class="brand"><img src="{{logo}}" alt="Nuvio Launcher"><small>LISTEN TOGETHER</small></div>
+    <div class="brand"><img src="{{logo}}" alt="Nuvio Launcher"><small>GUEST MODE</small></div>
     <div class="pill" id="status"><span class="dot"></span><span id="status-text">Connecting…</span></div>
   </header>
 
   <div id="banner">Can’t reach the TV. Make sure this phone is on the same Wi-Fi as the TV, then keep this page open.</div>
 
-  <div class="card">
+  <div class="tabs" role="group" aria-label="What to add">
+    <button id="tab-song" type="button" class="on" aria-pressed="true">Songs</button>
+    <button id="tab-video" type="button" aria-pressed="false">Videos</button>
+  </div>
+
+  <div class="card" id="now-card">
     <div class="now">
       <div class="cover" id="now-cover"></div>
       <div class="now-meta">
@@ -159,10 +168,10 @@
     </div>
   </div>
 
-  <div id="approval-note" class="notice">Host approval is on. New songs wait for the TV to approve them.</div>
+  <div id="approval-note" class="notice">Host approval is on. What you add waits for the TV to approve it.</div>
 
   <div class="card">
-    <div class="section-head"><h2>Find a song</h2><span>Music</span></div>
+    <div class="section-head"><h2 id="find-title">Find a song</h2><span id="find-from">Music</span></div>
     <div class="name-row">
       <label for="name">Your name</label>
       <input id="name" type="text" maxlength="24" placeholder="Optional" autocomplete="nickname">
@@ -182,7 +191,7 @@
 
   <footer>
     <b id="device">Nuvio Launcher</b> is hosting this party.<br>
-    Only the TV needs the Nuvio Launcher app. Additions appear on the TV immediately.
+    Only the TV needs the Nuvio Launcher app. You can't see or change its settings, accounts or library.
   </footer>
 </div>
 
@@ -213,8 +222,15 @@
   let state = null;
   let online = true;
   let pollTimer = null;
-  const added = new Set();
-  const pending = new Set();
+  // What this phone added and asked for, songs and videos apart: they can share an id.
+  const mine = { song: { added: new Set(), pending: new Set() }, video: { added: new Set(), pending: new Set() } };
+  let kind = 'song';
+  let added = mine.song.added;
+  let pending = mine.song.pending;
+  const words = {
+    song: { find: 'Find a song', from: 'Music', hint: 'Song, artist or album', none: 'No songs found. Try another search.', one: ' song', many: ' songs', first: 'Be the first to add a song.' },
+    video: { find: 'Find a video', from: 'YouTube', hint: 'Search, or paste a YouTube link', none: 'No videos found. Try another search.', one: ' video', many: ' videos', first: 'Be the first to add a video.' }
+  };
   const guestId = (() => {
     let id = localStorage.getItem('nuvioPartyGuestId');
     if (!id) {
@@ -281,7 +297,8 @@
       nowCover.innerHTML = '';
     }
 
-    const queue = Array.isArray(state.queue) ? state.queue : [];
+    const list = kind === 'video' ? state.videos : state.queue;
+    const queue = Array.isArray(list) ? list : [];
     queue.forEach((song) => {
       if (pending.has(song.videoId)) pending.delete(song.videoId);
       if (song.mine) added.add(song.videoId);
@@ -289,12 +306,12 @@
         if (!added.has(song.videoId)) added.add(song.videoId);
       }
     });
-    queueCount.textContent = queue.length + (queue.length === 1 ? ' song' : ' songs');
+    queueCount.textContent = queue.length + (queue.length === 1 ? words[kind].one : words[kind].many);
     queueEl.innerHTML = '';
     if (!queue.length) {
       const empty = document.createElement('div');
       empty.className = 'empty';
-      empty.textContent = now ? 'Nothing queued yet. Add the next one.' : 'Be the first to add a song.';
+      empty.textContent = kind === 'song' && now ? 'Nothing queued yet. Add the next one.' : words[kind].first;
       queueEl.appendChild(empty);
     } else {
       queue.forEach((song, index) => {
@@ -318,7 +335,7 @@
           remove.type = 'button';
           remove.className = 'tiny danger';
           remove.textContent = 'Remove';
-          remove.addEventListener('click', () => removeSong(song.videoId, remove));
+          remove.addEventListener('click', () => removeSong(song.videoId, remove, kind));
           row.appendChild(remove);
         }
         queueEl.appendChild(row);
@@ -394,7 +411,7 @@
         btn.disabled = true;
         btn.textContent = 'Added';
       }
-      btn.addEventListener('click', () => addSong(song.videoId, btn));
+      btn.addEventListener('click', () => addSong(song.videoId, btn, kind));
       row.appendChild(btn);
       results.appendChild(row);
     });
@@ -427,19 +444,21 @@
     event.preventDefault();
     const query = searchInput.value.trim();
     if (!query) {
-      searchStatus.textContent = 'Type a song, artist or album first.';
+      searchStatus.textContent = kind === 'video' ? 'Type something to search for first.' : 'Type a song, artist or album first.';
       return;
     }
+    const asked = kind;
     searchBtn.disabled = true;
-    searchStatus.textContent = 'Searching music…';
+    searchStatus.textContent = 'Searching…';
     results.innerHTML = '';
     try {
-      const response = await fetch('api/search?q=' + encodeURIComponent(query), { cache: 'no-store' });
+      const response = await fetch('api/search?kind=' + asked + '&q=' + encodeURIComponent(query), { cache: 'no-store' });
       if (!response.ok) throw new Error('bad response');
       const data = await response.json();
+      if (asked !== kind) return;
       const songs = Array.isArray(data.songs) ? data.songs : [];
       if (!songs.length) {
-        searchStatus.textContent = 'No songs found. Try another search.';
+        searchStatus.textContent = words[kind].none;
       } else {
         searchStatus.textContent = '';
         renderResults(songs);
@@ -453,12 +472,14 @@
     }
   }
 
-  async function addSong(videoId, button) {
+  async function addSong(videoId, button, what) {
+    const { added, pending } = mine[what];
     button.disabled = true;
     button.textContent = 'Adding…';
     try {
       const data = await post('api/add', {
         videoId,
+        kind: what,
         guestId,
         name: nameInput.value.trim()
       });
@@ -518,18 +539,19 @@
     }
   }
 
-  async function removeSong(videoId, button) {
+  async function removeSong(videoId, button, what) {
     button.disabled = true;
     button.textContent = '…';
     try {
-      const data = await post('api/remove', { videoId, guestId });
+      const data = await post('api/remove', { videoId, guestId, kind: what });
       if (data.ok) {
+        mine[what].added.delete(videoId);
         button.textContent = 'Removed';
         setTimeout(refresh, 250);
       } else {
         button.disabled = false;
         button.textContent = 'Remove';
-        searchStatus.textContent = 'That song can no longer be removed.';
+        searchStatus.textContent = 'That can no longer be removed.';
       }
     } catch (error) {
       button.disabled = false;
@@ -538,6 +560,29 @@
     }
   }
 
+  function choose(what) {
+    if (what === kind) return;
+    kind = what;
+    added = mine[what].added;
+    pending = mine[what].pending;
+    ['song', 'video'].forEach((name) => {
+      $('tab-' + name).classList.toggle('on', name === what);
+      $('tab-' + name).setAttribute('aria-pressed', String(name === what));
+    });
+    $('now-card').style.display = what === 'song' ? '' : 'none';
+    $('find-title').textContent = words[what].find;
+    $('find-from').textContent = words[what].from;
+    searchInput.placeholder = words[what].hint;
+    searchInput.value = '';
+    searchStatus.textContent = '';
+    results.innerHTML = '';
+    results.classList.toggle('wide', what === 'video');
+    queueEl.classList.toggle('wide', what === 'video');
+    renderState();
+  }
+
+  $('tab-song').addEventListener('click', () => choose('song'));
+  $('tab-video').addEventListener('click', () => choose('video'));
   searchForm.addEventListener('submit', search);
   voteBtn.addEventListener('click', voteSkip);
   pollTimer = setInterval(() => {

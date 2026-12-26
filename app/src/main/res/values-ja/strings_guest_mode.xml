@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">ゲストモード</string>
+    <string name="guest_mode_everyone">このWi-Fiにいる友だちが曲や動画を追加できます。</string>
+    <string name="guest_mode_help">友だちがスマホでコードを読み取り、このテレビのキューに曲やnuTubeの動画を追加します。アプリもアカウントも不要で、あなたの設定には入れません。</string>
+    <string name="guest_mode_someone">ゲスト</string>
+    <string name="guest_mode_added">%1$sさんが「%2$s」を追加しました</string>
+    <string name="guest_mode_wants">%1$sさんが「%2$s」の追加を希望しています</string>
+</resources>

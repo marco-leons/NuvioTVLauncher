@@ -93,7 +93,6 @@
     <string name="music_p2_working">"Delam …"</string>
     <string name="music_share_previous">"Prejšnji"</string>
     <string name="music_tab_local">"Lokalno"</string>
-    <string name="music_sidebar_party">"Zabava"</string>
     <string name="music_sidebar_integrations">"Integracije"</string>
     <string name="music_integrations_title">"Integracije"</string>
     <string name="music_section_jump_back_in">"Vrnite se k"</string>
@@ -341,7 +340,6 @@
     <string name="music_webdav_connect_button">"Poveži"</string>
     <string name="music_party_more_waiting">"+%1$d čaka"</string>
     <string name="music_party_approval_on">"Odobravanje: vklopljeno"</string>
-    <string name="music_party_start_title">"Začnite poslušalsko zabavo"</string>
     <string name="music_party_queue_starts">"Čakalna vrsta se začne, ko gost nekaj doda."</string>
     <string name="music_party_open_guests">"Odprto za goste"</string>
     <string name="music_party_step_scan">"Skenirajte"</string>
@@ -354,13 +352,11 @@
     <string name="music_party_no_network">"Ni omrežnega naslova"</string>
     <string name="music_party_step_scan_help">"Kamero telefona usmerite v televizor."</string>
     <string name="music_party_locked_status">"Dodajanje zaklenjeno"</string>
-    <string name="music_party_start_help">"Gostje skenirajo eno kodo QR, v telefonu poiščejo glasbo v katalogu in dodajo pesmi v čakalno vrsto tega televizorja. Aplikacija ali račun nista potrebna."</string>
     <string name="music_party_approve_decline">"Odobri ali zavrni"</string>
     <string name="music_party_scan_join">"Skenirajte za pridružitev"</string>
     <string name="music_party_qr">"Koda QR za pridružitev zabavi"</string>
     <string name="music_party_waiting_first">"Čakanje na prvo pesem."</string>
     <string name="music_party_start_button">"Začni zabavo"</string>
-    <string name="music_party_everyone">"Vsi v tem omrežju Wi-Fi lahko dodajo pesmi."</string>
     <string name="music_party_select_trash">"Izberite za predvajanje · koš za odstranitev"</string>
     <string name="music_party_step_add_help">"Pristane v skupni čakalni vrsti."</string>
     <string name="music_party_clear_up_next">"Počisti naslednje"</string>

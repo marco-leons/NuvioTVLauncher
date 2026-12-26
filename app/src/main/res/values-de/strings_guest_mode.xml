@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Gastmodus</string>
+    <string name="guest_mode_everyone">Freunde in diesem WLAN können Songs und Videos hinzufügen.</string>
+    <string name="guest_mode_help">Freunde scannen den Code mit ihrem Handy und fügen Songs und nuTube-Videos zur Warteschlange dieses Fernsehers hinzu. Sie brauchen weder App noch Konto und kommen nicht in deine Einstellungen.</string>
+    <string name="guest_mode_someone">Ein Gast</string>
+    <string name="guest_mode_added">%1$s hat %2$s hinzugefügt</string>
+    <string name="guest_mode_wants">%1$s möchte %2$s hinzufügen</string>
+</resources>

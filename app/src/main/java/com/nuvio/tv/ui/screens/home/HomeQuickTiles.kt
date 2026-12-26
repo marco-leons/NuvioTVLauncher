@@ -22,6 +22,8 @@ internal enum class HomeQuickTile(@StringRes val labelRes: Int) {
     NIGHT_MODE(R.string.audio_night_mode),
     /** Only while Watch Party is available. */
     WATCH_PARTY(R.string.party_title),
+    /** Friends add songs and videos from their own phone. Only while Music is on. */
+    GUEST_MODE(R.string.guest_mode),
     SCREENSAVER(R.string.quick_settings_screensaver),
     NETWORK(R.string.quick_settings_network),
     BLUETOOTH(R.string.quick_settings_bluetooth),

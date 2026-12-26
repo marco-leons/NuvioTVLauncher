@@ -94,7 +94,6 @@
     <string name="music_settings_reset_rows">"Vrati retke Početne"</string>
     <string name="music_settings_reset_rows_detail">"Vraća svaki redak na uobičajeno mjesto"</string>
     <string name="music_tab_local">"Lokalno"</string>
-    <string name="music_sidebar_party">"Tulum"</string>
     <string name="music_section_jump_back_in">"Vrati se slušanju"</string>
     <string name="music_section_songs_you_love">"Pjesme koje voliš"</string>
     <string name="music_section_your_collection">"Tvoja zbirka"</string>
@@ -337,7 +336,6 @@
     <string name="music_navidrome_playlist">"Navidrome popis"</string>
     <string name="music_party_more_waiting">"Čeka još: %1$d"</string>
     <string name="music_party_approval_on">"Odobravanje: uključeno"</string>
-    <string name="music_party_start_title">"Pokreni glazbeni tulum"</string>
     <string name="music_party_queue_starts">"Red čekanja kreće kad gost nešto doda."</string>
     <string name="music_party_open_guests">"Otvoreno za goste"</string>
     <string name="music_party_step_scan">"Skeniraj"</string>
@@ -351,13 +349,11 @@
     <string name="music_party_no_network">"Nema mrežne adrese"</string>
     <string name="music_party_step_scan_help">"Usmjeri kameru mobitela prema televizoru."</string>
     <string name="music_party_locked_status">"Dodavanje zaključano"</string>
-    <string name="music_party_start_help">"Gosti skeniraju jedan QR kod, na mobitelu pretražuju glazbeni katalog i dodaju pjesme u red ovog televizora. Bez aplikacije i računa."</string>
     <string name="music_party_approve_decline">"Odobri ili odbij"</string>
     <string name="music_party_scan_join">"Skeniraj za pridruživanje"</string>
     <string name="music_party_qr">"QR kod za pridruživanje tulumu"</string>
     <string name="music_party_waiting_first">"Čeka se prva pjesma."</string>
     <string name="music_party_start_button">"Pokreni tulum"</string>
-    <string name="music_party_everyone">"Svatko na ovoj Wi-Fi mreži može dodavati pjesme."</string>
     <string name="music_party_select_trash">"Odaberi za reprodukciju · koš za uklanjanje"</string>
     <string name="music_party_step_add_help">"Ide u zajednički red."</string>
     <string name="music_party_clear_up_next">"Očisti red sljedećih"</string>

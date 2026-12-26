@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Tryb gościa</string>
+    <string name="guest_mode_everyone">Znajomi w tej sieci Wi-Fi mogą dodawać utwory i filmy.</string>
+    <string name="guest_mode_help">Znajomi skanują kod telefonem i dodają utwory oraz filmy z nuTube do kolejki na tym telewizorze. Nie potrzebują aplikacji ani konta i nie mają dostępu do Twoich ustawień.</string>
+    <string name="guest_mode_someone">Gość</string>
+    <string name="guest_mode_added">%1$s dodaje: %2$s</string>
+    <string name="guest_mode_wants">%1$s chce dodać: %2$s</string>
+</resources>

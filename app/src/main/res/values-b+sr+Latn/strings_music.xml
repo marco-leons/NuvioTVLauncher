@@ -95,7 +95,6 @@
     <string name="music_settings_reset_rows">"Vrati redove Početne"</string>
     <string name="music_settings_reset_rows_detail">"Vraća svaki red na uobičajeno mesto"</string>
     <string name="music_tab_local">"Lokalno"</string>
-    <string name="music_sidebar_party">"Žurka"</string>
     <string name="music_section_jump_back_in">"Vratite se slušanju"</string>
     <string name="music_section_songs_you_love">"Pesme koje volite"</string>
     <string name="music_section_your_collection">"Vaša kolekcija"</string>
@@ -337,7 +336,6 @@
     <string name="music_navidrome_playlist">"Navidrome plejlista"</string>
     <string name="music_party_more_waiting">"Čeka još: %1$d"</string>
     <string name="music_party_approval_on">"Odobravanje: uključeno"</string>
-    <string name="music_party_start_title">"Pokrenite muzičku žurku"</string>
     <string name="music_party_queue_starts">"Red čekanja počinje kada gost nešto doda."</string>
     <string name="music_party_open_guests">"Otvoreno za goste"</string>
     <string name="music_party_step_scan">"Skeniraj"</string>
@@ -351,13 +349,11 @@
     <string name="music_party_no_network">"Nema mrežne adrese"</string>
     <string name="music_party_step_scan_help">"Usmerite kameru telefona ka televizoru."</string>
     <string name="music_party_locked_status">"Dodavanje zaključano"</string>
-    <string name="music_party_start_help">"Gosti skeniraju jedan QR kod, na telefonu pretražuju muzički katalog i dodaju pesme u red ovog televizora. Bez aplikacije i naloga."</string>
     <string name="music_party_approve_decline">"Odobrite ili odbijte"</string>
     <string name="music_party_scan_join">"Skenirajte da se pridružite"</string>
     <string name="music_party_qr">"QR kod za pridruživanje žurci"</string>
     <string name="music_party_waiting_first">"Čeka se prva pesma."</string>
     <string name="music_party_start_button">"Pokreni žurku"</string>
-    <string name="music_party_everyone">"Svako na ovoj Wi-Fi mreži može da dodaje pesme."</string>
     <string name="music_party_select_trash">"Izaberite za puštanje · kanta za uklanjanje"</string>
     <string name="music_party_step_add_help">"Dolazi u zajednički red."</string>
     <string name="music_party_clear_up_next">"Obriši red sledećih"</string>

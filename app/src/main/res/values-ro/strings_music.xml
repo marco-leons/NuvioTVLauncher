@@ -96,7 +96,6 @@
     <string name="music_settings_reset_rows">"Resetează rândurile din Acasă"</string>
     <string name="music_settings_reset_rows_detail">"Pune fiecare rând la locul lui obișnuit"</string>
     <string name="music_tab_local">"Local"</string>
-    <string name="music_sidebar_party">"Petrecere"</string>
     <string name="music_section_jump_back_in">"Reia de unde ai rămas"</string>
     <string name="music_section_songs_you_love">"Melodii pe care le adori"</string>
     <string name="music_section_your_collection">"Colecția ta"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_party_more_waiting">"+%1$d în așteptare"</string>
     <string name="music_party_approval_on">"Aprobare: pornită"</string>
-    <string name="music_party_start_title">"Pornește o petrecere muzicală"</string>
     <string name="music_party_queue_starts">"Coada pornește când un invitat adaugă ceva."</string>
     <string name="music_party_open_guests">"Deschisă pentru invitați"</string>
     <string name="music_party_step_scan">"Scanează"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Nicio adresă de rețea"</string>
     <string name="music_party_step_scan_help">"Îndreaptă camera telefonului spre televizor."</string>
     <string name="music_party_locked_status">"Adăugări blocate"</string>
-    <string name="music_party_start_help">"Invitații scanează un cod QR, caută în catalogul muzical pe telefon și adaugă melodii în coada televizorului. Fără aplicație sau cont."</string>
     <string name="music_party_approve_decline">"Aprobă sau refuză"</string>
     <string name="music_party_scan_join">"Scanează ca să participi"</string>
     <string name="music_party_qr">"Cod QR de participare la petrecere"</string>
     <string name="music_party_waiting_first">"Se așteaptă prima melodie."</string>
     <string name="music_party_start_button">"Pornește petrecerea"</string>
-    <string name="music_party_everyone">"Oricine din această rețea Wi-Fi poate adăuga melodii."</string>
     <string name="music_party_select_trash">"Selectează pentru redare · coșul pentru eliminare"</string>
     <string name="music_party_step_add_help">"Ajunge în coada comună."</string>
     <string name="music_party_clear_up_next">"Golește lista următoarelor"</string>

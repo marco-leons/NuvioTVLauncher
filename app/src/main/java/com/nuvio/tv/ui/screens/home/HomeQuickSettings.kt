@@ -52,6 +52,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
@@ -73,11 +74,13 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.music.MusicLaunch
 import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
 import com.nuvio.tv.core.launcher.ButtonAction
 import com.nuvio.tv.core.apps.MenuApp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.material.icons.filled.GroupAdd
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Bedtime
 import com.nuvio.tv.ui.components.AppMoveState
@@ -271,6 +274,7 @@ internal fun HomeQuickSettingsPanel(
                 onDismiss()
             })
         }
+        val musicOn by produceState(true) { value = GearPage.MUSIC in GearPage.available(context) }
         var sleepTimerOpen by remember { mutableStateOf(false) }
         if (sleepTimerOpen) GearSleepTimerMenu(onDismiss = { sleepTimerOpen = false }, onHome = onDismiss)
         val tiles = listOf(
@@ -287,6 +291,11 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(HomeQuickTile.SLEEP_TIMER, Icons.Default.Bedtime, sleepTimerTileValue()) { sleepTimerOpen = true },
             QuickTile(HomeQuickTile.NIGHT_MODE, Icons.Default.NightsStay, com.nuvio.tv.ui.screens.settings.nightModeStatus(), onClick = com.nuvio.tv.core.night.NightSchedule::toggle),
             if (partyAvailable) QuickTile(HomeQuickTile.WATCH_PARTY, Icons.Default.Groups, null, onClick = onOpenWatchParty) else null,
+            if (musicOn) QuickTile(HomeQuickTile.GUEST_MODE, Icons.Default.GroupAdd, null) {
+                MusicLaunch.party.value = true
+                openGearPage(context, GearPage.MUSIC)
+                onDismiss()
+            } else null,
             // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
             QuickTile(HomeQuickTile.SCREENSAVER, Icons.Default.Wallpaper, null, art = true) {
                 val saver = ambient

@@ -81,7 +81,6 @@
     <string name="music_settings_reset_rows">"Restaurar fileiras do Início"</string>
     <string name="music_settings_reset_rows_detail">"Coloca cada fileira de volta no lugar de sempre"</string>
     <string name="music_tab_local">"Local"</string>
-    <string name="music_sidebar_party">"Festa"</string>
     <string name="music_section_jump_back_in">"Retomar"</string>
     <string name="music_section_songs_you_love">"Músicas que você adora"</string>
     <string name="music_section_your_collection">"Sua coleção"</string>
@@ -287,7 +286,6 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_party_more_waiting">"+%1$d aguardando"</string>
     <string name="music_party_approval_on">"Aprovação: ativada"</string>
-    <string name="music_party_start_title">"Iniciar uma festa de música"</string>
     <string name="music_party_open_guests">"Aberto a convidados"</string>
     <string name="music_party_step_scan">"Escanear"</string>
     <string name="music_party_step_search_help">"Encontre uma música, artista ou álbum."</string>
@@ -304,7 +302,6 @@
     <string name="music_party_qr">"QR code para entrar na festa"</string>
     <string name="music_party_waiting_first">"Aguardando a primeira música."</string>
     <string name="music_party_start_button">"Iniciar festa"</string>
-    <string name="music_party_everyone">"Todos neste Wi-Fi podem adicionar músicas."</string>
     <string name="music_party_select_trash">"Selecione para tocar · lixeira para remover"</string>
     <string name="music_party_step_add_help">"Entra na fila compartilhada."</string>
     <string name="music_party_clear_up_next">"Limpar a fila"</string>
@@ -462,7 +459,6 @@
     <string name="music_webdav_help">"Digite a URL da coleção e as credenciais. Os arquivos são transmitidos direto do servidor; nada é enviado."</string>
     <string name="music_party_queue_starts">"A fila começa quando um convidado adiciona algo."</string>
     <string name="music_party_nothing_queued">"Nada na fila. Os convidados podem adicionar a próxima."</string>
-    <string name="music_party_start_help">"Os convidados escaneiam um QR code, buscam no catálogo de músicas pelo celular e adicionam músicas à fila desta TV. Sem app nem conta."</string>
     <string name="music_phone_wifi_help">"Acessível só no mesmo Wi-Fi. Este link expira em cinco minutos."</string>
     <string name="music_phone_scan_help">"Escaneie o código e preencha o formulário no celular. A TV também mantém o formulário digitado."</string>
     <string name="music_error_limiting">"O YouTube Music está limitando as solicitações temporariamente. Espere alguns minutos e tente de novo."</string>

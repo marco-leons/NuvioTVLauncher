@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Mode Tamu</string>
+    <string name="guest_mode_everyone">Teman di Wi-Fi ini dapat menambahkan lagu dan video.</string>
+    <string name="guest_mode_help">Teman memindai kode dengan ponsel mereka lalu menambahkan lagu dan video nuTube ke antrean TV ini. Mereka tidak memerlukan aplikasi atau akun, dan tidak bisa masuk ke pengaturan Anda.</string>
+    <string name="guest_mode_someone">Seorang tamu</string>
+    <string name="guest_mode_added">%1$s menambahkan %2$s</string>
+    <string name="guest_mode_wants">%1$s ingin menambahkan %2$s</string>
+</resources>

@@ -52,11 +52,13 @@ object NuTubeQueue {
     private val _items = MutableStateFlow<List<YtItem>>(emptyList())
     val items: StateFlow<List<YtItem>> = _items.asStateFlow()
     private var profile = 0
+    /** Videos guests added (Guest Mode), also after they played: they stay out of your watch history. */
+    private val fromGuests = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
 
     /** Another profile's queue is let go. */
     private fun mine() {
         val now = YouTubeAccountScopes.activeProfile
-        if (profile != now) _items.value = emptyList()
+        if (profile != now) { _items.value = emptyList(); fromGuests.clear() }
         profile = now
     }
 
@@ -64,9 +66,24 @@ object NuTubeQueue {
 
     fun has(videoId: String?): Boolean = _items.value.any { it.videoId == videoId }
 
-    fun playNext(item: YtItem) { mine(); _items.value = listOf(item) + _items.value.filter { it.videoId != item.videoId } }
+    /** A guest took their video back: from now on it is like any other. */
+    fun removeGuests(videoId: String) { remove(videoId); fromGuests -= videoId }
 
-    fun add(item: YtItem) { mine(); if (!has(item.videoId)) _items.value += item }
+    fun isFromGuest(videoId: String): Boolean = videoId in fromGuests
+
+    /** Queues a guest's [item] last. False when it was queued already. */
+    fun addFromGuest(item: YtItem): Boolean {
+        mine()
+        val id = item.videoId ?: return false
+        if (has(id)) return false
+        fromGuests += id
+        _items.value += item
+        return true
+    }
+
+    fun playNext(item: YtItem) { mine(); item.videoId?.let(fromGuests::remove); _items.value = listOf(item) + _items.value.filter { it.videoId != item.videoId } }
+
+    fun add(item: YtItem) { mine(); if (!has(item.videoId)) { item.videoId?.let(fromGuests::remove); _items.value += item } }
 
     fun remove(videoId: String?) { _items.value = _items.value.filter { it.videoId != videoId } }
 

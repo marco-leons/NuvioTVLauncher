@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">விருந்தினர் பயன்முறை</string>
+    <string name="guest_mode_everyone">இந்த Wi-Fi-இல் உள்ள நண்பர்கள் பாடல்களையும் வீடியோக்களையும் சேர்க்கலாம்.</string>
+    <string name="guest_mode_help">நண்பர்கள் தங்கள் ஃபோனில் குறியீட்டை ஸ்கேன் செய்து, இந்த டிவியின் வரிசையில் பாடல்களையும் nuTube வீடியோக்களையும் சேர்க்கலாம். அவர்களுக்கு ஆப்ஸோ கணக்கோ தேவையில்லை, உங்கள் அமைப்புகளுக்குள் செல்லவும் முடியாது.</string>
+    <string name="guest_mode_someone">ஒரு விருந்தினர்</string>
+    <string name="guest_mode_added">%1$s சேர்த்தது: %2$s</string>
+    <string name="guest_mode_wants">%1$s சேர்க்க விரும்புவது: %2$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Gästläge</string>
+    <string name="guest_mode_everyone">Vänner på det här Wi-Fi-nätet kan lägga till låtar och videor.</string>
+    <string name="guest_mode_help">Vänner skannar koden med telefonen och lägger till låtar och nuTube-videor i kön på den här TV:n. De behöver varken app eller konto och kommer inte åt dina inställningar.</string>
+    <string name="guest_mode_someone">En gäst</string>
+    <string name="guest_mode_added">%1$s lade till %2$s</string>
+    <string name="guest_mode_wants">%1$s vill lägga till %2$s</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Režim hosta</string>
+    <string name="guest_mode_everyone">Přátelé na této Wi-Fi mohou přidávat skladby a videa.</string>
+    <string name="guest_mode_help">Přátelé naskenují kód telefonem a přidají skladby a videa z nuTube do fronty této televize. Nepotřebují aplikaci ani účet a nedostanou se do vašeho nastavení.</string>
+    <string name="guest_mode_someone">Host</string>
+    <string name="guest_mode_added">%1$s přidává: %2$s</string>
+    <string name="guest_mode_wants">%1$s chce přidat: %2$s</string>
+</resources>

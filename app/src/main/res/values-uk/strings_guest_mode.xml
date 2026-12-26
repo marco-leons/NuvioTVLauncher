@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Гостьовий режим</string>
+    <string name="guest_mode_everyone">Друзі в цій мережі Wi-Fi можуть додавати пісні та відео.</string>
+    <string name="guest_mode_help">Друзі сканують код телефоном і додають пісні та відео nuTube до черги на цьому телевізорі. Їм не потрібні застосунок чи обліковий запис, і вони не мають доступу до ваших налаштувань.</string>
+    <string name="guest_mode_someone">Гість</string>
+    <string name="guest_mode_added">%1$s додає: %2$s</string>
+    <string name="guest_mode_wants">%1$s хоче додати: %2$s</string>
+</resources>

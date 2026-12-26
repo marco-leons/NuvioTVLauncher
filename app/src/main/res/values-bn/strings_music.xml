@@ -96,7 +96,6 @@
     <string name="music_settings_reset_rows">"হোমের সারি রিসেট করুন"</string>
     <string name="music_settings_reset_rows_detail">"প্রতিটি সারি আগের জায়গায় ফেরান"</string>
     <string name="music_tab_local">"লোকাল"</string>
-    <string name="music_sidebar_party">"পার্টি"</string>
     <string name="music_section_jump_back_in">"আবার শুরু করুন"</string>
     <string name="music_section_songs_you_love">"আপনার পছন্দের গান"</string>
     <string name="music_section_your_collection">"আপনার সংগ্রহ"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Navidrome প্লেলিস্ট"</string>
     <string name="music_party_more_waiting">"আরও +%1$d অপেক্ষায়"</string>
     <string name="music_party_approval_on">"অনুমোদন: চালু"</string>
-    <string name="music_party_start_title">"একটি শোনার পার্টি শুরু করুন"</string>
     <string name="music_party_queue_starts">"কোনো অতিথি কিছু যোগ করলে সারি শুরু হবে।"</string>
     <string name="music_party_open_guests">"অতিথিদের জন্য খোলা"</string>
     <string name="music_party_step_scan">"স্ক্যান"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"কোনো নেটওয়ার্ক ঠিকানা নেই"</string>
     <string name="music_party_step_scan_help">"ফোনের ক্যামেরা টিভির দিকে ধরুন।"</string>
     <string name="music_party_locked_status">"যোগ করা লক করা"</string>
-    <string name="music_party_start_help">"অতিথিরা একটি QR কোড স্ক্যান করে ফোনে মিউজিক ক্যাটালগ খোঁজেন এবং এই টিভির সারিতে গান যোগ করেন। কোনো অ্যাপ বা অ্যাকাউন্ট লাগে না।"</string>
     <string name="music_party_approve_decline">"অনুমোদন বা প্রত্যাখ্যান"</string>
     <string name="music_party_scan_join">"যোগ দিতে স্ক্যান"</string>
     <string name="music_party_qr">"পার্টিতে যোগ দেওয়ার QR কোড"</string>
     <string name="music_party_waiting_first">"প্রথম গানের অপেক্ষা।"</string>
     <string name="music_party_start_button">"পার্টি শুরু"</string>
-    <string name="music_party_everyone">"এই Wi-Fi-এর সবাই গান যোগ করতে পারেন।"</string>
     <string name="music_party_select_trash">"চালাতে সিলেক্ট · সরাতে ট্র্যাশ"</string>
     <string name="music_party_step_add_help">"এটি শেয়ার করা সারিতে যায়।"</string>
     <string name="music_party_clear_up_next">"পরবর্তী তালিকা খালি করুন"</string>

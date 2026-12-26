@@ -42,6 +42,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.LockOpen
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.StopCircle
@@ -81,6 +82,8 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.youtube.NuTubeQueue
+import com.nuvio.tv.youtube.rememberNuTubeQueue
 
 /**
  * The TV half of Party Mode: hosts the phone page, shows the QR code, and gives the
@@ -111,8 +114,8 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
     Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
-                title = stringResource(R.string.music_sidebar_party),
-                subtitle = stringResource(R.string.music_party_everyone),
+                title = stringResource(R.string.guest_mode),
+                subtitle = stringResource(R.string.guest_mode_everyone),
                 onBack = onClose,
                 actions = if (party.running) ({ PartyLivePill(locked = party.locked) }) else null
             )
@@ -176,7 +179,7 @@ private fun PartyStartContent(
             }
             Spacer(Modifier.height(20.dp))
             Text(
-                text = stringResource(R.string.music_party_start_title),
+                text = stringResource(R.string.guest_mode),
                 color = MusicPalette.text,
                 fontFamily = MusicDisplay,
                 fontSize = MusicType.Display,
@@ -186,7 +189,7 @@ private fun PartyStartContent(
             )
             Spacer(Modifier.height(8.dp))
             Text(
-                text = stringResource(R.string.music_party_start_help),
+                text = stringResource(R.string.guest_mode_help),
                 color = MusicPalette.textSecondary,
                 fontSize = MusicType.Body,
                 lineHeight = MusicType.BodyLine,
@@ -228,6 +231,8 @@ private fun PartyActiveContent(
     onClearUpNext: () -> Unit,
     onEnd: () -> Unit
 ) {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val videos = rememberNuTubeQueue()
     val now = playback.queue.getOrNull(playback.index) ?: playback.song
     val upNext = if (playback.queue.isEmpty() || playback.index < 0) {
         emptyList()
@@ -329,33 +334,6 @@ private fun PartyActiveContent(
                     )
                 }
             }
-            Row(
-                Modifier.fillMaxWidth().padding(horizontal = 4.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Text(
-                    text = stringResource(R.string.music_p2_up_next),
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
-                    fontSize = MusicType.Large,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                Spacer(Modifier.width(8.dp))
-                Text(
-                    text = upNext.size.toString(),
-                    color = MusicPalette.textMuted,
-                    fontSize = MusicType.Small
-                )
-                Spacer(Modifier.weight(1f))
-                if (upNext.isNotEmpty()) {
-                    Text(
-                        text = stringResource(R.string.music_party_select_trash),
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Tiny
-                    )
-                }
-            }
             Spacer(Modifier.height(6.dp))
         }
     }
@@ -384,6 +362,7 @@ private fun PartyActiveContent(
     val queueRow: @Composable (Int, Song) -> Unit = { index, song ->
         PartyQueueRow(
                 song = song,
+                addedBy = MusicPartyManager.addedBy(song.videoId),
                 onPlay = {
                     MusicPlayer.jumpTo(playback.index + 1 + index)
                 },
@@ -400,6 +379,31 @@ private fun PartyActiveContent(
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         item { head() }
+        if (videos.isNotEmpty()) {
+            item(key = "videos") { PartyVideosTitle(videos.size) { GuestVideos.play(context, videos.first()) } }
+            itemsIndexed(videos, key = { _, video -> videoKey(video.videoId.orEmpty()) }) { _, video ->
+                PartyQueueRow(
+                    song = video.asSong(),
+                    addedBy = MusicPartyManager.addedBy(videoKey(video.videoId.orEmpty())),
+                    onPlay = { GuestVideos.play(context, video) },
+                    onRemove = {
+                        NuTubeQueue.removeGuests(video.videoId.orEmpty())
+                        MusicPartyManager.forgetAddition(videoKey(video.videoId.orEmpty()))
+                    }
+                )
+            }
+        }
+        item(key = "songs") {
+            PartyListTitle(stringResource(R.string.music_p2_up_next), upNext.size) {
+                if (upNext.isNotEmpty()) {
+                    Text(
+                        text = stringResource(R.string.music_party_select_trash),
+                        color = MusicPalette.textMuted,
+                        fontSize = MusicType.Tiny
+                    )
+                }
+            }
+        }
         if (upNext.isEmpty()) item { empty(Modifier.fillMaxWidth().padding(vertical = 20.dp)) }
         itemsIndexed(upNext, key = { index, song -> "${song.videoId}#$index" }) { index, song -> queueRow(index, song) }
     }
@@ -645,14 +649,39 @@ private fun PartyPendingRow(
 }
 
 
+/** The heading over a list of what is queued, with how many. */
+@Composable
+private fun PartyListTitle(title: String, count: Int, action: (@Composable () -> Unit)? = null) = Row(
+    Modifier.fillMaxWidth().padding(horizontal = 4.dp),
+    verticalAlignment = Alignment.CenterVertically
+) {
+    Text(
+        text = title,
+        color = MusicPalette.text,
+        fontFamily = MusicDisplay,
+        fontSize = MusicType.Large,
+        fontWeight = FontWeight.Bold,
+        modifier = Modifier.spokenHeading()
+    )
+    Spacer(Modifier.width(8.dp))
+    Text(text = count.toString(), color = MusicPalette.textMuted, fontSize = MusicType.Small)
+    Spacer(Modifier.weight(1f))
+    action?.invoke()
+}
+
+@Composable
+private fun PartyVideosTitle(count: Int, onPlay: () -> Unit) = PartyListTitle(stringResource(R.string.music_search_videos), count) {
+    MusicButton(icon = Icons.Default.PlayArrow, label = stringResource(R.string.nutube_queue_play), onClick = onPlay)
+}
+
 @Composable
 private fun PartyQueueRow(
     song: Song,
+    addedBy: String?,
     onPlay: () -> Unit,
     onRemove: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
-    val addedBy = MusicPartyManager.addedBy(song.videoId)
     Row(
         Modifier
             .fillMaxWidth()

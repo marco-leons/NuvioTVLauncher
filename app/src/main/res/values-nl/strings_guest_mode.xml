@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Gastmodus</string>
+    <string name="guest_mode_everyone">Vrienden op deze wifi kunnen nummers en video\'s toevoegen.</string>
+    <string name="guest_mode_help">Vrienden scannen de code met hun telefoon en zetten nummers en nuTube-video\'s in de wachtrij van deze tv. Ze hebben geen app of account nodig en kunnen niet bij je instellingen.</string>
+    <string name="guest_mode_someone">Een gast</string>
+    <string name="guest_mode_added">%1$s heeft %2$s toegevoegd</string>
+    <string name="guest_mode_wants">%1$s wil %2$s toevoegen</string>
+</resources>

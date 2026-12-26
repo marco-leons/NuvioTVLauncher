@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Guest Mode</string>
+    <string name="guest_mode_everyone">Friends on this Wi-Fi can add songs and videos.</string>
+    <string name="guest_mode_help">Friends scan the code with their phone and add songs and nuTube videos to this TV\'s queue. They need no app or account, and can\'t get into your settings.</string>
+    <string name="guest_mode_someone">A guest</string>
+    <string name="guest_mode_added">%1$s added %2$s</string>
+    <string name="guest_mode_wants">%1$s wants to add %2$s</string>
+</resources>

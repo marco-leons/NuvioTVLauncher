@@ -95,7 +95,6 @@
     <string name="music_settings_reset_rows">"ホーム行をリセット"</string>
     <string name="music_settings_reset_rows_detail">"すべての行を通常の位置に戻します"</string>
     <string name="music_tab_local">"ローカル"</string>
-    <string name="music_sidebar_party">"パーティー"</string>
     <string name="music_section_jump_back_in">"続きから聴く"</string>
     <string name="music_section_songs_you_love">"お気に入りの曲"</string>
     <string name="music_section_your_collection">"あなたのコレクション"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Navidrome プレイリスト"</string>
     <string name="music_party_more_waiting">"他に%1$d件待機中"</string>
     <string name="music_party_approval_on">"承認制: オン"</string>
-    <string name="music_party_start_title">"リスニングパーティーを始める"</string>
     <string name="music_party_queue_starts">"ゲストが曲を追加するとキューが始まります。"</string>
     <string name="music_party_open_guests">"ゲスト参加受付中"</string>
     <string name="music_party_step_scan">"読み取り"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"ネットワークアドレスなし"</string>
     <string name="music_party_step_scan_help">"スマホのカメラをTVに向けます。"</string>
     <string name="music_party_locked_status">"追加はロック中"</string>
-    <string name="music_party_start_help">"ゲストはQRコードを読み取り、スマートフォンで音楽カタログを検索して、このTVのキューに曲を追加します。アプリもアカウントも不要です。"</string>
     <string name="music_party_approve_decline">"承認または拒否"</string>
     <string name="music_party_scan_join">"読み取って参加"</string>
     <string name="music_party_qr">"パーティー参加用QRコード"</string>
     <string name="music_party_waiting_first">"最初の曲を待っています。"</string>
     <string name="music_party_start_button">"パーティー開始"</string>
-    <string name="music_party_everyone">"このWi-Fiにつないだ全員が曲を追加できます。"</string>
     <string name="music_party_select_trash">"選択で再生 · ゴミ箱で削除"</string>
     <string name="music_party_step_add_help">"共有キューに追加されます。"</string>
     <string name="music_party_clear_up_next">"次の曲を消去"</string>
