@@ -97,6 +97,11 @@ object SleepTimer {
         val late = SystemClock.elapsedRealtime() - timer.endsAt
         if (late > LATE_MS) return
         Log.i(TAG, "Time is up: pausing everything")
+        pauseEverything(context)
+    }
+
+    /** Pauses all that plays, in Nuvio and in other apps (also when a profile's time is up). */
+    internal fun pauseEverything(context: Context) {
         _fired.tryEmit(Unit)
         NowPlaying.dropResume()
         InAppMusic.pauseForVideo()

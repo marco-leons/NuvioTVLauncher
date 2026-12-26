@@ -34,6 +34,7 @@ internal object LauncherSettingsSync {
         Store("launcher_apps", perProfile = true),
         Store("launcher_apps_row", perProfile = true),
         Store("launcher_app_locks"),
+        Store("launcher_kids_time", local = com.nuvio.tv.core.profile.KidsTime.LOCAL_KEYS),
         // The picture itself is on this TV only.
         Store("launcher_apps_row_backdrop", local = setOf("wallpaper_file")),
         Store("launcher_clock"),

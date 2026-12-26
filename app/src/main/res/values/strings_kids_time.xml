@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="kids_time_title">Time Limits</string>
+    <string name="kids_time_row_sub">A daily limit and a bedtime for this profile.</string>
+    <string name="kids_time_pin_sub">Enter the PIN to change the time limits.</string>
+    <string name="kids_time_for">Time Limits for %1$s</string>
+    <string name="kids_time_used">Used today: %1$s</string>
+    <string name="kids_time_on">On</string>
+    <string name="kids_time_off">Off</string>
+    <string name="kids_time_daily">Daily Limit</string>
+    <string name="kids_time_daily_sub">Videos, Live TV and other apps count. Music doesn\'t.</string>
+    <string name="kids_time_bedtime">Bedtime</string>
+    <string name="kids_time_bedtime_sub">Nothing plays from this time until the morning.</string>
+    <string name="kids_time_until">Open Again At</string>
+    <string name="kids_time_left">%1$s left</string>
+    <string name="kids_time_up">Time\'s Up</string>
+    <string name="kids_time_up_limit">You have used all your time for today.</string>
+    <string name="kids_time_up_bedtime">It\'s bedtime. See you in the morning!</string>
+    <string name="kids_time_more">More Time</string>
+    <string name="kids_time_more_sub">Enter the PIN to give more time.</string>
+    <string name="kids_time_rest_of_day">Rest of the Day</string>
+    <string name="kids_time_switch">Switch Profile</string>
+    <string name="kids_time_leave_sub">Enter the PIN to leave a profile with time limits.</string>
+    <string name="kids_time_delete_sub">Enter the PIN to delete a profile with time limits.</string>
+</resources>

@@ -58,6 +58,11 @@ import com.nuvio.tv.core.sync.SetProfilePinResult
 import com.nuvio.tv.data.remote.supabase.ProfileBackgroundCatalogItem
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.AppPinDialog
+import com.nuvio.tv.core.apps.AppPin
+import com.nuvio.tv.core.profile.KidsTime
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.membership.Membership
 import com.nuvio.tv.domain.model.ProfileBackgroundSelection
 import com.nuvio.tv.domain.model.resolveProfileBackgroundSelection
@@ -200,7 +205,7 @@ fun ProfileSelectionScreen(
     }
     val focusedProfile = profiles.firstOrNull { it.id == focusedProfileId }
     val profileThemes by viewModel.profileThemes.collectAsState()
-    val selectProfile: (Int) -> Unit = { profileId ->
+    val openProfile: (Int) -> Unit = { profileId ->
         if (!viewModel.isSelectingProfile) {
             onProfileClicked()
             viewModel.selectProfile(
@@ -211,6 +216,18 @@ fun ProfileSelectionScreen(
                     profileActionMessage = context.getString(R.string.account_error_generic_retry)
                 }
             )
+        }
+    }
+    // Fork: time limits (KidsTime). Leaving a profile that has them, or deleting one, asks for the PIN.
+    val scope = rememberCoroutineScope()
+    var timeLimitsFor by remember { mutableStateOf<UserProfile?>(null) }
+    var timeLimitsPin by remember { mutableStateOf<Pair<Int, () -> Unit>?>(null) }
+    val selectProfile: (Int) -> Unit = { profileId ->
+        scope.launch {
+            // A profile with a PIN of its own has just been opened with that.
+            if (profilePinEnabled[profileId] != true && KidsTime.switchNeedsPin(context, profileId)) {
+                timeLimitsPin = R.string.kids_time_leave_sub to { openProfile(profileId) }
+            } else openProfile(profileId)
         }
     }
     val isManagementMode = screenMode == ProfileSelectionMode.Management
@@ -742,6 +759,16 @@ fun ProfileSelectionScreen(
                     )
                 }
 
+                NuvioMenuRow(
+                    stringResource(R.string.kids_time_title),
+                    value = stringResource(if (KidsTime.limits(context, profile.id).any) R.string.kids_time_on else R.string.kids_time_off),
+                    description = stringResource(R.string.kids_time_row_sub),
+                    onClick = {
+                        longPressedProfile = null
+                        timeLimitsFor = profile
+                    }
+                )
+
                 if (!profile.isPrimary) {
                     NuvioMenuRow(
                         stringResource(R.string.profile_delete),
@@ -750,6 +777,8 @@ fun ProfileSelectionScreen(
                             if (profilePinEnabled[profile.id] == true) {
                                 pinOverlayError = null
                                 pinOverlayState = ProfilePinOverlayState.VerifyCurrentForDelete(profile)
+                            } else if (KidsTime.limits(context, profile.id).any && AppPin.isSet(context) == true) {
+                                timeLimitsPin = R.string.kids_time_delete_sub to { profileToDelete = profile }
                             } else {
                                 profileToDelete = profile
                             }
@@ -757,6 +786,14 @@ fun ProfileSelectionScreen(
                     )
                 }
             }
+        }
+
+        timeLimitsFor?.let { KidsTimeLimitsDialog(it, onDismiss = { timeLimitsFor = null }) }
+        timeLimitsPin?.let { (subtitle, then) ->
+            AppPinDialog(
+                stringResource(R.string.kids_time_title), stringResource(subtitle),
+                onUnlocked = { timeLimitsPin = null; then() }, onDismiss = { timeLimitsPin = null }
+            )
         }
 
         settingsCopyTarget?.let { targetProfile ->

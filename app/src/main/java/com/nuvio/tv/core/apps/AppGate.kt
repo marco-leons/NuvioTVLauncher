@@ -3,6 +3,7 @@ package com.nuvio.tv.core.apps
 import android.content.Context
 import android.content.Intent
 import android.os.SystemClock
+import com.nuvio.tv.core.profile.KidsTime
 import com.nuvio.tv.ui.screens.apps.AppPinActivity
 
 /** Which app the PIN was given for, and for how long that counts. Kept apart from Android so it can be tested. */
@@ -31,12 +32,13 @@ internal class AppPass {
 
 /** Whether an app may open now, asked wherever Nuvio opens one and by its accessibility service for the rest. */
 object AppGate {
-    enum class Verdict { OPEN, NEEDS_PIN }
+    enum class Verdict { OPEN, NEEDS_PIN, TIME_UP }
 
     private val pass = AppPass()
 
     /** Quick, for the main thread: the service asks on every window change. */
     fun check(context: Context, packageName: String): Verdict = when {
+        KidsTime.timeUpNow(context) != null -> Verdict.TIME_UP
         !AppLocks.isLocked(context, packageName) -> Verdict.OPEN
         synchronized(pass) { pass.allows(packageName, SystemClock.elapsedRealtime()) } -> Verdict.OPEN
         // Not known yet counts as set: the PIN screen waits for it, and opens the app if there turns out to be none.
@@ -51,10 +53,11 @@ object AppGate {
     fun holds(context: Context, packageName: String, open: () -> Unit): Boolean = when (check(context, packageName)) {
         Verdict.OPEN -> false
         Verdict.NEEDS_PIN -> { AppPinActivity.ask(context, packageName, open); true }
+        Verdict.TIME_UP -> { KidsTime.show(context); true }
     }
 
     /** Whether any app can be held back at all, so the service leaves the rest alone. */
-    fun watches(context: Context): Boolean = AppLocks.get(context).isNotEmpty()
+    fun watches(context: Context): Boolean = AppLocks.get(context).isNotEmpty() || KidsTime.watches(context)
 
     /** An app opened outside Nuvio came to the front (the accessibility service). True when it was covered. */
     fun cover(context: Context, packageName: String): Boolean {
@@ -66,6 +69,7 @@ object AppGate {
         return when (verdict) {
             Verdict.OPEN -> false
             Verdict.NEEDS_PIN -> AppPinActivity.ask(context, packageName, open = null)
+            Verdict.TIME_UP -> KidsTime.show(context)
         }
     }
 

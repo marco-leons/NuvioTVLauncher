@@ -261,6 +261,7 @@ private fun LauncherGearPanel(
 /**
  * Double-tapping Home asks for the profile switcher. Consumed on read so a later recomposition (or
  * returning from the switcher) cannot repeat it. [onSwitch] decides whether switching makes sense.
+ * Time's Up, which offers the same switch, shows from here too.
  */
 @Composable
 fun LauncherProfileSwitchEffect(host: LauncherHost, onSwitch: () -> Unit) {
@@ -270,6 +271,7 @@ fun LauncherProfileSwitchEffect(host: LauncherHost, onSwitch: () -> Unit) {
         host.pendingProfileSwitchRequest.value = false
         onSwitch()
     }
+    com.nuvio.tv.ui.screens.profile.KidsTimeUpHost(onSwitch)
 }
 
 /**
