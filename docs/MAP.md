@@ -167,6 +167,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/homerows
 
+- `CollectionPack.kt`: CollectionPack, SharedPack, parseSharedPack(), PackCatalogs, readyForHome()
+- `CollectionPacks.kt`: CollectionPacks
 - `HomeListCatalogProvider.kt`: HOME_LIST_PAGE, HomeListPage, HomeListCatalogProvider, HomeListCatalogModule
 - `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, folderListId(), folderList(), encodeHomeListRow(), decodeHomeListRow(), +3
 - `HomeListRowsStore.kt`: HOME_LIST_ROWS_FEATURE, HOME_LIST_ROW_PREFIX, HOME_LIST_ROWS_MAX, HomeListRowsStore, homeListRowKey(), readHomeListRows()
@@ -706,9 +708,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AddRowCards.kt`: AddRowCard(), AddRowMark(), AddRowGrid(), AddRowLoading(), AddRowNothing()
 - `AddRowFilters.kt`: AddOwnFilters()
+- `AddRowPacks.kt`: packCards(), AddPackCollections()
 - `AddRowPages.kt`: AddDiscoverRows(), AddPublicLists(), AddCollections(), AddAddonRows(), AddOwnRows()
 - `AddRowScreen.kt`: AddRowPage, AddRowScreen()
 - `AddRowViewModel.kt`: AddRowCards, AddRowPreview, AddRowViewModel
+- `CollectionPacksViewModel.kt`: PackState, CollectionPacksViewModel
 
 ## tv/ui/screens/ambient
 
@@ -1232,6 +1236,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/homerows
 
+- `CollectionPackTest.kt`: CollectionPackTest
 - `HomeListRowTest.kt`: HomeListRowTest
 - `HomeListRowsStoreTest.kt`: HomeListRowsStoreTest
 
@@ -2007,11 +2012,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
-
-## tv/core/homerows
-
-- `CollectionPack.kt`: CollectionPack, PackCatalogs, readyForHome()
-- `CollectionPacks.kt`: CollectionPacks
 
 ## tv/core/image
 
@@ -3392,11 +3392,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CatalogOrderScreen.kt`: CatalogOrderScreen()
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem
 - `EssentialAddonSetupScreen.kt`: EssentialAddonSetupScreen()
-
-## tv/ui/screens/addrow
-
-- `AddRowPacks.kt`: packCards(), AddPackCollections()
-- `CollectionPacksViewModel.kt`: PackState, CollectionPacksViewModel
 
 ## tv/ui/screens/ambient
 
