@@ -819,7 +819,6 @@
     <string name="audio_night_mode">Éjszakai mód</string>
     <string name="audio_night_mode_sub">Felerősíti a párbeszédeket és a halk hangokat, így alacsony hangerőn is jól hallhatók</string>
     <string name="audio_night_mode_desc">Felerősíti a párbeszédeket és a halk hangokat; a hangos jelenetek hangereje az eredeti keverésnek megfelelő marad. Az alkalmazás által dekódolt hangra érvényes. Az erősítőnek vagy soundbarnak közvetlenül továbbított (passthrough) Dolby- és DTS-hang változatlan marad.</string>
-    <string name="audio_night_mode_value">Éjszakai mód: %1$s</string>
     <string name="audio_night_mode_off">Ki</string>
     <string name="audio_night_mode_light">Enyhe</string>
     <string name="audio_night_mode_light_desc">Finom kiemelés, legfeljebb +6 dB</string>

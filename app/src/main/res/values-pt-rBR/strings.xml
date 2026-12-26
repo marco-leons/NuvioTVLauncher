@@ -838,7 +838,6 @@
     <string name="audio_night_mode">Modo noturno</string>
     <string name="audio_night_mode_sub">Destaca as falas e os sons mais baixos para você assistir com o volume reduzido</string>
     <string name="audio_night_mode_desc">Deixa as falas e os sons baixos mais audíveis sem alterar o volume das cenas altas. Funciona apenas com áudio decodificado pelo app. Áudio Dolby e DTS enviado diretamente a um receiver ou soundbar não é alterado.</string>
-    <string name="audio_night_mode_value">Modo noturno: %1$s</string>
     <string name="audio_night_mode_off">Desligado</string>
     <string name="audio_night_mode_light">Leve</string>
     <string name="audio_night_mode_light_desc">Ajuste suave, de até +6 dB</string>

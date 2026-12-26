@@ -4,6 +4,7 @@ import android.accessibilityservice.AccessibilityService
 import android.content.Context
 import android.util.Log
 import android.view.KeyEvent
+import com.nuvio.tv.core.night.NightSchedule
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -68,7 +69,10 @@ internal object HomeOverridePolicy {
 
     /** True when the override does nothing on this TV. */
     fun unneeded(context: Context): Boolean =
-        mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !WakeHomeRecovery.enabled(context) // Wake-up Recovery needs it
+        mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !otherJobs(context)
+
+    /** Wake-up Recovery and Night Mode over other apps need the service whatever the buttons do. */
+    fun otherJobs(context: Context): Boolean = WakeHomeRecovery.enabled(context) || NightSchedule.needsService(context)
 
     /**
      * Called when the service connects. Only switches off where the app can switch it back on by itself

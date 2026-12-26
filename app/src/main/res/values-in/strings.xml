@@ -2362,7 +2362,6 @@
     <string name="audio_night_mode">Mode Malam</string>
     <string name="audio_night_mode_sub">Menaikkan dialog dan suara pelan, sehingga Anda dapat menjaga volume tetap rendah</string>
     <string name="audio_night_mode_desc">Menaikkan dialog dan suara pelan; adegan keras tetap seperti aslinya. Berfungsi pada audio yang didekode oleh aplikasi. Dolby dan DTS yang dikirim ke receiver atau soundbar sebagai passthrough dibiarkan apa adanya.</string>
-    <string name="audio_night_mode_value">Mode malam: %1$s</string>
     <string name="audio_night_mode_off">Mati</string>
     <string name="audio_night_mode_light">Ringan</string>
     <string name="audio_night_mode_light_desc">Peningkatan lembut, hingga +6 dB</string>

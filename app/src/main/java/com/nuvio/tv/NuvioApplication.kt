@@ -202,6 +202,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         val tag = getSharedPreferences("app_locale", Context.MODE_PRIVATE)
             .getString("locale_tag", null)
         LocaleCache.localeTag = tag ?: ""
+        com.nuvio.tv.core.night.NightSchedule.start(this)
         // Keep the chosen YouTube content region ready before the first feed request.
         com.nuvio.tv.youtube.YouTubeContentRegion.apply(this)
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate done")

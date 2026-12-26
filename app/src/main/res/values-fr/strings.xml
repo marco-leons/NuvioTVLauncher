@@ -820,7 +820,6 @@
     <string name="audio_night_mode">Mode nuit</string>
     <string name="audio_night_mode_sub">Rehausse les dialogues et les sons faibles pour vous permettre de garder le volume bas.</string>
     <string name="audio_night_mode_desc">Rehausse les dialogues et les sons faibles&#160;; les scènes bruyantes restent telles qu’elles ont été mixées. Fonctionne avec l’audio décodé par l’application. Le Dolby et le DTS envoyés en passthrough vers un récepteur ou une barre de son sont laissés tels quels.</string>
-    <string name="audio_night_mode_value">Mode nuit&#160;: %1$s</string>
     <string name="audio_night_mode_off">Désactivé</string>
     <string name="audio_night_mode_light">Léger</string>
     <string name="audio_night_mode_light_desc">Rehaussement léger, jusqu’à +6 dB</string>

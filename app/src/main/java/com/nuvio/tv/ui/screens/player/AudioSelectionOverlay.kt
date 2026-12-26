@@ -633,7 +633,7 @@ private fun AudioControlsContent(
                     edge = BorderStroke(NuvioTheme.spacing.xxs, Color.White.copy(alpha = 0.18f))
                 ) {
                     Text(
-                        text = stringResource(R.string.audio_night_mode_value, nightModeLevelLabel(nightMode)),
+                        text = "${stringResource(R.string.audio_boost_quiet)}: ${nightModeLevelLabel(nightMode)}",
                         style = MaterialTheme.typography.bodySmall,
                         color = if (nightModeOn) NuvioTheme.colors.OnSecondary else Color.White,
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)

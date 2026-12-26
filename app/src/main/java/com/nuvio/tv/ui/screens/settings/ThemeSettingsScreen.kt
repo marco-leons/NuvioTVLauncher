@@ -166,6 +166,7 @@ fun ThemeSettingsContent(
             "style" to stringResource(R.string.appearance_settings_style),
             "artwork" to stringResource(R.string.appearance_launcher_artwork),
             "ambient" to stringResource(R.string.ambient_mode_title),
+            "night" to stringResource(R.string.audio_night_mode),
             "font" to stringResource(R.string.appearance_font_and_language),
         )
     )
@@ -363,6 +364,8 @@ fun ThemeSettingsContent(
             }
 
             if (tabs.shows("ambient")) AmbientModeSettingsCard()
+
+            if (tabs.shows("night")) NightModeSettingsCard()
 
             if (tabs.shows("font")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),

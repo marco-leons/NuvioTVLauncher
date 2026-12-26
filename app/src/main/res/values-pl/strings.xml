@@ -3145,7 +3145,6 @@
     <string name="audio_night_mode">Tryb nocny</string>
     <string name="audio_night_mode_sub">Wzmacnia dialogi i ciche dźwięki, dzięki czemu możesz oglądać przy niskiej głośności</string>
     <string name="audio_night_mode_desc">Wzmacnia dialogi i ciche dźwięki, a głośne sceny pozostają bez zmian. Działa z dźwiękiem dekodowanym przez aplikację. Dolby i DTS wysyłane do amplitunera lub soundbara w trybie passthrough pozostają bez zmian.</string>
-    <string name="audio_night_mode_value">Tryb nocny: %1$s</string>
     <string name="audio_night_mode_off">Wył.</string>
     <string name="audio_night_mode_light">Lekki</string>
     <string name="audio_night_mode_light_desc">Delikatne wzmocnienie, do +6 dB</string>

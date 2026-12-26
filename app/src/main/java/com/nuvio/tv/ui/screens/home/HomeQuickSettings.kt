@@ -34,6 +34,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Accessibility
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Lightbulb
+import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
@@ -284,6 +285,7 @@ internal fun HomeQuickSettingsPanel(
             },
             QuickTile(HomeQuickTile.CAMERAS, Icons.Default.Videocam, null, onClick = onOpenCameras),
             QuickTile(HomeQuickTile.SLEEP_TIMER, Icons.Default.Bedtime, sleepTimerTileValue()) { sleepTimerOpen = true },
+            QuickTile(HomeQuickTile.NIGHT_MODE, Icons.Default.NightsStay, com.nuvio.tv.ui.screens.settings.nightModeStatus(), onClick = com.nuvio.tv.core.night.NightSchedule::toggle),
             if (partyAvailable) QuickTile(HomeQuickTile.WATCH_PARTY, Icons.Default.Groups, null, onClick = onOpenWatchParty) else null,
             // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
             QuickTile(HomeQuickTile.SCREENSAVER, Icons.Default.Wallpaper, null, art = true) {

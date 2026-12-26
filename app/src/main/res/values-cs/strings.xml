@@ -2760,7 +2760,6 @@
     <string name="audio_night_mode">"Noční režim"</string>
     <string name="audio_night_mode_sub">"Zesílí dialogy a tiché zvuky, takže můžete mít nízkou hlasitost"</string>
     <string name="audio_night_mode_desc">"Zesílí dialogy a tiché zvuky; hlasité scény zůstanou, jak byly smíchány. Funguje u zvuku dekódovaného aplikací. Dolby a DTS posílané do receiveru nebo soundbaru jako passthrough zůstávají beze změny."</string>
-    <string name="audio_night_mode_value">"Noční režim: %1$s"</string>
     <string name="audio_night_mode_off">"Vypnuto"</string>
     <string name="audio_night_mode_light">"Mírný"</string>
     <string name="audio_night_mode_light_desc">"Jemné zesílení, až +6 dB"</string>

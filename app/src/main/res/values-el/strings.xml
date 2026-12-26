@@ -723,7 +723,6 @@
   <string name="audio_night_mode">Λειτουργία νύχτας</string>
   <string name="audio_night_mode_sub">Ανεβάζει τους διαλόγους και τους χαμηλούς ήχους, ώστε να μπορείτε να κρατάτε χαμηλή την ένταση</string>
   <string name="audio_night_mode_desc">Ανεβάζει τους διαλόγους και τους χαμηλούς ήχους· οι δυνατές σκηνές παραμένουν όπως αναμίχθηκαν. Λειτουργεί στον ήχο που αποκωδικοποιεί η εφαρμογή. Το Dolby και το DTS που αποστέλλονται ως passthrough σε AV receiver ή soundbar παραμένουν ως έχουν.</string>
-  <string name="audio_night_mode_value">Λειτουργία νύχτας: %1$s</string>
   <string name="audio_night_mode_off">Απενεργοποιημένη</string>
   <string name="audio_night_mode_light">Ήπια</string>
   <string name="audio_night_mode_light_desc">Ήπια ενίσχυση, έως +6 dB</string>

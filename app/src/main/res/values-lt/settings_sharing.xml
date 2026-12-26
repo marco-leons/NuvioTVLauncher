@@ -464,7 +464,7 @@
     <string name="sharing_f_profile_player_settings_map_dv7_to_hevc">Leisti Dolby Vision 7 kaip HEVC</string>
     <string name="sharing_f_profile_player_settings_max_buffer_ms">Didžiausia buferio trukmė</string>
     <string name="sharing_f_profile_player_settings_min_buffer_ms">Mažiausia buferio trukmė</string>
-    <string name="sharing_f_profile_player_settings_night_mode">@string/audio_night_mode</string>
+    <string name="sharing_f_profile_player_settings_night_mode">@string/audio_boost_quiet</string>
     <string name="sharing_f_profile_player_settings_parallel_chunk_size_kb">Lygiagrečių dalių dydis (KB)</string>
     <string name="sharing_f_profile_player_settings_parallel_chunk_size_mb">Lygiagrečių dalių dydis (MB)</string>
     <string name="sharing_f_profile_player_settings_parallel_connection_count">@string/playback_net_parallel</string>

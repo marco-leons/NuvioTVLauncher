@@ -1542,7 +1542,6 @@
     <string name="audio_night_mode">"Nattmodus"</string>
     <string name="audio_night_mode_sub">"Løfter dialog og svake lyder, så du kan ha lavt volum"</string>
     <string name="audio_night_mode_desc">"Løfter dialog og svake lyder; høye scener blir som de ble mikset. Virker på lyd som dekodes av appen. Dolby og DTS som sendes uendret til en receiver eller lydplanke, endres ikke."</string>
-    <string name="audio_night_mode_value">"Nattmodus: %1$s"</string>
     <string name="audio_night_mode_light">"Lett"</string>
     <string name="audio_night_mode_light_desc">"Forsiktig løft, opptil +6 dB"</string>
     <string name="audio_night_mode_medium">"Middels"</string>

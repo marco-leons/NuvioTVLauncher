@@ -2344,7 +2344,6 @@
     <string name="audio_night_mode">"Nachtmodus"</string>
     <string name="audio_night_mode_sub">"Hebt Dialoge und leise Töne an, damit du leise hören kannst"</string>
     <string name="audio_night_mode_desc">"Hebt Dialoge und leise Töne an; laute Szenen bleiben wie abgemischt. Wirkt auf in der App dekodierten Ton. Als Passthrough an Receiver oder Soundbar gesendetes Dolby und DTS bleibt unverändert."</string>
-    <string name="audio_night_mode_value">"Nachtmodus: %1$s"</string>
     <string name="audio_night_mode_off">"Aus"</string>
     <string name="audio_night_mode_light">"Leicht"</string>
     <string name="audio_night_mode_light_desc">"Sanfte Anhebung, bis +6 dB"</string>

@@ -837,7 +837,6 @@
     <string name="audio_night_mode">מצב לילה</string>
     <string name="audio_night_mode_sub">מגביר דיאלוגים וצלילים שקטים, כדי שאפשר יהיה להשאיר את עוצמת הקול נמוכה</string>
     <string name="audio_night_mode_desc">מגביר דיאלוגים וצלילים שקטים; סצנות רועשות נשארות כפי שמיקסו. פועל על שמע שמפוענח על ידי האפליקציה. Dolby ו-DTS שנשלחים למקלט או לסאונדבר במעבר ישיר (passthrough) נשארים ללא שינוי.</string>
-    <string name="audio_night_mode_value">מצב לילה: %1$s</string>
     <string name="audio_night_mode_off">כבוי</string>
     <string name="audio_night_mode_light">קל</string>
     <string name="audio_night_mode_light_desc">הגברה עדינה, עד &#x200E;+6 dB</string>

@@ -715,7 +715,6 @@
     <string name="audio_night_mode">الوضع الليلي</string>
     <string name="audio_night_mode_sub">يرفع الحوار والأصوات الهادئة لتتمكن من إبقاء الصوت منخفضًا</string>
     <string name="audio_night_mode_desc">يرفع الحوار والأصوات الهادئة؛ وتبقى المشاهد الصاخبة كما مُزجت. يعمل على الصوت الذي يفك ترميزه التطبيق. أما Dolby وDTS المُرسلة إلى جهاز استقبال أو شريط صوتي كتمرير مباشر فتبقى كما هي.</string>
-    <string name="audio_night_mode_value">الوضع الليلي: %1$s</string>
     <string name="audio_night_mode_off">معطّل</string>
     <string name="audio_night_mode_light">خفيف</string>
     <string name="audio_night_mode_light_desc">رفع لطيف، حتى +6 ديسيبل</string>

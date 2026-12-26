@@ -819,7 +819,6 @@
     <string name="audio_night_mode">Nachtmodus</string>
     <string name="audio_night_mode_sub">Versterkt dialoog en zachte geluiden, zodat je het volume laag kunt houden</string>
     <string name="audio_night_mode_desc">Versterkt dialoog en zachte geluiden; luide scènes blijven zoals ze zijn gemixt. Werkt bij audio die door de app wordt gedecodeerd. Dolby en DTS die als passthrough naar een receiver of soundbar gaan, blijven ongewijzigd.</string>
-    <string name="audio_night_mode_value">Nachtmodus: %1$s</string>
     <string name="audio_night_mode_off">Uit</string>
     <string name="audio_night_mode_light">Licht</string>
     <string name="audio_night_mode_light_desc">Lichte versterking, tot +6 dB</string>

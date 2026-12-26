@@ -2324,7 +2324,6 @@
     <string name="audio_night_mode">"இரவுப் பயன்முறை"</string>
     <string name="audio_night_mode_sub">"உரையாடலையும் மெல்லிய ஒலிகளையும் உயர்த்தும், அதனால் ஒலியளவைக் குறைவாக வைக்கலாம்"</string>
     <string name="audio_night_mode_desc">"உரையாடலையும் மெல்லிய ஒலிகளையும் உயர்த்துகிறது; உரத்த காட்சிகள் கலக்கப்பட்டபடியே இருக்கும். செயலி டிகோடு செய்யும் ஒலியில் செயல்படும். ரிசீவர் அல்லது சவுண்ட்பாருக்கு passthrough ஆக அனுப்பப்படும் Dolby, DTS மாற்றப்படாது."</string>
-    <string name="audio_night_mode_value">"இரவுப் பயன்முறை: %1$s"</string>
     <string name="audio_night_mode_light">"லேசு"</string>
     <string name="audio_night_mode_light_desc">"மென்மையான உயர்த்தல், +6 dB வரை"</string>
     <string name="audio_night_mode_medium">"நடுத்தரம்"</string>
