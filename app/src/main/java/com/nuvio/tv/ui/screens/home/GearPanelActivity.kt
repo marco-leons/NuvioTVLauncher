@@ -21,20 +21,14 @@ import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
-import com.nuvio.tv.domain.model.AppFont
-import com.nuvio.tv.domain.model.AppTheme
-import com.nuvio.tv.domain.model.CustomThemeColors
-import com.nuvio.tv.domain.model.resolveAppTheme
-import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.launcher.LauncherMenuActions
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController
-import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.LauncherOverlayTheme
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -57,34 +51,14 @@ class GearPanelActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Nuvio's own screen, which does this too, may not have been opened yet since the TV started.
         LauncherMenuActions.attach(this)
-        val themeFlow = combine(
-            themeDataStore.themeSelection,
-            memberAccessRepository.access,
-            themeDataStore.selectedFont,
-            themeDataStore.amoledMode,
-            themeDataStore.amoledSurfacesMode
-        ) { selection, access, font, amoled, amoledSurfaces ->
-            PanelTheme(
-                resolveAppTheme(selection.theme, access.entitlements),
-                resolveCustomThemeColors(selection.customColors, access.tier),
-                font, amoled, amoledSurfaces
-            )
-        }
         setLauncherContent(this) {
-            val theme = remember { themeFlow }.collectAsState(initial = null).value ?: return@setLauncherContent
             // The Screensaver tile: Nuvio's screensaver shows inside Nuvio.
             val ambient = remember { AmbientIdleController() }
             val screensaver by remember { ambientModeDataStore.settings }.collectAsState(initial = null)
             ambient.enabled = screensaver?.enabled == true
             val screensaverAsked by ambient.isShowing.collectAsState()
             LaunchedEffect(screensaverAsked) { if (screensaverAsked) openNuvio(GearPanelTarget.SCREENSAVER) }
-            NuvioTheme(
-                appTheme = theme.theme,
-                customThemeColors = theme.customColors,
-                appFont = theme.font,
-                amoledMode = theme.amoled,
-                amoledSurfacesMode = theme.amoledSurfaces
-            ) {
+            LauncherOverlayTheme(themeDataStore, memberAccessRepository) {
                 CompositionLocalProvider(LocalAmbientIdleController provides ambient) {
                     if (showing) HomeSettingsDrawer(
                         onDismiss = ::close,
@@ -138,14 +112,6 @@ class GearPanelActivity : ComponentActivity() {
         )
         finish()
     }
-
-    private class PanelTheme(
-        val theme: AppTheme,
-        val customColors: CustomThemeColors,
-        val font: AppFont,
-        val amoled: Boolean,
-        val amoledSurfaces: Boolean
-    )
 
     companion object {
         /** Longer than startFirstThatStays needs to see a page open (1 s) and stay (1 s). */

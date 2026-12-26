@@ -67,6 +67,10 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/apps
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
+- `AppFolders.kt`: AppFolder, FolderResult, AppFolders
+- `AppGate.kt`: AppPass, AppGate, openIntent()
+- `AppLocks.kt`: AppLocks
+- `AppPin.kt`: AppPinEntryPoint, AppPin
 - `AppTileArt.kt`: AppTileArt
 - `AppTileShape.kt`: AppTileShape, AppTileShapeStore, AppsRowSize, rememberAppsRowSize(), AppNameMode, AppNameModeStore, rememberAppNameMode(), rememberAppTileShape()
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
@@ -76,7 +80,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledApps.kt`: MenuApp, InstalledApp, AppTileImages, InstalledAppsRepository, IconChoice, AppOrder, AppHidden, AppLabels
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
-- `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
+- `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppFolderActions, AppIconChooser
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
 - `RecentApps.kt`: RecentApps
@@ -164,17 +168,6 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverRatingSync.kt`: DiscoverRatingSync
 - `DiscoverRatingSyncLogic.kt`: TrackerTitle, TrackerRating, TrackerRatingWrite, trackerValue(), discoverRatingFromTracker(), sameTrackerValue(), trackerTitle(), discoverContentId(), byKey(), find(), +5
 - `TrackerRatingClients.kt`: TrackerRatingClient, TrackerRateLimitedException, TrackerRejectedException, isoMs(), isoOf(), TraktRatingClient, SimklRatingClient, MdbListRatingClient, idsJson(), ratingsBody(), +2
-
-## tv/core/homerows
-
-- `CollectionPack.kt`: CollectionPack, SharedPack, parseSharedPack(), PackCatalogs, readyForHome()
-- `CollectionPacks.kt`: CollectionPacks
-- `HomeListCatalogProvider.kt`: HOME_LIST_PAGE, HomeListPage, HomeListCatalogProvider, HomeListCatalogModule
-- `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, folderListId(), folderList(), encodeHomeListRow(), decodeHomeListRow(), +3
-- `HomeListRowsStore.kt`: HOME_LIST_ROWS_FEATURE, HOME_LIST_ROW_PREFIX, HOME_LIST_ROWS_MAX, HomeListRowsStore, homeListRowKey(), readHomeListRows()
-- `HomeRowPlace.kt`: HomeRowPlace
-- `MdbListPublic.kt`: MdbListCard, MdbListTitle, MdbListPublic, parseMdbListCards(), parseMdbListTitles()
-- `PublicLists.kt`: PublicListSite, PublicListCard, PublicLists, parsePublicListLink()
 
 ## tv/core/image
 
@@ -431,7 +424,6 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeMusicRows.kt`: MusicHomeFeed, MusicCardActions, actionCard(), musicRowCards(), playMusicCard(), holdMusicCard()
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
-- `HomeRowMainChoices.kt`: HomeRowList, HomeRowSection, homeRowChoices()
 - `LiveTvHomeDrawer.kt`: LiveTvHomeDrawer, upOpensLiveTvDrawer(), LocalLiveTvHintHere, LiveTvHomeHint(), LiveTvHomeDrawerHost(), drawerPush()
 - `LogoContrast.kt`: LogoContrast
 - `SportsRowMix.kt`: SportsRowSource, SportsRowMixDialog()
@@ -641,10 +633,11 @@ shared helpers: `docs/HELPERS.md`.
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
+- `AppPinDialog.kt`: AppPinDialog(), AppPinEntry()
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
-- `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
+- `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), AppLockRow(), appMenuButtonColors(), AppNameDialog()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
@@ -701,18 +694,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
-- `ArrangeHomeParts.kt`: RowPictures(), RowActions, RowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
-- `ArrangeHomeViewModel.kt`: ROW_PICTURES, ArrangeHomeViewModel, canRemove, canRename
-
-## tv/ui/screens/addrow
-
-- `AddRowCards.kt`: AddRowCard(), AddRowMark(), AddRowGrid(), AddRowLoading(), AddRowNothing()
-- `AddRowFilters.kt`: AddOwnFilters()
-- `AddRowPacks.kt`: packCards(), AddPackCollections()
-- `AddRowPages.kt`: AddDiscoverRows(), AddPublicLists(), AddCollections(), AddAddonRows(), AddOwnRows()
-- `AddRowScreen.kt`: AddRowPage, AddRowScreen()
-- `AddRowViewModel.kt`: AddRowCards, AddRowPreview, AddRowViewModel
-- `CollectionPacksViewModel.kt`: PackState, CollectionPacksViewModel
 
 ## tv/ui/screens/ambient
 
@@ -720,6 +701,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/apps
 
+- `AppPinActivity.kt`: AppPinActivity
 - `AppsScreen.kt`: AppsScreen()
 
 ## tv/ui/screens/collection
@@ -765,7 +747,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverMixViewModel.kt`: comingWithout(), mixQueueTiles(), DiscoverMixUiState, DiscoverMixViewModel
 - `DiscoverNavViewModel.kt`: DiscoverNavViewModel
 - `DiscoverPageParts.kt`: DISCOVER_BACKDROP_WIDTH, DISCOVER_TILE_IMAGE_WIDTH, DiscoverBackdrop(), DiscoverWord(), discoverCentredStyle(), discoverCardColors(), discoverCardBorder(), DiscoverCircle(), CIRCLE, DiscoverTabItem, +6
-- `DiscoverPickerScreen.kt`: DiscoverPickerScreen(), DiscoverGroupItem()
+- `DiscoverPickerScreen.kt`: DiscoverPickerScreen()
 - `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
 - `DiscoverPicksScreens.kt`: DISCOVER_QUICK_START_COUNT, DiscoverQuickState, DiscoverQuickStartViewModel, DiscoverQuickStartGate(), DiscoverQuickStartScreen(), DiscoverWordsState, DiscoverWordsViewModel, DiscoverWordsScreen()
 - `DiscoverReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, DiscoverReadyTileState, DiscoverReadyState, DiscoverReadyMixesViewModel, discoverDistinctArt(), discoverDistinctNames(), readyMixName(), DiscoverReadyHero(), discoverReadyTabKey(), +3
@@ -1070,6 +1052,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/theme
 
+- `LauncherOverlayTheme.kt`: LauncherOverlayTheme()
 - `MyThemes.kt`: MyTheme, MyThemes
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
@@ -1233,12 +1216,6 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/discover/sync
 
 - `DiscoverRatingSyncLogicTest.kt`: DiscoverRatingSyncLogicTest
-
-## app/src/test/java/com/nuvio/tv/core/homerows
-
-- `CollectionPackTest.kt`: CollectionPackTest
-- `HomeListRowTest.kt`: HomeListRowTest
-- `HomeListRowsStoreTest.kt`: HomeListRowsStoreTest
 
 ## app/src/test/java/com/nuvio/tv/core/image
 
@@ -1443,10 +1420,6 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
-
-## app/src/test/java/com/nuvio/tv/ui/screens/addrow
-
-- `AddRowLayoutTest.kt`: AddRowLayoutTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
 
@@ -2825,7 +2798,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomePreview.kt`: LocalHomePreview, HomePreview, isHomePreviewRoute(), HomePreviewHost(), rememberHomePreview(), HomePreviewSurface()
 - `HomeRowChannels.kt`: homeRowGroup(), homeRowEntries(), homeRowChannelSelections(), rowUser(), homeGuideKeys(), HomeGuideWindow()
 - `HomeRowChoices.kt`: VodRowChoice, SportsRowChoice, HomeRowChoices
-- `HomeRowDialogs.kt`: Heading(), HomeRowPickDialog(), Choice(), emptyNote(), HomeRowOptionsDialog()
+- `HomeRowDialogs.kt`: Heading(), AddHomeRowDialog(), Choice(), emptyNote(), HomeRowOptionsDialog()
 - `HomeRows.kt`: HomeLiveRow, isLiveHomeRowKey(), HomeLiveRows
 - `HomeRowsSetupViewModel.kt`: HomeRowsSetupViewModel
 - `HomeSavedRows.kt`: SavedHomeIds, SavedCard, SavedHomeRows, rememberSavedHomeRows()

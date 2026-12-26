@@ -50,7 +50,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     val apps by viewModel.pageApps.collectAsStateWithLifecycle()
     val allApps by viewModel.apps.collectAsStateWithLifecycle()
-    val hiddenCount = allApps.count { it.hiddenOnPage }
+    val hiddenCount = allApps.count { it.hiddenOnPage && it.inFolder == null }
     val first = remember { FocusRequester() }
     var actionsFor by remember { mutableStateOf<com.nuvio.tv.core.apps.InstalledApp?>(null) }
     val move = rememberAppMoveState()
@@ -196,6 +196,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             onSetHidden = if (app.hidden) { { viewModel.setHidden(app, it) } } else null,
             onSetHiddenOnPage = { viewModel.setHiddenOnPage(app, it); if (it) refocus++ },
             onSetPinned = { viewModel.setPinned(app, it) },
+            folders = viewModel.folderActions(app) { refocus++ },
             onDismiss = { actionsFor = null }
         )
     }

@@ -98,6 +98,7 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { appsViewModel.setPinned(app, it) },
             canChangeBackground = true,
+            folders = appsViewModel.folderActions(app) { moveHolder.hiddenFrom = app.packageName to index },
             onDismiss = { contextMenuApp.value = null }
         )
     }

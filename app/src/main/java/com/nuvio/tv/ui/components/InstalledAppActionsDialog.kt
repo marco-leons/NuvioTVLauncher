@@ -24,6 +24,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.home.HomeGearPins
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.core.apps.AppFolderActions
+import com.nuvio.tv.core.apps.AppLocks
+import com.nuvio.tv.core.apps.AppPin
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
@@ -58,6 +61,8 @@ fun InstalledAppActionsDialog(
     canPinToGear: Boolean = false,
     /** Home's rows: "Change Background" picks what fills Home while this app is highlighted. */
     canChangeBackground: Boolean = false,
+    /** When given, rows to put this app in a folder or take it out; for a folder, to choose its apps or remove it. */
+    folders: AppFolderActions? = null,
     onDismiss: () -> Unit,
     /** Home was pressed: close this and whatever opened it. */
     onHome: () -> Unit = onDismiss
@@ -68,7 +73,10 @@ fun InstalledAppActionsDialog(
     var choosingIcon by remember { mutableStateOf(false) }
     var choosingBackground by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    if (renaming) RenameDialog(app = app, onSave = onRename, onDismiss = { renaming = false })
+    if (renaming) AppNameDialog(
+        title = stringResource(if (app.folder == null) R.string.app_rename_title else R.string.app_folder_rename),
+        initial = app.label, onSave = onRename, onReset = if (app.folder == null) { { onRename(null) } } else null, onDismiss = { renaming = false }
+    )
     if (choosingIcon && iconChooser != null) {
         AppIconChoiceDialog(app = app, chooser = iconChooser, onDismiss = { choosingIcon = false })
     }
@@ -109,10 +117,28 @@ fun InstalledAppActionsDialog(
             )
         }
         NuvioMenuRow(stringResource(R.string.app_action_rename), modifier = if (movable) Modifier else Modifier.focusRequester(first), onClick = { renaming = true })
-        if (iconChooser != null) NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
-        if (canChangeBackground) NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
-        NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
+        if (iconChooser != null && app.folder == null) NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
+        if (canChangeBackground && app.folder == null) NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
+        if (folders != null) AppFolderRows(app, folders, onDone = onDismiss)
+        AppLockRow(app.packageName, onDone = onDismiss)
+        if (app.folder == null) NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
     }
+}
+
+/** Locks the app or folder [id], or takes its lock off after the PIN. The first lock also chooses the PIN. */
+@Composable
+internal fun AppLockRow(id: String, onDone: () -> Unit) {
+    val context = LocalContext.current
+    val locks by remember { AppLocks.flow(context) }.collectAsState()
+    val hasPin by remember { AppPin.flow(context) }.collectAsState(initial = null)
+    val locked = hasPin != false && id in locks.orEmpty()
+    var asking by remember { mutableStateOf(false) }
+    val apply = { AppLocks.setLocked(context, id, !locked); onDone() }
+    NuvioMenuRow(
+        stringResource(if (locked) R.string.app_action_unlock else R.string.app_action_lock),
+        onClick = { if (locked || hasPin != true) asking = true else apply() }
+    )
+    if (asking) AppPinDialog(stringResource(R.string.app_action_unlock), subtitle = null, onUnlocked = apply, onDismiss = { asking = false })
 }
 
 /** The colours of those buttons, for the other dialogs of the Apps menus. */
@@ -122,13 +148,13 @@ internal fun appMenuButtonColors() = ButtonDefaults.colors(
     contentColor = NuvioTheme.colors.TextPrimary
 )
 
-/** Rename: a text box prefilled with the current name; Save keeps it, Reset goes back to the app's own name. */
+/** A name for an app or folder, starting from [initial]. [onReset]: a second button goes back to the app's own name. */
 @Composable
-private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss: () -> Unit) {
-    var text by remember { mutableStateOf(app.label) }
+internal fun AppNameDialog(title: String, initial: String, onSave: (String) -> Unit, onDismiss: () -> Unit, onReset: (() -> Unit)? = null) {
+    var text by remember { mutableStateOf(initial) }
     val field = remember { FocusRequester() }
     LaunchedEffect(Unit) { runCatching { field.requestFocus() } }
-    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.app_rename_title), width = 460.dp) {
+    NuvioDialog(onDismiss = onDismiss, title = title, width = 460.dp) {
         androidx.compose.foundation.text.BasicTextField(
             value = text,
             onValueChange = { text = it.take(40) },
@@ -145,6 +171,6 @@ private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss
                 .textBoxKeys()
         )
         NuvioMenuRow(stringResource(R.string.app_rename_save), onClick = { onSave(text); onDismiss() })
-        NuvioMenuRow(stringResource(R.string.app_rename_reset), onClick = { onSave(null); onDismiss() })
+        if (onReset != null) NuvioMenuRow(stringResource(R.string.app_rename_reset), onClick = { onReset(); onDismiss() })
     }
 }

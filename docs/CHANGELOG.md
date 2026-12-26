@@ -6,6 +6,8 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.1.
 
+- App Folders: hold OK on an app and choose Put in Folder. A folder can be moved, renamed, hidden, pinned and locked like an app.
+- Lock an app or a folder with a PIN: hold OK on it and choose Lock with PIN. It uses the Parental Controls PIN and counts in every profile. With the Nuvio accessibility service on, apps opened outside Nuvio ask for it too.
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.

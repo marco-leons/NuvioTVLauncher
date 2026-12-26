@@ -77,6 +77,7 @@ class AndroidButtonActionPlatformBridge(
     override fun launchInstalledPackage(packageName: String, appLabel: String): Boolean {
         val cleanPkg = packageName.trim()
         if (cleanPkg.isEmpty()) return false
+        if (com.nuvio.tv.core.apps.AppGate.holds(context, cleanPkg) { launchInstalledPackage(cleanPkg, appLabel) }) return true
         val pm = context.packageManager
         val intent = runCatching { pm.getLeanbackLaunchIntentForPackage(cleanPkg) }.getOrNull()
             ?: runCatching { pm.getLaunchIntentForPackage(cleanPkg) }.getOrNull()
