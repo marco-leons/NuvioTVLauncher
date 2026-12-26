@@ -673,6 +673,8 @@
     <string name="radio_settings_in_library_sub">אוספי הרדיו שלך מופיעים בין רשימות ההשמעה</string>
     <string name="radio_scrobble_title">שליחת שירי רדיו ל-Last.fm</string>
     <string name="radio_scrobble_sub">שירים שתחנה מציינת שהיא משדרת נספרים כהאזנה בחשבון Last.fm שלכם</string>
+    <string name="music_artist_picture">תמונת האמן</string>
+    <string name="music_artist_picture_none">אין תמונה לשיר הזה</string>
     <string name="side_menu_radio_sub">לשונית הרדיו של מוזיקה כדף נפרד בתפריט</string>
     <string name="music_pin">נעיצה</string>
     <string name="music_pinned">נעוץ</string>

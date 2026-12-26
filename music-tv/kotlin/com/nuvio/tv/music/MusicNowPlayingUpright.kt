@@ -127,6 +127,7 @@ internal fun NowPlayingUpright(
                         NowPlayingTab.LYRICS -> LyricsPanel(lyrics, state.positionMs, LyricsSize.SIDE, Modifier.fillMaxSize())
                         NowPlayingTab.QUEUE -> QueuePanel(state, playFocus)
                         NowPlayingTab.INFO -> info()
+                        NowPlayingTab.PICTURE -> Unit // Wide screens only.
                         null -> MusicArtwork(
                             url = song?.thumbnailUrl, name = song?.title, modifier = Modifier.size(minOf(maxWidth, maxHeight)),
                             cornerRadius = NuvioTheme.radii.xl, iconSize = 72.dp, artworkPx = 1200, onArtColor = onArt

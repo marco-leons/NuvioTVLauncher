@@ -667,6 +667,8 @@
     <string name="radio_settings_in_library_sub">Dine radiosamlinger vises mellem dine playlister</string>
     <string name="radio_scrobble_title">Send radiosange til Last.fm</string>
     <string name="radio_scrobble_sub">Sange, en station oplyser at spille, tæller som afspillet på din Last.fm-konto</string>
+    <string name="music_artist_picture">Kunstnerbillede</string>
+    <string name="music_artist_picture_none">Der er intet billede til denne sang</string>
     <string name="side_menu_radio_sub">Fanen Radio fra Musik som sin egen side i menuen</string>
     <string name="music_pin">Fastgør</string>
     <string name="music_pinned">Fastgjort</string>

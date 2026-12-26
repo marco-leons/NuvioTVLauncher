@@ -116,7 +116,8 @@ import kotlinx.coroutines.withContext
 internal enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
     QUEUE(R.string.music_p2_up_next),
-    INFO(R.string.music_p2_info)
+    INFO(R.string.music_p2_info),
+    PICTURE(R.string.music_artist_picture)
 }
 
 @Composable
@@ -169,7 +170,9 @@ internal fun MusicNowPlayingScreen(
     val (tint, onArt) = rememberArtTint(song?.thumbnailUrl)
     val colors = tint?.let { lerp(it, MusicPalette.background, 0.6f) to it } ?: musicAuroraColors()
     var nowTab by remember { mutableStateOf(NowPlayingTab.LYRICS) }
-    val tabs = if (station != null) listOf(NowPlayingTab.INFO) else NowPlayingTab.entries
+    val tabs = if (station != null) listOf(NowPlayingTab.INFO, NowPlayingTab.PICTURE) else NowPlayingTab.entries
+    val pictureShown = nowTab == NowPlayingTab.PICTURE && !onPhone && !panels.lyricsExpanded && !panels.karaoke
+    val picture by rememberArtistPicture(song, pictureShown)
 
     DisposableEffect(Unit) {
         MusicPlayer.setFastProgress(true)
@@ -178,7 +181,7 @@ internal fun MusicNowPlayingScreen(
 
     LaunchedEffect(song?.videoId) {
         panels.lyricsExpanded = false
-        nowTab = tabs.first()
+        if (nowTab != NowPlayingTab.PICTURE) nowTab = tabs.first() // The artist's picture stays on from song to song.
         if (station != null) panels.karaoke = false
         lyricsViewModel.load(song.takeIf { station == null })
         if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
@@ -233,6 +236,7 @@ internal fun MusicNowPlayingScreen(
 
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint, song?.thumbnailUrl)
+        if (pictureShown) ArtistPictureBackdrop(picture)
 
         if (panels.karaoke) MusicKaraoke(state, lyricsState, playFocus, onClose = { panels.karaoke = false })
         else if (onPhone) NowPlayingUpright(
@@ -446,6 +450,7 @@ internal fun MusicNowPlayingScreen(
                                     NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(
                                         song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
                                     )
+                                    NowPlayingTab.PICTURE -> ArtistPicturePanel(picture)
                                 }
                             }
                         }

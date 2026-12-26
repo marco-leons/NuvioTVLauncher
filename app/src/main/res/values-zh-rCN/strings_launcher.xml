@@ -664,6 +664,8 @@
     <string name="radio_settings_in_library_sub">您的电台收藏夹会显示在播放列表之间</string>
     <string name="radio_scrobble_title">将广播歌曲发送到 Last.fm</string>
     <string name="radio_scrobble_sub">电台报告正在播放的歌曲会记为您 Last.fm 账户的播放记录</string>
+    <string name="music_artist_picture">歌手图片</string>
+    <string name="music_artist_picture_none">这首歌没有图片</string>
     <string name="side_menu_radio_sub">将“音乐”的“广播”标签页作为菜单中的独立页面</string>
     <string name="music_pin">固定</string>
     <string name="music_pinned">已固定</string>
