@@ -6,7 +6,9 @@ import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.TmdbCollectionMediaType
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TraktCollectionSource
+import org.json.JSONObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -16,11 +18,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class)
 class CollectionPackTest {
-    private val catalogs = PackCatalogs(
+    private val catalogs = PackCatalogs(listOf(JSONObject(
         """{"catalogs":[
         {"id":"mdblist.7","type":"movie","name":"Trending Now","metadata":{"url":"https://mdblist.com/lists/snoak/trending-movies"}},
         {"id":"tmdb.discover.tv.short","type":"series","name":"Short","metadata":{"discover":{"params":{"sort_by":"popularity.desc","vote_count.gte":50,"with_runtime.lte":30,"first_air_date.gte":"1990-01-01"}}}}]}"""
-    )
+    )))
 
     private fun ready(vararg sources: AddonCatalogCollectionSource, installed: Set<String> = emptySet()) = CollectionPack.KOLLECTION.readyForHome(
         listOf(Collection("c", "C", pinToTop = true, folders = sources.map { CollectionFolder(it.catalogId, "Folder", sources = listOf(it)) })), catalogs, installed
@@ -54,6 +56,14 @@ class CollectionPackTest {
     fun `what only the add-on has is kept for those who have it`() {
         assertTrue(ready(aio("letterboxd.x")).isEmpty())
         assertEquals(1, ready(aio("letterboxd.x"), installed = setOf("aio-metadata")).single().folders.size)
+    }
+
+    @Test
+    fun `nuvio's answer`() {
+        val pack = parseSharedPack("""{"public_id":"x","envelope":{"type":"collection_pack","collections":[{"id":"a"},{"id":"b"}],"resources":[{"json":{"config":{"catalogs":[{"id":"mdblist.9","type":"movie"}]}}}]}}""")!!
+        assertEquals("""[{"id":"a"},{"id":"b"}]""", pack.collections)
+        assertEquals("mdblist.9", PackCatalogs(pack.settings)["mdblist.9", false]!!.getString("id"))
+        assertNull(parseSharedPack("""{"error":"Authentication required"}"""))
     }
 
     @Test

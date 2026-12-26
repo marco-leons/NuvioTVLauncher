@@ -9,20 +9,24 @@ import com.nuvio.tv.domain.model.TmdbCollectionSort
 import com.nuvio.tv.domain.model.TmdbCollectionSource
 import com.nuvio.tv.domain.model.TmdbCollectionSourceType
 import com.nuvio.tv.domain.model.TraktCollectionSource
+import org.json.JSONArray
 import org.json.JSONObject
 
 private const val GITHUB = "https://raw.githubusercontent.com/"
 
-/** Collections people made for Nuvio and share, read from their makers' own addresses. [catalogs]: what the add-on catalogs in them show. */
-enum class CollectionPack(val title: String, val maker: String, val file: String, val catalogs: String? = null) {
+/**
+ * Collections people made for Nuvio and share. [sharedAs] is a pack's name on nuvio.tv, where its newest version is;
+ * [file] is the maker's own public copy. [catalogs]: what the add-on catalogs in it show.
+ */
+enum class CollectionPack(val title: String, val maker: String, val sharedAs: String, val file: String, val catalogs: String? = null) {
     // The gist takes everything from TMDB and Trakt; the copy in Kaptain's nuvio-assets repository leans on add-ons again.
-    KAPTAIN("Kaptain's Mega Collection", "Kaptain", "https://gist.githubusercontent.com/ImKaptain/c3dd37db5ee2721149687b9fd71c93eb/raw"),
+    KAPTAIN("Kaptain's Mega Collection", "Kaptain", "kaptain-s-mega-collection-v0-4", "https://gist.githubusercontent.com/ImKaptain/c3dd37db5ee2721149687b9fd71c93eb/raw"),
     KOLLECTION(
-        "The Kollection", "Kaoxt", GITHUB + "Kaoxt/The-Kollection/main/nuvio-collections-profile-1-2026-06-20%20(1).json",
+        "The Kollection", "Kaoxt", "kaoxt-collection", GITHUB + "Kaoxt/The-Kollection/main/nuvio-collections-profile-1-2026-06-20%20(1).json",
         GITHUB + "Kaoxt/The-Kollection/main/runtime/kaoxt-aio-catalogs.json"
     ),
     PERFECT(
-        "Nuvio Perfect Collections", "luckynumb3rs", GITHUB + "luckynumb3rs/stremio-perfect-setup/main/templates/Nuvio-Collections.json",
+        "Nuvio Perfect Collections", "luckynumb3rs", "nuvio-perfect-collections-incl-dynamic-backdrops-2", GITHUB + "luckynumb3rs/stremio-perfect-setup/main/templates/Nuvio-Collections.json",
         GITHUB + "luckynumb3rs/stremio-perfect-setup/main/templates/AIOMetadata-All-Catalogs.json"
     );
 
@@ -49,15 +53,31 @@ private val GENRES = mapOf(
     "Talk" to 10767, "Thriller" to 53, "TV Movie" to 10770, "War" to 10752, "War & Politics" to 10768, "Western" to 37
 )
 
-/** What the catalogs of a pack's add-on settings show, by id and whether they are series. */
-internal class PackCatalogs(json: String?) {
+/** A pack as nuvio.tv hands it out: its collections, and the add-on settings its maker put with it. */
+internal class SharedPack(val collections: String, val settings: List<JSONObject>)
+
+/** Reads nuvio.tv's answer for one pack; null when there are no collections in it. */
+internal fun parseSharedPack(answer: String): SharedPack? {
+    val item = JSONObject(answer)
+    val pack = item.optJSONObject("envelope") ?: item.optString("envelope").ifBlank { null }?.let(::JSONObject) ?: return null
+    val collections = pack.optJSONArray("collections") ?: pack.optJSONObject("collection")?.let { JSONArray().put(it) }
+    if (collections == null || collections.length() == 0) return null
+    val resources = pack.optJSONArray("resources")
+    val settings = (0 until (resources?.length() ?: 0)).mapNotNull { resources?.optJSONObject(it)?.optJSONObject("json") }
+    return SharedPack(collections.toString(), settings)
+}
+
+/** What the catalogs of a pack's add-on settings show, by id and whether they are series; of the same one in two of [settings], the first counts. */
+internal class PackCatalogs(settings: List<JSONObject>) {
     private val found = HashMap<Pair<String, Boolean>, JSONObject>()
 
     init {
-        val list = json?.let(::JSONObject)?.optJSONArray("catalogs")
-        for (index in 0 until (list?.length() ?: 0)) {
-            val one = list?.optJSONObject(index) ?: continue
-            found[one.optString("id") to isSeries(one.optString("type"))] = one
+        for (one in settings) {
+            val list = (one.optJSONObject("config") ?: one).optJSONArray("catalogs") ?: continue
+            for (index in 0 until list.length()) {
+                val catalog = list.optJSONObject(index) ?: continue
+                found.putIfAbsent(catalog.optString("id") to isSeries(catalog.optString("type")), catalog)
+            }
         }
     }
 
