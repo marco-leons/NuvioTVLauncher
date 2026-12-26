@@ -299,6 +299,12 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
 
+## tv/core/setupshare
+
+- `SetupCode.kt`: SetupPart, SharedRowKind, SharedRow, SharedFolder, SharedApps, SharedSetup, SetupCode
+- `SetupShareFilter.kt`: SetupShareFilter
+- `SetupShareStore.kt`: SetupShareStore
+
 ## tv/core/tmdb
 
 - `TmdbMetadataEntity.kt`: fetchEntityBrowse(), fetchEntityHeader(), fetchEntityRailPage(), mapEntityDiscoverResult(), buildEntityMediaOrder(), normalizeEntitySourceType(), movieSortBy(), tvSortBy(), buildShowYearRange()
@@ -1040,6 +1046,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SettingsTabs.kt`: SettingsTabsOption, LocalSettingsTabbed, SettingsTabs, rememberSettingsTabs(), SettingsTabRow(), SettingsTabStrip()
+- `ShareSetupDialogs.kt`: ShareSetupStep, shareSetupRows(), ShareSetupDialogs()
+- `ShareSetupViewModel.kt`: ShareSetupMessage, ReceivedSetup, ShareSetupViewModel
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
@@ -1298,6 +1306,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/server
 
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
+
+## app/src/test/java/com/nuvio/tv/core/setupshare
+
+- `SetupCodeTest.kt`: SetupCodeTest
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 

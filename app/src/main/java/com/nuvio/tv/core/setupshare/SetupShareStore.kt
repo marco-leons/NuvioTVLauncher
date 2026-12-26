@@ -259,7 +259,7 @@ internal class SetupShareStore @Inject constructor(
             if (key != null) keys += key to row
         }
         val new = keys.map { it.first }.toSet()
-        layout.setHomeCatalogOrderKeys(new + layout.homeCatalogOrderKeys.first().filterNot { it in new })
+        layout.setHomeCatalogOrderKeys(new.toList() + layout.homeCatalogOrderKeys.first().filterNot { it in new })
         layout.setDisabledHomeCatalogKeys(layout.disabledHomeCatalogKeys.first().filterNot { it in new } + keys.filter { it.second.off }.map { it.first })
         layout.setCustomCatalogTitles(
             layout.customCatalogTitles.first() + keys.filter { (_, row) -> row.title.isNotBlank() && row.kind != SharedRowKind.LIVE }.associate { it.first to it.second.title }

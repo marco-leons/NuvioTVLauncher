@@ -68,6 +68,9 @@ internal fun ShareSetupDialogs(vm: ShareSetupViewModel, step: ShareSetupStep?, o
     val received by vm.received.collectAsState()
     val busy by vm.busy.collectAsState()
     fun close() { vm.close(); onDone() }
+    // When a step fails, the page says so under its rows.
+    val message by vm.message.collectAsState()
+    LaunchedEffect(step, message) { if (step != null && message != null) close() }
     when (step) {
         null -> Unit
         ShareSetupStep.SHARE -> {
@@ -85,9 +88,6 @@ internal fun ShareSetupDialogs(vm: ShareSetupViewModel, step: ShareSetupStep?, o
                 setup != null -> ChooseLoadedDialog(setup, onLoad = { vm.load(it); onDone() }, onDismiss = ::close)
                 !busy -> ReceiveCodeDialog(onCode = vm::read, onDismiss = ::close)
             }
-            // A text that is no code: the page says so under the rows.
-            val message by vm.message.collectAsState()
-            LaunchedEffect(message) { if (message == ShareSetupMessage.NOT_A_CODE || message == ShareSetupMessage.FAILED) onDone() }
         }
         ShareSetupStep.UNDO -> ConfirmDeleteDialog(
             title = stringResource(R.string.share_setup_undo), message = stringResource(R.string.share_setup_undo_confirm),

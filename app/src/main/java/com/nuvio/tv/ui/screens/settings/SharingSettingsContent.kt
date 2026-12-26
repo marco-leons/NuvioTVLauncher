@@ -330,7 +330,7 @@ internal fun SharingSettingsContent(
                         item(key = "backup_phone") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withLogins { dialog = SyncDialog.BackupPhone } }, modifier = indent)
                         }
-                        shareSetupRows(setupMessage, setupBusy, setupUndo, indent) { setupStep = it }
+                        shareSetupRows(setupMessage, setupBusy, setupUndo, indent) { setup.clearMessage(); setupStep = it }
                     }
                     // ------------------------------------------------ Choices for each setting
                     if (!tabs.on) sectionHeader(SharingSections.CHOICES, context.getString(R.string.sharing_section_choices), context.getString(R.string.sharing_section_choices_summary),

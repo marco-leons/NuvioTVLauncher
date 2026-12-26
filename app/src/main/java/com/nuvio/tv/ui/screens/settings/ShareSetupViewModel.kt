@@ -66,6 +66,9 @@ internal class ShareSetupViewModel @Inject constructor(private val store: SetupS
         _message.value = ShareSetupMessage.UNDONE
     }
 
+    /** Before a new step: what the last one came to no longer counts. */
+    fun clearMessage() { _message.value = null }
+
     fun close() { _mine.value = null; _received.value = null }
 
     private fun step(action: suspend () -> Unit) {
