@@ -57,7 +57,18 @@ fun multiviewPaneBounds(layout: MultiviewLayout): List<MultiviewPaneBounds> = wh
         MultiviewPaneBounds(2, 1f / 3f, .6f, 2f / 3f, 1f),
         MultiviewPaneBounds(3, 2f / 3f, .6f, 1f, 1f)
     )
+    MultiviewLayout.REACTION_TOP_LEFT, MultiviewLayout.REACTION_TOP_RIGHT,
+    MultiviewLayout.REACTION_BOTTOM_LEFT, MultiviewLayout.REACTION_BOTTOM_RIGHT -> {
+        val corner = checkNotNull(layout.smallCorner)
+        val left = if (corner.right) 1f - SMALL_EDGE - SMALL_SIZE else SMALL_EDGE
+        val top = if (corner.bottom) 1f - SMALL_EDGE - SMALL_SIZE else SMALL_EDGE
+        listOf(MultiviewPaneBounds(0, 0f, 0f, 1f, 1f), MultiviewPaneBounds(1, left, top, left + SMALL_SIZE, top + SMALL_SIZE))
+    }
 }
+
+/** The reaction layouts' small window: a share of the screen's width and height, and its gap to the edges. */
+private const val SMALL_SIZE = .32f
+private const val SMALL_EDGE = .025f
 
 /** Focus stays on a visible pane when a smaller layout removes the current pane. */
 fun multiviewVisiblePane(layout: MultiviewLayout, paneId: Int): Int =
@@ -84,6 +95,18 @@ fun multiviewNextPane(layout: MultiviewLayout, fromPane: Int, direction: Multivi
             MultiviewDirection.RIGHT -> if (pane % 2 == 0) pane + 1 else pane
             MultiviewDirection.UP -> if (pane >= 2) pane - 2 else pane
             MultiviewDirection.DOWN -> if (pane < 2) pane + 2 else pane
+        }
+        // Towards the small window's corner goes to it, away from it back to the big one.
+        MultiviewLayout.REACTION_TOP_LEFT, MultiviewLayout.REACTION_TOP_RIGHT,
+        MultiviewLayout.REACTION_BOTTOM_LEFT, MultiviewLayout.REACTION_BOTTOM_RIGHT -> {
+            val corner = checkNotNull(layout.smallCorner)
+            val towards = when (direction) {
+                MultiviewDirection.LEFT -> !corner.right
+                MultiviewDirection.RIGHT -> corner.right
+                MultiviewDirection.UP -> !corner.bottom
+                MultiviewDirection.DOWN -> corner.bottom
+            }
+            if (towards) 1 else 0
         }
         MultiviewLayout.TWO_STACKED -> when (direction) {
             MultiviewDirection.UP -> 0

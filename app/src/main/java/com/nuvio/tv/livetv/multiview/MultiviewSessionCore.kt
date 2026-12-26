@@ -6,9 +6,20 @@ import com.nuvio.tv.livetv.model.LiveChannel
  * Keep ONE..FOUR first and in this order: code that wants "the layout with N panes" takes the
  * first entry with that count. The others are alternative arrangements with the same count.
  */
-enum class MultiviewLayout(val paneCount: Int, val hasLargePrimary: Boolean = false) {
+enum class MultiviewLayout(
+    val paneCount: Int,
+    val hasLargePrimary: Boolean = false,
+    /** Reaction layouts: P1 fills the screen and P2 is a small window over it, in this corner. */
+    val smallCorner: MultiviewCorner? = null,
+) {
     ONE(1), TWO(2), THREE(3, true), FOUR(4),
-    TWO_STACKED(2), THREE_WIDE_TOP(3, true), THREE_BIG_LEFT(3, true), FOUR_WIDE_TOP(4, true)
+    TWO_STACKED(2), THREE_WIDE_TOP(3, true), THREE_BIG_LEFT(3, true), FOUR_WIDE_TOP(4, true),
+    REACTION_TOP_LEFT(2, true, MultiviewCorner.TOP_LEFT), REACTION_TOP_RIGHT(2, true, MultiviewCorner.TOP_RIGHT),
+    REACTION_BOTTOM_LEFT(2, true, MultiviewCorner.BOTTOM_LEFT), REACTION_BOTTOM_RIGHT(2, true, MultiviewCorner.BOTTOM_RIGHT)
+}
+
+enum class MultiviewCorner(val right: Boolean, val bottom: Boolean) {
+    TOP_LEFT(false, false), TOP_RIGHT(true, false), BOTTOM_LEFT(false, true), BOTTOM_RIGHT(true, true)
 }
 
 /** Download-ahead targets share one budget, including empty/hidden slots. */
@@ -38,6 +49,8 @@ internal interface MultiviewPanePlayer {
     val playback: MultiviewPanePlayback
     fun prepare(channel: LiveChannel)
     fun setAudible(audible: Boolean)
+    /** The pane fills the screen in its layout, so it gets the sharper picture. Applied by the next [setAudible]. */
+    fun setLarge(large: Boolean) = Unit
     fun setPlaying(playing: Boolean)
     fun release()
 }
@@ -395,6 +408,7 @@ internal class MultiviewSessionCore(
         runCatching { mayPlayChannel(channel) }.getOrDefault(false)
 
     private fun applyPlaybackAndSound() {
+        players.forEachIndexed { id, player -> player?.setLarge(id == 0 && layout.smallCorner != null) }
         // Two passes are deliberate: every old pane is silent before the new one is audible.
         muteAll()
         // Focus gain can arrive before Compose observes a profile or permission change, while
