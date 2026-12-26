@@ -2,8 +2,17 @@ package com.nuvio.tv.ui.screens.settings
 
 import android.content.Context
 import android.content.Intent
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -16,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -29,7 +39,12 @@ import com.nuvio.tv.livetv.crash.ReportServer
 import com.nuvio.tv.livetv.ui.TextInputDialog
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.NuvioScrollDefaults
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
+
+/** More add-on names than this would push the list out of the dialog. */
+private const val MOST_ADDONS_NAMED = 6
 
 internal enum class ShareSetupStep { SHARE, LOAD, UNDO }
 
@@ -123,7 +138,7 @@ private fun rowTitle(row: SharedRow): String = row.title.ifBlank {
 
 /** What goes in the code. Apps start off, because they show what someone has installed. */
 @Composable
-private fun ChooseSharedDialog(setup: SharedSetup, onMake: (Set<SetupPart>, Set<Int>) -> Unit, onDismiss: () -> Unit) {
+internal fun ChooseSharedDialog(setup: SharedSetup, onMake: (Set<SetupPart>, Set<Int>) -> Unit, onDismiss: () -> Unit) {
     var parts by remember(setup) { mutableStateOf(setup.parts - SetupPart.APPS) }
     var leftOut by remember(setup) { mutableStateOf(emptySet<Int>()) }
     var rows by remember { mutableStateOf(false) }
@@ -140,11 +155,12 @@ private fun ChooseSharedDialog(setup: SharedSetup, onMake: (Set<SetupPart>, Set<
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.share_setup_make), subtitle = stringResource(R.string.share_setup_private), width = 600.dp) {
-        SetupParts(setup, setup.parts, parts, first) { parts = it }
-        if (SetupPart.ROWS in parts) SettingsActionRow(
-            stringResource(R.string.share_setup_rows_to_share), stringResource(R.string.share_setup_rows_to_share_summary),
-            value = stringResource(R.string.share_setup_rows_count, setup.rows.size - leftOut.size, setup.rows.size), onClick = { rows = true }
-        )
+        SetupParts(setup, setup.parts, parts, first, onChange = { parts = it }) {
+            if (SetupPart.ROWS in parts) SettingsActionRow(
+                stringResource(R.string.share_setup_rows_to_share), stringResource(R.string.share_setup_rows_to_share_summary),
+                value = stringResource(R.string.share_setup_rows_count, setup.rows.size - leftOut.size, setup.rows.size), onClick = { rows = true }
+            )
+        }
         SettingsDialogActionRow {
             SettingsDialogActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss)
             SettingsDialogActionButton(text = stringResource(R.string.share_setup_make_button), onClick = { onMake(parts, leftOut) }, primary = true, enabled = parts.isNotEmpty())
@@ -152,13 +168,29 @@ private fun ChooseSharedDialog(setup: SharedSetup, onMake: (Set<SetupPart>, Set<
     }
 }
 
+/** The parts to choose from, then [more]. They scroll, so the text above and the buttons below always keep their room. */
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SetupParts(setup: SharedSetup, shown: Set<SetupPart>, chosen: Set<SetupPart>, first: FocusRequester, onChange: (Set<SetupPart>) -> Unit) {
-    SetupPart.entries.filter { it in shown }.forEachIndexed { i, part ->
-        SettingsToggleRow(
-            partTitle(part), partSummary(part, setup), part in chosen, { onChange(if (part in chosen) chosen - part else chosen + part) },
-            modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
-        )
+private fun ColumnScope.SetupParts(
+    setup: SharedSetup, shown: Set<SetupPart>, chosen: Set<SetupPart>, first: FocusRequester,
+    onChange: (Set<SetupPart>) -> Unit, more: @Composable () -> Unit = {}
+) {
+    // Room for the ring of the highlighted row, which the edges of the list would shave off.
+    val room = NuvioTheme.spacing.xs
+    val roomPx = with(LocalDensity.current) { room.toPx() }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides remember(roomPx) { NuvioScrollDefaults.keepRoom(roomPx) }) {
+        Column(
+            Modifier.weight(1f, fill = false).verticalScroll(rememberScrollState()).padding(vertical = room),
+            verticalArrangement = Arrangement.spacedBy(room)
+        ) {
+            SetupPart.entries.filter { it in shown }.forEachIndexed { i, part ->
+                SettingsToggleRow(
+                    partTitle(part), partSummary(part, setup), part in chosen, { onChange(if (part in chosen) chosen - part else chosen + part) },
+                    modifier = if (i == 0) Modifier.focusRequester(first) else Modifier
+                )
+            }
+            more()
+        }
     }
 }
 
@@ -226,17 +258,18 @@ private fun ReceiveCodeDialog(onCode: (String) -> Unit, onDismiss: () -> Unit) {
 
 /** What is in a friend's code, and which parts of it to use. */
 @Composable
-private fun ChooseLoadedDialog(received: ReceivedSetup, onLoad: (Set<SetupPart>) -> Unit, onDismiss: () -> Unit) {
+internal fun ChooseLoadedDialog(received: ReceivedSetup, onLoad: (Set<SetupPart>) -> Unit, onDismiss: () -> Unit) {
     val setup = received.setup
     val usable = if (received.rowsBlocked) setup.parts - SetupPart.ROWS else setup.parts
     var parts by remember(received) { mutableStateOf(usable) }
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.share_setup_load), subtitle = stringResource(R.string.share_setup_load_keeps), width = 600.dp) {
-        SetupParts(setup, usable, parts, first) { parts = it }
+        // Above the list: the remote can't reach a note, so under it a note could stay out of sight.
         if (received.rowsBlocked && SetupPart.ROWS in setup.parts) SettingsNote(stringResource(R.string.share_setup_rows_follow_main), Modifier)
         if (SetupPart.ROWS in parts && received.missingAddons.isNotEmpty())
-            SettingsNote(stringResource(R.string.share_setup_missing_addons, received.missingAddons.joinToString()), Modifier)
+            SettingsNote(stringResource(R.string.share_setup_missing_addons, received.missingAddons.joinToString(limit = MOST_ADDONS_NAMED)), Modifier)
+        SetupParts(setup, usable, parts, first, onChange = { parts = it })
         SettingsDialogActionRow {
             SettingsDialogActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss)
             SettingsDialogActionButton(text = stringResource(R.string.share_setup_use), onClick = { onLoad(parts) }, primary = true, enabled = parts.isNotEmpty())

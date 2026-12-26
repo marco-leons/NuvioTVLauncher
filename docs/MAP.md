@@ -1147,7 +1147,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SettingsTabs.kt`: SettingsTabsOption, LocalSettingsTabbed, SettingsTabs, rememberSettingsTabs(), SettingsTabRow(), SettingsTabStrip()
-- `ShareSetupDialogs.kt`: ShareSetupStep, shareSetupRows(), ShareSetupDialogs()
+- `ShareSetupDialogs.kt`: ShareSetupStep, shareSetupRows(), ShareSetupDialogs(), ChooseSharedDialog(), ChooseLoadedDialog()
 - `ShareSetupViewModel.kt`: ShareSetupMessage, ReceivedSetup, ShareSetupViewModel
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
