@@ -83,7 +83,6 @@
     <string name="music_settings_reset_rows">"Restablecer las filas de Inicio"</string>
     <string name="music_settings_reset_rows_detail">"Devuelve cada fila a su lugar habitual"</string>
     <string name="music_tab_local">"Local"</string>
-    <string name="music_sidebar_party">"Fiesta"</string>
     <string name="music_section_jump_back_in">"Vuelve a escuchar"</string>
     <string name="music_section_songs_you_love">"Tus canciones favoritas"</string>
     <string name="music_section_your_collection">"Tu colección"</string>
@@ -287,7 +286,6 @@
     <string name="music_navidrome_playlist">"Playlist de Navidrome"</string>
     <string name="music_party_more_waiting">"+%1$d más esperando"</string>
     <string name="music_party_approval_on">"Aprobación: sí"</string>
-    <string name="music_party_start_title">"Iniciar una fiesta de escucha"</string>
     <string name="music_party_open_guests">"Abierto a invitados"</string>
     <string name="music_party_step_scan">"Escanear"</string>
     <string name="music_party_step_search_help">"Busca una canción, artista o álbum."</string>
@@ -304,7 +302,6 @@
     <string name="music_party_qr">"Código QR para unirse a la fiesta"</string>
     <string name="music_party_waiting_first">"Esperando la primera canción."</string>
     <string name="music_party_start_button">"Iniciar fiesta"</string>
-    <string name="music_party_everyone">"Todos en esta Wi-Fi pueden agregar canciones."</string>
     <string name="music_party_select_trash">"Selecciona para reproducir · papelera para quitar"</string>
     <string name="music_party_step_add_help">"Llega a la cola compartida."</string>
     <string name="music_party_clear_up_next">"Vaciar la cola"</string>
@@ -462,7 +459,6 @@
     <string name="music_webdav_help">"Ingresa la URL de la colección y las credenciales. Los archivos se transmiten directo desde el servidor; no se sube nada."</string>
     <string name="music_party_queue_starts">"La cola empieza cuando un invitado agrega algo."</string>
     <string name="music_party_nothing_queued">"No hay nada en cola. Los invitados pueden agregar la siguiente."</string>
-    <string name="music_party_start_help">"Los invitados escanean un código QR, buscan en el catálogo de música en su teléfono y agregan canciones a la cola de este televisor. Sin app ni cuenta."</string>
     <string name="music_phone_wifi_help">"Solo se puede acceder en la misma red Wi-Fi. Este enlace vence en cinco minutos."</string>
     <string name="music_phone_scan_help">"Escanea el código y llena el formulario en tu teléfono. El televisor también conserva el formulario escrito."</string>
     <string name="music_error_limiting">"YouTube Music está limitando las solicitudes temporalmente. Espera unos minutos e inténtalo de nuevo."</string>

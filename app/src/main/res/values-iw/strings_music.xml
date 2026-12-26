@@ -95,7 +95,6 @@
     <string name="music_settings_reset_rows">"איפוס השורות במסך הבית"</string>
     <string name="music_settings_reset_rows_detail">"החזרת כל שורה למקום הרגיל שלה"</string>
     <string name="music_tab_local">"מקומי"</string>
-    <string name="music_sidebar_party">"מסיבה"</string>
     <string name="music_section_jump_back_in">"חזרה למה שהפסקתם"</string>
     <string name="music_section_songs_you_love">"שירים שאתם אוהבים"</string>
     <string name="music_section_your_collection">"האוסף שלך"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"רשימת השמעה של Navidrome"</string>
     <string name="music_party_more_waiting">"+%1$d נוספים ממתינים"</string>
     <string name="music_party_approval_on">"אישור: פועל"</string>
-    <string name="music_party_start_title">"התחלת מסיבת האזנה"</string>
     <string name="music_party_queue_starts">"התור מתחיל כשאורח מוסיף משהו."</string>
     <string name="music_party_open_guests">"פתוח לאורחים"</string>
     <string name="music_party_step_scan">"סריקה"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"אין כתובת רשת"</string>
     <string name="music_party_step_scan_help">"כוונו את מצלמת הטלפון לטלוויזיה."</string>
     <string name="music_party_locked_status">"ההוספות נעולות"</string>
-    <string name="music_party_start_help">"האורחים סורקים קוד QR אחד, מחפשים בקטלוג המוזיקה בטלפון ומוסיפים שירים לתור של הטלוויזיה. אין צורך באפליקציה או בחשבון."</string>
     <string name="music_party_approve_decline">"אישור או דחייה"</string>
     <string name="music_party_scan_join">"סרקו להצטרפות"</string>
     <string name="music_party_qr">"קוד QR להצטרפות למסיבה"</string>
     <string name="music_party_waiting_first">"ממתין לשיר הראשון."</string>
     <string name="music_party_start_button">"התחלת מסיבה"</string>
-    <string name="music_party_everyone">"כל מי שברשת ה-Wi-Fi הזו יכול להוסיף שירים."</string>
     <string name="music_party_select_trash">"בחירה לניגון · פח להסרה"</string>
     <string name="music_party_step_add_help">"הוא נכנס לתור המשותף."</string>
     <string name="music_party_clear_up_next">"ניקוי הבאים בתור"</string>

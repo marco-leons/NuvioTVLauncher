@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">訪客模式</string>
+    <string name="guest_mode_everyone">連上此 Wi-Fi 的朋友可以新增歌曲和影片。</string>
+    <string name="guest_mode_help">朋友用手機掃描代碼，即可將歌曲和 nuTube 影片加入這台電視的佇列。他們不需要應用程式或帳號，也無法進入你的設定。</string>
+    <string name="guest_mode_someone">一位訪客</string>
+    <string name="guest_mode_added">%1$s新增了《%2$s》</string>
+    <string name="guest_mode_wants">%1$s想新增《%2$s》</string>
+</resources>

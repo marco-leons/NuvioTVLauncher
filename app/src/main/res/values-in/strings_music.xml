@@ -90,7 +90,6 @@
     <string name="music_settings_reset_rows">"Atur Ulang Baris Beranda"</string>
     <string name="music_settings_reset_rows_detail">"Kembalikan setiap baris ke tempat biasanya"</string>
     <string name="music_tab_local">"Lokal"</string>
-    <string name="music_sidebar_party">"Pesta"</string>
     <string name="music_section_jump_back_in">"Lanjutkan lagi"</string>
     <string name="music_section_songs_you_love">"Lagu yang Anda sukai"</string>
     <string name="music_section_your_collection">"Koleksi Anda"</string>
@@ -337,7 +336,6 @@
     <string name="music_party_more_waiting">"+%1$d lagi menunggu"</string>
     <string name="music_party_unlock">"Buka kunci"</string>
     <string name="music_party_approval_on">"Persetujuan: Aktif"</string>
-    <string name="music_party_start_title">"Mulai pesta dengar"</string>
     <string name="music_party_queue_starts">"Antrean dimulai saat tamu menambahkan sesuatu."</string>
     <string name="music_party_open_guests">"Terbuka untuk tamu"</string>
     <string name="music_party_step_scan">"Pindai"</string>
@@ -351,13 +349,11 @@
     <string name="music_party_no_network">"Tidak ada alamat jaringan"</string>
     <string name="music_party_step_scan_help">"Arahkan kamera ponsel ke TV."</string>
     <string name="music_party_locked_status">"Penambahan dikunci"</string>
-    <string name="music_party_start_help">"Tamu memindai satu kode QR, mencari di katalog musik lewat ponsel, lalu menambahkan lagu ke antrean TV ini. Tanpa aplikasi atau akun."</string>
     <string name="music_party_approve_decline">"Setujui atau tolak"</string>
     <string name="music_party_scan_join">"Pindai untuk gabung"</string>
     <string name="music_party_qr">"Kode QR gabung pesta"</string>
     <string name="music_party_waiting_first">"Menunggu lagu pertama."</string>
     <string name="music_party_start_button">"Mulai pesta"</string>
-    <string name="music_party_everyone">"Semua orang di Wi-Fi ini bisa menambah lagu."</string>
     <string name="music_party_select_trash">"Pilih untuk memutar · tempat sampah untuk menghapus"</string>
     <string name="music_party_step_add_help">"Lagu masuk ke antrean bersama."</string>
     <string name="music_party_clear_up_next">"Kosongkan berikutnya"</string>

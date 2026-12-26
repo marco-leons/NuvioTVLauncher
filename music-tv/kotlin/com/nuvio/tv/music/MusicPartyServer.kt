@@ -11,6 +11,7 @@ import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.util.Log
+import android.widget.Toast
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
@@ -21,6 +22,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.youtube.NuTubeQueue
+import com.nuvio.tv.youtube.YtItem
 import fi.iki.elonen.NanoHTTPD
 import java.util.Collections
 import java.util.concurrent.CountDownLatch
@@ -33,12 +36,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import org.json.JSONArray
 import org.json.JSONObject
 
-/** A song waiting for the host to approve it. */
+/** A song, or a nuTube [video], waiting for the host to approve it. */
 data class PartyPendingRequest(
     val id: String,
     val song: Song,
     val guestId: String,
-    val guestName: String
+    val guestName: String,
+    val video: YtItem? = null
 )
 
 /** The state the TV and the guest page need to know about the party. */
@@ -130,14 +134,16 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
     }
 
     /** Called from the phone server thread; the request waits on the TV. */
-    internal fun submitPending(song: Song, guestId: String, guestName: String): PartyPendingRequest {
+    internal fun submitPending(song: Song, guestId: String, guestName: String, video: YtItem? = null): PartyPendingRequest {
         val request = PartyPendingRequest(
             id = java.util.UUID.randomUUID().toString().take(12),
             song = song,
             guestId = guestId,
-            guestName = guestName.take(24)
+            guestName = guestName.take(24),
+            video = video
         )
         pending[request.id] = request
+        announce(R.string.guest_mode_wants, guestName, song.title)
         _state.value = _state.value.copy(pending = pending.values.toList())
         return request
     }
@@ -145,9 +151,15 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
     /** Called from the TV party screen, on the main thread. */
     fun approvePending(id: String) {
         val request = pending.remove(id) ?: return
-        val result = MusicPlayer.enqueue(request.song)
-        if (result == QueueAddResult.ADDED || result == QueueAddResult.STARTED) {
-            recordAddition(request.song.videoId, request.guestName, request.guestId)
+        if (request.video != null) {
+            if (NuTubeQueue.addFromGuest(request.video)) {
+                recordAddition(videoKey(request.song.videoId), request.guestName, request.guestId)
+            }
+        } else {
+            val result = enqueue(request.song)
+            if (result == QueueAddResult.ADDED || result == QueueAddResult.STARTED) {
+                recordAddition(request.song.videoId, request.guestName, request.guestId)
+            }
         }
         _state.value = _state.value.copy(pending = pending.values.toList())
     }
@@ -178,10 +190,29 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
         _state.value = _state.value.copy(additions = 0)
     }
 
+    /** Main thread. A guest's song only starts by itself when nothing else on the TV has sound. */
+    internal fun enqueue(song: Song): QueueAddResult =
+        MusicPlayer.enqueue(song, mayStart = appContext?.let(GuestVideos::somethingIsOn) != true)
+
+    /** Says on the TV, whatever is on, who added (or wants to add) [title]. */
+    internal fun announce(text: Int, guestName: String, title: String) {
+        val app = appContext ?: return
+        Handler(Looper.getMainLooper()).post {
+            val words = app.withAppLocale()
+            toast?.cancel()
+            toast = Toast.makeText(app, words.getString(text, guestName.ifBlank { words.getString(R.string.guest_mode_someone) }, title), Toast.LENGTH_LONG)
+                .also { it.show() }
+        }
+    }
+    private var toast: Toast? = null
+
     fun addedBy(videoId: String): String? = addedBy[videoId]
 
     internal fun ownerOf(videoId: String): String? = owners[videoId]
 }
+
+/** A video's key among the additions: a song can have the same YouTube id. */
+internal fun videoKey(videoId: String) = "video:$videoId"
 
 private class MusicPartyServer(
     private val context: Context,
@@ -202,6 +233,13 @@ private class MusicPartyServer(
         }
     )
 
+    /** The same for videos. */
+    private val foundVideos = Collections.synchronizedMap(
+        object : LinkedHashMap<String, YtItem>(256, 0.75f, true) {
+            override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, YtItem>?): Boolean = size > 300
+        }
+    )
+
     /** One vote per phone, reset whenever the track changes. */
     private val skipVoters = Collections.synchronizedSet(LinkedHashSet<String>())
     @Volatile
@@ -216,7 +254,10 @@ private class MusicPartyServer(
             when {
                 path.isEmpty() -> page()
                 path == "api/state" -> json(stateJson(guestId))
-                path == "api/search" -> json(searchJson(session.parameters["q"]?.firstOrNull()))
+                path == "api/search" -> {
+                    val query = session.parameters["q"]?.firstOrNull()
+                    json(if (session.parameters["kind"]?.firstOrNull() == "video") searchVideosJson(query) else searchJson(query))
+                }
                 path == "api/add" && session.method == Method.POST -> json(addJson(session))
                 path == "api/remove" && session.method == Method.POST -> json(removeJson(session))
                 path == "api/vote" && session.method == Method.POST -> json(voteJson(session))
@@ -278,10 +319,11 @@ private class MusicPartyServer(
                     upNext.forEach { put(songJson(it, guestId)) }
                 }
             )
+            put("videos", JSONArray().apply { NuTubeQueue.items.value.take(40).forEach { put(songJson(it.asSong(), guestId, videoKey(it.videoId.orEmpty()))) } })
         }
     }
 
-    private fun songJson(song: Song, guestId: String? = null): JSONObject = JSONObject().apply {
+    private fun songJson(song: Song, guestId: String? = null, key: String = song.videoId): JSONObject = JSONObject().apply {
         put("videoId", song.videoId)
         put("title", song.title)
         put("artist", song.artist)
@@ -289,11 +331,11 @@ private class MusicPartyServer(
         // Server covers can include account-specific access parameters.
         put("thumb", if (song.localUri == null) song.thumbnailUrl?.artworkAt(480).orEmpty() else "")
         put("durationText", song.durationText ?: "")
-        put("addedBy", MusicPartyManager.addedBy(song.videoId) ?: "")
+        put("addedBy", MusicPartyManager.addedBy(key) ?: "")
         put(
             "mine",
             guestId != null && guestId.isNotBlank() &&
-                MusicPartyManager.ownerOf(song.videoId) == guestId
+                MusicPartyManager.ownerOf(key) == guestId
         )
     }
 
@@ -342,6 +384,29 @@ private class MusicPartyServer(
         }
     }
 
+    private fun searchVideosJson(query: String?): JSONObject {
+        val q = query?.trim().orEmpty().take(300)
+        val found = if (q.isEmpty()) emptyList() else GuestVideos.find(context, q)
+        found.forEach { video -> video.videoId?.let { foundVideos[it] = video } }
+        return JSONObject().put("ok", true).put("songs", JSONArray().apply { found.forEach { put(songJson(it.asSong())) } })
+    }
+
+    private fun addVideoJson(videoId: String, guestId: String, guestName: String): JSONObject {
+        val video = foundVideos[videoId] ?: return JSONObject().put("ok", false).put("status", "unknown")
+        if (NuTubeQueue.has(videoId)) return JSONObject().put("ok", true).put("status", "duplicate")
+        if (MusicPartyManager.needsApproval) {
+            val request = MusicPartyManager.submitPending(video.asSong(), guestId, guestName, video)
+            return JSONObject().put("ok", true).put("status", "pending").put("id", request.id)
+        }
+        val added = runOnMain { NuTubeQueue.addFromGuest(video) }
+            ?: return JSONObject().put("ok", false).put("status", "timeout")
+        if (added) {
+            MusicPartyManager.recordAddition(videoKey(videoId), guestName, guestId)
+            MusicPartyManager.announce(R.string.guest_mode_added, guestName, video.title)
+        }
+        return JSONObject().put("ok", true).put("status", if (added) "added" else "duplicate")
+    }
+
     private fun addJson(session: IHTTPSession): JSONObject {
         val payload = payload(session)
         val videoId = payload.optString("videoId")
@@ -351,6 +416,7 @@ private class MusicPartyServer(
         if (MusicPartyManager.isLocked) {
             return JSONObject().put("ok", false).put("status", "locked")
         }
+        if (payload.optString("kind") == "video") return addVideoJson(videoId, guestId, guestName)
         val song = foundSongs[videoId]
             ?: return JSONObject().put("ok", false).put("status", "unknown")
         if (MusicPartyManager.needsApproval) {
@@ -362,6 +428,7 @@ private class MusicPartyServer(
         return when (result) {
             QueueAddResult.ADDED, QueueAddResult.STARTED -> {
                 MusicPartyManager.recordAddition(song.videoId, guestName, guestId)
+                MusicPartyManager.announce(R.string.guest_mode_added, guestName, song.title)
                 JSONObject().put("ok", true).put(
                     "status",
                     if (result == QueueAddResult.STARTED) "started" else "added"
@@ -380,14 +447,19 @@ private class MusicPartyServer(
         val videoId = payload.optString("videoId")
             .ifBlank { session.parameters["videoId"]?.firstOrNull().orEmpty() }
         val guestId = payload.optString("guestId").take(64)
-        if (guestId.isBlank() || MusicPartyManager.ownerOf(videoId) != guestId) {
+        val isVideo = payload.optString("kind") == "video"
+        val key = if (isVideo) videoKey(videoId) else videoId
+        if (guestId.isBlank() || MusicPartyManager.ownerOf(key) != guestId) {
             return JSONObject().put("ok", false).put("status", "denied")
         }
-        val removed = runOnMain { MusicPlayer.removeUpcoming(videoId) } ?: false
+        val removed = runOnMain {
+            if (!isVideo) MusicPlayer.removeUpcoming(videoId)
+            else NuTubeQueue.has(videoId).also { if (it) NuTubeQueue.removeGuests(videoId) }
+        } ?: false
         if (!removed) {
             return JSONObject().put("ok", false).put("status", "not_removable")
         }
-        MusicPartyManager.forgetAddition(videoId)
+        MusicPartyManager.forgetAddition(key)
         return JSONObject().put("ok", true).put("status", "removed")
     }
 
@@ -436,7 +508,7 @@ private class MusicPartyServer(
         val latch = CountDownLatch(1)
         var result: QueueAddResult? = null
         Handler(Looper.getMainLooper()).post {
-            result = MusicPlayer.enqueue(song)
+            result = MusicPartyManager.enqueue(song)
             latch.countDown()
         }
         latch.await(4, TimeUnit.SECONDS)

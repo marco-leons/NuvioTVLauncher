@@ -87,7 +87,6 @@
     <string name="music_settings_reset_rows">"Нулиране на редовете в Начало"</string>
     <string name="music_settings_reset_rows_detail">"Връща всеки ред на обичайното му място"</string>
     <string name="music_tab_local">"Локални"</string>
-    <string name="music_sidebar_party">"Парти"</string>
     <string name="music_section_jump_back_in">"Върнете се към"</string>
     <string name="music_section_songs_you_love">"Песни, които обичате"</string>
     <string name="music_section_your_collection">"Вашата колекция"</string>
@@ -335,7 +334,6 @@
     <string name="music_party_more_waiting">"Още +%1$d чакат"</string>
     <string name="music_party_unlock">"Отключване"</string>
     <string name="music_party_approval_on">"Одобрение: Вкл."</string>
-    <string name="music_party_start_title">"Начало на музикално парти"</string>
     <string name="music_party_queue_starts">"Опашката започва, когато гост добави нещо."</string>
     <string name="music_party_open_guests">"Отворено за гости"</string>
     <string name="music_party_step_scan">"Сканиране"</string>
@@ -349,13 +347,11 @@
     <string name="music_party_no_network">"Няма мрежов адрес"</string>
     <string name="music_party_step_scan_help">"Насочете камерата на телефона към телевизора."</string>
     <string name="music_party_locked_status">"Добавянето е заключено"</string>
-    <string name="music_party_start_help">"Гостите сканират един QR код, търсят в музикалния каталог на телефона си и добавят песни в опашката на този телевизор. Не е нужно приложение или профил."</string>
     <string name="music_party_approve_decline">"Одобряване или отказ"</string>
     <string name="music_party_scan_join">"Сканирай и влез"</string>
     <string name="music_party_qr">"QR код за включване в партито"</string>
     <string name="music_party_waiting_first">"Чака се първата песен."</string>
     <string name="music_party_start_button">"Начало на партито"</string>
-    <string name="music_party_everyone">"Всеки в тази Wi-Fi мрежа може да добавя песни."</string>
     <string name="music_party_select_trash">"Изберете за пускане · кошчето премахва"</string>
     <string name="music_party_step_add_help">"Песента влиза в общата опашка."</string>
     <string name="music_party_clear_up_next">"Изчистване на следващите"</string>

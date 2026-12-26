@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">গেস্ট মোড</string>
+    <string name="guest_mode_everyone">এই Wi-Fi-তে থাকা বন্ধুরা গান ও ভিডিও যোগ করতে পারে।</string>
+    <string name="guest_mode_help">বন্ধুরা ফোন দিয়ে কোড স্ক্যান করে এই টিভির সারিতে গান ও nuTube ভিডিও যোগ করে। তাদের কোনো অ্যাপ বা অ্যাকাউন্ট লাগে না, আর তারা আপনার সেটিংসে ঢুকতে পারে না।</string>
+    <string name="guest_mode_someone">একজন অতিথি</string>
+    <string name="guest_mode_added">%1$s যোগ করেছেন: %2$s</string>
+    <string name="guest_mode_wants">%1$s যোগ করতে চান: %2$s</string>
+</resources>

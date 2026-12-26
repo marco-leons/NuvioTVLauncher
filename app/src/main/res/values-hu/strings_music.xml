@@ -96,7 +96,6 @@
     <string name="music_settings_reset_rows">"Kezdőlapi sorok visszaállítása"</string>
     <string name="music_settings_reset_rows_detail">"Minden sor vissza a szokásos helyére"</string>
     <string name="music_tab_local">"Helyi"</string>
-    <string name="music_sidebar_party">"Buli"</string>
     <string name="music_section_jump_back_in">"Folytasd a hallgatást"</string>
     <string name="music_section_songs_you_love">"Számok, amiket szeretsz"</string>
     <string name="music_section_your_collection">"Gyűjteményed"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Navidrome lejátszási lista"</string>
     <string name="music_party_more_waiting">"+%1$d várakozik még"</string>
     <string name="music_party_approval_on">"Jóváhagyás: Be"</string>
-    <string name="music_party_start_title">"Indíts zenehallgató bulit"</string>
     <string name="music_party_queue_starts">"A sor akkor indul, amikor egy vendég hozzáad valamit."</string>
     <string name="music_party_open_guests">"Nyitva a vendégeknek"</string>
     <string name="music_party_step_scan">"Beolvasás"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Nincs hálózati cím"</string>
     <string name="music_party_step_scan_help">"Irányítsd a telefon kameráját a TV-re."</string>
     <string name="music_party_locked_status">"Hozzáadás zárolva"</string>
-    <string name="music_party_start_help">"A vendégek beolvasnak egy QR-kódot, keresnek a zenekatalógusban a telefonjukon, és számokat adnak a TV sorához. Nem kell alkalmazás vagy fiók."</string>
     <string name="music_party_approve_decline">"Jóváhagyás vagy elutasítás"</string>
     <string name="music_party_scan_join">"Olvasd be a csatlakozáshoz"</string>
     <string name="music_party_qr">"QR-kód a bulihoz csatlakozáshoz"</string>
     <string name="music_party_waiting_first">"Várakozás az első számra."</string>
     <string name="music_party_start_button">"Buli indítása"</string>
-    <string name="music_party_everyone">"Ezen a Wi-Fin bárki adhat hozzá számot."</string>
     <string name="music_party_select_trash">"Válaszd a lejátszáshoz · kuka az eltávolításhoz"</string>
     <string name="music_party_step_add_help">"A közös sorba kerül."</string>
     <string name="music_party_clear_up_next">"Következők törlése"</string>

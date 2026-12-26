@@ -91,7 +91,6 @@
     <string name="music_settings_reset_rows">"Återställ raderna på Hem"</string>
     <string name="music_settings_reset_rows_detail">"Sätt tillbaka alla rader på sin vanliga plats"</string>
     <string name="music_tab_local">"Lokalt"</string>
-    <string name="music_sidebar_party">"Fest"</string>
     <string name="music_section_jump_back_in">"Fortsätt där du var"</string>
     <string name="music_section_songs_you_love">"Låtar du älskar"</string>
     <string name="music_section_your_collection">"Din samling"</string>
@@ -336,7 +335,6 @@
     <string name="music_navidrome_playlist">"Navidrome-spellista"</string>
     <string name="music_party_more_waiting">"+%1$d till väntar"</string>
     <string name="music_party_approval_on">"Godkännande: På"</string>
-    <string name="music_party_start_title">"Starta en lyssningsfest"</string>
     <string name="music_party_queue_starts">"Kön startar när en gäst lägger till något."</string>
     <string name="music_party_open_guests">"Öppet för gäster"</string>
     <string name="music_party_step_scan">"Skanna"</string>
@@ -350,13 +348,11 @@
     <string name="music_party_no_network">"Ingen nätverksadress"</string>
     <string name="music_party_step_scan_help">"Rikta telefonens kamera mot TV:n."</string>
     <string name="music_party_locked_status">"Tillägg låsta"</string>
-    <string name="music_party_start_help">"Gästerna skannar en QR-kod, söker i musikkatalogen på telefonen och lägger till låtar i TV:ns kö. Ingen app eller konto behövs."</string>
     <string name="music_party_approve_decline">"Godkänn eller neka"</string>
     <string name="music_party_scan_join">"Skanna för att gå med"</string>
     <string name="music_party_qr">"QR-kod för att gå med i festen"</string>
     <string name="music_party_waiting_first">"Väntar på första låten."</string>
     <string name="music_party_start_button">"Starta festen"</string>
-    <string name="music_party_everyone">"Alla på det här wifi-nätet kan lägga till låtar."</string>
     <string name="music_party_select_trash">"Välj för att spela · papperskorgen tar bort"</string>
     <string name="music_party_step_add_help">"Den hamnar i den gemensamma kön."</string>
     <string name="music_party_clear_up_next">"Rensa nästa"</string>

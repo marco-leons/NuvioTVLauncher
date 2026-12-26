@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">מצב אורח</string>
+    <string name="guest_mode_everyone">חברים ברשת ה-Wi-Fi הזו יכולים להוסיף שירים וסרטונים.</string>
+    <string name="guest_mode_help">חברים סורקים את הקוד בטלפון ומוסיפים שירים וסרטוני nuTube לתור של הטלוויזיה הזו. הם לא צריכים אפליקציה או חשבון, ואין להם גישה להגדרות שלך.</string>
+    <string name="guest_mode_someone">אורח</string>
+    <string name="guest_mode_added">נוסף על ידי %1$s: %2$s</string>
+    <string name="guest_mode_wants">בקשה להוספה מאת %1$s: %2$s</string>
+</resources>

@@ -95,7 +95,6 @@
     <string name="music_settings_reset_rows">"Repor filas do Início"</string>
     <string name="music_settings_reset_rows_detail">"Põe cada fila de volta no lugar habitual"</string>
     <string name="music_tab_local">"Local"</string>
-    <string name="music_sidebar_party">"Festa"</string>
     <string name="music_section_jump_back_in">"Retomar"</string>
     <string name="music_section_songs_you_love">"Músicas de que gosta"</string>
     <string name="music_section_your_collection">"A sua coleção"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Playlist Navidrome"</string>
     <string name="music_party_more_waiting">"+%1$d em espera"</string>
     <string name="music_party_approval_on">"Aprovação: ligada"</string>
-    <string name="music_party_start_title">"Iniciar uma festa de audição"</string>
     <string name="music_party_queue_starts">"A fila começa quando um convidado adicionar algo."</string>
     <string name="music_party_open_guests">"Aberta a convidados"</string>
     <string name="music_party_step_scan">"Ler código"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Sem endereço de rede"</string>
     <string name="music_party_step_scan_help">"Aponte a câmara de um telemóvel à TV."</string>
     <string name="music_party_locked_status">"Adições bloqueadas"</string>
-    <string name="music_party_start_help">"Os convidados leem um código QR, pesquisam o catálogo de música no telemóvel e adicionam músicas à fila desta TV. Não é necessária app nem conta."</string>
     <string name="music_party_approve_decline">"Aprovar ou recusar"</string>
     <string name="music_party_scan_join">"Ler para entrar"</string>
     <string name="music_party_qr">"Código QR para entrar na festa"</string>
     <string name="music_party_waiting_first">"A aguardar a primeira música."</string>
     <string name="music_party_start_button">"Iniciar festa"</string>
-    <string name="music_party_everyone">"Todos nesta rede Wi-Fi podem adicionar músicas."</string>
     <string name="music_party_select_trash">"Selecione para reproduzir · lixo para remover"</string>
     <string name="music_party_step_add_help">"Vai para a fila partilhada."</string>
     <string name="music_party_clear_up_next">"Limpar a seguir"</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Gæstetilstand</string>
+    <string name="guest_mode_everyone">Venner på dette Wi-Fi kan tilføje sange og videoer.</string>
+    <string name="guest_mode_help">Venner scanner koden med deres telefon og føjer sange og nuTube-videoer til køen på dette tv. De behøver hverken app eller konto og kan ikke komme ind i dine indstillinger.</string>
+    <string name="guest_mode_someone">En gæst</string>
+    <string name="guest_mode_added">%1$s tilføjede %2$s</string>
+    <string name="guest_mode_wants">%1$s vil tilføje %2$s</string>
+</resources>

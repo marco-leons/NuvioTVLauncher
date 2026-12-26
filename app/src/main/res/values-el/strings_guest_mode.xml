@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Λειτουργία επισκέπτη</string>
+    <string name="guest_mode_everyone">Φίλοι σε αυτό το Wi-Fi μπορούν να προσθέτουν τραγούδια και βίντεο.</string>
+    <string name="guest_mode_help">Οι φίλοι σαρώνουν τον κωδικό με το κινητό τους και προσθέτουν τραγούδια και βίντεο nuTube στην ουρά αυτής της τηλεόρασης. Δεν χρειάζονται εφαρμογή ή λογαριασμό και δεν έχουν πρόσβαση στις ρυθμίσεις σου.</string>
+    <string name="guest_mode_someone">Ένας επισκέπτης</string>
+    <string name="guest_mode_added">Προσθήκη από %1$s: %2$s</string>
+    <string name="guest_mode_wants">%1$s: αίτημα προσθήκης για %2$s</string>
+</resources>

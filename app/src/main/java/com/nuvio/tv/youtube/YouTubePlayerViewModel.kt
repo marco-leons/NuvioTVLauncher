@@ -493,23 +493,7 @@ class YouTubePlayerViewModel @Inject constructor(
             )
         }
         if (type == MediaItem.TYPE_PLAYLIST) return null
-        val id = videoId ?: return null
-        if (isLive) return null
-        return YtItem(
-            kind = YtKind.VIDEO,
-                videoId = id,
-                title = title.orEmpty(),
-                author = author,
-                meta = secondTitle?.toString()?.takeIf { it.isNotBlank() && it != author },
-                postTime = productionDate?.takeIf { it.isNotBlank() && it != title },
-                thumbnail = cardImageUrl,
-            badge = badgeText,
-            isLive = isLive,
-            isShorts = isShorts,
-            channelId = channelId,
-            percentWatched = percentWatched.coerceIn(0, 100),
-            source = this
-        )
+        return toVideoItem()
     }
 
     // ---- replies ----
@@ -580,4 +564,25 @@ class YouTubePlayerViewModel @Inject constructor(
     override fun onCleared() {
         stopChat()
     }
+}
+
+/** The card of a video that isn't live, or null. */
+internal fun MediaItem.toVideoItem(): YtItem? {
+    val id = videoId ?: return null
+    if (isLive) return null
+    return YtItem(
+        kind = YtKind.VIDEO,
+        videoId = id,
+        title = title.orEmpty(),
+        author = author,
+        meta = secondTitle?.toString()?.takeIf { it.isNotBlank() && it != author },
+        postTime = productionDate?.takeIf { it.isNotBlank() && it != title },
+        thumbnail = cardImageUrl,
+        badge = badgeText,
+        isLive = false,
+        isShorts = isShorts,
+        channelId = channelId,
+        percentWatched = percentWatched.coerceIn(0, 100),
+        source = this
+    )
 }

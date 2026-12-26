@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Modalità ospite</string>
+    <string name="guest_mode_everyone">Gli amici su questo Wi-Fi possono aggiungere brani e video.</string>
+    <string name="guest_mode_help">Gli amici scansionano il codice con il telefono e aggiungono brani e video di nuTube alla coda di questa TV. Non servono app né account e non possono entrare nelle tue impostazioni.</string>
+    <string name="guest_mode_someone">Un ospite</string>
+    <string name="guest_mode_added">%1$s ha aggiunto %2$s</string>
+    <string name="guest_mode_wants">%1$s vuole aggiungere %2$s</string>
+</resources>

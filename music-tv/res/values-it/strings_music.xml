@@ -6,7 +6,6 @@
     <string name="music_tab_local">Locale</string>
     <string name="music_tab_search">Cerca</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Party</string>
     <string name="music_sidebar_integrations">Integrazioni</string>
     <string name="music_sidebar_settings">Impostazioni</string>
     <string name="music_section_jump_back_in">Riprendi</string>
@@ -285,7 +284,6 @@
     <string name="music_party_more_waiting">"+%1$d in attesa"</string>
     <string name="music_party_unlock">"Sblocca"</string>
     <string name="music_party_approval_on">"Approvazione: attiva"</string>
-    <string name="music_party_start_title">"Avvia un ascolto di gruppo"</string>
     <string name="music_party_queue_starts">"La coda inizia quando un ospite aggiunge qualcosa."</string>
     <string name="music_party_open_guests">"Aperto agli ospiti"</string>
     <string name="music_party_step_scan">"Scansiona"</string>
@@ -300,14 +298,12 @@
     <string name="music_party_no_network">"Nessun indirizzo di rete"</string>
     <string name="music_party_step_scan_help">"Punta la fotocamera del telefono verso il televisore."</string>
     <string name="music_party_locked_status">"Aggiunte bloccate"</string>
-    <string name="music_party_start_help">"Gli ospiti scansionano un codice QR, cercano il catalogo musicale sul telefono e aggiungono brani alla coda di questo televisore. Nessuna app o account necessario."</string>
     <string name="music_party_approve_decline">"Approva o rifiuta"</string>
     <string name="music_party_scan_join">"Scansiona per unirti"</string>
     <string name="music_party_skip">"Salta"</string>
     <string name="music_party_qr">"Codice QR per unirsi alla festa"</string>
     <string name="music_party_waiting_first">"In attesa del primo brano."</string>
     <string name="music_party_start_button">"Avvia festa"</string>
-    <string name="music_party_everyone">"Chiunque su questo Wi-Fi può aggiungere brani."</string>
     <string name="music_party_select_trash">"Seleziona per riprodurre · cestino per rimuovere"</string>
     <string name="music_party_step_add_help">"Finisce nella coda condivisa."</string>
     <string name="music_party_clear_up_next">"Svuota la coda"</string>

@@ -95,7 +95,6 @@
     <string name="music_settings_reset_rows">"Obnoviť riadky na Domov"</string>
     <string name="music_settings_reset_rows_detail">"Vrátiť každý riadok na zvyčajné miesto"</string>
     <string name="music_tab_local">"Miestne"</string>
-    <string name="music_sidebar_party">"Párty"</string>
     <string name="music_section_jump_back_in">"Vráťte sa k počúvaniu"</string>
     <string name="music_section_songs_you_love">"Vaše obľúbené skladby"</string>
     <string name="music_section_your_collection">"Vaša zbierka"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Navidrome playlist"</string>
     <string name="music_party_more_waiting">"Čaká ďalších: %1$d"</string>
     <string name="music_party_approval_on">"Schvaľovanie: zapnuté"</string>
-    <string name="music_party_start_title">"Spustiť počúvaciu párty"</string>
     <string name="music_party_queue_starts">"Poradie sa spustí, keď hosť niečo pridá."</string>
     <string name="music_party_open_guests">"Otvorené pre hostí"</string>
     <string name="music_party_step_scan">"Naskenovať"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Žiadna sieťová adresa"</string>
     <string name="music_party_step_scan_help">"Namierte fotoaparát telefónu na TV."</string>
     <string name="music_party_locked_status">"Pridávanie zamknuté"</string>
-    <string name="music_party_start_help">"Hostia naskenujú jeden QR kód, v telefóne prehľadajú hudobný katalóg a pridajú skladby do poradia na tomto TV. Bez aplikácie a účtu."</string>
     <string name="music_party_approve_decline">"Schváliť alebo odmietnuť"</string>
     <string name="music_party_scan_join">"Naskenujte a pripojte sa"</string>
     <string name="music_party_qr">"QR kód na pripojenie k párty"</string>
     <string name="music_party_waiting_first">"Čaká sa na prvú skladbu."</string>
     <string name="music_party_start_button">"Spustiť párty"</string>
-    <string name="music_party_everyone">"Skladby môže pridať každý v tejto Wi-Fi."</string>
     <string name="music_party_select_trash">"Výberom prehráte · košom odstránite"</string>
     <string name="music_party_step_add_help">"Pridá sa do spoločného poradia."</string>
     <string name="music_party_clear_up_next">"Vymazať nasledujúce"</string>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Modo Convidado</string>
+    <string name="guest_mode_everyone">Amigos nesta rede Wi-Fi podem adicionar músicas e vídeos.</string>
+    <string name="guest_mode_help">Os amigos escaneiam o código com o celular e adicionam músicas e vídeos do nuTube à fila desta TV. Eles não precisam de aplicativo nem de conta e não conseguem entrar nas suas configurações.</string>
+    <string name="guest_mode_someone">Um convidado</string>
+    <string name="guest_mode_added">%1$s adicionou %2$s</string>
+    <string name="guest_mode_wants">%1$s quer adicionar %2$s</string>
+</resources>

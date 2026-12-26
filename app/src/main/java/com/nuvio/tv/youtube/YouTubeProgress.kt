@@ -98,6 +98,7 @@ object YouTubeProgress {
     ) {
         val videoId = contentId?.removePrefix(ID_PREFIX)?.takeIf { it.isNotBlank() } ?: return
         if (positionMs < 1000) return
+        if (NuTubeQueue.isFromGuest(videoId)) return
         val app = context.applicationContext
         val profile = ActiveProfile.id
         // Watching a video again puts it back on the row it was taken off.

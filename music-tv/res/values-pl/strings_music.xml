@@ -6,7 +6,6 @@
     <string name="music_tab_local">Lokalne</string>
     <string name="music_tab_search">Szukaj</string>
     <string name="music_sidebar_webdav">WebDAV</string>
-    <string name="music_sidebar_party">Impreza</string>
     <string name="music_sidebar_integrations">Integracje</string>
     <string name="music_sidebar_settings">Ustawienia</string>
     <string name="music_section_jump_back_in">Wróć do słuchania</string>
@@ -285,7 +284,6 @@
     <string name="music_party_more_waiting">"+%1$d oczekuje"</string>
     <string name="music_party_unlock">"Odblokuj"</string>
     <string name="music_party_approval_on">"Akceptacja: wł."</string>
-    <string name="music_party_start_title">"Rozpocznij wspólne słuchanie"</string>
     <string name="music_party_queue_starts">"Kolejka zaczyna się, gdy gość coś doda."</string>
     <string name="music_party_open_guests">"Otwarte dla gości"</string>
     <string name="music_party_step_scan">"Skanuj"</string>
@@ -300,14 +298,12 @@
     <string name="music_party_no_network">"Brak adresu sieciowego"</string>
     <string name="music_party_step_scan_help">"Skieruj aparat telefonu na telewizor."</string>
     <string name="music_party_locked_status">"Dodawanie zablokowane"</string>
-    <string name="music_party_start_help">"Goście skanują jeden kod QR, wyszukują katalog muzyki na telefonie i dodają utwory do kolejki tego telewizora. Aplikacja ani konto nie są potrzebne."</string>
     <string name="music_party_approve_decline">"Zatwierdź lub odrzuć"</string>
     <string name="music_party_scan_join">"Skanuj, aby dołączyć"</string>
     <string name="music_party_skip">"Pomiń"</string>
     <string name="music_party_qr">"Kod QR do dołączenia"</string>
     <string name="music_party_waiting_first">"Oczekiwanie na pierwszy utwór."</string>
     <string name="music_party_start_button">"Rozpocznij imprezę"</string>
-    <string name="music_party_everyone">"Każdy w tej sieci Wi-Fi może dodawać utwory."</string>
     <string name="music_party_select_trash">"Wybierz, aby odtworzyć · kosz usuwa"</string>
     <string name="music_party_step_add_help">"Trafia do wspólnej kolejki."</string>
     <string name="music_party_clear_up_next">"Wyczyść kolejkę"</string>

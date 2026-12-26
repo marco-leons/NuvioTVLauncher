@@ -95,7 +95,6 @@
     <string name="music_settings_reset_rows">"Επαναφορά σειρών Αρχικής"</string>
     <string name="music_settings_reset_rows_detail">"Επιστρέφει κάθε σειρά στη συνηθισμένη της θέση"</string>
     <string name="music_tab_local">"Τοπικά"</string>
-    <string name="music_sidebar_party">"Πάρτι"</string>
     <string name="music_section_jump_back_in">"Συνεχίστε την ακρόαση"</string>
     <string name="music_section_songs_you_love">"Τραγούδια που αγαπάτε"</string>
     <string name="music_section_your_collection">"Η συλλογή σας"</string>
@@ -338,7 +337,6 @@
     <string name="music_navidrome_playlist">"Λίστα Navidrome"</string>
     <string name="music_party_more_waiting">"+%1$d ακόμη σε αναμονή"</string>
     <string name="music_party_approval_on">"Έγκριση: Ενεργή"</string>
-    <string name="music_party_start_title">"Ξεκινήστε πάρτι ακρόασης"</string>
     <string name="music_party_queue_starts">"Η ουρά ξεκινά όταν ένας καλεσμένος προσθέσει κάτι."</string>
     <string name="music_party_open_guests">"Ανοιχτό σε καλεσμένους"</string>
     <string name="music_party_step_scan">"Σάρωση"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Χωρίς διεύθυνση δικτύου"</string>
     <string name="music_party_step_scan_help">"Στρέψτε την κάμερα του τηλεφώνου στην TV."</string>
     <string name="music_party_locked_status">"Οι προσθήκες κλειδώθηκαν"</string>
-    <string name="music_party_start_help">"Οι καλεσμένοι σαρώνουν έναν κωδικό QR, ψάχνουν στον κατάλογο από το τηλέφωνό τους και προσθέτουν τραγούδια στην ουρά αυτής της TV. Χωρίς εφαρμογή ή λογαριασμό."</string>
     <string name="music_party_approve_decline">"Έγκριση ή απόρριψη"</string>
     <string name="music_party_scan_join">"Σαρώστε για συμμετοχή"</string>
     <string name="music_party_qr">"Κωδικός QR συμμετοχής στο πάρτι"</string>
     <string name="music_party_waiting_first">"Αναμονή για το πρώτο τραγούδι."</string>
     <string name="music_party_start_button">"Έναρξη πάρτι"</string>
-    <string name="music_party_everyone">"Όλοι σε αυτό το Wi-Fi μπορούν να προσθέτουν τραγούδια."</string>
     <string name="music_party_select_trash">"Επιλογή για αναπαραγωγή · κάδος για αφαίρεση"</string>
     <string name="music_party_step_add_help">"Μπαίνει στην κοινή ουρά."</string>
     <string name="music_party_clear_up_next">"Εκκαθάριση επόμενων"</string>

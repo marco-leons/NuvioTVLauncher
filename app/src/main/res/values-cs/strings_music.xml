@@ -93,7 +93,6 @@
     <string name="music_settings_reset_rows">"Obnovit řádky domovské stránky"</string>
     <string name="music_settings_reset_rows_detail">"Vrátit každý řádek na obvyklé místo"</string>
     <string name="music_tab_local">"Místní"</string>
-    <string name="music_sidebar_party">"Párty"</string>
     <string name="music_section_jump_back_in">"Vraťte se k poslechu"</string>
     <string name="music_section_songs_you_love">"Skladby, které milujete"</string>
     <string name="music_section_your_collection">"Vaše kolekce"</string>
@@ -338,7 +337,6 @@
     <string name="music_webdav_connect_button">"Připojit"</string>
     <string name="music_party_more_waiting">"Čeká dalších %1$d"</string>
     <string name="music_party_approval_on">"Schvalování: zap."</string>
-    <string name="music_party_start_title">"Spustit poslechovou párty"</string>
     <string name="music_party_queue_starts">"Fronta začne, až host něco přidá."</string>
     <string name="music_party_open_guests">"Otevřeno hostům"</string>
     <string name="music_party_step_scan">"Naskenovat"</string>
@@ -352,13 +350,11 @@
     <string name="music_party_no_network">"Žádná síťová adresa"</string>
     <string name="music_party_step_scan_help">"Namiřte fotoaparát telefonu na televizi."</string>
     <string name="music_party_locked_status">"Přidávání zamčeno"</string>
-    <string name="music_party_start_help">"Hosté naskenují jeden QR kód, hledají v telefonu v hudebním katalogu a přidávají skladby do fronty této televize. Bez aplikace i účtu."</string>
     <string name="music_party_approve_decline">"Schválit nebo odmítnout"</string>
     <string name="music_party_scan_join">"Naskenujte a přidejte se"</string>
     <string name="music_party_qr">"QR kód pro připojení k párty"</string>
     <string name="music_party_waiting_first">"Čeká se na první skladbu."</string>
     <string name="music_party_start_button">"Spustit párty"</string>
-    <string name="music_party_everyone">"Skladby může přidávat každý na této Wi-Fi."</string>
     <string name="music_party_select_trash">"Výběrem přehrát · košem odebrat"</string>
     <string name="music_party_step_add_help">"Zařadí se do sdílené fronty."</string>
     <string name="music_party_clear_up_next">"Vymazat nadcházející"</string>

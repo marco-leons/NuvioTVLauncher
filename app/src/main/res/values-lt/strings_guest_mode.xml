@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Svečio režimas</string>
+    <string name="guest_mode_everyone">Draugai, prisijungę prie šio „Wi-Fi“, gali pridėti dainų ir vaizdo įrašų.</string>
+    <string name="guest_mode_help">Draugai telefonu nuskaito kodą ir prideda dainų bei „nuTube“ vaizdo įrašų į šio televizoriaus eilę. Jiems nereikia programėlės ar paskyros, ir jie negali patekti į jūsų nustatymus.</string>
+    <string name="guest_mode_someone">Svečias</string>
+    <string name="guest_mode_added">%1$s prideda: %2$s</string>
+    <string name="guest_mode_wants">%1$s nori pridėti: %2$s</string>
+</resources>

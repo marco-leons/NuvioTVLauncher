@@ -433,7 +433,7 @@ class InAppYouTubeExtractor internal constructor(
         singleUrl: Boolean,
         maxVideoHeight: Int
     ): TrailerPlaybackSource? {
-        val videoId = extractVideoId(youtubeUrl) ?: return null
+        val videoId = youTubeVideoId(youtubeUrl) ?: return null
 
         // Use cached config instead of fetching watch page every time
         val config = ensureWatchConfig(forceRefresh = forceRefreshConfig)
@@ -705,44 +705,6 @@ class InAppYouTubeExtractor internal constructor(
             }
         }
         return bestManifest
-    }
-
-    private fun extractVideoId(input: String): String? {
-        val trimmed = input.trim()
-        if (VIDEO_ID_REGEX.matches(trimmed)) return trimmed
-
-        val normalized = if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
-            trimmed
-        } else {
-            "https://$trimmed"
-        }
-
-        return runCatching {
-            val uri = Uri.parse(normalized)
-            val host = uri.host?.lowercase().orEmpty()
-            if (host.endsWith("youtu.be")) {
-                val id = uri.pathSegments.firstOrNull()
-                if (!id.isNullOrBlank() && VIDEO_ID_REGEX.matches(id)) {
-                    return id
-                }
-            }
-
-            val queryId = uri.getQueryParameter("v")
-            if (!queryId.isNullOrBlank() && VIDEO_ID_REGEX.matches(queryId)) {
-                return queryId
-            }
-
-            val segments = uri.pathSegments
-            if (segments.size >= 2) {
-                val first = segments[0]
-                val second = segments[1]
-                if ((first == "embed" || first == "shorts" || first == "live") && VIDEO_ID_REGEX.matches(second)) {
-                    return second
-                }
-            }
-
-            null
-        }.getOrNull()
     }
 
     private fun getWatchConfig(html: String): WatchConfig {
@@ -1157,4 +1119,43 @@ private fun Map<*, *>.numberValue(key: String): Double? {
         is String -> value.toDoubleOrNull()
         else -> null
     }
+}
+
+/** The video id in a YouTube link, or in a bare id. */
+internal fun youTubeVideoId(input: String): String? {
+    val trimmed = input.trim()
+    if (VIDEO_ID_REGEX.matches(trimmed)) return trimmed
+
+    val normalized = if (trimmed.startsWith("http://") || trimmed.startsWith("https://")) {
+        trimmed
+    } else {
+        "https://$trimmed"
+    }
+
+    return runCatching {
+        val uri = Uri.parse(normalized)
+        val host = uri.host?.lowercase().orEmpty()
+        if (host.endsWith("youtu.be")) {
+            val id = uri.pathSegments.firstOrNull()
+            if (!id.isNullOrBlank() && VIDEO_ID_REGEX.matches(id)) {
+                return id
+            }
+        }
+
+        val queryId = uri.getQueryParameter("v")
+        if (!queryId.isNullOrBlank() && VIDEO_ID_REGEX.matches(queryId)) {
+            return queryId
+        }
+
+        val segments = uri.pathSegments
+        if (segments.size >= 2) {
+            val first = segments[0]
+            val second = segments[1]
+            if ((first == "embed" || first == "shorts" || first == "live") && VIDEO_ID_REGEX.matches(second)) {
+                return second
+            }
+        }
+
+        null
+    }.getOrNull()
 }

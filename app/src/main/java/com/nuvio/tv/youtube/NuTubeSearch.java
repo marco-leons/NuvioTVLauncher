@@ -24,6 +24,8 @@ import java.util.List;
  * Engine: MediaServiceCore as checked out by the build (Nuvio One at 54951ad); check this file if that moves.
  */
 public final class NuTubeSearch {
+    /** YouTube's search filter for videos (type = Video). */
+    private static final String VIDEOS = "EgIQAQ%3D%3D";
     /** YouTube's search filter for Shorts (type = Shorts). */
     private static final String SHORTS = "EgIQCQ%3D%3D";
 
@@ -57,12 +59,21 @@ public final class NuTubeSearch {
         return result;
     }
 
+    /** Videos for [query], asked without the account, so nothing lands in its search history. Blocking. */
+    public static List<MediaGroup> videosSignedOut(String query) {
+        return search(query, VIDEOS, false);
+    }
+
     private static List<MediaGroup> search(String query, String params) {
+        return search(query, params, true);
+    }
+
+    private static List<MediaGroup> search(String query, String params, boolean signedIn) {
         List<MediaGroup> groups = new ArrayList<>();
         String data = "\"query\":" + JSONObject.quote(query) + (params != null ? ",\"params\":\"" + params + "\"" : "");
         SearchApi api = RetrofitHelper.create(SearchApi.class);
         SearchResult result = RetrofitHelper.get(
-                api.getSearchResult(PostDataHelper.createQueryTV(data), AppService.instance().getVisitorData()));
+                api.getSearchResult(PostDataHelper.createQueryTV(data), AppService.instance().getVisitorData()), signedIn);
         if (result == null) return groups;
         List<SearchSection> sections = SearchResultHelperKt.getSections(result);
         if (sections == null) return groups;

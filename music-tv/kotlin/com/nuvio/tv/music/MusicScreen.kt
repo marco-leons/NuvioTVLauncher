@@ -326,6 +326,15 @@ fun MusicScreen(
             play(songs, index)
         }
         launch {
+            MusicLaunch.party.collect { asked ->
+                if (!asked) return@collect
+                MusicLaunch.party.value = false
+                showNowPlaying = false
+                showSettings = false
+                showParty = true
+            }
+        }
+        launch {
             MusicLaunch.nowPlaying.collect { asked ->
                 if (asked && MusicPlayer.state.value.song != null) showNowPlaying = true
                 MusicLaunch.nowPlaying.value = false
@@ -1012,7 +1021,7 @@ internal fun MusicTopNavigation(
     val buttons: @Composable (Boolean) -> Unit = { copy ->
         fun to(focus: FocusRequester) = if (copy) Modifier else toPage.focusRequester(focus)
         // Party stays lit while a party is running.
-        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, to(barButtons.party), active = partyRunning)
+        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.guest_mode), onOpenParty, to(barButtons.party), active = partyRunning)
         MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, to(barButtons.account), picture = accountAvatar

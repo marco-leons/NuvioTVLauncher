@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="guest_mode">Mod Invitat</string>
+    <string name="guest_mode_everyone">Prietenii din această rețea Wi-Fi pot adăuga melodii și videoclipuri.</string>
+    <string name="guest_mode_help">Prietenii scanează codul cu telefonul și adaugă melodii și videoclipuri nuTube în coada acestui televizor. Nu au nevoie de aplicație sau cont și nu pot intra în setările tale.</string>
+    <string name="guest_mode_someone">Un invitat</string>
+    <string name="guest_mode_added">%1$s a adăugat %2$s</string>
+    <string name="guest_mode_wants">%1$s vrea să adauge %2$s</string>
+</resources>
