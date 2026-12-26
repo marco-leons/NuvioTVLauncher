@@ -20,7 +20,6 @@ import androidx.compose.ui.test.pressKey
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
-import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import com.nuvio.tv.ui.testing.assertNothingCutOff
