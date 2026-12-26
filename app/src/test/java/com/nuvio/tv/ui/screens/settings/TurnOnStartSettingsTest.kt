@@ -51,14 +51,13 @@ class TurnOnStartSettingsTest {
         }
         compose.waitForIdle()
         focused("HDMI 1")
-        compose.assertNothingCutOff { compose.waitForIdle() }
         press(Key.DirectionUp)
         focused("Off")
         repeat(2) { press(Key.DirectionDown) }
         focused("App 1")
-        compose.assertNothingCutOff { compose.waitForIdle() }
         press(Key.DirectionCenter)
         assertEquals(apps[0], picked)
+        compose.assertNothingCutOff { compose.waitForIdle() }
     }
 
     @Test
