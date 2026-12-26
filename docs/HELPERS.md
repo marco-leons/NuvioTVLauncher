@@ -78,7 +78,8 @@ to change a line, change the KDoc.
 - `DaySky.kt`
   - `SkyLook`: The sky at one moment: its colours from the top down to the horizon, and how bright the stars are (0..1).
   - `skyAt()`
-  - `DaySky()`: The sky as it is at this time of day: blue by day, red in the morning and evening, dark with stars at night.
+  - `rememberMinuteOfDay()`: The minute of the day (0 to 1439), looked at again every few minutes.
+  - `DaySky()`: The sky at [minuteOfDay].
 - `EmptyScreenState.kt`
   - `EmptyScreenState()`
 - `EpisodeShuffleBadge.kt`

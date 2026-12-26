@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_section_screensaver">Screensaver</string>
+
+    <string name="screensaver_scene">Screensaver Shows</string>
+    <string name="screensaver_scene_sub">When it starts is set under Ambient Mode in the normal settings, and it has to be on there. Videos and paintings are streamed. On a slow TV box the sky takes the place of the videos.</string>
+    <string name="screensaver_scene_titles">Titles or Your Photos</string>
+    <string name="screensaver_scene_aerial">Aerial Videos</string>
+    <string name="screensaver_scene_art">Paintings</string>
+    <string name="screensaver_scene_sky">Sky With Your Weather</string>
+    <string name="screensaver_scene_clock">Only a Clock</string>
+
+    <string name="screensaver_off_after">Dim, Then Turn Off</string>
+    <string name="screensaver_off_after_sub">Without a press of the remote for this long, the TV goes to standby. The picture is dim for the last five minutes. It only counts in Nuvio while nothing plays.</string>
+    <string name="screensaver_off_never">Never</string>
+    <string name="screensaver_off_needs_service">Nuvio needs its accessibility service to turn the TV off. Without it the screen only goes black.</string>
+</resources>

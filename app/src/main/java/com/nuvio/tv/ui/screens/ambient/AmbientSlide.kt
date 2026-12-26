@@ -20,5 +20,7 @@ data class AmbientSlide(
     /** One of the viewer's own pictures: shown without a title. */
     val isPhoto: Boolean = false,
     /** A second upright photo, shown to the right of the first so the two fill the screen. */
-    val secondPhotoUrl: String? = null
+    val secondPhotoUrl: String? = null,
+    /** A painting ([AmbientArt]): who made it and when. It is shown whole, with its name under it. */
+    val painter: String? = null
 )

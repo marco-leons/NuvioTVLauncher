@@ -1541,7 +1541,7 @@ open class MainActivity : ComponentActivity() {
                             // Music playing in the background keeps the screensaver off, like a video does.
                             val musicActive = com.nuvio.tv.launcher.rememberMusicActive() // Not the whole state, which ticks with the play position
                             LaunchedEffect(isTrailerPlaying) {
-                                if (!isTrailerPlaying) ambientIdleController.onInteraction()
+                                if (!isTrailerPlaying && !screensaverShowing) ambientIdleController.onInteraction() // The screensaver's own videos
                             }
                             /*
                              * The rewatch question belongs at the same layer as `NuvioNavHost`, above
@@ -1557,7 +1557,7 @@ open class MainActivity : ComponentActivity() {
                                     currentRoute != Screen.LiveTvMultiview.route &&
                                     currentRoute != Screen.SportsMultiview.route &&
                                     autoNextOverlay == null &&
-                                    !isTrailerPlaying &&
+                                    (!isTrailerPlaying || screensaverShowing) &&
                                     liveTvPlaying == null && mediaWatching == 0 && !com.nuvio.tv.launcher.PipWindow.showing && com.nuvio.tv.cameras.CameraView.camera == null,
                                 musicActive = musicActive,
                                 onShown = { trailerPlayerPool.stop() }

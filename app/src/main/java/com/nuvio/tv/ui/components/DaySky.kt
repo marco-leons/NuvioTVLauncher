@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.components
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Modifier
@@ -40,18 +41,28 @@ internal fun skyAt(minuteOfDay: Int): SkyLook {
     return SkyLook(lerp(a.top, b.top, part), lerp(a.middle, b.middle, part), lerp(a.horizon, b.horizon, part), a.stars + (b.stars - a.stars) * part)
 }
 
+/** The minute of the day (0 to 1439), looked at again every few minutes. */
+@Composable
+internal fun rememberMinuteOfDay(): State<Int> = produceState(minuteNow()) {
+    while (true) {
+        delay(LOOK_AGAIN_MS)
+        LauncherInFront.await()
+        value = minuteNow()
+    }
+}
+
 /** The sky as it is at this time of day: blue by day, red in the morning and evening, dark with stars at night. */
 @Composable
 fun DaySky(modifier: Modifier = Modifier) {
-    val minute by produceState(minuteNow()) {
-        while (true) {
-            delay(LOOK_AGAIN_MS)
-            LauncherInFront.await()
-            value = minuteNow()
-        }
-    }
+    val minute by rememberMinuteOfDay()
+    DaySky(minute, modifier)
+}
+
+/** The sky at [minuteOfDay]. */
+@Composable
+internal fun DaySky(minuteOfDay: Int, modifier: Modifier = Modifier) {
     Spacer(modifier.fillMaxSize().drawWithCache {
-        val look = skyAt(minute)
+        val look = skyAt(minuteOfDay)
         val sky = Brush.verticalGradient(listOf(look.top, look.middle, look.horizon))
         val places = Random(7).let { random -> List(STARS) { Triple(random.nextFloat(), random.nextFloat() * 0.7f, random.nextFloat()) } }
         onDrawBehind {

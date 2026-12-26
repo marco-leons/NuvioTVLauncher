@@ -6,6 +6,7 @@ import android.util.Log
 import android.view.KeyEvent
 import com.nuvio.tv.core.night.NightSchedule
 import com.nuvio.tv.core.notification.NotificationPopup
+import com.nuvio.tv.ui.screens.ambient.screensaverNeedsService
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -72,10 +73,10 @@ internal object HomeOverridePolicy {
     fun unneeded(context: Context): Boolean =
         mappedButtonsNeed == false && LauncherSetup.isDefaultHome(context) && !otherJobs(context)
 
-    /** Wake-up Recovery, opening something over another app as the TV wakes, Night Mode and notifications over other apps need the service whatever the buttons do. */
+    /** Wake-up Recovery, opening something over another app as the TV wakes, Night Mode, notifications over other apps and the screensaver turning the TV off need the service whatever the buttons do. */
     fun otherJobs(context: Context): Boolean =
         WakeHomeRecovery.enabled(context) || TurnOnStart.opensOnWake(context) || NightSchedule.needsService(context) ||
-            NotificationPopup.needsService(context)
+            NotificationPopup.needsService(context) || screensaverNeedsService(context)
 
     /**
      * Called when the service connects. Only switches off where the app can switch it back on by itself

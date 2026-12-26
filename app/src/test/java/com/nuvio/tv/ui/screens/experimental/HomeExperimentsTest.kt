@@ -13,6 +13,9 @@ import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.core.launcher.HomeOverridePolicy
 import com.nuvio.tv.core.notification.MutedApps
 import com.nuvio.tv.core.notification.NOTIFICATION_POPUPS
+import com.nuvio.tv.ui.screens.ambient.SCREENSAVER_OFF_AFTER
+import com.nuvio.tv.ui.screens.ambient.SCREENSAVER_SCENE
+import com.nuvio.tv.ui.screens.ambient.ScreensaverScene
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.savePicture
@@ -68,6 +71,26 @@ class HomeExperimentsTest {
         compose.onNode(hasClickAction() and hasText("com.example.noisy")).performSemanticsAction(SemanticsActions.OnClick)
         settle()
         assertEquals(emptySet<String>(), MutedApps.get(context))
+    }
+
+    @Test
+    fun `what the screensaver shows is picked from a list`() {
+        asTelevision()
+        SCREENSAVER_OFF_AFTER.set(context, 30)
+        compose.setContent { NuvioTheme { SettingsTheme { ExperimentalSettingsScreen(listOf(SCREENSAVER_EXPERIMENTS)) } } }
+        settle()
+        compose.savePicture("screensaver-settings")
+        compose.assertNothingCutOff { settle() }
+        compose.onNode(hasClickAction() and hasText("Screensaver Shows")).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.savePicture("screensaver-choices")
+        compose.assertNothingCutOff { settle() }
+        compose.onNode(hasClickAction() and hasText("Paintings")).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        assertEquals(ScreensaverScene.ART, SCREENSAVER_SCENE.get(context))
+        compose.onNode(hasClickAction() and hasText("Paintings")).assertExists()
+        SCREENSAVER_SCENE.set(context, ScreensaverScene.TITLES)
+        SCREENSAVER_OFF_AFTER.set(context, 0)
     }
 
     @Test

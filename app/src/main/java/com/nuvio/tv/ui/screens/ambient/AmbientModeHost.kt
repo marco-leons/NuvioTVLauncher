@@ -18,7 +18,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -38,6 +40,9 @@ fun AmbientModeHost(
     val settings by viewModel.settings.collectAsStateWithLifecycle()
     val isShowing by controller.isShowing.collectAsStateWithLifecycle()
     val slides by viewModel.slides.collectAsStateWithLifecycle()
+    val scene = SCREENSAVER_SCENE.of(SCREENSAVER_SCENE.saved(LocalContext.current).collectAsStateWithLifecycle().value)
+    val offAfter = SCREENSAVER_OFF_AFTER.of(SCREENSAVER_OFF_AFTER.saved(LocalContext.current).collectAsStateWithLifecycle().value)
+    val rest by controller.rest.collectAsStateWithLifecycle()
     val lifecycleState by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     // Music playing in the background blocks the screensaver unless the viewer has allowed it.
     val active = settings.enabled && allowed &&
@@ -75,7 +80,9 @@ fun AmbientModeHost(
         }
     }
 
-    if (isShowing) {
+    // Off: whatever the screensaver shows, the TV may go to sleep.
+    val off = rest == AmbientIdleController.Rest.OFF
+    if (isShowing && !off) {
         val view = LocalView.current
         DisposableEffect(view) {
             view.keepScreenOn = true
@@ -88,19 +95,27 @@ fun AmbientModeHost(
         enter = fadeIn(tween(900)),
         exit = fadeOut(tween(400))
     ) {
-        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize()) {
-            AmbientSlideshow(
-                slides = slides,
-                modifier = Modifier
-                    .fillMaxSize()
-                    .pointerInput(Unit) { detectTapGestures { controller.dismiss() } }
-            )
+        androidx.compose.foundation.layout.Box(Modifier.fillMaxSize().pointerInput(Unit) { detectTapGestures { controller.dismiss() } }) {
+            when (scene) {
+                ScreensaverScene.TITLES, ScreensaverScene.ART -> AmbientSlideshow(slides = slides)
+                ScreensaverScene.AERIAL -> ScreensaverAerial(playing = isShowing && !off)
+                ScreensaverScene.SKY -> ScreensaverSky()
+                ScreensaverScene.CLOCK -> ScreensaverClockOnly()
+            }
             // A large clock with the date and weather under it, top right where Home's clock is.
-            com.nuvio.tv.ui.screens.home.ScreensaverClock(
+            if (scene != ScreensaverScene.CLOCK) com.nuvio.tv.ui.screens.home.ScreensaverClock(
                 Modifier
                     .align(androidx.compose.ui.Alignment.TopEnd)
                     .padding(top = 28.dp, end = 48.dp) // Home bar spacing
             )
         }
     }
+
+    // Not while a menu is open over the page: its presses don't reach the page. Phones look after themselves.
+    val inFront = LocalWindowInfo.current.isWindowFocused
+    ScreensaverSleep(
+        controller,
+        idle = allowed && !musicActive && inFront && lifecycleState.isAtLeast(Lifecycle.State.RESUMED),
+        offAfterMinutes = if (com.nuvio.tv.mobile.rememberIsMobileView()) 0 else offAfter
+    )
 }

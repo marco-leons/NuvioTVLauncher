@@ -33,6 +33,7 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -50,10 +51,12 @@ import coil3.request.ImageRequest
 import coil3.request.SuccessResult
 import coil3.toBitmap
 import kotlinx.coroutines.Deferred
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 private const val BACKDROP_FADE_IN_MS = 900
 private const val TITLE_DELAY_MS = 250L
@@ -67,15 +70,19 @@ private const val BACKDROP_FADE_OUT_MS = 700
 private const val BLACK_HOLD_MS = 300L
 private const val ALL_FAILED_RETRY_MS = 15_000L
 private const val EMPTY_POLL_MS = 500L
-private const val MOTION_DURATION_MS = BACKDROP_FADE_IN_MS + TITLE_DELAY_MS.toInt() + TITLE_FADE_IN_MS +
-    SLIDE_HOLD_MS.toInt() + GENRES_FADE_OUT_MS + TITLE_FADE_OUT_MS + BACKDROP_FADE_OUT_MS
+/** A painting stays longer. */
+private const val PAINTING_HOLD_MS = 30_000L
+private const val MOTION_BESIDES_HOLD_MS = BACKDROP_FADE_IN_MS + TITLE_DELAY_MS.toInt() + TITLE_FADE_IN_MS +
+    GENRES_FADE_OUT_MS + TITLE_FADE_OUT_MS + BACKDROP_FADE_OUT_MS
 
 private class LoadedSlide(
     val slide: AmbientSlide,
     val backdrop: ImageBitmap,
     val logo: ImageBitmap?,
     /** The second upright photo ([AmbientSlide.secondPhotoUrl]). */
-    val second: ImageBitmap? = null
+    val second: ImageBitmap? = null,
+    /** A few pixels of a painting, spread over the screen behind it. */
+    val glow: ImageBitmap? = null
 )
 
 @Composable
@@ -133,9 +140,10 @@ fun AmbientSlideshow(
                 misses = 0
                 current = loaded
                 motion = nextAmbientMotion(motion)
+                val holdMs = if (loaded.slide.painter != null) PAINTING_HOLD_MS else SLIDE_HOLD_MS
                 motionProgress.snapTo(0f)
                 val motionJob = launch {
-                    motionProgress.animateTo(1f, tween(MOTION_DURATION_MS, easing = LinearEasing))
+                    motionProgress.animateTo(1f, tween(MOTION_BESIDES_HOLD_MS + holdMs.toInt(), easing = LinearEasing))
                 }
                 backdropAlpha.animateTo(1f, tween(BACKDROP_FADE_IN_MS, easing = FastOutSlowInEasing))
                 delay(TITLE_DELAY_MS)
@@ -144,7 +152,7 @@ fun AmbientSlideshow(
                     genresAlpha.animateTo(1f, tween(GENRES_FADE_IN_MS, easing = LinearOutSlowInEasing))
                 }
                 titleAlpha.animateTo(1f, tween(TITLE_FADE_IN_MS, easing = LinearOutSlowInEasing))
-                delay(SLIDE_HOLD_MS)
+                delay(holdMs)
                 genresJob.cancel()
                 genresAlpha.animateTo(0f, tween(GENRES_FADE_OUT_MS, easing = FastOutSlowInEasing))
                 titleAlpha.animateTo(0f, tween(TITLE_FADE_OUT_MS, easing = FastOutSlowInEasing))
@@ -162,6 +170,10 @@ fun AmbientSlideshow(
             .background(Color.Black)
     ) {
         val loaded = current ?: return@Box
+        loaded.slide.painter?.let { painter ->
+            PaintingSlide(loaded.slide.title, painter, loaded.backdrop, loaded.glow, { backdropAlpha.value }, { titleAlpha.value }) { applyAmbientMotion(motion, motionProgress.value) }
+            return@Box
+        }
         // One picture filling the screen, or two upright photos filling half of it each.
         Row(
             modifier = Modifier
@@ -259,7 +271,10 @@ private suspend fun loadSlide(
         second?.cancel()
         return@coroutineScope null
     }
-    LoadedSlide(slide, backdrop, logo?.await(), second?.await())
+    val glow = if (slide.painter == null) null else withContext(Dispatchers.Default) {
+        runCatching { paintingGlow(backdrop.asAndroidBitmap()).asImageBitmap() }.getOrNull()
+    }
+    LoadedSlide(slide, backdrop, logo?.await(), second?.await(), glow)
 }
 
 private suspend fun loadBitmap(

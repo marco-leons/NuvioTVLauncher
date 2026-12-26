@@ -122,6 +122,8 @@ Everything since 1.3.0-beta.1.
 - Experimental: the TV's HDMI inputs can stand among your apps as tiles. Off by default.
 - Experimental: a tile in Quick Settings with the data the TV has used today. Off by default.
 - Experimental: notifications can pop up for a moment over other apps. Off by default.
+- Experimental: the screensaver can show aerial videos, famous paintings, a sky with the weather outside, or only a clock that moves around a black screen. Off by default.
+- Experimental: after a while without the remote the picture dims, and then the TV goes to standby. Off by default.
 - Mute an app's notifications: hold OK on a notification, or on the app. Muted apps are listed in Experimental > Settings.
 
 ## 1.3.0-beta.1

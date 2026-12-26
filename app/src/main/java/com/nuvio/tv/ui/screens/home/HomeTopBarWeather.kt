@@ -44,7 +44,8 @@ import java.util.Locale
  * all without the internet.
  */
 internal object HomeWeather {
-    data class Now(val degrees: Int, val icon: ImageVector)
+    /** [code] is the kind of weather as Open-Meteo numbers it (WMO: 0 clear, 61 rain, 71 snow, ...). */
+    data class Now(val degrees: Int, val icon: ImageVector, val code: Int = 0)
 
     private const val PREFS = "launcher_weather"
     private const val REFRESH_MS = 30 * 60_000L
@@ -87,7 +88,8 @@ internal object HomeWeather {
                         code >= 2 -> Icons.Default.Cloud
                         day -> Icons.Default.WbSunny
                         else -> Icons.Default.NightsStay
-                    }
+                    },
+                    code = code
                 )
                 fetchedAt = System.currentTimeMillis()
             }

@@ -12,16 +12,22 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.ExperimentalChoice
 import com.nuvio.tv.launcher.ExperimentalSwitch
+import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
+import com.nuvio.tv.ui.screens.settings.SettingsPickerOption
+import com.nuvio.tv.ui.screens.settings.SettingsSingleChoiceDialog
 import com.nuvio.tv.ui.screens.settings.SettingsStandaloneScaffold
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
@@ -36,7 +42,7 @@ class ExperimentalSection(
 )
 
 /** Every section of Experimental › Settings, in its order. Each part of the app keeps its own in a file beside its code. */
-val EXPERIMENTAL_SECTIONS: List<ExperimentalSection> = listOf(HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS)
+val EXPERIMENTAL_SECTIONS: List<ExperimentalSection> = listOf(HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS, SCREENSAVER_EXPERIMENTS)
 
 /** Experimental › Settings: every setting of the new features, by the part of the app they work in. */
 @Composable
@@ -76,4 +82,20 @@ internal fun ExperimentalSettingsScreen(sections: List<ExperimentalSection> = EX
             SettingsVerticalScrollIndicators(state = listState)
         }
     }
+}
+
+/** A row for [choice] that shows what is picked and opens the list to pick from. */
+@Composable
+internal fun <T> ExperimentalChoiceRow(choice: ExperimentalChoice<T>, label: @Composable (T) -> String) {
+    val context = LocalContext.current
+    val picked = choice.of(remember(choice) { choice.saved(context) }.collectAsState().value)
+    var open by remember { mutableStateOf(false) }
+    SettingsActionRow(title = stringResource(choice.title), subtitle = stringResource(choice.about), value = label(picked), onClick = { open = true })
+    if (open) SettingsSingleChoiceDialog(
+        title = stringResource(choice.title),
+        options = choice.options.map { SettingsPickerOption(it, label(it)) },
+        selectedValue = picked,
+        onOptionSelected = { choice.set(context, it); open = false },
+        onDismiss = { open = false }
+    )
 }

@@ -8,14 +8,18 @@ import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.text.Cue
 import androidx.media3.common.text.CueGroup
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.ResolvingDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.exoplayer.text.TextOutput
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter
+import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.PlayerSettingsDataStore
@@ -384,7 +388,13 @@ class TrailerPlayerPool @Inject constructor(
                 )
             }
         }
+        // Wikimedia, where the aerial videos are, asks apps to say who they are.
+        val dataSource = ResolvingDataSource.Factory(DefaultDataSource.Factory(context)) { spec ->
+            if (spec.uri.host?.endsWith(".wikimedia.org") == true) spec.withAdditionalHeaders(mapOf("User-Agent" to "Nuvio/${BuildConfig.VERSION_NAME}"))
+            else spec
+        }
         return ExoPlayer.Builder(context, renderersFactory)
+            .setMediaSourceFactory(DefaultMediaSourceFactory(dataSource))
             .setLoadControl(loadControl)
             .setTrackSelector(trackSelector)
             .setBandwidthMeter(

@@ -343,9 +343,9 @@ private fun Modifier.gapBeforeUnlessEmpty(gap: androidx.compose.ui.unit.Dp): Mod
 /** The time, to the right of Settings. Follows the TV's 12/24-hour setting and updates on the minute. */
 /** The screensaver's clock, top right and kept small (Google TV's style): the time, then the date and weather on one line. */
 @Composable
-internal fun ScreensaverClock(modifier: Modifier = Modifier) {
+internal fun ScreensaverClock(modifier: Modifier = Modifier, /** The time also when its own switch is off: nothing else is on screen. */ always: Boolean = false) {
     val hidden = rememberHiddenClockSpots()
-    val showClock = LauncherClockVisibility.Spot.AMBIENT_CLOCK !in hidden
+    val showClock = always || LauncherClockVisibility.Spot.AMBIENT_CLOCK !in hidden
     val showWeather = LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden
     if (!showClock && !showWeather) return
     val context = LocalContext.current

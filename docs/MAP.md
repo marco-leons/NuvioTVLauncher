@@ -462,7 +462,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppIconSplash.kt`: AppIconSplash
 - `AreaLinks.kt`: AreaLinks
 - `ExperimentalMenu.kt`: EXPERIMENTAL_ROUTE, ExperimentalPage, rememberExperimentalMenu(), experimentalMenu(), sidebarGroupFocus(), leaveSidebarGroup(), rememberDiscoverInMenu()
-- `ExperimentalSettings.kt`: ExperimentalSwitch, ExperimentalSettings
+- `ExperimentalSettings.kt`: ExperimentalSwitch, ExperimentalChoice, ExperimentalSettings
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
 - `LauncherMenuLogo.kt`: LauncherMenuLogo, MENU_LOGO_HEIGHT, rememberMenuLogoShown(), MenuLogo()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
@@ -780,7 +780,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
-- `DaySky.kt`: SkyLook, skyAt(), DaySky()
+- `DaySky.kt`: SkyLook, skyAt(), rememberMinuteOfDay(), DaySky()
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), AppMuteRow(), AppLockRow(), appMenuButtonColors(), AppNameDialog()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
@@ -856,7 +856,13 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/ambient
 
+- `AmbientArt.kt`: Painting, AmbientArt
 - `AmbientPhotos.kt`: AmbientPhotoAlbum, AmbientPhoto, AmbientPhotos, isUpright(), ambientPhotoSlides()
+- `PaintingSlide.kt`: paintingGlow(), PaintingSlide()
+- `ScreensaverChoices.kt`: ScreensaverScene, SCREENSAVER_SCENE, SCREENSAVER_OFF_AFTER, screensaverNeedsService()
+- `ScreensaverScenes.kt`: ScreensaverAerial(), TextShadow, ScreensaverClockOnly(), nextClockSpot()
+- `ScreensaverSky.kt`: SkyWeather, skyWeather(), skyBodyAt(), ScreensaverSky()
+- `ScreensaverSleep.kt`: DIM_FOR_MS, ScreensaverSleep()
 
 ## tv/ui/screens/apps
 
@@ -941,8 +947,9 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/experimental
 
-- `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen()
+- `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
 - `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS
+- `ScreensaverExperimentalSettings.kt`: SCREENSAVER_EXPERIMENTS
 
 ## tv/ui/screens/home
 
@@ -1705,6 +1712,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
 
 - `AmbientPhotosTest.kt`: AmbientPhotosTest
+- `ScreensaverTest.kt`: ScreensaverTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/appstore
 
