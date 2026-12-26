@@ -192,7 +192,10 @@ private fun CastPickerSheet(state: CastState, onPick: (CastDevice) -> Unit, onDi
             modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm)
         )
         state.devices.forEach { device ->
-            MobileSheetRow(device.name, onClick = { close { onPick(device) } }) {
+            MobileSheetRow(
+                if (device.paired) device.name else stringResource(R.string.cast_pair), above = device.name.takeUnless { device.paired },
+                onClick = { close { if (device.paired) onPick(device) else MobileRemote.open = true } }
+            ) {
                 Icon(if (device.kind == CastDevice.Kind.NUVIO_TV) Icons.Default.Tv else Icons.Default.Cast, contentDescription = null, tint = NuvioTheme.colors.TextPrimary)
             }
         }

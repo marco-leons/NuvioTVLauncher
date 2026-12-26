@@ -5,7 +5,12 @@ import android.net.wifi.WifiManager
 import android.os.PowerManager
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
+import com.nuvio.tv.core.phonelink.TvLink
 import com.nuvio.tv.mobile.MobileMode
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.android.EntryPointAccessors
+import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -30,6 +35,12 @@ data class CastState(
     @StringRes val error: Int? = null,
 ) {
     val casting: Boolean get() = device != null && !connecting && request != null
+}
+
+@EntryPoint
+@InstallIn(SingletonComponent::class)
+internal interface CastEntryPoint {
+    fun tvLink(): TvLink
 }
 
 /** Sends playback from the phone or tablet to another screen, and brings it back. Used on the main thread. */
@@ -58,7 +69,13 @@ object CastController {
         wake = app.getSystemService(PowerManager::class.java)?.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "nuvio:cast")
         @Suppress("DEPRECATION")
         wifi = app.getSystemService(WifiManager::class.java)?.createWifiLock(WifiManager.WIFI_MODE_FULL_HIGH_PERF, "nuvio:cast")
+        add(NuvioTvRoute(EntryPointAccessors.fromApplication(app, CastEntryPoint::class.java).tvLink(), scope, ::showOther))
         GoogleCastRoute.create(app, scope, ::add)
+    }
+
+    /** The TV went on by itself: the bar and the controls follow, and that is what is taken back. */
+    private fun showOther(request: CastRequest) {
+        if (active is NuvioTvRoute) _state.update { if (it.request == null) it else it.copy(request = request) }
     }
 
     internal fun add(route: CastRoute) {
@@ -162,6 +179,7 @@ object CastController {
     private fun saveProgress() {
         val now = _state.value
         val request = now.request ?: return
+        if (now.device?.kind == CastDevice.Kind.NUVIO_TV) return // The TV keeps it itself
         if (request.live || now.playback.positionMs <= 0 || now.playback.durationMs <= 0) return
         savedAtMs = now.playback.positionMs
         request.onProgress(if (now.playback.phase == CastPlayback.Phase.ENDED) now.playback.durationMs else savedAtMs, now.playback.durationMs)
@@ -182,6 +200,7 @@ object CastController {
 
     fun pause() { active?.pause() }
 
+    fun skip(forward: Boolean) { _state.value.request?.skip?.invoke(forward) ?: active?.skip(forward) }
     fun seekTo(positionMs: Long) { active?.seek(positionMs.coerceAtLeast(0L)) }
     fun setVolume(volume: Float) { active?.setVolume(volume) }
 
@@ -197,8 +216,19 @@ object CastController {
     fun takeBack() {
         val now = _state.value
         val request = now.request ?: return
-        stop()
-        takenBack.value = request.from(now.playback.positionMs)
+        val tv = active as? NuvioTvRoute
+        if (tv == null) {
+            stop()
+            takenBack.value = request.from(now.playback.positionMs)
+            return
+        }
+        scope.launch {
+            val target = tv.take() ?: request.target.at(now.playback.positionMs)
+            stop()
+            // The phone's own way back only fits what it sent; the TV can be an episode further by now.
+            val same = request.reopen != null && (target as? PlayTarget.Video)?.media?.key == (request.target as? PlayTarget.Video)?.media?.key
+            takenBack.value = CastRequest(target, request.title, live = request.live, media = request.media, reopen = request.reopen.takeIf { same })
+        }
     }
 
     private fun end() {

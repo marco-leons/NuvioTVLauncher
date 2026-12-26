@@ -13,6 +13,7 @@ import com.nuvio.tv.core.cast.CastProbe
 import com.nuvio.tv.core.cast.CastRequest
 import com.nuvio.tv.core.cast.CastTypes
 import com.nuvio.tv.core.cast.PlayTarget
+import com.nuvio.tv.core.cast.TvPlaybackSource
 import com.nuvio.tv.mobile.MobileCast
 import com.nuvio.tv.radio.RadioStation
 import kotlinx.coroutines.CoroutineScope
@@ -41,6 +42,14 @@ internal class MusicCast(private val player: MusicPlayerStore) : MusicRemote {
         val now = player.state.value
         val song = now.song ?: return
         val position = player.currentPositionMs()
+        if (device.kind == CastDevice.Kind.NUVIO_TV) {
+            // The TV takes the whole queue and goes through it by itself.
+            player.pause()
+            val station = RadioStation.isRadio(song)
+            CastController.cast(CastRequest(target(position), song.title, song.artist, song.thumbnailUrl, station, position, { error("Plays on the TV itself") }), device)
+            MobileCast.controls = true
+            return
+        }
         val request = request(song, position)
         player.playOn(this)
         player.remoteState(playing = false, buffering = true, positionMs = position, durationMs = now.durationMs)
@@ -71,11 +80,12 @@ internal class MusicCast(private val player: MusicPlayerStore) : MusicRemote {
             // The queue moves on by itself, with repeat, shuffle and autoplay, and calls load for the song it picks.
             next = { player.next(auto = true); null },
             owner = this,
+            skip = { forward -> if (forward) player.next() else player.previous() },
         )
     }
 
     /** The queue for a TV with Nuvio, and for taking it back. */
-    private fun target(positionMs: Long): PlayTarget.Music {
+    fun target(positionMs: Long): PlayTarget.Music {
         val now = player.state.value
         val from = (now.index - TRACKS_BEFORE).coerceAtLeast(0)
         val songs = now.queue.drop(from).take(MAX_TRACKS).map { PlayTarget.Track(it.videoId, it.title, it.artist, it.thumbnailUrl, it.durationText) }
@@ -121,4 +131,25 @@ internal class MusicCast(private val player: MusicPlayerStore) : MusicRemote {
             if (target.positionMs > 0) player.jumpTo(at, target.positionMs)
         }
     }
+}
+
+/** Music on this TV, for the phone that sent it. */
+@OptIn(UnstableApi::class)
+internal object MusicSource : TvPlaybackSource {
+    override fun request(): CastRequest? {
+        val player = MusicRuntime.current?.musicPlayer ?: return null
+        val now = player.state.value
+        val song = now.song ?: return null
+        return CastRequest(MusicCast(player).target(0L), song.title, song.artist, song.thumbnailUrl, RadioStation.isRadio(song), media = { error("Plays on the TV itself") })
+    }
+
+    override fun playback(): CastPlayback = InAppMusic.state.value.let {
+        val phase = if (it.isBuffering) CastPlayback.Phase.LOADING else if (it.isPlaying) CastPlayback.Phase.PLAYING else CastPlayback.Phase.PAUSED
+        CastPlayback(phase, it.positionMs, it.durationMs)
+    }
+
+    override fun setPlaying(on: Boolean) { if (InAppMusic.state.value.isPlaying != on) InAppMusic.toggle() }
+    override fun seekTo(positionMs: Long) { MusicRuntime.current?.musicPlayer?.seekTo(positionMs) }
+    override fun skip(forward: Boolean) = if (forward) InAppMusic.next() else InAppMusic.previous()
+    override fun stop() = InAppMusic.pause()
 }

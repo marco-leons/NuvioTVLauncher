@@ -134,7 +134,7 @@ class PhoneLinkHost @Inject constructor(
     }
 
     /** Brings Nuvio to the front. Android can refuse that to an app that isn't the TV's launcher. */
-    private suspend fun showApp(): Boolean {
+    internal suspend fun showApp(): Boolean {
         if (HomeForegroundDelivery.isResumed) return true
         withContext(Dispatchers.Main) {
             runCatching {

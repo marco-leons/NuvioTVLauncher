@@ -2,11 +2,13 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.R
 import com.nuvio.tv.core.cast.CastFailure
+import com.nuvio.tv.core.cast.CastPlayback
 import com.nuvio.tv.core.cast.CastProbe
 import com.nuvio.tv.core.cast.CastRequest
 import com.nuvio.tv.core.cast.CastSubtitle
 import com.nuvio.tv.core.cast.CastSubtitles
 import com.nuvio.tv.core.cast.PlayTarget
+import com.nuvio.tv.core.cast.TvPlaybackSource
 import com.nuvio.tv.core.player.isStalkerPlaybackAddress
 import com.nuvio.tv.domain.model.WatchProgress
 import com.nuvio.tv.livetv.record.RecordingResume
@@ -132,3 +134,22 @@ internal fun PlayerViewModel.castPick(exit: () -> Unit) = CastPick(
         exit()
     }
 )
+
+/** The player on this TV, for the phone that sent what it plays. */
+internal class PlayerTvSource(private val player: PlayerViewModel) : TvPlaybackSource {
+    override fun request(): CastRequest = player.castRequest()
+
+    /** Never "ended": what comes after it is up to the TV, and the phone just follows. */
+    override fun playback(): CastPlayback {
+        val now = player.uiState.value
+        val phase = if (now.isBuffering) CastPlayback.Phase.LOADING else if (now.isPlaying) CastPlayback.Phase.PLAYING else CastPlayback.Phase.PAUSED
+        return player.playbackTimeline.value.let { CastPlayback(phase, it.currentPosition, it.duration) }
+    }
+
+    override fun setPlaying(on: Boolean) { if (player.uiState.value.isPlaying != on) player.onEvent(PlayerEvent.OnPlayPause) }
+    override fun seekTo(positionMs: Long) = player.onEvent(PlayerEvent.OnSeekTo(positionMs))
+    override fun stop() {
+        if (player.isYouTubePlayback()) NuTubeBackground.carryOnAs(NuTubeBackground.CarryOn.OTHER_SCREEN)
+        player.stopAndRelease()
+    }
+}

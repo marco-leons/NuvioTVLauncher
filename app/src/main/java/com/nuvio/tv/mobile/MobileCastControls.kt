@@ -18,6 +18,8 @@ import androidx.compose.material.icons.filled.Forward30
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Replay10
+import androidx.compose.material.icons.filled.SkipNext
+import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -90,13 +92,16 @@ private fun PlayButtons(state: CastState) {
     val playing = playback.phase == CastPlayback.Phase.PLAYING
     val seeks = state.request?.live == false
     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl), verticalAlignment = Alignment.CenterVertically) {
-        if (seeks) NuvioRoundButton(Icons.Default.Replay10, stringResource(R.string.cast_back_10), { CastController.seekTo(playback.positionMs - BACK_MS) })
+        val songs = state.request?.target is PlayTarget.Music
+        if (songs) NuvioRoundButton(Icons.Default.SkipPrevious, stringResource(R.string.cast_previous), { CastController.skip(forward = false) })
+        else if (seeks) NuvioRoundButton(Icons.Default.Replay10, stringResource(R.string.cast_back_10), { CastController.seekTo(playback.positionMs - BACK_MS) })
         if (state.connecting || playback.phase == CastPlayback.Phase.LOADING) LoadingIndicator()
         else NuvioRoundButton(
             if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
             stringResource(if (playing) R.string.cast_pause else R.string.cast_play), CastController::togglePlay, selected = true
         )
-        if (seeks) NuvioRoundButton(Icons.Default.Forward30, stringResource(R.string.cast_forward_30), { CastController.seekTo(playback.positionMs + FORWARD_MS) })
+        if (songs) NuvioRoundButton(Icons.Default.SkipNext, stringResource(R.string.cast_next), { CastController.skip(forward = true) })
+        else if (seeks) NuvioRoundButton(Icons.Default.Forward30, stringResource(R.string.cast_forward_30), { CastController.seekTo(playback.positionMs + FORWARD_MS) })
     }
 }
 

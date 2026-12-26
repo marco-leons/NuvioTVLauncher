@@ -3,6 +3,7 @@
 <resources>
     <string name="cast_button">Cast</string>
     <string name="cast_to">Cast To</string>
+    <string name="cast_pair">Pair this TV first</string>
     <string name="cast_searching">Looking for screens on your Wi-Fi…</string>
     <string name="cast_none_found">No screens found yet. Check that this phone and the screen are on the same Wi-Fi.</string>
     <string name="cast_connecting">Connecting to %1$s…</string>
@@ -12,6 +13,8 @@
     <string name="cast_stop">Stop Casting</string>
     <string name="cast_play">Play</string>
     <string name="cast_pause">Pause</string>
+    <string name="cast_previous">Previous</string>
+    <string name="cast_next">Next</string>
     <string name="cast_back_10">Back 10 Seconds</string>
     <string name="cast_forward_30">Forward 30 Seconds</string>
     <string name="cast_position">Playback position</string>
@@ -23,5 +26,8 @@
     <string name="cast_error_connection">Couldn’t connect to the screen.</string>
     <string name="cast_error_network">Connect this phone to the same Wi-Fi as the screen.</string>
     <string name="cast_error_phone_only">This source only plays on this phone. Pick another source to cast it.</string>
+    <string name="cast_error_tv_profile">Pick a profile on the TV first, then try again.</string>
+    <string name="cast_error_tv_channel">That channel isn’t in this TV’s playlists.</string>
+    <string name="cast_error_tv_screen">Open Nuvio on the TV first, then try again.</string>
     <string name="cast_error_protected">Protected channels can’t be cast.</string>
 </resources>

@@ -3,7 +3,7 @@ package com.nuvio.tv.core.cast
 import kotlinx.coroutines.flow.StateFlow
 
 /** A screen playback can be sent to. [host] is its address on the network, when known. */
-data class CastDevice(val id: String, val name: String, val kind: Kind, val host: String? = null) {
+data class CastDevice(val id: String, val name: String, val kind: Kind, val host: String? = null, /** False for a TV with Nuvio that this phone has to pair with first. */ val paired: Boolean = true) {
     enum class Kind { NUVIO_TV, GOOGLE_CAST }
 }
 
@@ -37,6 +37,9 @@ interface CastRoute {
     fun seek(positionMs: Long)
     fun setVolume(volume: Float)
 
+    /** The next or previous song, on a device that keeps the queue itself. */
+    fun skip(forward: Boolean) = Unit
+
     /** Stops what plays and lets go of the device. */
     fun disconnect()
 }
@@ -60,7 +63,9 @@ class CastRequest(
     val reopen: String? = null,
     /** Whoever keeps its own controls in step with this one (Music), to know its requests by. */
     val owner: Any? = null,
+    /** The next or previous song, when the queue is kept on this phone. */
+    val skip: ((forward: Boolean) -> Unit)? = null,
 ) {
     /** The same thing, starting at [positionMs]. */
-    fun from(positionMs: Long) = CastRequest(target.at(positionMs), title, subtitle, art, live, positionMs, media, onProgress, next, reopen, owner)
+    fun from(positionMs: Long) = CastRequest(target.at(positionMs), title, subtitle, art, live, positionMs, media, onProgress, next, reopen, owner, skip)
 }
