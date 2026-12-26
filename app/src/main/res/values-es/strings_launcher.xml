@@ -277,6 +277,10 @@
     <string name="launcher_settings_keep_override_desc">"Vuelve a activar el control si Android lo desactiva."</string>
     <string name="launcher_settings_smooth_volume">"Botones de volumen suaves"</string>
     <string name="launcher_settings_smooth_volume_desc">"Mantener el volumen lo cambia con suavidad mientras el control está activo. Déjalo desactivado con una barra de sonido o un receptor: también cambia el volumen propio del dispositivo."</string>
+    <string name="launcher_settings_turn_on">Al encender la TV</string>
+    <string name="launcher_settings_turn_on_desc">Una app o entrada HDMI que se abre cuando la TV se inicia o se reactiva. Pulsar Inicio sigue abriendo Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">También tras el modo de espera</string>
+    <string name="launcher_settings_turn_on_standby_desc">Desactivado, solo se abre tras un reinicio; al reactivar la TV sigue lo que había en pantalla.</string>
     <string name="launcher_settings_wake_recovery">"Recuperación al despertar"</string>
     <string name="launcher_settings_wake_recovery_desc">"Para las TV donde Inicio no responde al mando tras el reposo hasta que se pulsa Inicio otra vez. Mantiene activo el control del botón Inicio para restaurar Inicio tras cada reposo y vuelve a abrir la app que estabas viendo. Necesita el control activado."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Dejar los botones del mando a la TV"</string>

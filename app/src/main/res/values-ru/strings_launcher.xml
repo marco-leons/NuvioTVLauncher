@@ -276,6 +276,10 @@
     <string name="launcher_settings_keep_override_desc">"Включает перехват снова, если Android его выключит."</string>
     <string name="launcher_settings_smooth_volume">"Плавная громкость"</string>
     <string name="launcher_settings_smooth_volume_desc">"При удержании громкость меняется плавно, пока включён перехват. Не включайте с саундбаром или ресивером: меняется и громкость самой приставки."</string>
+    <string name="launcher_settings_turn_on">При включении телевизора</string>
+    <string name="launcher_settings_turn_on_desc">Приложение или вход HDMI, который открывается при запуске или пробуждении телевизора. «Домой» по-прежнему открывает Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">И после режима ожидания</string>
+    <string name="launcher_settings_turn_on_standby_desc">Если выключено, открывается только после перезагрузки, а при пробуждении остаётся то, что было на экране.</string>
     <string name="launcher_settings_wake_recovery">"Восстановление после сна"</string>
     <string name="launcher_settings_wake_recovery_desc">"Для телевизоров, где после режима ожидания главная не реагирует на пульт, пока снова не нажать «Домой». Держит перехват кнопки «Домой» включённым, возвращает главную после каждого пробуждения и открывает приложение, которое вы смотрели. Нужен включённый перехват."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Оставить кнопки пульта телевизору"</string>

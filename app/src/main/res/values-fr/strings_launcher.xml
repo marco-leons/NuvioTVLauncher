@@ -277,6 +277,10 @@
     <string name="launcher_settings_keep_override_desc">"Réactive le remplacement si Android le désactive."</string>
     <string name="launcher_settings_smooth_volume">"Boutons de volume progressifs"</string>
     <string name="launcher_settings_smooth_volume_desc">"Maintenir le volume le change en douceur quand le remplacement est actif. Laissez désactivé avec une barre de son ou un ampli : cela change aussi le volume du boîtier."</string>
+    <string name="launcher_settings_turn_on">À l\'allumage de la TV</string>
+    <string name="launcher_settings_turn_on_desc">Une appli ou une entrée HDMI qui s\'ouvre quand la TV démarre ou sort de veille. Accueil ouvre toujours Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Aussi après la veille</string>
+    <string name="launcher_settings_turn_on_standby_desc">Désactivé : ne s\'ouvre qu\'après un redémarrage, et la TV garde ce qui était à l\'écran en sortie de veille.</string>
     <string name="launcher_settings_wake_recovery">"Reprise au réveil"</string>
     <string name="launcher_settings_wake_recovery_desc">"Pour les TV où Accueil ne répond plus à la télécommande après la veille avant un nouvel appui. Garde le remplacement du bouton Accueil actif pour rétablir l\'accueil à chaque réveil et rouvre l\'appli que vous regardiez. Nécessite le remplacement activé."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Laisser les boutons de la télécommande à la TV"</string>

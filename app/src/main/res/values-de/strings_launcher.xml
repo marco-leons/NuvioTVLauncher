@@ -271,6 +271,10 @@
     <string name="launcher_settings_keep_override_desc">"Schaltet die Übernahme wieder ein, wenn Android sie ausschaltet."</string>
     <string name="launcher_settings_smooth_volume">"Sanfte Lautstärketasten"</string>
     <string name="launcher_settings_smooth_volume_desc">"Gedrückthalten ändert die Lautstärke gleichmäßig, solange die Übernahme an ist. Mit Soundbar oder Receiver besser aus lassen: Es ändert auch die Lautstärke des Geräts selbst."</string>
+    <string name="launcher_settings_turn_on">Beim Einschalten des Fernsehers</string>
+    <string name="launcher_settings_turn_on_desc">Eine App oder ein HDMI-Eingang, der sich öffnet, wenn der Fernseher startet oder aufwacht. Home öffnet weiterhin Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Auch nach dem Standby</string>
+    <string name="launcher_settings_turn_on_standby_desc">Aus: Öffnet nur nach einem Neustart. Beim Aufwachen bleibt, was auf dem Bildschirm war.</string>
     <string name="launcher_settings_wake_recovery">"Wiederherstellung nach dem Aufwachen"</string>
     <string name="launcher_settings_wake_recovery_desc">"Für Fernseher, bei denen Home nach dem Standby erst beim erneuten Drücken reagiert. Hält die Übernahme der Home-Taste aktiv, um Home nach jedem Aufwachen wiederherzustellen, und öffnet die zuletzt genutzte App wieder. Die Übernahme muss eingeschaltet sein."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Tasten der Fernbedienung dem Fernseher überlassen"</string>

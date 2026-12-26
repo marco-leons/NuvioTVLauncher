@@ -278,6 +278,10 @@
     <string name="launcher_settings_keep_override_desc">"Włącza przejęcie ponownie, jeśli Android je wyłączy."</string>
     <string name="launcher_settings_smooth_volume">"Płynne przyciski głośności"</string>
     <string name="launcher_settings_smooth_volume_desc">"Przytrzymanie zmienia głośność płynnie, gdy przejęcie jest włączone. Zostaw wyłączone przy soundbarze lub amplitunerze: zmienia też głośność samego urządzenia."</string>
+    <string name="launcher_settings_turn_on">Po włączeniu telewizora</string>
+    <string name="launcher_settings_turn_on_desc">Aplikacja lub wejście HDMI, które otwiera się po uruchomieniu lub wybudzeniu telewizora. Home nadal otwiera Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Także po trybie czuwania</string>
+    <string name="launcher_settings_turn_on_standby_desc">Wyłączone: otwiera się tylko po ponownym uruchomieniu, a po wybudzeniu zostaje to, co było na ekranie.</string>
     <string name="launcher_settings_wake_recovery">"Przywracanie po wybudzeniu"</string>
     <string name="launcher_settings_wake_recovery_desc">"Dla telewizorów, na których po czuwaniu ekran główny nie reaguje na pilota, dopóki nie naciśniesz Home ponownie. Utrzymuje przejęcie przycisku Home, przywraca ekran główny po każdym wybudzeniu i otwiera oglądaną aplikację. Wymaga włączonego przejęcia."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Zostaw przyciski pilota telewizorowi"</string>

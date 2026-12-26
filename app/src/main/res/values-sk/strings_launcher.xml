@@ -275,6 +275,10 @@
     <string name="launcher_settings_keep_override_desc">"Znova zapne prevzatie, ak ho Android vypne."</string>
     <string name="launcher_settings_smooth_volume">"Plynulé tlačidlá hlasitosti"</string>
     <string name="launcher_settings_smooth_volume_desc">"Podržanie mení hlasitosť plynule, kým je prevzatie zapnuté. So soundbarom alebo prijímačom nechajte vypnuté: mení aj hlasitosť samotného zariadenia."</string>
+    <string name="launcher_settings_turn_on">Po zapnutí televízora</string>
+    <string name="launcher_settings_turn_on_desc">Aplikácia alebo vstup HDMI, ktorý sa otvorí po spustení alebo prebudení televízora. Home naďalej otvára Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Aj po pohotovostnom režime</string>
+    <string name="launcher_settings_turn_on_standby_desc">Vypnuté: otvorí sa len po reštarte, takže po prebudení zostane to, čo bolo na obrazovke.</string>
     <string name="launcher_settings_wake_recovery">"Obnova po prebudení"</string>
     <string name="launcher_settings_wake_recovery_desc">"Pre televízory, kde Domov po pohotovostnom režime nereaguje na ovládač, kým znova nestlačíte Home. Udržiava prevzatie tlačidla Home v chode, po každom prebudení vráti Domov a otvorí aplikáciu, ktorú ste pozerali. Vyžaduje zapnuté prevzatie."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Nechať tlačidlá ovládača televízoru"</string>

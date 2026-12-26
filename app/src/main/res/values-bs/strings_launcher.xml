@@ -272,6 +272,10 @@
     <string name="launcher_settings_keep_override_desc">"Ponovo uključuje preuzimanje ako ga Android isključi."</string>
     <string name="launcher_settings_smooth_volume">"Glatke tipke za jačinu zvuka"</string>
     <string name="launcher_settings_smooth_volume_desc">"Držanje tipke za zvuk glatko mijenja jačinu dok je preuzimanje uključeno. Ostavi isključeno uz soundbar ili risiver: mijenja i jačinu samog uređaja."</string>
+    <string name="launcher_settings_turn_on">Kada se TV uključi</string>
+    <string name="launcher_settings_turn_on_desc">Aplikacija ili HDMI ulaz koji se otvara kada se TV pokrene ili probudi. Pritisak na Početna i dalje otvara Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">I nakon stanja pripravnosti</string>
+    <string name="launcher_settings_turn_on_standby_desc">Isključeno: otvara se samo nakon ponovnog pokretanja, pa buđenje TV-a zadržava ono što je bilo na ekranu.</string>
     <string name="launcher_settings_wake_recovery">"Oporavak nakon buđenja"</string>
     <string name="launcher_settings_wake_recovery_desc">"Za TV-e na kojima Početna nakon pripravnosti ne reaguje na daljinski dok se ponovo ne pritisne Početna. Održava preuzimanje tipke Početna da vrati Početnu nakon svakog buđenja i vraća aplikaciju koja je bila otvorena. Preuzimanje mora biti uključeno."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Prepusti tipke daljinskog TV-u"</string>

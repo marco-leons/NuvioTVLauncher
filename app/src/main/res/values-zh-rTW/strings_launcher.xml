@@ -275,6 +275,10 @@
     <string name="launcher_settings_keep_override_desc">"如果 Android 關閉了接管，會重新開啟。"</string>
     <string name="launcher_settings_smooth_volume">"平滑音量鍵"</string>
     <string name="launcher_settings_smooth_volume_desc">"接管開啟時，按住音量鍵可平滑調整音量。使用 Soundbar 或擴大機時請保持關閉：它也會改變裝置本身的音量。"</string>
+    <string name="launcher_settings_turn_on">電視開機時</string>
+    <string name="launcher_settings_turn_on_desc">電視啟動或喚醒時開啟的應用程式或 HDMI 輸入。按主畫面鍵仍會開啟 Nuvio。</string>
+    <string name="launcher_settings_turn_on_standby">待機喚醒後也開啟</string>
+    <string name="launcher_settings_turn_on_standby_desc">關閉後只在重新啟動後開啟，喚醒電視時保留原本的畫面。</string>
     <string name="launcher_settings_wake_recovery">"喚醒復原"</string>
     <string name="launcher_settings_wake_recovery_desc">"適用於待機後主畫面不回應遙控器、需再按一次主畫面鍵的電視。保持主畫面鍵接管執行，以便每次喚醒後恢復主畫面，並重新開啟你正在觀看的應用程式。需要開啟接管。"</string>
     <string name="launcher_settings_leave_keys_to_tv">"將遙控器按鈕交給電視處理"</string>

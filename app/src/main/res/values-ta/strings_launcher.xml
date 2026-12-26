@@ -275,6 +275,10 @@
     <string name="launcher_settings_keep_override_desc">"Android மேலாணையை முடக்கினால் மீண்டும் இயக்கும்."</string>
     <string name="launcher_settings_smooth_volume">"சீரான ஒலியளவு பொத்தான்கள்"</string>
     <string name="launcher_settings_smooth_volume_desc">"மேலாணை இயக்கத்தில் இருக்கும்போது ஒலியளவு பொத்தானைப் பிடித்தால் சீராக மாறும். சவுண்ட்பார் அல்லது ரிசீவர் இருந்தால் முடக்கி வைக்கவும்: சாதனத்தின் ஒலியளவையும் மாற்றும்."</string>
+    <string name="launcher_settings_turn_on">டிவி இயக்கப்படும்போது</string>
+    <string name="launcher_settings_turn_on_desc">டிவி தொடங்கும்போது அல்லது விழிக்கும்போது திறக்கும் ஆப் அல்லது HDMI உள்ளீடு. முகப்பை அழுத்தினால் வழக்கம்போல் Nuvio திறக்கும்.</string>
+    <string name="launcher_settings_turn_on_standby">காத்திருப்புக்குப் பிறகும்</string>
+    <string name="launcher_settings_turn_on_standby_desc">முடக்கினால் மறுதொடக்கத்திற்குப் பிறகு மட்டுமே திறக்கும்; டிவி விழிக்கும்போது திரையில் இருந்ததே இருக்கும்.</string>
     <string name="launcher_settings_wake_recovery">"விழித்த பின் மீட்பு"</string>
     <string name="launcher_settings_wake_recovery_desc">"காத்திருப்பிற்குப் பின் முகப்பை மீண்டும் அழுத்தும் வரை ரிமோட்டுக்குப் பதிலளிக்காத டிவிகளுக்கு. ஒவ்வொரு விழிப்பிற்குப் பின்னும் முகப்பை மீட்க முகப்பு பொத்தான் மேலாணையை இயக்கத்திலேயே வைக்கும், நீங்கள் பார்த்த ஆப்பையும் திரும்பக் கொண்டுவரும். மேலாணை இயக்கத்தில் இருக்க வேண்டும்."</string>
     <string name="launcher_settings_leave_keys_to_tv">"ரிமோட் பொத்தான்களை டிவியிடம் விடு"</string>

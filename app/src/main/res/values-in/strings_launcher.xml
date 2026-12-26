@@ -273,6 +273,10 @@
     <string name="launcher_settings_keep_override_desc">"Menyalakan kembali pengambilalihan jika Android mematikannya."</string>
     <string name="launcher_settings_smooth_volume">"Tombol Volume Halus"</string>
     <string name="launcher_settings_smooth_volume_desc">"Menahan volume mengubahnya dengan halus selama pengambilalihan aktif. Biarkan mati jika memakai soundbar atau receiver: volume perangkat itu sendiri juga berubah."</string>
+    <string name="launcher_settings_turn_on">Saat TV Dinyalakan</string>
+    <string name="launcher_settings_turn_on_desc">Aplikasi atau input HDMI yang terbuka saat TV mulai atau bangun. Menekan Beranda tetap membuka Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Juga Setelah Siaga</string>
+    <string name="launcher_settings_turn_on_standby_desc">Jika nonaktif, hanya terbuka setelah mulai ulang, jadi TV yang bangun tetap menampilkan layar terakhir.</string>
     <string name="launcher_settings_wake_recovery">"Pemulihan Setelah Bangun"</string>
     <string name="launcher_settings_wake_recovery_desc">"Untuk TV yang Berandanya tidak merespons remote setelah siaga sampai Beranda ditekan lagi. Menjaga pengambilalihan tombol Beranda tetap berjalan untuk mengembalikan Beranda setiap kali bangun, dan membuka lagi aplikasi yang Anda tonton. Pengambilalihan harus aktif."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Serahkan Tombol Remote ke TV"</string>

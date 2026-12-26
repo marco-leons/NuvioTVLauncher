@@ -28,11 +28,18 @@ internal fun loadPassthroughInputs(context: Context): List<TvInputInfo> = runCat
     manager?.tvInputList.orEmpty().filter { it.isPassthroughInput }
 }.getOrDefault(emptyList())
 
+/** Switches the TV to the input [inputId]; false when it can't. */
+internal fun openInput(context: Context, inputId: String): Boolean = runCatching {
+    val uri = TvContract.buildChannelUriForPassthroughInput(inputId)
+    context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+}.isSuccess
+
+/** The name the TV gives [input] ("HDMI 1", or what the user called it). */
+internal fun inputLabel(context: Context, input: TvInputInfo): String =
+    input.loadLabel(context)?.toString().orEmpty().ifBlank { input.id }
+
 private fun openInput(context: Context, input: TvInputInfo) {
-    runCatching {
-        val uri = TvContract.buildChannelUriForPassthroughInput(input.id)
-        context.startActivity(Intent(Intent.ACTION_VIEW, uri).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-    }.onFailure { Toast.makeText(context, R.string.profile_tv_inputs_unavailable, Toast.LENGTH_SHORT).show() }
+    if (!openInput(context, input.id)) Toast.makeText(context, R.string.profile_tv_inputs_unavailable, Toast.LENGTH_SHORT).show()
 }
 
 /**
@@ -53,7 +60,7 @@ internal fun rememberTvInputsOpener(inputs: List<TvInputInfo>, onOpened: () -> U
         ) {
             inputs.forEachIndexed { index, input ->
                 NuvioMenuRow(
-                    label = input.loadLabel(context)?.toString().orEmpty().ifBlank { input.id },
+                    label = inputLabel(context, input),
                     onClick = { choosing = false; openInput(context, input); onOpened() },
                     modifier = if (index == 0) Modifier.focusRequester(first) else Modifier
                 )

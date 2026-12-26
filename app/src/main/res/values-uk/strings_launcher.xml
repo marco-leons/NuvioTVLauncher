@@ -275,6 +275,10 @@
     <string name="launcher_settings_keep_override_desc">"Знову вмикає перехоплення, якщо Android його вимкне."</string>
     <string name="launcher_settings_smooth_volume">"Плавні кнопки гучності"</string>
     <string name="launcher_settings_smooth_volume_desc">"Утримання гучності змінює її плавно, поки перехоплення ввімкнено. Не вмикайте із саундбаром або ресивером: змінюється і власна гучність приставки."</string>
+    <string name="launcher_settings_turn_on">Коли телевізор вмикається</string>
+    <string name="launcher_settings_turn_on_desc">Застосунок або вхід HDMI, що відкривається під час запуску чи пробудження телевізора. «Додому» й надалі відкриває Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">І після режиму очікування</string>
+    <string name="launcher_settings_turn_on_standby_desc">Якщо вимкнено, відкривається лише після перезапуску, а після пробудження лишається те, що було на екрані.</string>
     <string name="launcher_settings_wake_recovery">"Відновлення після пробудження"</string>
     <string name="launcher_settings_wake_recovery_desc">"Для телевізорів, де головний екран після очікування не реагує на пульт, доки знову не натиснути «Додому». Тримає перехоплення кнопки «Додому» активним, щоб відновлювати екран після пробудження, і повертає застосунок, який ви дивилися. Потрібне ввімкнене перехоплення."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Залишити кнопки пульта телевізору"</string>

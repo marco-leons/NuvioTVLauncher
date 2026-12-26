@@ -273,6 +273,10 @@
     <string name="launcher_settings_keep_override_desc">"Volta a ligar a substituição se o Android a desligar."</string>
     <string name="launcher_settings_smooth_volume">"Botões de volume suaves"</string>
     <string name="launcher_settings_smooth_volume_desc">"Manter o volume altera-o suavemente enquanto a substituição está ligada. Deixe desligado com uma barra de som ou recetor: também altera o volume do próprio dispositivo."</string>
+    <string name="launcher_settings_turn_on">Ao ligar a TV</string>
+    <string name="launcher_settings_turn_on_desc">Uma app ou entrada HDMI que abre quando a TV arranca ou sai da suspensão. O botão Início continua a abrir o Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Também após a suspensão</string>
+    <string name="launcher_settings_turn_on_standby_desc">Desativado, só abre após um reinício; ao sair da suspensão, a TV mantém o que estava no ecrã.</string>
     <string name="launcher_settings_wake_recovery">"Recuperação ao despertar"</string>
     <string name="launcher_settings_wake_recovery_desc">"Para TVs em que Início não responde ao comando após a suspensão até se premir Início de novo. Mantém a substituição do botão Início ativa para repor Início após cada despertar e traz de volta a app que estava a ver. Precisa da substituição ligada."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Deixar os botões do comando à TV"</string>

@@ -83,6 +83,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         // A TV stuck on Google's setup screen restarts Android without a power cycle, so its uptime says nothing.
         if (SystemClock.elapsedRealtime() > BOOT_WINDOW_MS && !HomeKeeper.setupScreenIsHome(this)) return
         if (LauncherSetup.isDefaultHome(this) || !LauncherSetup.accessibilityFallbackAllowed(this)) return
+        if (TurnOnStart.openedThisBoot(this)) return
         Handler(Looper.getMainLooper()).postDelayed({
             fireCover?.onWindow(FireTvHomeCover.AMAZON_LAUNCHER) ?: launchHome(SystemClock.uptimeMillis())
         }, BOOT_OPEN_DELAY_MS)
@@ -97,6 +98,9 @@ class LauncherAccessibilityService : AccessibilityService() {
     override fun onKeyEvent(event: KeyEvent): Boolean {
         // Held volume buttons lose their repeats when keys pass through this service: change the volume here.
         wake?.onKey(event)
+        if (event.action == KeyEvent.ACTION_DOWN && !StartPageReturn.partOfWake() &&
+            (event.keyCode == KeyEvent.KEYCODE_HOME || event.keyCode == KeyEvent.KEYCODE_BACK)
+        ) TurnOnStart.userTookOver()
         if (LauncherVolumeKeys.handle(this, event)) return true
         if (mappedKeyHandled(event)) return true
         if (AppsKeyStore.matches(this, event.keyCode)) return onAppsKey(event)
@@ -343,6 +347,11 @@ class LauncherAccessibilityService : AccessibilityService() {
                 return
             }
             recentLaunches.addLast(now)
+        }
+        // As the TV turns on, the app or input chosen for that goes in front, not Nuvio (also for the Home that woke the TV).
+        if ((!fromKeyPress || StartPageReturn.partOfWake()) && TurnOnStart.takesOver(this)) {
+            delivery.onLaunch(SystemClock.uptimeMillis())
+            return
         }
         try {
             if (!HomeForegroundDelivery.deliver(pressedAtMs)) {

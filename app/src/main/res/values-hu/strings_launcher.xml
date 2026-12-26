@@ -275,6 +275,10 @@
     <string name="launcher_settings_keep_override_desc">"Visszakapcsolja a felülbírálást, ha az Android kikapcsolja."</string>
     <string name="launcher_settings_smooth_volume">"Finom hangerőgombok"</string>
     <string name="launcher_settings_smooth_volume_desc">"Lenyomva tartva finoman változik a hangerő, amíg a felülbírálás be van kapcsolva. Hangprojektorral vagy erősítővel hagyd kikapcsolva: az eszköz saját hangerejét is állítja."</string>
+    <string name="launcher_settings_turn_on">A tévé bekapcsolásakor</string>
+    <string name="launcher_settings_turn_on_desc">Alkalmazás vagy HDMI-bemenet, amely a tévé indulásakor vagy ébredésekor megnyílik. A Home gomb továbbra is a Nuviót nyitja meg.</string>
+    <string name="launcher_settings_turn_on_standby">Készenlét után is</string>
+    <string name="launcher_settings_turn_on_standby_desc">Kikapcsolva csak újraindítás után nyílik meg, így ébresztéskor az marad a képernyőn, ami előtte volt.</string>
     <string name="launcher_settings_wake_recovery">"Helyreállítás ébredés után"</string>
     <string name="launcher_settings_wake_recovery_desc">"Olyan TV-khez, ahol készenlét után a Kezdőlap nem reagál a távirányítóra, amíg újra meg nem nyomod a Home gombot. Futva tartja a Home gomb felülbírálását, minden ébredés után visszahozza a Kezdőlapot és a nézett alkalmazást. Bekapcsolt felülbírálás kell hozzá."</string>
     <string name="launcher_settings_leave_keys_to_tv">"A távirányító gombjai maradjanak a TV-nél"</string>

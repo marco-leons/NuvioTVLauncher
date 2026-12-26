@@ -272,6 +272,10 @@
     <string name="launcher_settings_keep_override_desc">"Slår overtagelsen til igen, hvis Android slår den fra."</string>
     <string name="launcher_settings_smooth_volume">"Jævne lydstyrkeknapper"</string>
     <string name="launcher_settings_smooth_volume_desc">"Når lydstyrken holdes inde, ændres den jævnt, mens overtagelsen er til. Lad den være fra med en soundbar eller receiver: den ændrer også boksens egen lydstyrke."</string>
+    <string name="launcher_settings_turn_on">Når tv\'et tændes</string>
+    <string name="launcher_settings_turn_on_desc">En app eller HDMI-indgang, der åbnes, når tv\'et starter eller vågner. Hjem åbner stadig Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Også efter standby</string>
+    <string name="launcher_settings_turn_on_standby_desc">Fra: åbnes kun efter en genstart, så tv\'et beholder det, der var på skærmen, når det vågner.</string>
     <string name="launcher_settings_wake_recovery">"Gendannelse efter dvale"</string>
     <string name="launcher_settings_wake_recovery_desc">"Til tv, hvor startskærmen ikke reagerer på fjernbetjeningen efter standby, før du trykker på Hjem igen. Holder overtagelsen af Hjem-knappen kørende for at gendanne startskærmen efter hver opvågning og henter den app, du så, frem igen. Kræver, at overtagelsen er til."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Lad tv\'et styre fjernbetjeningens knapper"</string>

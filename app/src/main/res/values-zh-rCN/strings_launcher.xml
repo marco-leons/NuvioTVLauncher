@@ -275,6 +275,10 @@
     <string name="launcher_settings_keep_override_desc">"如果 Android 关闭了接管，会重新打开。"</string>
     <string name="launcher_settings_smooth_volume">"平滑音量键"</string>
     <string name="launcher_settings_smooth_volume_desc">"接管开启时，按住音量键可平滑调节音量。使用条形音箱或功放时请保持关闭：它也会改变设备自身的音量。"</string>
+    <string name="launcher_settings_turn_on">电视开机时</string>
+    <string name="launcher_settings_turn_on_desc">电视启动或唤醒时打开的应用或 HDMI 输入。按主页键仍会打开 Nuvio。</string>
+    <string name="launcher_settings_turn_on_standby">待机唤醒后也打开</string>
+    <string name="launcher_settings_turn_on_standby_desc">关闭后仅在重启后打开，唤醒电视时保留原来的画面。</string>
     <string name="launcher_settings_wake_recovery">"唤醒恢复"</string>
     <string name="launcher_settings_wake_recovery_desc">"适用于待机后主屏幕不响应遥控器、需再次按主页键的电视。保持主页键接管运行，以便每次唤醒后恢复主屏幕，并重新打开你正在观看的应用。需要开启接管。"</string>
     <string name="launcher_settings_leave_keys_to_tv">"将遥控器按键交给电视处理"</string>

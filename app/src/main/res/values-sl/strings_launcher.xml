@@ -274,6 +274,10 @@
     <string name="launcher_settings_keep_override_desc">"Znova vklopi prevzem, če ga Android izklopi."</string>
     <string name="launcher_settings_smooth_volume">"Gladka gumba za glasnost"</string>
     <string name="launcher_settings_smooth_volume_desc">"Držanje glasnosti jo gladko spreminja, dokler je prevzem vklopljen. Pri zvočniški letvi ali sprejemniku pustite izklopljeno: spreminja tudi glasnost same naprave."</string>
+    <string name="launcher_settings_turn_on">Ob vklopu televizorja</string>
+    <string name="launcher_settings_turn_on_desc">Aplikacija ali vhod HDMI, ki se odpre ob zagonu ali prebujanju televizorja. Tipka Domov še vedno odpre Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Tudi po stanju pripravljenosti</string>
+    <string name="launcher_settings_turn_on_standby_desc">Izklopljeno: odpre se samo po ponovnem zagonu, ob prebujanju pa ostane, kar je bilo na zaslonu.</string>
     <string name="launcher_settings_wake_recovery">"Obnovitev po prebujanju"</string>
     <string name="launcher_settings_wake_recovery_desc">"Za televizorje, kjer se začetni zaslon po pripravljenosti ne odziva na daljinec, dokler znova ne pritisnete Domov. Ohranja prevzem gumba Domov, da po vsakem prebujanju vrne začetni zaslon, in znova odpre aplikacijo, ki ste jo gledali. Prevzem mora biti vklopljen."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Prepusti gumbe daljinca televizorju"</string>

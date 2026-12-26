@@ -276,6 +276,10 @@
     <string name="launcher_settings_keep_override_desc">"Bật lại ghi đè nếu Android tắt nó."</string>
     <string name="launcher_settings_smooth_volume">"Nút âm lượng mượt"</string>
     <string name="launcher_settings_smooth_volume_desc">"Giữ nút âm lượng sẽ thay đổi mượt khi ghi đè đang bật. Hãy tắt nếu dùng soundbar hoặc ampli: nó cũng đổi âm lượng của chính thiết bị."</string>
+    <string name="launcher_settings_turn_on">Khi TV bật</string>
+    <string name="launcher_settings_turn_on_desc">Ứng dụng hoặc cổng HDMI sẽ mở khi TV khởi động hoặc thức dậy. Nhấn Home vẫn mở Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">Cả sau chế độ chờ</string>
+    <string name="launcher_settings_turn_on_standby_desc">Khi tắt, chỉ mở sau khi khởi động lại, nên lúc TV thức dậy vẫn giữ nội dung đang có trên màn hình.</string>
     <string name="launcher_settings_wake_recovery">"Khôi phục khi thức dậy"</string>
     <string name="launcher_settings_wake_recovery_desc">"Dành cho TV mà Trang chủ không phản hồi điều khiển sau chế độ chờ cho đến khi nhấn Home lần nữa. Giữ ghi đè nút Home hoạt động để đưa Trang chủ trở lại sau mỗi lần thức và mở lại ứng dụng bạn đang xem. Cần bật ghi đè."</string>
     <string name="launcher_settings_leave_keys_to_tv">"Để TV xử lý các nút điều khiển"</string>

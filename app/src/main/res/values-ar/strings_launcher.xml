@@ -280,6 +280,10 @@
     <string name="launcher_settings_keep_override_desc">"يعيد تشغيل التجاوز إذا أوقفه Android."</string>
     <string name="launcher_settings_smooth_volume">"أزرار صوت سلسة"</string>
     <string name="launcher_settings_smooth_volume_desc">"الضغط المطوّل على زر الصوت يغيّره بسلاسة أثناء تشغيل التجاوز. اتركه معطّلًا مع مكبر صوت شريطي أو مستقبل، لأنه يغيّر صوت الجهاز نفسه أيضًا."</string>
+    <string name="launcher_settings_turn_on">عند تشغيل التلفاز</string>
+    <string name="launcher_settings_turn_on_desc">تطبيق أو مدخل HDMI يُفتح عند بدء تشغيل التلفاز أو تنبيهه. يظل الضغط على Home يفتح Nuvio.</string>
+    <string name="launcher_settings_turn_on_standby">أيضًا بعد وضع الاستعداد</string>
+    <string name="launcher_settings_turn_on_standby_desc">عند الإيقاف يُفتح بعد إعادة التشغيل فقط، فيبقى ما كان على الشاشة عند تنبيه التلفاز.</string>
     <string name="launcher_settings_wake_recovery">"الاستعادة بعد التنبيه"</string>
     <string name="launcher_settings_wake_recovery_desc">"لأجهزة التلفزيون التي لا تستجيب فيها الرئيسية لجهاز التحكم بعد الاستعداد حتى يُضغط Home مجددًا. يُبقي تجاوز زر Home عاملًا لإعادة الرئيسية بعد كل تنبيه، ويعيد التطبيق الذي كنت تشاهده. يتطلب تشغيل التجاوز."</string>
     <string name="launcher_settings_leave_keys_to_tv">"ترك أزرار جهاز التحكم للتلفزيون"</string>
