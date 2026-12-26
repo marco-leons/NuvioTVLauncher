@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Notificări</string>
+    <string name="phone_alerts_starts">Începe la %1$s</string>
+    <string name="phone_alerts_starts_on">Începe la %1$s pe %2$s</string>
+    <string name="phone_alerts_allow">Permite notificările</string>
+    <string name="phone_alerts_allow_sub">Android le blochează pentru această aplicație. Atinge pentru a-i deschide setările.</string>
+    <string name="phone_alerts_shows">Emisiuni</string>
+    <string name="phone_alerts_shows_sub">Cu 5 minute înaintea unei emisiuni cu memento sau a unui episod nou dintr-un serial cu clopoțelul activat.</string>
+    <string name="phone_alerts_games">Meciuri</string>
+    <string name="phone_alerts_games_sub">Înaintea meciurilor echipelor tale sau a unui meci cu memento. Cu cât timp înainte se alege în setările Sport.</string>
+    <string name="phone_alerts_twitch_sub">Când un canal pe care îl urmărești intră în direct. Poate întârzia până la 15 minute sau mai mult când telefonul e în repaus.</string>
+    <string name="phone_alerts_twitch_signed_out">Conectează-te la Twitch în nuTube pe acest telefon ca să afli când un canal pe care îl urmărești intră în direct.</string>
+    <string name="phone_alerts_live">%1$s este în direct</string>
+    <string name="phone_alerts_connect_tv">Conectează televizorul</string>
+    <string name="phone_alerts_connect_tv_sub">Atunci contează și mementourile și echipele de pe televizor, iar atingerea unei notificări o deschide acolo.</string>
+    <string name="phone_alerts_open_tv">Deschide pe TV</string>
+    <string name="phone_alerts_watch_here">Vezi aici</string>
+    <string name="phone_alerts_opening">Se deschide pe televizor</string>
+    <string name="phone_alerts_no_tv">Televizorul nu a răspuns, așa că se deschide aici</string>
+</resources>

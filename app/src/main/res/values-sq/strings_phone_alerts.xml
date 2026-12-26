@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Njoftimet</string>
+    <string name="phone_alerts_starts">Fillon në %1$s</string>
+    <string name="phone_alerts_starts_on">Fillon në %1$s në %2$s</string>
+    <string name="phone_alerts_allow">Lejo njoftimet</string>
+    <string name="phone_alerts_allow_sub">Android po i bllokon për këtë aplikacion. Prek për të hapur cilësimet e tij.</string>
+    <string name="phone_alerts_shows">Programet</string>
+    <string name="phone_alerts_shows_sub">5 minuta para një programi me kujtesë, ose një episodi të ri të një seriali me zilen e ndezur.</string>
+    <string name="phone_alerts_games">Ndeshjet</string>
+    <string name="phone_alerts_games_sub">Para ndeshjeve të ekipeve të tua, ose një ndeshjeje me kujtesë. Sa më herët, zgjidhet te cilësimet e Sportit.</string>
+    <string name="phone_alerts_twitch_sub">Kur një kanal që ndjek del drejtpërdrejt. Mund të vonohet deri në 15 minuta, ose më shumë kur telefoni është në gjumë.</string>
+    <string name="phone_alerts_twitch_signed_out">Hyr në Twitch te nuTube në këtë telefon për të mësuar kur një kanal që ndjek del drejtpërdrejt.</string>
+    <string name="phone_alerts_live">%1$s është drejtpërdrejt</string>
+    <string name="phone_alerts_connect_tv">Lidh televizorin</string>
+    <string name="phone_alerts_connect_tv_sub">Atëherë vlejnë edhe kujtesat dhe ekipet e televizorit, dhe prekja e një njoftimi e hap atje.</string>
+    <string name="phone_alerts_open_tv">Hap në TV</string>
+    <string name="phone_alerts_watch_here">Shiko këtu</string>
+    <string name="phone_alerts_opening">Po hapet në televizor</string>
+    <string name="phone_alerts_no_tv">Televizori nuk u përgjigj, prandaj hapet këtu</string>
+</resources>

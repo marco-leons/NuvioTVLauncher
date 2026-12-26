@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Notifikationer</string>
+    <string name="phone_alerts_starts">Starter kl. %1$s</string>
+    <string name="phone_alerts_starts_on">Starter kl. %1$s på %2$s</string>
+    <string name="phone_alerts_allow">Tillad notifikationer</string>
+    <string name="phone_alerts_allow_sub">Android blokerer dem for denne app. Tryk for at åbne dens indstillinger.</string>
+    <string name="phone_alerts_shows">Programmer</string>
+    <string name="phone_alerts_shows_sub">5 minutter før et program med påmindelse eller et nyt afsnit af en serie med klokken slået til.</string>
+    <string name="phone_alerts_games">Kampe</string>
+    <string name="phone_alerts_games_sub">Før dine hold spiller, eller en kamp med påmindelse. Hvor tidligt vælges i sportsindstillingerne.</string>
+    <string name="phone_alerts_twitch_sub">Når en kanal, du følger, går live. Den kan være op til 15 minutter forsinket, eller mere når telefonen sover.</string>
+    <string name="phone_alerts_twitch_signed_out">Log ind på Twitch i nuTube på denne telefon for at høre, når en kanal, du følger, går live.</string>
+    <string name="phone_alerts_live">%1$s er live</string>
+    <string name="phone_alerts_connect_tv">Forbind dit TV</string>
+    <string name="phone_alerts_connect_tv_sub">Så tæller dit TV\'s påmindelser og hold også med, og et tryk på en notifikation åbner den der.</string>
+    <string name="phone_alerts_open_tv">Åbn på TV</string>
+    <string name="phone_alerts_watch_here">Se her</string>
+    <string name="phone_alerts_opening">Åbner på dit TV</string>
+    <string name="phone_alerts_no_tv">Dit TV svarede ikke, så det åbnes her</string>
+</resources>

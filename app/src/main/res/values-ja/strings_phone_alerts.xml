@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">通知</string>
+    <string name="phone_alerts_starts">%1$sに開始</string>
+    <string name="phone_alerts_starts_on">%1$sに%2$sで開始</string>
+    <string name="phone_alerts_allow">通知を許可</string>
+    <string name="phone_alerts_allow_sub">Androidがこのアプリの通知をブロックしています。タップして設定を開きます。</string>
+    <string name="phone_alerts_shows">番組</string>
+    <string name="phone_alerts_shows_sub">リマインダーを設定した番組、またはベルをオンにした番組の新しいエピソードの5分前。</string>
+    <string name="phone_alerts_games">試合</string>
+    <string name="phone_alerts_games_sub">お気に入りのチームの試合、またはリマインダーを設定した試合の前。何分前かはスポーツの設定で選べます。</string>
+    <string name="phone_alerts_twitch_sub">フォロー中のチャンネルが配信を始めたとき。最大15分、スマホのスリープ中はそれ以上遅れることがあります。</string>
+    <string name="phone_alerts_twitch_signed_out">フォロー中のチャンネルの配信開始を知るには、このスマホのnuTubeでTwitchにサインインしてください。</string>
+    <string name="phone_alerts_live">%1$sが配信中</string>
+    <string name="phone_alerts_connect_tv">テレビを接続</string>
+    <string name="phone_alerts_connect_tv_sub">テレビのリマインダーとチームも対象になり、通知をタップするとテレビで開きます。</string>
+    <string name="phone_alerts_open_tv">テレビで開く</string>
+    <string name="phone_alerts_watch_here">ここで見る</string>
+    <string name="phone_alerts_opening">テレビで開いています</string>
+    <string name="phone_alerts_no_tv">テレビが応答しないため、ここで開きます</string>
+</resources>

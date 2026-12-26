@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Obvestila</string>
+    <string name="phone_alerts_starts">Začetek ob %1$s</string>
+    <string name="phone_alerts_starts_on">Začetek ob %1$s na %2$s</string>
+    <string name="phone_alerts_allow">Dovoli obvestila</string>
+    <string name="phone_alerts_allow_sub">Android jih za to aplikacijo blokira. Tapnite, da odprete njene nastavitve.</string>
+    <string name="phone_alerts_shows">Oddaje</string>
+    <string name="phone_alerts_shows_sub">5 minut pred oddajo z opomnikom ali novo epizodo serije z vklopljenim zvončkom.</string>
+    <string name="phone_alerts_games">Tekme</string>
+    <string name="phone_alerts_games_sub">Pred tekmami vaših ekip ali tekmo z opomnikom. Koliko prej, izberete v nastavitvah Športa.</string>
+    <string name="phone_alerts_twitch_sub">Ko kanal, ki mu sledite, začne oddajati v živo. Lahko zamuja do 15 minut, med spanjem telefona tudi dlje.</string>
+    <string name="phone_alerts_twitch_signed_out">Prijavite se v Twitch v nuTube v tem telefonu, da izveste, kdaj kanal, ki mu sledite, oddaja v živo.</string>
+    <string name="phone_alerts_live">%1$s oddaja v živo</string>
+    <string name="phone_alerts_connect_tv">Poveži televizor</string>
+    <string name="phone_alerts_connect_tv_sub">Potem štejejo tudi opomniki in ekipe s televizorja, dotik obvestila pa ga odpre tam.</string>
+    <string name="phone_alerts_open_tv">Odpri na TV-ju</string>
+    <string name="phone_alerts_watch_here">Glej tukaj</string>
+    <string name="phone_alerts_opening">Odpiranje na televizorju</string>
+    <string name="phone_alerts_no_tv">Televizor se ni odzval, zato se odpira tukaj</string>
+</resources>
