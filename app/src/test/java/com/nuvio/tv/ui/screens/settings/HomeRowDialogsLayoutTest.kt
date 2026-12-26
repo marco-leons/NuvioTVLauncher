@@ -114,13 +114,13 @@ class HomeRowDialogsLayoutTest {
         val order = mockk<CatalogOrderViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(CatalogOrderUiState(isLoading = false, items = (0..5).map {
                 CatalogOrderItem(
-                    key = "$it", disableKey = "$it", catalogName = "A Catalog With Quite A Long Name $it", addonName = "Some Add-on", addonId = "addon", typeLabel = "Movie",
+                    key = "$it", disableKey = "$it", catalogName = "A Catalog With Quite A Long Name $it", addonName = "Some Add-on", addonId = if (it == 3) "" else "addon", typeLabel = "Movie",
                     isDisabled = it == 2, canMoveUp = it > 0, canMoveDown = it < 5, canMove = true, liveRow = music.takeIf { _ -> it == 0 }
                 )
             }))
         }
         val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) {
-            every { pictures } returns MutableStateFlow(mapOf("1" to List(5) { "file:///none$it.jpg" }))
+            every { pictures } returns MutableStateFlow(listOf("1", "3").associateWith { List(5) { "file:///none$it.jpg" } })
         }
         val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }

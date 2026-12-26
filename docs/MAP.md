@@ -811,7 +811,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
-- `ArrangeHomeParts.kt`: RowPictures(), RowActions, RowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
+- `ArrangeHomeParts.kt`: RowPictures(), NoRowMenu(), RowActions, RowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
 - `ArrangeHomeViewModel.kt`: ROW_PICTURES, ArrangeHomeViewModel, canRemove, canRename
 
 ## tv/ui/screens/addrow
@@ -1935,6 +1935,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuestVideos.kt`: GuestVideos, asSong()
 - `InAppMusic.kt`: InAppMusic
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
+- `MusicArtistPicture.kt`: ArtistPicture, rememberArtistPicture(), ArtistPictureBackdrop(), ArtistPicturePanel(), artistNames()
 - `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop, knownArtistId
 - `MusicCast.kt`: MusicRemote, MusicCast, MusicSource
@@ -2017,6 +2018,7 @@ shared helpers: `docs/HELPERS.md`.
 ## music-tv/test/com/nuvio/tv/music
 
 - `GuestModeTest.kt`: GuestModeTest
+- `MusicArtistPictureTest.kt`: MusicArtistPictureTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
