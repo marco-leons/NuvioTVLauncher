@@ -42,6 +42,7 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.DiscoverGroupItem
 import com.nuvio.tv.ui.screens.discover.DiscoverPickerViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.tryRequestFocus
 
 /** The pages of Add Row, in the order of its list. */
 internal enum class AddRowPage(@StringRes val title: Int) {
@@ -80,6 +81,8 @@ fun AddRowScreen(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         NuvioPageTop(stringResource(R.string.add_row_title), subtitle = stringResource(if (full) R.string.add_row_full else R.string.add_row_subtitle))
+        // For when the highlighted card is about to go away: the highlight would fall on Discover and open that page.
+        val toPageName: () -> Unit = { first.tryRequestFocus() }
         val pages: @Composable () -> Unit = {
             AddRowPage.entries.forEach { one ->
                 DiscoverGroupItem(
@@ -100,8 +103,8 @@ fun AddRowScreen(
             Box(Modifier.weight(1f).fillMaxHeight()) {
                 when (page) {
                     AddRowPage.DISCOVER -> AddDiscoverRows(viewModel, slices)
-                    AddRowPage.PUBLIC_LISTS -> AddPublicLists(viewModel)
-                    AddRowPage.COLLECTIONS -> AddCollections(viewModel, order, packs)
+                    AddRowPage.PUBLIC_LISTS -> AddPublicLists(viewModel, toPageName)
+                    AddRowPage.COLLECTIONS -> AddCollections(viewModel, order, packs, toPageName)
                     AddRowPage.OWN -> AddOwnFilters(viewModel)
                     AddRowPage.ADDONS -> AddAddonRows(order)
                     AddRowPage.LIVE_SPORTS -> AddOwnRows(HomeRowSection.LIVE_SPORTS, ownRows)

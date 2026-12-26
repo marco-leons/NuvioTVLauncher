@@ -36,8 +36,10 @@ private const val COVERS = 3
 
 private fun List<Collection>.covers(): List<String> = flatMap { it.folders }.mapNotNull { it.coverImageUrl?.ifBlank { null } }.take(COVERS)
 
-/** The packs people share, each a card that opens it. */
-internal fun LazyGridScope.packCards(states: Map<CollectionPack, PackState>, onOpen: (CollectionPack) -> Unit, onRetry: () -> Unit) =
+/** The packs people share, each a card that opens it. [closed]: the one opened last, whose card [card] gives the highlight back to. */
+internal fun LazyGridScope.packCards(
+    states: Map<CollectionPack, PackState>, closed: CollectionPack?, card: FocusRequester, onOpen: (CollectionPack) -> Unit, onRetry: () -> Unit
+) =
     items(CollectionPack.entries, key = { "pack:$it" }) { pack ->
         val state = states[pack]
         val collections = state?.collections
@@ -47,7 +49,11 @@ internal fun LazyGridScope.packCards(states: Map<CollectionPack, PackState>, onO
             else -> pluralStringResource(R.plurals.add_row_collections, collections.size, collections.size) + " · " +
                 collections.sumOf { it.folders.size }.let { pluralStringResource(R.plurals.music_folder_count, it, it) }
         }
-        AddRowCard(pack.title, line, collections.orEmpty().covers(), added = false, opens = true, onClick = { if (state?.failed == true) onRetry() else onOpen(pack) })
+        AddRowCard(
+            pack.title, line, collections.orEmpty().covers(), added = false, opens = true,
+            modifier = if (pack == closed) Modifier.focusRequester(card) else Modifier,
+            onClick = { if (state?.failed == true) onRetry() else onOpen(pack) }
+        )
     }
 
 /** One pack opened: its collections, to add one by one or all at once. */

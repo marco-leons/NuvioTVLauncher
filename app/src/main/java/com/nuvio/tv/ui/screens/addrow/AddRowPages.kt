@@ -14,6 +14,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -25,6 +26,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -49,6 +51,7 @@ import com.nuvio.tv.ui.components.TabLine
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
 import com.nuvio.tv.ui.screens.addon.CatalogOrderViewModel
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.DiscoverPickerViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -80,7 +83,7 @@ internal fun AddDiscoverRows(viewModel: AddRowViewModel, slices: DiscoverPickerV
 }
 
 @Composable
-internal fun AddPublicLists(viewModel: AddRowViewModel) = AddRowPageColumn {
+internal fun AddPublicLists(viewModel: AddRowViewModel, toPageName: () -> Unit) = AddRowPageColumn {
     LaunchedEffect(Unit) { viewModel.openLists() }
     val state by viewModel.publicLists.collectAsState()
     val site by viewModel.site.collectAsState()
@@ -90,18 +93,22 @@ internal fun AddPublicLists(viewModel: AddRowViewModel) = AddRowPageColumn {
         listOf<Pair<PublicListSite?, String>>(null to stringResource(R.string.add_row_all_sites)) + PublicListSite.entries.map { it to it.label },
         site, viewModel::pickSite
     )
-    AddRowResults(state, onRetry = { viewModel.findLists(state.query, now = true) }) {
+    AddRowResults(state, onRetry = { toPageName(); viewModel.findLists(state.query, now = true) }) {
         listCards(state.cards, added, viewModel)
     }
 }
 
 /** The collections the viewer made, the packs others share, and film series. */
 @Composable
-internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewModel, packs: CollectionPacksViewModel) = AddRowPageColumn {
+internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewModel, packs: CollectionPacksViewModel, toPageName: () -> Unit) = AddRowPageColumn {
     LaunchedEffect(Unit) { viewModel.openSeries(); packs.open() }
     var openPack by rememberSaveable { mutableStateOf<CollectionPack?>(null) }
+    var closed by remember { mutableStateOf<CollectionPack?>(null) }
+    val card = remember { FocusRequester() }
+    val grid = rememberLazyGridState()
+    LaunchedEffect(openPack) { if (openPack == null && closed != null) card.requestFocusAfterFrames() }
     openPack?.let { pack ->
-        AddPackCollections(pack, packs, onBack = { openPack = null })
+        AddPackCollections(pack, packs, onBack = { toPageName(); closed = pack; openPack = null })
         return@AddRowPageColumn
     }
     val packStates by packs.states.collectAsState()
@@ -114,15 +121,15 @@ internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewM
     val series = stringResource(R.string.add_row_film_series)
     AddRowSearch(state.query, stringResource(R.string.add_row_search_series)) { viewModel.findSeries(it) }
     val searching = state.query.isNotBlank()
-    if (searching && state.cards.isEmpty()) AddRowResults(state, onRetry = { viewModel.findSeries(state.query, now = true) }) {}
-    else AddRowGrid {
+    if (searching && state.cards.isEmpty()) AddRowResults(state, onRetry = { toPageName(); viewModel.findSeries(state.query, now = true) }) {}
+    else AddRowGrid(state = grid) {
         if (!searching) {
             if (own.isNotEmpty()) {
                 heading(yours)
                 homeItems(own, order)
             }
             heading(shared)
-            packCards(packStates, onOpen = { openPack = it }, onRetry = packs::open)
+            packCards(packStates, closed, card, onOpen = { toPageName(); openPack = it }, onRetry = packs::open)
             if (state.cards.isNotEmpty()) heading(series)
         }
         listCards(state.cards, added, viewModel)

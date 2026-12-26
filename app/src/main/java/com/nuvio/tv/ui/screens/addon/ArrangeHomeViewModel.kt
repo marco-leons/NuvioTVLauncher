@@ -17,7 +17,6 @@ import com.nuvio.tv.core.sync.homeCatalogKey
 import com.nuvio.tv.data.local.CollectionsDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
-import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.enabledAddons
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.CatalogRepository
@@ -29,14 +28,13 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.mapNotNull
+import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import javax.inject.Inject
 
-private const val ROWS_AT_ONCE = 2
 internal const val ROW_PICTURES = 5
 
 /** What Arrange Home shows and does besides the order itself: a row's pictures, its name, taking it off, and the Apps row's apps. */
@@ -60,13 +58,18 @@ class ArrangeHomeViewModel @Inject constructor(
     /** The first posters of the rows seen so far, by the row's key. */
     val pictures: StateFlow<Map<String, List<String>>> = _pictures.asStateFlow()
     private val asked = HashSet<String>()
-    private val lanes = Semaphore(ROWS_AT_ONCE)
+    private val addons = combine(addonRepository.getInstalledAddons(), serverCatalog.addons, builtInCatalogs.addons) { own, servers, builtIn ->
+        own.enabledAddons() + servers + builtIn
+    }.shareIn(viewModelScope, SharingStarted.Lazily, replay = 1)
 
-    /** Loads a row's pictures once, when it comes on screen. A row that can't be read simply has none. */
+    /**
+     * Loads a row's pictures once. The page asks from its top row down, and that is the order they go out in; no row
+     * waits for another. A row that can't be read simply has none.
+     */
     fun wantPictures(item: CatalogOrderItem) {
         if (item.liveRow != null || !asked.add(item.key)) return
         viewModelScope.launch {
-            val found = lanes.withPermit { if (item.addonId.isEmpty()) folderPictures(item.key) else catalogPictures(item) }
+            val found = if (item.addonId.isEmpty()) folderPictures(item.key) else catalogPictures(item)
             if (found.isNotEmpty()) _pictures.update { it + (item.key to found.take(ROW_PICTURES)) }
         }
     }
@@ -77,11 +80,10 @@ class ArrangeHomeViewModel @Inject constructor(
     }
 
     private suspend fun catalogPictures(item: CatalogOrderItem): List<String> {
-        val addons: List<Addon> = combine(addonRepository.getInstalledAddons(), serverCatalog.addons, builtInCatalogs.addons) { own, servers, builtIn ->
-            own.enabledAddons() + servers + builtIn
+        val (addon, catalog) = addons.mapNotNull { all ->
+            val addon = all.firstOrNull { it.id == item.addonId }
+            addon?.catalogs?.firstOrNull { homeCatalogKey(addon.id, it.apiType, it.id) == item.key }?.let { addon to it }
         }.first()
-        val addon = addons.firstOrNull { it.id == item.addonId } ?: return emptyList()
-        val catalog = addon.catalogs.firstOrNull { homeCatalogKey(addon.id, it.apiType, it.id) == item.key } ?: return emptyList()
         val answer = catalogs.getCatalog(addon.baseUrl, addon.id, addon.displayName, catalog.id, catalog.name, catalog.apiType)
             .first { it !is NetworkResult.Loading }
         return (answer as? NetworkResult.Success)?.data?.items.orEmpty().mapNotNull { it.poster }

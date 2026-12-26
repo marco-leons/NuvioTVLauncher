@@ -16,7 +16,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -104,9 +106,10 @@ internal fun AddRowMark(added: Boolean, modifier: Modifier = Modifier) {
 
 /** The grid of cards every page of Add Row has, with room for a highlighted card at its edges. */
 @Composable
-internal fun AddRowGrid(modifier: Modifier = Modifier, content: LazyGridScope.() -> Unit) = LazyVerticalGrid(
+internal fun AddRowGrid(modifier: Modifier = Modifier, state: LazyGridState = rememberLazyGridState(), content: LazyGridScope.() -> Unit) = LazyVerticalGrid(
     columns = GridCells.Adaptive(mobileDp(230.dp, 160.dp)),
     modifier = modifier.fillMaxSize(),
+    state = state,
     contentPadding = PaddingValues(mobileDp(NuvioTheme.spacing.lg, NuvioTheme.spacing.xs)),
     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
