@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Voting on what a Watch Party watches next (core/party/PartyVote.kt). -->
+    <string name="party_vote_switch">Vote in a Watch Party</string>
+    <string name="party_vote_switch_sub">Everyone in a Watch Party picks a title from their Library and votes, and the host plays the winner. Each person needs this switched on.</string>
+    <string name="party_vote">Vote on What to Watch</string>
+    <string name="party_vote_sub">Everyone picks a title, and the host plays the winner</string>
+    <string name="party_vote_empty">Nobody has picked a title yet</string>
+    <string name="party_vote_how">Press a title to vote for it</string>
+    <string name="party_vote_add">Pick a Title</string>
+    <string name="party_vote_change">Change My Pick</string>
+    <string name="party_vote_pick">Pick a Title</string>
+    <string name="party_vote_pick_sub">From your Library. A show starts at the episode you\'re at.</string>
+    <string name="party_vote_no_titles">Your Library is empty. Save a title there to pick it.</string>
+    <string name="party_vote_by">Picked by %1$s</string>
+    <string name="party_vote_yours">Your vote</string>
+    <plurals name="party_vote_count">
+        <item quantity="one">%1$d vote</item>
+        <item quantity="other">%1$d votes</item>
+    </plurals>
+    <string name="party_vote_play">Play the Winner</string>
+    <string name="party_vote_play_sub">With the same number of votes, one is drawn by lot</string>
+</resources>

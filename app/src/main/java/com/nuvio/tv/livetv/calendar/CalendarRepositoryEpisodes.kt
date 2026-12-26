@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.ratinglimit.RatedTitle
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.idLike
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -252,6 +254,7 @@ fun CalendarRepository.loadAiring(day: LocalDate = LocalDate.now(), force: Boole
             }
             .distinctBy { it.key }
             .sortedWith(compareBy<CalendarEntry> { it.streaming }.thenBy { it.airMs ?: Long.MAX_VALUE }.thenBy { it.title })
+            .withinAgeLimit(context) { RatedTitle(it.contentId, it.type) }
         _airing.value = AiringToday(day, withGuide(entries, s), false, null)
         // Then the wide pictures TMDB has for shows TVmaze only had a poster for, a few at a time.
         val missing = entries.filter { it.background == null && !sources.backdropLooked(it.contentId) }.map { it.contentId }.distinct()

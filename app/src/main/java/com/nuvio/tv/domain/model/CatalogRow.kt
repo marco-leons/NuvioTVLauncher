@@ -107,7 +107,8 @@ fun CatalogRow.mergeCatalogPage(
     return page.copy(
         items = mergedItems,
         hasMore = hasMore,
-        currentPage = currentPage + 1,
+        // Further on when the page was read together with the ones after it (an age limit does that).
+        currentPage = maxOf(currentPage + 1, page.currentPage),
         nextSkip = advancedSkip,
         consecutiveDuplicatePages = duplicatePageCount
     )

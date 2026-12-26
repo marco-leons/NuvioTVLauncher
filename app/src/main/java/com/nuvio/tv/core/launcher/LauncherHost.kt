@@ -104,6 +104,7 @@ class LauncherHost(
     fun onCreate(savedInstanceState: Bundle?, intent: Intent?) {
         LauncherInFront.observe(activity)
         com.nuvio.tv.core.profile.KidsTime.start(activity)
+        com.nuvio.tv.core.badges.BadgeNews.start(activity)
         LauncherWatchedGameAlerts.start(activity)
         if (savedInstanceState == null) {
             captureHomeRequestIntent(intent, fromNewIntent = false)

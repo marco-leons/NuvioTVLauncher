@@ -286,6 +286,7 @@ internal fun NavGraphBuilder.playerDestination(
             }
         )
     ) { backStackEntry ->
+        if (!ageLimitAllows(backStackEntry.arguments?.getString("contentId"), backStackEntry.arguments?.getString("contentType")) { navController.popBackStack() }) return@composable
         fun popBackToStream(): Boolean {
             val autoPlayNavigation = backStackEntry.arguments
                 ?.getString("autoPlayNav")

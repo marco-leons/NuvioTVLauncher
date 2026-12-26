@@ -142,6 +142,10 @@ shared helpers: `docs/HELPERS.md`.
 - `AllDebridCloudLibraryProviderApi.kt`: AllDebridCloudLibraryProviderApi, toCloudFiles()
 - `RealDebridCloudLibraryProviderApi.kt`: RealDebridCloudLibraryProviderApi, cloudFiles(), cloudResult()
 
+## tv/core/color
+
+- `ColorHelp.kt`: ColorSight, COLOR_HELP, ColorHelp
+
 ## tv/core/debrid
 
 - `AllDebridSignIn.kt`: AllDebridSignIn
@@ -328,6 +332,16 @@ shared helpers: `docs/HELPERS.md`.
 - `TvLink.kt`: LinkedTv, TvLinkState, TvMessage, TvLink
 - `TvLinkDialer.kt`: TvLinkDialer, TvPairing
 
+## tv/core/phonesound
+
+- `PhoneSound.kt`: LISTEN_ON_PHONE, SoundPiece, SoundClock, PhoneSound
+- `PhoneSoundFeature.kt`: PhoneSoundFeature, PhoneSoundModule
+- `PhoneSoundPlayer.kt`: ListenState, PhoneSoundPlayer
+- `PhoneSoundService.kt`: PhoneSoundService
+- `PhoneSoundSink.kt`: PhoneSoundSink
+- `PhoneSoundTrack.kt`: PhoneSoundTrack
+- `SoundTiming.kt`: TvClock, SoundAligner
+
 ## tv/core/player
 
 - `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
@@ -345,6 +359,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FrameRateHls.kt`: HlsMediaSegment, HlsMediaPlaylist, isHlsSource(), withFallbackVideoSize(), decodeInlineHlsPlaylist(), percentDecodeDataUriPayload(), looksLikeHlsPlaylistText(), fileStartsWithHlsPlaylist(), readPlaylistTextIfPlaylist(), fetchHttpRangeBytes(), +27
 - `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
 - `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithFfmpegFromLocalFile(), detectFrameRateWithFfmpeg(), detectFrameRateWithExtractor(), shouldUseFfmpegProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
+- `LighterSources.kt`: LIGHTER_SOURCES, LighterSources, lighterFirst()
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
 - `StreamThroughputStore.kt`: StreamThroughputStore
 
@@ -362,7 +377,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/ratinglimit
 
 - `RatingLimit.kt`: RatingLimit, ratingRank(), usFilmCertification(), RatingLimitEntryPoint, ratingLimitGate(), ratingLimitGateOrNull(), ratingTitleKey()
-- `RatingLimitGate.kt`: TitleRating, RatingLimitGate
+- `RatingLimitGate.kt`: TitleRating, RatedTitle, RatingLimitGate
 
 ## tv/core/server
 
@@ -437,6 +452,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/repository
 
+- `AnimeFiller.kt`: MARK_FILLER, AnimeFiller, AnimeFillerEntryPoint, rememberFiller()
 - `WatchProgressRepositoryHistory.kt`: addonEpisodeVideoId(), resolveAddonContentType(), removeFromHistoryInternal(), removeFromHistoryBatchInternal(), emitAddonWatchedEvents(), markAsCompletedInternal(), markAsCompletedBatchInternal(), resolveRemoteDeleteKeys()
 - `WatchProgressRepositoryMetadata.kt`: canAttemptMetadata(), recordMetadataAttempt(), hydrateMetadata(), fetchContentMetadata(), enrichWithMetadata(), hydrateProgressArtwork(), parseRuntimeToMs()
 - `WatchProgressRepositoryProviders.kt`: acknowledgeReportedProviderMarks(), pendingMarksReportedBy(), activeProgressProviderFlow(), profileProgressProviderFlow(), activeProgressProvider(), connectedProgressProviders(), isMalformedNextUpSeedContentId()
@@ -565,6 +581,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/ondemand
 
+- `NewEpisodeDownloads.kt`: NEW_EPISODE_DOWNLOADS, NewEpisodeShows, pickId, NewEpisodeDownloads
+- `NewEpisodeShowsRow.kt`: NewEpisodeShowsRow()
 - `OnDemandDatabaseEpisodes.kt`: createM3uEpisodeTable(), replaceM3uEpisodes(), clearM3uEpisodes(), m3uEpisodes()
 - `OnDemandDatabaseGenres.kt`: needingGenres(), countNeedingGenres(), setGenre(), fillGenre(), genres(), replaceGenreFile(), hasGenreFile(), needsTidyGenres(), hasMatchGenresToUse(), tagTidyGenres(), +2
 - `OnDemandDatabaseImport.kt`: categoryName(), fingerprint(), replace(), removeExcept()
@@ -719,6 +737,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
 - `MobileLinkSignIn.kt`: MobileLinkSignIn()
+- `MobileListen.kt`: ListenHere(), ListenCard()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
@@ -1175,6 +1194,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), recentAppsActionOption(), nowPlayingActionOptions()
 - `ButtonMapperScreen.kt`: ButtonMapperSettingsContent()
 - `ButtonMapperViewModel.kt`: ButtonMapperViewModel
+- `CheckMyDevice.kt`: CheckMyDeviceRow(), LineVerdict, InternetRow(), SoundCheck(), toneSamples()
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
@@ -1213,6 +1233,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsTabs.kt`: SettingsTabsOption, LocalSettingsTabbed, SettingsTabs, rememberSettingsTabs(), SettingsTabRow(), SettingsTabStrip()
 - `ShareSetupDialogs.kt`: ShareSetupStep, shareSetupRows(), ShareSetupDialogs(), ChooseSharedDialog(), ChooseLoadedDialog()
 - `ShareSetupViewModel.kt`: ShareSetupMessage, ReceivedSetup, ShareSetupViewModel
+- `TestPictures.kt`: TestPicture, TestPicturesRow(), TestPictures(), squareLevels()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
@@ -1404,6 +1425,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CloudDebridLibraryTest.kt`: CloudDebridLibraryTest
 
+## app/src/test/java/com/nuvio/tv/core/color
+
+- `ColorHelpTest.kt`: ColorHelpTest
+
 ## app/src/test/java/com/nuvio/tv/core/deeplink
 
 - `AreaLinkTest.kt`: AreaLinkTest
@@ -1509,9 +1534,14 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PhoneLinkTest.kt`: PhoneLinkTest
 
+## app/src/test/java/com/nuvio/tv/core/phonesound
+
+- `PhoneSoundTest.kt`: PhoneSoundTest
+
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
+- `LighterSourcesTest.kt`: LighterSourcesTest
 
 ## app/src/test/java/com/nuvio/tv/core/profile
 
@@ -1555,6 +1585,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
 
 - `ServerExternalPlaybackTest.kt`: ServerExternalPlaybackTest
+
+## app/src/test/java/com/nuvio/tv/data/repository
+
+- `AnimeFillerTest.kt`: AnimeFillerTest
 
 ## app/src/test/java/com/nuvio/tv/domain/model
 
@@ -1607,6 +1641,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
 - `MuiTidyCardsTest.kt`: MuiTidyCardsTest
+- `NewEpisodeDownloadsTest.kt`: NewEpisodeDownloadsTest
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
 - `OnDemandVisibilityTest.kt`: OnDemandVisibilityTest
 - `VodTitleKeysTest.kt`: VodTitleKeysTest
@@ -2250,6 +2285,12 @@ shared helpers: `docs/HELPERS.md`.
 - `DeviceSessionRegistration.kt`: DeviceClientMetadata, DeviceSessionRegistration, buildDeviceRegistrationParams(), currentDeviceClientMetadata(), selectDeviceName(), formatDeviceName()
 - `SupabaseAuthSession.kt`: importTokenResponse(), toUserSession()
 
+## tv/core/badges
+
+- `BadgeFinder.kt`: BadgeFinder
+- `BadgeNews.kt`: BadgeNews
+- `Badges.kt`: BADGES, Badge, ShowFacts, FilmSeries, watchedEpisodes(), showBadge(), filmBadge(), toJson(), toShowFacts(), toFilmSeries()
+
 ## tv/core/build
 
 - `TrailerPlaybackMode.kt`: TrailerPlaybackMode
@@ -2271,10 +2312,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CloudLibraryRepository.kt`: CloudLibraryRepository
 - `PremiumizeCloudLibraryProviderApi.kt`: PremiumizeCloudLibraryProviderApi, premiumizeCloudItemsFromFiles()
 - `TorboxCloudLibraryProviderApi.kt`: TorboxCloudLibraryProviderApi, toCloudLibraryItem(), toCloudLibraryFile(), torboxRequestIdParameterName(), scalarString(), isPlayableCloudFile()
-
-## tv/core/color
-
-- `ColorHelp.kt`: ColorSight, COLOR_HELP, ColorHelp
 
 ## tv/core/debrid
 
@@ -2362,17 +2399,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PartyRepository.kt`: PartyRepository, normalizePartyCode(), isValidPartyCode(), formatPartyCode(), PARTY_CODE_LENGTH, PARTY_CODE_ALPHABET
 - `PartySourceMatch.kt`: matches()
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync
+- `PartyVote.kt`: PARTY_VOTE, PartyBallot, PartyCandidate, partyCandidates(), partyWinner(), partyEpisode()
 - `StalkerPartyPrivacy.kt`: redactStalkerPartyMedia()
-
-## tv/core/phonesound
-
-- `PhoneSound.kt`: LISTEN_ON_PHONE, SoundPiece, SoundClock, PhoneSound
-- `PhoneSoundFeature.kt`: PhoneSoundFeature, PhoneSoundModule
-- `PhoneSoundPlayer.kt`: ListenState, PhoneSoundPlayer
-- `PhoneSoundService.kt`: PhoneSoundService
-- `PhoneSoundSink.kt`: PhoneSoundSink
-- `PhoneSoundTrack.kt`: PhoneSoundTrack
-- `SoundTiming.kt`: TvClock, SoundAligner
 
 ## tv/core/player
 
@@ -2399,7 +2427,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LetterboxDetector.kt`: LetterboxDetector, LetterboxSampler, LetterboxTracker
 - `LetterboxRenderPolicy.kt`: PlayerWindowBackdrop
 - `LibassWorkerPolicy.kt`: LibassWorkerPolicy
-- `LighterSources.kt`: LIGHTER_SOURCES, LighterSources, lighterFirst()
 - `LocalTrailerPlayerPool.kt`: LocalTrailerPlayerPool
 - `MatroskaAfrProbe.kt`: MatroskaAfrProbe
 - `MovieStartupTrace.kt`: MovieSourceFailure, MovieStartupStep, MovieStartupTrace
@@ -2467,6 +2494,10 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/qr
 
 - `QrCodeGenerator.kt`: QrCodeGenerator
+
+## tv/core/ratinglimit
+
+- `AgeLimitLists.kt`: ageLimitNeedsPin(), ratedTitle(), withinAgeLimit(), libraryWithinAgeLimit()
 
 ## tv/core/recommendations
 
@@ -2862,7 +2893,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonEpisodeListService.kt`: AddonEpisodeListService
 - `AddonEventDispatcher.kt`: AddonPlayerAction, AddonLibraryAction, AddonPlayerEventTarget, ADDON_PLAYER_RESOURCE, ADDON_LIBRARY_RESOURCE, isTrackingAddon, AddonEventDispatcher, libraryVideoIdChunks(), buildAddonEventUrl()
 - `AddonRepositoryImpl.kt`: AddonRepositoryImpl
-- `AnimeFiller.kt`: MARK_FILLER, AnimeFiller, AnimeFillerEntryPoint, rememberFiller()
 - `CatalogRepositoryImpl.kt`: CatalogRepositoryImpl
 - `EpisodeRatingsAlignment.kt`: AddonEpisodeAirDate, ExternalEpisodeRating, alignEpisodeRatings()
 - `GitHubContributorsRepository.kt`: GitHubContributor, GitHubContributorsRepository
@@ -3248,9 +3278,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiDownloads.kt`: MUI_DL_ALL, MUI_DL_MOVIES, MUI_DL_SERIES, MUI_DL_VIDEOS, MUI_DL_MUSIC, MuiDownloadsHeader(), MuiDownloadingNow(), MuiDownloadsTab()
 - `MuiProviderTitle.kt`: MuiProviderTitle()
 - `MuiTidyPage.kt`: MuiTidyFocus, MuiTidyHeader(), MuiPlaylistButton(), MuiTidyBody(), MuiTidyPlaceholder(), FadeRoom()
-- `NewEpisodeDownloads.kt`: NEW_EPISODE_DOWNLOADS, NewEpisodeShows, pickId, NewEpisodeDownloads
-- `NewEpisodeShowsRow.kt`: NewEpisodeShowsRow()
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
+- `OnDemandAgeLimit.kt`: VodPage, firstPage(), withinAgeLimit(), vodRating(), ageLimitCode(), observeAgeLimit()
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
 - `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), PlaylistPicker(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
@@ -3582,10 +3611,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileListen.kt`: ListenHere(), ListenCard()
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3683,6 +3708,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
+- `AgeLimitGuard.kt`: NUTUBE_TYPE, AgeLimitEntryPoint, ageLimitAllows()
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost(), rootComposable()
@@ -3797,6 +3823,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
 
+## tv/ui/screens/experimental
+
+- `ProfilesExperimentalSettings.kt`: ProfilesExperimentsEntryPoint, PROFILE_EXPERIMENTS
+
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
@@ -3817,6 +3847,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeScreenFocusState.kt`: HomeScreenFocusState
 - `HomeUiState.kt`: HomeUiState, ContinueWatchingItem, shuffleFocusKey, opensDetails(), NextUpInfo, HomeRow, GridItem, HomeEvent, isUpcoming(), canMarkWatched(), +2
 - `HomeViewModel.kt`: HomeViewModel
+- `HomeViewModelAgeLimit.kt`: progressWithinAgeLimit(), ageLimitCode(), observeAgeLimitPipeline()
 - `HomeViewModelCatalogPipeline.kt`: OpeningCatalogLoad, observeCollectionsPipeline(), observeLiveRowsPipeline(), loadHomeCatalogOrderPreferencePipeline(), loadFollowAddonsOrderPipeline(), loadDisabledHomeCatalogPreferencePipeline(), loadCustomCatalogTitlesPipeline(), observeTmdbSettingsPipeline(), observeInstalledAddonsPipeline(), loadAllCatalogsPipeline(), +8
 - `HomeViewModelCatalogUtils.kt`: catalogKey(), buildHomeCatalogLoadSignature(), registerCatalogLoadJob(), cancelInFlightCatalogLoads(), hasAnyCatalogRows(), hasRenderableCatalogRows(), isCatalogOrderEmpty(), hasCatalogOrderEntries(), readCatalogRow(), replaceCatalogRow(), +21
 - `HomeViewModelContinueWatching.kt`: CW_MAX_RECENT_PROGRESS_ITEMS, CW_MAX_NEXT_UP_LOOKUPS, CW_MAX_NEXT_UP_CONCURRENCY, CW_MAX_ENRICHMENT_CONCURRENCY, CW_PROGRESS_DEBOUNCE_MS, ProgressSnapshot, ContinueWatchingSettingsSnapshot, CwDebugSession, deduplicateInProgress(), shouldTreatAsInProgressForContinueWatching(), +5
@@ -3854,6 +3885,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PartySettingsContent.kt`: PartySettingsContent()
 - `PartyUi.kt`: PartyPresenceState, PartyAvatar(), AvatarStack(), OpenSeat(), SeatsHero(), PulsingDot(), PartyNote(), ExperimentalNote(), presenceState(), behindMs(), +4
 - `PartyViewModel.kt`: PartyViewModel
+- `PartyVoteDialog.kt`: PartyVoteViewModel, PartyVoteRow(), PartyVoteDialog()
 
 ## tv/ui/screens/player
 
@@ -4096,6 +4128,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/profile
 
+- `AgeLimitsDialog.kt`: AgeLimitsDialog()
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
@@ -4121,7 +4154,6 @@ shared helpers: `docs/HELPERS.md`.
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()
 - `ChannelRowSettings.kt`: ChannelRowDialog()
-- `CheckMyDevice.kt`: CheckMyDeviceRow(), LineVerdict, InternetRow(), SoundCheck(), toneSamples()
 - `ContentDiscoverySettingsContent.kt`: ContentDiscoverySettingsContent()
 - `CustomThemeEditor.kt`: CustomThemeDialog(), CustomThemeEditor()
 - `DebridSettingsScreen.kt`: DebridSettingsContent(), DebridStreamPicker
@@ -4198,7 +4230,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SupporterMembershipPanel.kt`: PatreonMembershipUrl, SupporterMembershipPanel()
 - `SupportersContributorsScreen.kt`: SupportersContributorsScreen()
 - `SupportersContributorsViewModel.kt`: SupportersContributorsTab, SupportersContributorsUiState, SupportersContributorsViewModel
-- `TestPictures.kt`: TestPicture, TestPicturesRow(), TestPictures(), squareLevels()
 - `ThemeColorPicker.kt`: ThemeColorPicker()
 - `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent()
 - `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel

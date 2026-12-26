@@ -36,6 +36,7 @@ internal object LauncherSettingsSync {
         Store("launcher_apps_row", perProfile = true),
         Store("launcher_app_locks"),
         Store("launcher_kids_time", local = com.nuvio.tv.core.profile.KidsTime.LOCAL_KEYS),
+        Store(com.nuvio.tv.core.ratinglimit.RatingLimitGate.PREFS),
         // The picture itself is on this TV only.
         Store("launcher_apps_row_backdrop", local = setOf("wallpaper_file")),
         Store("launcher_clock"),
@@ -209,6 +210,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.launcher.LauncherMenuLogo.reload(context)
         com.nuvio.tv.launcher.ExperimentalSettings.reload(context)
+        com.nuvio.tv.core.ratinglimit.ratingLimitGateOrNull(context)?.reload()
         com.nuvio.tv.ui.screens.player.PlayerButtons.reload()
         com.nuvio.tv.core.notification.MutedApps.reload(context)
         com.nuvio.tv.ui.screens.settings.SettingsTabsOption.reload(context)

@@ -147,6 +147,7 @@ class OnDemandViewModel @Inject constructor(
             }
         }
         viewModelScope.launch { repository.version.collect { reload() } }
+        observeAgeLimit()
         // New genres from the background fill: refresh the lists, keep your place.
         viewModelScope.launch { repository.genreUpdates.drop(1).collect { refreshGenres() } }
         // Tidy View: a fresher trending list or new directors came in: redraw the page.
@@ -355,7 +356,7 @@ class OnDemandViewModel @Inject constructor(
             val allowed = shownGroups.mapTo(HashSet()) { it.uid }
             val readSpecs = shownGroups.associate { c -> c.uid to HomeRowReadSpec(repository.version.value, c,
                 VodSort.parse(user.vodSorts[c.uid]) ?: VodSort.parse(s.vodDefaultSort) ?: (VodSort.DEFAULT to 1L),
-                s.vodMergeDuplicates, s.vodHideNonEnglish, tidyExtra[c.uid].orEmpty() + "|" + (if (TidyIds.isTidy(c)) "${tidyExclude.hashCode()}|$tidyPlaylist" else "0")) }
+                s.vodMergeDuplicates, s.vodHideNonEnglish, ageLimitCode() + "|" + tidyExtra[c.uid].orEmpty() + "|" + (if (TidyIds.isTidy(c)) "${tidyExclude.hashCode()}|$tidyPlaylist" else "0")) }
             val changed = readSpecs.filter { (uid, spec) -> homeReadSpecs[uid] != spec }.keys
             if (homeReadSpecs.isNotEmpty() && homeReadSpecs != readSpecs) {
                 // A saved far-card position belongs to its old query. Re-anchor only
@@ -703,7 +704,7 @@ class OnDemandViewModel @Inject constructor(
                 val raw = readHomePage(c, HOME_PAGE, offset, sort, seed)
                 offset += raw.size
                 if (raw.size < HOME_PAGE) ended = true
-                more = dedupe(have, raw)
+                more = dedupe(have, withinAgeLimit(raw))
                 if (more.isNotEmpty() || ended || ++pages >= 40) break
             }
             primePosters(more)
@@ -828,7 +829,7 @@ class OnDemandViewModel @Inject constructor(
                     val (_, raw) = readHomeRow(spec, offset, HOME_PAGE, user, s, cats, excluded, s.vodMergeDuplicates)
                     offset += raw.size
                     if (raw.size < HOME_PAGE) ended = true
-                    more = dedupe(have, withoutRemovedFromHome(raw, user, spec))
+                    more = dedupe(have, withoutRemovedFromHome(withinAgeLimit(raw), user, spec))
                     if (more.isNotEmpty() || ended || ++pages >= 20) break
                 }
                 primePosters(more)

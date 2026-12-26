@@ -12,9 +12,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -26,14 +29,19 @@ import javax.inject.Singleton
 private const val TAG = "RatingLimit"
 private const val KNOWN_KEEP_MS = 30L * 24 * 60 * 60 * 1000
 private const val UNKNOWN_KEEP_MS = 12L * 60 * 60 * 1000
-private const val KEEP_TITLES = 3000
-private const val LOOKUPS_AT_ONCE = 3
+/** The title wasn't found on TMDB, which a network that drops out also looks like: asked again soon. */
+private const val UNRESOLVED_KEEP_MS = 30L * 60 * 1000
+private const val KEEP_TITLES = 6000
+private const val LOOKUPS_AT_ONCE = 6
 
 data class TitleRating(val rank: Int?, val certification: String?)
 
+/** What a title's rating is found by: its own [id], else its [otherId] (IMDb or "tmdb:"), else the [ageRating] that came with it. */
+data class RatedTitle(val id: String, val type: String, val otherId: String? = null, val ageRating: String? = null)
+
 /**
- * Looks up US ratings for Discover: Family night keeps to PG and under, and a profile with a limit only sees picks that
- * fit it. No screen sets a limit yet, so [limits] stays empty until [setLimit] is called.
+ * Looks up US ratings. A profile with a limit only gets the titles that fit it, in every list and on every page (see
+ * AgeLimitLists), and Discover's Family night keeps to PG and under. A title without a US rating counts as not fitting.
  */
 @Singleton
 class RatingLimitGate @Inject constructor(
@@ -42,7 +50,7 @@ class RatingLimitGate @Inject constructor(
     private val tmdbService: TmdbService,
     private val profileManager: ProfileManager
 ) {
-    private val prefs by lazy { context.getSharedPreferences("discover_rating_limit", Context.MODE_PRIVATE) }
+    private val prefs by lazy { context.getSharedPreferences(PREFS, Context.MODE_PRIVATE) }
     private val _limits = MutableStateFlow<Map<Int, RatingLimit>>(emptyMap())
     val limits: StateFlow<Map<Int, RatingLimit>> = _limits.asStateFlow()
     @Volatile private var loaded = false
@@ -72,6 +80,15 @@ class RatingLimitGate @Inject constructor(
 
     fun activeLimit(): RatingLimit? = limitFor(profileManager.activeProfileId.value)
 
+    /** The limit of the profile in use, as it and the profile change. */
+    fun activeLimitFlow(): Flow<RatingLimit?> = combine(limits, profileManager.activeProfileId) { _, id -> limitFor(id) }.distinctUntilChanged()
+
+    /** Setup Sync wrote the limits: read them again. */
+    fun reload() {
+        loaded = false
+        ensureLoaded()
+    }
+
     fun setLimit(profileId: Int, limit: RatingLimit?) {
         ensureLoaded()
         prefs.edit().apply { if (limit == null) remove("p$profileId") else putString("p$profileId", limit.code) }.apply()
@@ -96,14 +113,21 @@ class RatingLimitGate @Inject constructor(
         items: List<T>,
         keepUnknown: Boolean = false,
         idOf: (T) -> Pair<String, String>
+    ): List<T> = keepWithin(limit, items, keepUnknown) { item -> idOf(item).let { (id, type) -> RatedTitle(id, type) } }
+
+    /** [keepFitting] for lists that know more of a title than its id. */
+    suspend fun <T> keepWithin(
+        limit: RatingLimit,
+        items: List<T>,
+        keepUnknown: Boolean = false,
+        titleOf: (T) -> RatedTitle
     ): List<T> {
         val gate = kotlinx.coroutines.sync.Semaphore(LOOKUPS_AT_ONCE)
         val fits = kotlinx.coroutines.coroutineScope {
             items.map { item ->
                 async {
-                    val (id, type) = idOf(item)
                     gate.withPermit {
-                        val rank = rating(id, type, save = false).rank
+                        val rank = rating(titleOf(item), save = false).rank
                         if (rank == null) keepUnknown else limit.allows(rank)
                     }
                 }
@@ -111,6 +135,22 @@ class RatingLimitGate @Inject constructor(
         }
         saveCache()
         return items.filterIndexed { index, _ -> fits[index] }
+    }
+
+    /** Whether [title] is already known to fit [limit], without asking TMDB. */
+    suspend fun fitsForSure(limit: RatingLimit, title: RatedTitle): Boolean =
+        cached(ratingTitleKey(title.id, title.type))?.let { limit.allows(it.optInt("rank", -1).takeIf { rank -> rank >= 0 }) } == true
+
+    /** The rating of [title], kept under its own id too, so a page opened with only that id finds the same one. */
+    suspend fun rating(title: RatedTitle, save: Boolean = true): TitleRating {
+        val own = rating(title.id, title.type, save = false)
+        val found = if (own.rank != null) own else {
+            val other = title.otherId?.takeIf { (it.startsWith("tt") || it.startsWith("tmdb:")) && it != title.id }?.let { rating(it, title.type, save = false) }
+            val better = other?.takeIf { it.rank != null } ?: ratingRank(title.ageRating)?.let { TitleRating(it, title.ageRating) }
+            better?.also { remember(ratingTitleKey(title.id, title.type), it) } ?: own
+        }
+        if (save) saveCache()
+        return found
     }
 
     suspend fun rating(contentId: String, contentType: String, save: Boolean = true): TitleRating {
@@ -125,13 +165,15 @@ class RatingLimitGate @Inject constructor(
             Log.w(TAG, "No rating: ${error.javaClass.simpleName}")
             return TitleRating(null, null)
         }
-        remember(key, found)
+        if (found == null) remember(key, TitleRating(null, null), at = System.currentTimeMillis() - UNKNOWN_KEEP_MS + UNRESOLVED_KEEP_MS)
+        else remember(key, found)
         if (save) saveCache()
-        return found
+        return found ?: TitleRating(null, null)
     }
 
-    private suspend fun lookUp(id: String, tv: Boolean): TitleRating {
-        val tmdb = tmdbService.ensureTmdbId(id, if (tv) "tv" else "movie")?.toIntOrNull() ?: return TitleRating(null, null)
+    /** Null when TMDB doesn't know the title or couldn't be asked which one it is. */
+    private suspend fun lookUp(id: String, tv: Boolean): TitleRating? {
+        val tmdb = tmdbService.ensureTmdbId(id, if (tv) "tv" else "movie")?.toIntOrNull() ?: return null
         val key = BuildConfig.TMDB_API_KEY
         val certification = if (tv) {
             val response = tmdbApi.getTvContentRatings(tmdb, key)
@@ -154,8 +196,8 @@ class RatingLimitGate @Inject constructor(
         entry.takeIf { age in 0 until keep }
     }
 
-    private suspend fun remember(key: String, rating: TitleRating) = cacheLock.withLock {
-        loadCache()[key] = JSONObject().put("rank", rating.rank ?: -1).put("cert", rating.certification ?: "").put("at", System.currentTimeMillis())
+    private suspend fun remember(key: String, rating: TitleRating, at: Long = System.currentTimeMillis()) = cacheLock.withLock {
+        loadCache()[key] = JSONObject().put("rank", rating.rank ?: -1).put("cert", rating.certification ?: "").put("at", at)
         cacheDirty = true
     }
 
@@ -185,5 +227,9 @@ class RatingLimitGate @Inject constructor(
         }
         cache = read
         return read
+    }
+
+    companion object {
+        const val PREFS = "discover_rating_limit"
     }
 }

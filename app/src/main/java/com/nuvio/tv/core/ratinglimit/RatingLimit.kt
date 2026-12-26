@@ -1,6 +1,6 @@
 package com.nuvio.tv.core.ratinglimit
 
-/** The highest rating Discover shows a limited profile, on one scale for films and series. */
+/** The highest rating a limited profile gets, on one scale for films and series. */
 enum class RatingLimit(val code: String, val highest: Int, val label: String, val discoverCeiling: Int) {
     PRESCHOOL("y", 0, "G · TV-Y", 0),
     YOUNG("g", 1, "G · TV-Y7 · TV-G", 0),

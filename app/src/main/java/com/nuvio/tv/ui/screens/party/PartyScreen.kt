@@ -422,6 +422,7 @@ private fun PartyContent(
                             leadingIcon = Icons.Rounded.PlayArrow,
                             modifier = Modifier.focusRequester(watchFocusRequester),
                         )
+                        PartyVoteRow(repository, party, onWatch)
                         PartyActions(
                             party = party,
                             onLeave = repository::leave,

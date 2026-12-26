@@ -3,6 +3,7 @@ package com.nuvio.tv.data.repository
 import com.nuvio.tv.R
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.ratinglimit.libraryWithinAgeLimit
 import com.nuvio.tv.core.sync.LibrarySyncService
 import com.nuvio.tv.core.tracking.LibraryMembershipLookup
 import com.nuvio.tv.core.tracking.TrackingListManager
@@ -143,6 +144,7 @@ class LibraryRepositoryImpl @Inject constructor(
                 }
             }
         }
+        .libraryWithinAgeLimit(appContext)
         .distinctUntilChanged()
 
     override val listTabs: Flow<List<LibraryListTab>> = sourceMode

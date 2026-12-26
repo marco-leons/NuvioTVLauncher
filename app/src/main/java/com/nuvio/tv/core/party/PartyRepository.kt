@@ -79,6 +79,10 @@ class PartyRepository @Inject constructor(
     private val _sharedStream = MutableStateFlow<PartyStream?>(null)
     val sharedStream: StateFlow<PartyStream?> = _sharedStream.asStateFlow()
 
+    private val _ballots = MutableStateFlow<Map<String, PartyBallot>>(emptyMap())
+    /** What each member picked and voted for next, by member. It starts over when the party's title changes. */
+    val ballots: StateFlow<Map<String, PartyBallot>> = _ballots.asStateFlow()
+
     private val _available = MutableStateFlow(serverConfiguration.capabilities.watchParty)
     val available: StateFlow<Boolean> = _available.asStateFlow()
 
@@ -207,6 +211,26 @@ class PartyRepository @Inject constructor(
         }
     }
 
+    /** Picks [media], as everyone's to vote for. */
+    fun pick(media: PartyMedia) = cast { it.copy(pick = media, vote = media.key) }
+
+    /** Votes for the pick with [mediaKey]. */
+    fun vote(mediaKey: String) = cast { it.copy(vote = mediaKey) }
+
+    private fun cast(change: (PartyBallot) -> PartyBallot) {
+        scope.launch {
+            val party = _state.value.party ?: return@launch
+            val ballot = change(_ballots.value[party.memberId] ?: PartyBallot(party.memberId))
+            _ballots.update { it + (party.memberId to ballot) }
+            sendBallot(party)
+        }
+    }
+
+    private suspend fun sendBallot(party: ActiveParty) {
+        val ballot = _ballots.value[party.memberId] ?: return
+        runCatching { channel?.send("vote", PartyApi.json.encodeToJsonElement(PartyBallot.serializer(), ballot).jsonObject) }
+    }
+
     fun publishPlayback(paused: Boolean, positionMs: Long, rate: Float) {
         val at = clock.nowMs()
         scope.launch { publish(paused = paused, positionMs = positionMs, rate = rate, waiting = false, at = at) }
@@ -218,6 +242,7 @@ class PartyRepository @Inject constructor(
             if (media == party.media || !party.isHost) return@launch
             val sameContent = media.key == party.media.key
             updateParty { it.copy(media = media) }
+            if (!sameContent) _ballots.value = emptyMap()
             val next = if (sameContent) {
                 _playback.value
             } else {
@@ -317,6 +342,7 @@ class PartyRepository @Inject constructor(
         localPresence = null
         _playback.value = null
         _sharedStream.value = null
+        _ballots.value = emptyMap()
         _state.value = PartyUiState()
     }
 
@@ -343,6 +369,7 @@ class PartyRepository @Inject constructor(
         runCatching { channel?.send("status", presence) }
         _playback.value?.let { current -> runCatching { channel?.send("state", encodePlayback(current)) } }
         if (party.isHost && party.sharing) _sharedStream.value?.let { sendStream(it) }
+        sendBallot(party)
         requestState(party)
     }
 
@@ -354,6 +381,7 @@ class PartyRepository @Inject constructor(
                 if (payload.string("member_id") == party.memberId) return
                 runCatching { channel?.send("status", encodePresence(ownPresence(party))) }
                 if (party.isHost && party.sharing) _sharedStream.value?.let { sendStream(it) }
+                sendBallot(party)
                 val current = _playback.value ?: return
                 runCatching { channel?.send("state", encodePlayback(current)) }
             }
@@ -385,6 +413,9 @@ class PartyRepository @Inject constructor(
                     ?.takeIf { it !is JsonNull }
                     ?.let { decode(it, PartyStream.serializer()) }
                     ?.takeIf { isShareableStreamUrl(it.url) }
+            }
+            "vote" -> decode(payload, PartyBallot.serializer())?.takeIf { it.memberId != party.memberId }?.let { ballot ->
+                _ballots.update { it + (ballot.memberId to ballot) }
             }
         }
     }
@@ -483,6 +514,7 @@ class PartyRepository @Inject constructor(
         if (changed) {
             _playback.value = playback?.takeIf { it.mediaKey == null || it.mediaKey == media.key }
             if (_sharedStream.value?.mediaKey != media.key) _sharedStream.value = null
+            _ballots.value = emptyMap()
             ignoredWaiting.clear()
             waitStartedAt = null
             _events.tryEmit(PartyEvent.MediaChanged(media))

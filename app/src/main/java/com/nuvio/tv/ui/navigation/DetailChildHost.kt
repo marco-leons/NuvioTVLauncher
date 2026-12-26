@@ -239,6 +239,7 @@ internal fun DetailChildHost(
                     )
                 ) { nestedEntry ->
                     val nestedArgs = nestedEntry.arguments
+                    if (!ageLimitAllows(nestedArgs?.getString("itemId"), nestedArgs?.getString("itemType")) { childNav.popBackStack() }) return@composable
                     MetaDetailsScreen(
                         viewModel = hiltViewModel(nestedEntry),
                         heroBackdropUrl = nestedArgs?.getString("heroBackdropUrl")?.takeIf { it.isNotBlank() },

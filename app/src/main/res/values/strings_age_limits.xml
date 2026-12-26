@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The age limit of a profile (core/ratinglimit). -->
+    <string name="experimental_section_profiles">Profiles and Watch Party</string>
+    <string name="age_limits_title">Age Limits</string>
+    <string name="age_limits_sub">Pick the highest rating a profile gets. Films and series above it, and ones without a US rating, are hidden everywhere and can\'t be opened. Live TV, nuTube, recordings and other apps have no ratings, so they aren\'t covered.</string>
+    <string name="age_limits_pin_sub">Enter the PIN to change the age limits.</string>
+    <string name="age_limits_pick">Pick a profile</string>
+    <string name="age_limits_for">Age Limit for %1$s</string>
+    <string name="age_limits_none">No Limit</string>
+    <string name="age_limits_leave_sub">Enter the PIN to leave a profile with an age limit.</string>
+    <string name="age_limits_delete_sub">Enter the PIN to delete a profile with an age limit.</string>
+    <string name="age_limits_blocked">Not for This Profile</string>
+    <string name="age_limits_blocked_sub">This title is above this profile\'s age limit, or its rating isn\'t known.</string>
+</resources>

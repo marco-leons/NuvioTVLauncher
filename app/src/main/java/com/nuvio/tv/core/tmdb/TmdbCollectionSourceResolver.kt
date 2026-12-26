@@ -4,6 +4,7 @@ import android.content.Context
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.data.remote.api.TmdbApi
 import com.nuvio.tv.data.remote.api.TmdbCollectionSearchResult
@@ -53,7 +54,10 @@ class TmdbCollectionSourceResolver @Inject constructor(
 ) {
     private fun string(resId: Int): String = appContext.getString(resId)
 
-    fun resolve(source: TmdbCollectionSource, page: Int = 1): Flow<NetworkResult<CatalogRow>> = flow {
+    fun resolve(source: TmdbCollectionSource, page: Int = 1): Flow<NetworkResult<CatalogRow>> =
+        read(source, page).withinAgeLimit(appContext) { row -> read(source, row.currentPage + 1) }
+
+    private fun read(source: TmdbCollectionSource, page: Int): Flow<NetworkResult<CatalogRow>> = flow {
         emit(NetworkResult.Loading)
         val result = runCatching {
             withContext(Dispatchers.IO) {

@@ -136,6 +136,9 @@ Everything since 1.3.0-beta.1.
 - Experimental: Check My Device tests your internet, speakers and TV in one go and suggests the right settings. It also has test pictures to set your TV's brightness, contrast and motion by.
 - Experimental: Listen on Your Phone plays the TV's sound in your phone's headphones while the picture stays on the TV. Start it from the remote on your phone.
 - Experimental: Colors for Color Blindness, with filters for red, green and blue.
+- Age Limits (Experimental > Settings): a profile with a limit no longer sees titles above it, or titles without a US rating, on Home, Search, Library, Calendar, Discover and On Demand, and can't open or play them from a link. Leaving that profile asks for the Parental Controls PIN.
+- Experimental: everyone in a Watch Party can pick a title and vote, and the host plays the winner. Off by default.
+- Experimental: Badges for shows and film series you have finished. Off by default.
 
 ## 1.3.0-beta.1
 

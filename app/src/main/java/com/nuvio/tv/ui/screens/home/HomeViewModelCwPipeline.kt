@@ -3,6 +3,8 @@ package com.nuvio.tv.ui.screens.home
 import android.os.SystemClock
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.player.PlayerSessionTracker
+import com.nuvio.tv.core.ratinglimit.RatedTitle
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
 import com.nuvio.tv.domain.model.WatchProgress
 import kotlinx.coroutines.Dispatchers
@@ -113,7 +115,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 val useTrackingProvider = watchProgressRepository.hasActiveTrackingProgressProvider()
                 // Episodes last played in a Mix resume from the Mix page, not here.
                 val mixPlayed = runCatching { episodeShuffleStore.mixPlayed(pipelineProfileId) }.getOrDefault(emptySet())
-                val items = withoutMixPlays(snapshot.items, mixPlayed)
+                val items = progressWithinAgeLimit(withoutMixPlays(snapshot.items, mixPlayed))
                 val seedsOutsideMixes = if (mixPlayed.isEmpty()) snapshot.nextUpSeeds else withoutMixPlaySeeds(
                     snapshot.nextUpSeeds,
                     mixPlayed,
@@ -127,7 +129,7 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 // the seed it is given, and with the run as the seed that is the next step of the
                 // run. A run whose series has no local seed at all is added as a seed, because with
                 // a provider owning the completed history there is nothing else to carry it.
-                val nextUpSeeds = applyRewatchRunPositions(seedsOutsideMixes, snapshot.rewatchRuns)
+                val nextUpSeeds = progressWithinAgeLimit(applyRewatchRunPositions(seedsOutsideMixes, snapshot.rewatchRuns))
                 val daysCap = snapshot.daysCap
                 // Closing a run used to leave a dismissal under the card's content id. A new run of
                 // the same title opened on Simkl is a running run, so it outranks that dismissal.
@@ -199,10 +201,12 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 val (cachedNextUp, cachedInProgress) = coroutineScope {
                     val nextUpDeferred = async(Dispatchers.IO) {
                         readOrDefault(emptyList()) { cwEnrichmentCache.getNextUpSnapshot(pipelineProfileId) }
+                            .withinAgeLimit(appContext) { RatedTitle(it.contentId, it.contentType) }
                             .map { it.withCurrentRelease() }
                     }
                     val inProgressDeferred = async(Dispatchers.IO) {
                         readOrDefault(emptyList()) { cwEnrichmentCache.getInProgressSnapshot(pipelineProfileId) }
+                            .withinAgeLimit(appContext) { RatedTitle(it.contentId, it.contentType) }
                     }
                     nextUpDeferred.await() to inProgressDeferred.await()
                 }

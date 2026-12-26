@@ -7,6 +7,7 @@ import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.network.safeApiCall
 import com.nuvio.tv.core.poster.withCustomPosterUrls
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.data.mapper.toDomainOrNull
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.data.mediaserver.messageRes
@@ -15,6 +16,7 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.data.remote.api.AddonApi
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.nextCatalogSkip
 import com.nuvio.tv.domain.repository.CatalogRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
@@ -218,6 +220,38 @@ class CatalogRepositoryImpl(
     )
 
     override fun getCatalog(
+        addonBaseUrl: String,
+        addonId: String,
+        addonName: String,
+        catalogId: String,
+        catalogName: String,
+        type: String,
+        skip: Int,
+        skipStep: Int,
+        extraArgs: Map<String, String>,
+        supportsSkip: Boolean,
+        posterScreen: com.nuvio.tv.core.poster.CustomPosterScreen,
+        bypassPrefetch: Boolean
+    ): Flow<NetworkResult<CatalogRow>> {
+        fun page(from: Int) = readCatalog(
+            addonBaseUrl = addonBaseUrl,
+            addonId = addonId,
+            addonName = addonName,
+            catalogId = catalogId,
+            catalogName = catalogName,
+            type = type,
+            skip = from,
+            skipStep = skipStep,
+            extraArgs = extraArgs,
+            supportsSkip = supportsSkip,
+            posterScreen = posterScreen,
+            bypassPrefetch = bypassPrefetch
+        )
+        return page(skip).withinAgeLimit(context) { row -> page(row.nextCatalogSkip()) }
+    }
+
+    /** A page of a catalog as its source gives it, before the profile's age limit. */
+    private fun readCatalog(
         addonBaseUrl: String,
         addonId: String,
         addonName: String,

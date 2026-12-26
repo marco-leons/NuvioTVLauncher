@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.poster.withCustomPosterUrls
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.data.local.TmdbSettingsDataStore
 import com.nuvio.tv.livetv.ui.plainError
@@ -76,7 +77,7 @@ class CastDetailViewModel @Inject constructor(
                     personId = personId,
                     preferCrewCredits = preferCrew,
                     language = tmdbSettingsDataStore.settings.first().language
-                )
+                )?.let { it.copy(movieCredits = it.movieCredits.withinAgeLimit(context), tvCredits = it.tvCredits.withinAgeLimit(context)) }
                 if (detail != null) {
                     val pattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
                     val enabledScreens = layoutPreferenceDataStore.customPosterEnabledScreens.first()

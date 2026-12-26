@@ -183,6 +183,7 @@ private fun DrawerParty(repository: PartyRepository, party: ActiveParty, onWatch
             leadingIcon = Icons.Rounded.PlayArrow,
             modifier = Modifier.focusRequester(watchFocus),
         )
+        PartyVoteRow(repository, party) { onWatch(party.copy(media = it)) }
         MembersSection(
             party = party,
             ringColor = NuvioTheme.colors.BackgroundElevated,

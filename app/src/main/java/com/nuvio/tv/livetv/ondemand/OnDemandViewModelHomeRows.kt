@@ -112,15 +112,18 @@ internal fun OnDemandViewModel.readHomeScreenRows(specs: List<HomeScreenRowSpec>
             if (spec.rowId !in homeRowsPending) continue
             // A row set to show all its titles reads a page now and more as you scroll along it.
             val size = if (spec.limit == 0) HOME_PAGE else spec.limit
-            val (kind, raw) = readHomeRow(spec, 0, size, user, s, cats, excluded, merge)
-            val page = dedupe(emptyList(), withoutRemovedFromHome(raw, user, spec))
+            var kind: VodKind? = null
+            val first = firstPage(size) { offset ->
+                readHomeRow(spec, offset, size, user, s, cats, excluded, merge).also { if (kind == null) kind = it.first }.second
+            }
+            val page = dedupe(emptyList(), withoutRemovedFromHome(first.items, user, spec)).let { if (spec.limit != 0) it.take(size) else it }
             primePosters(page, withDetails = homeRowKey(spec.rowId) in homeWorkingRowKeys())
             if (generation != homeRowsGeneration || revision != repository.version.value) return@launch
             setHomeItems(homeRowKey(spec.rowId), page)
-            homeRowRead[spec.rowId] = raw.size
-            if (spec.limit != 0 || raw.size < size || spec.source == com.nuvio.tv.livetv.home.HomeLiveRow.VOD_CONTINUE) homeRowEnded += spec.rowId
+            homeRowRead[spec.rowId] = first.read
+            if (spec.limit != 0 || first.ended || spec.source == com.nuvio.tv.livetv.home.HomeLiveRow.VOD_CONTINUE) homeRowEnded += spec.rowId
             else homeRowEnded -= spec.rowId
-            if (kind != null) homeRowKinds[spec.rowId] = kind else homeRowKinds.remove(spec.rowId)
+            kind?.let { homeRowKinds[spec.rowId] = it } ?: homeRowKinds.remove(spec.rowId)
             homeRowsPending.remove(spec.rowId)
         }
         publishHomeScreenRows()

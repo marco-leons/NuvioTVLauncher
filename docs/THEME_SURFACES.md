@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 336 in 201 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 341 in 204 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -208,6 +208,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AskScreen.kt` ×2
 - `ui/screens/experimental/`
   - `HomeExperimentalSettings.kt`
+  - `ProfilesExperimentalSettings.kt`
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×2
@@ -223,6 +224,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LibrarySelectors.kt`
 - `ui/screens/party/`
   - `PartyDetails.kt` ×2
+  - `PartyVoteDialog.kt` ×2
 - `ui/screens/player/`
   - `PlayerButtonsEditor.kt`
   - `PlayerNuTubeQuality.kt`
@@ -230,6 +232,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/plugin/`
   - `PluginScreen.kt`
 - `ui/screens/profile/`
+  - `AgeLimitsDialog.kt` ×2
   - `KidsTimeDialogs.kt` ×3
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
@@ -333,7 +336,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 242 in 62 files.
+`NuvioMenuRow`. 252 in 66 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -367,6 +370,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PosterOptionsDialog.kt` ×7
 - `ui/discover/`
   - `DiscoverAskHost.kt`
+- `ui/navigation/`
+  - `AgeLimitGuard.kt`
 - `ui/screens/account/`
   - `ServerConnectionDialogs.kt` ×2
 - `ui/screens/addon/`
@@ -382,6 +387,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PhoneMixOwn.kt`
 - `ui/screens/experimental/`
   - `HomeExperimentalSettings.kt`
+  - `ProfilesExperimentalSettings.kt` ×2
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×5
@@ -389,9 +395,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomePosterOptionsDialog.kt` ×6
   - `HomeQuickSettings.kt` ×6
   - `HomeTvInputs.kt`
+- `ui/screens/party/`
+  - `PartyVoteDialog.kt` ×5
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
+  - `AgeLimitsDialog.kt` ×2
   - `KidsTimeDialogs.kt` ×9
   - `ProfileSelectionScreen.kt` ×8
 - `ui/screens/settings/`

@@ -1,9 +1,12 @@
 package com.nuvio.tv.core.calendar
 
+import android.content.Context
 import android.util.Log
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.ratinglimit.RatedTitle
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.data.local.CalendarSnapshot
 import com.nuvio.tv.data.local.CalendarStore
 import com.nuvio.tv.data.local.ContinueWatchingEnrichmentCache
@@ -20,6 +23,7 @@ import com.nuvio.tv.domain.repository.WatchProgressRepository
 import io.github.jan.supabase.exceptions.RestException
 import io.github.jan.supabase.postgrest.exception.PostgrestRestException
 import kotlinx.coroutines.CancellationException
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -64,6 +68,7 @@ private const val SOURCE_WAIT_MS = 15_000L
 @OptIn(ExperimentalCoroutinesApi::class)
 @Singleton
 class CalendarRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val store: CalendarStore,
     private val remote: SupabaseCalendarRemoteDataSource,
     private val metaRepository: MetaRepository,
@@ -178,9 +183,9 @@ class CalendarRepository @Inject constructor(
             upcoming
         )
         val followedIds = followed.flatMapTo(HashSet()) { siblings.validSiblingIds(it.contentId) }
-        followed + premieres.filter { premiere ->
+        (followed + premieres.filter { premiere ->
             siblings.validSiblingIds(premiere.contentId).none { it in followedIds }
-        }
+        }).withinAgeLimit(context) { RatedTitle(it.contentId, it.contentType) }
     }.distinctUntilChanged()
         .shareIn(scope, SharingStarted.WhileSubscribed(TARGETS_SHARE_TIMEOUT_MS), replay = 1)
 

@@ -17,6 +17,7 @@ import com.nuvio.tv.core.debrid.DirectDebridPlayableResult
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
+import com.nuvio.tv.core.ratinglimit.ratingLimitGateOrNull
 import com.nuvio.tv.core.tmdb.TmdbCollectionSourceResolver
 import com.nuvio.tv.core.torrent.TorrentSettings
 import com.nuvio.tv.core.trakt.TraktPublicListSourceResolver
@@ -333,7 +334,7 @@ internal object ListChannels {
         saved.delete(id)
         slotsById = slotsById - id
         opened.remove(id)
-        synchronized(poolCache) { poolCache.remove(id) }
+        synchronized(poolCache) { poolCache.keys.removeAll { it.substringBeforeLast('|') == id } }
     }
 
     /** The channels as Live TV shows them: one per list channel, in their own category. */
@@ -602,7 +603,9 @@ internal object ListChannels {
 
     /** The channel's items: its lists mixed, in the channel's own fixed shuffled order. */
     private suspend fun pool(channel: ListChannel): List<ListItem> {
-        val cached = synchronized(poolCache) { poolCache[channel.id] }
+        // Another age limit is another pool: the lists only give what fits it.
+        val key = channel.id + "|" + appContext?.let(::ratingLimitGateOrNull)?.activeLimit()?.code.orEmpty()
+        val cached = synchronized(poolCache) { poolCache[key] }
         if (cached != null && System.currentTimeMillis() - cached.first < POOL_TTL_MS) return cached.second
         val merged = LinkedHashMap<String, ListItem>()
         channel.refs.forEach { ref ->
@@ -617,7 +620,7 @@ internal object ListChannels {
             items.forEach { merged.putIfAbsent("${it.type}:${it.id}", it) }
         }
         val shuffled = merged.values.toList().shuffled(java.util.Random(channel.seed))
-        if (shuffled.isNotEmpty()) synchronized(poolCache) { poolCache[channel.id] = System.currentTimeMillis() to shuffled }
+        if (shuffled.isNotEmpty()) synchronized(poolCache) { poolCache[key] = System.currentTimeMillis() to shuffled }
         return shuffled
     }
 

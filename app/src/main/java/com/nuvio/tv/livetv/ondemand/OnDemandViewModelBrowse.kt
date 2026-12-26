@@ -43,8 +43,8 @@ suspend fun OnDemandViewModel.searchEverywhere(text: String, limit: Int = 40): L
         val sr = async { repository.search(VodKind.SERIES, q, hidden, merge = merge) }
         m.await() to sr.await()
     }
-    val movies = interleaveByPlaylist(moviesRaw)
-    val series = interleaveByPlaylist(seriesRaw)
+    val movies = withinAgeLimit(interleaveByPlaylist(moviesRaw))
+    val series = withinAgeLimit(interleaveByPlaylist(seriesRaw))
     // Some of each, so a long list of movies doesn't hide the series.
     val half = limit / 2
     val m = movies.take(maxOf(half, limit - series.size))

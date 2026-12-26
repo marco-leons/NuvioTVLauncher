@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.core.ratinglimit.RatedTitle
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.idLike
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.core.calendar.isPausedOrDropped
@@ -211,6 +213,7 @@ internal suspend fun CalendarRepository.candidates(): List<Candidate> {
     }
     val hidden = hiddenShows.value.map { it.id }.toSet()
     return out.values.filter { it.id !in hidden && (it.imdb == null || it.imdb !in hidden) && it.ids.none { id -> id in hidden } }
+        .withinAgeLimit(context) { RatedTitle(it.id, it.type, it.imdb ?: it.tmdb?.let { id -> "tmdb:$id" }) }
 }
 internal suspend fun CalendarRepository.seenEpisodes(): Map<String, Seen> {
     val prog: List<WatchProgress> = withTimeoutOrNull(15_000) { progress.allProgress.first() }.orEmpty()

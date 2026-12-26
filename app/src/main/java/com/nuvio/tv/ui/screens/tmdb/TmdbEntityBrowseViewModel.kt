@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.poster.withCustomPosterUrls
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.core.tmdb.TmdbEntityBrowseData
 import com.nuvio.tv.core.tmdb.TmdbEntityKind
 import com.nuvio.tv.core.tmdb.TmdbEntityRailType
@@ -104,7 +105,7 @@ class TmdbEntityBrowseViewModel @Inject constructor(
                     language = language,
                     page = nextPage
                 )
-                val mergedItems = (latestRail.items + pageResult.items)
+                val mergedItems = (latestRail.items + pageResult.items.withinAgeLimit(context))
                     .distinctBy { it.id }
 
                 val pattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
@@ -142,7 +143,7 @@ class TmdbEntityBrowseViewModel @Inject constructor(
                     sourceType = sourceType,
                     fallbackName = entityName,
                     language = language
-                )
+                )?.let { data -> data.copy(rails = data.rails.map { it.copy(items = it.items.withinAgeLimit(context)) }) }
                 _uiState.value = if (browseData != null) {
                     val pattern = layoutPreferenceDataStore.customPosterUrlPattern.first()
                     val enabledScreens = layoutPreferenceDataStore.customPosterEnabledScreens.first()

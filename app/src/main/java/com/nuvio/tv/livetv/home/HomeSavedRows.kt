@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
@@ -11,6 +12,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.core.media.NowPlaying
+import com.nuvio.tv.core.ratinglimit.RatedTitle
+import com.nuvio.tv.core.ratinglimit.ratingLimitGateOrNull
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.ContentType
@@ -290,7 +294,7 @@ private fun downloadCards(profile: Int): List<SavedCard> {
     val posters by remember(downloads, profile) { downloads.posters(profile) }.collectAsStateWithLifecycle(emptyMap())
     // Each title's backdrop, logo and description, and its real id for Home's own look-ups.
     val titles by remember(downloads, profile) { downloads.titles(profile) }.collectAsStateWithLifecycle(emptyMap())
-    return remember(entries, posters, titles, context) {
+    val cards = remember(entries, posters, titles, context) {
         val ctx = context.withAppLocale()
         // NuTube videos stay on the Downloads page (they play in NuTube), not in this movie/show row.
         val shown = entries
@@ -322,6 +326,16 @@ private fun downloadCards(profile: Int): List<SavedCard> {
         }
         (movies + shows).sortedByDescending { it.first }.map { it.second }
     }
+    return withinAgeLimit(cards) { RatedTitle(it.realId ?: it.id, if (it.series) "series" else "movie") }
+}
+
+/** [items] as the profile's age limit leaves them: empty until they are checked, untouched without a limit. */
+@Composable
+private fun <T> withinAgeLimit(items: List<T>, titleOf: (T) -> RatedTitle): List<T> {
+    val context = LocalContext.current
+    val gate = remember(context) { ratingLimitGateOrNull(context) } ?: return items
+    val limit = remember(gate) { gate.activeLimitFlow() }.collectAsStateWithLifecycle(remember(gate) { gate.activeLimit() }).value ?: return items
+    return produceState(emptyList<T>(), items, limit) { value = items.withinAgeLimit(context, titleOf) }.value
 }
 
 private class RecordingCards(

@@ -168,6 +168,7 @@ internal fun NavGraphBuilder.detailDestination(navController: NavHostController,
             ServerCatalogDestination(navController, backStackEntry)
             return@composable
         }
+        if (!ageLimitAllows(detailArgs?.getString("itemId"), detailArgs?.getString("itemType")) { navController.popBackStack() }) return@composable
         val savedState = backStackEntry.savedStateHandle
         val returnToHomeOnBack = detailArgs
             ?.getString("returnToHomeOnBack")

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Badges for finished shows and film series (core/badges). -->
+    <string name="badges_switch">Badges</string>
+    <string name="badges_switch_sub">A badge when you finish a show that has ended, or every film in a series</string>
+    <string name="badges_mine">My Badges</string>
+    <string name="badges_mine_sub">The shows and film series this profile has finished</string>
+    <string name="badges_loading">Looking through what you\'ve watched</string>
+    <string name="badges_none">No badges yet. Finish a show that has ended, or every film in a series.</string>
+    <string name="badges_show">Show finished</string>
+    <string name="badges_films">All %1$d films watched</string>
+    <plurals name="badges_count">
+        <item quantity="one">%1$d badge</item>
+        <item quantity="other">%1$d badges</item>
+    </plurals>
+    <string name="badges_earned">New badge: %1$s</string>
+    <plurals name="badges_earned_many">
+        <item quantity="one">%1$d new badge</item>
+        <item quantity="other">%1$d new badges</item>
+    </plurals>
+</resources>

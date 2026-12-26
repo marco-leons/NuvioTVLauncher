@@ -61,6 +61,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.AppPinDialog
 import com.nuvio.tv.core.apps.AppPin
 import com.nuvio.tv.core.profile.KidsTime
+import com.nuvio.tv.core.ratinglimit.ageLimitNeedsPin
+import com.nuvio.tv.core.ratinglimit.ratingLimitGateOrNull
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.membership.Membership
@@ -218,15 +220,17 @@ fun ProfileSelectionScreen(
             )
         }
     }
-    // Fork: time limits (KidsTime). Leaving a profile that has them, or deleting one, asks for the PIN.
+    // Fork: time limits (KidsTime) and age limits. Leaving a profile that has them, or deleting one, asks for the PIN.
     val scope = rememberCoroutineScope()
     var timeLimitsFor by remember { mutableStateOf<UserProfile?>(null) }
-    var timeLimitsPin by remember { mutableStateOf<Pair<Int, () -> Unit>?>(null) }
+    var limitsPin by remember { mutableStateOf<ProfileLimitsPin?>(null) }
     val selectProfile: (Int) -> Unit = { profileId ->
         scope.launch {
             // A profile with a PIN of its own has just been opened with that.
             if (profilePinEnabled[profileId] != true && KidsTime.switchNeedsPin(context, profileId)) {
-                timeLimitsPin = R.string.kids_time_leave_sub to { openProfile(profileId) }
+                limitsPin = ProfileLimitsPin(R.string.kids_time_title, R.string.kids_time_leave_sub) { openProfile(profileId) }
+            } else if (profilePinEnabled[profileId] != true && ageLimitNeedsPin(context, profileId)) {
+                limitsPin = ProfileLimitsPin(R.string.age_limits_title, R.string.age_limits_leave_sub) { openProfile(profileId) }
             } else openProfile(profileId)
         }
     }
@@ -778,7 +782,9 @@ fun ProfileSelectionScreen(
                                 pinOverlayError = null
                                 pinOverlayState = ProfilePinOverlayState.VerifyCurrentForDelete(profile)
                             } else if (KidsTime.limits(context, profile.id).any && AppPin.isSet(context) == true) {
-                                timeLimitsPin = R.string.kids_time_delete_sub to { profileToDelete = profile }
+                                limitsPin = ProfileLimitsPin(R.string.kids_time_title, R.string.kids_time_delete_sub) { profileToDelete = profile }
+                            } else if (ratingLimitGateOrNull(context)?.limitFor(profile.id) != null && AppPin.isSet(context) == true) {
+                                limitsPin = ProfileLimitsPin(R.string.age_limits_title, R.string.age_limits_delete_sub) { profileToDelete = profile }
                             } else {
                                 profileToDelete = profile
                             }
@@ -789,10 +795,10 @@ fun ProfileSelectionScreen(
         }
 
         timeLimitsFor?.let { KidsTimeLimitsDialog(it, onDismiss = { timeLimitsFor = null }) }
-        timeLimitsPin?.let { (subtitle, then) ->
+        limitsPin?.let { pin ->
             AppPinDialog(
-                stringResource(R.string.kids_time_title), stringResource(subtitle),
-                onUnlocked = { timeLimitsPin = null; then() }, onDismiss = { timeLimitsPin = null }
+                stringResource(pin.title), stringResource(pin.subtitle),
+                onUnlocked = { limitsPin = null; pin.then() }, onDismiss = { limitsPin = null }
             )
         }
 
@@ -869,3 +875,6 @@ fun ProfileSelectionScreen(
         }
     }
 }
+
+/** The PIN a profile's time limits or age limit asks for, and what happens [then]. */
+private class ProfileLimitsPin(val title: Int, val subtitle: Int, val then: () -> Unit)

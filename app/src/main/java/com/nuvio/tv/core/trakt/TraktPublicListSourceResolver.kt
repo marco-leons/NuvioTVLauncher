@@ -3,6 +3,7 @@ package com.nuvio.tv.core.trakt
 import android.content.Context
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.data.remote.api.TraktApi
 import com.nuvio.tv.data.remote.dto.trakt.TraktListItemDto
 import com.nuvio.tv.data.remote.dto.trakt.TraktListSummaryDto
@@ -54,7 +55,10 @@ class TraktPublicListSourceResolver @Inject constructor(
     private fun string(resId: Int): String = appContext.getString(resId)
     private fun string(resId: Int, vararg args: Any): String = appContext.getString(resId, *args)
 
-    fun resolve(source: TraktCollectionSource, page: Int = 1): Flow<NetworkResult<CatalogRow>> = flow {
+    fun resolve(source: TraktCollectionSource, page: Int = 1): Flow<NetworkResult<CatalogRow>> =
+        read(source, page).withinAgeLimit(appContext) { row -> read(source, row.currentPage + 1) }
+
+    private fun read(source: TraktCollectionSource, page: Int): Flow<NetworkResult<CatalogRow>> = flow {
         emit(NetworkResult.Loading)
         val result = runCatching {
             withContext(Dispatchers.IO) {

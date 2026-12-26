@@ -28,15 +28,15 @@ internal fun OnDemandViewModel.loadInitialHomeRow(category: VodCategory) {
         try {
             homeReadGate.withPermit {
                 val (sort, seed) = sortOf(uid)
-                val raw = readHomePage(category, HOME_PAGE, 0, sort, seed)
-                val page = dedupe(emptyList(), raw)
+                val first = firstPage(HOME_PAGE) { offset -> readHomePage(category, HOME_PAGE, offset, sort, seed) }
+                val page = dedupe(emptyList(), first.items)
                 primePosters(page)
                 if (generation != homeGeneration || revision != repository.version.value) return@withPermit
                 setHomeItems(uid, page)
-                homeRead[uid] = raw.size
+                homeRead[uid] = first.read
                 homeRefreshNeeded.remove(uid)
                 homeReadFailures.remove(uid)
-                if (raw.size < HOME_PAGE) homeEnded += uid else homeEnded -= uid
+                if (first.ended) homeEnded += uid else homeEnded -= uid
                 updateHomeRows()
                 enrichHome()
                 // Language filtering can empty a whole category. Continue until the
@@ -133,14 +133,14 @@ fun OnDemandViewModel.setGroupSort(uid: String, sort: VodSort?) {
         prefs.setVodSort(uid, saved)
         val (c, _) = homeGroups.firstOrNull { it.first.uid == uid } ?: return@launch
         val (s, seed) = sortOf(uid)
-        val raw = readHomePage(c, HOME_PAGE, 0, s, seed)
-        val page = dedupe(emptyList(), raw)
+        val first = firstPage(HOME_PAGE) { offset -> readHomePage(c, HOME_PAGE, offset, s, seed) }
+        val page = dedupe(emptyList(), first.items)
         primePosters(page)
         if (generation != homeGeneration || revision != repository.version.value) return@launch
         homeRefreshNeeded.remove(uid)
         setHomeItems(uid, page)
-        homeRead[uid] = raw.size
-        if (raw.size < HOME_PAGE) homeEnded += uid else homeEnded -= uid
+        homeRead[uid] = first.read
+        if (first.ended) homeEnded += uid else homeEnded -= uid
         updateHomeRows()
         enrichHome()
       } finally { if (homeInitialJobs[uid] === coroutineContext[Job]) homeInitialJobs.remove(uid) }

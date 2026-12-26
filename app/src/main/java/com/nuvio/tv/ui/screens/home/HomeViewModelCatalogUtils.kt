@@ -61,7 +61,7 @@ internal fun HomeViewModel.buildHomeCatalogLoadSignature(addons: List<Addon>): S
         .asSequence()
         .sorted()
         .joinToString(separator = ",")
-    return "$addonCatalogSignature::$disabledSignature"
+    return "$addonCatalogSignature::$disabledSignature::${ageLimitCode()}"
 }
 
 internal fun HomeViewModel.registerCatalogLoadJob(job: Job) {

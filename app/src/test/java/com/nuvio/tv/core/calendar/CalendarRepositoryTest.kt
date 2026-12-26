@@ -249,6 +249,7 @@ class CalendarRepositoryTest {
             coEvery { getShowIdSiblings() } returns emptyMap()
         }
         return CalendarRepository(
+            context = mockk(),
             store = newStore(),
             remote = remote,
             metaRepository = metaRepository,

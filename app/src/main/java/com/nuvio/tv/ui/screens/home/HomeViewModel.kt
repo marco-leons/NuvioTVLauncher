@@ -499,6 +499,7 @@ class HomeViewModel @Inject constructor(
             observeInstalledAppsRowPipeline()
             observeHideWatched()
             observeBuiltInRowChangesPipeline()
+            observeAgeLimitPipeline()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
@@ -991,7 +992,7 @@ class HomeViewModel @Inject constructor(
             } catch (_: Exception) {
                 emptyList()
             }.map { it.withCurrentRelease() }
-            if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty()) return@launch
+            if (cachedInProgress.isEmpty() && cachedNextUp.isEmpty() || ageLimitCode().isNotEmpty()) return@launch
             if (profileManager.activeProfileId.value != targetProfileId) return@launch
             val dismissedNextUp = traktSettingsDataStore.dismissedNextUpKeys.first()
             // Render cached items immediately — don't wait for Trakt/allProgress.

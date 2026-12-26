@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.TrailerPlayerPool
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.core.tmdb.TmdbMetadataService
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.isUnreleased
@@ -668,7 +669,7 @@ internal class PostPlayRecommendationController(
                     )
                 }.getOrDefault(emptyList())
             }
-        }.orEmpty()
+        }.orEmpty().withinAgeLimit(playbackController.context)
 
         val hideUnreleased = layoutPreferenceDataStore.hideUnreleasedContent.first()
         val watchedIds = combine(

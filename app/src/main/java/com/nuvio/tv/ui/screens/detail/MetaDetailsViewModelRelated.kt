@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.detail
 import android.util.Log
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.poster.withCustomPosterUrls
+import com.nuvio.tv.core.ratinglimit.withinAgeLimit
 import com.nuvio.tv.core.tmdb.TmdbMovieCollection
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
@@ -89,7 +90,7 @@ internal fun MetaDetailsViewModel.loadMoreLikeThisAsync(meta: Meta) {
             rawRecommendations.filterNot { it.isUnreleased(today) }
         } else {
             rawRecommendations
-        }.withCustomPosterUrls(
+        }.withinAgeLimit(context).withCustomPosterUrls(
             com.nuvio.tv.core.poster.patternForScreen(pattern, com.nuvio.tv.core.poster.CustomPosterScreen.DETAILS, enabledScreens)
         )
 
@@ -146,7 +147,7 @@ internal fun MetaDetailsViewModel.loadCollectionAsync(collectionId: Int, collect
             collection.items.filterNot { it.isUnreleased(today) }
         } else {
             collection.items
-        }.withCustomPosterUrls(
+        }.withinAgeLimit(context).withCustomPosterUrls(
             com.nuvio.tv.core.poster.patternForScreen(collectionPattern, com.nuvio.tv.core.poster.CustomPosterScreen.DETAILS, collectionEnabledScreens)
         )
 
