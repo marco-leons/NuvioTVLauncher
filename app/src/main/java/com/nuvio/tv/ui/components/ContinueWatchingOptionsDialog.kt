@@ -13,6 +13,7 @@ import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
 import com.nuvio.tv.ui.screens.home.canMarkWatched
 import com.nuvio.tv.ui.screens.home.contentType
+import com.nuvio.tv.ui.screens.home.isUpcoming
 import com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine
 import com.nuvio.tv.ui.screens.discover.discoverMixPreview
 
@@ -33,7 +34,7 @@ fun ContinueWatchingOptionsDialog(
     val isPlayEnabled = LocalPlaybackAvailability.current.canStream(item)
     val download = LocalHomeContinueWatchingDownload.current(item)
     // The first row takes the focus: Go to Details, else Start from Beginning, else Remove.
-    val startVisible = item is ContinueWatchingItem.InProgress && isPlayEnabled
+    val startVisible = item is ContinueWatchingItem.InProgress && isPlayEnabled && !item.isUpcoming()
     val title = when (item) {
         is ContinueWatchingItem.InProgress -> item.progress.name
         is ContinueWatchingItem.NextUp -> item.info.name

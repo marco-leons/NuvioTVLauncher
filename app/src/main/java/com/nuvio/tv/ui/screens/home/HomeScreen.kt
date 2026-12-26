@@ -214,8 +214,8 @@ fun HomeScreen(
             // These have no Nuvio details page; they always resume in the player.
             val youtube = item is ContinueWatchingItem.InProgress &&
                 com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(item.progress.contentId)
-            // An upcoming episode hasn't aired, so there is nothing to play: it opens its details like any other title.
-            val notAiredYet = item is ContinueWatchingItem.NextUp && !item.info.hasAired
+            // An upcoming episode or movie isn't out, so there is nothing to play: it opens its details like any other title.
+            val notAiredYet = item.isUpcoming()
             if (!youtube && (notAiredYet || latestContinueWatchingClickAction.value.opensDetails(item))) {
                 onContinueWatchingDetails(item)
             } else {

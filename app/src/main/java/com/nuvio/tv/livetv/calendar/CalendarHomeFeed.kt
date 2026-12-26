@@ -15,7 +15,7 @@ import java.time.format.DateTimeFormatter
  * The Calendar on Home, using Nuvio's own Continue Watching cards:
  *  - a "new episode" card in Continue Watching for shows you rang the bell on (OK finds its
  *    sources, like any next episode), and
- *  - your shows' next episodes in the Upcoming row.
+ *  - your shows' next episodes, and movies coming out, in the Upcoming row.
  * Shows Continue Watching already has a card for keep Nuvio's own card.
  */
 object CalendarHomeFeed {
@@ -26,10 +26,14 @@ object CalendarHomeFeed {
     @Volatile private var released: List<ContinueWatchingItem.NextUp> = emptyList()
     @Volatile private var upcoming: List<ContinueWatchingItem.NextUp> = emptyList()
     @Volatile private var movies: List<ContinueWatchingItem.InProgress> = emptyList()
+    @Volatile private var upcomingMovies: List<ContinueWatchingItem.InProgress> = emptyList()
     @Volatile private var injectedMovies: Set<String> = emptySet()
 
     /** Marks the Calendar's movie cards ("Out now" instead of "Resume"). */
     const val SOURCE = "calendar_release"
+
+    /** Marks a movie in the Upcoming row: not out yet, and its lastWatched is when it comes out. */
+    const val SOURCE_UPCOMING = "calendar_upcoming"
     @Volatile private var injected: Set<String> = emptySet()
 
     private var prefs: android.content.SharedPreferences? = null
@@ -92,7 +96,13 @@ object CalendarHomeFeed {
         return airTimes[key(contentId, season, episode)] ?: addonReleased
     }
 
-    fun publish(context: Context, releasedEntries: List<CalendarEntry>, upcomingEntries: List<CalendarEntry>, movieEntries: List<CalendarEntry> = emptyList()) {
+    fun publish(
+        context: Context,
+        releasedEntries: List<CalendarEntry>,
+        upcomingEntries: List<CalendarEntry>,
+        movieEntries: List<CalendarEntry> = emptyList(),
+        upcomingMovieEntries: List<CalendarEntry> = emptyList()
+    ) {
         // One entry can stand for several episodes out at once (a streaming season): each of them gets its time.
         airTimes = (releasedEntries + upcomingEntries)
             .filter { it.season != null && it.episode != null }
@@ -104,29 +114,36 @@ object CalendarHomeFeed {
         prefs?.edit()?.putString("air_times", org.json.JSONObject(airTimes).toString())?.apply()
         released = releasedEntries.mapNotNull { toNextUp(context, it, aired = true) }
         upcoming = upcomingEntries.mapNotNull { toNextUp(context, it, aired = false) }
-        movies = movieEntries.filter { it.contentId.startsWith("tt") }.map { e ->
-            val at = e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
-            ContinueWatchingItem.InProgress(
-                progress = com.nuvio.tv.domain.model.WatchProgress(
-                    contentId = e.contentId,
-                    contentType = "movie",
-                    name = e.title,
-                    poster = e.poster,
-                    backdrop = e.background,
-                    logo = null,
-                    videoId = e.contentId,
-                    season = null,
-                    episode = null,
-                    episodeTitle = context.getString(R.string.iptv_calendar_out_now_home),
-                    position = 0L,
-                    duration = 0L,
-                    lastWatched = at,
-                    source = SOURCE
-                )
-            )
-        }
+        movies = movieEntries.filter { it.contentId.startsWith("tt") }
+            .map { movieCard(it, context.getString(R.string.iptv_calendar_out_now_home), SOURCE) }
+        // Under the title: where it comes out ("In theaters", "At home").
+        upcomingMovies = upcomingMovieEntries.filter { it.contentId.startsWith("tt") }
+            .map { e -> movieCard(e, e.tags.firstOrNull()?.let { context.getString(it.label) }, SOURCE_UPCOMING) }
         _version.value++
     }
+
+    private fun movieCard(e: CalendarEntry, note: String?, source: String) = ContinueWatchingItem.InProgress(
+        progress = com.nuvio.tv.domain.model.WatchProgress(
+            contentId = e.contentId,
+            contentType = "movie",
+            name = e.title,
+            poster = e.poster,
+            backdrop = e.background,
+            logo = null,
+            videoId = e.contentId,
+            season = null,
+            episode = null,
+            episodeTitle = note,
+            position = 0L,
+            duration = 0L,
+            lastWatched = e.airMs ?: e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli(),
+            source = source
+        )
+    )
+
+    /** The date on an upcoming movie's card ("Fri, Jan 9"). */
+    fun upcomingMovieDate(releaseMs: Long): String =
+        DateTimeFormatter.ofPattern(datePattern("EEEMMMd")).format(Instant.ofEpochMilli(releaseMs).atZone(ZoneId.systemDefault()))
 
     fun isInjectedMovie(contentId: String): Boolean = contentId in injectedMovies
 
@@ -188,13 +205,14 @@ object CalendarHomeFeed {
         upcomingRow: List<ContinueWatchingItem>
     ): Pair<List<ContinueWatchingItem>, List<ContinueWatchingItem>> {
         fun mine(it: ContinueWatchingItem) = (it is ContinueWatchingItem.NextUp && it.info.fromCalendar) ||
-            (it is ContinueWatchingItem.InProgress && it.progress.source == SOURCE)
+            (it is ContinueWatchingItem.InProgress && (it.progress.source == SOURCE || it.progress.source == SOURCE_UPCOMING))
         val baseMain = main.filterNot(::mine)
         val baseUp = upcomingRow.filterNot(::mine)
         val r = released
         val u = upcoming
         val mv = movies
-        if (r.isEmpty() && u.isEmpty() && mv.isEmpty()) {
+        val um = upcomingMovies
+        if (r.isEmpty() && u.isEmpty() && mv.isEmpty() && um.isEmpty()) {
             injected = emptySet()
             injectedMovies = emptySet()
             return baseMain to baseUp
@@ -210,7 +228,9 @@ object CalendarHomeFeed {
         val addUp = u.filter { it.info.contentId !in native && it.info.contentId !in addMain.map { a -> a.info.contentId } }
         val addMovies = mv.filter { it.progress.contentId !in native && key(it.progress.contentId, null, null) !in gone }
         injected = (addMain + addUp).map { "${it.info.contentId}|${it.info.videoId}" }.toSet()
-        injectedMovies = addMovies.map { it.progress.contentId }.toSet()
+        val outNow = addMovies.map { it.progress.contentId }.toSet()
+        val addUpMovies = um.filter { it.progress.contentId !in native && it.progress.contentId !in outNow && upcomingKey(it) !in gone }
+        injectedMovies = outNow + addUpMovies.map { it.progress.contentId }
         // New episodes go in by when they came out, among the rest of Continue Watching.
         val outMain = baseMain.toMutableList()
         for (item in addMain.sortedByDescending { it.info.sortTimestamp }) {
@@ -221,9 +241,17 @@ object CalendarHomeFeed {
             val i = outMain.indexOfFirst { stamp(it) < item.progress.lastWatched }
             if (i < 0) outMain += item else outMain.add(i, item)
         }
-        val outUp = (baseUp + addUp).sortedBy { (it as? ContinueWatchingItem.NextUp)?.info?.releaseTimestamp ?: Long.MAX_VALUE }
+        val outUp = (baseUp + addUp + addUpMovies).sortedBy {
+            when (it) {
+                is ContinueWatchingItem.InProgress -> it.progress.lastWatched
+                is ContinueWatchingItem.NextUp -> it.info.releaseTimestamp ?: Long.MAX_VALUE
+            }
+        }
         return outMain to outUp
     }
+
+    /** An upcoming movie taken away stays away for that release only: its next one (at home) gets a card again. */
+    private fun upcomingKey(item: ContinueWatchingItem.InProgress) = "${item.progress.contentId}|upcoming|${item.progress.lastWatched}"
 
     private fun stamp(item: ContinueWatchingItem): Long = when (item) {
         is ContinueWatchingItem.InProgress -> item.progress.lastWatched
@@ -237,10 +265,13 @@ object CalendarHomeFeed {
     fun dismiss(contentId: String, season: Int?, episode: Int?): Boolean {
         if (contentId in injectedMovies) {
             synchronized(dismissed) {
-                dismissed += key(contentId, null, null)
+                val coming = upcomingMovies.filter { it.progress.contentId == contentId }
+                if (movies.any { it.progress.contentId == contentId }) dismissed += key(contentId, null, null)
+                dismissed += coming.map(::upcomingKey)
                 prefs?.edit()?.putStringSet("dismissed", HashSet(dismissed))?.apply()
             }
             movies = movies.filter { it.progress.contentId != contentId }
+            upcomingMovies = upcomingMovies.filter { it.progress.contentId != contentId }
             _version.value++
             return true
         }

@@ -262,10 +262,16 @@ sealed class HomeEvent {
     data object OnRetry : HomeEvent()
 }
 
+/** Not out yet: an episode that hasn't aired, or one of the Calendar's upcoming movies. */
+internal fun ContinueWatchingItem.isUpcoming(): Boolean = when (this) {
+    is ContinueWatchingItem.InProgress -> progress.source == com.nuvio.tv.livetv.calendar.CalendarHomeFeed.SOURCE_UPCOMING
+    is ContinueWatchingItem.NextUp -> !info.hasAired
+}
+
 /** Upcoming episodes stay in Next Up but cannot be marked until they air. */
 internal fun ContinueWatchingItem.canMarkWatched(): Boolean = when (this) {
     // A YouTube video has no watched flag to set; its card offers Remove instead.
-    is ContinueWatchingItem.InProgress -> progress.contentType != "youtube"
+    is ContinueWatchingItem.InProgress -> progress.contentType != "youtube" && !isUpcoming()
     is ContinueWatchingItem.NextUp -> info.hasAired
 }
 
