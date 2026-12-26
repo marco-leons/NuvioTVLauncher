@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.castIcon
+import com.nuvio.tv.mobile.rememberCanCast
 import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
@@ -206,6 +208,7 @@ internal fun MusicNowPlayingScreen(
     // The top right buttons, drawn again in the quick settings panel, which closes round them.
     val topButtons: @Composable () -> Unit = {
         MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            if (rememberCanCast()) MusicRoundButton(castIcon(), stringResource(R.string.cast_button), { MusicCast.press(state) })
             download?.let { MusicRoundButton(it.icon, it.label, it.onClick, active = it.active, progress = it.progress) }
             if (station == null) MusicRoundButton(
                 icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,

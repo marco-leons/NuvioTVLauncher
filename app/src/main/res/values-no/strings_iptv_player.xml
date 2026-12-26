@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s fungerer ikke akkurat nå. Byttet til %2$s, som viser samme kamp.</string>
     <string name="iptv_player_notice_thumbs_paused">Søkeminiatyrbilder pauset for å holde avspillingen jevn (lite minne)</string>
     <string name="iptv_player_a11y_sources">Kilder</string>
-    <string name="iptv_player_a11y_back">Tilbake</string>
     <string name="iptv_player_notice_torrent_only">"Denne tittelen finnes bare som en peer-to-peer-torrent, som listekanaler ikke kan spille ennå"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

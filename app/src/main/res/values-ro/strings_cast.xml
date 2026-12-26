@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Proiectează"</string>
+    <string name="cast_to">"Proiectează pe"</string>
+    <string name="cast_pair">"Asociază mai întâi acest televizor"</string>
+    <string name="cast_searching">"Se caută ecrane în rețeaua ta Wi-Fi…"</string>
+    <string name="cast_none_found">"Niciun ecran găsit încă. Verifică dacă telefonul și ecranul sunt în aceeași rețea Wi-Fi."</string>
+    <string name="cast_connecting">"Se conectează la %1$s…"</string>
+    <string name="cast_playing_on">"Se redă pe %1$s"</string>
+    <string name="cast_watch_here">"Vizionează aici"</string>
+    <string name="cast_listen_here">"Ascultă aici"</string>
+    <string name="cast_stop">"Oprește proiectarea"</string>
+    <string name="cast_back_10">"Înapoi 10 secunde"</string>
+    <string name="cast_forward_30">"Înainte 30 de secunde"</string>
+    <string name="cast_position">"Poziția redării"</string>
+    <string name="cast_volume">"Volum"</string>
+    <string name="cast_open_controls">"Deschide comenzile de proiectare"</string>
+    <string name="cast_error_stream">"Acest ecran nu poate reda acest stream. Încearcă altă sursă."</string>
+    <string name="cast_error_format">"Dispozitivele Cast nu pot reda acest tip de fișier. Încearcă altă sursă."</string>
+    <string name="cast_error_connection">"Nu s-a putut face conexiunea cu ecranul."</string>
+    <string name="cast_error_network">"Conectează telefonul la aceeași rețea Wi-Fi ca ecranul."</string>
+    <string name="cast_error_phone_only">"Această sursă se redă doar pe acest telefon. Alege altă sursă pentru proiectare."</string>
+    <string name="cast_error_tv_profile">"Alege mai întâi un profil pe televizor, apoi încearcă din nou."</string>
+    <string name="cast_error_tv_channel">"Canalul acesta nu este în playlisturile acestui televizor."</string>
+    <string name="cast_error_tv_screen">"Deschide mai întâi Nuvio pe televizor, apoi încearcă din nou."</string>
+    <string name="cast_error_protected">"Canalele protejate nu pot fi proiectate."</string>
+</resources>

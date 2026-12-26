@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"कास्ट करें"</string>
+    <string name="cast_to">"यहाँ कास्ट करें"</string>
+    <string name="cast_pair">"पहले इस टीवी को पेयर करें"</string>
+    <string name="cast_searching">"आपके वाई-फ़ाई पर स्क्रीन खोजी जा रही हैं…"</string>
+    <string name="cast_none_found">"अभी तक कोई स्क्रीन नहीं मिली। देखें कि यह फ़ोन और स्क्रीन एक ही वाई-फ़ाई पर हैं।"</string>
+    <string name="cast_connecting">"%1$s से कनेक्ट हो रहा है…"</string>
+    <string name="cast_playing_on">"%1$s पर चल रहा है"</string>
+    <string name="cast_watch_here">"यहाँ देखें"</string>
+    <string name="cast_listen_here">"यहाँ सुनें"</string>
+    <string name="cast_stop">"कास्ट करना बंद करें"</string>
+    <string name="cast_back_10">"10 सेकंड पीछे"</string>
+    <string name="cast_forward_30">"30 सेकंड आगे"</string>
+    <string name="cast_position">"प्लेबैक की स्थिति"</string>
+    <string name="cast_volume">"आवाज़"</string>
+    <string name="cast_open_controls">"कास्ट के कंट्रोल खोलें"</string>
+    <string name="cast_error_stream">"यह स्क्रीन इस स्ट्रीम को नहीं चला सकती। कोई दूसरा स्रोत आज़माएँ।"</string>
+    <string name="cast_error_format">"कास्ट डिवाइस इस तरह की फ़ाइल नहीं चला सकते। कोई दूसरा स्रोत आज़माएँ।"</string>
+    <string name="cast_error_connection">"स्क्रीन से कनेक्ट नहीं हो सका।"</string>
+    <string name="cast_error_network">"इस फ़ोन को उसी वाई-फ़ाई से कनेक्ट करें जिस पर स्क्रीन है।"</string>
+    <string name="cast_error_phone_only">"यह स्रोत केवल इस फ़ोन पर चलता है। कास्ट करने के लिए दूसरा स्रोत चुनें।"</string>
+    <string name="cast_error_tv_profile">"पहले टीवी पर प्रोफ़ाइल चुनें, फिर दोबारा कोशिश करें।"</string>
+    <string name="cast_error_tv_channel">"वह चैनल इस टीवी की प्लेलिस्ट में नहीं है।"</string>
+    <string name="cast_error_tv_screen">"पहले टीवी पर Nuvio खोलें, फिर दोबारा कोशिश करें।"</string>
+    <string name="cast_error_protected">"सुरक्षित चैनल कास्ट नहीं किए जा सकते।"</string>
+</resources>

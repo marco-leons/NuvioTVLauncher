@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Truyền"</string>
+    <string name="cast_to">"Truyền tới"</string>
+    <string name="cast_pair">"Ghép đôi TV này trước"</string>
+    <string name="cast_searching">"Đang tìm màn hình trên Wi-Fi của bạn…"</string>
+    <string name="cast_none_found">"Chưa tìm thấy màn hình nào. Hãy kiểm tra xem điện thoại và màn hình có cùng mạng Wi-Fi không."</string>
+    <string name="cast_connecting">"Đang kết nối với %1$s…"</string>
+    <string name="cast_playing_on">"Đang phát trên %1$s"</string>
+    <string name="cast_watch_here">"Xem tại đây"</string>
+    <string name="cast_listen_here">"Nghe tại đây"</string>
+    <string name="cast_stop">"Ngừng truyền"</string>
+    <string name="cast_back_10">"Lùi 10 giây"</string>
+    <string name="cast_forward_30">"Tiến 30 giây"</string>
+    <string name="cast_position">"Vị trí phát"</string>
+    <string name="cast_volume">"Âm lượng"</string>
+    <string name="cast_open_controls">"Mở điều khiển truyền"</string>
+    <string name="cast_error_stream">"Màn hình này không phát được luồng này. Hãy thử nguồn khác."</string>
+    <string name="cast_error_format">"Thiết bị Cast không phát được loại tệp này. Hãy thử nguồn khác."</string>
+    <string name="cast_error_connection">"Không thể kết nối với màn hình."</string>
+    <string name="cast_error_network">"Hãy kết nối điện thoại với cùng mạng Wi-Fi như màn hình."</string>
+    <string name="cast_error_phone_only">"Nguồn này chỉ phát trên điện thoại này. Hãy chọn nguồn khác để truyền."</string>
+    <string name="cast_error_tv_profile">"Hãy chọn hồ sơ trên TV trước rồi thử lại."</string>
+    <string name="cast_error_tv_channel">"Kênh đó không có trong danh sách phát của TV này."</string>
+    <string name="cast_error_tv_screen">"Hãy mở Nuvio trên TV trước rồi thử lại."</string>
+    <string name="cast_error_protected">"Không thể truyền các kênh được bảo vệ."</string>
+</resources>

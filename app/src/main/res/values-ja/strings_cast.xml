@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"キャスト"</string>
+    <string name="cast_to">"キャスト先"</string>
+    <string name="cast_pair">"先にこのテレビとペア設定してください"</string>
+    <string name="cast_searching">"Wi-Fi 上の画面を探しています…"</string>
+    <string name="cast_none_found">"まだ画面が見つかりません。このスマホと画面が同じ Wi-Fi に接続されているか確認してください。"</string>
+    <string name="cast_connecting">"%1$s に接続しています…"</string>
+    <string name="cast_playing_on">"%1$s で再生中"</string>
+    <string name="cast_watch_here">"ここで見る"</string>
+    <string name="cast_listen_here">"ここで聴く"</string>
+    <string name="cast_stop">"キャストを停止"</string>
+    <string name="cast_back_10">"10 秒戻る"</string>
+    <string name="cast_forward_30">"30 秒進む"</string>
+    <string name="cast_position">"再生位置"</string>
+    <string name="cast_volume">"音量"</string>
+    <string name="cast_open_controls">"キャストの操作画面を開く"</string>
+    <string name="cast_error_stream">"この画面ではこのストリームを再生できません。別のソースをお試しください。"</string>
+    <string name="cast_error_format">"Cast デバイスはこの種類のファイルを再生できません。別のソースをお試しください。"</string>
+    <string name="cast_error_connection">"画面に接続できませんでした。"</string>
+    <string name="cast_error_network">"このスマホを画面と同じ Wi-Fi に接続してください。"</string>
+    <string name="cast_error_phone_only">"このソースはこのスマホでのみ再生できます。キャストするには別のソースを選んでください。"</string>
+    <string name="cast_error_tv_profile">"先にテレビでプロフィールを選んでから、もう一度お試しください。"</string>
+    <string name="cast_error_tv_channel">"そのチャンネルはこのテレビのプレイリストにありません。"</string>
+    <string name="cast_error_tv_screen">"先にテレビで Nuvio を開いてから、もう一度お試しください。"</string>
+    <string name="cast_error_protected">"保護されたチャンネルはキャストできません。"</string>
+</resources>

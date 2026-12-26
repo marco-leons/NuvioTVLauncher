@@ -24,7 +24,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s werkt op dit moment niet. Overgeschakeld naar %2$s, dezelfde wedstrijd wordt getoond.</string>
     <string name="iptv_player_notice_thumbs_paused">Zoekminiaturen gepauzeerd om het afspelen soepel te houden (weinig geheugen)</string>
     <string name="iptv_player_a11y_sources">Bronnen</string>
-    <string name="iptv_player_a11y_back">"Terug"</string>
     <string name="iptv_player_notice_torrent_only">"Deze titel is alleen beschikbaar als peer-to-peer-torrent, en die kunnen lijstzenders nog niet afspelen"</string>
     <string name="iptv_player_audio">"Audio"</string>
     <string name="iptv_player_live">"LIVE"</string>

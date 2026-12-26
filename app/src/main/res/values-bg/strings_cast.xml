@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Предаване"</string>
+    <string name="cast_to">"Предаване към"</string>
+    <string name="cast_pair">"Първо сдвоете този телевизор"</string>
+    <string name="cast_searching">"Търсене на екрани във вашата Wi-Fi мрежа…"</string>
+    <string name="cast_none_found">"Все още няма намерени екрани. Проверете дали телефонът и екранът са в една и съща Wi-Fi мрежа."</string>
+    <string name="cast_connecting">"Свързване с %1$s…"</string>
+    <string name="cast_playing_on">"Възпроизвежда се на %1$s"</string>
+    <string name="cast_watch_here">"Гледане тук"</string>
+    <string name="cast_listen_here">"Слушане тук"</string>
+    <string name="cast_stop">"Спиране на предаването"</string>
+    <string name="cast_back_10">"10 секунди назад"</string>
+    <string name="cast_forward_30">"30 секунди напред"</string>
+    <string name="cast_position">"Позиция на възпроизвеждане"</string>
+    <string name="cast_volume">"Сила на звука"</string>
+    <string name="cast_open_controls">"Отваряне на контролите за предаване"</string>
+    <string name="cast_error_stream">"Този екран не може да възпроизведе този поток. Опитайте друг източник."</string>
+    <string name="cast_error_format">"Устройствата Cast не могат да възпроизведат този вид файл. Опитайте друг източник."</string>
+    <string name="cast_error_connection">"Неуспешно свързване с екрана."</string>
+    <string name="cast_error_network">"Свържете телефона към същата Wi-Fi мрежа като екрана."</string>
+    <string name="cast_error_phone_only">"Този източник работи само на този телефон. Изберете друг източник за предаване."</string>
+    <string name="cast_error_tv_profile">"Първо изберете профил на телевизора и опитайте отново."</string>
+    <string name="cast_error_tv_channel">"Този канал не е в плейлистите на този телевизор."</string>
+    <string name="cast_error_tv_screen">"Първо отворете Nuvio на телевизора и опитайте отново."</string>
+    <string name="cast_error_protected">"Защитените канали не могат да се предават."</string>
+</resources>

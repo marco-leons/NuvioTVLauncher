@@ -27,6 +27,5 @@
     <string name="iptv_player_notice_thumbs_paused">تم إيقاف الصور المصغرة للتقديم مؤقتًا للحفاظ على سلاسة التشغيل (ذاكرة منخفضة)</string>
     <string name="iptv_player_a11y_sources">المصادر</string>
     <string name="iptv_player_a11y_now">%1$s، %2$s</string>
-    <string name="iptv_player_a11y_back">"رجوع"</string>
     <string name="iptv_player_notice_torrent_only">"هذا العنوان متاح فقط كتورنت من نظير إلى نظير، ولا تستطيع قنوات القوائم تشغيله بعد"</string>
 </resources>

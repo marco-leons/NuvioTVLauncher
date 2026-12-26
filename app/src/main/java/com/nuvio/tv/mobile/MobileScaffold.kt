@@ -167,10 +167,13 @@ fun MobileScaffold(
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
         ) {
-            MobileBottomBar(
-                pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
-                onSelect = onSelect, onMore = { showMore = true }, modifier = Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }
-            )
+            Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+                MobileCastBar()
+                MobileBottomBar(
+                    pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },
+                    onSelect = onSelect, onMore = { showMore = true }
+                )
+            }
         }
     }
 }

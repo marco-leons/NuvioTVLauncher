@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"投放"</string>
+    <string name="cast_to">"投放到"</string>
+    <string name="cast_pair">"请先配对此电视"</string>
+    <string name="cast_searching">"正在查找您 Wi-Fi 上的屏幕…"</string>
+    <string name="cast_none_found">"尚未找到屏幕。请确认此手机和屏幕连接的是同一 Wi-Fi。"</string>
+    <string name="cast_connecting">"正在连接 %1$s…"</string>
+    <string name="cast_playing_on">"正在 %1$s 上播放"</string>
+    <string name="cast_watch_here">"在此观看"</string>
+    <string name="cast_listen_here">"在此收听"</string>
+    <string name="cast_stop">"停止投放"</string>
+    <string name="cast_back_10">"后退 10 秒"</string>
+    <string name="cast_forward_30">"快进 30 秒"</string>
+    <string name="cast_position">"播放位置"</string>
+    <string name="cast_volume">"音量"</string>
+    <string name="cast_open_controls">"打开投放控件"</string>
+    <string name="cast_error_stream">"此屏幕无法播放该串流。请尝试其他来源。"</string>
+    <string name="cast_error_format">"Cast 设备无法播放此类文件。请尝试其他来源。"</string>
+    <string name="cast_error_connection">"无法连接到屏幕。"</string>
+    <string name="cast_error_network">"请将此手机连接到与屏幕相同的 Wi-Fi。"</string>
+    <string name="cast_error_phone_only">"此来源只能在此手机上播放。请选择其他来源进行投放。"</string>
+    <string name="cast_error_tv_profile">"请先在电视上选择个人资料，然后重试。"</string>
+    <string name="cast_error_tv_channel">"该频道不在此电视的播放列表中。"</string>
+    <string name="cast_error_tv_screen">"请先在电视上打开 Nuvio，然后重试。"</string>
+    <string name="cast_error_protected">"受保护的频道无法投放。"</string>
+</resources>

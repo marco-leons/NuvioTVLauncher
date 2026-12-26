@@ -79,6 +79,11 @@
     </queries>
 
     <application>
+        <!-- Casting from a phone or tablet: how Google's Cast library runs. -->
+        <meta-data
+            android:name="com.google.android.gms.cast.framework.OPTIONS_PROVIDER_CLASS_NAME"
+            android:value="com.nuvio.tv.core.cast.NuvioCastOptions" />
+
 
         <!-- Nuvio One's rows for the TV's own Home screen: never shown while this app is the launcher
              (see LauncherHomeChannels). Their boot receiver, refresh job, alarm receiver and picture provider go. -->

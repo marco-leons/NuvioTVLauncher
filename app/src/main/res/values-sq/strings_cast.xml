@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Transmeto"</string>
+    <string name="cast_to">"Transmeto te"</string>
+    <string name="cast_pair">"Çiftoje më parë këtë TV"</string>
+    <string name="cast_searching">"Po kërkohen ekrane në Wi-Fi-në tënde…"</string>
+    <string name="cast_none_found">"Ende nuk u gjet asnjë ekran. Kontrollo që telefoni dhe ekrani të jenë në të njëjtin Wi-Fi."</string>
+    <string name="cast_connecting">"Po lidhet me %1$s…"</string>
+    <string name="cast_playing_on">"Po luhet në %1$s"</string>
+    <string name="cast_watch_here">"Shiko këtu"</string>
+    <string name="cast_listen_here">"Dëgjo këtu"</string>
+    <string name="cast_stop">"Ndalo transmetimin"</string>
+    <string name="cast_back_10">"10 sekonda mbrapa"</string>
+    <string name="cast_forward_30">"30 sekonda përpara"</string>
+    <string name="cast_position">"Pozicioni i luajtjes"</string>
+    <string name="cast_volume">"Volumi"</string>
+    <string name="cast_open_controls">"Hap kontrollet e transmetimit"</string>
+    <string name="cast_error_stream">"Ky ekran nuk mund ta luajë këtë transmetim. Provo një burim tjetër."</string>
+    <string name="cast_error_format">"Pajisjet Cast nuk mund ta luajnë këtë lloj skedari. Provo një burim tjetër."</string>
+    <string name="cast_error_connection">"Nuk u lidh dot me ekranin."</string>
+    <string name="cast_error_network">"Lidhe telefonin me të njëjtin Wi-Fi si ekrani."</string>
+    <string name="cast_error_phone_only">"Ky burim luhet vetëm në këtë telefon. Zgjidh një burim tjetër për transmetim."</string>
+    <string name="cast_error_tv_profile">"Zgjidh më parë një profil në TV, pastaj provo përsëri."</string>
+    <string name="cast_error_tv_channel">"Ai kanal nuk është në listat e këtij TV-je."</string>
+    <string name="cast_error_tv_screen">"Hap më parë Nuvio në TV, pastaj provo përsëri."</string>
+    <string name="cast_error_protected">"Kanalet e mbrojtura nuk mund të transmetohen."</string>
+</resources>

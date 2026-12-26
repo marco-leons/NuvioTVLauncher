@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Przesyłaj"</string>
+    <string name="cast_to">"Prześlij na"</string>
+    <string name="cast_pair">"Najpierw sparuj ten telewizor"</string>
+    <string name="cast_searching">"Szukanie ekranów w Twojej sieci Wi-Fi…"</string>
+    <string name="cast_none_found">"Nie znaleziono jeszcze ekranów. Sprawdź, czy telefon i ekran są w tej samej sieci Wi-Fi."</string>
+    <string name="cast_connecting">"Łączenie z %1$s…"</string>
+    <string name="cast_playing_on">"Odtwarzanie na %1$s"</string>
+    <string name="cast_watch_here">"Oglądaj tutaj"</string>
+    <string name="cast_listen_here">"Słuchaj tutaj"</string>
+    <string name="cast_stop">"Zatrzymaj przesyłanie"</string>
+    <string name="cast_back_10">"Cofnij o 10 sekund"</string>
+    <string name="cast_forward_30">"Przewiń o 30 sekund"</string>
+    <string name="cast_position">"Pozycja odtwarzania"</string>
+    <string name="cast_volume">"Głośność"</string>
+    <string name="cast_open_controls">"Otwórz sterowanie przesyłaniem"</string>
+    <string name="cast_error_stream">"Ten ekran nie może odtworzyć tego strumienia. Spróbuj innego źródła."</string>
+    <string name="cast_error_format">"Urządzenia Cast nie odtwarzają tego rodzaju plików. Spróbuj innego źródła."</string>
+    <string name="cast_error_connection">"Nie udało się połączyć z ekranem."</string>
+    <string name="cast_error_network">"Połącz telefon z tą samą siecią Wi-Fi co ekran."</string>
+    <string name="cast_error_phone_only">"To źródło działa tylko na tym telefonie. Wybierz inne źródło, aby je przesłać."</string>
+    <string name="cast_error_tv_profile">"Najpierw wybierz profil na telewizorze, a potem spróbuj ponownie."</string>
+    <string name="cast_error_tv_channel">"Tego kanału nie ma na playlistach tego telewizora."</string>
+    <string name="cast_error_tv_screen">"Najpierw otwórz Nuvio na telewizorze, a potem spróbuj ponownie."</string>
+    <string name="cast_error_protected">"Chronionych kanałów nie można przesyłać."</string>
+</resources>

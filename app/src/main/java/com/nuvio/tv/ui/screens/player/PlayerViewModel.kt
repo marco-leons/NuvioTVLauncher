@@ -11,6 +11,7 @@ import com.nuvio.tv.core.debrid.DirectDebridStreamPreparer
 import com.nuvio.tv.core.cloud.CloudLibraryPlaybackSessionStore
 import com.nuvio.tv.core.cloud.CloudLibraryPlaybackProgressStore
 import com.nuvio.tv.core.cloud.CloudLibraryRepository
+import com.nuvio.tv.core.cast.TvPlayback
 import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.core.plugin.PluginManager
 import com.nuvio.tv.core.player.StreamAutoPlayPolicy
@@ -176,8 +177,12 @@ class PlayerViewModel @Inject constructor(
         scope = viewModelScope
     )
 
+    /** For a phone that sent this to the TV. */
+    private val tvSource = PlayerTvSource(this)
+
     init {
         controller.bindParty()
+        TvPlayback.player = tvSource
     }
 
     val party: com.nuvio.tv.core.party.PartyRepository
@@ -199,6 +204,9 @@ class PlayerViewModel @Inject constructor(
     fun switchParty() = controller.party.publishMedia(controller.currentPartyMedia(), controller.currentPlaybackPositionMs() ?: 0L)
 
     fun currentPartyStream() = controller.currentPartyStream()
+
+    /** What plays now, to cast it from a phone. */
+    internal fun castRequest() = controller.castRequest()
 
     private val postPlayRecommendationController = PostPlayRecommendationController(
         playbackController = controller,
@@ -353,6 +361,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        TvPlayback.left(tvSource)
         postPlayRecommendationController.stop()
         controller.onCleared()
         // Allow the trailer player to be re-created when returning to home screen.

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Emitiraj"</string>
+    <string name="cast_to">"Emitiraj na"</string>
+    <string name="cast_pair">"Prvo uparite ovaj TV"</string>
+    <string name="cast_searching">"Traženje zaslona na vašem Wi-Fiju…"</string>
+    <string name="cast_none_found">"Još nema pronađenih zaslona. Provjerite jesu li ovaj telefon i zaslon na istom Wi-Fiju."</string>
+    <string name="cast_connecting">"Povezivanje s uređajem %1$s…"</string>
+    <string name="cast_playing_on">"Reproducira se na uređaju %1$s"</string>
+    <string name="cast_watch_here">"Gledaj ovdje"</string>
+    <string name="cast_listen_here">"Slušaj ovdje"</string>
+    <string name="cast_stop">"Zaustavi emitiranje"</string>
+    <string name="cast_back_10">"Natrag 10 sekundi"</string>
+    <string name="cast_forward_30">"Naprijed 30 sekundi"</string>
+    <string name="cast_position">"Položaj reprodukcije"</string>
+    <string name="cast_volume">"Glasnoća"</string>
+    <string name="cast_open_controls">"Otvori kontrole emitiranja"</string>
+    <string name="cast_error_stream">"Ovaj zaslon ne može reproducirati ovaj stream. Pokušajte s drugim izvorom."</string>
+    <string name="cast_error_format">"Cast uređaji ne mogu reproducirati ovu vrstu datoteke. Pokušajte s drugim izvorom."</string>
+    <string name="cast_error_connection">"Povezivanje sa zaslonom nije uspjelo."</string>
+    <string name="cast_error_network">"Povežite ovaj telefon na isti Wi-Fi kao i zaslon."</string>
+    <string name="cast_error_phone_only">"Ovaj izvor radi samo na ovom telefonu. Odaberite drugi izvor za emitiranje."</string>
+    <string name="cast_error_tv_profile">"Prvo odaberite profil na TV-u, a zatim pokušajte ponovno."</string>
+    <string name="cast_error_tv_channel">"Tog kanala nema na popisima ovog TV-a."</string>
+    <string name="cast_error_tv_screen">"Prvo otvorite Nuvio na TV-u, a zatim pokušajte ponovno."</string>
+    <string name="cast_error_protected">"Zaštićeni kanali ne mogu se emitirati."</string>
+</resources>

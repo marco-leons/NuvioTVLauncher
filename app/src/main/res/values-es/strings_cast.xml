@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Transmitir"</string>
+    <string name="cast_to">"Transmitir a"</string>
+    <string name="cast_pair">"Vincula primero esta TV"</string>
+    <string name="cast_searching">"Buscando pantallas en tu wifi…"</string>
+    <string name="cast_none_found">"Aún no se encontraron pantallas. Comprueba que este teléfono y la pantalla estén en la misma red wifi."</string>
+    <string name="cast_connecting">"Conectando con %1$s…"</string>
+    <string name="cast_playing_on">"Reproduciendo en %1$s"</string>
+    <string name="cast_watch_here">"Ver aquí"</string>
+    <string name="cast_listen_here">"Escuchar aquí"</string>
+    <string name="cast_stop">"Dejar de transmitir"</string>
+    <string name="cast_back_10">"Retroceder 10 segundos"</string>
+    <string name="cast_forward_30">"Avanzar 30 segundos"</string>
+    <string name="cast_position">"Posición de reproducción"</string>
+    <string name="cast_volume">"Volumen"</string>
+    <string name="cast_open_controls">"Abrir los controles de transmisión"</string>
+    <string name="cast_error_stream">"Esta pantalla no puede reproducir este stream. Prueba otra fuente."</string>
+    <string name="cast_error_format">"Los dispositivos Cast no pueden reproducir este tipo de archivo. Prueba otra fuente."</string>
+    <string name="cast_error_connection">"No se pudo conectar con la pantalla."</string>
+    <string name="cast_error_network">"Conecta este teléfono a la misma red wifi que la pantalla."</string>
+    <string name="cast_error_phone_only">"Esta fuente solo se reproduce en este teléfono. Elige otra fuente para transmitirla."</string>
+    <string name="cast_error_tv_profile">"Elige primero un perfil en la TV y vuelve a intentarlo."</string>
+    <string name="cast_error_tv_channel">"Ese canal no está en las listas de esta TV."</string>
+    <string name="cast_error_tv_screen">"Abre primero Nuvio en la TV y vuelve a intentarlo."</string>
+    <string name="cast_error_protected">"Los canales protegidos no se pueden transmitir."</string>
+</resources>

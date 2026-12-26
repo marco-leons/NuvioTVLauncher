@@ -139,6 +139,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     @Volatile
     private var currentHeaders: Map<String, String> = emptyMap()
 
+    /** Plays the songs in place of this player while they are cast (MusicCast.kt); the queue stays here. */
+    internal var remote: MusicRemote? = null
+        private set
+
     val mediaSession: MediaSession? get() = session
     val isPlayingNow: Boolean get() = player?.isPlaying == true
 
@@ -279,10 +283,28 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         playCurrent()
     }
 
+    /** Hands the songs to [to], or takes them back with null: paused, where they were. */
+    internal fun playOn(to: MusicRemote?) {
+        val now = _state.value
+        remote = null // So this pauses what plays here, not what is on the other screen by now
+        pause()
+        remote = to
+        resumeVideoId = now.song?.videoId
+        resumePositionMs = now.positionMs
+        player?.run { stop(); clearMediaItems() }
+        _state.update { it.copy(positionMs = now.positionMs, durationMs = now.durationMs, isPlaying = false, isBuffering = false) }
+    }
+
+    /** How far [remote] is. */
+    internal fun remoteState(playing: Boolean, buffering: Boolean, positionMs: Long, durationMs: Long) = _state.update {
+        it.copy(isPlaying = playing, isBuffering = buffering, positionMs = positionMs, durationMs = durationMs.takeIf { ms -> ms > 0 } ?: it.durationMs)
+    }
+
     /** The playhead right now; the state's position only follows a few times a second. */
-    fun currentPositionMs(): Long = player?.currentPosition?.coerceAtLeast(0L) ?: 0L
+    fun currentPositionMs(): Long = if (remote != null) _state.value.positionMs else player?.currentPosition?.coerceAtLeast(0L) ?: 0L
 
     fun toggle() {
+        remote?.let { return it.toggle() }
         if (player == null) appContext?.let { init(it) }
         val p = player ?: return
         when {
@@ -304,6 +326,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * the stream comes back.
      */
     fun pause() {
+        remote?.let { return it.pause() }
         recovery.cancel()
         resolutionJob?.cancel()
         prefetchJob?.cancel()
@@ -317,6 +340,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
     /** Also when a trailer has only paused it for a moment, or it would carry on by itself over the video. */
     fun pauseForVideo() {
+        if (remote != null) return // It plays somewhere else
         if (_state.value.isPlaying || _state.value.isBuffering || player?.playWhenReady == true) pause()
     }
 
@@ -340,6 +364,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
         if (auto && current.repeatMode == RepeatMode.ONE) {
+            if (remote != null) return playCurrent()
             resetListenTracking()
             player?.seekTo(0)
             player?.play()
@@ -380,9 +405,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun previous() {
         val p = player
         // A station has no start to go back to: always the one before.
-        if (p != null && p.currentPosition > 3_000L && !RadioStation.isRadio(_state.value.song)) {
-            p.seekTo(0)
-            persistQueue()
+        if (p != null && currentPositionMs() > 3_000L && !RadioStation.isRadio(_state.value.song)) {
+            seekTo(0L)
             return
         }
         val current = _state.value
@@ -391,7 +415,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             _state.update { it.copy(index = it.index - 1) }
             playCurrent()
         } else {
-            p?.seekTo(0)
+            seekTo(0L)
         }
     }
 
@@ -498,7 +522,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     }
 
     fun seekTo(positionMs: Long) {
-        player?.seekTo(positionMs.coerceAtLeast(0L))
+        remote?.seekTo(positionMs.coerceAtLeast(0L)) ?: player?.seekTo(positionMs.coerceAtLeast(0L))
         _state.update { it.copy(positionMs = positionMs.coerceAtLeast(0L)) }
         persistQueue()
     }
@@ -654,6 +678,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     }
 
     fun stop() {
+        remote?.stop()
         recovery.cancel()
         onlineTrack = null
         resolutionJob?.cancel()
@@ -709,6 +734,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
         resolutionJob?.cancel()
         prefetchJob?.cancel()
+        remote?.let { return showRemote(it, song) }
         // Stop the previous track straight away; otherwise it keeps playing while the new
         // stream is looked up, which reads as the wrong song being selected.
         runCatching { p.stop() }
@@ -809,6 +835,22 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * found a confident match by then, YouTube starts as usual. Setting is off by default.
      */
     /** [id] in the app's language; [fallback] before [init] has run. */
+    /** [song] starts on the other screen; what is on it comes back through [remoteState]. */
+    private fun showRemote(to: MusicRemote, song: Song) {
+        val from = resumePositionMs.takeIf { resumeVideoId == song.videoId } ?: 0L
+        resumeVideoId = null
+        resumePositionMs = 0L
+        _state.update {
+            it.copy(
+                song = song, isBuffering = true, isPlaying = false, playbackSource = sourceLabel(song), positionMs = from,
+                durationMs = song.durationMillis(), error = null, videoAvailable = false, videoLoading = false, videoSong = null
+            )
+        }
+        persistQueue()
+        if (!RadioStation.isRadio(song)) MusicLibrary.recordPlayed(song)
+        to.load(song, from)
+    }
+
     private fun text(@StringRes id: Int, fallback: String): String =
         appContext?.withAppLocale()?.getString(id) ?: fallback
 
@@ -830,7 +872,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 
-    private suspend fun resolveTrackStream(song: Song): Result<ResolvedMusicStream> =
+    internal suspend fun resolveTrackStream(song: Song): Result<ResolvedMusicStream> =
         withContext(Dispatchers.IO) {
             if (!MusicSettings.preferAddonSources.value ||
                 song.isVideo ||

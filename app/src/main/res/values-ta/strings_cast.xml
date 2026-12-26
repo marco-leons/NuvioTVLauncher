@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"அனுப்பு"</string>
+    <string name="cast_to">"இதற்கு அனுப்பு"</string>
+    <string name="cast_pair">"முதலில் இந்த டிவியை இணைக்கவும்"</string>
+    <string name="cast_searching">"உங்கள் வைஃபையில் திரைகள் தேடப்படுகின்றன…"</string>
+    <string name="cast_none_found">"இன்னும் திரைகள் எதுவும் கிடைக்கவில்லை. இந்த ஃபோனும் திரையும் ஒரே வைஃபையில் உள்ளதா எனப் பார்க்கவும்."</string>
+    <string name="cast_connecting">"%1$s உடன் இணைக்கிறது…"</string>
+    <string name="cast_playing_on">"%1$s இல் இயங்குகிறது"</string>
+    <string name="cast_watch_here">"இங்கே பார்"</string>
+    <string name="cast_listen_here">"இங்கே கேள்"</string>
+    <string name="cast_stop">"அனுப்புவதை நிறுத்து"</string>
+    <string name="cast_back_10">"10 வினாடிகள் பின்னால்"</string>
+    <string name="cast_forward_30">"30 வினாடிகள் முன்னால்"</string>
+    <string name="cast_position">"இயக்க நிலை"</string>
+    <string name="cast_volume">"ஒலியளவு"</string>
+    <string name="cast_open_controls">"அனுப்புதல் கட்டுப்பாடுகளைத் திற"</string>
+    <string name="cast_error_stream">"இந்தத் திரையால் இந்த ஸ்ட்ரீமை இயக்க முடியாது. வேறு மூலத்தை முயலவும்."</string>
+    <string name="cast_error_format">"Cast சாதனங்களால் இந்த வகைக் கோப்பை இயக்க முடியாது. வேறு மூலத்தை முயலவும்."</string>
+    <string name="cast_error_connection">"திரையுடன் இணைக்க முடியவில்லை."</string>
+    <string name="cast_error_network">"திரை உள்ள அதே வைஃபையுடன் இந்த ஃபோனை இணைக்கவும்."</string>
+    <string name="cast_error_phone_only">"இந்த மூலம் இந்த ஃபோனில் மட்டுமே இயங்கும். அனுப்ப வேறு மூலத்தைத் தேர்வுசெய்யவும்."</string>
+    <string name="cast_error_tv_profile">"முதலில் டிவியில் சுயவிவரத்தைத் தேர்ந்தெடுத்து, மீண்டும் முயலவும்."</string>
+    <string name="cast_error_tv_channel">"அந்த சேனல் இந்த டிவியின் பிளேலிஸ்ட்களில் இல்லை."</string>
+    <string name="cast_error_tv_screen">"முதலில் டிவியில் Nuvio ஐத் திறந்து, மீண்டும் முயலவும்."</string>
+    <string name="cast_error_protected">"பாதுகாக்கப்பட்ட சேனல்களை அனுப்ப முடியாது."</string>
+</resources>

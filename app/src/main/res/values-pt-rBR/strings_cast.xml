@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Transmitir"</string>
+    <string name="cast_to">"Transmitir para"</string>
+    <string name="cast_pair">"Pareie esta TV primeiro"</string>
+    <string name="cast_searching">"Procurando telas no seu Wi-Fi…"</string>
+    <string name="cast_none_found">"Nenhuma tela encontrada ainda. Verifique se este celular e a tela estão no mesmo Wi-Fi."</string>
+    <string name="cast_connecting">"Conectando a %1$s…"</string>
+    <string name="cast_playing_on">"Reproduzindo em %1$s"</string>
+    <string name="cast_watch_here">"Assistir aqui"</string>
+    <string name="cast_listen_here">"Ouvir aqui"</string>
+    <string name="cast_stop">"Parar transmissão"</string>
+    <string name="cast_back_10">"Voltar 10 segundos"</string>
+    <string name="cast_forward_30">"Avançar 30 segundos"</string>
+    <string name="cast_position">"Posição da reprodução"</string>
+    <string name="cast_volume">"Volume"</string>
+    <string name="cast_open_controls">"Abrir os controles de transmissão"</string>
+    <string name="cast_error_stream">"Esta tela não consegue reproduzir este stream. Tente outra fonte."</string>
+    <string name="cast_error_format">"Dispositivos Cast não reproduzem este tipo de arquivo. Tente outra fonte."</string>
+    <string name="cast_error_connection">"Não foi possível conectar à tela."</string>
+    <string name="cast_error_network">"Conecte este celular ao mesmo Wi-Fi da tela."</string>
+    <string name="cast_error_phone_only">"Esta fonte só toca neste celular. Escolha outra fonte para transmitir."</string>
+    <string name="cast_error_tv_profile">"Escolha primeiro um perfil na TV e tente de novo."</string>
+    <string name="cast_error_tv_channel">"Esse canal não está nas listas desta TV."</string>
+    <string name="cast_error_tv_screen">"Abra primeiro o Nuvio na TV e tente de novo."</string>
+    <string name="cast_error_protected">"Canais protegidos não podem ser transmitidos."</string>
+</resources>

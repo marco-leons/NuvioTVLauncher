@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Predvajaj"</string>
+    <string name="cast_to">"Predvajaj na"</string>
+    <string name="cast_pair">"Najprej seznanite ta TV"</string>
+    <string name="cast_searching">"Iskanje zaslonov v vašem omrežju Wi-Fi…"</string>
+    <string name="cast_none_found">"Zaslonov še ni bilo mogoče najti. Preverite, ali sta telefon in zaslon v istem omrežju Wi-Fi."</string>
+    <string name="cast_connecting">"Povezovanje z napravo %1$s…"</string>
+    <string name="cast_playing_on">"Predvaja se na napravi %1$s"</string>
+    <string name="cast_watch_here">"Glej tukaj"</string>
+    <string name="cast_listen_here">"Poslušaj tukaj"</string>
+    <string name="cast_stop">"Ustavi predvajanje na zaslonu"</string>
+    <string name="cast_back_10">"Nazaj za 10 sekund"</string>
+    <string name="cast_forward_30">"Naprej za 30 sekund"</string>
+    <string name="cast_position">"Položaj predvajanja"</string>
+    <string name="cast_volume">"Glasnost"</string>
+    <string name="cast_open_controls">"Odpri kontrolnike predvajanja na zaslonu"</string>
+    <string name="cast_error_stream">"Ta zaslon ne more predvajati tega pretoka. Poskusite drug vir."</string>
+    <string name="cast_error_format">"Naprave Cast ne morejo predvajati te vrste datoteke. Poskusite drug vir."</string>
+    <string name="cast_error_connection">"Povezava z zaslonom ni uspela."</string>
+    <string name="cast_error_network">"Povežite telefon z istim omrežjem Wi-Fi kot zaslon."</string>
+    <string name="cast_error_phone_only">"Ta vir se predvaja samo na tem telefonu. Izberite drug vir."</string>
+    <string name="cast_error_tv_profile">"Najprej na TV-ju izberite profil in poskusite znova."</string>
+    <string name="cast_error_tv_channel">"Tega kanala ni na seznamih tega TV-ja."</string>
+    <string name="cast_error_tv_screen">"Najprej na TV-ju odprite Nuvio in poskusite znova."</string>
+    <string name="cast_error_protected">"Zaščitenih kanalov ni mogoče predvajati na zaslonu."</string>
+</resources>

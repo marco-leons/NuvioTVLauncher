@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Yayınla"</string>
+    <string name="cast_to">"Şuraya Yayınla"</string>
+    <string name="cast_pair">"Önce bu TV’yi eşleştir"</string>
+    <string name="cast_searching">"Wi-Fi ağındaki ekranlar aranıyor…"</string>
+    <string name="cast_none_found">"Henüz ekran bulunamadı. Bu telefonun ve ekranın aynı Wi-Fi ağında olduğunu kontrol et."</string>
+    <string name="cast_connecting">"%1$s cihazına bağlanılıyor…"</string>
+    <string name="cast_playing_on">"%1$s cihazında oynatılıyor"</string>
+    <string name="cast_watch_here">"Burada İzle"</string>
+    <string name="cast_listen_here">"Burada Dinle"</string>
+    <string name="cast_stop">"Yayınlamayı Durdur"</string>
+    <string name="cast_back_10">"10 Saniye Geri"</string>
+    <string name="cast_forward_30">"30 Saniye İleri"</string>
+    <string name="cast_position">"Oynatma konumu"</string>
+    <string name="cast_volume">"Ses düzeyi"</string>
+    <string name="cast_open_controls">"Yayın denetimlerini aç"</string>
+    <string name="cast_error_stream">"Bu ekran bu yayını oynatamıyor. Başka bir kaynak dene."</string>
+    <string name="cast_error_format">"Cast cihazları bu tür dosyaları oynatamaz. Başka bir kaynak dene."</string>
+    <string name="cast_error_connection">"Ekrana bağlanılamadı."</string>
+    <string name="cast_error_network">"Bu telefonu ekranla aynı Wi-Fi ağına bağla."</string>
+    <string name="cast_error_phone_only">"Bu kaynak yalnızca bu telefonda oynar. Yayınlamak için başka bir kaynak seç."</string>
+    <string name="cast_error_tv_profile">"Önce TV’de bir profil seç, sonra tekrar dene."</string>
+    <string name="cast_error_tv_channel">"Bu kanal bu TV’nin oynatma listelerinde yok."</string>
+    <string name="cast_error_tv_screen">"Önce TV’de Nuvio’yu aç, sonra tekrar dene."</string>
+    <string name="cast_error_protected">"Korumalı kanallar yayınlanamaz."</string>
+</resources>

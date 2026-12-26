@@ -66,6 +66,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.MobileSheet
 import com.nuvio.tv.mobile.MobileSheetRow
+import com.nuvio.tv.mobile.castIcon
+import com.nuvio.tv.mobile.rememberCanCast
 import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -207,6 +209,7 @@ private fun TopLine(
             modifier = if (onOpenAlbum == null) Modifier else Modifier.clickable(role = Role.Button, onClickLabel = stringResource(R.string.music_p2_open_album), onClick = onOpenAlbum).padding(vertical = 7.dp)
         )
     }
+    if (rememberCanCast()) CompositionLocalProvider(LocalGlassButtons provides true) { MusicRoundButton(castIcon(), stringResource(R.string.cast_button), { MusicCast.press(state) }) }
     val button: @Composable () -> Unit = {
         CompositionLocalProvider(LocalGlassButtons provides true) { MusicRoundButton(Icons.Default.MoreVert, stringResource(R.string.mobile_more), onMore) }
     }

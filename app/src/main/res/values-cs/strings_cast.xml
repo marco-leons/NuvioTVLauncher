@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Odeslat"</string>
+    <string name="cast_to">"Odeslat do"</string>
+    <string name="cast_pair">"Nejdřív spárujte tuto televizi"</string>
+    <string name="cast_searching">"Hledají se obrazovky ve vaší Wi-Fi…"</string>
+    <string name="cast_none_found">"Zatím nebyly nalezeny žádné obrazovky. Zkontrolujte, zda jsou telefon a obrazovka ve stejné Wi-Fi."</string>
+    <string name="cast_connecting">"Připojování k zařízení %1$s…"</string>
+    <string name="cast_playing_on">"Přehrává se na zařízení %1$s"</string>
+    <string name="cast_watch_here">"Sledovat zde"</string>
+    <string name="cast_listen_here">"Poslouchat zde"</string>
+    <string name="cast_stop">"Ukončit odesílání"</string>
+    <string name="cast_back_10">"Zpět o 10 sekund"</string>
+    <string name="cast_forward_30">"Vpřed o 30 sekund"</string>
+    <string name="cast_position">"Pozice přehrávání"</string>
+    <string name="cast_volume">"Hlasitost"</string>
+    <string name="cast_open_controls">"Otevřít ovládání odesílání"</string>
+    <string name="cast_error_stream">"Tato obrazovka nedokáže tento stream přehrát. Zkuste jiný zdroj."</string>
+    <string name="cast_error_format">"Zařízení Cast nedokážou tento druh souboru přehrát. Zkuste jiný zdroj."</string>
+    <string name="cast_error_connection">"K obrazovce se nepodařilo připojit."</string>
+    <string name="cast_error_network">"Připojte telefon ke stejné Wi-Fi jako obrazovku."</string>
+    <string name="cast_error_phone_only">"Tento zdroj se přehraje jen v tomto telefonu. Pro odeslání vyberte jiný zdroj."</string>
+    <string name="cast_error_tv_profile">"Nejdřív na televizi vyberte profil a zkuste to znovu."</string>
+    <string name="cast_error_tv_channel">"Tento kanál není v playlistech této televize."</string>
+    <string name="cast_error_tv_screen">"Nejdřív na televizi otevřete Nuvio a zkuste to znovu."</string>
+    <string name="cast_error_protected">"Chráněné kanály nelze odesílat."</string>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Caster"</string>
+    <string name="cast_to">"Caster sur"</string>
+    <string name="cast_pair">"Associez d’abord cette TV"</string>
+    <string name="cast_searching">"Recherche d’écrans sur votre Wi-Fi…"</string>
+    <string name="cast_none_found">"Aucun écran trouvé pour l’instant. Vérifiez que ce téléphone et l’écran sont sur le même Wi-Fi."</string>
+    <string name="cast_connecting">"Connexion à %1$s…"</string>
+    <string name="cast_playing_on">"Lecture sur %1$s"</string>
+    <string name="cast_watch_here">"Regarder ici"</string>
+    <string name="cast_listen_here">"Écouter ici"</string>
+    <string name="cast_stop">"Arrêter de caster"</string>
+    <string name="cast_back_10">"Reculer de 10 secondes"</string>
+    <string name="cast_forward_30">"Avancer de 30 secondes"</string>
+    <string name="cast_position">"Position de lecture"</string>
+    <string name="cast_volume">"Volume"</string>
+    <string name="cast_open_controls">"Ouvrir les commandes Cast"</string>
+    <string name="cast_error_stream">"Cet écran ne peut pas lire ce flux. Essayez une autre source."</string>
+    <string name="cast_error_format">"Les appareils Cast ne peuvent pas lire ce type de fichier. Essayez une autre source."</string>
+    <string name="cast_error_connection">"Impossible de se connecter à l’écran."</string>
+    <string name="cast_error_network">"Connectez ce téléphone au même Wi-Fi que l’écran."</string>
+    <string name="cast_error_phone_only">"Cette source ne se lit que sur ce téléphone. Choisissez une autre source pour la caster."</string>
+    <string name="cast_error_tv_profile">"Choisissez d’abord un profil sur la TV, puis réessayez."</string>
+    <string name="cast_error_tv_channel">"Cette chaîne n’est pas dans les playlists de cette TV."</string>
+    <string name="cast_error_tv_screen">"Ouvrez d’abord Nuvio sur la TV, puis réessayez."</string>
+    <string name="cast_error_protected">"Les chaînes protégées ne peuvent pas être castées."</string>
+</resources>

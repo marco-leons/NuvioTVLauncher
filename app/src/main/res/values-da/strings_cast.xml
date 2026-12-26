@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Cast"</string>
+    <string name="cast_to">"Cast til"</string>
+    <string name="cast_pair">"Par dette tv først"</string>
+    <string name="cast_searching">"Søger efter skærme på dit wi-fi…"</string>
+    <string name="cast_none_found">"Ingen skærme fundet endnu. Tjek, at telefonen og skærmen er på samme wi-fi."</string>
+    <string name="cast_connecting">"Opretter forbindelse til %1$s…"</string>
+    <string name="cast_playing_on">"Afspilles på %1$s"</string>
+    <string name="cast_watch_here">"Se her"</string>
+    <string name="cast_listen_here">"Lyt her"</string>
+    <string name="cast_stop">"Stop casting"</string>
+    <string name="cast_back_10">"10 sekunder tilbage"</string>
+    <string name="cast_forward_30">"30 sekunder frem"</string>
+    <string name="cast_position">"Afspilningsposition"</string>
+    <string name="cast_volume">"Lydstyrke"</string>
+    <string name="cast_open_controls">"Åbn cast-knapperne"</string>
+    <string name="cast_error_stream">"Denne skærm kan ikke afspille denne stream. Prøv en anden kilde."</string>
+    <string name="cast_error_format">"Cast-enheder kan ikke afspille denne type fil. Prøv en anden kilde."</string>
+    <string name="cast_error_connection">"Kunne ikke oprette forbindelse til skærmen."</string>
+    <string name="cast_error_network">"Forbind telefonen til samme wi-fi som skærmen."</string>
+    <string name="cast_error_phone_only">"Denne kilde kan kun afspilles på denne telefon. Vælg en anden kilde for at caste."</string>
+    <string name="cast_error_tv_profile">"Vælg først en profil på tv’et, og prøv igen."</string>
+    <string name="cast_error_tv_channel">"Den kanal er ikke på dette tv’s playlister."</string>
+    <string name="cast_error_tv_screen">"Åbn først Nuvio på tv’et, og prøv igen."</string>
+    <string name="cast_error_protected">"Beskyttede kanaler kan ikke castes."</string>
+</resources>

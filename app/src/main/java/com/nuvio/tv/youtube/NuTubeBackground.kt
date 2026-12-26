@@ -42,8 +42,8 @@ object NuTubeBackground {
     /** Paused this long, the video is let go: the audio stops and Now playing no longer shows it. */
     private const val IDLE_MS = 10 * 60 * 1000L
 
-    /** How a video carries on: its sound alone, or with its picture in the small window. */
-    enum class CarryOn { AUDIO, WINDOW }
+    /** How a video carries on: its sound alone, with its picture in the small window, or on another screen (cast). */
+    enum class CarryOn { AUDIO, WINDOW, OTHER_SCREEN }
 
     /** What the player was showing, kept up to date while it plays. */
     data class Snapshot(
@@ -116,6 +116,7 @@ object NuTubeBackground {
         leavingAs = null
         last ?: return
         val mode = pressed ?: if (last.playing && !musicVideo && YouTubeSettings.keepPlayingOnBack(context)) CarryOn.AUDIO else return
+        if (mode == CarryOn.OTHER_SCREEN) return // Cast: it carries on there
         // Where the video actually stopped: its last reported position plus the time since (it was playing until
         // now), so the sound neither repeats nor skips what was just heard.
         val since = (android.os.SystemClock.elapsedRealtime() - last.atMs).coerceIn(0L, 2_000L)

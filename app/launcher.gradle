@@ -69,6 +69,11 @@ def launcherDefaultSeriesGraphUrl = "https://seriesgraph.com/"
 debugType.buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${launcherSupabase("IMDB_RATINGS_API_BASE_URL", launcherDefaultSeriesGraphUrl, debugSources)}\"".toString())
 releaseType.buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${launcherSupabase("IMDB_RATINGS_API_BASE_URL", launcherDefaultSeriesGraphUrl, releaseSources)}\"".toString())
 
+// Google's Cast library, for casting from a phone or tablet (core/cast). About 1.5 MB before shrinking.
+// 23.0 needs a mediarouter that only builds against Android 17 with a newer Gradle plugin.
+dependencies.add("implementation", "com.google.android.gms:play-services-cast-framework:22.3.1")
+dependencies.add("implementation", "androidx.mediarouter:mediarouter:1.8.1")
+
 // On-device ADB client used by the phone-driven Home button setup (runs the commands on this TV).
 dependencies.add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
 // libadb-android only exposes BouncyCastle at runtime; used to create the ADB identity cert.

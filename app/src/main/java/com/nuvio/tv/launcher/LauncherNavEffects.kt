@@ -26,6 +26,9 @@ import dagger.hilt.android.EntryPointAccessors
 fun LauncherNavEffects(navController: NavHostController) {
     val context = LocalContext.current
 
+    com.nuvio.tv.mobile.MobileCastHost(navController) // Phone: casting to another screen
+    com.nuvio.tv.ui.navigation.TvPlaybackEffects(navController) // TV: what a phone sends
+
     // Hold OK on a song or station on Home, and in the radio lists.
     com.nuvio.tv.music.MusicItemMenuHost()
 

@@ -51,7 +51,6 @@ import com.nuvio.tv.livetv.sports.swallowPressFromBefore
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -78,6 +77,8 @@ import com.nuvio.tv.livetv.record.RecordingAutoSkip
 import com.nuvio.tv.livetv.record.RecordingCommercials
 import com.nuvio.tv.livetv.record.recordingCommercialBreaks
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.livetv.player.castRequest
+import com.nuvio.tv.mobile.MobilePlayerButtons
 import com.nuvio.tv.livetv.model.PanelRowLists
 import com.nuvio.tv.livetv.model.matchFrameRate
 import com.nuvio.tv.livetv.player.LiveFrameRateStabilizer
@@ -1396,16 +1397,11 @@ fun LiveTvPlayerScreen(
         }
         // On a phone there is no Back key, so a button sends one (closes the bar or a panel, then leaves)
         if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && (bannerVisible || panelFull || listVisible || rowPills || recentFocus != null)) {
-            Box(
-                Modifier.align(Alignment.TopStart).padding(12.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                    .background(LiveLook.Shade.copy(alpha = 0.55f))
-                    .clickable(role = androidx.compose.ui.semantics.Role.Button) {
-                        if (listVisible) channelOverlay = ChannelOverlay.NONE else onBack() // leaves the player; a channel list is closed first
-                    },
-                contentAlignment = Alignment.Center
-            ) {
-                androidx.compose.material3.Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.iptv_player_a11y_back), tint = LiveLook.OnImage)
-            }
+            MobilePlayerButtons(
+                onBack = { if (listVisible) channelOverlay = ChannelOverlay.NONE else onBack() }, // leaves the player; a channel list is closed first
+                upright = false, onFullScreen = null,
+                cast = com.nuvio.tv.mobile.CastPick(request = { viewModel.playback.castRequest(nowProgram?.title) }, leave = { onStop(); viewModel.playback.stop() })
+            )
         }
         if (browseChannel != null && bannerVisible) {
             // What's actually playing, top right.

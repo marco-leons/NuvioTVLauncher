@@ -10,6 +10,8 @@ Everything since 1.3.0-beta.1.
 - App Folders: hold OK on an app and choose Put in Folder. A folder can be moved, renamed, hidden, pinned and locked like an app.
 - Lock an app or a folder with a PIN: hold OK on it and choose Lock with PIN. It uses the Parental Controls PIN and counts in every profile. With the Nuvio accessibility service on, apps opened outside Nuvio ask for it too.
 - Time Limits: hold OK on a profile in Who Is Watching to give it a daily limit, a bedtime or both. When time is up everything pauses, and the PIN gives more time.
+- Phone and tablet app: a Cast button in the Player, Live TV, Music and nuTube. Cast to a Chromecast, Google TV or any other Google Cast device, with a bar at the bottom to pause, skip, change the volume or stop.
+- Send to TV: cast to a TV that runs Nuvio and it plays with the TV's own player from the same spot. Watch Here or Listen Here brings it back to the phone where the TV was.
 - Phone app: use your phone as the TV's remote and keyboard (More > TV Remote). Type searches and passwords on the phone, use arrows or a touchpad, and open Live TV, Search and other pages directly. Connect once with the code on the TV.
 - Phone remote: Use in All Apps also controls and types in the TV's other apps, through Google's own remote service on the TV.
 - The TV's list of connected phones is in Settings > Launcher > Phone Remote, where you can also turn it off.

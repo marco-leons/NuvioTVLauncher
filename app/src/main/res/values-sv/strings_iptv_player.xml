@@ -25,7 +25,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s fungerar inte just nu. Växlade till %2$s, som visar samma match.</string>
     <string name="iptv_player_notice_thumbs_paused">Sökminiatyrer pausade för att hålla uppspelningen smidig (lite minne)</string>
     <string name="iptv_player_a11y_sources">Källor</string>
-    <string name="iptv_player_a11y_back">Tillbaka</string>
     <string name="iptv_player_notice_torrent_only">"Titeln finns bara som peer-to-peer-torrent, vilket listkanaler inte kan spela än"</string>
     <string name="iptv_player_live">"DIREKT"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>

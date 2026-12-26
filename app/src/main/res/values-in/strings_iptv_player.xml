@@ -23,7 +23,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s sedang tidak berfungsi. Beralih ke %2$s, menayangkan pertandingan yang sama.</string>
     <string name="iptv_player_notice_thumbs_paused">Thumbnail pencarian dijeda agar pemutaran tetap lancar (memori rendah)</string>
     <string name="iptv_player_a11y_sources">Sumber</string>
-    <string name="iptv_player_a11y_back">"Kembali"</string>
     <string name="iptv_player_live">"LIVE"</string>
     <string name="iptv_player_notice_torrent_only">"Judul ini hanya tersedia sebagai torrent peer-to-peer, yang belum bisa diputar saluran daftar"</string>
     <string name="iptv_player_rec">"● REC"</string>

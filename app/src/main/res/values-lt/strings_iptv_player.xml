@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s šiuo metu neveikia. Perjungta į %2$s, rodomos tos pačios rungtynės.</string>
     <string name="iptv_player_notice_thumbs_paused">Paieškos miniatiūros pristabdytos, kad atkūrimas būtų sklandus (mažai atminties)</string>
     <string name="iptv_player_a11y_sources">Šaltiniai</string>
-    <string name="iptv_player_a11y_back">Atgal</string>
     <string name="iptv_player_notice_torrent_only">"Šis kūrinys pasiekiamas tik kaip peer-to-peer torentas, kurių sąrašų kanalai dar negali leisti"</string>
     <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

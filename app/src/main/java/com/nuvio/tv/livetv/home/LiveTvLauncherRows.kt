@@ -386,9 +386,10 @@ object LiveTvLauncherRows {
     /**
      * Opens what a launcher item points at: nuvio://livetv (the guide), nuvio://livetv/channel/<key>
      * (plays that channel full screen) or nuvio://livetv/game/<event id> (the best channel for
-     * that game, or its page in Sports if no channel is known yet).
+     * that game, or its page in Sports if no channel is known yet). [name] finds a channel whose key another
+     * device gave: its playlists can have other keys.
      */
-    suspend fun open(context: Context, navController: NavController, url: String) {
+    suspend fun open(context: Context, navController: NavController, url: String, name: String? = null) {
         val app = context.applicationContext
         val uri = Uri.parse(url)
         val kind = uri.pathSegments.getOrNull(0)
@@ -407,7 +408,7 @@ object LiveTvLauncherRows {
             "channel" -> {
                 val playlists = entry.liveTvPreferences().currentPlaylists().filter { it.liveEnabled && !it.sportsOnly }.map { it.id }.toSet()
                 val channels = repo.channels.value.filter { it.sourceId in playlists }
-                val ch = channels.firstOrNull { it.key == arg } ?: run {
+                val ch = channels.firstOrNull { it.key == arg } ?: name?.let { n -> channels.firstOrNull { it.name.equals(n, ignoreCase = true) } } ?: run {
                     // Not a launcher row's own link: the channel's number or name, as the guide shows them.
                     val mine = entry.liveTvPreferences().userState.first()
                     channelNamed(

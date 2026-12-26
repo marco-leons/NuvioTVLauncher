@@ -2127,6 +2127,25 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarSnapshots.kt`: CALENDAR_PULL_OVERLAP_SECONDS, withResults(), withRemote(), pruned(), calendarPullSince()
 - `CalendarTargets.kt`: CALENDAR_MAX_TARGETS, CALENDAR_RECENT_PROGRESS_MS, CalendarTarget, calendarTargets(), validSiblingIds(), videoSeriesId(), isFollowedList(), isPausedOrDropped()
 
+## tv/core/cast
+
+- `CastController.kt`: CastState, CastEntryPoint, CastController
+- `CastMedia.kt`: CastMedia, CastSubtitle, CastFailure, CastTypes
+- `CastPlaylists.kt`: CastPlaylists
+- `CastProbe.kt`: CastProbe
+- `CastRelay.kt`: CastRelay
+- `CastRoute.kt`: CastDevice, CastPlayback, CastRoute, CastRequest
+- `CastSubtitles.kt`: CastSubtitles
+- `CastTsFeed.kt`: CastTsFeed
+- `GoogleCastRoute.kt`: GoogleCastRoute
+- `HandedOverPlace.kt`: HandedOverPlace
+- `NuvioCastOptions.kt`: NuvioCastOptions
+- `NuvioTvRoute.kt`: NuvioTvRoute
+- `PlayMessages.kt`: PlayMessages
+- `PlayOnTvFeature.kt`: PlayOnTvFeature, PlayOnTvModule
+- `PlayTarget.kt`: PlayTarget
+- `TvPlayback.kt`: TvPlaybackSource, TvPlayback
+
 ## tv/core/cloud
 
 - `CloudLibraryModels.kt`: CloudLibraryItemType, CloudLibraryFile, CloudLibraryItem, CloudLibraryProviderState, CloudLibraryUiState, CloudLibraryPlaybackResult, CloudLibraryPlaybackInfo, CloudLibraryPlaybackContext, TorboxCloudLibraryPosterUrl, PremiumizeCloudLibraryPosterUrl, +1
@@ -3168,6 +3187,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTsBuffer.kt`: LiveTsBuffer
 - `LiveTsFeed.kt`: LIVE_PROVIDER_SETTLE_MS, LiveTsFeed
 - `LiveTvBufferPolicy.kt`: LiveTvBufferPolicy
+- `LiveTvCast.kt`: castRequest(), LiveTvSource
 - `LiveTvDecoderFallback.kt`: LiveTvDecoderFallback
 - `LiveTvPlaybackController.kt`: LivePlaybackState, LiveTrackOption, LiveTvPlaybackController
 - `LiveTvPlayerHooks.kt`: LiveTvPlayerHooks, BackupIndex
@@ -3429,6 +3449,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `MobileCast.kt`: CastPick, MobileCast, rememberCanCast(), castIcon(), MobileCastHost(), MobileCastBar(), CastBarRow(), castStatus(), CastPickerSheet()
+- `MobileCastControls.kt`: MobileCastControls(), CastProgressLine()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3526,6 +3551,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
+- `CastNavigation.kt`: openCastHere(), openPlayTarget(), TvPlaybackEffects()
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
@@ -3784,6 +3810,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerAudioDelayRoutes.kt`: BluetoothRoutePlaybackAction, decideBluetoothRoutePlaybackAction(), MpvBluetoothAudioPolicy, audioDelayMsToSeconds(), applyStoredAudioDelayForCurrentRouteIfEnabled(), persistAudioDelayForCurrentRoute(), registerAudioDelayRouteCallback(), unregisterAudioDelayRouteCallback(), applyBluetoothAudioRouteInPlace(), applyMpvBluetoothAudioRouteInPlace()
 - `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), invalidateAutomaticSubtitleSyncUserIntent(), invalidateAutomaticSubtitleSyncPlayback(), maybeRunAutomaticSubtitleSync(), isLibassAddonSubtitle()
 - `PlayerRuntimeControllerBdavAutoSync.kt`: configureBdavAutoSync(), BdavAutoSyncSources
+- `PlayerRuntimeControllerCast.kt`: castRequest(), castPick(), PlayerTvSource
 - `PlayerRuntimeControllerChapters.kt`: shouldReadMpvChapters(), refreshMpvChapters(), seekToChapter(), showChaptersPanel(), dismissChaptersPanel(), loadExoChapters(), recomputeChapterSkipIntervalsIfNeeded(), clearChapterSkipState(), setExternalChapters()
 - `PlayerRuntimeControllerDiscTitles.kt`: showDiscTitles(), resetDiscTitles(), isPlayingDiscExtra(), isPlayingDiscExtra, loadDiscTitleLanguages(), returnToDiscFeature(), returnToFeatureAfterExtraFailure(), returnToFeatureAfterExtraEnded(), selectDiscTitle()
 - `PlayerRuntimeControllerEngineFailover.kt`: maybeAutoSwitchInternalPlayerOnStartupError(), switchToInternalPlayerEngine(), switchInternalPlayerEngineManually(), clearPendingEngineSwitchTrackPreference(), buildRememberedInternalSubtitleSelectionForEngineSwitch(), subtitleLanguageOrdinalHintForEngineSwitch()
@@ -4128,6 +4155,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
+- `NuTubeCast.kt`: NuTubeCast
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()

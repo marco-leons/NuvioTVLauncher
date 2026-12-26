@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Transmitir"</string>
+    <string name="cast_to">"Transmitir para"</string>
+    <string name="cast_pair">"Emparelhe primeiro esta TV"</string>
+    <string name="cast_searching">"A procurar ecrãs no seu Wi-Fi…"</string>
+    <string name="cast_none_found">"Ainda não foram encontrados ecrãs. Verifique se este telemóvel e o ecrã estão no mesmo Wi-Fi."</string>
+    <string name="cast_connecting">"A ligar a %1$s…"</string>
+    <string name="cast_playing_on">"A reproduzir em %1$s"</string>
+    <string name="cast_watch_here">"Ver aqui"</string>
+    <string name="cast_listen_here">"Ouvir aqui"</string>
+    <string name="cast_stop">"Parar transmissão"</string>
+    <string name="cast_back_10">"Recuar 10 segundos"</string>
+    <string name="cast_forward_30">"Avançar 30 segundos"</string>
+    <string name="cast_position">"Posição da reprodução"</string>
+    <string name="cast_volume">"Volume"</string>
+    <string name="cast_open_controls">"Abrir os controlos de transmissão"</string>
+    <string name="cast_error_stream">"Este ecrã não consegue reproduzir este stream. Experimente outra fonte."</string>
+    <string name="cast_error_format">"Os dispositivos Cast não reproduzem este tipo de ficheiro. Experimente outra fonte."</string>
+    <string name="cast_error_connection">"Não foi possível ligar ao ecrã."</string>
+    <string name="cast_error_network">"Ligue este telemóvel ao mesmo Wi-Fi que o ecrã."</string>
+    <string name="cast_error_phone_only">"Esta fonte só é reproduzida neste telemóvel. Escolha outra fonte para transmitir."</string>
+    <string name="cast_error_tv_profile">"Escolha primeiro um perfil na TV e tente novamente."</string>
+    <string name="cast_error_tv_channel">"Esse canal não está nas listas desta TV."</string>
+    <string name="cast_error_tv_screen">"Abra primeiro o Nuvio na TV e tente novamente."</string>
+    <string name="cast_error_protected">"Os canais protegidos não podem ser transmitidos."</string>
+</resources>

@@ -24,7 +24,6 @@
     <string name="iptv_player_notice_switched_same_game">%1$s non funziona al momento. Passato a %2$s, che mostra la stessa partita.</string>
     <string name="iptv_player_notice_thumbs_paused">Miniature di ricerca in pausa per mantenere la riproduzione fluida (memoria bassa)</string>
     <string name="iptv_player_a11y_sources">Fonti</string>
-    <string name="iptv_player_a11y_back">"Indietro"</string>
     <string name="iptv_player_notice_torrent_only">"Questo titolo è disponibile solo come torrent peer-to-peer, che i canali di liste non possono ancora riprodurre"</string>
     <string name="iptv_player_audio">"Audio"</string>
     <string name="iptv_player_live">"LIVE"</string>

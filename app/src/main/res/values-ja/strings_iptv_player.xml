@@ -26,7 +26,6 @@
     <string name="iptv_player_notice_thumbs_paused">再生をスムーズに保つため、シークサムネイルを一時停止しました（メモリ不足）</string>
     <string name="iptv_player_a11y_sources">ソース</string>
     <string name="iptv_player_a11y_now">%1$s、%2$s</string>
-    <string name="iptv_player_a11y_back">"戻る"</string>
     <string name="iptv_player_live">"LIVE"</string>
     <string name="iptv_player_notice_torrent_only">"この作品はピアツーピアのトレントしかなく、リストチャンネルではまだ再生できません"</string>
 </resources>

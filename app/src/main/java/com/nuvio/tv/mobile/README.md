@@ -42,6 +42,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
 | `MobileRemote.kt`, `MobileRemoteKeys.kt`, `MobileRemoteTvs.kt` | The phone as the TV's remote and keyboard (`MobileRemote.open`): the page, its buttons, touchpad and text field, and the list of TVs with pairing. The connection is `core/phonelink`, the buttons go through `core/tvremote` |
 | `MobileTvHome.kt` | Arranging the TV's Home from the phone (`RemoteStep.Home`): its rows and its apps, dragged by hand. The TV's side is `core/homerows/TvHomeFeature` |
+| `MobileCast.kt`, `MobileCastControls.kt` | Casting: the list of screens, the bar of what is cast (above the bottom bar, floating when held sideways) and its controls. `core/cast` does the work |
 | `MobileNuTubeFeed.kt`, `MobileNuTubeCards.kt` | nuTube's pages upright, laid out as the YouTube app's: one large video under the other (`MobileNuTubePages`), Shorts and channels in rows, a channel's top (`MobileNuTubeChannel`). What a page lists is worked out in `youtube/NuTubePhoneFeed.kt` |
 | `alerts/` | Notifications for shows and games about to start and Twitch channels going live: the plan (`PhoneAlertPlanner`), its alarm (`PhoneAlerts`), the TV's list and opening things there (`PhoneAlertsLink`, also the TV's side), Twitch (`TwitchAlerts`), the background jobs, and the switches in Settings |
 | `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
@@ -103,6 +104,9 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `ui/screens/detail/HeroSection.kt`, `MetaDetailsScreen.kt` | phone detail page: tall picture, centred logo, then `MobileDetailHero`; back arrow (`MobileBackArrow`) |
 | `livetv/calendar/CalendarScreen.kt` (+ `MuiCalendar`), `livetv/sports/SportsHub.kt`, `livetv/sports/SportsGamePage.kt`, `livetv/sports/SportsMyTeams.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvGuideGrid.kt` | the TV side margins (`start = 56..64.dp` etc.) use `mobileDp` (12dp on the phone) |
 | `ui/screens/settings/SettingsScreen.kt` | Horizon (top-tab) style on the phone, plus: the phone shows a grouped section list first (`MobileSettingsList.kt`), the opened section gets a back header (`MobileSettingsHeader`), the tab rail is zero height, a search hit opens its section, and the Default launcher and Remote buttons sections are hidden |
+| `launcher/LauncherNavEffects.kt` | `MobileCastHost` (casting's sheets, errors and taking back); beside it `TvPlaybackEffects`, the TV's side |
+| `ui/screens/player/PlayerScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | The Cast button, passed to `MobilePlayerButtons` |
+| Music's `MusicNowPlayingUpright.kt`, `MusicNowPlayingScreen.kt` | The Cast button at the top (`rememberCanCast`) |
 
 ## Checking the hooks
 

@@ -6,8 +6,10 @@ import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -69,10 +71,10 @@ fun rememberMobilePictureInPicture(activity: Activity?, playing: Boolean): Boole
 
 /**
  * The buttons over the video on a phone: Back, and full screen on or off when the video can also play upright
- * ([onFullScreen], null when it can't). [upright] is how it is playing now.
+ * ([onFullScreen], null when it can't), and Cast ([cast]). [upright] is how it is playing now.
  */
 @Composable
-fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScreen: (() -> Unit)?) {
+internal fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScreen: (() -> Unit)?, cast: CastPick? = null) {
     val edge = NuvioTheme.spacing.sm
     MobilePlayerButton(
         Icons.AutoMirrored.Filled.ArrowBack,
@@ -80,14 +82,19 @@ fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScr
         onBack,
         Modifier.align(Alignment.TopStart).zIndex(BUTTONS_Z).statusBarsPadding().padding(start = edge, top = NuvioTheme.spacing.xs),
     )
-    if (onFullScreen != null) {
-        MobilePlayerButton(
+    val canCast = cast != null && rememberCanCast()
+    if (onFullScreen == null && !canCast) return
+    Row(
+        // Sideways the clock has the right corner, so they sit beside Back.
+        Modifier.align(if (upright) Alignment.TopEnd else Alignment.TopStart).zIndex(BUTTONS_Z).statusBarsPadding()
+            .padding(start = if (upright) edge else edge * 2 + NuvioTheme.spacing.xxxl, end = edge, top = NuvioTheme.spacing.xs),
+        Arrangement.spacedBy(edge),
+    ) {
+        if (cast != null && canCast) MobilePlayerButton(castIcon(), stringResource(R.string.cast_button), { MobileCast.press(cast) })
+        if (onFullScreen != null) MobilePlayerButton(
             if (upright) Icons.Default.Fullscreen else Icons.Default.FullscreenExit,
             stringResource(if (upright) R.string.nutube_full_screen else R.string.nutube_full_screen_exit),
             onFullScreen,
-            // Sideways the clock has the right corner, so it sits beside Back.
-            Modifier.align(if (upright) Alignment.TopEnd else Alignment.TopStart).zIndex(BUTTONS_Z).statusBarsPadding()
-                .padding(start = if (upright) edge else edge * 2 + NuvioTheme.spacing.xxxl, end = edge, top = NuvioTheme.spacing.xs),
         )
     }
 }
@@ -96,7 +103,7 @@ fun BoxScope.MobilePlayerButtons(onBack: () -> Unit, upright: Boolean, onFullScr
 private const val BUTTONS_Z = 2.8f
 
 @Composable
-private fun MobilePlayerButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier) {
+private fun MobilePlayerButton(icon: ImageVector, label: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier
             .size(NuvioTheme.spacing.xxxl)
