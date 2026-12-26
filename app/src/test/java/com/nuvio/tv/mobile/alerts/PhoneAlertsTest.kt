@@ -76,11 +76,39 @@ class PhoneAlertsTest {
 
     @Test fun `switching matches off takes their alarm away`() {
         PhoneAlerts.replace(app, AlertSource.GAME, listOf(alert("g", 10, AlertSource.GAME)))
-        compose.setContent { NuvioTheme { PhoneAlertsDialog {} } }
+        compose.setContent { NuvioTheme { PhoneAlertsDialog(hasTv = false, twitchSignedIn = false) {} } }
         compose.onNodeWithText("Shows").assertIsDisplayed()
         compose.onNodeWithText("Matches").assertIsDisplayed().performClick()
         compose.waitForIdle()
         assertFalse(PhoneAlerts.isOn(app, PhoneAlerts.Kind.GAMES))
         assertEquals(null, nextAlarm())
+    }
+
+    @Test fun `the TV's list counts too, and a show both know is said once`() {
+        PhoneAlerts.useTv(app, "tv")
+        PhoneAlerts.replace(app, AlertSource.REMINDER, listOf(alert("a", 10)))
+        // The same show, on the TV's own playlist
+        PhoneAlerts.replace(app, AlertSource.REMINDER, listOf(alert("a", 10).copy(id = "tv-a"), alert("b", 20)), PhoneAlerts.Plan.TV)
+        PhoneAlerts.fire(app, now + 10 * minute)
+        assertEquals(listOf("Show a"), titles())
+        assertEquals(now + 20 * minute, nextAlarm())
+        // The phone's list doesn't touch the TV's; another TV does.
+        PhoneAlerts.replace(app, AlertSource.REMINDER, emptyList())
+        assertEquals(now + 20 * minute, nextAlarm())
+        PhoneAlerts.useTv(app, "other")
+        assertEquals(null, nextAlarm())
+    }
+
+    @Test fun `a game only the TV knows is said with the app open`() {
+        PhoneAlerts.replace(app, AlertSource.GAME, listOf(alert("g", 10, AlertSource.GAME)), PhoneAlerts.Plan.TV)
+        BackgroundWork.appResumed.value = true
+        PhoneAlerts.fire(app, now + 10 * minute)
+        assertEquals(listOf("Show g"), titles())
+    }
+
+    @Test fun `every switch fits on a small phone`() {
+        compose.setContent { NuvioTheme { PhoneAlertsDialog(hasTv = false, twitchSignedIn = false) {} } }
+        listOf("Shows", "Matches", "Twitch", "Connect Your TV").forEach { compose.onNodeWithText(it).performScrollTo().assertIsDisplayed() }
+        compose.assertNothingCutOff()
     }
 }

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Notifications on a phone or tablet for shows and games about to start (mobile/alerts). -->
+<!-- Notifications on a phone or tablet for shows and games about to start, and Twitch channels going live (mobile/alerts). -->
 <resources>
     <string name="phone_alerts_title">Notifications</string>
     <string name="phone_alerts_starts">Starts at %1$s</string>
@@ -10,4 +10,14 @@
     <string name="phone_alerts_shows_sub">5 minutes before a show with a reminder, or a new episode of a show with the bell on.</string>
     <string name="phone_alerts_games">Matches</string>
     <string name="phone_alerts_games_sub">Before your teams play, or a match with a reminder. How early is in the Sports settings.</string>
+    <string name="phone_alerts_twitch">Twitch</string>
+    <string name="phone_alerts_twitch_sub">When a channel you follow goes live. It can be up to 15 minutes late, or more while the phone sleeps.</string>
+    <string name="phone_alerts_twitch_signed_out">Sign in to Twitch in nuTube on this phone to hear when a channel you follow goes live.</string>
+    <string name="phone_alerts_live">%1$s is live</string>
+    <string name="phone_alerts_connect_tv">Connect Your TV</string>
+    <string name="phone_alerts_connect_tv_sub">Your TV\'s reminders and teams then count too, and a tap on a notification opens it there.</string>
+    <string name="phone_alerts_open_tv">Open on TV</string>
+    <string name="phone_alerts_watch_here">Watch Here</string>
+    <string name="phone_alerts_opening">Opening on your TV</string>
+    <string name="phone_alerts_no_tv">Your TV didn\'t answer, so it opens here</string>
 </resources>

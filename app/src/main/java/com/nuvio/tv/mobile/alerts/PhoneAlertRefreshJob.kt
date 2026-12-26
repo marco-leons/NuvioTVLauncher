@@ -13,55 +13,86 @@ import com.nuvio.tv.livetv.sports.SportsFollows
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.refreshFollowedGames
 import dagger.hilt.android.EntryPointAccessors
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
-/** A few times a day with the app closed: reads your teams' games again, for new ones and ones that moved. */
+/**
+ * With the app closed. A few times a day it asks the TV what is coming and reads your teams' games again, for new ones and
+ * ones that moved. Every quarter of an hour, when signed in to Twitch, it asks who is live.
+ */
 class PhoneAlertRefreshJob : JobService() {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val running = HashMap<Int, Job>()
 
     override fun onStartJob(params: JobParameters): Boolean {
-        scope.launch {
-            runCatching { refresh() }.onFailure { Log.w("PhoneAlerts", "Couldn't refresh the games", it) }
-            jobFinished(params, false)
-        }
+        running[params.jobId] = scope.launch {
+            try {
+                val entry = EntryPointAccessors.fromApplication(applicationContext, PhoneAlertsEntryPoint::class.java)
+                if (params.jobId == TWITCH) {
+                    entry.twitchAlerts().check()
+                } else {
+                    launch { entry.phoneAlertsLink().sync(fresh = true) }
+                    if (PhoneAlerts.isOn(applicationContext, PhoneAlerts.Kind.GAMES)) {
+                        refreshGames(applicationContext, { PhoneAlerts.plan(applicationContext, PhoneAlerts.Plan.HERE) }) { source, alerts ->
+                            PhoneAlerts.replace(applicationContext, source, alerts)
+                        }
+                    }
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.w("PhoneAlerts", "Couldn't refresh", e)
+            }
+        }.also { job -> job.invokeOnCompletion { if (it == null) jobFinished(params, false) } }
         return true
     }
 
-    private suspend fun refresh() {
-        val entry = EntryPointAccessors.fromApplication(applicationContext, SportsEntryPoint::class.java)
-        val prefs = entry.sportsLivePrefs()
-        val follows = SportsFollows.fromJson(prefs.sportsMineJson.first())
-        val settings = SportsSettings.fromJson(prefs.sportsSettingsJson.first()).copy(showInSidebar = prefs.sportsShowInSidebarNow())
-        if (!settings.showInSidebar || !PhoneAlerts.isOn(this, PhoneAlerts.Kind.GAMES)) return
-        if (follows.isEmpty && follows.reminders.isEmpty()) return
-        val events = entry.sportsRepository().refreshFollowedGames(follows)
-        PhoneAlerts.replace(this, AlertSource.GAME, PhoneAlertPlanner.games(events, PhoneAlerts.plan(this), follows, settings, System.currentTimeMillis()))
-    }
-
     override fun onStopJob(params: JobParameters): Boolean {
-        scope.cancel()
+        running.remove(params.jobId)?.cancel()
         return true
     }
 
     companion object {
-        private const val JOB_ID = 10_020
-        private const val EVERY_MS = 6 * 3_600_000L
+        private const val COMING = 10_020
+        private const val TWITCH = 10_021
 
-        fun schedule(context: Context) {
+        fun schedule(context: Context) = schedule(context, COMING, 6 * 3_600_000L)
+
+        /** Only runs while [on]: signed in, and not switched off. */
+        fun scheduleTwitch(context: Context, on: Boolean) {
+            if (on) schedule(context, TWITCH, 15 * 60_000L) else context.getSystemService(JobScheduler::class.java)?.cancel(TWITCH)
+        }
+
+        fun checksTwitch(context: Context): Boolean = pending(context.getSystemService(JobScheduler::class.java), TWITCH)
+
+        private fun pending(scheduler: JobScheduler?, id: Int) = scheduler?.allPendingJobs?.any { it.id == id } == true
+
+        private fun schedule(context: Context, id: Int, every: Long) {
             val scheduler = context.getSystemService(JobScheduler::class.java) ?: return
-            if (scheduler.getPendingJob(JOB_ID) != null) return
+            if (pending(scheduler, id)) return
             scheduler.scheduleSafely(
-                JobInfo.Builder(JOB_ID, ComponentName(context, PhoneAlertRefreshJob::class.java))
+                JobInfo.Builder(id, ComponentName(context, PhoneAlertRefreshJob::class.java))
                     .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .setPeriodic(EVERY_MS)
+                    .setPeriodic(every)
                     .setPersisted(true)
                     .build()
             )
         }
     }
+}
+
+/** Reads the followed games now and gives [keep] the new list. [saved]: the list so far. */
+internal suspend fun refreshGames(context: Context, saved: () -> List<PhoneAlert>, keep: (AlertSource, List<PhoneAlert>) -> Unit) {
+    val entry = EntryPointAccessors.fromApplication(context, SportsEntryPoint::class.java)
+    val prefs = entry.sportsLivePrefs()
+    val follows = SportsFollows.fromJson(prefs.sportsMineJson.first())
+    val settings = SportsSettings.fromJson(prefs.sportsSettingsJson.first()).copy(showInSidebar = prefs.sportsShowInSidebarNow())
+    if (!settings.showInSidebar || (follows.isEmpty && follows.reminders.isEmpty())) return
+    val events = entry.sportsRepository().refreshFollowedGames(follows)
+    keep(AlertSource.GAME, PhoneAlertPlanner.games(events, saved(), follows, settings, System.currentTimeMillis()))
 }

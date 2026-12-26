@@ -137,6 +137,14 @@
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />
 
+        <!-- A tap on one of those notifications: opens it on the TV, or in the app here. -->
+        <activity
+            android:name=".mobile.alerts.PhoneAlertOpenActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
         <!-- Opened by Home instead of the app after a start-up crash loop (core/launcher/LauncherSafeMode.kt). -->
         <activity
             android:name=".core.launcher.LauncherSafeModeActivity"
