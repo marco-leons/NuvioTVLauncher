@@ -6,6 +6,9 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.1.
 
+- Phone app: use your phone as the TV's remote and keyboard (More > TV Remote). Type searches and passwords on the phone, use arrows or a touchpad, and open Live TV, Search and other pages directly. Connect once with the code on the TV.
+- Phone remote: Use in All Apps also controls and types in the TV's other apps, through Google's own remote service on the TV.
+- The TV's list of connected phones is in Settings > Launcher > Phone Remote, where you can also turn it off.
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.
@@ -79,6 +82,7 @@ Everything since 1.3.0-beta.1.
 - Add Row: public lists from MDBList and Trakt without an account. Search them, or paste a link to a list on MDBList, Trakt or TMDB.
 - Add Row: film series, such as every Harry Potter film, and rows from your own filters (genre, streaming service, years, rating and order), with a preview.
 - Add Row: collections other people share. Pick from Kaptain's Mega Collection, The Kollection and Nuvio Perfect Collections, one collection at a time or all at once, without setting up AIOMetadata. Signed in to Nuvio, you get their newest versions from nuvio.tv.
+- Phones: arrange the TV's Home from TV Remote. Drag its rows or its apps, or turn a row off, and the TV follows.
 - Reorder Home Catalogs is now Arrange Home: each row shows its first posters, and its menu renames it, takes it off or sorts the apps of the Apps row.
 
 ## 1.3.0-beta.1

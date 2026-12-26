@@ -48,4 +48,7 @@
         <item quantity="one">%1$d collection</item>
         <item quantity="other">%1$d collections</item>
     </plurals>
+    <string name="tv_home_title">Arrange the TV\'s Home</string>
+    <string name="tv_home_subtitle">Drag by the lines at the end. The TV changes right away.</string>
+    <string name="tv_home_rows">Rows</string>
 </resources>

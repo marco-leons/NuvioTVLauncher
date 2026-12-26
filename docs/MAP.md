@@ -2013,6 +2013,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
+## tv/core/homerows
+
+- `TvHomeFeature.kt`: TvHomeRow, TvHomeApp, TvHomeState, TvHomeChange, TV_HOME_VERSION, toBody(), tvHomeState(), TvHomeFeature, TvHomeModule
+
 ## tv/core/image
 
 - `CollectionCoverNetworkClient.kt`: collectionCover(), CollectionCoverNetworkClient
@@ -2053,6 +2057,19 @@ shared helpers: `docs/HELPERS.md`.
 - `PartySourceMatch.kt`: matches()
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync
 - `StalkerPartyPrivacy.kt`: redactStalkerPartyMedia()
+
+## tv/core/phonelink
+
+- `PairedDevices.kt`: PairedDevice, PairedDevices
+- `PhoneLinkConnection.kt`: PhoneLinkConnection, text()
+- `PhoneLinkFeature.kt`: PhoneLinkFeature, PhoneLinkPeer, PhoneLinkException, PhoneLinkModule
+- `PhoneLinkHost.kt`: PairedPhone, PhoneLinkHost, deviceName()
+- `PhoneLinkIdentity.kt`: PhoneLinkIdentity, open(), peerCertificate(), toHex()
+- `PhoneLinkPairing.kt`: PhoneLinkPairing
+- `PhoneLinkServer.kt`: PhonePairingPrompt, PhoneLinkServer, cleanName()
+- `TvFinder.kt`: TvNetworkName, TvAnnouncement, TvFinder
+- `TvLink.kt`: LinkedTv, TvLinkState, TvMessage, TvLink
+- `TvLinkDialer.kt`: TvLinkDialer, TvPairing
 
 ## tv/core/player
 
@@ -2274,6 +2291,17 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
+
+## tv/core/tvremote
+
+- `AndroidTvPairing.kt`: AndroidTvPairing
+- `AndroidTvRemote.kt`: AndroidTvRemote
+- `AndroidTvWire.kt`: ProtoWriter, ProtoMessage
+- `OwnWindows.kt`: OwnWindows
+- `TvKeys.kt`: TvKeys
+- `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
+- `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
+- `TvTextBox.kt`: TextBoxState, TvTextBox
 
 ## tv/core/usenet
 
@@ -3258,6 +3286,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `MobileRemote.kt`: TvRemoteEntryPoint, MobileRemote, PhoneRemoteHost(), RemoteStep
+- `MobileRemoteKeys.kt`: takeVolumeKey(), rememberRemoteTouchpad(), RemoteKey(), RemoteWideButton(), RemoteIconButton(), RemoteDpad(), RemoteTouchpad(), RemoteTextField()
+- `MobileRemoteTvs.kt`: RemoteSteps()
+- `MobileTvHome.kt`: TvHomeEditor, MobileTvHome(), TvHomeLayout()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3827,6 +3862,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `PhoneLinkSettings.kt`: PhoneLinkEntryPoint, PhoneLinkSettings(), PhonePairingCode()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()

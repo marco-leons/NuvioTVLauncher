@@ -24,6 +24,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
@@ -92,6 +93,10 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
         item {
             Spacer(Modifier.height(16.dp))
             MobileSettingsSingleRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.cameras_title), Icons.Default.Videocam) { MobileCameras.open = true }
+        }
+        item {
+            Spacer(Modifier.height(16.dp))
+            MobileSettingsSingleRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.phone_remote_title), Icons.Default.SettingsRemote) { MobileRemote.open = true }
         }
         MobileMode.switchProfile?.let { switch ->
             item {

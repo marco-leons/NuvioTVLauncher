@@ -86,7 +86,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 311 in 184 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 313 in 185 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -250,6 +250,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NowPlayingControlsDialog.kt`
   - `OrderEditor.kt`
   - `PerformanceModeRow.kt`
+  - `PhoneLinkSettings.kt` ×2
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×2
   - `PlaybackWebhookSettings.kt`
@@ -509,7 +510,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 110 in 58 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 116 in 60 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -546,6 +547,8 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `LiveTvOverlayMode.kt`
 - `mobile/`
   - `MobileNuTubeCards.kt` ×3
+  - `MobileRemote.kt`
+  - `MobileRemoteKeys.kt` ×5
   - `MobileSettingsList.kt` ×2
 - `ui/components/`
   - `ContinueWatchingSection.kt`

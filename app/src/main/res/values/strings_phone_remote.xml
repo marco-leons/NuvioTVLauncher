@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The phone as the TV's remote and keyboard: mobile/MobileRemote*.kt, and the TV's code and its list of phones. -->
+<resources>
+    <string name="phone_remote_title">TV Remote</string>
+    <!-- On the phone: the list of TVs -->
+    <string name="phone_remote_tvs">Your TVs</string>
+    <string name="phone_remote_searching">Looking for TVs…</string>
+    <string name="phone_remote_searching_help">Open Nuvio Launcher on your TV and connect your phone to the same Wi-Fi.</string>
+    <string name="phone_remote_address">Enter TV Address</string>
+    <string name="phone_remote_address_help">The TV\'s IP address. It is in the TV\'s network settings.</string>
+    <string name="phone_remote_remove">Remove This TV</string>
+    <string name="phone_remote_choose">Choose a TV</string>
+    <!-- On the phone: pairing -->
+    <string name="phone_remote_code_title">Enter the code on %1$s</string>
+    <string name="phone_remote_code_wrong">That code isn\'t right. The TV now shows a new one.</string>
+    <string name="phone_remote_code_wrong_again">That code isn\'t right. Try again to get a new one.</string>
+    <string name="phone_remote_error_reach">Can\'t reach the TV. Check that it is on and on the same Wi-Fi.</string>
+    <string name="phone_remote_error_screen">Open Nuvio Launcher on the TV first, then try again.</string>
+    <string name="phone_remote_error_tries">Too many tries. Wait a few minutes.</string>
+    <string name="phone_remote_error_closed">The TV closed the code. Try again.</string>
+    <string name="phone_remote_error_service">This TV doesn\'t have Google\'s remote service.</string>
+    <string name="phone_remote_error">Something went wrong. Try again.</string>
+    <!-- On the phone: the remote -->
+    <string name="phone_remote_connecting">Connecting…</string>
+    <string name="phone_remote_reconnecting">Can\'t reach the TV. Trying again…</string>
+    <string name="phone_remote_pair_again">This TV doesn\'t know your phone anymore. Connect it again.</string>
+    <string name="phone_remote_everywhere">Use in All Apps</string>
+    <string name="phone_remote_everywhere_help">Also control and type in other apps on the TV. The TV shows one more code.</string>
+    <string name="phone_remote_limited">Another app is open on the TV. Turn on Use in All Apps to control it.</string>
+    <string name="phone_remote_keyboard">Keyboard</string>
+    <string name="phone_remote_keyboard_help">Open a text box on the TV first. What you type here shows up there.</string>
+    <string name="phone_remote_type">Type for the TV</string>
+    <string name="phone_remote_touchpad">Touchpad</string>
+    <string name="phone_remote_touchpad_help">Swipe to move, tap for OK, hold for more options</string>
+    <string name="phone_remote_buttons">Buttons</string>
+    <string name="phone_remote_ok">OK</string>
+    <string name="phone_remote_up">Up</string>
+    <string name="phone_remote_down">Down</string>
+    <string name="phone_remote_left">Left</string>
+    <string name="phone_remote_right">Right</string>
+    <string name="phone_remote_power">Power</string>
+    <string name="phone_remote_volume_up">Volume Up</string>
+    <string name="phone_remote_volume_down">Volume Down</string>
+    <string name="phone_remote_play">Play or Pause</string>
+    <string name="phone_remote_rewind">Rewind</string>
+    <string name="phone_remote_forward">Fast Forward</string>
+    <!-- On the TV -->
+    <string name="phone_remote_prompt_title">Connect %1$s?</string>
+    <string name="phone_remote_prompt_body">Type this code on the phone. It can then control this TV and type on it.</string>
+    <string name="phone_remote_section">Phone Remote</string>
+    <string name="phone_remote_section_desc">Use the Nuvio Launcher app on your phone as a remote and keyboard</string>
+    <string name="phone_remote_allow">Allow Phones to Connect</string>
+    <string name="phone_remote_allow_desc">A new phone always needs the code this TV shows.</string>
+    <string name="phone_remote_no_phones">No phones yet. Open TV Remote in the Nuvio Launcher app on your phone.</string>
+    <string name="phone_remote_remove_phone">Press OK to remove this phone.</string>
+    <string name="phone_remote_remove_title">Remove %1$s?</string>
+    <string name="phone_remote_remove_body">It has to enter a new code to connect again.</string>
+</resources>
