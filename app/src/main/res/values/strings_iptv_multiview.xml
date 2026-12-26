@@ -76,4 +76,6 @@
     <string name="iptv_multiview_queue_full">"Multiview already has %1$d channels. Open Multiview to change them."</string>
     <string name="iptv_multiview_queue_already">"Already in Multiview (%1$d of %2$d)."</string>
     <string name="iptv_multiview_queue_added">"Added to Multiview (%1$d of %2$d). Open Multiview from the guide\'s top row."</string>
+    <string name="iptv_multiview_hint_nutube">"OK: play in P%1$d · Back: close"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Added to Multiview (%1$d of %2$d). Open it with the Multiview button at the top of nuTube."</string>
 </resources>

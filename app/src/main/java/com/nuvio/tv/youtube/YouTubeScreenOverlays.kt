@@ -15,14 +15,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
+import com.nuvio.tv.livetv.multiview.MultiviewQueue
+import com.nuvio.tv.livetv.multiview.NuTubePanes
+import com.nuvio.tv.mobile.rememberMultiviewOffered
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** What opens over the nuTube page: a card's menu, its download sheet, and the Shorts player. */
 @Composable
 internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit) {
     val cardMenu by viewModel.menu.collectAsState()
+    val context = LocalContext.current
+    val multiviewOffered = rememberMultiviewOffered()
     var downloading by remember { mutableStateOf<YtDownloadTarget?>(null) }
     cardMenu?.let { open ->
         YouTubeItemMenuDialog(
@@ -50,6 +56,12 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
                 viewModel.closeMenu()
                 downloading = open.item.videoId?.let { id ->
                     YtDownloadTarget(id, open.item.title, open.item.author, open.item.channelId, open.item.thumbnail, (open.item.source.durationMs / 1000L).toInt())
+                }
+            },
+            onAddToMultiview = if (!multiviewOffered || !NuTubePanes.canPlay(open.item)) null else {
+                {
+                    NuTubePanes.pick(YouTubeAccountScopes.activeProfile, open.item)?.let { MultiviewQueue.addAndAnnounce(context, it.key) }
+                    viewModel.closeMenu()
                 }
             },
             rowTitle = viewModel.menuRowTitle,

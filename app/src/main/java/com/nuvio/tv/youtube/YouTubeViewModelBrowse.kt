@@ -20,7 +20,8 @@ import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
 
 internal fun YouTubeViewModel.text(@StringRes id: Int, vararg args: Any): String =
     context.withAppLocale().getString(id, *args)
-fun YouTubeViewModel.selectTab(tab: YtTab) {
+/** Shows [tab]'s feed. [remember]: nuTube opens on it next time (not when browsing from Multiview). */
+fun YouTubeViewModel.selectTab(tab: YtTab, remember: Boolean = true) {
     _error.value = null
     YouTubeContentRegion.apply(context)
     // Remember the page being left, if it finished loading.
@@ -31,7 +32,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
     backStack.clear()
     filtersOn = tab != YtTab.HISTORY && tab != YtTab.SHORTS
     channelBlockOn = true
-    YouTubeSettings.setLastTab(context, tab)
+    if (remember) YouTubeSettings.setLastTab(context, tab)
     val cached = tabCache[tab]?.takeIf {
         android.os.SystemClock.elapsedRealtime() - it.second < tabCacheMaxAge(tab) // Fork: shorter for Subscriptions, History
     }

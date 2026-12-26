@@ -114,14 +114,14 @@ private val MODERN_PICKER_WIDTH = 440.dp
 private val RowShape = RoundedCornerShape(8.dp)
 
 /** True when [key] is one of the remote keys the pickers handle themselves. */
-private fun isPickerKey(key: Key): Boolean =
+internal fun isPickerKey(key: Key): Boolean =
     key == Key.DirectionUp || key == Key.DirectionDown || key == Key.DirectionLeft ||
         key == Key.DirectionRight || key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter
 
-private fun isPickerOk(key: Key): Boolean = key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter
+internal fun isPickerOk(key: Key): Boolean = key == Key.DirectionCenter || key == Key.Enter || key == Key.NumPadEnter
 
 /** Brings the cursor row fully on screen: the list moves only when the row isn't wholly visible. */
-private suspend fun androidx.compose.foundation.lazy.LazyListState.keepRowVisible(index: Int) {
+internal suspend fun androidx.compose.foundation.lazy.LazyListState.keepRowVisible(index: Int) {
     val info = layoutInfo
     val full = info.visibleItemsInfo.filter { it.offset >= info.viewportStartOffset && it.offset + it.size <= info.viewportEndOffset }
     if (full.isEmpty()) return
@@ -202,9 +202,13 @@ internal fun MultiviewChannelPicker(
     onClose: () -> Unit,
     /** "Keep list open when changing channel": picking something new fills the pane and the panel stays. */
     keepOpen: Boolean = false,
+    /** nuTube's videos as a third tab (MultiviewNuTube.kt); null leaves it out. */
+    nuTube: MultiviewNuTubeTab? = null,
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val selectedPane = state.panes.firstOrNull { it.id == paneId }
+    val nuTubeOn = nuTube?.on == true
+    var nuTubeSearching by remember { mutableStateOf(nuTube?.viewModel?.state?.value?.search != null) }
     // The panel closes after a pick unless the list is kept open and it put something new in the pane.
     fun closeAfterStream(channelKey: String) { if (!keepOpen || channelKey == selectedPane?.channelKey) onClose() }
     val logos by produceState(emptyMap<String, String>(), optionsSource) {
@@ -459,6 +463,8 @@ internal fun MultiviewChannelPicker(
     }
     fun back() {
         when {
+            nuTubeOn && nuTubeSearching -> nuTubeSearching = false
+            nuTubeOn -> onClose()
             searching -> closeSearch()
             sportsMode && optionsGame != null -> optionsGame = null
             sportsMode && streamsGame != null -> streamOpenGame = null
@@ -467,12 +473,14 @@ internal fun MultiviewChannelPicker(
     }
 
     val title = when {
+        nuTubeOn -> stringResource(R.string.button_mapper_page_nutube)
         searching -> stringResource(R.string.iptv_multiview_title_search)
         sportsMode && optionsGame != null -> optionsGame?.event?.title ?: stringResource(R.string.iptv_multiview_title_game)
         sportsMode -> if (streamsGame?.event?.title != null) stringResource(R.string.iptv_multiview_title_other_streams) else stringResource(R.string.iptv_multiview_title_games)
         else -> stringResource(R.string.iptv_multiview_title_channels)
     }
     val hint = when {
+        nuTubeOn -> stringResource(if (nuTubeSearching) R.string.iptv_multiview_hint_search else R.string.iptv_multiview_hint_nutube, paneId + 1)
         searching -> stringResource(R.string.iptv_multiview_hint_search, paneId + 1)
         sportsMode && optionsGame != null -> stringResource(R.string.iptv_multiview_hint_game)
         sportsMode && streamsGame != null -> stringResource(R.string.iptv_multiview_hint_stream, paneId + 1)
@@ -497,7 +505,7 @@ internal fun MultiviewChannelPicker(
                     .multiviewPanel(panelBackground).mobileTapWithin()
             ) {
                 // The design's panel starts with the tabs; the pane and title show only inside a game's menus and the search.
-                if (!modern || searching || (sportsMode && (optionsGame != null || streamsGame != null))) {
+                if (!modern || (!nuTubeOn && (searching || sportsMode && (optionsGame != null || streamsGame != null)))) {
                     Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 4.dp)) {
                         if (modern) {
                             MuiText(stringResource(R.string.iptv_multiview_pane, paneId + 1), size = 11, color = Mui.Dim)
@@ -519,6 +527,7 @@ internal fun MultiviewChannelPicker(
                                     // Down goes to the buttons under the tabs (from either tab), or to the list when there are none.
                                     if (event.type == KeyEventType.KeyDown) {
                                         val target = when {
+                                            nuTubeOn -> if (nuTubeSearching) fieldFocus else actionFocus
                                             searching -> fieldFocus
                                             showActions -> actionFocus
                                             filtersShown -> filterFocus
@@ -533,22 +542,31 @@ internal fun MultiviewChannelPicker(
                     ) {
                         MultiviewChip(
                             if (modern) stringResource(R.string.mui_live_tv) else stringResource(R.string.home_rows_channels_title),
-                            Modifier.weight(1f).then(if (!sportsMode) Modifier.focusRequester(tabFocus) else Modifier),
-                            selected = !sportsMode, center = true
+                            Modifier.weight(1f).then(if (!sportsMode && !nuTubeOn) Modifier.focusRequester(tabFocus) else Modifier),
+                            selected = !sportsMode && !nuTubeOn, center = true
                         ) {
                             if (searching) closeSearch()
                             onSportsMode(false)
                         }
                         MultiviewChip(
                             stringResource(R.string.iptv_multiview_tab_sports),
-                            Modifier.weight(1f).then(if (sportsMode) Modifier.focusRequester(tabFocus) else Modifier),
-                            selected = sportsMode, icon = Icons.Default.SportsSoccer, center = true
+                            Modifier.weight(1f).then(if (sportsMode && !nuTubeOn) Modifier.focusRequester(tabFocus) else Modifier),
+                            selected = sportsMode && !nuTubeOn, icon = Icons.Default.SportsSoccer, center = true
                         ) {
                             if (searching) closeSearch()
                             onSportsMode(true)
                         }
+                        if (nuTube != null) MultiviewChip(
+                            stringResource(R.string.button_mapper_page_nutube),
+                            Modifier.weight(1f).then(if (nuTubeOn) Modifier.focusRequester(tabFocus) else Modifier),
+                            selected = nuTubeOn, center = true
+                        ) {
+                            if (searching) closeSearch()
+                            nuTube.onShow()
+                        }
                     }
-                    if (searching) {
+                    if (nuTubeOn) Unit // Its buttons and chips come with its list, below.
+                    else if (searching) {
                         Row(
                             Modifier.fillMaxWidth()
                                 .onPreviewKeyEvent { event ->
@@ -600,7 +618,7 @@ internal fun MultiviewChannelPicker(
                             if (onMakePrimary != null) MultiviewChip(stringResource(R.string.iptv_multiview_make_primary), onClick = onMakePrimary)
                         }
                     }
-                    if (filtersShown) {
+                    if (filtersShown && !nuTubeOn) {
                         // Up goes back to the buttons (or the tabs), Down to the games; Left/Right move along.
                         val chipKey = filterKey?.takeIf { k -> filters.any { it.key == k } } ?: filters.first().key
                         val chipState = rememberLazyListState()
@@ -639,7 +657,18 @@ internal fun MultiviewChannelPicker(
                         }
                     }
                 }
-                Box(
+                if (nuTube != null && nuTubeOn) MultiviewNuTubePanel(
+                    tab = nuTube,
+                    searching = nuTubeSearching,
+                    onSearching = { nuTubeSearching = it },
+                    paneId = paneId,
+                    panes = state.panes,
+                    focus = MultiviewNuTubeFocus(tabs = tabFocus, actions = actionFocus, field = fieldFocus, list = listFocus),
+                    onClear = onClear,
+                    onRetry = onRetry,
+                    onMakePrimary = onMakePrimary,
+                    modifier = Modifier.weight(1f).fillMaxWidth(),
+                ) else Box(
                     Modifier.weight(1f).fillMaxWidth()
                         .onPreviewKeyEvent { event ->
                             if (!isPickerKey(event.key)) return@onPreviewKeyEvent false
