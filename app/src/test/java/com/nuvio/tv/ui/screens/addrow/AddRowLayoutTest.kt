@@ -1,7 +1,8 @@
 package com.nuvio.tv.ui.screens.addrow
 
-import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
@@ -11,10 +12,13 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import com.nuvio.tv.core.discover.DiscoverSliceGroup
+import com.nuvio.tv.core.homerows.CollectionPack
 import com.nuvio.tv.core.homerows.HomeListKind
 import com.nuvio.tv.core.homerows.HomeListRow
 import com.nuvio.tv.core.homerows.HomeRowFilter
 import com.nuvio.tv.core.homerows.PublicListCard
+import com.nuvio.tv.domain.model.Collection
+import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.livetv.home.HomeRowsSetupViewModel
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
 import com.nuvio.tv.ui.screens.addon.CatalogOrderUiState
@@ -76,6 +80,12 @@ class AddRowLayoutTest {
             )
         }))
     }
+    private val packs = mockk<CollectionPacksViewModel>(relaxed = true) {
+        every { states } returns MutableStateFlow(mapOf(CollectionPack.KAPTAIN to PackState(List(14) {
+            Collection("$it", "A Collection With Quite A Long Name $it", folders = listOf(CollectionFolder("$it", "Folder", coverImageUrl = "file:///none.jpg")))
+        }), CollectionPack.PERFECT to PackState(failed = true)))
+        every { added } returns MutableStateFlow(setOf("1"))
+    }
     private val ownRows = mockk<HomeRowsSetupViewModel>(relaxed = true) { every { favoritesCount } returns MutableStateFlow(1234) }
 
     private fun settle() {
@@ -83,20 +93,22 @@ class AddRowLayoutTest {
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
-    private fun onTv(page: AddRowPage) {
+    private fun onTv(page: AddRowPage) = onTv {
+        when (page) {
+            AddRowPage.DISCOVER -> AddDiscoverRows(adding, slices)
+            AddRowPage.PUBLIC_LISTS -> AddPublicLists(adding)
+            AddRowPage.COLLECTIONS -> AddCollections(adding, order, packs)
+            AddRowPage.OWN -> AddOwnFilters(adding)
+            else -> AddAddonRows(order)
+        }
+    }
+
+    private fun onTv(content: @Composable () -> Unit) {
         asTelevision()
         compose.setContent {
             NuvioTheme {
                 CompositionLocalProvider(LocalInputModeManager provides remote) {
-                    Box(Modifier.fillMaxSize()) {
-                        when (page) {
-                            AddRowPage.DISCOVER -> AddDiscoverRows(adding, slices)
-                            AddRowPage.PUBLIC_LISTS -> AddPublicLists(adding)
-                            AddRowPage.COLLECTIONS -> AddCollections(adding, order)
-                            AddRowPage.OWN -> AddOwnFilters(adding)
-                            else -> AddAddonRows(order)
-                        }
-                    }
+                    Column(Modifier.fillMaxSize()) { content() }
                 }
             }
         }
@@ -107,6 +119,7 @@ class AddRowLayoutTest {
     @Test fun discover() = onTv(AddRowPage.DISCOVER)
     @Test fun `public lists`() = onTv(AddRowPage.PUBLIC_LISTS)
     @Test fun collections() = onTv(AddRowPage.COLLECTIONS)
+    @Test fun `a shared pack`() = onTv { AddPackCollections(CollectionPack.KAPTAIN, packs) {} }
     @Test fun `own filters`() = onTv(AddRowPage.OWN)
     @Test fun `add-ons`() = onTv(AddRowPage.ADDONS)
 
@@ -114,7 +127,7 @@ class AddRowLayoutTest {
     fun `the whole page on a TV`() {
         asTelevision()
         compose.setContent {
-            NuvioTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { AddRowScreen({}, adding, slices, order, ownRows) } }
+            NuvioTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { AddRowScreen({}, adding, slices, order, ownRows, packs) } }
         }
         settle()
         compose.assertNothingCutOff { settle() }
@@ -123,7 +136,7 @@ class AddRowLayoutTest {
     @Test
     @Config(qualifiers = "w411dp-h891dp-port-xhdpi")
     fun `on a phone`() {
-        compose.setContent { NuvioTheme { AddRowScreen({}, adding, slices, order, ownRows) } }
+        compose.setContent { NuvioTheme { AddRowScreen({}, adding, slices, order, ownRows, packs) } }
         settle()
         compose.assertTapsFit()
         compose.onNodeWithText("A Mood With A Long Name 0").performClick()

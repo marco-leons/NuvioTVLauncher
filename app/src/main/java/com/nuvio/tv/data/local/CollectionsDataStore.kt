@@ -260,7 +260,10 @@ class CollectionsDataStore @Inject constructor(
         val year: Int? = null,
         val watchRegion: String? = null,
         val withWatchProviders: String? = null,
-        val withoutWatchProviders: String? = null
+        val withoutWatchProviders: String? = null,
+        val withRuntimeGte: Int? = null,
+        val withRuntimeLte: Int? = null,
+        val withStatus: String? = null
     )
 
     @androidx.annotation.Keep
@@ -352,7 +355,10 @@ class CollectionsDataStore @Inject constructor(
         year = year,
         watchRegion = watchRegion,
         withWatchProviders = withWatchProviders,
-        withoutWatchProviders = withoutWatchProviders
+        withoutWatchProviders = withoutWatchProviders,
+        withRuntimeGte = withRuntimeGte,
+        withRuntimeLte = withRuntimeLte,
+        withStatus = withStatus
     )
 
     private fun SerializableCollection.toDomain() = Collection(
@@ -460,6 +466,9 @@ class CollectionsDataStore @Inject constructor(
         year = year,
         watchRegion = watchRegion,
         withWatchProviders = withWatchProviders,
-        withoutWatchProviders = withoutWatchProviders
+        withoutWatchProviders = withoutWatchProviders,
+        withRuntimeGte = withRuntimeGte,
+        withRuntimeLte = withRuntimeLte,
+        withStatus = withStatus
     )
 }

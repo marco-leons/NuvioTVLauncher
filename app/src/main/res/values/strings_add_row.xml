@@ -41,4 +41,11 @@
     <string name="arrange_home_sort_apps">Sort Apps</string>
     <string name="arrange_home_more">More Settings</string>
     <string name="arrange_home_row_menu">More for This Row</string>
+    <string name="add_row_packs">Shared Collections</string>
+    <string name="add_row_pack_by">By %1$s</string>
+    <string name="add_row_pack_all">Add All</string>
+    <plurals name="add_row_collections">
+        <item quantity="one">%1$d collection</item>
+        <item quantity="other">%1$d collections</item>
+    </plurals>
 </resources>

@@ -62,7 +62,8 @@ fun AddRowScreen(
     viewModel: AddRowViewModel = hiltViewModel(),
     slices: DiscoverPickerViewModel = hiltViewModel(),
     order: CatalogOrderViewModel = hiltViewModel(),
-    ownRows: HomeRowsSetupViewModel = hiltViewModel()
+    ownRows: HomeRowsSetupViewModel = hiltViewModel(),
+    packs: CollectionPacksViewModel = hiltViewModel()
 ) {
     var page by rememberSaveable { mutableStateOf(AddRowPage.DISCOVER) }
     val first = remember { FocusRequester() }
@@ -100,7 +101,7 @@ fun AddRowScreen(
                 when (page) {
                     AddRowPage.DISCOVER -> AddDiscoverRows(viewModel, slices)
                     AddRowPage.PUBLIC_LISTS -> AddPublicLists(viewModel)
-                    AddRowPage.COLLECTIONS -> AddCollections(viewModel, order)
+                    AddRowPage.COLLECTIONS -> AddCollections(viewModel, order, packs)
                     AddRowPage.OWN -> AddOwnFilters(viewModel)
                     AddRowPage.ADDONS -> AddAddonRows(order)
                     AddRowPage.LIVE_SPORTS -> AddOwnRows(HomeRowSection.LIVE_SPORTS, ownRows)

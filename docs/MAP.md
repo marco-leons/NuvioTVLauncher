@@ -168,7 +168,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/homerows
 
 - `HomeListCatalogProvider.kt`: HOME_LIST_PAGE, HomeListPage, HomeListCatalogProvider, HomeListCatalogModule
-- `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, encodeHomeListRow(), decodeHomeListRow(), usable(), offers(), +1
+- `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, folderListId(), folderList(), encodeHomeListRow(), decodeHomeListRow(), +3
 - `HomeListRowsStore.kt`: HOME_LIST_ROWS_FEATURE, HOME_LIST_ROW_PREFIX, HOME_LIST_ROWS_MAX, HomeListRowsStore, homeListRowKey(), readHomeListRows()
 - `HomeRowPlace.kt`: HomeRowPlace
 - `MdbListPublic.kt`: MdbListCard, MdbListTitle, MdbListPublic, parseMdbListCards(), parseMdbListTitles()
@@ -2008,6 +2008,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
 
+## tv/core/homerows
+
+- `CollectionPack.kt`: CollectionPack, PackCatalogs, readyForHome()
+- `CollectionPacks.kt`: CollectionPacks
+
 ## tv/core/image
 
 - `CollectionCoverNetworkClient.kt`: collectionCover(), CollectionCoverNetworkClient
@@ -3387,6 +3392,11 @@ shared helpers: `docs/HELPERS.md`.
 - `CatalogOrderScreen.kt`: CatalogOrderScreen()
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem
 - `EssentialAddonSetupScreen.kt`: EssentialAddonSetupScreen()
+
+## tv/ui/screens/addrow
+
+- `AddRowPacks.kt`: packCards(), AddPackCollections()
+- `CollectionPacksViewModel.kt`: PackState, CollectionPacksViewModel
 
 ## tv/ui/screens/ambient
 

@@ -78,6 +78,7 @@ Everything since 1.3.0-beta.1.
 - Add Row is a page of its own: pick a Discover row, a public list, a collection, a catalog of your add-ons, or a Live TV, Sports, On Demand, nuTube or Music row, and it is at the top of Home. Pick it again to take it off.
 - Add Row: public lists from MDBList and Trakt without an account. Search them, or paste a link to a list on MDBList, Trakt or TMDB.
 - Add Row: film series, such as every Harry Potter film, and rows from your own filters (genre, streaming service, years, rating and order), with a preview.
+- Add Row: collections other people share. Pick from Kaptain's Mega Collection, The Kollection and Nuvio Perfect Collections, one collection at a time or all at once, without setting up AIOMetadata.
 - Reorder Home Catalogs is now Arrange Home: each row shows its first posters, and its menu renames it, takes it off or sorts the apps of the Apps row.
 
 ## 1.3.0-beta.1
