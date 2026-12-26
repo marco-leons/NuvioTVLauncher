@@ -229,7 +229,7 @@ internal fun PhonePageDialog(title: String, url: String?, noNetwork: Boolean, st
             )
         }
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
-            handle?.url?.let { OpenLinkButton(it) }
+            url?.let { OpenLinkButton(it) }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(closeFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_close), onClick = onDismiss)
             }

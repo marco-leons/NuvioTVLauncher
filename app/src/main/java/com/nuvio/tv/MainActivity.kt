@@ -840,7 +840,6 @@ open class MainActivity : ComponentActivity() {
                             com.nuvio.tv.launcher.SidebarPageMenuRequest.handleKey(it.nativeKeyEvent) // Side-menu Move
                     }) {
                     com.nuvio.tv.mobile.PhoneRemoteHost()
-
                     var startupDestination = StartupDestination.Loading
                     val surfaceContentReady = hasSeenAuthQrOnFirstLaunch != null &&
                         authState !is AuthState.Loading
