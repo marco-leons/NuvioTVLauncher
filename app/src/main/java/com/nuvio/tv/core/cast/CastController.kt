@@ -16,6 +16,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -242,6 +243,14 @@ object CastController {
     private fun keepAwake(on: Boolean) {
         runCatching { wake?.let { if (on && !it.isHeld) it.acquire(WAKE_LIMIT_MS) else if (!on && it.isHeld) it.release() } }
         runCatching { wifi?.let { if (on && !it.isHeld) it.acquire() else if (!on && it.isHeld) it.release() } }
+    }
+
+    internal fun forgetForTest() {
+        scope.coroutineContext.cancelChildren()
+        routes.clear()
+        active = null
+        _state.value = CastState()
+        takenBack.value = null
     }
 
     private const val SAVE_EVERY_MS = 15_000L

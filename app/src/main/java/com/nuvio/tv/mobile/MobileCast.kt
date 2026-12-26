@@ -144,7 +144,7 @@ internal fun MobileCastBar() {
 }
 
 @Composable
-private fun CastBarRow(state: CastState) {
+internal fun CastBarRow(state: CastState) {
     val request = state.request ?: return
     val playing = state.playback.phase == CastPlayback.Phase.PLAYING
     Column(Modifier.clickable(role = Role.Button, onClickLabel = stringResource(R.string.cast_open_controls)) { MobileCast.controls = true }) {
@@ -179,7 +179,7 @@ internal fun castStatus(state: CastState): String {
 
 /** The screens on the Wi-Fi, to pick one. They are looked for while this is open. */
 @Composable
-private fun CastPickerSheet(state: CastState, onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
+internal fun CastPickerSheet(state: CastState, onPick: (CastDevice) -> Unit, onDismiss: () -> Unit) {
     DisposableEffect(Unit) {
         CastController.search(true)
         onDispose { CastController.search(false) }
