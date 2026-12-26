@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Account Twitch</string>
+    <string name="nutube_twitch_followed">Canali che segui in diretta</string>
+    <string name="nutube_twitch_popular">I più visti ora</string>
+    <string name="nutube_twitch_categories">Categorie</string>
+    <string name="nutube_twitch_viewers">%1$s spettatori</string>
+    <string name="nutube_twitch_link">Collega il tuo account Twitch</string>
+    <string name="nutube_twitch_sign_in">Accedi a Twitch per guardare le dirette</string>
+    <string name="nutube_twitch_open_app">Apri nell\'app Twitch</string>
+    <string name="nutube_twitch_no_app">L\'app Twitch non è installata su questo dispositivo.</string>
+    <string name="nutube_twitch_failed">Impossibile riprodurre %1$s</string>
+    <string name="nutube_twitch_failed_detail">Controlla la connessione e che Android System WebView sia aggiornato.</string>
+    <string name="nutube_twitch_unmute">Riattiva audio</string>
+    <string name="nutube_twitch_show_chat">Mostra chat</string>
+    <string name="nutube_twitch_hide_chat">Nascondi chat</string>
+    <string name="nutube_twitch_pointer">Mostra un puntatore</string>
+    <string name="nutube_twitch_pointer_detail">Per i pulsanti di Twitch, come un avviso sui contenuti.</string>
+</resources>

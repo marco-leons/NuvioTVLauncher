@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch கணக்கு</string>
+    <string name="nutube_twitch_followed">நீங்கள் பின்தொடரும் நேரலை சேனல்கள்</string>
+    <string name="nutube_twitch_popular">இப்போது அதிகம் பார்க்கப்படுபவை</string>
+    <string name="nutube_twitch_categories">வகைகள்</string>
+    <string name="nutube_twitch_viewers">%1$s பார்வையாளர்கள்</string>
+    <string name="nutube_twitch_link">உங்கள் Twitch கணக்கை இணைக்கவும்</string>
+    <string name="nutube_twitch_sign_in">நேரலைகளைப் பார்க்க Twitch-இல் உள்நுழையவும்</string>
+    <string name="nutube_twitch_open_app">Twitch ஆப்பில் திற</string>
+    <string name="nutube_twitch_no_app">இந்தச் சாதனத்தில் Twitch ஆப் நிறுவப்படவில்லை.</string>
+    <string name="nutube_twitch_failed">%1$s-ஐ இயக்க முடியவில்லை</string>
+    <string name="nutube_twitch_failed_detail">உங்கள் இணைப்பையும் Android System WebView புதுப்பிக்கப்பட்டுள்ளதா என்பதையும் சரிபார்க்கவும்.</string>
+    <string name="nutube_twitch_unmute">ஒலியை இயக்கு</string>
+    <string name="nutube_twitch_show_chat">அரட்டையைக் காட்டு</string>
+    <string name="nutube_twitch_hide_chat">அரட்டையை மறை</string>
+    <string name="nutube_twitch_pointer">சுட்டியைக் காட்டு</string>
+    <string name="nutube_twitch_pointer_detail">உள்ளடக்க எச்சரிக்கை போன்ற Twitch-இன் சொந்தப் பொத்தான்களுக்கு.</string>
+</resources>

@@ -33,7 +33,7 @@ import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
-internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
+internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit, title: String = stringResource(R.string.nutube_sign_in_title)) {
     val qr = remember(account.activateLink) {
         account.activateLink?.let { link ->
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
@@ -41,7 +41,7 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
     }
     if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), stringResource(R.string.nutube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.nutube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
+            com.nuvio.tv.mobile.MobileSignIn(title, stringResource(R.string.nutube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.nutube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
         }
         return
     }
@@ -51,7 +51,7 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
                 Image(it, contentDescription = stringResource(R.string.nutube_qr_sign_in), modifier = Modifier.size(260.dp).clip(RoundedCornerShape(NuvioTheme.radii.md)))
             }
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(stringResource(R.string.nutube_sign_in_title), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
+                Text(title, style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
                 Text(
                     if (qr != null) stringResource(R.string.nutube_scan_code_hint, account.url)
                     else stringResource(R.string.nutube_phone_code_hint, account.url),
@@ -124,13 +124,14 @@ internal fun Message(
     detail: String?,
     action: String?,
     upFocusRequester: FocusRequester? = null,
+    actionFocus: FocusRequester? = null,
     onAction: () -> Unit
 ) {
     Box(Modifier.fillMaxSize(), Alignment.Center) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(title, style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.spokenHeading())
             detail?.let { Text(it, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center) }
-            if (action != null) TabChip(action, selected = true, upFocusRequester = upFocusRequester, onClick = onAction)
+            if (action != null) TabChip(action, selected = true, focusRequester = actionFocus, upFocusRequester = upFocusRequester, onClick = onAction)
         }
     }
 }

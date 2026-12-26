@@ -12,6 +12,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.youtube.twitch.refreshTwitch
+import com.nuvio.tv.youtube.twitch.twitchFeed
 import com.nuvio.tv.youtube.YouTubeViewModel.ChannelPreview
 import com.nuvio.tv.youtube.YouTubeViewModel.Feed
 import com.nuvio.tv.youtube.YouTubeViewModel.Page
@@ -58,6 +60,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
         val signed = runCatching { service.signInService.isSigned }.getOrDefault(false)
         _state.update { it.copy(signedIn = signed) }
         if (tab.needsSignIn && !signed) return@load Feed.Nothing
+        if (tab == YtTab.TWITCH) return@load twitchFeed()
         withRetry {
         when (tab) {
             YtTab.HOME -> rows(content.homeObserve.blockingFirst())
@@ -70,6 +73,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
             YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtTab.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
+            YtTab.TWITCH -> Feed.Nothing // its own answer, above
         }
         }
     }
@@ -82,6 +86,10 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
 fun YouTubeViewModel.refreshIfStale(maxAgeMs: Long = FEED_MAX_AGE_MS) {
     val current = _state.value
     if (current.subTitle != null || backStack.isNotEmpty() || current.loading) return
+    if (current.tab == YtTab.TWITCH) {
+        refreshTwitch()
+        return
+    }
     val now = android.os.SystemClock.elapsedRealtime()
     if (lastFeedLoadedAt > 0L && now - lastFeedLoadedAt < maxAgeMs) return
     refreshNow()

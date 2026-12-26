@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Известия</string>
+    <string name="phone_alerts_starts">Започва в %1$s</string>
+    <string name="phone_alerts_starts_on">Започва в %1$s по %2$s</string>
+    <string name="phone_alerts_allow">Разрешаване на известия</string>
+    <string name="phone_alerts_allow_sub">Android ги блокира за това приложение. Докоснете, за да отворите настройките му.</string>
+    <string name="phone_alerts_shows">Предавания</string>
+    <string name="phone_alerts_shows_sub">5 минути преди предаване с напомняне или нов епизод на сериал с включена камбанка.</string>
+    <string name="phone_alerts_games">Мачове</string>
+    <string name="phone_alerts_games_sub">Преди мачовете на вашите отбори или мач с напомняне. Колко по-рано се избира в настройките за спорт.</string>
+    <string name="phone_alerts_twitch_sub">Когато канал, който следвате, започне на живо. Може да закъснее до 15 минути или повече, докато телефонът е в покой.</string>
+    <string name="phone_alerts_twitch_signed_out">Влезте в Twitch в nuTube на този телефон, за да разбирате кога канал, който следвате, е на живо.</string>
+    <string name="phone_alerts_live">%1$s е на живо</string>
+    <string name="phone_alerts_connect_tv">Свързване на телевизора</string>
+    <string name="phone_alerts_connect_tv_sub">Тогава важат и напомнянията и отборите от телевизора, а докосване на известие го отваря там.</string>
+    <string name="phone_alerts_open_tv">Отваряне на телевизора</string>
+    <string name="phone_alerts_watch_here">Гледане тук</string>
+    <string name="phone_alerts_opening">Отваря се на телевизора</string>
+    <string name="phone_alerts_no_tv">Телевизорът не отговори, затова се отваря тук</string>
+</resources>

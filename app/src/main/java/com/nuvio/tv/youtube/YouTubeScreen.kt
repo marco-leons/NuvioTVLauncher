@@ -80,6 +80,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.stopHeldLeft
+import com.nuvio.tv.youtube.twitch.searchHere
 import kotlin.math.abs
 import kotlinx.coroutines.delay
 
@@ -347,7 +348,7 @@ fun YouTubeScreen(
                 val searchBox = @Composable {
                     // Upright it opens over the whole line, with room for the microphone.
                     val width = if (upright) LocalConfiguration.current.screenWidthDp.dp - CARD_EDGE * 2 - NUVIO_TAB_ROUND - 12.dp else SEARCH_WIDTH
-                    NuTubeSearchBox(search, suggestions, headerDownFocus, viewModel::suggest, viewModel::search, openWidth = width)
+                    NuTubeSearchBox(search, suggestions, headerDownFocus, viewModel::suggest, viewModel::searchHere, openWidth = width)
                 }
                 // Upright, as in the YouTube app: the tabs first, then Search and your profile, which make way for the search box.
                 val searching = upright && (search.expanded || search.shown)
@@ -426,7 +427,7 @@ fun YouTubeScreen(
                 if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
             }
             // The suggestions sit right under the search box, above the tabs.
-            NuTubeSearchSuggestions(search, suggestions, headerDownFocus ?: tabsDownFocus, viewModel::search, viewModel::clearSearchHistory)
+            NuTubeSearchSuggestions(search, suggestions, headerDownFocus ?: tabsDownFocus, viewModel::searchHere, viewModel::clearSearchHistory)
         }
 
         // Channels and playlists you've pinned, one press away from the top of the page.

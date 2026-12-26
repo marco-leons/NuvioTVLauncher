@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 79 in 56 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 80 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -81,12 +81,14 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubePlayerPanel.kt`
   - `YouTubeSponsorBlock.kt`
   - `YouTubeUpNext.kt`
+- `youtube/twitch/`
+  - `TwitchPlayerScreen.kt`
 - `music/`
   - `MusicControls.kt`
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 324 in 190 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 327 in 192 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -153,6 +155,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvPlayerScreenDialogs.kt` ×5
   - `LiveTvSearch.kt`
   - `LoadReportDialog.kt`
+- `mobile/alerts/`
+  - `PhoneAlertsSettings.kt`
 - `ui/components/`
   - `AppBackgroundDialog.kt`
   - `AppFolderDialogs.kt` ×3
@@ -299,6 +303,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeScreen.kt`
   - `YouTubeScreenMenu.kt`
   - `YouTubeTabMenu.kt`
+- `youtube/twitch/`
+  - `TwitchSignIn.kt` ×2
 - `updater/ui/`
   - `LauncherUpdateBanner.kt`
   - `UpdateDialogs.kt` ×3
@@ -314,7 +320,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 224 in 57 files.
+`NuvioMenuRow`. 234 in 59 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -392,6 +398,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeScreen.kt`
   - `YouTubeScreenMenu.kt` ×18
   - `YouTubeTabMenu.kt` ×2
+- `youtube/twitch/`
+  - `TwitchPlayerScreen.kt` ×7
+  - `TwitchSignIn.kt` ×3
 - `music/`
   - `MusicSettingsScreen.kt` ×3
 - `radio/`

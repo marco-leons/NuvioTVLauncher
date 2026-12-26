@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Notificaciones</string>
+    <string name="phone_alerts_starts">Empieza a las %1$s</string>
+    <string name="phone_alerts_starts_on">Empieza a las %1$s en %2$s</string>
+    <string name="phone_alerts_allow">Permitir notificaciones</string>
+    <string name="phone_alerts_allow_sub">Android las bloquea para esta app. Toca para abrir sus ajustes.</string>
+    <string name="phone_alerts_shows">Programas</string>
+    <string name="phone_alerts_shows_sub">5 minutos antes de un programa con recordatorio, o de un episodio nuevo de una serie con la campana activada.</string>
+    <string name="phone_alerts_games">Partidos</string>
+    <string name="phone_alerts_games_sub">Antes de que jueguen tus equipos, o de un partido con recordatorio. La antelación se elige en los ajustes de Deportes.</string>
+    <string name="phone_alerts_twitch_sub">Cuando un canal que sigues empieza un directo. Puede llegar hasta 15 minutos tarde, o más si el móvil está en reposo.</string>
+    <string name="phone_alerts_twitch_signed_out">Inicia sesión en Twitch en nuTube en este móvil para saber cuándo empieza un directo un canal que sigues.</string>
+    <string name="phone_alerts_live">%1$s está en directo</string>
+    <string name="phone_alerts_connect_tv">Conectar tu TV</string>
+    <string name="phone_alerts_connect_tv_sub">Así también cuentan los recordatorios y equipos de tu TV, y al tocar una notificación se abre allí.</string>
+    <string name="phone_alerts_open_tv">Abrir en la TV</string>
+    <string name="phone_alerts_watch_here">Ver aquí</string>
+    <string name="phone_alerts_opening">Abriendo en tu TV</string>
+    <string name="phone_alerts_no_tv">Tu TV no ha respondido, así que se abre aquí</string>
+</resources>

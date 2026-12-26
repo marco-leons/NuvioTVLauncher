@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Meldingen</string>
+    <string name="phone_alerts_starts">Begint om %1$s</string>
+    <string name="phone_alerts_starts_on">Begint om %1$s op %2$s</string>
+    <string name="phone_alerts_allow">Meldingen toestaan</string>
+    <string name="phone_alerts_allow_sub">Android blokkeert ze voor deze app. Tik om de instellingen te openen.</string>
+    <string name="phone_alerts_shows">Programma\'s</string>
+    <string name="phone_alerts_shows_sub">5 minuten voor een programma met een herinnering, of een nieuwe aflevering van een serie met de bel aan.</string>
+    <string name="phone_alerts_games">Wedstrijden</string>
+    <string name="phone_alerts_games_sub">Voordat je teams spelen, of voor een wedstrijd met een herinnering. Hoe vroeg kies je bij de sportinstellingen.</string>
+    <string name="phone_alerts_twitch_sub">Als een kanaal dat je volgt live gaat. Dit kan tot 15 minuten later zijn, of langer als de telefoon slaapt.</string>
+    <string name="phone_alerts_twitch_signed_out">Log op deze telefoon in nuTube in bij Twitch om te horen wanneer een kanaal dat je volgt live gaat.</string>
+    <string name="phone_alerts_live">%1$s is live</string>
+    <string name="phone_alerts_connect_tv">Je tv verbinden</string>
+    <string name="phone_alerts_connect_tv_sub">Dan tellen de herinneringen en teams van je tv ook mee, en opent een tik op een melding het daar.</string>
+    <string name="phone_alerts_open_tv">Openen op tv</string>
+    <string name="phone_alerts_watch_here">Hier kijken</string>
+    <string name="phone_alerts_opening">Wordt geopend op je tv</string>
+    <string name="phone_alerts_no_tv">Je tv reageerde niet, dus het opent hier</string>
+</resources>

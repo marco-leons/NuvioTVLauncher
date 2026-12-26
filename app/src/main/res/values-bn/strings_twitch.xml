@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch অ্যাকাউন্ট</string>
+    <string name="nutube_twitch_followed">আপনার অনুসরণ করা লাইভ চ্যানেল</string>
+    <string name="nutube_twitch_popular">এখন সবচেয়ে বেশি দেখা হচ্ছে</string>
+    <string name="nutube_twitch_categories">বিভাগ</string>
+    <string name="nutube_twitch_viewers">%1$s দর্শক</string>
+    <string name="nutube_twitch_link">আপনার Twitch অ্যাকাউন্ট যুক্ত করুন</string>
+    <string name="nutube_twitch_sign_in">লাইভ স্ট্রিম দেখতে Twitch-এ সাইন ইন করুন</string>
+    <string name="nutube_twitch_open_app">Twitch অ্যাপে খুলুন</string>
+    <string name="nutube_twitch_no_app">এই ডিভাইসে Twitch অ্যাপ ইনস্টল করা নেই।</string>
+    <string name="nutube_twitch_failed">%1$s চালানো যায়নি</string>
+    <string name="nutube_twitch_failed_detail">আপনার সংযোগ এবং Android System WebView হালনাগাদ আছে কিনা দেখুন।</string>
+    <string name="nutube_twitch_unmute">আনমিউট করুন</string>
+    <string name="nutube_twitch_show_chat">চ্যাট দেখান</string>
+    <string name="nutube_twitch_hide_chat">চ্যাট লুকান</string>
+    <string name="nutube_twitch_pointer">পয়েন্টার দেখান</string>
+    <string name="nutube_twitch_pointer_detail">Twitch-এর নিজস্ব বোতামের জন্য, যেমন কনটেন্ট সতর্কতা।</string>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch-konto</string>
+    <string name="nutube_twitch_followed">Livekanaler, du følger</string>
+    <string name="nutube_twitch_popular">Mest set lige nu</string>
+    <string name="nutube_twitch_categories">Kategorier</string>
+    <string name="nutube_twitch_viewers">%1$s seere</string>
+    <string name="nutube_twitch_link">Tilknyt din Twitch-konto</string>
+    <string name="nutube_twitch_sign_in">Log ind på Twitch for at se livestreams</string>
+    <string name="nutube_twitch_open_app">Åbn i Twitch-appen</string>
+    <string name="nutube_twitch_no_app">Twitch-appen er ikke installeret på denne enhed.</string>
+    <string name="nutube_twitch_failed">Kunne ikke afspille %1$s</string>
+    <string name="nutube_twitch_failed_detail">Tjek din forbindelse, og at Android System WebView er opdateret.</string>
+    <string name="nutube_twitch_unmute">Slå lyden til</string>
+    <string name="nutube_twitch_show_chat">Vis chat</string>
+    <string name="nutube_twitch_hide_chat">Skjul chat</string>
+    <string name="nutube_twitch_pointer">Vis en markør</string>
+    <string name="nutube_twitch_pointer_detail">Til Twitchs egne knapper, f.eks. en indholdsadvarsel.</string>
+</resources>

@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.TimeoutException
 import javax.inject.Inject
 
-enum class YtKind { VIDEO, CHANNEL, PLAYLIST }
+enum class YtKind { VIDEO, CHANNEL, PLAYLIST, TWITCH_LIVE, TWITCH_CATEGORY }
 
 /** One card. Kept separate from MediaServiceCore's types so the UI never touches them. */
 data class YtItem(
@@ -44,8 +44,13 @@ data class YtItem(
     val percentWatched: Int,
     /** A subscribed channel with videos you haven't seen yet (YouTube's dot). */
     val hasNew: Boolean = false,
+    /** On the Twitch tab (youtube/twitch): the channel's login, or the category's id. */
+    val twitchId: String? = null,
     internal val source: MediaItem
-)
+) {
+    /** Plays when picked, rather than opening a page. */
+    internal val plays: Boolean get() = kind == YtKind.VIDEO || kind == YtKind.TWITCH_LIVE
+}
 
 data class YtRow(
     val title: String,
@@ -70,6 +75,8 @@ enum class YtTab(
     HISTORY("History", R.string.nutube_tab_history, needsSignIn = true, grid = true),
     PLAYLISTS("Playlists", R.string.nutube_tab_playlists, needsSignIn = true, grid = true),
     LIVE("Live", R.string.nutube_tab_live),
+    /** Twitch's live channels, with its own sign-in (youtube/twitch). */
+    TWITCH("Twitch", R.string.nutube_tab_twitch),
     MUSIC("Music", R.string.nutube_tab_music),
     GAMING("Gaming", R.string.nutube_tab_gaming),
     NEWS("News", R.string.nutube_tab_news),
@@ -174,7 +181,8 @@ internal fun YtItem.uniqueKey(): String = cardKey(
     videoId = videoId,
     channelId = channelId,
     reloadPageKey = source.reloadPageKey,
-    title = title
+    title = title,
+    twitchId = twitchId
 )
 
 /** [YtItem.uniqueKey] without needing a whole engine item to work it out. */
@@ -183,11 +191,14 @@ internal fun cardKey(
     videoId: String?,
     channelId: String?,
     reloadPageKey: String?,
-    title: String
+    title: String,
+    twitchId: String? = null
 ): String = when (kind) {
     YtKind.PLAYLIST -> "p:" + title.trim().lowercase()
     YtKind.CHANNEL -> "c:" + (channelId ?: reloadPageKey ?: title)
     YtKind.VIDEO -> "v:" + (videoId ?: title)
+    YtKind.TWITCH_LIVE -> "tl:" + twitchId
+    YtKind.TWITCH_CATEGORY -> "tc:" + twitchId
 }
 
 /**
@@ -364,7 +375,12 @@ class YouTubeViewModel @Inject constructor(
         data object Nothing : Feed
         class Rows(val rows: List<YtRow>) : Feed
         class Grid(val group: MediaGroup, val subs: YtSubsPage? = null) : Feed
+        /** A grid that is all there: no next page. */
+        class Cards(val items: List<YtItem>) : Feed
     }
+
+    /** Who the Twitch tab was last loaded for: the profile and its Twitch name (youtube/twitch/TwitchTab.kt). */
+    @Volatile internal var twitchLoadedFor: Pair<Int, String?>? = null
 
     internal val deArrow = java.util.concurrent.ConcurrentHashMap<String, Pair<String?, String?>>()
     internal val deArrowAsked: MutableSet<String> = java.util.concurrent.ConcurrentHashMap.newKeySet()

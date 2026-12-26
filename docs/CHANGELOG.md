@@ -13,6 +13,8 @@ Everything since 1.3.0-beta.1.
 - Phone app: use your phone as the TV's remote and keyboard (More > TV Remote). Type searches and passwords on the phone, use arrows or a touchpad, and open Live TV, Search and other pages directly. Connect once with the code on the TV.
 - Phone remote: Use in All Apps also controls and types in the TV's other apps, through Google's own remote service on the TV.
 - The TV's list of connected phones is in Settings > Launcher > Phone Remote, where you can also turn it off.
+- Phone app: notifications for what you follow. You get one before a show with a reminder or a new episode with the bell on, before your teams play, and when a Twitch channel you follow goes live. A tap opens it on your TV, or on the phone if the TV is off. Choose which you want in Settings › Notifications.
+- nuTube has a Twitch tab: the channels you follow that are live, the most watched streams, categories and search. Streams play in Twitch's own player, with the chat beside it if you like. Sign in with a code from twitch.tv/activate, once on each device and profile.
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.

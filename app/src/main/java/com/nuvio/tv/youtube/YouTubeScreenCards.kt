@@ -206,7 +206,7 @@ internal fun ItemCard(
             AsyncImage(
                 model = item.thumbnail,
                 contentDescription = null,
-                contentScale = if (item.isShorts && !tall) ContentScale.Fit else ContentScale.Crop,
+                contentScale = if (item.pictureFits && !tall) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
             // Read once per focus, not on every recomposition of the highlighted card.
@@ -235,6 +235,9 @@ internal fun ItemCard(
         }
     }
 }
+
+/** An upright picture (a Short, a Twitch category): shown whole in the 16:9 card, not cropped. */
+internal val YtItem.pictureFits: Boolean get() = isShorts || kind == YtKind.TWITCH_CATEGORY
 
 /** On a card's picture: how far you got, and its length (or LIVE, or that it's a playlist) in the corner. */
 @Composable
@@ -324,6 +327,7 @@ private val POST_TIME = Regex("(\\d+)\\s+(second|minute|hour|day|week|month|year
  * the parts, so both fields are cleaned and split together.
  */
 internal fun cardInfoLines(item: YtItem): Pair<String?, String> {
+    if (item.twitchId != null) return item.author to item.meta.orEmpty()
     val infoSegments = buildList {
         item.author?.let { addAll(youtubeInfoSegments(it)) }
         item.meta?.let { addAll(youtubeInfoSegments(it)) }

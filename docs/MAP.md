@@ -182,6 +182,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeRowPlace.kt`: HomeRowPlace
 - `MdbListPublic.kt`: MdbListCard, MdbListTitle, MdbListPublic, parseMdbListCards(), parseMdbListTitles()
 - `PublicLists.kt`: PublicListSite, PublicListCard, PublicLists, parsePublicListLink()
+- `TvHomeFeature.kt`: TvHomeRow, TvHomeApp, TvHomeState, TvHomeChange, TV_HOME_VERSION, toBody(), tvHomeState(), TvHomeFeature, TvHomeModule
 
 ## tv/core/image
 
@@ -260,6 +261,19 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PerformanceMode.kt`: isSmallBox(), PerformanceMode, unlessPerformanceMode(), SlowFrameWatch
 
+## tv/core/phonelink
+
+- `PairedDevices.kt`: PairedDevice, PairedDevices
+- `PhoneLinkConnection.kt`: PhoneLinkConnection, text()
+- `PhoneLinkFeature.kt`: PhoneLinkFeature, PhoneLinkPeer, PhoneLinkException, PhoneLinkModule
+- `PhoneLinkHost.kt`: PairedPhone, PhoneLinkHost, deviceName()
+- `PhoneLinkIdentity.kt`: PhoneLinkIdentity, open(), peerCertificate(), toHex()
+- `PhoneLinkPairing.kt`: PhoneLinkPairing
+- `PhoneLinkServer.kt`: PhonePairingPrompt, PhoneLinkServer, cleanName()
+- `TvFinder.kt`: TvNetworkName, TvAnnouncement, TvFinder
+- `TvLink.kt`: LinkedTv, TvLinkState, TvMessage, TvLink
+- `TvLinkDialer.kt`: TvLinkDialer, TvPairing
+
 ## tv/core/player
 
 - `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
@@ -316,6 +330,17 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
+
+## tv/core/tvremote
+
+- `AndroidTvPairing.kt`: AndroidTvPairing
+- `AndroidTvRemote.kt`: AndroidTvRemote
+- `AndroidTvWire.kt`: ProtoWriter, ProtoMessage
+- `OwnWindows.kt`: OwnWindows
+- `TvKeys.kt`: TvKeys
+- `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
+- `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
+- `TvTextBox.kt`: TextBoxState, TvTextBox
 
 ## tv/core/util
 
@@ -552,8 +577,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SportsRepositoryLifecycle.kt`: awaitFirstRound(), followedGameOn(), setViewScope(), setViewing(), setForeground(), refreshNow(), allEspnLeagues(), followedLeagueIds(), isMine(), alertLeagueIds(), +5
 - `SportsRepositoryMatching.kt`: matchLoop(), MatchStamp, matchInputs(), readMatchStamp(), writeMatchStamp(), kickMatch(), matchOrDefer(), watching(), videoBusy(), awaitVideoIdle(), +12
 - `SportsRepositoryScores.kt`: rebuildLiveScores(), watchDelayedScores(), noticeScoring(), mayHaveTable(), tableLeagues(), parseTable(), loadTeamTables(), teamFor(), teamGames(), teams(), +6
-- `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), isReminded(), toggleReminder(), +14
-- `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), focused, focusLeague(), leagueSettled(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), +15
+- `SportsRepositorySettings.kt`: updateFollows(), toggleTeam(), moveRow(), setPins(), toggleLeague(), addWord(), removeWord(), markSetUp(), remindsOf(), isReminded(), +15
+- `SportsRepositoryUpdates.kt`: updateLoop(), updateOnce(), focused, focusLeague(), leagueSettled(), updateRugbyLive(), otherLeagueEvery(), lastChecked(), sameAsLast(), saveGames(), +16
 - `SportsStrings.kt`: SportsStrings, sportsText()
 - `SportsType.kt`: SportsType
 
@@ -630,6 +655,9 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons()
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
+- `MobileRemote.kt`: TvRemoteEntryPoint, MobileRemote, PhoneRemoteHost(), RemoteStep
+- `MobileRemoteKeys.kt`: takeVolumeKey(), rememberRemoteTouchpad(), RemoteKey(), RemoteWideButton(), RemoteIconButton(), RemoteDpad(), RemoteTouchpad(), RemoteTextField()
+- `MobileRemoteTvs.kt`: RemoteSteps()
 - `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
 - `MobileScaffold.kt`: MobileScaffold(), MobileBottomBar(), MobileMoreSheet(), routesHoldingLandscape, routesBehindStatusBar
@@ -647,6 +675,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
+- `MobileTvHome.kt`: TvHomeEditor, MobileTvHome(), TvHomeLayout()
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
@@ -1039,6 +1068,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PageCardSettings.kt`: PageCardSettings()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
 - `PerformanceModeRow.kt`: PerformanceModeRow()
+- `PhoneLinkSettings.kt`: PhoneLinkEntryPoint, PhoneLinkSettings(), PhonePairingCode()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
@@ -1162,7 +1192,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeProfileData.kt`: YouTubeProfileData, YouTubeProfileDataModule
 - `YouTubeProgress.kt`: YouTubeHistoryItem, YouTubeProgress
 - `YouTubeScreen.kt`: YtRed, CardBg, HEADER_LINE, HEADER_TOP, HEADER_GAP, HEADER_LINE_SLACK, YouTubeScreen()
-- `YouTubeScreenCards.kt`: ItemCard(), CardMarks(), shortPostTime(), cardInfoLines()
+- `YouTubeScreenCards.kt`: ItemCard(), pictureFits, CardMarks(), shortPostTime(), cardInfoLines()
 - `YouTubeScreenChips.kt`: CHIP_FOCUS_GAP, TAB_FADE_WIDTH, TabChip(), IconChip(), tabStripEdgeFade()
 - `YouTubeScreenContent.kt`: rowKeys(), uniqueKeys(), Content()
 - `YouTubeScreenMenu.kt`: YouTubeItemMenuDialog()
@@ -1302,6 +1332,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PerformanceModeTest.kt`: PerformanceModeTest
 
+## app/src/test/java/com/nuvio/tv/core/phonelink
+
+- `PhoneLinkTest.kt`: PhoneLinkTest
+
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
@@ -1325,6 +1359,12 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/tmdb
 
 - `TvdbToTmdbTest.kt`: TvdbToTmdbTest
+
+## app/src/test/java/com/nuvio/tv/core/tvremote
+
+- `AndroidTvRemoteTest.kt`: AndroidTvRemoteTest
+- `TvKeysTest.kt`: TvKeysTest
+- `TvTextBoxTest.kt`: TvTextBoxTest
 
 ## app/src/test/java/com/nuvio/tv/core/util
 
@@ -1433,10 +1473,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobileNuTubeTest.kt`: MobileNuTubeTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
+- `MobileRemoteTest.kt`: RemoteTestApp, MobileRemoteTest, PhonePairingCodeTest
 - `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileStatusBarTest.kt`: MobileStatusBarTest
+- `MobileTvHomeLayoutTest.kt`: MobileTvHomeLayoutTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
@@ -1444,6 +1486,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
+- `TvHomeEditorTest.kt`: TvHomeEditorTest
 
 ## app/src/test/java/com/nuvio/tv/radio
 
@@ -2039,16 +2082,13 @@ shared helpers: `docs/HELPERS.md`.
 - `SupabaseModule.kt`: SupabaseModule
 - `TorrentModule.kt`: TorrentModule
 - `TrackingModule.kt`: TrackingModule
+- `TwitchModule.kt`: TwitchModule
 - `UsenetModule.kt`: UsenetModule
 
 ## tv/core/diagnostics
 
 - `SentryInitializer.kt`: SentryInitializer
 - `SentryNetworkBreadcrumbInterceptor.kt`: SentryNetworkBreadcrumbInterceptor
-
-## tv/core/homerows
-
-- `TvHomeFeature.kt`: TvHomeRow, TvHomeApp, TvHomeState, TvHomeChange, TV_HOME_VERSION, toBody(), tvHomeState(), TvHomeFeature, TvHomeModule
 
 ## tv/core/image
 
@@ -2090,19 +2130,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PartySourceMatch.kt`: matches()
 - `PartySync.kt`: PartyCorrection, OwnSeek, PartySync
 - `StalkerPartyPrivacy.kt`: redactStalkerPartyMedia()
-
-## tv/core/phonelink
-
-- `PairedDevices.kt`: PairedDevice, PairedDevices
-- `PhoneLinkConnection.kt`: PhoneLinkConnection, text()
-- `PhoneLinkFeature.kt`: PhoneLinkFeature, PhoneLinkPeer, PhoneLinkException, PhoneLinkModule
-- `PhoneLinkHost.kt`: PairedPhone, PhoneLinkHost, deviceName()
-- `PhoneLinkIdentity.kt`: PhoneLinkIdentity, open(), peerCertificate(), toHex()
-- `PhoneLinkPairing.kt`: PhoneLinkPairing
-- `PhoneLinkServer.kt`: PhonePairingPrompt, PhoneLinkServer, cleanName()
-- `TvFinder.kt`: TvNetworkName, TvAnnouncement, TvFinder
-- `TvLink.kt`: LinkedTv, TvLinkState, TvMessage, TvLink
-- `TvLinkDialer.kt`: TvLinkDialer, TvPairing
 
 ## tv/core/player
 
@@ -2324,17 +2351,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TraktImageUtils.kt`: firstTraktImageUrl(), toTraktImageUrl(), traktPosterUrl(), traktFanartUrl(), traktLogoUrl(), traktClearartUrl(), traktBannerUrl(), traktThumbUrl(), traktBestPosterUrl(), traktBestBackdropUrl(), +2
 - `TraktPublicListSourceResolver.kt`: TraktPublicListImportMetadata, TraktPublicListSearchResult, TraktPublicListSourceResolver
-
-## tv/core/tvremote
-
-- `AndroidTvPairing.kt`: AndroidTvPairing
-- `AndroidTvRemote.kt`: AndroidTvRemote
-- `AndroidTvWire.kt`: ProtoWriter, ProtoMessage
-- `OwnWindows.kt`: OwnWindows
-- `TvKeys.kt`: TvKeys
-- `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
-- `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
-- `TvTextBox.kt`: TextBoxState, TvTextBox
 
 ## tv/core/usenet
 
@@ -3319,12 +3335,20 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
+## tv/mobile/alerts
 
-- `MobileRemote.kt`: TvRemoteEntryPoint, MobileRemote, PhoneRemoteHost(), RemoteStep
-- `MobileRemoteKeys.kt`: takeVolumeKey(), rememberRemoteTouchpad(), RemoteKey(), RemoteWideButton(), RemoteIconButton(), RemoteDpad(), RemoteTouchpad(), RemoteTextField()
-- `MobileRemoteTvs.kt`: RemoteSteps()
-- `MobileTvHome.kt`: TvHomeEditor, MobileTvHome(), TvHomeLayout()
+- `PhoneAlert.kt`: AlertSource, PhoneAlert
+- `PhoneAlertNotifier.kt`: PhoneAlertNotifier
+- `PhoneAlertOpenActivity.kt`: PhoneAlertOpenActivity
+- `PhoneAlertPlanner.kt`: PhoneAlertPlanner
+- `PhoneAlertReceiver.kt`: PhoneAlertReceiver
+- `PhoneAlertRefreshJob.kt`: PhoneAlertRefreshJob, refreshGames()
+- `PhoneAlertSources.kt`: planAlerts()
+- `PhoneAlerts.kt`: PhoneAlerts
+- `PhoneAlertsHost.kt`: PhoneAlertsHost()
+- `PhoneAlertsLink.kt`: PhoneAlertsLink, PhoneAlertsModule, PhoneAlertsEntryPoint
+- `PhoneAlertsSettings.kt`: PhoneAlertsSettings, PhoneAlertsSettingsHost(), PhoneAlertsDialog()
+- `TwitchAlerts.kt`: TwitchAlerts
 
 ## tv/settings/sharing
 
@@ -3895,7 +3919,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
-- `PhoneLinkSettings.kt`: PhoneLinkEntryPoint, PhoneLinkSettings(), PhonePairingCode()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
@@ -4045,6 +4068,18 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
+
+## tv/youtube/twitch
+
+- `TwitchAccountViewModel.kt`: TwitchAccountState, TwitchAccountViewModel
+- `TwitchAuth.kt`: TwitchAccountStorage, TwitchAuth
+- `TwitchHttp.kt`: TwitchReply, TwitchHttp, TwitchJson, OkHttpTwitchHttp
+- `TwitchModels.kt`: TwitchStream, TwitchCategory, TwitchCode, TwitchSignedOutException, TwitchAccount, DeviceCodeReply, TokenReply, ValidateReply, ErrorReply, PageReply, +3
+- `TwitchPlayer.kt`: TwitchQuality, TwitchPlayer, twitchPage(), player, openTwitchApp()
+- `TwitchPlayerScreen.kt`: twitchPlayer(), TwitchPlayerScreen()
+- `TwitchRepository.kt`: TwitchRepository
+- `TwitchSignIn.kt`: TwitchSignInControls, rememberTwitchSignIn(), TwitchSignIn(), TwitchCardMenu(), TwitchSettingsRow()
+- `TwitchTab.kt`: TWITCH_MAX_AGE_MS, TwitchEntryPoint, twitchFeed(), refreshTwitch(), twitchAccountIs(), openTwitch(), searchHere(), twitchCard()
 
 ## app/src/main/java/com/nuvio/vpn/android
 

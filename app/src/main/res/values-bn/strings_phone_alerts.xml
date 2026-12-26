@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">বিজ্ঞপ্তি</string>
+    <string name="phone_alerts_starts">%1$s-এ শুরু</string>
+    <string name="phone_alerts_starts_on">%2$s-এ %1$s-এ শুরু</string>
+    <string name="phone_alerts_allow">বিজ্ঞপ্তির অনুমতি দিন</string>
+    <string name="phone_alerts_allow_sub">Android এই অ্যাপের বিজ্ঞপ্তি আটকে রেখেছে। সেটিংস খুলতে ট্যাপ করুন।</string>
+    <string name="phone_alerts_shows">অনুষ্ঠান</string>
+    <string name="phone_alerts_shows_sub">রিমাইন্ডার দেওয়া অনুষ্ঠানের, বা বেল চালু থাকা শোয়ের নতুন পর্বের ৫ মিনিট আগে।</string>
+    <string name="phone_alerts_games">ম্যাচ</string>
+    <string name="phone_alerts_games_sub">আপনার দলের খেলার আগে, বা রিমাইন্ডার দেওয়া ম্যাচের আগে। কত আগে তা স্পোর্টস সেটিংসে ঠিক করা যায়।</string>
+    <string name="phone_alerts_twitch_sub">আপনার অনুসরণ করা কোনো চ্যানেল লাইভ হলে। ১৫ মিনিট পর্যন্ত দেরি হতে পারে, ফোন ঘুমিয়ে থাকলে আরও বেশি।</string>
+    <string name="phone_alerts_twitch_signed_out">অনুসরণ করা চ্যানেল কখন লাইভ হয় জানতে এই ফোনে nuTube-এ Twitch-এ সাইন ইন করুন।</string>
+    <string name="phone_alerts_live">%1$s লাইভ</string>
+    <string name="phone_alerts_connect_tv">আপনার টিভি সংযুক্ত করুন</string>
+    <string name="phone_alerts_connect_tv_sub">তখন টিভির রিমাইন্ডার ও দলগুলোও ধরা হবে, আর বিজ্ঞপ্তিতে ট্যাপ করলে টিভিতে খুলবে।</string>
+    <string name="phone_alerts_open_tv">টিভিতে খুলুন</string>
+    <string name="phone_alerts_watch_here">এখানে দেখুন</string>
+    <string name="phone_alerts_opening">আপনার টিভিতে খোলা হচ্ছে</string>
+    <string name="phone_alerts_no_tv">টিভি সাড়া দেয়নি, তাই এখানে খোলা হচ্ছে</string>
+</resources>

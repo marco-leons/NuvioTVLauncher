@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Λογαριασμός Twitch</string>
+    <string name="nutube_twitch_followed">Κανάλια που ακολουθείτε, ζωντανά</string>
+    <string name="nutube_twitch_popular">Δημοφιλέστερα τώρα</string>
+    <string name="nutube_twitch_categories">Κατηγορίες</string>
+    <string name="nutube_twitch_viewers">%1$s θεατές</string>
+    <string name="nutube_twitch_link">Συνδέστε τον λογαριασμό σας στο Twitch</string>
+    <string name="nutube_twitch_sign_in">Συνδεθείτε στο Twitch για να δείτε ζωντανές μεταδόσεις</string>
+    <string name="nutube_twitch_open_app">Άνοιγμα στην εφαρμογή Twitch</string>
+    <string name="nutube_twitch_no_app">Η εφαρμογή Twitch δεν είναι εγκατεστημένη σε αυτή τη συσκευή.</string>
+    <string name="nutube_twitch_failed">Δεν ήταν δυνατή η αναπαραγωγή: %1$s</string>
+    <string name="nutube_twitch_failed_detail">Ελέγξτε τη σύνδεσή σας και αν το Android System WebView είναι ενημερωμένο.</string>
+    <string name="nutube_twitch_unmute">Ενεργοποίηση ήχου</string>
+    <string name="nutube_twitch_show_chat">Εμφάνιση συνομιλίας</string>
+    <string name="nutube_twitch_hide_chat">Απόκρυψη συνομιλίας</string>
+    <string name="nutube_twitch_pointer">Εμφάνιση δείκτη</string>
+    <string name="nutube_twitch_pointer_detail">Για τα κουμπιά του ίδιου του Twitch, όπως μια προειδοποίηση περιεχομένου.</string>
+</resources>

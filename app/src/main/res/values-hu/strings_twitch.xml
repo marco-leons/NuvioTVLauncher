@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch-fiók</string>
+    <string name="nutube_twitch_followed">Követett élő csatornák</string>
+    <string name="nutube_twitch_popular">Most a legnézettebb</string>
+    <string name="nutube_twitch_categories">Kategóriák</string>
+    <string name="nutube_twitch_viewers">%1$s néző</string>
+    <string name="nutube_twitch_link">Twitch-fiók összekapcsolása</string>
+    <string name="nutube_twitch_sign_in">Jelentkezz be a Twitchre az élő közvetítések megtekintéséhez</string>
+    <string name="nutube_twitch_open_app">Megnyitás a Twitch alkalmazásban</string>
+    <string name="nutube_twitch_no_app">A Twitch alkalmazás nincs telepítve ezen az eszközön.</string>
+    <string name="nutube_twitch_failed">Nem sikerült lejátszani: %1$s</string>
+    <string name="nutube_twitch_failed_detail">Ellenőrizd a kapcsolatot, és hogy az Android System WebView naprakész-e.</string>
+    <string name="nutube_twitch_unmute">Hang bekapcsolása</string>
+    <string name="nutube_twitch_show_chat">Csevegés megjelenítése</string>
+    <string name="nutube_twitch_hide_chat">Csevegés elrejtése</string>
+    <string name="nutube_twitch_pointer">Mutató megjelenítése</string>
+    <string name="nutube_twitch_pointer_detail">A Twitch saját gombjaihoz, például tartalmi figyelmeztetéshez.</string>
+</resources>

@@ -36,10 +36,12 @@ data class YouTubeAccountState(
     /** The code to enter at [url] while a sign-in is waiting. */
     val code: String? = null,
     val url: String = "youtube.com/activate",
-    val error: String? = null
+    val error: String? = null,
+    /** The page with the code filled in, when it isn't made from [url]. */
+    val link: String? = null
 ) {
     /** What a phone should open to enter the code; the code is filled in when YouTube allows it. */
-    val activateLink: String? get() = code?.let { "https://www.$url?user_code=${it.replace(" ", "-")}" }
+    val activateLink: String? get() = link ?: code?.let { "https://www.$url?user_code=${it.replace(" ", "-")}" }
 }
 
 /** Signs in to YouTube with the TV device-code flow, switches between accounts and profiles, and signs out. */

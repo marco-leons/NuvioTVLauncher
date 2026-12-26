@@ -55,6 +55,8 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.components.fittedCardWidth
+import com.nuvio.tv.youtube.twitch.TwitchSignIn
+import com.nuvio.tv.youtube.twitch.rememberTwitchSignIn
 
 /**
  * Keys for the feed's rows and cards.
@@ -119,7 +121,7 @@ internal fun Content(
     // The card that takes the highlight after the one it was on is removed (YouTubeCardRefocus.kt).
     val refocusKey by viewModel.refocusKey.collectAsState()
     val restoreId = viewModel.lastPlayedVideoId
-    val firstRowWithVideo = state.rows.indexOfFirst { row -> row.items.any { it.kind == YtKind.VIDEO } }
+    val firstRowWithVideo = state.rows.indexOfFirst { row -> row.items.any { it.plays } }
     val restoredRow = state.rows.indexOfFirst { row -> row.items.any { it.kind == YtKind.VIDEO && it.videoId == restoreId } }
     val targetRow = if (restoredRow >= 0) restoredRow else firstRowWithVideo
     // Fork: a page with a header opens on the header, unless coming back from one of its videos.
@@ -127,17 +129,21 @@ internal fun Content(
     val headerRowFocused = remember { mutableStateOf(false) }
     val targetRowVideo = state.rows.getOrNull(targetRow)?.items?.let { items ->
         items.indexOfFirst { it.kind == YtKind.VIDEO && it.videoId == restoreId }.takeIf { it >= 0 }
-            ?: items.indexOfFirst { it.kind == YtKind.VIDEO }
+            ?: items.indexOfFirst { it.plays }
     } ?: -1
     val restoredGridIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO && it.videoId == restoreId }
-    val targetGridIndex = if (restoredGridIndex >= 0) restoredGridIndex else state.grid.indexOfFirst { it.kind == YtKind.VIDEO }
+    val targetGridIndex = if (restoredGridIndex >= 0) restoredGridIndex else state.grid.indexOfFirst { it.plays }
     // Down from the tabs always goes to the first card of the first row on the page, whatever it is.
     val firstRowIndex = state.rows.indexOfFirst { it.items.isNotEmpty() }.takeIf { it >= 0 } ?: 0
-    val firstGridCardIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 }
+    val firstGridCardIndex = state.grid.indexOfFirst { it.plays }.takeIf { it >= 0 }
         ?: if (state.grid.isNotEmpty()) 0 else -1
     val upright = rememberIsMobileView()
     val phonePages = rememberSaveableStateHolder()
+    // The Twitch tab has its own account; signed out of it, signing in is the page.
+    val twitchSignIn = if (state.tab == YtTab.TWITCH && state.subTitle == null) rememberTwitchSignIn(viewModel) else null
     when {
+        twitchSignIn != null && twitchSignIn.state.login == null -> TwitchSignIn(twitchSignIn, tabsFocus)
+
         // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
         account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCancelSignIn)

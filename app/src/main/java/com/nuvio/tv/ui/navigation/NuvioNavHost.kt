@@ -86,6 +86,7 @@ import com.nuvio.tv.ui.screens.home.HeroBackdropState
 import androidx.compose.foundation.layout.size
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
+import com.nuvio.tv.youtube.twitch.twitchPlayer
 
 /** The player route for a YouTube video; used from the page and when autoplay moves on. */
 internal fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
@@ -103,7 +104,8 @@ internal fun youtubePlayerRoute(v: com.nuvio.tv.youtube.YtPlayable): String =
 
 /** Opens the player for a nuTube video whose stream is still being looked up ([com.nuvio.tv.youtube.NuTubeStart]). */
 internal fun youtubeStartRoute(item: com.nuvio.tv.youtube.YtItem): String =
-    youtubeStartRoute(item.videoId.orEmpty(), item.title, item.thumbnail, item.isLive)
+    if (item.kind == com.nuvio.tv.youtube.YtKind.TWITCH_LIVE) Screen.TwitchPlayer.createRoute(item.twitchId.orEmpty(), item.author.orEmpty())
+    else youtubeStartRoute(item.videoId.orEmpty(), item.title, item.thumbnail, item.isLive)
 
 internal fun youtubeStartRoute(videoId: String, title: String, poster: String?, live: Boolean = false): String =
     Screen.Player.createRoute(
@@ -151,6 +153,8 @@ fun NuvioNavHost(
     }
     // "Remind me" messages, shown on top of whatever screen you're on.
     com.nuvio.tv.livetv.reminders.LiveTvReminderHost(navController)
+    // Notifications for shows and games about to start (phones and tablets only).
+    com.nuvio.tv.mobile.alerts.PhoneAlertsHost()
     // Nuvio account sync: starts when the app opens, and asks its one-time questions.
     com.nuvio.tv.livetv.sync.CloudSyncHost()
     // "Loading channels… / Importing movies…" pill while things download.
@@ -927,6 +931,8 @@ private fun PlaybackNavHost(
                 )
             }
         }
+
+        twitchPlayer(navController)
 
         composable(Screen.Music.route) {
             // With the classic menu, Music moves aside for its rail, as the Live TV pages do.
