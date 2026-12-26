@@ -39,6 +39,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
  * The Modern Interface's look for Multiview's channel / game picker and its top bar (boards
@@ -231,12 +232,12 @@ internal fun MuiPickerVideo(
     onClick: () -> Unit,
 ) {
     PickerRow(on, lineAccent, 72.dp, 0.dp, onClick, null) {
-        Box(Modifier.height(54.dp).aspectRatio(16f / 9f).clip(RoundedCornerShape(5.dp)).background(Mui.Raised)) {
+        Box(Modifier.height(54.dp).aspectRatio(16f / 9f).clip(NuvioTheme.shapes.chip).background(Mui.Raised)) {
             AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             if (!badge.isNullOrBlank()) MuiText(
                 badge, size = 10, strong = true,
-                modifier = Modifier.align(Alignment.BottomEnd).padding(3.dp).clip(RoundedCornerShape(5.dp))
-                    .background(LiveLook.Shade.copy(alpha = 0.8f)).padding(horizontal = 4.dp, vertical = 1.dp),
+                modifier = Modifier.align(Alignment.BottomEnd)
+                    .background(LiveLook.Shade.copy(alpha = 0.8f)).padding(horizontal = 6.dp, vertical = 1.dp),
             )
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {

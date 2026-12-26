@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_start">"הטלוויזיה לא הצליחה להפעיל את הסטרים. נסו ערוץ אחר."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: ניגון ב-P%1$d · חזרה: סגירה"</string>
+    <string name="iptv_multiview_queue_added_nutube">"נוסף ל-Multiview (%1$d מתוך %2$d). פתחו אותו בלחצן Multiview בחלק העליון של nuTube."</string>
 </resources>

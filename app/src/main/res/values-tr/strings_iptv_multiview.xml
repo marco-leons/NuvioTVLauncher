@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"Bu yayınla bağlantı koptu. Yeniden dene veya başka bir kanal seç."</string>
     <string name="iptv_multiview_error_start">"Bu TV bu yayını başlatamadı. Başka bir kanal dene."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: P%1$d içinde oynat · Geri: kapat"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Çoklu Görünüm\'e eklendi (%1$d / %2$d). nuTube\'un üstündeki Çoklu Görünüm düğmesiyle aç."</string>
 </resources>

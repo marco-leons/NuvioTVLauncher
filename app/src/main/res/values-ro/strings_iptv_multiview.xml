@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_start">"Acest TV nu a putut porni streamul. Încearcă alt canal."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: redă în P%1$d · Înapoi: închide"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Adăugat în Multivizualizare (%1$d din %2$d). Deschide-o cu butonul Multivizualizare din partea de sus a nuTube."</string>
 </resources>

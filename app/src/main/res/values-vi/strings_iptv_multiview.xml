@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"Mất kết nối với luồng này. Hãy thử lại hoặc chọn kênh khác."</string>
     <string name="iptv_multiview_error_start">"TV này không bắt đầu được luồng. Hãy thử kênh khác."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: phát ở P%1$d · Quay lại: đóng"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Đã thêm vào Đa màn hình (%1$d trên %2$d). Mở bằng nút Đa màn hình ở đầu nuTube."</string>
 </resources>

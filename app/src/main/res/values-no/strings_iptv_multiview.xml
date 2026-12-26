@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_lost">"Mistet tilkoblingen til denne strømmen. Prøv igjen eller velg en annen kanal."</string>
     <string name="iptv_multiview_error_start">"Denne TV-en kunne ikke starte strømmen. Prøv en annen kanal."</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: spill i P%1$d · Tilbake: lukk"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Lagt til i Multivisning (%1$d av %2$d). Åpne den med Multivisning-knappen øverst i nuTube."</string>
 </resources>

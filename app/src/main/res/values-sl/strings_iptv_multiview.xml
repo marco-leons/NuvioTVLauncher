@@ -76,4 +76,6 @@
     <string name="iptv_multiview_error_start">"Ta televizor ni mogel zagnati pretoka. Poskusite drug kanal."</string>
     <string name="iptv_multiview_multiview">"VEČ POGLEDOV"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: predvajaj v P%1$d · Nazaj: zapri"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Dodano v Multiview (%1$d od %2$d). Odprite ga z gumbom Multiview na vrhu nuTube."</string>
 </resources>

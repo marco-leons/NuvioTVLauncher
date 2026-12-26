@@ -76,4 +76,6 @@
     <string name="iptv_multiview_multiview">"VIŠESTRUKI PRIKAZ"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"O%1$d"</string>
+    <string name="iptv_multiview_hint_nutube">"OK: pusti u P%1$d · Nazad: zatvori"</string>
+    <string name="iptv_multiview_queue_added_nutube">"Dodano u Multiview (%1$d od %2$d). Otvorite ga dugmetom Multiview na vrhu nuTube-a."</string>
 </resources>
