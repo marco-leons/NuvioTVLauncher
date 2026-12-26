@@ -86,7 +86,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 319 in 188 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 322 in 189 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -214,6 +214,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/plugin/`
   - `PluginScreen.kt`
 - `ui/screens/profile/`
+  - `KidsTimeDialogs.kt` ×3
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
 - `ui/screens/settings/`
@@ -312,7 +313,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 214 in 56 files.
+`NuvioMenuRow`. 224 in 57 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -367,7 +368,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
-  - `ProfileSelectionScreen.kt` ×7
+  - `KidsTimeDialogs.kt` ×9
+  - `ProfileSelectionScreen.kt` ×8
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
