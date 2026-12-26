@@ -312,6 +312,7 @@ internal fun HomeQuickSettingsPanel(
                 }
             },
             QuickTile(HomeQuickTile.NETWORK, Icons.Default.SettingsEthernet, null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
+            dataUsedTile { openSystem(Settings.ACTION_WIFI_SETTINGS) },
             QuickTile(HomeQuickTile.BLUETOOTH, Icons.Default.Bluetooth, null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES) },
             QuickTile(HomeQuickTile.DISPLAY, Icons.Default.Tv, null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS, DISPLAY_PAGES) },
             if (tvInputs.isNotEmpty() && LauncherClockVisibility.Spot.HOME_TV_INPUTS in hiddenInBar) {
@@ -457,7 +458,7 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
         ?.let { Intent().setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 }.getOrNull()
 
-private data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
+internal data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
 /** Google TV's Quick Settings layout, in Nuvio's button colours (NuvioButtonColors): white with dark text when focused. */
 @Composable

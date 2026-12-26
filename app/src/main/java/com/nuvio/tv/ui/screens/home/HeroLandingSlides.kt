@@ -79,7 +79,7 @@ private const val TEXT_OUT_MS = 140
 private const val TEXT_IN_MS = 420
 private val TEXT_RISE = 12.dp
 
-private val START_PADDING = 52.dp
+internal val HERO_START_PADDING = 52.dp
 private val LOGO_MAX_WIDTH = 440.dp
 private val LOGO_MAX_HEIGHT = 86.dp
 
@@ -142,7 +142,7 @@ internal fun HeroLandingSlides(
             modifier = Modifier
                 .align(Alignment.BottomStart)
                 .offset { IntOffset(0, -textBottomPx(constraints.maxHeight.toFloat()).roundToInt()) }
-                .padding(start = START_PADDING, bottom = NuvioTheme.spacing.xxxl)
+                .padding(start = HERO_START_PADDING, bottom = NuvioTheme.spacing.xxxl)
         ) {
             val rise = with(LocalDensity.current) { TEXT_RISE.roundToPx() }
             AnimatedContent(
@@ -251,7 +251,7 @@ internal fun heroMetaLine(type: String, slide: AmbientSlide): String = (listOfNo
 
 /** A soft shadow, so text stays readable where the art behind it is bright. */
 @Composable
-private fun TextStyle.onArt(): TextStyle =
+internal fun TextStyle.onArt(): TextStyle =
     copy(shadow = Shadow(NuvioTheme.colors.Background.copy(alpha = 0.6f), offset = Offset(0f, 2f), blurRadius = 8f))
 
 /** The page dots; the current one is wider and in the picture's colour. */

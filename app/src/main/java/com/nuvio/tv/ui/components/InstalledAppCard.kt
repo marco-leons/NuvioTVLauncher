@@ -192,8 +192,8 @@ fun InstalledAppCard(
                         // Inside the pill, after the name: over its corner they sat on the focus ring.
                         TileBadges(app, showHiddenBadges, Modifier.padding(end = 10.dp))
                     }
-                } else if (app.folder != null && !tileShape.usesIcon) {
-                    // A banner has no name of its own on Home, and a folder's icons don't say it.
+                } else if ((app.folder != null || app.isInput) && !tileShape.usesIcon) {
+                    // A banner has no name of its own on Home, and a folder's icons don't say it; nor does an input's.
                     Column(Modifier.fillMaxSize().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Box(Modifier.weight(1f).aspectRatio(1f, matchHeightConstraintsFirst = true)) {
                             image?.let { Image(it.asImageBitmap(), contentDescription = null, modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(NuvioTheme.radii.md))) }

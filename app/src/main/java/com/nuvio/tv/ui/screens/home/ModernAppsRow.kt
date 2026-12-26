@@ -83,7 +83,7 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
         val index = shown.indexOfFirst { it.packageName == app.packageName }
         if (appsViewModel == null || index < 0) contextMenuApp.value = null else InstalledAppActionsDialog(
             app = app,
-            canMove = shown.size > 1,
+            canMove = shown.size > 1 && !com.nuvio.tv.core.apps.APPS_SORT_THEMSELVES.on(appMoveContext).value,
             onMove = {
                 appMove.pickUp(app.packageName)
                 android.widget.Toast.makeText(appMoveContext, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()

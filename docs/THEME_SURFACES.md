@@ -89,7 +89,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 328 in 193 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 332 in 197 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -185,6 +185,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CatalogOrderScreen.kt`
 - `ui/screens/apps/`
   - `AppFolderPanel.kt`
+- `ui/screens/appstore/`
+  - `AppStoreDetails.kt`
+  - `AppStoreScreen.kt`
 - `ui/screens/collection/`
   - `CollectionEditorControls.kt`
   - `CollectionEditorScreen.kt`
@@ -201,9 +204,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverTasteScreen.kt`
 - `ui/screens/discover/ask/`
   - `AskScreen.kt` ×2
+- `ui/screens/experimental/`
+  - `HomeExperimentalSettings.kt`
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×2
+  - `HomeNotifications.kt`
   - `HomePosterOptionsDialog.kt`
   - `HomeQuickSettings.kt` ×2
   - `HomeTvInputs.kt`
@@ -322,7 +328,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 236 in 59 files.
+`NuvioMenuRow`. 241 in 61 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -348,7 +354,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AppIconChoiceDialog.kt` ×5
   - `AppPinDialog.kt` ×2
   - `ContinueWatchingOptionsDialog.kt` ×7
-  - `InstalledAppActionsDialog.kt` ×13
+  - `InstalledAppActionsDialog.kt` ×14
   - `NuvioDropDown.kt`
   - `PlayManualOverrideDialog.kt` ×2
 - `ui/components/posteroptions/`
@@ -368,9 +374,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverPageParts.kt`
   - `DiscoverScreenDialogs.kt`
   - `PhoneMixOwn.kt`
+- `ui/screens/experimental/`
+  - `HomeExperimentalSettings.kt`
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×5
+  - `HomeNotifications.kt` ×3
   - `HomePosterOptionsDialog.kt` ×6
   - `HomeQuickSettings.kt` ×6
   - `HomeTvInputs.kt`
@@ -410,7 +419,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 29 in 18 files.
+`NuvioTab`, `NuvioTabSurface`. 31 in 19 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -422,6 +431,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuidePhoneList.kt`
 - `ui/components/`
   - `NuvioTabs.kt` ×2
+- `ui/screens/appstore/`
+  - `AppStoreScreen.kt` ×2
 - `ui/screens/discover/`
   - `DiscoverKindTabs.kt` ×2
   - `DiscoverPageParts.kt`
@@ -699,7 +710,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 182 in 84 files.
+Other values of the theme (`NuvioTheme.skin`). 184 in 86 files.
 
 - `./`
   - `MainActivity.kt`
@@ -739,6 +750,9 @@ Other values of the theme (`NuvioTheme.skin`). 182 in 84 files.
   - `PageBesideMenu.kt`
 - `ui/screens/apps/`
   - `AppFolderPanel.kt` ×3
+- `ui/screens/appstore/`
+  - `AppStoreDetails.kt`
+  - `AppStoreParts.kt`
 - `ui/screens/collection/`
   - `CollectionManagementScreen.kt`
 - `ui/screens/detail/`

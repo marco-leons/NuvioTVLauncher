@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.components
 
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.screens.home.WatchedShade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.view.KeyEvent as AndroidKeyEvent
@@ -337,6 +338,7 @@ fun GridContentCard(
                 }
 
                 if (isWatched) {
+                    WatchedShade(focused = isFocused)
                     WatchedMarker(
                         modifier = Modifier
                             .align(Alignment.TopEnd)

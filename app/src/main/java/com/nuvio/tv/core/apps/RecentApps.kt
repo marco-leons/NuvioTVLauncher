@@ -30,6 +30,7 @@ object RecentApps {
     fun note(context: Context, packageName: String) {
         load(context)
         val now = _packages.value
+        if (packageName != context.packageName) AppUse.note(context, packageName)
         if (now.firstOrNull() == packageName || packageName == context.packageName) return
         _packages.value = withNewest(now, packageName)
         prefs(context).edit().putString(KEY, AppOrder.encode(_packages.value)).apply()

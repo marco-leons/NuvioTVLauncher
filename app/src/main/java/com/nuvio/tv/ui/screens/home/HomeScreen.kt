@@ -326,7 +326,7 @@ fun HomeScreen(
         modifier = Modifier.fillMaxSize()
     ) {
         // The focused Apps-row app's artwork as the background (behind the rows).
-        AppsRowBackdrop()
+        AppsRowBackdrop(wholePage = uiState.homeLayout != HomeLayout.MODERN)
         when {
             !uiState.layoutPreferencesReady -> {
                 Unit
@@ -429,7 +429,7 @@ fun HomeScreen(
                         }
                     ) {
                         androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.mobile.LocalMobileSeeAll provides onNavigateToCatalogSeeAllStable) { // The phone's ">" on a row
-                        CompositionLocalProvider(LocalHomeContinueWatchingDownload provides continueWatchingDownload) {
+                        CompositionLocalProvider(LocalHomeContinueWatchingDownload provides continueWatchingDownload, LocalDimWatched provides rememberDimWatched()) {
                             when (uiState.homeLayout) {
                                 HomeLayout.CLASSIC -> ClassicHomeRoute(
                                     viewModel = viewModel,

@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The App Store (ui/screens/appstore). GitHub, F-Droid, IzzyOnDroid and Google Play are names. -->
+    <string name="app_store_search_hint">Search apps</string>
+    <string name="app_store_updates_count">Updates (%1$d)</string>
+    <string name="app_store_open_source">Open Source</string>
+    <string name="app_store_video">Video</string>
+    <string name="app_store_vpn">VPN</string>
+    <string name="app_store_phone_apps">Phone Apps</string>
+    <string name="app_store_google_play" translatable="false">Google Play</string>
+    <string name="app_store_github" translatable="false">GitHub</string>
+    <string name="app_store_fdroid" translatable="false">F-Droid</string>
+    <string name="app_store_izzy" translatable="false">IzzyOnDroid</string>
+    <string name="app_store_installed">Installed</string>
+    <string name="app_store_update">Update</string>
+    <string name="app_store_update_all">Update All</string>
+    <string name="app_store_open_play">Open in Google Play</string>
+    <string name="app_store_search_play">Search in Google Play</string>
+    <string name="app_store_nothing_found">Nothing found for “%1$s”</string>
+    <string name="app_store_nothing_found_sub">Google Play may have it.</string>
+    <string name="app_store_empty">No apps here yet</string>
+    <string name="app_store_looking">Looking for the newest version…</string>
+    <string name="app_store_no_file">There is no version for this device.</string>
+    <string name="app_store_up_to_date">You have the newest version.</string>
+    <string name="app_store_from_play">Installed from Google Play, which also updates it.</string>
+    <string name="app_store_phone_app">Made for phones. It may be hard to use with a remote.</string>
+    <string name="app_store_waiting">Waiting…</string>
+    <string name="app_store_downloading">Downloading…</string>
+    <string name="app_store_downloading_percent">Downloading %1$d%%</string>
+    <string name="app_store_installing">Installing…</string>
+    <string name="app_store_version_change">%1$s → %2$s</string>
+    <string name="app_store_all_up_to_date">Everything is up to date</string>
+    <string name="app_store_all_up_to_date_sub">Apps from GitHub, F-Droid and IzzyOnDroid show here when there is a new version.</string>
+    <string name="app_store_play_updates">Updated by Google Play</string>
+    <string name="app_store_unreachable">Couldn’t reach %1$s. Showing what is known from before.</string>
+    <string name="app_store_no_play">This device doesn’t have Google Play.</string>
+    <string name="app_store_allow_title">Allow Installing Apps</string>
+    <string name="app_store_allow_sub">Android asks you to allow this once. Turn it on for Nuvio, come back and press Install again.</string>
+    <string name="app_store_allow_open">Open Settings</string>
+    <string name="app_store_pin_title">App Store Is Locked</string>
+    <string name="app_store_pin_sub">Enter the PIN to install apps.</string>
+    <string name="app_store_failed_download">The download failed. Check the internet connection and try again.</string>
+    <string name="app_store_failed_damaged">The file didn’t match its checksum, so it wasn’t installed.</string>
+    <string name="app_store_failed_other_maker">The app on this device is signed by someone else. Remove it first to install this one.</string>
+    <string name="app_store_failed_wrong_app">The file holds a different app, so it wasn’t installed.</string>
+    <string name="app_store_failed_not_allowed">Android doesn’t allow Nuvio to install apps yet.</string>
+    <string name="app_store_failed_install">Android couldn’t install this app.</string>
+</resources>

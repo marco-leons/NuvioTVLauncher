@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="experimental_section_home">Home</string>
+    <string name="experimental_section_apps">Apps</string>
+    <string name="experimental_section_notifications">Notifications</string>
+
+    <string name="home_aerial_videos">Aerial Videos on Home</string>
+    <string name="home_aerial_videos_sub">Videos filmed from the air play at the top of Home, where the carousel of titles is. OK or right shows another one. They are streamed, stop after five minutes without the remote, and only play in the Modern layout on a TV box that is fast enough.</string>
+    <string name="home_day_night_sky">Day and Night Wallpaper</string>
+    <string name="home_day_night_sky_sub">A sky that follows the time of day: blue by day, red in the evening, stars at night. It is behind the whole page in the Classic and Grid layouts, and behind the Apps row in Modern.</string>
+    <string name="home_dim_watched">Dim Watched Titles</string>
+    <string name="home_dim_watched_sub">Movies and series you have finished are darker on Home\'s rows.</string>
+    <string name="home_hide_watched">Hide Watched Titles</string>
+    <string name="home_hide_watched_sub">Movies and series you have finished are left out of Home\'s rows. They still show in See All, search and your library.</string>
+    <string name="data_used_today">Data Used Today</string>
+    <string name="data_used_today_sub">A tile in the quick settings panel shows how much the TV has downloaded and sent today, over Wi-Fi and cable together.</string>
+
+    <string name="apps_sort_themselves">Apps Row Sorts Itself</string>
+    <string name="apps_sort_themselves_sub">The apps you use most move to the front of Home\'s Apps row. Your own order comes back when this is off.</string>
+    <string name="tv_inputs_among_apps">HDMI Inputs as Apps</string>
+    <string name="tv_inputs_among_apps_sub">The TV\'s HDMI inputs are tiles among your apps. You can move, rename, hide and lock them like an app. A TV box without inputs of its own has none.</string>
+
+    <string name="notification_popups">Pop-Ups Over Other Apps</string>
+    <string name="notification_popups_sub">A new notification shows in the corner for a few seconds while another app is on screen. The remote keeps working in that app.</string>
+    <string name="notification_popups_need_access">Nuvio can only see notifications with this turned on.</string>
+    <string name="notification_popups_service">Accessibility Service</string>
+    <string name="notification_popups_need_service">Nuvio needs its accessibility service to show something over another app.</string>
+    <string name="muted_apps">Muted Apps</string>
+    <string name="muted_apps_sub">Apps whose notifications Nuvio doesn\'t show. Hold OK on a notification, or on an app, to mute it.</string>
+    <string name="muted_apps_none">None</string>
+    <string name="muted_apps_pick">Choose an app to hear from it again.</string>
+    <string name="notification_open">Open</string>
+    <string name="notification_dismiss">Dismiss</string>
+    <string name="notification_mute_app">Mute %1$s</string>
+    <string name="app_action_mute">Mute Notifications</string>
+    <string name="app_action_unmute">Unmute Notifications</string>
+
+    <string name="aerial_sand_beach">Waves on a Sand Beach</string>
+    <string name="aerial_fjords">Fjords and Rivers, Arctic Norway</string>
+    <string name="aerial_san_antonio">Mount San Antonio, California</string>
+    <string name="aerial_belarus">Forest and River, Belarus</string>
+    <string name="aerial_north_shore">North Shore, Hawaii</string>
+    <string name="aerial_seals">Seals at Rauðisandur, Iceland</string>
+    <string name="aerial_tinzenhorn">Tinzenhorn, Switzerland</string>
+    <string name="aerial_sommaroy">Sommarøy, Norway</string>
+</resources>

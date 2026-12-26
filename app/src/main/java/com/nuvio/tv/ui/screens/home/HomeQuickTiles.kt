@@ -26,6 +26,8 @@ internal enum class HomeQuickTile(@StringRes val labelRes: Int) {
     GUEST_MODE(R.string.guest_mode),
     SCREENSAVER(R.string.quick_settings_screensaver),
     NETWORK(R.string.quick_settings_network),
+    /** Only while it is turned on (Experimental › Settings, [com.nuvio.tv.core.launcher.DataUsed]). */
+    DATA_USED(R.string.data_used_today),
     BLUETOOTH(R.string.quick_settings_bluetooth),
     DISPLAY(R.string.quick_settings_display),
     /** Only while the TV has inputs and their button in the top bar is hidden. */

@@ -16,10 +16,16 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.composable
+import androidx.navigation.createGraph
 import androidx.navigation.compose.rememberNavController
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.LegacySidebarScaffold
@@ -27,6 +33,7 @@ import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.ModernSidebarScaffold
 import com.nuvio.tv.livetv.ui.LocalSideMenuFit
 import com.nuvio.tv.mobile.LocalPhonePages
+import com.nuvio.tv.mobile.MobileScaffold
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -65,6 +72,7 @@ class ExperimentalMenuTest(private val modern: Boolean) {
     }
     private var open by mutableStateOf(false)
     private var left = false
+    private lateinit var pages: NavHostController
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
@@ -97,7 +105,8 @@ class ExperimentalMenuTest(private val modern: Boolean) {
                     LocalContentFocusRequester provides remember { FocusRequester() }
                 ) {
                     val held = remember { mutableStateOf(false) }
-                    val nav = rememberNavController()
+                    val nav = rememberNavController().also { pages = it }
+                    remember(nav) { nav.graph = nav.createGraph("Home") { listOf("Home", ExperimentalPage.APP_STORE.route).forEach { composable(it) {} } } }
                     val items = if (open) own else main
                     if (modern) ModernSidebarScaffold(
                         longPressBackHeld = held, navController = nav, startDestination = "Home", currentRoute = "Home", rootRoutes = setOf("Home"),
@@ -143,5 +152,43 @@ class ExperimentalMenuTest(private val modern: Boolean) {
         press(KeyEvent.KEYCODE_DPAD_CENTER)
         assertEquals(false, open)
         assertFocused("Experimental")
+    }
+
+    @Test
+    fun `OK on App Store opens its page`() {
+        assertTrue(ExperimentalPage.APP_STORE in ExperimentalPage.built)
+        show()
+        press(KeyEvent.KEYCODE_DPAD_DOWN)
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        repeat(ExperimentalPage.APP_STORE.ordinal) { press(KeyEvent.KEYCODE_DPAD_DOWN) }
+        assertFocused("APP_STORE")
+        press(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertEquals(ExperimentalPage.APP_STORE.route, pages.currentDestination?.route)
+        compose.runOnUiThread { pages.popBackStack() }
+        settle()
+        assertEquals("Back goes to the page it was opened from", "Home", pages.currentDestination?.route)
+        assertTrue("and the menu is the normal one again", !open)
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h924dp-port-xhdpi")
+    fun `on a phone, More has Experimental and its own list has the App Store`() {
+        if (modern) return // One menu on a phone
+        var selected: String? = null
+        compose.setContent {
+            NuvioTheme {
+                CompositionLocalProvider(LocalPhonePages provides { Box {} }) {
+                    MobileScaffold(
+                        rememberNavController(), "Home", "Home", setOf("Home"), main, "Home", hideBuiltInHeaders = false, onSelect = { selected = it.route }
+                    )
+                }
+            }
+        }
+        settle()
+        listOf("More", "Experimental", "App Store").forEach { name ->
+            compose.onNode(hasText(name) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+            repeat(3) { settle() }
+        }
+        assertEquals(ExperimentalPage.APP_STORE.route, selected)
     }
 }

@@ -93,6 +93,31 @@ object ApkInstaller {
     }
 
     /**
+     * Installs or updates another app, [packageName], from [apkFile]. Android asks the user, except for an update of an app
+     * that was installed from here before (Android 12+). [answer] gives where Android's answers for a session go. Returns the session.
+     */
+    fun installOther(context: Context, apkFile: File, packageName: String, answer: (sessionId: Int) -> android.content.IntentSender): Int {
+        val packageInstaller = context.packageManager.packageInstaller
+        val params = PackageInstaller.SessionParams(PackageInstaller.SessionParams.MODE_FULL_INSTALL).apply {
+            setAppPackageName(packageName)
+            setInstallLocation(PackageInfo.INSTALL_LOCATION_AUTO)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) setPackageSource(PackageInstaller.PACKAGE_SOURCE_STORE)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) setRequireUserAction(PackageInstaller.SessionParams.USER_ACTION_NOT_REQUIRED)
+        }
+        val sessionId = packageInstaller.createSession(params)
+        try {
+            packageInstaller.openSession(sessionId).use { session ->
+                session.writeFile("base.apk", apkFile)
+                session.commit(answer(sessionId))
+            }
+        } catch (e: Exception) {
+            packageInstaller.abandonSession(sessionId)
+            throw e
+        }
+        return sessionId
+    }
+
+    /**
      * Hands the APK to the system installer screen, which stays up while the app is closed for the install and
      * offers to open it again.
      */

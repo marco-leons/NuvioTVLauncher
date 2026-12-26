@@ -6,6 +6,8 @@ to change a line, change the KDoc.
 
 ## ui/components
 
+- `AerialPlayer.kt`
+  - `AerialPlayer()`: An aerial video filling its place, without sound, over the sky of this time of day: that shows until the video has come, and when none can be played.
 - `AppBackgroundDialog.kt`
   - `AppBackgroundDialog()`: "Change background" for one app (long-press menu): pick a picture from the picture browser that fills Home while this app is highlighted on the Apps row, or...
 - `AppFolderDialogs.kt`
@@ -73,6 +75,10 @@ to change a line, change the KDoc.
   - `continueWatchingImageCacheKey()`
   - `ContinueWatchingCard()`
   - `formatRemainingTime()`
+- `DaySky.kt`
+  - `SkyLook`: The sky at one moment: its colours from the top down to the horizon, and how bright the stars are (0..1).
+  - `skyAt()`
+  - `DaySky()`: The sky as it is at this time of day: blue by day, red in the morning and evening, dark with stars at night.
 - `EmptyScreenState.kt`
   - `EmptyScreenState()`
 - `EpisodeShuffleBadge.kt`
@@ -110,6 +116,7 @@ to change a line, change the KDoc.
   - `ImdbRatingSourceLabel()`
 - `InstalledAppActionsDialog.kt`
   - `InstalledAppActionsDialog()`: Long-press on an app (a plain press opens it): move it (the Apps page and the Home row share one order; "Move" picks the app up and the D-pad carries it, lik...
+  - `AppMuteRow()`: Leaves [packageName]'s notifications out of Nuvio, or lets them in again.
   - `AppLockRow()`: Locks the app or folder [id], or takes its lock off after the PIN.
   - `appMenuButtonColors()`: The colours of those buttons, for the other dialogs of the Apps menus.
   - `AppNameDialog()`: A name for an app or folder, starting from [initial].

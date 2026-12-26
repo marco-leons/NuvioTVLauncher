@@ -497,6 +497,7 @@ class HomeViewModel @Inject constructor(
             loadDisabledHomeCatalogPreference()
             loadCustomCatalogTitles()
             observeInstalledAppsRowPipeline()
+            observeHideWatched()
             observeBuiltInRowChangesPipeline()
             observeLibraryState()
             observeTmdbSettings()

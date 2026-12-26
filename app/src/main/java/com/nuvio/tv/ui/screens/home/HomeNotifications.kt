@@ -33,8 +33,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -58,6 +60,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationItem
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
+import com.nuvio.tv.core.notification.MutedApps
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -221,6 +226,20 @@ internal fun ClearNotificationsButton(onClick: () -> Unit, modifier: Modifier = 
     )
 }
 
+/** What holding OK on a notification offers: the same as pressing it or its X, and no more of them from that app. */
+@Composable
+private fun NotificationMenu(item: LauncherNotificationItem, onOpen: () -> Unit, onDismissItem: () -> Unit, onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { first.tryRequestFocus() }
+    NuvioMenuDialog(title = item.title, subtitle = item.appName, onDismiss = onDismiss) {
+        NuvioMenuRow(stringResource(R.string.notification_open), onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
+        NuvioMenuRow(stringResource(R.string.notification_dismiss), onClick = { onDismiss(); onDismissItem() })
+        // The card goes too, so the highlight moves on as when it is dismissed.
+        NuvioMenuRow(stringResource(R.string.notification_mute_app, item.appName), onClick = { onDismiss(); onDismissItem(); MutedApps.setMuted(context, item.packageName, true) })
+    }
+}
+
 /** One notification, here and in the bell's panel. */
 @Composable
 internal fun NotificationCard(
@@ -230,6 +249,8 @@ internal fun NotificationCard(
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
+    var menu by remember { mutableStateOf(false) }
+    if (menu) NotificationMenu(item, onOpen = onOpen, onDismissItem = onDismiss, onDismiss = { menu = false })
     // The gap under the card is part of the card, so it closes with it.
     Box(Modifier.padding(bottom = NuvioTheme.spacing.sm)) {
         Surface(
@@ -245,6 +266,7 @@ internal fun NotificationCard(
             ) {
                 Surface(
                     onClick = onOpen,
+                    onLongClick = { menu = true },
                     modifier = Modifier.weight(1f).focusRequester(bodyRequester),
                     shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
                     colors = ClickableSurfaceDefaults.colors(

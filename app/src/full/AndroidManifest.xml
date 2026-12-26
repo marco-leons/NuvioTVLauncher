@@ -23,6 +23,10 @@
             android:exported="false" />
 
         <receiver
+            android:name=".core.appstore.StoreInstallReceiver"
+            android:exported="false" />
+
+        <receiver
             android:name=".updater.UpdateRelaunchReceiver"
             android:exported="false">
             <intent-filter>

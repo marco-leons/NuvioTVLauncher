@@ -64,6 +64,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
             operational.value = true
             NightPicture.attach(this)
+            com.nuvio.tv.core.notification.NotificationPopup.attach(this)
             HomeKeeper.note(this)
             openAfterBoot()
             // With this launcher as the Home app (and no mapped button needing it) this service only costs frame time.

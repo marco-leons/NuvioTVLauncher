@@ -83,6 +83,20 @@ class NotificationsDrawerTest {
     }
 
     @Test
+    fun `holding a notification mutes its app`() {
+        asTelevision()
+        show { Panel(listOf(item(1), item(2))) }
+        card(1).performSemanticsAction(SemanticsActions.OnLongClick)
+        settle()
+        compose.assertNothingCutOff { settle() }
+        press(compose.onNode(hasClickAction() and hasText("Mute App 1 with a long name")))
+        val context = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.content.Context>()
+        assertEquals(setOf("app1"), com.nuvio.tv.core.notification.MutedApps.get(context))
+        card(2).assertIsFocused()
+        com.nuvio.tv.core.notification.MutedApps.setMuted(context, "app1", false)
+    }
+
+    @Test
     fun `nothing is cut off with a full panel`() {
         asTelevision()
         show { Panel(List(8, ::item)) }

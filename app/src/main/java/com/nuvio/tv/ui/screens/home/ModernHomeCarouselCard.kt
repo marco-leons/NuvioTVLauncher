@@ -159,6 +159,8 @@ internal fun ModernCarouselCard(
         null
     }
     val cardFocusedRef = remember { booleanArrayOf(false) }
+    // Only a card with a shade over it (HomeWatchedTitles.kt) is drawn again for the highlight.
+    val shadeLifted = if (isWatched && LocalDimWatched.current) remember { mutableStateOf(cardFocusedRef[0]) } else null
     // Lazily allocate width Animatable starting from cardWidth only once this card actually
     // expands, matching dev's animateDpAsState (Dp.VisibilityThreshold spring while focused,
     // snapping back to cardWidth when unfocused and collapsed) with zero non-expanded focus state.
@@ -376,6 +378,7 @@ internal fun ModernCarouselCard(
         .focusRequester(focusRequester)
         .onFocusChanged {
             cardFocusedRef[0] = it.isFocused
+            shadeLifted?.value = it.isFocused
             collectionFocusedState?.value = it.isFocused
             onFocusStateChanged(it.isFocused)
             if (it.isFocused) {
@@ -582,6 +585,7 @@ internal fun ModernCarouselCard(
             }
 
             if (isWatched) {
+                WatchedShade(focused = shadeLifted?.value == true)
                 WatchedMarker(
                     modifier = Modifier
                         .align(Alignment.TopEnd)

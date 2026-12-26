@@ -169,6 +169,7 @@ class LauncherNotificationListenerService : NotificationListenerService() {
         super.onNotificationPosted(sbn)
         sbn ?: return
         refreshActiveNotifications()
+        _notifications.value.firstOrNull { it.key == sbn.key }?.let { NotificationPopup.posted(this, it) }
     }
 
 
@@ -193,7 +194,9 @@ class LauncherNotificationListenerService : NotificationListenerService() {
                     key !in activeKeys
                 }
             }
+            val muted = MutedApps.get(this)
             val items = sbns.mapNotNull { sbn ->
+                if (sbn.packageName in muted) return@mapNotNull null
                 val notif = sbn.notification ?: return@mapNotNull null
                 if (!shouldShow(notif.flags, sbn.isClearable, sbn.packageName, packageName, notif.category)) return@mapNotNull null
                 val extras = notif.extras

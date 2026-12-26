@@ -4,6 +4,7 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import com.nuvio.tv.launcher.ExperimentalPage
+import com.nuvio.tv.ui.screens.appstore.AppStoreScreen
 import com.nuvio.tv.ui.screens.experimental.ExperimentalSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsLockGate
 import com.nuvio.tv.ui.theme.SettingsTheme
@@ -22,7 +23,8 @@ private fun ExperimentalPageContent(page: ExperimentalPage, navController: NavHo
         ExperimentalPage.SETTINGS -> SettingsTheme {
             SettingsLockGate(onCancel = { navController.popBackStack() }) { ExperimentalSettingsScreen() }
         }
+        ExperimentalPage.APP_STORE -> SettingsLockGate(onCancel = { navController.popBackStack() }) { AppStoreScreen(onCancel = { navController.popBackStack() }) }
         // Not built yet, so never opened.
-        ExperimentalPage.TODAY, ExperimentalPage.SMART_HOME, ExperimentalPage.WEB, ExperimentalPage.GAMING, ExperimentalPage.APP_STORE -> Unit
+        ExperimentalPage.TODAY, ExperimentalPage.SMART_HOME, ExperimentalPage.WEB, ExperimentalPage.GAMING -> Unit
     }
 }

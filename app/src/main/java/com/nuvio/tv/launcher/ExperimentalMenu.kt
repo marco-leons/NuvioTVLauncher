@@ -18,6 +18,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
+import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.experimental.EXPERIMENTAL_SECTIONS
 
@@ -33,7 +34,7 @@ enum class ExperimentalPage(val route: String, @param:StringRes val label: Int, 
     SMART_HOME("$EXPERIMENTAL_ROUTE/smart_home", R.string.experimental_smart_home, Icons.Default.Lightbulb),
     WEB("$EXPERIMENTAL_ROUTE/web", R.string.cloud_library_type_web, Icons.Default.Language),
     GAMING("$EXPERIMENTAL_ROUTE/gaming", R.string.nutube_tab_gaming, Icons.Default.SportsEsports),
-    APP_STORE("$EXPERIMENTAL_ROUTE/app_store", R.string.experimental_app_store, Icons.Default.Shop),
+    APP_STORE("$EXPERIMENTAL_ROUTE/app_store", R.string.experimental_app_store, Icons.Default.Shop, isBuilt = AppFeaturePolicy.inAppUpdatesEnabled),
     /** In the menu once a feature has a section in [EXPERIMENTAL_SECTIONS]. */
     SETTINGS("$EXPERIMENTAL_ROUTE/settings", R.string.nav_settings, Icons.Default.Settings, isBuilt = EXPERIMENTAL_SECTIONS.isNotEmpty());
 

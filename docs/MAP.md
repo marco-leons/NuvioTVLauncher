@@ -20,6 +20,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherRowStartKeeperTest.kt`: LauncherRowStartKeeperTest
 
+## full/tv/core/appstore
+
+- `StoreInstaller.kt`: StoreInstaller, StoreInstallReceiver
+
 ## full/tv/core/launcher
 
 - `AdbTunnelConsentActivity.kt`: AdbTunnelConsentActivity
@@ -64,6 +68,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeAssistantCameras.kt`: HomeAssistantCameras
 - `OnvifCameras.kt`: OnvifCameras
 
+## tv/core/aerial
+
+- `AerialVideos.kt`: AerialVideo, AerialVideos
+
 ## tv/core/apps
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
@@ -74,6 +82,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppPin.kt`: AppPinEntryPoint, AppPin
 - `AppTileArt.kt`: AppTileArt
 - `AppTileShape.kt`: AppTileShape, AppTileShapeStore, AppsRowSize, rememberAppsRowSize(), AppNameMode, AppNameModeStore, rememberAppNameMode(), rememberAppTileShape()
+- `AppUse.kt`: APPS_SORT_THEMSELVES, AppUse
 - `AppsArrangement.kt`: AppsArrangement, arrangementToShare(), addArrangement(), snapshot(), restore()
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
 - `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
@@ -87,6 +96,19 @@ shared helpers: `docs/HELPERS.md`.
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
 - `RecentApps.kt`: RecentApps
+- `TvInputTiles.kt`: TV_INPUTS_AMONG_APPS, TvInputTiles
+
+## tv/core/appstore
+
+- `ApkSigners.kt`: ApkSigners
+- `AppStore.kt`: StoreUpdate, StoreWork, StoreProblem, AppStore, StoreInstallResult
+- `GitHubApps.kt`: GitHubApps
+- `InstalledPackages.kt`: PLAY_STORE, InstalledPackage, InstalledPackages, StoreUpdates
+- `RepoIndex.kt`: RepoApp, RepoDevice, RepoIndex
+- `RepoIndexFile.kt`: RepoIndexFile
+- `RepoLists.kt`: RepoSite, RepoLists, sha256()
+- `StoreApp.kt`: StoreSource, StoreKind, StoreFile, StoreApp, search()
+- `StoreCatalog.kt`: StoreCatalog
 
 ## tv/core/audio
 
@@ -225,6 +247,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ButtonMappingDataStore.kt`: ButtonMapperPersistedState, ButtonMappingDataStore
 - `ButtonMappingEngine.kt`: ButtonEventSource, ResolvedButtonGesture, ButtonGestureScheduler, CoroutineButtonGestureScheduler, ButtonMappingEngine
 - `ButtonMappingRepository.kt`: ButtonMappingRepository
+- `DataUsed.kt`: DATA_USED_TODAY, DataUsed
 - `DebugStrictMode.kt`: DebugStrictMode
 - `DebuggingStatus.kt`: TvFamily, DebuggingStatus
 - `DeviceCommands.kt`: DeviceAction, DeviceCommands
@@ -284,6 +307,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/notification
 
 - `LauncherNotificationListenerService.kt`: LauncherNotificationItem, LauncherNotificationListenerService
+- `MutedApps.kt`: MutedApps
+- `NotificationPopup.kt`: NOTIFICATION_POPUPS, NotificationPopup
 
 ## tv/core/performance
 
@@ -746,6 +771,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/components
 
+- `AerialPlayer.kt`: AerialPlayer()
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
 - `AppFolderDialogs.kt`: AppFolderRows(), FolderAppsDialog()
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
@@ -754,7 +780,8 @@ shared helpers: `docs/HELPERS.md`.
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
-- `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), AppLockRow(), appMenuButtonColors(), AppNameDialog()
+- `DaySky.kt`: SkyLook, skyAt(), DaySky()
+- `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), AppMuteRow(), AppLockRow(), appMenuButtonColors(), AppNameDialog()
 - `InstalledAppCard.kt`: InstalledAppCard()
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
@@ -838,6 +865,13 @@ shared helpers: `docs/HELPERS.md`.
 - `AppPinActivity.kt`: AppPinActivity
 - `AppsScreen.kt`: AppsScreen()
 
+## tv/ui/screens/appstore
+
+- `AppStoreDetails.kt`: StoreDetailsDialog()
+- `AppStoreParts.kt`: StoreIcon(), StoreCard(), StoreRow(), StoreSearch(), source(), sourceName(), fileText(), workText()
+- `AppStoreScreen.kt`: AppStoreActions, AppStoreScreen(), AllowDialog(), AppStoreContent()
+- `AppStoreViewModel.kt`: StoreFilter, StoreDetails, AppStoreState, AppStoreViewModel
+
 ## tv/ui/screens/collection
 
 - `FolderDetailFailures.kt`: afterFailure(), nothingLoaded(), failAllTab(), retryFailedSources(), FolderNothingHere()
@@ -908,10 +942,11 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/experimental
 
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen()
+- `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS
 
 ## tv/ui/screens/home
 
-- `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
+- `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), DAY_NIGHT_SKY, hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
 - `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
@@ -923,8 +958,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons(), heroRateMotion()
 - `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), rememberHeroAccent(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
-- `HeroLandingSlides.kt`: HeroLandingSlides(), HeroArtLabel(), heroMetaLine()
+- `HeroLandingSlides.kt`: HERO_START_PADDING, HeroLandingSlides(), HeroArtLabel(), heroMetaLine(), onArt()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
+- `HomeAerialHero.kt`: AERIAL_ON_HOME, rememberAerialOnHome(), HomeAerialHero()
+- `HomeDataUsedTile.kt`: dataUsedTile()
 - `HomeGearPins.kt`: HomeGearPins
 - `HomeMixMenu.kt`: HomeMixTarget, HomeMixMenuViewModel, HomeMixMenu(), homeMixMenu()
 - `HomeMusicPill.kt`: HomeMusicPill()
@@ -932,7 +969,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingArt(), NowPlayingCardButton()
 - `HomePlacedRows.kt`: HOME_PLACED_ROW_KEYS, isHomePlacedRowKey(), homePlacedRowKeysIn(), hiddenPlacedRowKeys()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
-- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), audioOutputPickerIntent(), activeAudioOutputName()
+- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), QuickTile, audioOutputPickerIntent(), activeAudioOutputName()
 - `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
 - `HomeRowPosition.kt`: homeRowsHeight(), rememberHomeRowsHeight()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer(), HomeSidePanel()
@@ -955,6 +992,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), resolveNextUpVideoFromMeta(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
 - `HomeViewModelYouTubeContinueWatching.kt`: observeYouTubeContinueWatching()
 - `HomeVpnChip.kt`: rememberVpnActive(), rememberVpnConfigured(), HomeVpnChip(), HomeVpnBadge()
+- `HomeWatchedTitles.kt`: DIM_WATCHED, HIDE_WATCHED, LocalDimWatched, rememberDimWatched(), WatchedShade(), withoutWatched(), observeHideWatched()
 - `InfoBarCarryOver.kt`: InfoBarCarryOver
 - `LauncherClockVisibility.kt`: LauncherClockVisibility, rememberHiddenClockSpots()
 - `LauncherHomeOverlays.kt`: LauncherHomeOverlays()
@@ -1300,6 +1338,10 @@ shared helpers: `docs/HELPERS.md`.
 - `TwitchSignIn.kt`: TwitchSignInControls, rememberTwitchSignIn(), TwitchSignIn(), TwitchCardMenu(), TwitchSettingsRow()
 - `TwitchTab.kt`: TWITCH_MAX_AGE_MS, TwitchEntryPoint, twitchFeed(), refreshTwitch(), twitchAccountIs(), openTwitch(), searchHere(), twitchCard()
 
+## playstore/tv/core/appstore
+
+- `StoreInstaller.kt`: StoreInstaller
+
 ## playstore/tv/core/launcher
 
 - `LocalAdbSetupFactory.kt`: LocalAdbSetupFactory
@@ -1323,10 +1365,15 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppFoldersTest.kt`: AppFoldersTest
 - `AppTileShapeTest.kt`: AppTileShapeTest
+- `AppUseTest.kt`: AppUseTest
 - `HiddenAppsTest.kt`: HiddenAppsTest
 - `IconChoiceTest.kt`: IconChoiceTest
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
+
+## app/src/test/java/com/nuvio/tv/core/appstore
+
+- `AppStoreTest.kt`: AppStoreTest
 
 ## app/src/test/java/com/nuvio/tv/core/cast
 
@@ -1402,6 +1449,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ButtonMapperExtraActionsTest.kt`: ButtonMapperExtraActionsTest
 - `ButtonMappingEngineTest.kt`: FakeButtonGestureScheduler, ButtonMappingEngineTest
 - `ButtonMappingRepositoryTest.kt`: ButtonMappingRepositoryTest
+- `DataUsedTest.kt`: DataUsedTest
 - `HomeButtonRegressionTest.kt`: HomeButtonRegressionTest
 - `HomeCapabilityPolicyTest.kt`: HomeCapabilityPolicyTest
 - `HomeFallbackPolicyTest.kt`: HomeFallbackPolicyTest
@@ -1428,6 +1476,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/night
 
 - `NightScheduleTest.kt`: NightScheduleTest
+
+## app/src/test/java/com/nuvio/tv/core/notification
+
+- `NotificationPopupTest.kt`: NotificationPopupTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
 
@@ -1654,6 +1706,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AmbientPhotosTest.kt`: AmbientPhotosTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/appstore
+
+- `AppStorePageTest.kt`: AppStorePageTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
 
 - `DiscoverKidsLeftoversTest.kt`: DiscoverKidsLeftoversTest
@@ -1676,6 +1732,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/experimental
 
 - `ExperimentalSettingsScreenTest.kt`: ExperimentalSettingsScreenTest
+- `HomeExperimentsTest.kt`: HomeExperimentsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
@@ -1686,6 +1743,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
 - `HeroLandingTest.kt`: HeroLandingTest
+- `HomeAerialHeroTest.kt`: HomeAerialHeroTest
 - `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
 - `HomeRowPositionTest.kt`: HomeRowPositionTest
@@ -1693,6 +1751,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeSizeTest.kt`: HomeSizeTest
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
+- `HomeWatchedTitlesTest.kt`: HomeWatchedTitlesTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
 
@@ -1740,6 +1799,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuPage.kt`: MenuPage
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
+- `SavePicture.kt`: savePicture()
 - `TabletPill.kt`: TabletPill
 
 ## app/src/test/java/com/nuvio/tv/ui/theme

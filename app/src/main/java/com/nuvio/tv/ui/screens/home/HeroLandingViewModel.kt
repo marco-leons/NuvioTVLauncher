@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.home
 
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.delay
+import android.content.Context
 import android.os.SystemClock
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -9,7 +10,10 @@ import com.nuvio.tv.data.local.AmbientModeDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.screens.ambient.AmbientSlideLoader
+import com.nuvio.tv.core.aerial.AerialVideos
+import com.nuvio.tv.core.performance.PerformanceMode
 import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -31,12 +35,16 @@ private const val STALE_AFTER_MS = 30L * 60_000L
 @HiltViewModel
 class HeroLandingViewModel @Inject constructor(
     layoutPreferenceDataStore: LayoutPreferenceDataStore,
+    @ApplicationContext context: Context,
     private val ambientDataStore: AmbientModeDataStore,
     private val loader: AmbientSlideLoader
 ) : ViewModel() {
 
-    /** Settings › Layout › Full Hero Carousel. */
-    val enabled: StateFlow<Boolean> = layoutPreferenceDataStore.modernHeroLandingEnabled
+    /** Settings › Layout › Full Hero Carousel; not while aerial videos are in its place. */
+    private val carousel = combine(layoutPreferenceDataStore.modernHeroLandingEnabled, AERIAL_ON_HOME.on(context), PerformanceMode.active) { on, aerial, performance ->
+        on && !(aerial && AerialVideos.playable(performance))
+    }
+    val enabled: StateFlow<Boolean> = carousel
         .stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     private val _slides = MutableStateFlow<List<AmbientSlide>>(emptyList())
@@ -67,7 +75,7 @@ class HeroLandingViewModel @Inject constructor(
 
     init {
         viewModelScope.launch {
-            if (layoutPreferenceDataStore.modernHeroLandingEnabled.first()) delay(LONGEST_WAIT_MS)
+            if (carousel.first()) delay(LONGEST_WAIT_MS)
             _settled.value = true
             pictured.value = true
         }

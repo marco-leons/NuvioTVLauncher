@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
@@ -75,6 +76,8 @@ data class InstalledApp(
     /** Opens only with the PIN (itself, or the folder it is in). */
     val locked: Boolean = false
 ) {
+    /** One of the TV's inputs ([TvInputTiles]), not an app. */
+    val isInput: Boolean get() = TvInputTiles.isInput(packageName)
     /** Hidden from at least one place: listed in Settings > Hidden apps. */
     val hiddenAnywhere: Boolean get() = hidden || hiddenOnPage || hiddenInGear
 }
@@ -179,9 +182,9 @@ class InstalledAppsRepository @Inject constructor(
     val selectedIconPack: StateFlow<String?> = savedPack.asStateFlow()
 
     /** Emits the current list at once, then again whenever the set of apps or their order changes. */
-    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned, savedHiddenGear, savedFolders, AppLocks.flow(context), AppPin.flow(context)) { values ->
+    val apps: Flow<List<InstalledApp>> = combine(installed(), savedOrder, savedLabels, savedPack, savedIcons, savedHidden, savedHiddenPage, savedPinned, savedHiddenGear, savedFolders, AppLocks.flow(context), AppPin.flow(context), TV_INPUTS_AMONG_APPS.on(context)) { values ->
         @Suppress("UNCHECKED_CAST")
-        val list = values[0] as List<InstalledApp>
+        val list = (values[0] as List<InstalledApp>).let { if (values[12] as Boolean) it + TvInputTiles.all(context) else it }
         @Suppress("UNCHECKED_CAST")
         val order = values[1] as List<String>
         @Suppress("UNCHECKED_CAST")
@@ -228,7 +231,9 @@ class InstalledAppsRepository @Inject constructor(
     }
 
     /** The tiles the Home row shows: [apps] without the ones the user hid or put in a folder. */
-    val homeApps: Flow<List<InstalledApp>> = apps.map { list -> list.tiles().filterNot { it.hidden } }
+    val homeApps: Flow<List<InstalledApp>> = combine(apps, APPS_SORT_THEMSELVES.on(context), AppUse.changes) { list, sorted, _ ->
+        list.tiles().filterNot { it.hidden }.let { if (sorted) AppUse.sort(context, it) else it }
+    }.distinctUntilChanged()
 
     /** Every app and folder in the order they are kept, on every page. */
     internal suspend fun allIds(): List<String> = apps.first().map { it.packageName }
@@ -459,6 +464,7 @@ class InstalledAppsRepository @Inject constructor(
                 images.put(cacheKey, art)
                 return@withContext art
             }
+            if (app.isInput) return@withContext TvInputTiles.picture.let { if (tileShape.usesIcon) AppTileArt.prepare(it, tileShape.round) else it }
             runCatching {
                 val info = pm.getApplicationInfo(app.packageName, 0)
                 // Only the banner shape shows a TV app's banner; the square shapes use its icon.
@@ -506,6 +512,10 @@ class InstalledAppsRepository @Inject constructor(
             if (savedFolders.value.none { it.id == packageName }) return false
             return AppGate.holds(context, packageName) { launch(packageName) } || AppFolderActivity.open(context, packageName)
         }
+        if (TvInputTiles.isInput(packageName)) {
+            if (AppGate.holds(context, packageName) { launch(packageName) }) return true
+            return com.nuvio.tv.ui.screens.home.openInput(context, TvInputTiles.inputId(packageName)).also { opened -> if (opened) AppUse.note(context, packageName) }
+        }
         val intent = context.openIntent(packageName) ?: return false
         if (AppGate.holds(context, packageName) { launch(packageName) }) return true
         return runCatching {
@@ -520,6 +530,8 @@ class InstalledAppsRepository @Inject constructor(
     suspend fun menuApp(packageName: String): MenuApp? = withContext(Dispatchers.IO) {
         if (AppFolders.isFolder(packageName)) return@withContext savedFolders.value.firstOrNull { it.id == packageName }
             ?.let { MenuApp(packageName, it.name, AppFolderArt.glyph, glyph = true) }
+        if (TvInputTiles.isInput(packageName)) return@withContext TvInputTiles.all(context).firstOrNull { it.packageName == packageName }
+            ?.let { MenuApp(packageName, savedLabels.value[packageName] ?: it.label, TvInputTiles.glyph, glyph = true) }
         val info = runCatching { pm.getApplicationInfo(packageName, 0) }.getOrNull() ?: return@withContext null
         val label = savedLabels.value[packageName] ?: pm.getApplicationLabel(info).toString()
         // Kept by the icon chosen in Apps too, so a new choice is loaded.

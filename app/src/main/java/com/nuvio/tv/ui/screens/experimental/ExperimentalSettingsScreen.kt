@@ -36,7 +36,7 @@ class ExperimentalSection(
 )
 
 /** Every section of Experimental › Settings, in its order. Each part of the app keeps its own in a file beside its code. */
-val EXPERIMENTAL_SECTIONS: List<ExperimentalSection> = listOf()
+val EXPERIMENTAL_SECTIONS: List<ExperimentalSection> = listOf(HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS)
 
 /** Experimental › Settings: every setting of the new features, by the part of the app they work in. */
 @Composable

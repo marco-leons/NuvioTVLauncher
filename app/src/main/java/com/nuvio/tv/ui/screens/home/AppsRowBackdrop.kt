@@ -30,6 +30,9 @@ import androidx.compose.ui.layout.ContentScale
 import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.R
+import com.nuvio.tv.launcher.ExperimentalSwitch
+import com.nuvio.tv.ui.components.DaySky
 import com.nuvio.tv.ui.components.dimGlow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -117,6 +120,9 @@ private const val SIDEBAR_OPEN_CHECK_MS = 120L
 /** How long after the side menu closes the highlight has to come back to the tile. */
 private const val SIDEBAR_RETURN_MS = 300L
 
+/** A sky that follows the time of day behind Home, and behind the Apps row in place of its glow or picture. */
+val DAY_NIGHT_SKY = ExperimentalSwitch("home_day_night_sky", R.string.home_day_night_sky, R.string.home_day_night_sky_sub)
+
 /** Skips drawing this (Modern Home's hero) while the Apps-row backdrop fully covers it. */
 fun Modifier.hiddenUnderAppsRowBackdrop(): Modifier = drawWithContent { if (!AppsRowFocus.covering) drawContent() }
 
@@ -130,19 +136,23 @@ private fun ReportCovering(alpha: androidx.compose.runtime.State<Float>) {
 }
 
 /**
+ * [wholePage]: a layout whose page is plain, which the sky of [DAY_NIGHT_SKY] then fills.
  * [coverHero]: also paints an opaque black base (Modern Home, where a hero picture sits behind). Returns whether an
  * app is highlighted. The picture itself is drawn in its own composable: a composable that returns a value has no
  * scope of its own, so every state read in here would recompose the whole Home screen around it (once per frame
  * of the fade, and once per app passed on the row: the lag on reaching the Apps row).
  */
 @Composable
-fun AppsRowBackdrop(coverHero: Boolean = false): Boolean {
-    AppsRowBackdropLayer(coverHero)
+fun AppsRowBackdrop(coverHero: Boolean = false, wholePage: Boolean = false): Boolean {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    val sky by remember { DAY_NIGHT_SKY.on(context) }.collectAsState()
+    if (sky && wholePage) DaySky(Modifier.underSideMenu())
+    AppsRowBackdropLayer(coverHero, sky)
     return AppsRowFocus.active.collectAsState().value
 }
 
 @Composable
-private fun AppsRowBackdropLayer(coverHero: Boolean) {
+private fun AppsRowBackdropLayer(coverHero: Boolean, sky: Boolean) {
     val context = androidx.compose.ui.platform.LocalContext.current
     AppsRowBackdropStore.ensureLoaded(context)
     AppBackgroundStore.ensureLoaded(context)
@@ -151,7 +161,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val ownBackgrounds by AppBackgroundStore.files.collectAsState()
     val showIcon = mode == com.nuvio.tv.core.apps.AppsBackdropMode.ARTWORK
     // Custom with no picture chosen yet shows the glow.
-    val wallpaperName = savedWallpaper?.takeIf { mode == com.nuvio.tv.core.apps.AppsBackdropMode.CUSTOM }
+    val wallpaperName = savedWallpaper?.takeIf { mode == com.nuvio.tv.core.apps.AppsBackdropMode.CUSTOM && !sky }
     val active by AppsRowFocus.active.collectAsState()
     // The fade is read only while drawing (graphicsLayer), so it doesn't recompose anything.
     val alpha = animateFloatAsState(
@@ -186,8 +196,8 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                     this.alpha = alpha.value
                     compositingStrategy = CompositingStrategy.ModulateAlpha
                 }
-                .dimGlow(colors.Secondary, colors.SecondaryVariant)
-        )
+                .then(if (sky) Modifier else Modifier.dimGlow(colors.Secondary, colors.SecondaryVariant))
+        ) { if (sky) DaySky() }
         return
     }
     val picture by produceState<Bitmap?>(initialValue = null, ownName, wallpaperName) {

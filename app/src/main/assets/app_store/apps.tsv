@@ -1,0 +1,2953 @@
+com.netflix.ninja	Netflix	video	E50914	p		x
+com.google.android.youtube.tv	YouTube	video	FF0000	p		x
+com.spotify.tv.android	Spotify	music	1ED760	p		x
+com.disney.disneyplus	Disney+	video	0E47BA	p		x
+com.amazon.amazonvideo.livingroom	Prime Video	video	1A98FF	p		x
+com.wbd.stream	HBO Max	video	5B2BD9	p		x
+com.plexapp.android	Plex	video	EBAF00	p		x
+tv.twitch.android.app	Twitch	video	9146FF	p		x
+org.xbmc.kodi	Kodi	video	17B2E7	p		x
+com.android.browser	Browser	tool	3B82F6	p		x
+com.amazon.tv.settings	Settings	tool	7C8AA0	p		x
+nl.uitzendinggemist	NPO Start	video	FF6D00	p		x
+org.smarttube.stable,org.smarttube.beta,app.smarttube.fdroid	SmartTube	video	bf2621	g	yuliskov/SmartTube	
+com.phlox.tvwebbrowser	TV Bro	tool	5facff	pg	truefedex/tv-bro	x
+com.github.damontecres.wholphin	Wholphin	video	5759b8	pg	damontecres/Wholphin	
+com.neilturner.aerialviews	Aerial Views	tool	e8d8b3	pg	theothernt/AerialViews	
+com.fgl27.twitch	SmartTwitchTV	video	808692	pg	fgl27/SmartTwitchTV	
+io.homeassistant.companion.android	Home Assistant	tool		g	home-assistant/android	
+nl.giejay.android.tv.immich	Immich TV	tool	a4856e	pg	giejay/Immich-Android-TV	
+com.biglybt.android.client	BiglyBT	tool	5586c5	pg	BiglySoftware/BiglyBT-Android	
+com.limelight	Moonlight	game	5D7FA8	pg	moonlight-stream/moonlight-android	x
+org.jellyfin.androidtv	Jellyfin	video	00A4DC	pg	jellyfin/jellyfin-androidtv	x
+com.aospstudio.downloader	Downloader	tool	F47723	p		x
+com.cxinventor.file.explorer	CX File Explorer	tool	1FA6D0	p		x
+com.surfshark.vpnclient.android	Surfshark	vpn	1EBFBF	p		x
+org.localsend.localsend_app	LocalSend	tool	008080	p		x
+com.google.android.play.games	Play Games	tool	1E8E3E	p		x
+com.google.android.videos	Play Movies & TV	video	4285F4	p		x
+dev.projectivy.blueprint.app	Projectivy Icon Pack	tool	38505E	p		x
+tv.trakt.trakt	Trakt	other	9F42C6	p		x
+com.amazon.tv.localgallery	Gallery	tool	F2A33A	p		x
+com.klevico.monet	Monet	tool	4B7FC4	p		x
+com.waybefore.fastlikeafox	Fast Like a Fox	tool	E0702C	p		x
+com.nuvio.app	Nuvio	video	6A5BE8	p		x
+com.spocky.projengmenu	Projectivy Launcher	tool	F28028	p		x
+com.ilv.vradio	VRadio	music	3E78A8	p		x
+com.apple.atve.androidtv.appletv	Apple TV	video	8E8E93	p		x
+com.cbs.ca	Paramount+	video	0064FF	p		x
+com.hulu.livingroomplus	Hulu	video	1CE783	p		x
+com.peacocktv.peacockandroid	Peacock	video	8A6CFF	p		x
+com.crunchyroll.crunchyroid	Crunchyroll	video	FF640A	p		x
+com.discovery.discoveryplus.mobile	Discovery+	video	2B6BFF	p		x
+com.espn.score_center	ESPN	sport	E4002B	p		x
+com.tubitv	Tubi	video	7408FF	p		x
+nl.rtl.videoland.v2	Videoland	video	FF3746	p		x
+com.mubi	MUBI	video	5A6BD8	p		x
+com.nbaimd.gametime.nba2011	NBA	sport	1D66C9	p		x
+com.nousguide.android.rbtv	Red Bull TV	sport	DB0A40	p		x
+com.dailymotion.dailymotion	Dailymotion	video	0A78FF	p		x
+com.kick.mobile	Kick	video	53FC18	p		x
+com.rumble.battles	Rumble	video	85C742	p		x
+com.odysee.app	Odysee	video	EF1970	p		x
+com.qvixsolutions.nebula.stb	Nebula	video	2CADFE	p		x
+com.google.android.youtube.tvunplugged	YouTube TV	video	FF0033	p		x
+com.mb.android	Emby	video	52B54B	p		x
+com.stremio.one	Stremio	video	7B5BF5	p		x
+org.videolan.vlc	VLC	video	FF8800	p		x
+com.google.android.youtube.tvmusic	YouTube Music	music	FF0000	p		x
+com.amazon.music.tv	Amazon Music	music	25D1DA	p		x
+com.aspiro.tidal	Tidal	music	8A8A8A	p		x
+deezer.android.app	Deezer	music	A238FF	p		x
+com.soundcloud.android	SoundCloud	music	FF5500	p		x
+com.pandora.android.atv	Pandora	music	3668FF	p		x
+com.clearchannel.iheartradio.tv	iHeartRadio	music	C6002B	p		x
+tunein.player	TuneIn	music	14D8CC	p		x
+com.qobuz.music	Qobuz	music	4285C8	p		x
+com.valvesoftware.steamlink	Steam Link	tool	3C7FB8	p		x
+com.nvidia.geforcenow	GeForce NOW	tool	76B900	p		x
+com.playstation.remoteplay.tv	PlayStation	tool	0070D1	p		x
+com.retroarch	RetroArch	tool	6B7280	p		x
+com.nordvpn.android	NordVPN	vpn	4687FF	p		x
+com.expressvpn.vpn	ExpressVPN	vpn	DA3940	p		x
+ch.protonvpn.android	Proton VPN	vpn	6D4AFF	p		x
+net.mullvad.mullvadvpn	Mullvad VPN	vpn	294D73	p		x
+com.tailscale.ipn	Tailscale	vpn	6B7280	p		x
+com.wireguard.android	WireGuard	vpn	C0272D	p		x
+de.blinkt.openvpn	OpenVPN	vpn	EA7E20	p		x
+com.teamviewer.quicksupport.market	TeamViewer	tool	1A73E8	p		x
+com.google.android.apps.photos	Google Photos	tool	4285F4	p		x
+com.google.android.apps.docs	Google Drive	tool	1FA463	p		x
+app.alextran.immich	Immich	tool	4250AF	p		x
+com.reddit.frontpage	Reddit	other	FF4500	p		x
+org.telegram.messenger	Telegram	other	26A5E4	p		x
+tv.pluto.android	Pluto TV	video	fff100	p		x
+com.sling	Sling	video	808692	p		x
+com.philo.philo.google	Philo	video	808692	p		x
+com.fubo.firetv.screen	Fubo	sport	f11d13	p		x
+com.att.tv	DIRECTV	video	2358eb	p		x
+com.bydeluxe.d3.android.program.starz	STARZ	video	9cf1de	p		x
+com.epix.epix.now	MGM+	video	a48740	p		x
+com.amcplus.amcandroidtv	AMC+	video	00ece5	p		x
+com.moviesanywhere.goo	Movies Anywhere	video	6445e2	p		x
+air.com.vudu.air.DownloaderTablet	Fandango at Home	video	fd7302	p		x
+com.hoopladigital.android	Hoopla	video	2b55e9	p		x
+com.kanopy.tvapp	Kanopy	video	808692	p		x
+com.cbs.tve	CBS	video	050d36	p		x
+com.nbcuni.nbc.androidtv	NBC	video	6460AA	p		x
+com.cnn.mobile.android.tv	CNN	news	cc0000	p		x
+com.fox.foxone	FOX One	video	808692	p		x
+com.foxnews.android	FOX News	news	803752	p		x
+com.cbsnews.ott	CBS News	news	808692	p		x
+com.zumobi.msnbc	NBC News	news	0089D0	p		x
+com.nbcnews.msnbc.mobile	MS NOW	news	1e41f0	p		x
+com.handmark.sportscaster.androidtv	CBS Sports	sport	035fdb	p		x
+com.nbcsports.apps.tv	NBC Sports	sport	6460AA	p		x
+com.cnbc.client	CNBC	news	001e5a	p		x
+com.bloomberg.btva	Bloomberg	news	808692	p		x
+com.fli.android.newsmaxapp	Newsmax	news	4c4991	p		x
+com.nbcu.tve.telemundotv.androidtv	Telemundo	video	c01010	p		x
+com.univision.prendetv	ViX	video	ff6644	p		x
+com.globo.globotv	Globoplay	video	f40234	p		x
+com.sm.SlingGuide.Dish	DISH Anywhere	video	e31932	p		x
+com.spectrum.stva.androidtv	Spectrum TV	video	f7f8fa	p		x
+com.roku.web.trc	Roku App	tool	4f01a3	p		x
+com.britbox.tv	BritBox	video	a3dff2	p		x
+com.acorntv.androidtv	Acorn TV	video	074e49	p		x
+com.dramafever.shudder	Shudder	video	cb1100	p		x
+com.collegehumor.chdropout	Dropout	video	fce83a	p		x
+com.feeln.androidapp	Hallmark+	video	6f13cb	p		x
+com.aetn.lifetime.watch.androidtv	Lifetime	video	f01d52	p		x
+com.aetn.history.watch.androidtv	HISTORY	video	D2A255	p		x
+com.pbs.video	PBS	video	2134ae	p		x
+com.future.moviesByFawesomeAndroidTV	Fawesome	video	63293e	p		x
+com.recipe.filmrise	FilmRise	video	a41a3e	p		x
+com.tastemade.player	Tastemade	video	808692	p		x
+nl.nlziet	NLZIET	video	fd417b	p		x
+nl.nos.app	NOS	news	e62117	p		x
+be.vrt.vrtnu	VRT MAX	video	ff5459	p		x
+com.tapptic.rtl.tvi	RTL play	video	977992	p		x
+tv.arte.plus7	ARTE	video	fc4700	p		x
+de.swr.avp.ard.tv	ARD Mediathek	video	003480	p		x
+com.zdf.android.mediathek	ZDF	video	f87d1a	p		x
+de.tagesschau	tagesschau	news	0036b4	p		x
+com.mediathek_3sat.android	3sat-Mediathek	video	eb0a28	p		x
+com.canal.android.canal	CANAL+	video	808692	p		x
+com.dotscreen.tv5mondeplus.mobile	TV5MONDE+ TV	video	e6aa99	p		x
+com.sfr.android.sfrsport	RMC Sport	sport	233c81	p		x
+com.france24.androidapp.gtv	FRANCE 24	news	02a7e3	p		x
+it.rainet.androidtv	RaiPlay	video	1dbee6	p		x
+rtve.tablet.android	RTVE Play	video	f3750a	p		x
+com.antena3.atresplayer.tv	atresplayer	video	f6064a	p		x
+pt.rtp.play	RTP Play	video	0068e5	p		x
+ch.srf.mobile.srfplayer	Play SRF	video	af001e	p		x
+se.svt.android.svtplay	SVT Play	video	00c700	p		x
+se.tv4.tv4playtab	TV4 Play	video	bc0015	p		x
+no.nrk.tv	NRK TV	video	073b84	p		x
+no.tv2.sumo	TV 2 Play	video	6f03ff	p		x
+dk.dr.tvplayer	DRTV	video	ff001e	p		x
+com.yle.webtv	Yle Areena	video	154348	p		x
+ru.start.androidmobile	START	video	7e1525	p		x
+tv.abema	ABEMA	video	808692	p		x
+com.iqiyi.i18n.tv	iQIYI Video	video	00dc5a	p		x
+com.viki.android	Viki	video	0c9bff	p		x
+com.viewlift.hoichoi	hoichoi	video	ae0730	p		x
+ahaflix.tv	aha	video	fc7d2f	p		x
+com.jio.media.jiobeats	JioSaavn	music	1eccaf	p		x
+com.vidio.android.tv	Vidio TV	video	f90e39	p		x
+com.parsifal.starz	STARZPLAY	video	aafbf9	p		x
+com.dstvmobile.android	DStv	video	808692	p		x
+com.gotv.nflgamecenter.us.lite	NFL	sport	013368	p		x
+com.bamnetworks.mobile.android.gameday.atbat	MLB	sport	032151	p		x
+com.neulion.smartphone.ufc.android	UFC	sport	d10a0a	p		x
+com.formulaone.production	F1 TV	sport	e00600	p		x
+com.dorna.officialmotogp	MotoGP	sport	808692	p		x
+com.dazn	DAZN	sport	808692	p		x
+com.tennischannel.tceverywhere	Tennis Channel	sport	4ec83e	p		x
+tv.flosports	FloSports	sport	ff140f	p		x
+com.onepeloton.callisto	Peloton	other	808692	p		x
+com.beachbody.bod	BODi Fitness	other	173078	p		x
+com.gaia.firetv	Gaia	video	01b4b4	p		x
+com.sirius	SiriusXM	music	0000eb	p		x
+au.com.shiftyjelly.pocketcasts	Pocket Casts	news	f43e37	p		x
+com.recisio.kfandroid	KaraFun	music	d4167a	p		x
+com.mxtech.videoplayer.ad	MX Player	video	3c8cf0	p		x
+org.courville.nova	NOVA Video Player	video	02a7f1	p		x
+ar.tvplayer.tv	TiviMate IPTV Player	video	95bffc	p		x
+com.nathnetwork.xciptv	XCIPTV PLAYER	video	074091	p		x
+es.ottplayer.tv	OttPlayer	video	fe6703	p		x
+com.ottplay.ottplay	Televizo	video	e0d11c	p		x
+com.mobisystems.fileman	File Commander	tool	e4c23f	p		x
+com.justwatch.justwatch	JustWatch	video	ebc22a	p		x
+de.mobileconcepts.cyberghost	CyberGhost VPN	vpn	fecc00	p		x
+com.airconsole.androidtv	AirConsole	tool	6a74ae	p		x
+com.roblox.client	Roblox	game	335fff	p		x
+in.startv.hotstar	JioHotstar	video	6a48e5	p		x
+com.google.android.gm.lite	Gmail Go	tool	9c715c	p		x
+com.halfbrick.fruitninjafree	Fruit Ninja	game	ae7721	p		x
+com.gameloft.android.ANMP.GloftA8HM	Asphalt 8	game	70858d	p		x
+com.graymatrix.did	ZEE5	video	808692	p		x
+com.google.android.backdrop	Backdrop Daydream	tool	808692	p		x
+com.vectorunit.purple.googleplay	Beach Buggy Racing	game	a94825	p		x
+com.sonyliv	Sony LIV	video	b15a7a	p		x
+com.FDGEntertainment.redball4.gp	Red Ball 4	game	ffd75e	p		x
+com.free.vpn.super.hotspot.open	VPN Super Unlimited	vpn	009cff	p		x
+com.radio.pocketfm	Pocket FM	music	e41a4c	p		x
+org.ppsspp.ppsspp	PPSSPP	tool	98ccda	p		x
+com.vlv.aravali.reels	Kuku TV	video	808692	p		x
+com.refuelgames.rally	Rally Fury	game	cdb531	p		x
+com.yodo1.crossyroad	Crossy Road	game	bb8b8b	p		x
+com.alphainventor.filemanager	File Manager	tool	c78d42	p		x
+com.gameloft.android.ANMP.GloftA9HM	Asphalt Legends	game	bb6533	p		x
+com.bitsmedia.android.muslimpro	Muslim Pro	other	0b7a53	p		x
+com.doodle.turboracing3d	Turbo Driving Racing 3D	game	f3a321	p		x
+com.giantssoftware.fs14	Farming Simulator 14	game	8b8263	p		x
+hotspotshield.android.vpn	Hotspot Shield	vpn	37a3ed	p		x
+com.radio.fmradio	Radio FM	music	5753da	p		x
+com.sofascore.results	Sofascore	sport	374cf4	p		x
+com.slacker.radio	LiveOne	music	18d697	p		x
+com.anydesk.anydeskandroid	AnyDesk Remote Desktop	tool	fc4236	p		x
+com.novapontocom.casasbahia	Casas Bahia	other	532483	p		x
+com.tcl.usercenter	User Center	tool	808692	p		x
+ru.ivi.client	ivi	video	817eff	p		x
+com.giantssoftware.fs16	Farming Simulator 16	game	778a7c	p		x
+cz.gdmt.AnnelidsDemo	Annelids	game	ef7117	p		x
+com.freevpnintouch	Betternet	vpn	0056ff	p		x
+ru.yandex.disk	Yandex Disk	tool	1f4fb8	p		x
+com.anghami	Anghami	music	75c563	p		x
+com.tcl.browser	Browser TV Web	tool	3355da	p		x
+com.vpn.free.hotspot.secure.vpnify	vpnify	vpn	6696f4	p		x
+de.motain.iliga	OneFootball	sport	e0ff57	p		x
+net.froemling.bombsquad	BombSquad	game	f8cf1f	p		x
+com.security.xvpn.z35kb	X-VPN	vpn	2dbdc9	p		x
+com.suntv.sunnxt	Sun NXT	video	c22348	p		x
+com.hungama.myplay.activity	Hungama OTT	video	7a8958	p		x
+com.ubisoft.dance.JustDance	Just Dance Now	game	dc1cdc	p		x
+com.balaji.alt	ALTT	video	ff224c	p		x
+com.vectorunit.red	Riptide GP2	game	8a6e53	p		x
+ai.moises	Moises	music	00d6e4	p		x
+com.frogmind.badland	BADLAND	game	f49f07	p		x
+com.google.android.tv	Live Channels	video	15abf1	p		x
+com.drama.free	FreeDrama	video	e42035	p		x
+cdi.videostreaming.app	Ullu	video	f1b314	p		x
+com.telcel.imk	Claro música	music	df2633	p		x
+com.asanteegames.magicrampage	Magic Rampage	game	b0622d	p		x
+com.termux	Termux	tool	808692	p		x
+com.drweb.pro	Dr.Web Security Space	tool	75cf44	p		x
+com.windscribe.vpn	Windscribe VPN	vpn	041e45	p		x
+com.movile.playkids	PlayKids Learning Video	video	d9b347	p		x
+com.yablio.sendfilestotv	Send files to TV	tool	00d8e0	p		x
+com.symantec.securewifi	Norton VPN	vpn	feeb29	p		x
+in.stage	STAGE Films	video	df061a	p		x
+eu.bandainamcoent.pacman256	PAC-MAN 256	game	fcee22	p		x
+com.hitrolab.audioeditor	AudioLab Audio Cutter	music	fd4c40	p		x
+com.redantz.game.zombie	Zombie Age 2	game	a16342	p		x
+ru.iptvremote.android.iptv	IPTV	video	2478c0	p		x
+com.lonelycatgames.Xplore	X-plore File Manager	tool	f1b018	p		x
+com.giantssoftware.fs18.google	Farming Simulator 18	game	af8242	p		x
+com.tcl.MultiScreenInteraction_TV	MagiConnect T-cast TV	tool	bd372f	p		x
+org.getlantern.lantern	Lantern	vpn	29bcd1	p		x
+com.sony.dtv.promos	My BRAVIA	video	b14a4a	p		x
+tv.kidoodle.android	Kidoodle.TV	video	5a35f8	p		x
+com.rkgames.basisgame	Smashy Road	game	47d5fc	p		x
+com.anydesk.adcontrol.ad1	AnyDesk plugin ad1	tool	fc4236	p		x
+com.megogo.application	MEGOGO	video	21c2b0	p		x
+com.avast.android.vpn	Avast VPN	vpn	fe861f	p		x
+net.jeu.spider	Spider Solitaire	game	238f64	p		x
+com.monstergamesproductions.train.driving.simulator	City Train Game 3d Train	game	62869b	p		x
+com.finalwire.aida64	AIDA64	tool	a70000	p		x
+games.paveldogreat.fluidsimfree	Fluid Simulation	video	8c6050	p		x
+com.osn.go	OSN+	video	f602cb	p		x
+com.patreon.android	Patreon	video	808692	p		x
+de.twokit.castbrowser	TV Cast for Chromecast	tool	00beff	p		x
+com.ratrodstudio.mikevskatepartylite	Mike V	game	fccc22	p		x
+com.ionitech.airscreen	AirScreen	video	17bcb4	p		x
+com.rs.explorer.filemanager	RS File Manager	tool	1686f0	p		x
+com.nicedayapps.iss_free	ISS Live Now	video	889dc6	p		x
+octohide.vpn	Octohide VPN	vpn	47b68f	p		x
+com.ogonconnect.app	Огонь VPN	vpn	f68b37	p		x
+ru.mts.mtstv	КИОН	video	880e79	p		x
+de.radio.android	radio.net	music	63e445	p		x
+com.sony.dtv.livingfit	Living Decor	tool	1a87d8	p		x
+com.pingsecure.client.app	Ping VPN	vpn	c4bd24	p		x
+com.idz.snakes.and.ladders.dice.board.games	Snakes and Ladders Board	game	65de23	p		x
+com.v2raytun.android	v2RayTun	vpn	808692	p		x
+com.cw.fullepisodes.android	The CW	video	fe4601	p		x
+com.redantz.game.zombie3	Zombie Age 3	game	5d8391	p		x
+com.azteca.live	TV Azteca En Vivo	video	780bd5	p		x
+nextapp.fx	FX File Explorer	tool	808692	p		x
+by.ai91.lyfoes	Lyfoes	game	616b67	p		x
+com.sonypicturescore	SONY PICTURES CORE	video	7409b8	p		x
+com.sony.dtv.seeds.iot	TV Control with Smart	video	808692	p		x
+org.pbskids.video	PBS KIDS Video	video	f7e03b	p		x
+com.acmeaom.android.myradar	MyRadar Weather Radar	tool	fe5900	p		x
+com.vewd.core.integration.dia	Internet Browser	tool	f68630	p		x
+com.absi.tfctv	iWant	video	3d1d98	p		x
+com.adguard.vpn	AdGuard VPN	vpn	74a352	p		x
+de.stefanpledl.localcast	LocalCast	tool	fec50b	p		x
+org.dolphinemu.dolphinemu	Dolphin Emulator	tool	13afff	p		x
+net.colorcity.loolookids	LooLoo Kids	video	2fbfb8	p		x
+com.igpsp	IGAMES PSP	video	00df00	p		x
+com.mercadolibre.android.mplay_tv	Mercado Play	video	ffe600	p		x
+gov.nasa	NASA	video	19569f	p		x
+net.mbc.shahidTV	MBC Shahid	video	00c0a1	p		x
+com.vectorunit.mercury.googleplay	MouseBot	game	ba0000	p		x
+com.highscorehero.takedown	Hovercraft	game	00bcfc	p		x
+com.substack.app	Substack	news	ff6718	p		x
+com.viva.vivamax	Vivamax	video	ba8649	p		x
+com.ktmusic.geniemusic	Genie	music	0196ff	p		x
+ru.kinopoisk.tv	Кинопоиск	video	f96000	p		x
+vpn.usa_tap2free	USA VPN	vpn	b22334	p		x
+com.watchit.vod	WATCH IT	video	dba222	p		x
+com.gmm.onehd	oneD	video	ce2770	p		x
+br.tv.horizonte.android.premierefc	Premiere	sport	2d8f3c	p		x
+dk.logisoft.airattack	Air Attack	game	7697c3	p		x
+com.pickle.ExtremeMotorbikeDriving3D	Extreme Bike Driving 3D	game	80acaf	p		x
+com.explusalpha.Snes9xPlus	Snes9x EX+	tool	5d6d2f	p		x
+com.turner.cnvideoapp	Cartoon Network App	video	459362	p		x
+com.infolink.limeiptv	Laim HD TV	video	86ca0d	p		x
+com.privateinternetaccess.android	Private Internet Access	vpn	50a647	p		x
+ru.cn.tv	Peers.TV	video	bf3367	p		x
+com.impossible.tracks.real.race.games	Impossible Car Stunts	game	9aa320	p		x
+com.speedify.speedifyandroid	Speedify	vpn	369fe3	p		x
+com.browsec.vpn	Browsec	vpn	12a009	p		x
+com.beci.thaitv3android	CH3 Plus	video	335987	p		x
+com.lagomproductsllc.lagomvpn	Lagom	vpn	6b19eb	p		x
+com.aed.droidvpn	DroidVPN	vpn	084367	p		x
+com.frograms.wplay	WATCHA	video	fb0456	p		x
+indonesia.vpn_tap2free	VPN Indonesia	vpn	d60a2e	p		x
+com.tvwebbrowser.v22	TV-Browser Internet	tool	ff7f27	p		x
+com.piplnetwork.piplvpn	Pipl VPN	vpn	9b2794	p		x
+app.hallow.android	Hallow	other	6c0ec0	p		x
+by4a.setedit22	SetEdit	tool	dc1521	p		x
+com.urbandroid.lux	Twilight	tool	b01a1b	p		x
+com.hiro.vpn	HiroVPN	vpn	ca9687	p		x
+com.rcreations.ipcamviewer	IP Cam Viewer Lite	tool	808692	p		x
+com.ted.android.tv	TED TV	video	e62b1e	p		x
+vn.vtv.vtvgotv	VTV Go	video	e51414	p		x
+com.pomelogames.MarsGame	Mars	game	7ef2ca	p		x
+com.iart.chromecastapps	Apps for Chromecast/Google	tool	808692	p		x
+com.ratrodstudio.skateparty2lite	Skateboard Party 2	game	319669	p		x
+com.aytech.flextv	FlexTV	video	fb3867	p		x
+com.acowboys.oldmovies	Old Movies Hollywood	video	daae50	p		x
+com.mediocre.commute	Does not Commute	game	614936	p		x
+com.trt.tabii.android	tabii	video	00fd98	p		x
+ph.spacedesk.beta	spacedesk	tool	2d9730	p		x
+com.ixolit.ipvanish	IPVanish VPN	vpn	6cb742	p		x
+com.arrowsapp.nightscreen	Night screen	tool	f1d656	p		x
+de.twokit.castbrowsernexusplayer	TV Cast Receiver	tool	00beff	p		x
+com.apgsolutionsllc.APGSOLUTIONSLLC0007	Basic Web Browser	tool	3b7393	p		x
+com.bodbot.trainer	BodBot AI Workout Planner	other	7a7a78	p		x
+com.dogusdigital.puhutv	puhutv	video	f7cf2f	p		x
+limehd.ru.lite	Lite HD TV	video	f6b200	p		x
+com.macropinch.axe	Alarm Clock	tool	2bb5e5	p		x
+com.exxen.android	Exxen	video	fdc904	p		x
+dev.hexasoftware.v2box	V2Box	vpn	808692	p		x
+com.july.ndtv	NDTV	news	9f0002	p		x
+me.okitastudio.crosshairherofps	Crosshair Hero	tool	57b75a	p		x
+com.joxdev.orbia	Orbia	game	607cb0	p		x
+com.goodtoolapps.zeus	Internet Web Browser	tool	f9e73c	p		x
+com.yandex.browser.tv	Яндекс Браузер для ТВ	tool	ff5349	p		x
+de.twokit.screen.mirroring.app	Screen Mirroring App	tool	9eb58f	p		x
+org.mupen64plusae.v3.fzurita	M64Plus FZ Emulator	tool	b5c33b	p		x
+com.cloudmosa.puffinTV	Puffin TV Browser	tool	8d9636	p		x
+tech.hexa	Ultra VPN	vpn	f98301	p		x
+com.tid.enjoy	Vivo TV	video	5b0487	p		x
+com.dashdramas	My Drama	video	b04b27	p		x
+com.FDGEntertainment.Oceanhorn.gp	Oceanhorn	game	bd6d1f	p		x
+com.seleuco.mame4droid	MAME4droid	tool	d43f62	p		x
+ru.imult.mult	Moolt	video	eda700	p		x
+com.vk.tv	VK Video	video	ff2b42	p		x
+com.pixelbite.mutant	Xenowerk	game	987160	p		x
+com.andevapps.ontv	ТВ+ Эфир	video	d61160	p		x
+net.colorcity.cleoandcuquin	Cuquin	video	8ba5bc	p		x
+com.fiton.android	FitOn Workouts & Fitness	other	7a0b70	p		x
+com.ratrodstudio.snowparty2lite	Snowboard Party	game	4a7f99	p		x
+com.instantbits.cast.receiver	Web Video Caster Receiver	tool	fa9d22	p		x
+brownmonster.app.game.rushrally3demo	Rush Rally 3 Demo	game	956b84	p		x
+com.pecana.iptvextreme	IPTV Extreme	video	1564c0	p		x
+com.todtv.tod	TOD	sport	f4b400	p		x
+com.hidemyass.hidemyassprovpn	HMA VPN Proxy & WiFi	vpn	c0ae28	p		x
+com.ludo.king.tv	Ludo King TV	game	f07005	p		x
+in.atrangii.app	Atrangii	video	8e5934	p		x
+manastone.game.wcc.Google	World Chess Championship	game	777777	p		x
+com.rcntv.rcntv	Canal RCN	video	84f8c2	p		x
+com.mcontent	myco	video	20d283	p		x
+com.midifun	Midifun Karaoke	music	808692	p		x
+br.com.netmovies.android	NetMovies	video	732e85	p		x
+com.haystack.android	Haystack News	news	d73728	p		x
+com.gaditek.purevpnics	PureVPN	vpn	480ca8	p		x
+com.edurev	EduRev	other	808692	p		x
+com.future.HappyKids	HappyKids	video	fcdc14	p		x
+com.mkaygames.cityblock	City Block	game	88b850	p		x
+com.divmob.ageofheroes.braveheroes.battleheroes.epicheroeswar.epicheroes.en	Epic Hero Wars	game	8c21a5	p		x
+com.vgtrk.smotrim	СМОТРИМ	video	b7063f	p		x
+com.nero.swiftlink.mirror.tv	Cast Phone/PC Screen	tool	7748db	p		x
+lequipe.fr	L’ÉQUIPE	news	e02c31	p		x
+net.kidjo.app.android	Kidjo TV	video	3391e8	p		x
+com.hv.replaio	Replaio Radio	music	166cb9	p		x
+com.tcl.tv.plus	TCL tv+	video	869eae	p		x
+com.zenstudios.ZenPinball	Zen Pinball	game	985337	p		x
+vpn.korea	VPN Korea	vpn	b44a71	p		x
+com.riatech.cookbook	Cookbook	other	cd7b1e	p		x
+com.play.universal	Universal+	video	fccc12	p		x
+com.bengigi.runcowrun	Run Cow Run	game	b6b513	p		x
+com.uptodown.installer	APK Installer	tool	00abd4	p		x
+com.ArtInGames.AirAttack2f	AirAttack 2	game	abb692	p		x
+com.premium_vpn.mobile	Premium VPN	vpn	fddb2c	p		x
+net.fptplay.ottbox	FPT Play	video	f5671d	p		x
+com.playmania.logomania	LogoMania	game	775083	p		x
+com.bti.djControl	DJ Control	music	7c73cb	p		x
+com.ncaa.mmlive.app	NCAA March Madness Live	sport	009bdc	p		x
+com.turner.tnt.android.networkapp	Watch TNT	video	808692	p		x
+com.sosscores.livefootball	SKORES	sport	335c36	p		x
+com.teamviewer.quicksupport.addon.universal	TeamViewer Universal	tool	0979d8	p		x
+com.david.android.languageswitch	Beelinguapp Language	other	ffbf41	p		x
+com.fsecure.freedome.vpn.security.privacy.android	F-Secure FREEDOME VPN	vpn	0016b6	p		x
+iq.almanasa.android	Almanasa	video	808692	p		x
+com.gglsks123.cricket24live.freedish	DTH Live TV	video	808692	p		x
+mobi.zona.lite	Zona.tube	video	e13b3b	p		x
+com.avo.vpn	avoVPN	vpn	3a4120	p		x
+com.viva.vivaone	Viva One	video	52b297	p		x
+com.basarimobile.android.startv	Star TV	video	81446e	p		x
+ps.goldendeveloper.alnoor	Noor Play	video	911735	p		x
+com.teamviewer.host.market	TeamViewer Host	tool	0979d8	p		x
+com.pickle.StreetRacingCarDriver	Street Racing Car Driver	game	936c5a	p		x
+com.abc.abcnews	ABC News	news	001646	p		x
+org.amnezia.vpn	Amnezia VPN	vpn	b29e8e	p		x
+india.vpn_tap2free	VPN India	vpn	73af00	p		x
+net.colorcity.groovy	Groovy The Martian	video	01f000	p		x
+app.hiddify.com	Hiddify	vpn	445fe9	p		x
+com.goldenfrog.vyprvpn.app	VyprVPN	vpn	808692	p		x
+com.vpnproxy.connect	VeePN	vpn	2bc2a6	p		x
+flar2.homebutton	Button Mapper	tool	00a5f2	p		x
+com.simplexsolutionsinc.vpn_unlimited	KeepSolid VPN Unlimited	vpn	15a8e5	p		x
+com.wiseplay	Wiseplay	video	941a74	p		x
+co.movistar.go	Movistar TV Colombia	video	019cf4	p		x
+com.BitofGame.MiniGolfRetro	Minigolf Retro Style	game	42d71d	p		x
+com.seraphic.openinet.pre	Open Browser	tool	5050f9	p		x
+app.igames	IGAMES PSX	video	02dd2c	p		x
+com.zoogvpn.android	ZoogVPN	vpn	79aa00	p		x
+com.mmtv.manoramamax.android	ManoramaMAX	video	1b106e	p		x
+com.rcreations.ipcamviewerBasic	IP Cam Viewer Basic	tool	184ac3	p		x
+net.game.mahjong	Mahjong	game	d4ae7c	p		x
+com.yupptv.androidtv	YuppTV	video	ae862f	p		x
+com.aospstudio.tvsearch	Quick Search TV	tool	007fff	p		x
+net.aljazeera.english	Al Jazeera English	news	f99000	p		x
+com.xumo.xumo.tv	Xumo Play	video	808692	p		x
+com.instagram.airwave	Instagram	other	be0ce3	p		x
+tv.brasil.digital	TV Digital	video	7ac551	p		x
+com.telltalegames.fables100	The Wolf Among Us	game	995322	p		x
+ma.snrt.live	SNRT Live	video	75bac3	p		x
+vpn.brazil	VPN Brazil	vpn	6ca444	p		x
+com.eros.now	Eros Now	video	29a8bd	p		x
+com.MahsaNet.MahsaNG	MahsaNG VPN	vpn	eb0d1d	p		x
+com.onecwireless.mahjongvillage.google.free	Mahjong Village	game	8a910e	p		x
+pl.videostar	Pilot WP	video	f30c53	p		x
+com.k2.consolelauncher	Console Launcher	tool	4573d8	p		x
+com.sony.dtv.calibrationmonitor	Calman for BRAVIA	tool	808692	p		x
+com.radiofrance.radio.radiofrance.android	Radio France	music	d71e85	p		x
+com.nostalgiaemulators.neslite	NostalgiaNes	tool	32b2e1	p		x
+id.visionplus.android.atv	Vision+	video	06e1ce	p		x
+sg.mediacorp.android	mewatch	video	f800e4	p		x
+com.filmzie.platform	Filmzie	video	f9c136	p		x
+br.com.claro.now.smarttvclient	Claro tv+	video	dd252d	p		x
+com.swordfish.lemuroid	Lemuroid	tool	00c64e	p		x
+com.navercorp.game.android.community	CHZZK	video	10f097	p		x
+com.smarterspro.smartersprotv	Smarters Pro	video	182044	p		x
+com.EtherGaming.PocketRogues	Pocket Rogues	game	350000	p		x
+com.boost.airplay.receiver	AirMirror	tool	bccef3	p		x
+com.univision.univisionnow	Univision Now	video	645b8a	p		x
+com.redantz.game.za3p	Zombie Age 3 Premium	game	b6883f	p		x
+com.navkarevent.jojo	JOJO APP	video	f16e21	p		x
+com.soniqmantra.kutuki	Kutuki Kids Stories from	video	bbac36	p		x
+vpn.japan	VPN Japan	vpn	ff4b55	p		x
+com.telltalegames.batman100	Batman	game	808692	p		x
+com.tvgsoft.iptv.smart.player.live.chromecast	IPTV Player, Live TV	video	1c0345	p		x
+io.privado.android	PrivadoVPN	vpn	808692	p		x
+jp.co.rarity.tvweb	TVWeb Browser	tool	329ff5	p		x
+pl.idreams.skyforcehdtv	Sky Force Anniversary	game	fcc101	p		x
+cbg.android.showtv	Show TV	video	97896e	p		x
+dev.dworks.apps.anexplorer	AnExplorer Share File	music	0986c8	p		x
+de.heute.mobile	ZDFheute	news	f97d1b	p		x
+eu.chainfire.tv.sideloadlauncher	Sideload Launcher	tool	808692	p		x
+brownmonster.app.game.rushrallyremastereddemo	Rush Rally Origins Demo	game	6f6f67	p		x
+llc.itdev.incy	incy	vpn	4db049	p		x
+net.vidaatv.hisense.android.tv	Hisense Channels	video	00a8a4	p		x
+com.toxic.apps.reciever	All Screen Receiver	tool	03a8f4	p		x
+malaysia.vpn_tap2free	VPN Malaysia	vpn	da0c24	p		x
+cz.master.lois	ZoomOn Home Security	tool	4abce6	p		x
+com.applicaster.babytv.vod	BabyTV	video	bba23d	p		x
+jp.or.nhk.nhkworld.tv	NHK WORLD-JAPAN	video	e60019	p		x
+net.colorcity.kidsy	KIDSY Baby Kids Nursery	video	d000fe	p		x
+com.progdvb.progtva	ProgTV Android	video	3f85ba	p		
+pl.cyfrowypolsat.cpgo	Polsat Box Go	video	808692	p		
+my.smartech.mp3quran	MP3 Quran	music	d0953c	p		
+com.univision.android	Univision App	video	574487	p		
+com.vidaa.oemtabcontentprovider	Hisense Tab Content	video	00a8a4	p		
+com.xformgames.burninrubber5air	Burnin' Rubber 5 Air	game	d97425	p		
+kr.co.spotvnow.app	SPOTV NOW	sport	4bc3df	p		
+com.nowtv.it	NOW	video	094c51	p		
+com.Alper.SwordOfXolan	Sword Of Xolan	game	cc301b	p		
+tv.limex.brasilliteandroid	TV Brasil	video	009442	p		
+com.quanticapps.quranandroid	Quran Pro	tool	1271d9	p		
+com.channelnewsasia	CNA	news	cb141a	p		
+com.portableandroid.classicboyLite	ClassicBoy Retro Game	tool	88ab11	p		
+com.yuriy.openradio	Open Radio	music	8ecbfc	p		
+com.bitdefender.vpn	Bitdefender VPN	vpn	e90220	p		
+com.setanta.app	Setanta Sports	sport	ffd006	p		
+com.paragon.tcplugins_ntfs_ro	exFAT/NTFS for USB	tool	856079	p		
+com.telltalegames.batman200	Batman The Enemy Within	game	606d76	p		
+com.mindefy.phoneaddiction.mobilepe	YourHour	tool	45b8d0	p		
+com.tcl.tv.tclchannel	TCL Channel Plus	video	bd1713	p		
+me.seed4.app.android	Seed4.Me VPN Proxy	vpn	4d7e12	p		
+hideme.android.vpn	hide.me VPN	vpn	2aa8e0	p		
+de.benzac.msx	Media Station X	video	808692	p		
+com.fourflash.usconflict	US Conflict	game	908068	p		
+com.quanticapps.athan	Athan Pro	other	589fe5	p		
+tv.sabcplus.vod	SABC+	video	6e6949	p		
+com.boosteroidtv.streaming	Boosteroid Cloud Gaming TV	tool	443ffd	p		
+com.turner.tbs.android.networkapp	Watch TBS	video	a65972	p		
+cassian.telegram.ooa.pro	Tevegram	tool	99568b	p		
+com.kapron.ap.aicamview.tv	IP Camera Viewer	tool	034f3b	p		
+com.viettel.tv360.tv	TV360 SmartTV	video	d5242c	p		
+com.analiti.fastest.android	analiti	tool	602d7d	p		
+fi.mtvkatsomo	MTV Katsomo	video	fe3435	p		
+vpn.russia_tap2free	VPN servers in Russia	vpn	67b8eb	p		
+com.nashvpn.vpn	NashVPN	vpn	4d8bff	p		
+tv.lfstrm.smotreshka	Smotreshka	video	e3d6b2	p		
+tv.sweet.tvplayer	SWEET.TV	video	1fb4bd	p		
+com.sm.tvfiletansfer	TV file transfer & TV	tool	62aaad	p		
+com.synology.dsvideo	DS video	video	e83238	p		
+com.magikbee.kiddztube_Lite	KidsBeeTV	video	d57c6a	p		
+com.thezeusnetwork.www	Zeus	video	ff0000	p		
+de.fcbayern.android	FC Bayern München	sport	dc052d	p		
+com.jio.web.androidtv	JioSphere	tool	1dccaf	p		
+com.androtv.Bobthetrain	Bob the train	video	523792	p		
+ar.com.lichtmaier.antenas	Digital TV Antennas	tool	528be6	p		
+com.eltelon.zapping	Zapping	video	e80068	p		
+com.ddnational.prasarbharati	Bharat Hub	video	f68a02	p		
+com.moviesplus1	Movies Plus	video	1b74b9	p		
+rstream.diy.papercrafts	Paper Crafts & Origami	other	eeddbe	p		
+ma.snrt.forja.android.app	Forja	video	4d0821	p		
+com.nvidia.tegrazone3	GeForce NOW for SHIELD TV	video	76b800	p		
+com.xformgames.gokartgoair	Go Kart Go on AirConsole	game	d66219	p		
+com.fng.foxnation	FOX Nation	news	6b3152	p		
+com.flipps.fitetv	TrillerTV	video	cf2121	p		
+app.salintv.com	Salin Tv	video	ba8d20	p		
+com.eoffice.android	Teletekst	news	f80000	p		
+com.rstream.learndrawing	Learn Drawing App	tool	7ad2fa	p		
+jp.co.sharp.av.android.cocorovision	COCORO VISION	video	ca2185	p		
+com.scheler.superproxy	Super Proxy	vpn	0077b6	p		
+jp.co.sharp.av.android.cocoroguide	COCORO GUIDE	tool	bc0073	p		
+com.pikcloud.pikpak	PikPak-Safe Cloud	tool	5271f7	p		
+com.trgain.mikrogain	GAİN	video	808692	p		
+com.dilstudio.easyrecipes	Easy Recipes. Recipe Book	other	ff7902	p		
+org.hola.play	Hola VPN	vpn	fb7b48	p		
+systems.sieber.fsclock	Clock Screensaver & Widget	tool	808692	p		
+com.raven.tank.google	Tank Firing	game	958957	p		
+com.truevisions.android	TrueVisions NOW	video	ff1046	p		
+com.trueconf.videochat	TrueConf	tool	009eac	p		
+com.tv.casttv	Mirrcast TV	tool	13a6b5	p		
+com.mtv.sai	SAI	tool	619cfb	p		
+com.fysiki.fizzup	FizzUp	other	3392fd	p		
+com.radioline.android.radioline	Radioline	music	52b4f6	p		
+com.iptvBlinkPlayer	Iptv blink player	video	023f99	p		
+com.ajaxsystems	Ajax Security System	tool	808692	p		
+ptv.bein.ui	beIN SPORTS CONNECT	sport	442a77	p		
+com.proxy.fastnode	BOOST VPN	vpn	1cdaa4	p		
+com.vanyavpn.android.client	VanyaVPN	vpn	ff0412	p		
+com.banglalink.toffeetv	Toffee	video	d31496	p		
+com.thirdpresence.ruutu	Ruutu	video	01cac0	p		
+uz.telecom.telecomtv	TelecomTV	video	0063c9	p		
+com.rstream.crafts	DIY Crafts & Origami	other	759c81	p		
+com.crescentmoongames.subdivision	Subdivision Infinity	game	597dc8	p		
+com.doonung.dtv	Monomax	video	e85e36	p		
+com.bbtv.bugabootvinter	CH7ON	video	9f1714	p		
+com.edurev.upsc	UPSC IAS Syllabus	other	898f51	p		
+com.applicaster.il.ch1	Kan	news	808692	p		
+net.alarabiya.android.bo.activity	Al Arabiya	news	808692	p		
+com.madovergames.BubbleShooterOriginal	Bubble Shooter Original	game	b77928	p		
+io.moreless.tide	Tide	other	ff99a1	p		
+com.gameinsight.solitaire	Solitaire	game	b87e25	p		
+br.com.encripta.looke	Looke	video	092dbf	p		
+uz.uzinfocom.dmed	DMED	tool	2085d9	p		
+com.sidhbalitech.ninexplayer	XP IPTV Player	video	b60000	p		
+com.tcl.movieark	MovieArk	video	0095b6	p		
+mobi.lockdown.weather	Today Weather:Data	tool	fc6d54	p		
+org.universal.univer	Univer Video	video	808692	p		
+org.equalaccess.arewa24	AREWA24 ON DEMAND	video	95c83c	p		
+com.superpow.bloxorz	Bloxorz	game	8f8de1	p		
+com.fourksoft.openvpn	hidemy.name VPN	vpn	808692	p		
+vpn.turkey	VPN Turkey	vpn	d00027	p		
+com.rma.speedtesttv	Internet Speed Test	tool	e20304	p		
+ro.antenaplay.app	AntenaPlay.ro	video	e81c24	p		
+com.nvidia.shield.remote.server	SHIELD TV Remote Service	tool	73b400	p		
+com.weathergroup.localnow	BuzzFeed TV	news	869549	p		
+com.apowersoft.mirror.tv	ApowerMirror-TV Screen	tool	439cff	p		
+com.nvidia.shield.ask	SHIELD TV	tool	73b400	p		
+limex.tv.izle.canli.android	TV IZLE	video	cd0a21	p		
+com.arbelsolutions.BVRUltimate	Background Video Recorder	tool	cf1718	p		
+de.gymondo.app.gymondo	Gymondo	other	ff7f66	p		
+com.androidfung.drminfo	DRM Info	tool	e64b3d	p		
+com.dilstudio.dietrecipes	Diet Recipes	other	6bc6fc	p		
+dance.weight.loss.workout	Dance Workout for Weight	other	9c728f	p		
+com.jyaif.pewpew	PewPew	game	860000	p		
+be.rtbf.auvio	RTBF Auvio	video	fccb00	p		
+com.aljazeera360	Al Jazeera 360	video	2e317b	p		
+eu.aei.digisender.launcher	Super Smart TV Launcher	tool	808692	p		
+com.vieon.tv	VieON	video	0ad418	p		
+com.tdm.manager	TDM	tool	02b9cf	p		
+com.realmadridplay.app	RM Play	sport	100a64	p		
+com.epicchannel.epicon	EPIC ON	video	2f003e	p		
+vpn.ukraine_tap2free	VPN Ukraine	vpn	ffd500	p		
+com.rollerbush.games	The Arcade	tool	5a39ba	p		
+com.irishin.buttonsremapper	Buttons Remapper	tool	1976d1	p		
+com.androtv.autoallstars	Auto Allstars	video	ef0006	p		
+com.brasilparalelo.athena	Brasil Paralelo	video	808692	p		
+net.odasoft.xtremeslots	Xtreme Slots Vegas Casino	game	f24b02	p		
+com.mautilus.servus	ServusTV On	video	bc1212	p		
+com.gamebee.androidtv.fruitslicer	Fruit Cutter TV	game	f36107	p		
+com.noobpy.tvar	TV Abierta Argentina	video	3ab9ec	p		
+com.motovrx.bike.motorcycle.TV	MotoVRX TV Motorcycle	game	c7303e	p		
+com.pirinel.chess	Chess	game	947c61	p		
+com.tdtchannels.player	TDTChannels	video	164a96	p		
+net.alarabiya.android.alhadath	Al Hadath	news	176089	p		
+com.addatimes.Addatimes	Addatimes Web Series	video	ec1b24	p		
+com.kamal.androidtv	OneElevate TV	video	f20000	p		
+com.nousguide.android.orftvthek	ORF ON	video	808692	p		
+com.applicaster.il.babyfirsttv	BabyFirst TV	video	f4691e	p		
+com.vewd.core.browser	Web Browser	tool	f68530	p		
+cz.sledovanitv.android	SledovaniTV	video	1981c2	p		
+com.shemaroo.shemarootv	ShemarooMe	video	b2874a	p		
+hu.telekomnewmedia.android.rtlmost	RTL+ Magyarország	video	3f5cd8	p		
+com.pocketfm.toons	Pocket Saga	video	8040ff	p		
+com.synology.dsphoto	DS photo	tool	007cf0	p		
+ru.fmplay	FMPLAY	music	7214a3	p		
+com.nosixfive.verto	Cosmo Run	game	3f2c66	p		
+com.hilal.play	Hilal	video	e1cc99	p		
+jp.co.sharp.av.android.living_camera_app	SHARP Living Camera	tool	0069cd	p		
+com.rockvillegroup.vidly	Vidly.tv	video	12d0a5	p		
+com.vsemnetwork.vsemvpn	Vsem VPN	vpn	38a07b	p		
+net.jeu.freecell	FreeCell Solitaire	game	3b8642	p		
+com.zephyr.bdcast	BDCast	video	dbac3d	p		
+com.cappital.prageru	PragerU	video	f16021	p		
+com.runvpn.app	RunVPN	vpn	12294a	p		
+com.safeshellvpn	SafeShell VPN	vpn	17a74c	p		
+com.tv9news	TV9 News App	news	dc0000	p		
+com.synology.projectkailash	Synology Photos	tool	ff6f60	p		
+tv.skyship.supersimple	Super Simple	video	f4781f	p		
+ru.g000sha256.bass_booster	Bass Booster	music	9ccc64	p		
+canada.vpn	VPN Canada	vpn	ff4b55	p		
+org.interhive.sota.connect	Sota Connect	tool	edde2a	p		
+com.intigral.jawwytv	stc tv	video	4f008c	p		
+com.dish.dishdigital	mvshub	video	241839	p		
+canal.tv.en.direct.live	Chaînes TV	video	c20223	p		
+sk.styk.martin.apkanalyzer	Apk Analyzer	tool	27a697	p		
+net.biyee.onvifer	Onvier	tool	fc7c01	p		
+com.metaphase.finalvpn	Final VPN	vpn	b8151c	p		
+vpn.australia_tap2free	VPN Australia	vpn	40479b	p		
+ch.hbenecke.sunday	Sunclock	tool	888f70	p		
+it.colucciweb.vpnclientpro	VPN Client Pro	vpn	0001bd	p		
+ua.youtv.androidtv	youtv	video	bb3c26	p		
+dce.fivb.volleyballtv	VBTV	sport	c5f100	p		
+com.flixole.android	FlixOlé	video	e80032	p		
+com.webook.android	webook.com	video	f84878	p		
+com.stayfprod.awesomeradio.free	Radio Online	music	5149c0	p		
+com.rctiplus.atv	RCTI+ TV Superapp	video	15a5dc	p		
+org.toggle.vpn	Toggle VPN	vpn	0de126	p		
+com.waxrain.airplayer	AirPin STD ad	video	6ea3cd	p		
+io.recompiled.redream	redream	tool	598ae2	p		
+ai.firstorder.iptv.player.smarter.androidtv.pro	IPTV Player	video	0d78ff	p		
+com.skysky.livewallpapers	Weather Live Wallpapers	tool	90958c	p		
+com.AbyxEntertainment.BubbleShooterMonkeyRescue	Games & Puzzle	game	bc45aa	p		
+ro.heykids.povesti.desene.app	Bedtime Stories	other	3bb7e3	p		
+de.twokit.video.tv.cast.browser.sony	TV Cast	tool	00beff	p		
+com.rz.night.player	Night Video Player	video	b2fe66	p		
+com.chennaigames.mrracer.carracing	MR RACER	game	b4844d	p		
+com.ddm.qute	Qute	tool	5af536	p		
+com.softmedia.receiver.lite	AirReceiverLite	tool	808692	p		
+com.gmail.nihilculpa	Draw from a paper bag	video	dd8474	p		
+com.mvas.stb.emu.free	StbEmu	video	8bc34a	p		
+com.xformgames.sniperteamair	Sniper Team 3 Air	game	b18a5c	p		
+ai.bebra.android.client	Bebra VPN	vpn	6333ba	p		
+com.riatech.cakerecipes	Cake Recipes & Decorating	other	9f7b31	p		
+com.direwolfdigital.Phoenix	Eternal Card Game	game	7967c2	p		
+app.kismyo.vpn	Symlex VPN	vpn	cd1d24	p		
+com.portableandroid.classicboy	ClassicBoy Pro	tool	3700b3	p		
+net.jeu.morpion	Tic-Tac-Toe	game	808692	p		
+com.androtv.kidstv	Kids TV	video	bb9a1f	p		
+cz.tvprogram.lepsitv	Lepší.TV	video	fb3d00	p		
+com.plexapp.mediaserver.smb	Plex Media Server	video	e9ae00	p		
+com.thmanyah.shasha.tv	Thmanyah	video	808692	p		
+pt.sporttv.app.androidtv	sport tv	sport	fce900	p		
+com.axonista.threeplayer	Virgin Media Play	video	ec0000	p		
+org.amnezia.awg	AmneziaWG	vpn	aaac73	p		
+tv.maxplayer.android	MaxPlayer	video	fb9e00	p		
+com.turner.trutv	truTV	video	b9eb20	p		
+com.runntv	RunnTV	video	d32c28	p		
+com.hgtv.watcher	HGTV GO-Watch with TV	video	13a9c1	p		
+com.foodnetwork.watcher	Food Network GO	video	e4023b	p		
+com.aaonxt.android	Aaonxt	video	db8e01	p		
+com.pvpn.privatevpn	PrivateVPN	vpn	9b56b7	p		
+com.mycanal.golive.myanmar	CANAL+ Myanmar	video	3c3c3c	p		
+com.kyivstar.tv.androidtv	Kyivstar TV	video	bced05	p		
+com.neulion.smartphone.btn2go.android	B1G+	sport	1780c9	p		
+com.vtvcab.onTV	VTVcab ON Dành Cho TV	video	f30006	p		
+de.herber_edevelopment.m3uiptv	M3U IPTV	video	fea34f	p		
+com.wnba.centercourt	WNBA	sport	f94c00	p		
+com.retroarch.aarch64	RetroArch Plus	tool	808692	p		
+com.resetgame.vegaspool	Vegas Pool Sharks Lite	game	978363	p		
+germany.vpn	VPN Germany	vpn	ff6855	p		
+com.gsgroup.tricoloronline	Триколор Кино и ТВ	video	0144d7	p		
+com.pelmorex.WeatherEyeAndroid.tv	The Weather Network TV App	tool	ffe73f	p		
+net.colorcity.leaandpop	Lea & Pop	video	b51e11	p		
+com.amd.link	AMD Link	video	dc0833	p		
+com.roysolberg.android.developertools	Developer Tools	tool	a4c53c	p		
+dil.diet_food	Healthy Weight Loss	other	79ae00	p		
+kz.dasm.otautv	Galam TV	video	dc2b1c	p		
+eu.smartxmedia.com.bulsat	BulsatcomTV	video	ed1e26	p		
+com.swisscom.tv2	Swisscom blue TV	video	2a5a96	p		
+com.globecast.tve.ortn	RTN Télé Sahel	video	bd7d52	p		
+vpn.thailand	VPN Thailand	vpn	a51931	p		
+com.passionflix.app	Passionflix	video	680202	p		
+stream.tv.online	TV Stream	video	08006b	p		
+ru.iptvportal.stb	IPTVPORTAL	video	003399	p		
+limehd.ru.ctvshka	Эфир ТВ +	video	ff1e5c	p		
+com.orbitv.io	Orbitv	video	e16c22	p		
+se.mtg.freetv.nova_bg	Nova Play	video	2da2eb	p		
+com.divmob.epicheroeswar.en.freemium	Epic Heroes War Premium	game	9419cc	p		
+ag.video_solutions.wedotv	Films	video	c4171a	p		
+iptv.app	Smart IPTV	video	a64a72	p		
+com.neoyantra.airplaymirror.airplaymirrorappdemo	AirPlayMirror Lite	tool	0984b6	p		
+com.eset.etvs.gp	ESET Smart TV Security	tool	03909c	p		
+com.zdworksinc.bluetoothtvscanner	Bluetooth Scanner for ATV	tool	5428a8	p		
+com.superthomaslab.hueessentials	Hue Essentials	tool	c33a74	p		
+com.toolboxott.winplay	Win Play	video	fe5401	p		
+tbn_mobile.android	TBN+ Christian Streaming	video	808692	p		
+academy.learn.piano	Learn Piano	music	fa746e	p		
+com.zuperplugins.addons	Zuper TV	tool	011e66	p		
+com.iptvstreamer.iptvstreamerpro	IPTV Streamer	video	ba9b59	p		
+com.cryart.sabbathschool	Sabbath School & PM	other	0561c8	p		
+com.matrena.vpn	Kesha VPN	vpn	ed3142	p		
+com.free.vpn.planet.tv	Planet Free VPN	vpn	c36721	p		
+com.ubnt.unifi.protect	UniFi Protect	tool	0050c5	p		
+com.ims.widekhaliji	Wide	video	c79f3f	p		
+net.torguard.openvpn.client	Private & Secure VPN	vpn	101131	p		
+com.macpaw.clearvpn.android	ClearVPN	vpn	b447ca	p		
+com.tennistv.cdtv	Tennis TV	sport	35432d	p		
+com.techcraeft.kinodaran	Kinodaran	video	f0ce00	p		
+com.musicapp.lyra	Lyra	music	37e26e	p		
+com.kableone.tveverywhere	KableOne	video	ce1b23	p		
+com.seraphic.metaxplay	Metax TV	video	9c3bc7	p		
+com.htlabs.ottplay	OTTplay	video	290751	p		
+com.nosixfive.nemesis	Jump Drive	game	a4636b	p		
+com.rsupport.rs.activity.rsupport	MobileSupport	tool	0ead95	p		
+jp.co.cyber_z.openrecviewapp	mellow-fan	video	ae47d6	p		
+com.aajtak.tv	Aaj Tak News	news	cb1616	p		
+cz.o2.domobilu	O2 Knihovna	music	2659e4	p		
+com.popoko.weiqi	Go	game	c28237	p		
+com.freeairytv.android	AiryTV Movies & TV	video	7792f8	p		
+com.wardrumstudios.auralux2	Auralux	game	3146ba	p		
+com.fox.fts.android	FOX LOCAL	news	001d4b	p		
+dance.weightloss.workout	Dance Workout	other	f02360	p		
+com.quranic_recitations_collection	Quran Recitation	music	c99714	p		
+com.kancha.lanka	Kanccha Lannka	video	bf0f00	p		
+com.sand.aircasttv	AirDroid Cast TV	tool	43ce7c	p		
+hr.hrt.hrti	HRTi OTT	video	983434	p		
+com.tikilive.live	TikiLIVE	video	005fc0	p		
+co.albox.cinematv	Cinema Box	video	84171c	p		
+com.astrill.astrillvpn	Astrill VPN	vpn	36468d	p		
+com.tritonesoft.playlasvegas	Play Las Vegas	game	c027ba	p		
+com.seekee.cloud.tv	Seekee	tool	1673ff	p		
+com.gamebee.androidtv.soccer	Ultimate Football	game	b24b25	p		
+com.fox.weather	FOX Weather	tool	bc212f	p		
+org.byutv.android	BYUtv	video	0056b6	p		
+com.angel.tv	Angel	video	808692	p		
+com.wb.wbtvdistribution	WBD Screeners	video	f8c010	p		
+com.etvwin.androidtv	ETV Win	video	c30202	p		
+com.uefa.uefatv.androidtv	UEFA.tv	sport	011241	p		
+com.epic.docubay	DocuBay	video	d12327	p		
+uz.comnet.tvcomstb	TVCOM	video	d70145	p		
+com.epopeiagames.monsterparty	Mega Monster Party	game	957a6e	p		
+air.net.machinarium.Machinarium.GP	Machinarium	game	d8ad57	p		
+org.supertuxkart.stk	SuperTuxKart	game	bc4926	p		
+com.nex.tsportstv	T Sports	sport	af0116	p		
+com.otty.androidtv	FreeTV	video	92c64e	p		
+com.upfaithandfamily	UP Faith & Family	video	769179	p		
+com.jellybean.magictvbox	Magic TV Box	video	183b6d	p		
+com.markspace.retro	Argon	game	808692	p		
+com.bd.tamashatv	Tamasha	video	808692	p		
+tv.pilipinalive.app	Cignal Play	sport	fb0012	p		
+com.pixelbite.sm3	Space Marshals 3	game	57a299	p		
+com.ib.player	Ib Player	video	912528	p		
+com.chennaigames.stuntmania.androidtv	MR Stunt Mania	game	b87a69	p		
+com.vakko.power	PowerApp	music	493763	p		
+com.brouken.player	Just	video	41dc87	p		
+com.kekvpn.app	KekVPN	vpn	7edd3d	p		
+com.travelchannel.watcher	Travel Channel GO	video	d9b361	p		
+com.magictv.player	MagicTV Player	video	2c5c43	p		
+com.tm.replica	Replica Screen Mirror from	tool	ed2a82	p		
+com.headupgames.bridgeconstructorportal	Bridge Constructor Portal	game	b98134	p		
+com.bo.fotoo	Fotoo	tool	808692	p		
+th.co.persec.bullvpn	BullVPN	vpn	98a694	p		
+com.rstream.piano	Piano Lessons	music	6035b9	p		
+com.toongoggles.tv	Toon Goggles	video	2a3270	p		
+com.maximumsoft.domashniy	Domashniy TV Channel	video	e04aa3	p		
+com.net.iptv	Net ipTV	video	808692	p		
+com.sugarapple.workout	Workout At Home	other	48a1ff	p		
+vpn.uae	VPN UAE	vpn	81a408	p		
+com.redshieldvpn.app	Red Shield VPN	vpn	3c3b6b	p		
+com.keshet.mako.VODAndroidTV	+12	video	3e3059	p		
+com.ddm.iptoolslight	WiFi Tools & Analyzer	tool	0090e9	p		
+com.tivo.android.comhem	Tele2 Play	video	a3a3a3	p		
+com.Elecont.WeatherClock.free	Weather forecast	tool	426fc8	p		
+com.singa.client	Singa	music	808692	p		
+com.sspt.aol	Art of Living Meditation	other	f48820	p		
+tv.one.ott.channel	TV One	video	ff4700	p		
+dk.logisoft.snipergame	Wild West Sheriff	game	1d5f93	p		
+com.wwwurduflixcom	Urduflix	video	b52a30	p		
+com.github.supertvlauncher	TV Launcher	tool	a19e6d	p		
+com.riatech.fitberry	Healthy Recipes	other	bb802b	p		
+t.yi.erthybrid	ERTFLIX	video	d3266b	p		
+com.atypicalgames.radiationislandfree	Radiation Island Free	game	9dbc0b	p		
+com.ezviz.tv	EZVIZ TV	video	a08d5c	p		
+video.laminar.tv.chaupal.android	Chaupal	video	e71947	p		
+com.guildsoftware.vendetta	Vendetta Online	game	87b5a1	p		
+cz.tmobile.tvgo	MAGENTA TV	video	ed1383	p		
+com.gamebee.androidtv.mototrafficrider	Stunt Extreme	game	ac9496	p		
+tv.vhx.sodere	Sodere	video	95ab97	p		
+de.zdf.mediathek.tivi	ZDFtivi-App	video	e29e23	p		
+com.strongvpn	StrongVPN	vpn	ecba47	p		
+com.ultrahindi.android	Ultra Video	video	b77563	p		
+com.snapwood.photos2	PixFolio	tool	ae8087	p		
+uk.co.powgames.gamecondiag	Game Controller Tester	tool	c472a3	p		
+com.hintsolutions.raintv	TV Rain	news	d83a88	p		
+com.appvpn.super.unlimited.proxy.secure.x.fast.unblock.free.android	App VPN	vpn	628575	p		
+jp.co.medialogic.usbmounter	MLUSB Mounter	tool	2e7a92	p		
+com.iptvstreamsolutions.iptvplus	IPTV Plus	video	f82c32	p		
+org.xjiop.vkvideoapp	VideoApp for VK	video	4e779c	p		
+com.abide.magellantv	MagellanTV Documentaries	video	43d9ea	p		
+com.player.bear	Fluid Video Player	video	557dcf	p		
+com.canela.ott.tv	Canela.TV	video	d02123	p		
+com.littlstar.android	Rad TV	video	31004b	p		
+net.fetnet.fetvod.tv	friDay TV	video	0089f8	p		
+com.gamebee.androidtv.superracing	Master Racer	game	f1681c	p		
+com.softmedia.receiver.castapp	CastReceiver	tool	f37b2f	p		
+de.twokit.roku.tv.remote.control	Remote + LG, Roku, Fire TV	tool	00beff	p		
+ott.durioo1	Durioo	video	fc7d02	p		
+com.homesoft.usb.camera	USB Camera Viewer	tool	f00606	p		
+com.smamolot.gusher	Gusher	video	ecee49	p		
+com.neotv.app	Live TV Channels on NeoTV+	video	b10e86	p		
+it.la7.it	La7Play	video	e8631e	p		
+com.tvt.supercamplus	SuperCam Plus	tool	3875c7	p		
+com.telemundoatlanta.id2879	Telemundo Atlanta	news	c40f33	p		
+iptvplayer.m3ustream	Reel IPTV Player	video	2e0d91	p		
+com.abclocal.wabc.news	ABC 7 New York	news	003ca8	p		
+com.future.ryanandfriends	Ryan and Friends	video	fbe800	p		
+laola1.wrc	Rally TV Streaming	sport	ea4d31	p		
+dil.cook_recipe	Oven Recipes	other	ea090d	p		
+uz.i_tv.player.tv	iTVuz	video	47e004	p		
+io.bbstud.pkc	Poker Championship	game	89695f	p		
+com.gpl.rpg.AndorsTrail	Andor's Trail	game	b17a70	p		
+com.pakdata.qurantv	Quran Majeed TV	video	808692	p		
+com.safariflow.queue	O'Reilly	other	e4400c	p		
+vn.com.tms.sonyflix	HTVC	video	307c99	p		
+com.hit.evenoddtemple	Even Odd Temple	game	91ad9e	p		
+com.mca.iptvplayer.new	Xtream IPTV	video	2d1ac7	p		
+com.release.aryzaptv	ARY Plus	video	a0fd00	p		
+net.nugs.multiband	nugs	music	ac2bfb	p		
+com.twoergo.foxbusiness	Fox Business	news	123666	p		
+com.onestudio.freemovieplus	Movies +	video	64f9cf	p		
+net.comeandsee.ott.thechosen	The Chosen TV	video	808692	p		
+religious.connect.app	Hari Om	other	ff8e11	p		
+com.pitelevision.tapmadtv	tapmadTV	video	25a865	p		
+com.trespixels.flixlatino	FlixLatino	video	c1025d	p		
+org.thitsarparami.app	Thitsarparami	other	637756	p		
+com.mobincube.tv_espana.sc_EZP3ZC	TV España	video	ffc700	p		
+com.ug.eon.android.tv	EON TV	video	6396dd	p		
+com.hit.neonjump	Neon Jump	game	29a6b9	p		
+nl.streamgroup.skylinkcz	Skylink Live TV CZ	video	ff0e00	p		
+com.playmania.quizmania	QuizMania	game	e9691b	p		
+com.novoda.dch	Berliner Philharmoniker	video	ffcc00	p		
+com.nodramavpn.android	NoDramaVPN	vpn	5c8244	p		
+com.kurdapps.iqtv	InTv+	video	d4152b	p		
+vpn.france	VPN France	vpn	ff4b55	p		
+tv.vhx.worldofwonder	WOW Presents Plus	video	f47f20	p		
+com.bitel.tv360.tv	TV360	video	d93c35	p		
+com.waxrain.airplayer2	AirPin PRO ad	video	6ea3cd	p		
+com.skippy.cricket.cricvrx.tv	CricVRX TV	game	0cc100	p		
+com.leosfortune	Leo's Fortune	game	5d945a	p		
+com.brkchen.music	Radon Tunes	music	f84c57	p		
+app.protasovvpn.com	Protasov VPN	vpn	808692	p		
+com.yango.saft.tv	Yango Play	video	ca2def	p		
+com.dotcomlb.dcn	Dubai+	video	a78cb8	p		
+com.worldrugbypass.app	RugbyPass	sport	ed3800	p		
+de.ozerov.fully	Fully Kiosk Browser	tool	1302f0	p		
+hu.myonlineradio.onlineradioapplication	MyOnlineRádió	music	533453	p		
+com.balkantviptv.balkantviptvbox	IBTV v2	video	5b50eb	p		
+com.snapwood.smugfolio	SmugMug	tool	00f28d	p		
+com.vpn.fastestvpnservice	FastestVPN	vpn	315bd4	p		
+org.ppsspp.ppssppgold	PPSSPP Gold	tool	534820	p		
+com.phonegap.voyo	VOYO.si	video	6e32dc	p		
+com.remote.androidtvremote	TV Remote	tool	808692	p		
+ch.srgssr.playsuisse.tv	Play Suisse	video	8c042c	p		
+com.downloader.tv.installer.xapk	Downloader TV	tool	f37623	p		
+com.smartboxtv.nunchee.android.liga1play	L1 MAX	sport	e72b42	p		
+com.navwonders.hangman.es	El Ahorcado	game	8eb52b	p		
+com.smartboxtv.nunchee.fanatiz	Fanatiz	sport	ff3200	p		
+brownmonster.app.game.rushrally3	Rush Rally 3	game	956b84	p		
+com.supercookie.speed.android	Thug Racer	game	6f83a9	p		
+net.smart_stb.app	Smart STB	video	147ace	p		
+com.makersoft.uyaniktv	Uyanık TV	video	8d0136	p		
+com.ultrastream.ultraxcplayer	Ultra XP Player	video	bf3e2b	p		
+com.pirinel.blaze	Blaze	video	d96005	p		
+com.holden.radio	Radio ON-Radio	music	850427	p		
+com.jellytelly	Minno	video	bd784a	p		
+com.riatech.easyrecipes	Simple Recipe App For You	tool	d4a82a	p		
+com.mk.tv.gallery	Gallery Mode	tool	1aaedb	p		
+com.gameflix.robcast	Robcast	tool	2a40ff	p		
+net.pop.balloon	Balloon pop	game	a09d7d	p		
+com.palenquetv	PRONYR TV	video	ff0000	p		
+dil.healthy_recipe	Healthy Recipes & Meal	other	ffcb00	p		
+cl.megamedia.megago.tv	Mega GO TV	video	242aa4	p		
+com.curiosity.curiositystream.androidtv	Curiosity Stream	video	eba740	p		
+ch.rts.player	Play RTS	video	b1001c	p		
+com.exceptionullgames.election.knockout	Election Year Knockout	game	638f89	p		
+com.sightsound	Sight & Sound TV	video	bb8643	p		
+com.mediabay.tv	Mediabay для Smart TV	video	988d5b	p		
+com.abclocal.kabc.news	ABC7 Los Angeles	news	003ca9	p		
+vn.vnpt.ONEHome	ONE Home	tool	3c8ee2	p		
+com.shatelland.namava.tv	Namava	video	0c77da	p		
+ott.nowthatstv	Now Thats TV	video	ce5f51	p		
+by.stari4ek.tvirl	TVirl. IPTV	video	d9b518	p		
+com.rcmx.supertv	SUPER TV PLAYER	video	4e7aa4	p		
+com.pecana.iptvextremepro	IPTV Extreme Pro	video	1564c0	p		
+com.spycorp.tvmemorycleaner	TV Memory Cleaner	tool	4d9028	p		
+com.yippeeentertainment	Yippee TV	video	641cdb	p		
+appnovatica.tv	OTT TV	video	2466a0	p		
+not.a.bug.tvmail	TVmail	tool	ef7775	p		
+bo.entel.android.itvfusion.devices	ENTEL TV SMART	video	029b40	p		
+com.universal.manager	XAPK Installer APK	tool	a18a5b	p		
+com.abclocal.ktrk.news	ABC13 Houston	news	003ca8	p		
+iptv.smarters.plus	IPTV Smarters Plus	video	7800fb	p		
+com.supono.fluttergame	IMPOSTER	game	4932b0	p		
+com.abclocal.wpvi.news	6abc Philadelphia	news	003ca8	p		
+com.sencatech.iwawa.iwawakids	iKids	video	8d8870	p		
+org.diasurgical.devilutionx	DevilutionX	game	fc0000	p		
+com.atypicalgames.radiationcityfree	Radiation City Free	game	ea6806	p		
+de.cyberdream.iptv.tv.player	dream Player IPTV	video	057755	p		
+com.blancvpn.app	BlancVPN	vpn	3183ff	p		
+com.soul.tv	Soul TV	video	1d4493	p		
+com.delta.airplayreceiver	AirCast	tool	1c74fc	p		
+iptvpro.smarters.player	IPTV Pro	tool	6e28c6	p		
+com.v2ray.client	V2ray VPN Client	vpn	6d3939	p		
+com.goodbenya.developer.be_free_vpn	BeFree VPN	vpn	f4ad4b	p		
+net.odasoft.xtremevegas	Xtreme Vegas Classic Slots	game	983683	p		
+com.vectorunit.silver.googleplay	Riptide GP	game	d72024	p		
+com.stevenclift.tvnews	News Channels	news	3a5897	p		
+com.abpnewslive	ABPLIVE TV App	news	f00000	p		
+net.odasoft.xtremebingo	Xtreme Bingo! Slots Bingo	game	d27b25	p		
+hr.envizia.letihome	LetiHome TV Launcher Lite	tool	5f84ce	p		
+com.ammo.runtime.tv	Runtime	video	f4cc1f	p		
+com.Tv.Receiver.phonetotv.casting.screenmirroring.Recievertv	Screen Mirroring Receiver	tool	2459ff	p		
+com.riatech.dessertrecipes	Dessert Recipes & Planner	other	fcc3ac	p		
+com.castify.tv	Castify	tool	2be376	p		
+com.rlaxxtv.tvapp.atv	Whale TV+	video	808692	p		
+com.skyjos.apps.fileexplorerfree	Owlfiles	tool	6c9d9e	p		
+com.vht.androidtv	Viettel Home	tool	ee0033	p		
+com.emulator.fpse	FPse	tool	808692	p		
+dk.logisoft.digger	Digger Dan & the Mine	game	bd6922	p		
+com.oneclickvpn.android	1ClickVPN	vpn	5d5183	p		
+kr.co.afreecatv.atv	SOOP	video	08b1f9	p		
+net.reichholf.dreamdroid	dreamDroid	tool	808692	p		
+nl.streamgroup.skylinksk	Skylink Live TV SK	video	ff0e00	p		
+com.cybercat.adbappcontrol.tv	ADB TV	tool	00d5c9	p		
+cz.masterapp.annie3	Annie Baby Monitor	tool	45e7db	p		
+ch.dnastudios.towerofbabel	Tower of Babel	game	628231	p		
+com.sbgtv.stirr	STIRR	video	ffd93a	p		
+me.devinco.smarteach.en	Learn English words	other	9b1940	p		
+cl.mundogo.atv	MundoGo TV	video	227c7a	p		
+com.earthflare.android.radioparadisewidget.gpv2	Radio Paradise	music	efb13e	p		
+net.cme.voyo.cmebg	VOYO.bg	video	6e32dc	p		
+navwonders.com.speedtest	Network Speed Test	tool	49565a	p		
+com.arcelik.smartremotecompanion.remoteasy	RemotEasy	tool	448aa1	p		
+com.trexvpn	T-Rex VPN	vpn	05aac7	p		
+com.activetheoryinc.BitGym	BitGym	other	277fd1	p		
+dil.pie_recipe	Cake and Baking Recipes	other	ef9999	p		
+com.gamepad.gamepadapp	Gamepad	tool	4b48c6	p		
+com.xite.musicvideos	XITE	music	960064	p		
+com.htf.naxi	Naxi Player	music	1e76a3	p		
+hr.rtl.play.android	VOYO.hr	video	6e32dc	p		
+com.strikewing.GG_green	Strike Wing	game	436a9a	p		
+com.skyisland.game.chess3dfree	World Of Chess 3D	game	f8a710	p		
+app.zeniptv.mobile	Zen IPTV Player	video	939ef4	p		
+com.inxile.BardTale	The Bard's Tale	game	e0a730	p		
+es.rtve.playradio	RNE Audio	music	cf1a30	p		
+com.dcsapp.iptv	NexTv IPTV player	video	6f64c5	p		
+com.weathergroup.twc	The Weather Channel	tool	01d6fd	p		
+de.fitzood.radio.tv	Radio	music	808692	p		
+com.BitofGame.BikeTricksMineStunts	Bike Tricks	game	897551	p		
+com.tisolution.tvplayerandroid	TV Player	video	ff0166	p		
+com.gamebee.androidtv.officerunner	Office Rush 3D	game	8f6652	p		
+com.papenmeier.wifibabymonitor.free	WiFi Baby Monitor	tool	75ac64	p		
+com.alliptvplayernew.alliptvplayeriptvbox	All IPTV Player	video	1ed1d0	p		
+my.com.tonton.screen	Tonton	video	e2264a	p		
+com.pigeoncast.screen.mirroring.android.tv	PigeonCast	tool	0fa6bd	p		
+com.ewtn.truthandlife	EWTN	video	e00024	p		
+com.yablio.torrentium	Torrentium TV	tool	8f45c2	p		
+com.simplysouth.tv.android	Simply South	video	ef0640	p		
+com.usastreamingtv.vpn	Ustreaming VPN	vpn	689b86	p		
+com.maxstream.tv	MAXStream	video	ff0025	p		
+com.vettv	VET Tv	video	808692	p		
+com.myiptvonline.implayer	iMPlayer TV IPTV Player	video	d0102e	p		
+com.cosmickids	Cosmic Kids Yoga	other	046acf	p		
+com.renderedideas.flightsimulator.tv	Flight Simulator	game	72adbf	p		
+com.playonrecorder.cloudapp	Streaming DVR	video	11bbed	p		
+com.airtek.smarttv	Airtek TV	video	808692	p		
+com.zeenews.tv	Zee News Live TV	news	e3282f	p		
+com.luabingo	Lua Bingo Online & Offline	game	f8b502	p		
+com.kihno.kihnoplay	KiTplayer	music	0266fe	p		
+com.snapwood.gfolio	gfolio	tool	039c61	p		
+com.mawaqit.androidtv	MAWAQIT	other	490094	p		
+com.appone.radio.world	Radio World	music	7e9c6c	p		
+com.rcn.android	RCN Total	video	00aab8	p		
+com.latto.tv.dogtv	DOGTV	video	fe8017	p		
+com.fashiontv.multistream.fashiontvplus	FTV+ Fashion	video	006fe8	p		
+com.playdigious.evoland2	Evoland 2	game	a7858c	p		
+net.vypn.app	VYPN	vpn	808692	p		
+com.abclocal.wls.news	ABC7 Chicago	news	003ca8	p		
+me.efesser.flauncher	FLauncher	tool	808692	p		
+com.ddm.ethwork	Ethwork	tool	00bb59	p		
+tv.willow	Willow	sport	00b388	p		
+app.symfonik.music.player	Symfonium	music	df2627	p		
+com.gamebee.androidtv.f1	Formula Racing	game	8d5451	p		
+com.abyxentertainment.BricksBreakerPro	Games Ball	game	ac7c6d	p		
+volant.intlplus	Intl+	news	cf2023	p		
+com.logicui.tvbrowser2	LogicUI TV Browser	tool	bb4949	p		
+dk.yousee.tv.leanback	YouSee Play	video	00db00	p		
+com.digitalapps.worldradios	World Radios	music	2196f3	p		
+dw.com.androidtv.live	DW	news	00b4ff	p		
+com.zhixin.atvchannel	Nebula Manager	tool	db224d	p		
+net.colorcity.tralala	TraLaLa	video	829386	p		
+com.speed.chromecast	WifiSpeed	tool	5d98dc	p		
+com.blade.shadowcloudgaming	Shadow PC	video	3861d2	p		
+jp.fastv.gtv.tvapp	Fast TV	video	176fb8	p		
+com.motorvision.ott.tv	Motorvision	video	fad402	p		
+com.tencent.qqlivei18n.us	Tencent Video	video	76b777	p		
+aerobics.workout.weightloss	Aerobic Dance Workout	other	a97885	p		
+net.odasoft.xtremechina	Golden Spin	game	dc3303	p		
+io.bbstud.bjc	Blackjack Championship	game	5a5e69	p		
+com.silvercrk.spades_free	Hardwood Spades	game	fd9100	p		
+com.rma.ludosuperking	LUDO Super King	game	9e9b73	p		
+in.oneplay	OnePlay Cloud Gaming & PC	tool	a430af	p		
+com.zaneschepke.wireguardautotunnel	WG Tunnel	vpn	808692	p		
+com.riatech.crockpotrecipes	Crockpot Recipes Meal Plan	other	fc9d6b	p		
+org.videolan.vlcbenchmark	VLC Benchmark	tool	fe921b	p		
+com.aeroshark333.artofearthify	AoE	tool	5f6788	p		
+com.skippy.jet.air.strike.mission.tv	FlyVRX Fighter Jet TV	game	6d8aae	p		
+brownmonster.app.game.rushrally2	Rush Rally 2	game	9b4a42	p		
+webtools.ddm.com.webtools	Web Tools	tool	b62222	p		
+deckers.thibault.aves	Aves Gallery	tool	979883	p		
+com.magikbee.google_kidsbeetv_songs	TinyBee	video	b7889d	p		
+com.vidangel.drybarcomedy	Dry Bar Comedy+	video	262a6e	p		
+au.com.dok.mjd.mpfjwb	Media Player for JW	video	3998be	p		
+ntertainment.BrickBreakerMania	Brick Breaker	game	572989	p		
+com.vs.vsplayer	Vstro Player	video	3bb2f4	p		
+se.telia.androidtv.launcher	Telia Play Box	video	9809e2	p		
+com.twentyfouri.androidtv.hidive	HIDIVE	video	43cff7	p		
+com.nbcast.wirelessscreen	MagiCast	tool	f36363	p		
+de.unboundtech.defyxvpn	Defyx VPN	vpn	808692	p		
+tv.startupshow.android	Startup Show	video	1777c3	p		
+com.alexvas.dvr.pro	tinyCam Monitor PRO for IP	tool	902b2a	p		
+ks.video.box	VideoBox	video	f9433e	p		
+it.sole24ore.radio24	Radio 24	news	67d02b	p		
+com.jtv.dovechannel	Dove Channel	video	f7c0bc	p		
+com.aetn.aetv.watch.androidtv	A&E	video	808692	p		
+com.noobpy.tvpy	TV Abierta Paraguay	video	0d47a0	p		
+an.Radio80	80s Music Radio	music	bc48cd	p		
+com.hearst.android.tv	Very Local	video	00d1ec	p		
+org.radioplayer.androidtv	Radioplayer	music	cf1f36	p		
+streambox.BlueiPTV	BlueiPTV	video	11ccf0	p		
+com.nickstamp.mexicotv	TV Mexico HD Lite	video	388e3c	p		
+com.yablio.realdebridtv	Unreal Debrid	video	00a680	p		
+de.renewahl.all4hue	all 4 hue for Philips Hue	tool	ce8d34	p		
+ott.usatvmax	Armflix	video	e4672b	p		
+com.bkfc	Bare Knuckle TV	sport	f7d039	p		
+com.segvic.mojatv	Moja webTV	video	808692	p		
+com.kfaraj.launcher	Launcher	tool	008779	p		
+com.mt.turkeytv	Turkey TV	video	e30a17	p		
+com.one4kids	One4kids TV	video	85868d	p		
+tv.tivi.karaoke	Tivi Karaoke	music	ff0000	p		
+tv.fourgtv.video	4gTV	video	e5660c	p		
+com.astonio.nightlight	Night Light	tool	f99c13	p		
+com.lgi.upcch	Sunrise TV	video	da291c	p		
+com.oskolkhan.app	Oskolkhan	video	f8d864	p		
+com.kgurgul.cpuinfo	CPU Info	tool	808692	p		
+de.j4velin.ultimateDayDream	Lucid	tool	317a9e	p		
+com.appkanalddrama	Kanal D Drama	video	5a94c3	p		
+cz.ceskatelevize.ivysilani.tvapp	iVysílání České televize	video	f39195	p		
+com.riatech.diabeticrecipes	Diabetic Recipes App	tool	967426	p		
+com.rcreations.WebCamViewerPaid	IP Cam Viewer Pro	tool	808692	p		
+com.zhixin.nebulaplay	Nebula Play	tool	c81c1c	p		
+com.arcelik.chatbot	AI Chat	tool	02888c	p		
+me.vipa.app	VIPA	video	f59b2b	p		
+com.mtv.desktopManager	DesktopManager	tool	b7ab8b	p		
+com.nickstamp.tvradio_gr	Greek TV Live & Radio	music	0db58a	p		
+com.hottestiptv.hottestiptvbox	HOTTEST IPTV	video	6b97ba	p		
+de.stimmederhoffnung.hopechannel	Hope Channel	video	617c6a	p		
+com.syncbak.zeam	Zeam	video	7bdf8b	p		
+ro.myonlineradio.onlineradioapplication	MyRadioOnline	music	6d2646	p		
+net.damota.android.tvcalibration	TV Calibration	tool	0010ee	p		
+ie.bytes.tg4.tg4videoapp	TG4+	video	ff126c	p		
+com.rstream.kidscrafts	Kids Crafts & DIY Projects	other	b05683	p		
+com.wesoproiptvpro.wesoproiptvproiptvbox	WESOPRO IPTV PRO	video	7d4e90	p		
+com.cmgdigital.wsbtvhandset	WSB-TV News	news	fac40a	p		
+nz.co.dishtv.FreeviewLiveTV	Freeview Streaming TV	video	d22151	p		
+com.scoreholio.android	Scoreholio	sport	81205f	p		
+com.cricbuzz.android.tv	Cricbuzz	sport	00b388	p		
+nl.streamgroup.vlaanderen	TV VLAANDEREN	video	ff0f00	p		
+com.freeguardvpn.app	FreeGuard VPN	vpn	4946ef	p		
+net.easyjoin.applauncher	SideApps	tool	e81e63	p		
+com.GameJuice.Flip.Clock	Flip Clock	tool	808692	p		
+com.goosevpn.gooseandroid	GOOSE VPN	vpn	fe8111	p		
+app.wako	wako	video	4c8cbd	p		
+com.tellofilms	Tello Films	video	f8a51a	p		
+dev.dworks.apps.anexplorer.free	File Explorer	tool	4284f4	p		
+ar.myonlineradio.onlineradioapplication	MyRadioEnVivo	music	5a5275	p		
+uy.com.antel.androidtv.veratv	AntelTV	video	00e0d1	p		
+se.hedekonsult.sparkle	Sparkle TV	video	85839e	p		
+com.smart.television.launcher	Smart Tv Launcher	tool	40356c	p		
+com.kahf.kids	Kahf Kids	video	a68cb3	p		
+com.teracom.dk.boxerplay	Norlys Play	video	ec0812	p		
+com.smartersiptvpro.player	Smarters IPTV Pro	video	3a2ac0	p		
+com.code.next	NEXT+	video	a8dd5d	p		
+com.brightcreations.mbcradio	MBC MOOD	video	ec174f	p		
+pt.iol.tviplayer.androidtv	TVI Player	video	889267	p		
+com.dramafever.docclub	Sundance Now	video	f7bd2a	p		
+com.namecheap.vpn	FastVPN	vpn	ee783d	p		
+com.silicondust.view	HDHomeRun	video	4dc800	p		
+com.pandavpn.tv	PandaVPN TV	vpn	62c775	p		
+com.thundernettvgo.android	Thundernet TV GO	video	1b7281	p		
+com.deepakpk.tvexplorer	TvExplorer	tool	3494d5	p		
+com.Hydraprimeonline	Hydra Prime	video	808692	p		
+com.arcelik.smartremotecompanion.grundig	Grundig Smart Remote	tool	808692	p		
+com.hudl.fanexperience	Hudl Fan	sport	808692	p		
+com.play.playnow.tv	PLAY NOW	video	4d2d81	p		
+com.fullmoonfeatures	Full Moon Features	video	568886	p		
+com.altamirano.fabricio.tvbrowser	TV Browser	tool	9abbf8	p		
+com.abclocal.wtvd.news	ABC11 North Carolina	news	003ca9	p		
+app.norka.io	Норка	vpn	7ed341	p		
+com.androtv.thekidschannel	The Kids Channel	video	ffe814	p		
+au.com.radioapp	RadioApp	music	a11bad	p		
+py.tv.tigosports	Tigo Sports TV Paraguay	sport	feb40d	p		
+com.magikbee.google_kidsbeetv_learning	Kids Learning	other	e47f43	p		
+com.bulsat.android.bbox	b.box app	video	e41b23	p		
+psplay.grill.com	PXPlay	tool	0151b1	p		
+kr.co.hlds.disclink.platinum	DISC LINK Platinum	video	62a0e3	p		
+com.pleiq.abcworld	ABC World	other	4bbc8e	p		
+com.dilstudio.cannedrecipes	Canning Recipes	other	8bc349	p		
+com.dil.pierecipes	Pie Recipes	other	fcc404	p		
+com.utg.prostotv.new	Prosto.TV	video	0084fe	p		
+cc.ottclub.android	Ottclub	video	eb513d	p		
+com.mylocaltv.wxyz	WXYZ 7 News Detroit	news	1c4379	p		
+com.pureflix	Pure Flix	video	808692	p		
+com.tvb.mytvsuper.atv	myTV SUPER	video	4b4545	p		
+com.streamfire.carmagazine	Car Magazine TV	video	c20915	p		
+de.bibeltv.mobile.android.bibeltv_mobile	Bibel TV App	video	ffa014	p		
+com.wild_pine_35027	UNIFYD TV	video	281067	p		
+com.treynix.tiviapplive	TiviApp Live TV Player	video	1d8192	p		
+com.hypertunnel.android	RocketTunnel	vpn	d56c81	p		
+com.smartboxtv.nunchee.android.wiflixchannel	Wi-flix	video	ff5501	p		
+com.zhixin.nebulalife	Nebula Life	tool	d01c1b	p		
+ibosmarter.player	Ibo Player Smarter	video	b80e0c	p		
+com.tvalb.android	TVALB	video	c7201f	p		
+de.twokit.screen.recording.app	Screen Recording App	tool	ff5a4f	p		
+com.digiport.getflix.vpn	Getflix VPN	vpn	fa6d20	p		
+com.LiveTvHubLtd.AfghanTvHubV2	AfghanTvHub	video	5d4108	p		
+com.cmpsoft.MediaBrowser	PhotoGuru Media Player	tool	ce6b32	p		
+org.lighthousecatholicmedia.lcmbible	Catholic Study Bible App	tool	f9c242	p		
+com.icc.tv.app	ICC.tv	sport	0f68c3	p		
+com.yupptv.scope.tvapp	YuppTV Scope	video	aa8635	p		
+com.nuvyyo.TabloFAST	Tablo	video	101e3c	p		
+com.gamesworkshop.warhammertv	Warhammer TV	video	808692	p		
+net.miniradioplayer.android	Mini Radio Player	music	77aae9	p		
+com.dil.slowcooker_project	Slow Cooker & Crockpot	other	e62323	p		
+com.csanad.tvphoto	TV Photo	tool	808692	p		
+com.macropinch.novaaxe	Next Alarm Clock	tool	0281c2	p		
+eu.hetko.xbplayer	XBPlayer	video	88c611	p		
+com.los_santos_tips_tv	Los Santos Tips TV	video	d18f18	p		
+app.vpnrice.vpnstrongikev2.tv	VPNRice	vpn	40bfa1	p		
+ve.netuno.tv	NETUNO GO	video	b53c38	p		
+com.bodygroove	Body Groove	other	241923	p		
+dce.euroleague	EuroLeague TV	sport	f64000	p		
+com.nexstar.newsnation	NewsNation	news	024ede	p		
+com.amnis	Amnis	video	68457a	p		
+com.invotyx.tv.smartiptv	Smart IPTV Xtream Player	video	e30d14	p		
+com.newsy	Scripps News	news	003591	p		
+uz.intersoft.splay	SPlay	video	e13014	p		
+tv.apmc.android.victorysports	Victory+	sport	808692	p		
+np.pro.dipendra.iptv	IPTV Stalker Player	video	6b9eff	p		
+com.smilieideas.googlephotostv	PixGallery	tool	873990	p		
+com.ai.formed.formed	Formed	video	327fef	p		
+com.androtv.scaretv	Scare TV	video	696777	p		
+com.iptvprostreamplayer.v1	IPTV Pro Stream Player	video	dc914d	p		
+com.rstream.yogatraining	Yoga & Meditation	other	f64052	p		
+se.hedekonsult.pvrlive	PVR Live	video	f1ac5a	p		
+com.vod.watchlist.tvapp	Watchlist Pro TV	video	f8cc44	p		
+com.criterionchannel	The Criterion Channel	video	808692	p		
+com.blackcinemaplus	Black Cinema Plus	video	808692	p		
+com.app.timelesstoday	TimelessToday	video	d9160e	p		
+com.jacapps.familyradio	Family Radio	music	17aae2	p		
+com.digiport.smartdnsproxyvpn	Smart DNS	vpn	72a79a	p		
+beginners.weight.loss.workout.women.yoga	Yoga Workouts for Weight	other	926ab0	p		
+smarters.tv.player	Smarters TV Player	video	4000f9	p		
+com.noobpy.tvuy	TV Abierta Uruguay	video	224f9d	p		
+com.learn_english_today	Learn English Today	other	81ccf0	p		
+com.privatasolutions.vpn	Privata VPN	vpn	808692	p		
+com.vanilla.mtgcounter	MTG Life Counter App	tool	ff005f	p		
+com.sideplus	Side+	video	04a6fb	p		
+com.mt.latinotv	Latino TV	video	fceca6	p		
+com.dotstudioz.dotstudioPRO.revry	Revry	video	cef405	p		
+com.rcreations.trafficcams	Traffic Cam Viewer	tool	9293d8	p		
+com.doapps.android.mln.MLN_46de8bacafb42145d94d3f63b1f99683	Arizona's Family +	news	e58028	p		
+de.klassikradio.app	K+ Klassik Radio & Beats	music	161616	p		
+com.androtv.westerntvmovieclassics	Western TV & Movie	video	f1daa6	p		
+com.harimedia.tamiltvlive	Tamil TV Live	video	a11924	p		
+com.bluetv.android	BlueTV	video	044ae0	p		
+com.intradot.oyawatch	OyaWatch TV	video	e60e0f	p		
+com.estrellatv	EstrellaTV	video	468fb5	p		
+com.nittbit.mvr.android	UniCam	tool	0088ff	p		
+bg.mytv.android	bgtime.tv	video	074a7a	p		
+jp.dip.mukacho.picasadaydream	Slideshow for Google	video	e34c3f	p		
+com.sybersound.partytyme.tv	Party Tyme Karaoke TV	music	02b1dc	p		
+video.gideo.movietvchannel	Movie & TV Channel	video	b5af8b	p		
+com.tvcoins.prod.culturaplay	Cultura Play	video	5a9469	p		
+com.courttv	Court TV	news	e21c24	p		
+com.onecloud.livetv	Tamil Live TV	video	f15c27	p		
+ch.rsi.player	Play RSI	video	ae021d	p		
+com.mutv.manutd	Manchester United TV	sport	e86b0a	p		
+com.streamisrael	IZZY TV	video	037dd5	p		
+com.oz.eon.ekstraklasa	Ekstraklasa TV	sport	57e9e9	p		
+com.phlox.simpleserver	SHTTPS	tool	808692	p		
+com.liverpoolfc.goapp	ALL RED Video Official App	sport	e32128	p		
+com.watchvelocity.android	Pepperbox	video	f7672f	p		
+ma.snrt.news	SNRTNews	news	ff0000	p		
+com.bitsoft.tvmax	Playmax TV	video	e82025	p		
+com.benq.screenshareios	Screen sharing for iOS	tool	5c4dba	p		
+com.doapps.android.mln.MLN_fe2672296a661b7acdf9fe36f27e7a55	KSTP 5 Minneapolis-St	news	8a2328	p		
+com.rsupport.android.plugin.assistant	Plugin:RSAssistant	tool	1eb6d6	p		
+com.smart.television.mapviewer	Map Tv Viewer	video	ce342d	p		
+com.dfwj	Dance Fitness with Jessica	other	f40e8e	p		
+org.lds.stream	Gospel Stream	video	007898	p		
+org.ora.player	ORA IPTV Player	video	f9000c	p		
+com.jrtv.jo	Jordan TV	video	b2a787	p		
+com.mandrejrn.revc	News Channel 5 Nashville	news	ea0f0f	p		
+com.gnettv.android	G-TV	video	dd0919	p		
+com.sportys.pilottraining	Sporty's Pilot Training	sport	1b5e9d	p		
+tv.daai.daaitv	Da Ai TV	video	7b7b7b	p		
+me.devinco.smarteach.fr	Learn French words with ST	other	84266c	p		
+ott.oneislamtv1	One Islam TV	video	0082ed	p		
+com.cube_builder_tips_tv	Cube Builder Tips TV	video	7b9d68	p		
+com.ecco.app.android	ECCO	other	de3b94	p		
+limex.tv.watch.online	LMX TV	video	2f53b5	p		
+com.earthcam.earthcamtv.android	EarthCamTV 3	video	867967	p		
+ir.myket.tv	Myket TV	video	0191e9	p		
+com.nbcu.tve.bravotv.androidtv	Bravo	video	7c9bfd	p		
+com.raycom.wbrc	WBRC 6 News	news	808692	p		
+de.lineas.ntv.leanback	ntv Nachrichten	news	dc0028	p		
+iptv.smarters.player	IPTV Smarter 4K Player	video	8679ed	p		
+dev.dworks.apps.acrypto	ACrypto Bitcoin Price	other	0e5fa0	p		
+com.abclocal.kgo.news	ABC7 Bay Area	news	003ca9	p		
+com.screenmirroring.casttotv.chromecast.phonemirror.Reciver.TV	Screen Mirror to TV	tool	4783b1	p		
+com.airbeamtv.dlnadmr.androidtv	AirBeamTV Screen Mirroring	tool	eb4155	p		
+com.telfaz.ott	Telfaznet	video	00c295	p		
+com.yanka.mc.tv.prod.android	MasterClass	video	ed4461	p		
+com.magnetvpn	Magnet VPN	vpn	808692	p		
+com.cmgdigital.wftvhandset	WFTV News	news	b12129	p		
+com.fight.tna	TNA+	video	e4451d	p		
+com.qello.qelloGTV	Qello Concerts	music	9f7299	p		
+com.mylocaltv.wsmvdroid	WSMV 4	news	555091	p		
+com.metax.browser	Open Browser Lite-Web	tool	0daa6a	p		
+com.vonlegohufvud.texttvsv	TextTV	news	1111ee	p		
+fm.radiotune.global	Radio FM AM	music	1a5d8e	p		
+com.soundwave.tv	SoundWave TV	music	673ab7	p		
+ir.tamashakhonehtv	Tamashakhoneh	video	a57d5e	p		
+com.maoritelevision.newsapp	MĀORI+	video	e3320a	p		
+com.startimes.vod.ontv	StarTimes ON	video	598b9b	p		
+com.legazy.player	LEGAZY IPTV PLAYER	video	8a8786	p		
+peru.tvp	Peru TV play	video	d81023	p		
+com.tvapp.frndlytv	Frndly TV	video	01dd50	p		
+jp.co.sharp.av.android.eyecare	Sharp Eye Care	tool	0087d6	p		
+com.mmfootballgroup.mmfootballtv.myapplication	MM Football TV	sport	61d598	p		
+lt.go3.android.tv	Go3 Lithuania	video	f80303	p		
+com.tmsoft.eternalfire	Eternal Fire	video	f58c23	p		
+com.veepen.veepen	Veepen	tool	808692	p		
+com.maz.combo3578	RSBN	news	522234	p		
+net.petrjanousek.DVBTTelevizor	DVBT Televizor	video	808692	p		
+com.apksrebrand.smarters.tvdirecto	TV DIRECTO	video	3c148b	p		
+com.hnf.IslamApp	Islam Channel	video	fcc807	p		
+com.nzrplus.app	All Blacks & Black Ferns	sport	110138	p		
+com.kocowa.android.tv	KOCOWA+ TV	video	808692	p		
+io.hittv.android	HitTV	tool	30d059	p		
+com.tw.taiwanplus	TaiwanPlus	news	2638c4	p		
+com.zina.zinatv	Zina TV	video	00abf8	p		
+antik.sk.tvklan	Klani IM TV/OTT	video	e51923	p		
+de.soft.novoetv.smart	NovoeTV Smart TV	video	d1922c	p		
+com.benqatv3.airplay	Wireless Projection	tool	5d4eba	p		
+pl.streamonline.playlive	Playlive	video	9949ec	p		
+com.pokercentral.poker	PokerGO	video	9656b6	p		
+com.poiptvplayer.app	IPTV Smart Player Pro+	video	130741	p		
+com.iapp.iptv.android	IPTV Smart Player :Vision	video	fb0000	p		
+yo.app	YoWindow Weather	tool	007cb0	p		
+com.softmedia.receiver.dock	iDock	tool	78c0be	p		
+com.royatv.app	Roya Smart TV	video	9f007e	p		
+app.workoutfromhome.workoutfromhome	Workout From Home	other	808692	p		
+netnaija.tv.streaming.movies	NI TV	video	277946	p		
+tisolution.androidplayeragente	TV Player Agente	video	ff0166	p		
+com.sebschaef.papaya	Papaya	tool	eb8832	p		
+com.cmgdigital.wsoctvhandset	WSOC-TV News	news	c9944a	p		
+com.mylocaltv.knxv	ABC15 Arizona in Phoenix	news	f5c72e	p		
+com.alldigital.android.livingscriptures	Living Scriptures	video	1eb030	p		
+com.babyphonemobile	BabyPhone Mobile	tool	55b95a	p		
+com.digivive.androidtv	nexGTv	video	e80ed6	p		
+com.myenjoytv.enjoytvandroid	Enjoy Movies Your Way	video	14bbe4	p		
+com.release.kava	KavaTV	video	e93f95	p		
+com.graytv.android.wsaznews	WSAZ News	news	b53d4f	p		
+com.appdirtvision	DIRTVision	sport	ca441f	p		
+com.uvotv.android	UVOtv	video	6d64a9	p		
+com.pecana.apkdownloadmanager	APK Download Manager	tool	a376c5	p		
+com.gapfilm.app.tv	Gapfilm	video	d3213f	p		
+com.cmgdigital.WHIOHybrid	WHIO News	news	284c95	p		
+bg.rconsulting.nwu.tv	Smart HDTV	video	b07444	p		
+com.futuresoft.wordofpromise.free	Bible	other	808692	p		
+com.benq.appsmanager	Apps Manager	tool	8a61bc	p		
+com.desktop.launcher	Desktop Launcher	tool	5890ff	p		
+com.muv0.iptv	IPTV Smart Pro Player	video	b372f0	p		
+com.programtvsport	TV Sports	sport	d40717	p		
+com.fcp.fcportotv	FC Porto TV	sport	5785af	p		
+com.maxlab.bsclocks.plugins.analog.bold_clockfaces	Bold Clockfaces Pack	tool	9d9b9c	p		
+com.codingbuffalo.aerialdream	Aerial Dream	tool	2296f2	p		
+com.alswin.alswinclock	AlswinClock	music	bd211b	p		
+pl.dronline.nettools	DR-NetTools	tool	c1433d	p		
+com.oumi.utility.media.hub	VidHub	video	06bd8a	p		
+com.joyer.tv.aibrowser	AIVA TV-Home Workout Hub	video	ff6800	p		
+tv.cap.player	Cap Player	tool	702357	p		
+com.cmgdigital.wpxitvhandset	WPXI News	news	203ac8	p		
+com.dilstudio.dinnerrecipes	Easy Dinner Recipes	other	f4501e	p		
+io.klebo.iphoto	Photo Gallery for Cloud	tool	132444	p		
+com.tv.plus.app	TV Plus	video	cf0f1d	p		
+hu.mtva.mediaklikk	Médiaklikk	video	808692	p		
+com.mytvonline.tvbox	mytvonline tv	video	994451	p		
+com.iberapps.cleartvwebbrowser	Clear TV Web Browser	tool	311b92	p		
+de.nintec.video_baby_monitor	Baby Monitor Mamka	tool	5f0095	p		
+com.ykarpov.simpletvbrowser	Simple TV Browser	tool	ff3554	p		
+eu.moderntv.android	ModernTV	video	fc7e14	p		
+com.prasarbharati.bharat.ott	WAVES	video	0d1035	p		
+dev.vodik7.tvquickactions.free	tvQuickActions	tool	363648	p		
+com.republicworld.tv.rbharat	Republic	news	cc0e11	p		
+com.newssynergy.kytv	KY3 News	news	23387b	p		
+com.abclocal.kfsn.news	ABC30 Central CA	news	003ca8	p		
+com.arcelik.smartremotecompanion.arcelik	Arçelik Akıllı Kumanda	tool	e51a1a	p		
+tv.dramaflix.app	FlixDrama	video	7700eb	p		
+com.ddm.activity	OS Monitor	tool	72b869	p		
+com.iplayer.iptv	iPlayer	video	641ffe	p		
+tv.fournetwork.android.box.digi	Telly	video	1e1ec8	p		
+com.peacetvnetwork.peacetv	Peace TV	video	d39e4b	p		
+com.poovarasan.tv.tamiltv	Tamil TV	video	f6b728	p		
+com.ntathome	National Theatre at Home	video	808692	p		
+com.mylocaltv.wcpo	WCPO 9 Cincinnati	news	1378bd	p		
+com.cllive	CL	video	cfb5bf	p		
+com.premium.tv.launcher.ui	TV Launcher Premium Smart	tool	b27106	p		
+com.jupitermedia.TvBoxIndependent	Daji TV	tool	b60005	p		
+learn.crafts.diy.arts	DIY Crafts Video Lessons	other	de694c	p		
+ie.gaago	GAA+	sport	44d62c	p		
+com.raycom.kltv	KLTV 7 News	news	144279	p		
+tv.vhx.dekkoo	Dekkoo	video	906877	p		
+com.maxpro.shadeedapps	Max Tv Pro	video	ce3525	p		
+ba.dysko.mct	Minimalistic Countdown	tool	b26e60	p		
+me.devinco.smarteach.es	Learn Spanish words	other	f57b10	p		
+com.zumba.consumerapp.tv	Zumba App	tool	7ffe3f	p		
+net.christianbeier.droidvnc_ng	droidVNC-NG VNC Server	tool	ff00ff	p		
+tv.mycast.moviemania	Movie Mania	video	b49d76	p		
+com.reteblu.play2000	PLAY2000	video	1f93ed	p		
+trimi.telered.com.ar	Trimi	video	9b6a86	p		
+com.dilstudio.pastryrecipes	Easy Dough & Pastry	other	ffde00	p		
+com.hometv.hometviptvbox1	Home Tv	video	de9e55	p		
+com.app.SpeedTest	SpeedTest Master WiFi	tool	4d7397	p		
+dil.baking_recipe	Easy Baking Recipes	other	ffcbbb	p		
+com.imou.tv	Imou Life TV	video	ff8000	p		
+com.xplay.android	XPlay	video	2dc9f8	p		
+com.mtssi.supernovabih	MOVE	video	e12e30	p		
+com.raycom.wtoc	WTOC 11 News	news	0f4b8c	p		
+org.mupen64plusae.v3.fzurita.pro	M64Plus FZ Pro Emulator	tool	9bbf4f	p		
+ca.tv5.video	TV5+	video	fc7039	p		
+com.infomir.ministraplayer	Ministra Player	video	582c5d	p		
+com.swearnet	Trailer Park Boys+	video	c00707	p		
+com.mylocaltv.kmgh	Denver 7+ Colorado News	news	11309e	p		
+tv.kartina.android.tv	Kartina.TV	video	ff5903	p		
+md.idc.iptv	IDC TV	video	008ef5	p		
+com.neatbytes.tvgallery	Photos TV	tool	03648c	p		
+com.megastream.androidtv.thetruckchannel	The Truck Channel	video	a16f4b	p		
+com.virtualhere.androidserver	VirtualHere USB Server	tool	5a9dd4	p		
+com.mobily.tvapp	Mobily TV	video	2740b3	p		
+com.burningthumb.drivedownload	Drive Download	tool	1a79af	p		
+com.mylocaltv.kctvdroid	KCTV5 News	news	005bae	p		
+com.marquee.mobile	Marquee TV	video	ccc7ca	p		
+com.cmgdigital.kirotvhandset	KIRO 7 News	news	032060	p		
+com.mylocaltv.wptv	WPTV News Channel 5 West	news	80867c	p		
+com.foxthirtnow.localtv	FOX 13 News Utah	news	073483	p		
+fr.mondialtv.apps	Mondial TV	video	0014d0	p		
+qariapps.prayertimetv	Quran	other	606e86	p		
+com.live365	Live365 Radio	music	808692	p		
+ch.sunrise.flintstone	yallo TV	video	09ada1	p		
+com.elisa.viihde.tv	Elisa Viihde	video	0023a3	p		
+co.learn_quran.tv_mushaf	Quran Mushaf TV	video	808692	p		
+ott.ttplus	TT+	sport	041e42	p		
+com.playon.nfhslive.googletv	NFHS Network TV	sport	808692	p		
+com.republicworld.tv	Republic TV	news	d00014	p		
+tv.sportsstudio.fls	FLS	sport	e23e38	p		
+com.mylocaltv.whnsdroid	FOX Carolina News	news	e10000	p		
+com.shqipbox.app	ShqipBox	video	06ada1	p		
+com.globecastwebtv.arabsattve	Global Arabic+	video	2d86c0	p		
+me.devinco.smarteach.tts	Learn foreign words	other	737d94	p		
+com.trace.plus	Trace+	music	e94526	p		
+com.app.herogotv	HeroGo TV	video	808692	p		
+com.nickstamp.greektvlite	Greek TV Lite	video	1976d1	p		
+in.codeseed.tvusage	ScreenUsage	tool	51c49c	p		
+app.pwhs.universalinstaller	Universal Installer	tool	f27829	p		
+com.sfr.androidtv.gen8	SFR TV	video	e10119	p		
+com.hmerritt.ambient.tv	Ambient TV	video	d75d01	p		
+com.mylocaltv.kvvudroid	FOX5 Vegas	news	760000	p		
+com.freetvin.app	FreeTVPlus	video	a33d50	p		
+com.LiveTvHubLtd.IranTvHub	IranTvHub	video	75491f	p		
+com.atv.easy.installer	Easy Installer	tool	9b50ff	p		
+com.neon.sleeptvtimer	Sleep TV Timer	tool	8ab15c	p		
+com.blackstarnetwork	Black Star Network	video	7f8183	p		
+com.onlinetvone.onlinetviptvbox	Online TV	video	673a70	p		
+com.xornetstudio.streamplayer	Iptv Stream Player	video	02a7fa	p		
+com.iBroadcast	iBroadcast	music	808692	p		
+com.streann.teletica.tdmas.tv	TDMAX	sport	860e8a	p		
+air.com.readysquare.fairytales	Fairy Tales	other	b6643a	p		
+com.interactvty.canaldeporte	Canal Deporte TV	sport	fecc00	p		
+com.levelflow.kw.app.ez	Easy-Karaoke	music	745eca	p		
+com.actionjacquelyn.ActionAcademy	Barre Definition	other	d281b1	p		
+com.stremio.tv.boot	Stremio Launch on Boot	tool	5659cf	p		
+tv.canalbrazil.cbtv	BraziTV	video	6a9284	p		
+video.gideo.martialartskungfumoviechannel	Martial Arts & Kung-Fu	video	dba301	p		
+com.indiatoday.tv	India Today TV	news	cd2026	p		
+com.rifftica.proplayerpulse	proplayertvibo	tool	ac0b12	p		
+com.brianjcoleman.classix	Classix	video	808692	p		
+com.getchannels.dvr.app	Channels	video	5244a1	p		
+an.UkraineRadio	Ukrainian Radio Online	music	e5c317	p		
+com.androidtv.aztecanoreste	Azteca Noreste TV	video	806c44	p		
+com.wildearth.ott.tv	WildEarth	video	e38029	p		
+iq.qicard.tv.prod	QiTV	video	f1cb00	p		
+sk.mimac.slideshow	SlideShow	tool	2946cc	p		
+com.newin.nplayer.pro	nPlayer	video	71bb82	p		
+com.opera.tv.browser.sony.dia	Vewd Browser	tool	f68630	p		
+co.adamapps.financeapp	MarketCast	tool	3ece69	p		
+com.yogainternational.yiapp	Yoga International	other	f5872b	p		
+com.sky.news.androidtv	Sky News	news	dd2929	p		
+com.skynewsarabia.atv	Sky News Arabia TV	news	e01d1e	p		
+com.browser.browsertv	Internet Browser TV	tool	3cbbfd	p		
+com.explusalpha.MdEmu	MD.emu	tool	b3beb3	p		
+com.vianet.viatv.ott	Via TV	video	ec1c24	p		
+tv.ekranishqip.com	Ekrani Shqip	video	e92234	p		
+app.shamel.tv	Shamel.tv	video	8b2040	p		
+ua.nexon.androidtv	NEXON	video	3593d1	p		
+com.xmas	Christmas Plus	video	a9031f	p		
+com.teeveeing.live	TeeVeeing	video	479494	p		
+com.raycom.wlbt	WLBT 3 On Your Side	news	c1272d	p		
+lt.helpnet.tvzone	TVZone	video	e30065	p		
+com.explusalpha.NesEmu	NES.emu	tool	ff0606	p		
+com.japan.tv	Japan Live	video	d00606	p		
+com.mt.alltv	All TV	video	104e2f	p		
+com.eidoltroner.studiofeel	StudioFeel Pro TV	music	0c9488	p		
+gy.dreamtv.mobile.android.devices	ENet TV	video	798178	p		
+tv.lattelecom.androidtv	Tet TV+	video	67b499	p		
+com.asobi.droid	Asobi	video	1a41ad	p		
+tv.startupshow.androidtv	Startup Show TV	video	1777c3	p		
+com.biblioplus	biblio+	video	4a8e99	p		
+com.globecast.tve.telecongo	Télé Congo	video	ad4837	p		
+com.wion.tv	WION News	news	fdd929	p		
+com.devinterestdev.streamshow	ONVIF RTSP CCTV IP camera	tool	448e44	p		
+com.overdevs.at4k	AT4K Launcher	tool	c8d8d7	p		
+com.smarttv_android_tv.pro	Smart TV club IPTV	video	b42e73	p		
+com.anydesk.adcontrol.formulergtv1	AnyDesk plugin	tool	fc4236	p		
+com.arcelik.smartremotecompanion.beko	Beko TV Remote	tool	013a68	p		
+com.doapps.android.mln.MLN_fd1a4a4346d5ba7464d64636d604925e	KOB 4 Albuquerque	news	a20303	p		
+bo.tv.tigosports	Tigo Sports Bolivia TV	sport	fdba0d	p		
+com.redeemtv	Redeem TV	video	156875	p		
+com.abc_iptv_player	ABC IPTV PLAYER	video	808692	p		
+com.softmedia.receiver	AirReceiver AirPlay Cast	tool	808692	p		
+com.vbox2	VBox LiveTV	video	b74eee	p		
+com.qbc.android.reelz	REELZ+	video	ecb000	p		
+com.dilstudio.holidayrecipes	Holiday Recipes Cookbook	other	ffc927	p		
+com.mobdub.channel.WLEX	LEX 18 News	news	213e71	p		
+com.md.radiigo	RadiiGo	music	a1a895	p		
+gt.tv.tigosports	Tigo Sports App TV	sport	fec10d	p		
+com.mediahub_bg.android.ottplayer.elemental	Elemental.TV Bulgarian	video	007bb1	p		
+ee.err.jupiter	ERR Jupiter	video	1140e8	p		
+com.morescreens.atv.rts	RTS Planeta	video	9d181e	p		
+com.nathnetwork.clicktvpro	CLICKTVPRO	video	7d3e4c	p		
+bkdmobile.calmradio	Calm Radio TV	music	160a98	p		
+com.mylocaltv.wnemdroid	WNEM TV5 News	news	0049b4	p		
+com.ballyscorp.ballylive	Bally Sports Live	sport	ec0000	p		
+lv.go3.android.tv	Go3 Latvia	video	f80303	p		
+pro.shamel.tv	Shamel TV Pro	video	8a2040	p		
+tv.kidoodle.android.glitch	Glitch+	video	4e8eef	p		
+com.teyuto.weshort	WeShort	video	e61d2b	p		
+com.discovery.tlctve	TLC GO	video	fc001e	p		
+mattiesworld.gotdns.org.onscreenclock	OnScreenClock	tool	1ba501	p		
+com.prime.primeasia	Prime Asia TV	video	b6303a	p		
+com.deepakpk.tvpdfviewer	TV PDF Viewer	tool	21ce00	p		
+com.angel.klikk.tv	KLiKK- Bengali Movies	video	f1020e	p		
+com.raycom.wect	WECT 6 Where News Come	news	054a8c	p		
+com.desikaraoke.lite	Bangla Karaoke	music	808692	p		
+com.musicchoice.etv.androidtv	Music Choice	music	ab8add	p		
+com.seawalkermedia	Singing News TV	news	a61c24	p		
+com.androtv.kidsplanettv	Kids Planet TV	video	b352a2	p		
+tv.go3.android.tv	Go3 Estonia	video	f80303	p		
+net.safarigo.venustv	Venus TV Player	video	057590	p		
+com.umc.androidtv	ALLBLK	video	c99c6e	p		
+com.bvovn.android.phones	Go Victory	other	2491e8	p		
+crypto.tv	CryptoTV	video	8393fb	p		
+com.ntdtv.android.tv	iNTD TV	news	2c3bc3	p		
+kr.co.hlds.udlink	UD Link	video	23c7f0	p		
+com.bti.compass	Compass	tool	b98d58	p		
+com.artmo.android	ArtMotion	video	808692	p		
+com.deepakpk.usbgallery	USB Gallery	tool	5b6341	p		
+com.shadeed.var8k	VAR 8K	video	712f9a	p		
+com.prothomalo.chorki	Chorki TV	video	ef4a3d	p		
+brandontv.app	Brandon TV	video	e11e22	p		
+com.salemwebnetwork.salemnewschannel	Salem News Channel	news	1a3dae	p		
+com.fitstars.tv	FitStars TV	video	ef16b0	p		
+tm.belet.filmstv	Belet TV	video	1dc3f2	p		
+sv.tv.tigosports	Tigo Sports TV El Salvador	sport	fec10d	p		
+com.snapwood.skyfolio	SkyFolio	tool	0d78b7	p		
+com.wtvr.localtv	CBS 6 News Richmond WTVR	news	000a26	p		
+com.waxrain.telnetd	Telnet Server & Network	tool	3a84e9	p		
+com.marayatv	Maraya TV	video	a81c54	p		
+com.mpiero.android.tvhdmi1	Go to HDMI1 input	tool	808692	p		
+com.discgolfprotour	Disc Golf Network	sport	9f82b3	p		
+com.tvasahi.njpwworld	NJPW WORLD	video	b49b63	p		
+com.doapps.android.mln.MLN_981702ce3a0e9570534d428b551d6f9e	News10NBC WHEC Rochester	news	ac3030	p		
+video.gideo.classicmoviesandtvshows	Classic Movies & TV Shows	video	88485c	p		
+com.benq.familand	BenQ FamiLand Kids Channel	video	79c695	p		
+com.maz.combo69	Outside TV	sport	f9c900	p		
+com.shadeed.venuspro	Venus Pro Player	video	002668	p		
+com.shadeed.familyultra	Family Player Official	video	dd081e	p		
+eu.codehunter.thundersimulator	Lightning Storm Simulator	music	f7a712	p		
+arabic.tv.watch.online	Arabic TV	video	b80e0e	p		
+com.trianglevpn.bebintv	Bebin TV	video	ee6b61	p		
+com.playstop.playstopiptvbox	PLAYSTOP	video	e56619	p		
+com.dailywire.androidtv	Daily Wire	video	808692	p		
+com.doapps.android.mln.MLN_59bcda7c438bad7d2afffe9e2fed00be	Channel 13 Las Vegas News	news	19518f	p		
+com.pouyaheydari.calendar	Calvim	tool	3b5c47	p		
+net.gtvbox.videoplayer	Vimu Media Player	video	ee7103	p		
+com.showfish.tvgallery	TV Gallery	tool	c26b60	p		
+py.ixcde.now.tv	NOW+ TV	video	004cd6	p		
+com.tulix.ginikoturkeyandroidtvapp	GinikoTurkish TV	video	5b4795	p		
+vn.vtvcab.vtvprime.atv	VTVprime dành cho TV	video	c51d03	p		
+com.dgmltn.radiomg.somafm	RadiOMG for SomaFM	music	9a4432	p		
+org.moonfin.androidtv	Moonfin	video	617de2	p		
+com.freecast.watch	FreeCast	video	0e9bf2	p		
+net.fluidstream.ottantatv	Radio 80 TV	music	f164fc	p		
+com.gazebotv	GazeboTV	video	70bf44	p		
+com.morescreens.launcher.prd_digitalb_atv	DigitAlb	video	e60004	p		
+ag.neterra	Neterra.TV	video	903590	p		
+uz.yangi.yangitvsmart	Yangi.TV+	video	808692	p		
+com.dilstudio.multicookerrecipes	Crockpot and Oven Recipes	other	fb511a	p		
+com.wavvy.tvplus	Wavvy TV Plus	video	2d8dda	p		
+com.rsupport.remotecall.rtc.host	RemoteCall	tool	38b7cf	p		
+com.marklauren	Bodyweight	other	ef7127	p		
+com.zype.trashyhorrormovies	Trashy Horror Movies	video	a40000	p		
+com.epson.projector.update	Epson Projector Update	tool	263eae	p		
+com.megastream.beetvnetwork	BEE TV Network	video	ff8f40	p		
+me.devinco.smarteach.tr	Learn Turkish words	other	e30a17	p		
+mtrx.top.app	Wisp	tool	654eb8	p		
+app.zonahackaplicaciones.grofibertv	Airtv	video	428cd9	p		
+com.weareotv	OTV APP	video	808692	p		
+com.mvhub.mvhubplus	MVHub Plus	video	c0795c	p		
+jp.co.medialogic.mediaplayer	ML MediaPlayer	video	2e7a92	p		
+com.apksrebrand.smarters.oaktvpro	OAK TV PRO	video	3da7f4	p		
+video.gideo.classichorrorchannel	Classic Horror Movie	video	7e7e7e	p		
+com.megastream.androidtv.thegamingchannel	The Gaming Channel	video	c49a64	p		
+com.bitltd.pogodnik	Weather Forecaster	tool	b79852	p		
+com.time.tvclock	Clock Alarm Timer	tool	527dce	p		
+com.therazgames.ninjastream	Ninja Stream	sport	e21415	p		
+dev.dotworld.tv.autohdmiopener	HDMI Auto Opener	tool	808692	p		
+com.nathnetwork.dragonplayer	DRAGON PLAYER	video	0161d9	p		
+com.pipeware.autosleeptv	Auto Sleep TV	tool	00fcff	p		
+com.sslc.securetv.tv	SmartPlay TV	video	67667d	p		
+mx.com.stargoup.startvstream.ott.platform	StarTV Stream	video	9824a3	p		
+ott.channel85	Channel 85	video	a4373d	p		
+com.maz.combo587	Law & Crime Plus	news	aa1c1e	p		
+com.oan.live	OAN Live	news	ce8b8d	p		
+lv.lmt.straume	LMT Viedtelevīzija	video	d53820	p		
+tr.com.chomar.tvsecurity	C-Prot Smart TV Security	tool	1182bc	p		
+vip.moviehub.app.tv	MovieHub TV	video	077ee5	p		
+com.gssmedia.arenatv	Arena CLOUD TV	video	01d4f8	p		
+video.gideo.westerncowboymovies	Western Cowboy Movies	video	fbb400	p		
+com.theunderbelly	The Underbelly	other	361416	p		
+mytvkurdish.app	KRD TV	video	808692	p		
+com.vixi.zoomi	Zoomi	video	39a4dc	p		
+com.pmedya.player	P IPTV Player	video	1a1966	p		
+com.maz.combo3602	Wild TV+	sport	e66232	p		
+com.tivo.androidtv.llapa	+TV Total	video	ff4713	p		
+com.nhl.tv	NHL	sport	808692	p		
+com.tulatinotv.app	Tu Latino TV	video	429f9c	p		
+com.rodrigmatrix.weatheryou	Weather You	tool	bac6fd	p		
+com.tvstartup.netfliqs	tv channel	video	04a1fe	p		
+com.buckeye.tv.platform	StreamTV	video	b5cfd9	p		
+mv.medianet.app.androidtv	Medianet TV	video	101f3b	p		
+com.xcast.receiver	XCast TV Receiver	tool	faa70e	p		
+com.wordonfire	Word on Fire Digital	video	ed5422	p		
+com.urbanapps.airscreenpropremium	AirScreenPro	tool	0060c8	p		
+com.gzitv	GZI TV	video	808692	p		
+se.sr.androidtv	Sveriges Radio	music	808692	p		
+com.planetmarathi.tv	Planet Marathi TV	video	fe0065	p		
+com.roja.maxmovieshd	MAX MOVIES HD	video	808692	p		
+tv.indonesiana.androidtv	IndonesianaTV	video	134f69	p		
+smartcoder.click_tv	Click Tv	video	ef3523	p		
+tv.uscreen.ucult	Ucult	video	d5de24	p		
+com.qnap.qmediatv	Qmedia	video	3f0c56	p		
+com.televika.tv	Televika	video	f89e3c	p		
+com.skyworthdigital.intl.picamera	AI Cam	tool	e45c25	p		
+com.wrestle_universe	WRESTLE UNIVERSE	sport	9e23b9	p		
+com.qarva.android.silk.tv.go	Silk Go	video	0689ce	p		
+com.syncbak.vuit	VUit	video	6fcf09	p		
+com.coranfortv.coranTV	Quran TV	video	d8a759	p		
+jp.co.medialogic.ntfs3gplugin	MLUSB Mounter NTFS Write	tool	2e7a92	p		
+com.mangomirror.app.mangomirror	Mango Display	tool	13b267	p		
+dev.dworks.apps.anexplorer.pro	AnExplorer Pro File	tool	0986c8	p		
+com.megastream.androidtv.thetrainchannel	The Train Channel	video	748290	p		
+tv.uscreen.muslimkidstvcartoon	Muslim Kids TV Cartoons	video	f6210c	p		
+com.shersoft.tvbrowser.paid	Sheva TV Browser	tool	4890e1	p		
+ca.dstudio.atvlauncher.pro	ATV Launcher Pro	tool	01a5ff	p		
+gledajprograme.player.com	Gledaj Programe	video	2b2b2b	p		
+ca.devmesh.seerrtv	SeerrTV	video	5a28cd	p		
+com.diixtream.iptvplayer	DIIXTREAM IPTV Player	video	3a85d9	p		
+com.maz.tvod475	Gusto TV	video	522858	p		
+lv.go3.android.v9.box	Go3	video	f80303	p		
+com.pa.clicktvpremium	CLICK TV PREMIUM	video	a88788	p		
+com.roysolberg.android.wifianalyzer	Nuyo WiFi Analyzer	tool	00b1d8	p		
+com.bigint.cast4k	CAST4k	tool	fd6513	p		
+com.herringnetworks.oanlive	One America News OAN	news	b58ca4	p		
+com.TeamBodyProject.TeamBodyProject	Team Body Project	other	428ebe	p		
+np.com.androidtv.nettv	NetTV	video	5b7f9f	p		
+com.outofthebox.clockontoptv	Clock On Top Lite	tool	808692	p		
+com.shadeed.ocean8k	Ocean 8K Player	video	2a3544	p		
+com.swishly.webtv.androidtv	iWebTV Player	video	ff6300	p		
+com.mt.indiatv	India TV	video	128608	p		
+com.fadaatmediagroup.live.tv	Alaraby Plus	video	00142e	p		
+com.tulix.ginikopersianandroidtv	GinikoPersian TV	video	4463a1	p		
+tv.fournetwork.android.tv2go	tv2go	video	aac704	p		
+com.rocket_stadium_tv	Rocket Stadium TV	video	bb734a	p		
+video.gideo.paranormalinvestigationtv	Paranormal Investigation	video	808692	p		
+com.smedio.hldsusb4tv	True DVD	video	85aff6	p		
+com.maz.tvod303	UFOTV All Access	video	e9ac27	p		
+com.sega.smart.iptv	Lime IPTV	video	b49247	p		
+com.snapwood.dropfolio	dfolio for Dropbox Photos	tool	4081e4	p		
+com.eninetworks.enitv	eniTV	video	3b7133	p		
+com.nero.receiver.tv	Nero Receiver TV	tool	00cccc	p		
+com.Futbol.rialto.webapp.Network	Futbol Network	sport	00092b	p		
+com.snapwood.flickfolio	FlickFolio	tool	946acc	p		
+com.pnm.blackmoviestv	Black Movies & TV	video	808692	p		
+com.discovery.dsctve	Discovery GO	video	1c6693	p		
+video.gideo.thrillermoviechannel	Thriller Movie Channel	video	ec8c1d	p		
+com.shadeed.familypro	Family Pro Official	video	db0827	p		
+prtp.lay	Puerto Rico TV Play	video	0441c7	p		
+com.tvgrtvradio	Greece TV & Radio	music	bc6a69	p		
+com.racindirttv	RacinDirt TV	sport	a40000	p		
+com.tvizio.playerTV	TVizio	video	725ea9	p		
+ott.pminternational	PM-TV	video	034d8e	p		
+com.nostalgiaemulators.nesfull	NostalgiaNes Pro	tool	8b787c	p		
+com.explusalpha.GbaEmu	GBA.emu	tool	0f87e3	p		
+com.guardingthegospel	AGTV	video	a37f80	p		
+com.ifood.tv	iFood.tv	video	a67b4a	p		
+com.axxelapp.iptv.pro.tv	Smarters IPTV Stream Pro	video	1834d6	p		
+com.ptcplay.tv	PTC PLAY	video	f0e305	p		
+com.spauldhaliwal.dispatch	Dispatch	video	8781c7	p		
+tv.starnettv.androidtv	StarNet TV	video	fed300	p		
+com.graytv.android.kcrgnews	KCRG-TV9 News	news	a59f55	p		
+com.chsn	CHSN	sport	640817	p		
+com.visio.premium.iptv	Xtream Pro IPTV Player	video	1b7dd5	p		
+com.megastream.androidtv.cookingchannel	Cooking Channel	video	be661f	p		
+com.calkins.ksl	KSL+	news	808692	p		
+com.mixmedia.android.streaming	UMM Live	video	b71725	p		
+com.s0und.s0undtv	S0undTV for Twitch	video	a20e2c	p		
+com.jettv.player	JetTV	video	f45600	p		
+com.guitar_lessons_all_levels	Guitar Lessons	music	a4ecae	p		
+com.latinchanneltv.latinchanneltviptvboxOne	LatinChannel.Tv	video	e22329	p		
+com.gagaoolala.androidtv	GagaOOLala	video	5c4583	p		
+com.rcmx.ltpl	LATAM TV	video	514a69	p		
+pl.eska.multimedia	Radio ESKA na TV	music	ff7800	p		
+com.ilglobo.tv	Il Globo TV	video	435ece	p		
+com.flixhouse	FlixHouse	video	ed0202	p		
+com.joyer.tv.fitness	Fit Workout-Home Gym	other	1fd3a0	p		
+com.tvtaboo	Taboo TV	video	a90012	p		
+ott.thetryguys	2nd try	video	08a6b4	p		
+com.lightcast.androidtv.themotorcyclechannel	The Motorcycle Channel	video	6b7a6b	p		
+digital.tcs.tcsgotv	TCS Go!	video	fa7f32	p		
+com.speed51	RacingAmerica.tv	sport	d80212	p		
+com.sommtv	SOMM TV	video	841e24	p		
+com.apps.biz.mt	Meeting Mode	tool	0ba4bc	p		
+com.maz.combo911	AKC.TV	video	1b74bb	p		
+com.imavex.channelapp	POV Horror	video	e91b23	p		
+com.filmfeed.streamingapp	Relay	video	e0fe01	p		
+com.kiswe.androidtv.ppv	PPV.COM	sport	ecca52	p		
+com.tsofts.tkaraokeusb	TKaraokeUSB	music	055dfe	p		
+com.megatvplus.megatvplusiptvbox	MEGATV+	video	867d37	p		
+com.midco.sportsplus	Midco Sports Plus	sport	ee3b05	p		
+de.cyberdream.tv.launcher	dream Launcher	tool	5c488e	p		
+bz.digitv.mobile	DigiTV BZ	video	821c40	p		
+com.future.scholastic	Scholastic TV	video	e4002b	p		
+com.yablio.debridemall	Debrid'em All	video	e8b822	p		
+com.cesarvidal	César Vidal TV	video	586671	p		
+com.nagra.ion.opentv	OpenTV	video	05a1df	p		
+com.foxplayer.shadeed	FOX PLAYER T	video	cd7243	p		
+com.nostalgiatv	NostalgiaTV	video	cfcbb7	p		
+app.oneiptvplayer.live	ONE IPTV Player	video	89be53	p		
+com.zva3.mobile.litetvandroid	HDTV Player	tool	eb5405	p		
+com.smart.teamtv	TeamTV smart	video	145266	p		
+com.maz.combo3310	Canon+	video	6793a9	p		
+ott.iltv	ILTV+ Israel News	news	031636	p		
+jp.hapicom.cloudsignagepro	Cloud Signage for Google	tool	808692	p		
+com.discovery.idstve	ID GO	video	de412e	p		
+video.gideo.wrestlingchanneltv	Wrestling TV Channel	sport	bc716d	p		
+com.tv.artcasttv	Artcast	tool	229ea1	p		
+com.gsetech.smartiptv2	GSE SMART IPTV PRO	video	18093b	p		
+com.sendtotvquick.com	Send to TV Web-to-TV	tool	6880a6	p		
+com.lightcast.acctv	GOOD	video	e31f26	p		
+com.doapps.android.mln.MLN_1e913e1b06ead0b66e30b6867bf63549	WCAX Channel 3 News	news	c60000	p		
+tv.ottflow.ruralmediagrouprfdtv.thecowboychannelplus	Cowboy+	sport	808692	p		
+com.explusalpha.NeoEmu	NEO.emu	tool	808692	p		
+com.vikas.ottplayer	OTT+ Player Pro	video	7154a3	p		
+com.femto.iptvfemtopro	IPTV Femto Player Pro	video	1b214f	p		
+com.waxrain.airplaydmr2	AirPin STD	video	98d2bf	p		
+com.izitv.plugin	IZITV	video	ff2a03	p		
+com.panagola.app.ommeditationtv	OM Meditate	music	ff7711	p		
+com.nagra.sports.ebu.tv	Eurovision Sport	sport	956f63	p		
+com.goodbarber.dailymass	Daily TV Mass	video	b64e63	p		
+com.litiptv.lit_iptv	Lit IPTV	video	de9f19	p		
+arnodenhond.astroclocklite	AstroClock	tool	858a95	p		
+com.mtvapp.codeblocks	MTV App	video	b5823d	p		
+com.learn_french	Learn French	other	ca8d62	p		
+com.futo.fcast.receiver.playstore	FCast Receiver	tool	165ef6	p		
+flix.pro.player	Flix Pro Player	video	f1edf3	p		
+com.forever.forever	FOREVER	tool	55a985	p		
+io.gen.genstream	GenStream	video	f40104	p		
+com.nicasports	NicaSports TV	sport	873348	p		
+com.learn_spanish_today	Learn Spanish Today	other	c78f4a	p		
+tv.uscreen.horsetv	Horse.TV	video	d74033	p		
+com.beko.tvcleaner	TV Cleaner	tool	3996b4	p		
+com.nhra	NHRA.TV	video	bf1e2e	p		
+com.weathernationtv	WeatherNation	tool	446aa6	p		
+com.sling.airtvplayer	Sling for AirTV Player	video	808692	p		
+dev.vodik7.tvquickactions	tvQuickActions Pro	tool	3b3b4c	p		
+tv.projectivy.plugin.wallpaperprovider.overflight	Overflight	tool	8f3f48	p		
+com.fourthwall.wla.vldl	Viva+ TV	video	6d6c7b	p		
+com.answersingenesis	Answers.tv	video	00b4e1	p		
+com.fightsports.android	FIGHT SPORTS MAX	sport	141f67	p		
+com.tvbanywhereusa	TVBAnywhere+ North America	video	f47e25	p		
+com.mbm_soft.nasatv	NasaTV Player	video	1d7ac4	p		
+com.ifit.palantir	iFIT	other	0090d9	p		
+com.ondemandkorea.ctv.androidtv	OnDemandKorea	video	36e175	p		
+com.keepinmind.youtv	YouTV German TV worldwide	video	00807c	p		
+com.fourkstreamplayer.app	Vurio	video	b5a173	p		
+com.explusalpha.GbcEmu	GBC.emu	tool	0a2948	p		
+com.tvmate.pro	IPTV TvMate Player Pro	video	2bece7	p		
+com.nashconnect.android	NashConnect	tool	4d8cff	p		
+com.binarybytes.ringlight	Ring Light	tool	808692	p		
+com.graytv.android.wmtvnews	WMTV 15 News	news	608ab1	p		
+com.auftv.android	AUF TV	sport	2099ec	p		
+com.tvup.tvapp	TVUp	video	f38f23	p		
+com.pilates_workout	Pilates Workout	other	1c2f50	p		
+com.shadeed.arabtv	Arab TV	video	ed9934	p		
+com.ipcloud.novaiptv	NOVA IPTV	video	5b4b32	p		
+com.app.ognetwork	OG Network	video	deab54	p		
+tv.mysalaam.iq	My Islam TV	video	e0bb65	p		
+com.dmr.asiancrush.tv	AsianCrush	video	ff6d31	p		
+com.qvc.androidtv	QVC+ and HSN+	other	978494	p		
+za.kilowatch.ultimatefilemanager	Ultimate File Manager Pro	tool	8fbfc8	p		
+tv.playberry.android	Playberry	video	9159e8	p		
+com.azamandroidtv	AzamTV Max	video	7d6a8c	p		
+tamil.phoenix.tv	Phoenix	video	512f4c	p		
+com.mustafabastug.m3uplayerpro	M3U Player Pro	tool	71f0e3	p		
+tv.horseandcountry	H&C+	sport	e89502	p		
+com.grill.xbxplay	XBXPlay	tool	1a8d1a	p		
+appislandtvtv.wpapp	Island TV	video	fdba2e	p		
+tv.uscreen.gaybingetv	GayBingeTV	video	9a9054	p		
+com.zoho.show.tv	Zoho Show	tool	e42729	p		
+com.katieaustin.GetFitWithKatie	Katie Austin App	tool	d49996	p		
+com.bringstream.virtualcycling	Virtual Cycling World	other	f8d00a	p		
+com.vasmarfas.UniversalAmbientLight	Universal Ambient Light	tool	7712d8	p		
+com.sevson.androidambiapp	Ambient light Application	tool	32533f	p		
+com.boldmss.app.androidtv.tv360	360TV	video	72df00	p		
+com.mavtv.app	Racer+	sport	ec1c2a	p		
+rightnowmedia.android.androidtv.media	RightNow Media	video	f79a00	p		
+io.odeum.serenitystream	SerenityStream	video	248ec7	p		
+de.ard.audiothek.tv	ARD Sounds	music	8161be	p		
+com.sbc.greentv.smarttv	Green TV	video	1d8f59	p		
+za.co.afriforumtv.droid	AfriForumTV	video	ee7f23	p		
+com.debridstream.tv	Debrid Stream	video	f30941	p		
+com.nexgen.apps	NEXGEN TV	video	203972	p		
+it.ilfattoquotidiano.loft	TvLoft	video	e30021	p		
+com.cbn.tv.app.android.christian	CBN Family	video	0097e0	p		
+tv.formuler.remoteupgrade.gtv	FORMULER Remote	tool	a76a99	p		
+video.gideo.classicscifichannel	Classic Sci-fi Movie	video	ccb665	p		
+io.screencloud.player	ScreenCloud Player	video	f2c500	p		
+dk.fadeit.play	Play Digital Signage	video	808692	p		
+com.dance_tv_101	Dance TV	video	f673ba	p		
+com.tv.dragon	Dragon TV	video	808692	p		
+com.PceEmu	PCE.emu	tool	ac151c	p		
+com.backgroundapps.v1.fm.ut.android	Background Apps	tool	0b84dc	p		
+com.sr.toros.tv	Onetoro TV	video	808692	p		
+com.sparklight.tv.platform	Sparklight TV	video	643591	p		
+com.optisigns.playe1	OptiSigns Digital Signage	tool	129688	p		
+com.maxlab.bsclocks.plugins.analog.hours24_clockfaces	24-Hours Clockfaces Pack	tool	3e84b4	p		
+com.blueframetech.ihsaaandroidtv	IHSAA TV	sport	015ba1	p		
+com.melissawoodhealth	MWH	other	ac9378	p		
+com.faysoft.tvappslocker	TvAppsLocker	tool	5a9685	p		
+com.skytel.goplustv	GoPay	other	8991bf	p		
+com.studio23apps.smartiptv	MySTB	video	808692	p		
+com.oprah.androidtv.own	Watch OWN	video	ce9f47	p		
+com.skorpro.tv	Skor Pro TV	sport	e1a02c	p		
+pe.com.americatv.tvgo.tv.international	América tvGO Int	video	ff5000	p		
+com.stingray.streams.tv	Stingray Streams	music	0dc9cb	p		
+com.newson.vinsonandroidtv	NewsON	news	0e3265	p		
+com.rohwrestling.android	Ring of Honor	sport	c52127	p		
+tv.mta.muslimtv.smarttv	Muslim TV Ahmadiyya	video	0e1c45	p		
+tv.vhx.mhzchoice	MHz Choice	video	ad202e	p		
+uc.flex.gr.smarttv	Nova TV	video	03a5f6	p		
+com.world_cup_central_tv	World Cup Central TV	sport	72964e	p		
+me.telekom.magentatv	MagentaTV ME	video	ed1383	p		
+io.middlepoint.tvsleep	TV Timer+ Sleep & Screen	tool	a98df7	p		
+video.gideo.cultmoviechannel	Cult Movie Channel	video	ed0800	p		
+com.shortsinternational.shortstv.androidtv	ShortsTV+	video	e01f26	p		
+com.anyiptvplayer.cihan	Any IPTV Player	video	8c52ff	p		
+com.tv.livgolfplus	LIV Golf TV	sport	094c24	p		
+ott.reelrock	REEL ROCK	video	808692	p		
+com.snapwood.nfolio	nFolio NAS	tool	014066	p		
+com.bessersolutions.Bessertv	Besser TV	video	141f44	p		
+studio.scillarium.stblauncher	Easy TV Launcher	tool	394769	p		
+id.altara.mushaftv	Mushaf TV	video	44b0b7	p		
+com.uscreen.artforkidshub	Art For Kids Hub	video	e92c03	p		
+ott.clayperview	Clay Per View	sport	0063c7	p		
+com.firesend.cleaner	Squiffix	tool	ec5710	p		
+com.hybridmediastudio	Transpose Pitch Speed	music	5d7ac9	p		
+tv.independentwrestling.app	IWTV.live	sport	d65735	p		
+com.nebula.fileexplorerpro	Nebula File Manager	tool	c81c1c	p		
+hn.cablecolor.ccveotv	CC VeO TV	video	551f67	p		
+com.davincikids.tv	Da Vinci Family	video	ff0002	p		
+com.hush.yamby	Yamby	video	e2779d	p		
+com.tulix.viewsatandroidtv	AVO TV	video	e78101	p		
+ott.historyfix	HistoryFix	video	f9ac00	p		
+com.endavomedia.outtv.production	OUTtv	video	808692	p		
+com.koranto.waktusolattvmalaysia	Prayer Times	tool	73cd2f	p		
+com.eset.avtest	ESET Antivirus Test	tool	1897a1	p		
+com.diwansport.tv	Diwan Sport TV	sport	1a6f6f	p		
+com.novisign.android.player	NoviSign Digital Signage	tool	d61c50	p		
+com.veotv.media	Veotv Mx	video	6f6331	p		
+ott.mtntough	MTNTOUGH+	other	8bc53e	p		
+ott.gooddeed	Cranked Up	video	b2420b	p		
+nl.jknaapen.fladder	Fladder	video	f1793c	p		
+com.infomir.magiclauncher_v2	MAGic Launcher	tool	cb333c	p		
+com.xgimi.starmirror	XGIMI Creative optical	tool	ff4400	p		
+com.airtel.androidXsafetv	Airtel Xsafe	tool	d8232a	p		
+com.jet27labs.aerialtv	Aerial TV	video	f0a934	p		
+com.jettsoftware.reelbrowser	ReelBrowser	tool	7aa9f6	p		
+com.smart.television.voicenote	Voice Tv Note	tool	808692	p		
+com.learn_german	Learn German	other	cf9561	p		
+com.rlcplus.app	SuperLeague+	sport	00a4ad	p		
+il.co.israelhayom.news	Israel Hayom	news	003068	p		
+fr.gaumontvideo.gaumontclassique	Gaumont Classique	video	ff1e23	p		
+ott.trublu	TruBlu	video	0884f8	p		
+com.tcttv.tcttv	TCT	video	dfa921	p		
+com.vutv.android	VU tv+	video	006a95	p		
+com.sleektechnique	Sleek Technique	other	808692	p		
+com.burningthumb.premiervideokiosk	Video Kiosk	tool	81cef3	p		
+com.appmedici.tv	medici.tv	music	808692	p		
+video.gideo.horrorscififantasy	Horror Sci-Fi Fantasy	video	97a261	p		
+com.nexech.superapp	NextApp	tool	8848b4	p		
+com.tribalapps.tvdimmer	TvDimmer	tool	4564ed	p		
+com.ahmedtv.player	Ahmed TV live	video	b0573b	p		
+app.streamcinema.android	Stream Cinema	video	808692	p		
+com.corepower	CorePower Yoga On Demand	other	faa51d	p		
+com.fullykiosk.videokiosk	Fully Video Kiosk	tool	1402f0	p		
+com.ifcon.quranvibe.tv	Al-Quran Vibe TV	video	f5d001	p		
+tv.ablesign.app	Digital Signage	tool	b04985	p		
+live.mosque.clock	Live Mosque- Masjid	other	102e82	p		
+com.tv.launcher.manager.adb.tvboxtools	Launcher Manager TV ADB	tool	55875d	p		
+video.gideo.gaithertv	GaitherTV+	video	436aaa	p		
+com.brunochanrio.mochitif.tv	Mochi Live TV	video	df2b68	p		
+com.maz.combo3577	Perfect Game TV	sport	0f2354	p		
+tv.uscreen.worldwatch	WORLD Watch News	news	fd6243	p		
+com.formbysc	FORM	other	808692	p		
+com.novatechplay.iptv.iptv_flix	IPTV Smart Flix	video	157be4	p		
+com.explusalpha.A2600Emu	2600.emu	tool	fd2303	p		
+com.theepochtimes.epochtv.androidtv	Epoch TV	news	f8d3b1	p		
+com.tulix.gudatvandroidtvapp	GUDA TV	video	b90a33	p		
+com.spacecity.schn	SCHN+	sport	f9b147	p		
+com.loaderpro.player	Ultimate IPTV Loader PRO	video	263249	p		
+it.radiorai.soundtv	RaiPlay Sound TV	music	0d6fe3	p		
+com.deepakpk.usbslideshow	USB Slideshow & Signage	tool	94ccf9	p		
+com.tvstartup.freemoviesandtv	Movies & TV Network	video	ec048d	p		
+com.aetnd.svod.lmc.androidtv	Lifetime Movie Club	video	eb2153	p		
+com.tivo.android.cbt	Fioptics+	video	0a3655	p		
+com.streamil.client.android.tv	Screen iL	video	808692	p		
+com.bendingx.iptvx.android	IPTVX	video	e91f02	p		
+com.live247stream.discoverpakistantv	Discover Pakistan TV	video	64b560	p		
+com.talkiestv	Talkies TV	video	fedf00	p		
+com.arvio.tv	ARVIO	video	1fe49d	p		
+app.animezid.android	AnimeZid	video	fb820c	p		
+ru.aa.musictogether	Muzly	music	009cff	p		
+com.smedio.hldsusb4tvIODATA	DVD Mireru	video	f7ab13	p		
+com.shoutfactory.app	Shout! TV	video	a84739	p		
+com.roysolberg.android.deviceinfo	Nuyo Device Info Pro	tool	96cbeb	p		
+com.ugreen.nasprotv	UGREEN NAS	tool	808692	p		
+com.brkchen.tvdrive	TVDrive for Google Drive	video	0fb67f	p		
+not.a.bug.isslivescreensaver	ISS & Space Live	tool	b35f1d	p		
+ott.unexpectedtv1	Unexpected TV	video	ec3104	p		
+com.uscreen.urbanflixtv	UrbanFlixTV	video	df0913	p		
+com.biel.opus.media.player	Opus IPTV Player	video	cd0170	p		
+com.dsplayer.app	DS Player	video	22304c	p		
+com.xstar.clocks	Space Clock	tool	00ccff	p		
+com.alaraby.alarabyandroidtv	Alaraby TV	news	0f1432	p		
+video.gideo.swactv	SWAC TV	sport	df242c	p		
+com.ministra.pro.tv	Ministra PRO TV	video	a3c191	p		
+com.aetnd.svod.historyvault.androidtv	History Vault	video	d9983a	p		
+com.tivo.android.bluestream	Blue Stream Fiber TV	video	2f918b	p		
+com.etvnet.androidtv.tvstore	eTVnet	video	f71a38	p		
+com.negah.tv	Negah TV	video	52a2b4	p		
+com.jaro.toppscholars_tv	Toppscholars	other	1fc2b3	p		
+eu.videohub.vhplayer.atv	VIDEOHUB TV	video	ef5f2b	p		
+com.twentyfouri.tvbridge.fuse	Fuse+	video	e24a58	p		
+com.mindfulness_channel	Mindfulness Channel	video	a93bf5	p		
+com.kidstream	Kidstream	video	f38a34	p		
+com.benq.support_center	BenQ Projector Assistant	tool	8569bf	p		
+com.tabdeveloper.tvoverlay	TvOverlay	tool	00c380	p		
+dev.trooped.tvquickbars	QuickBars for Home	tool	80d1e8	p		
+com.guardianapp.Guardian	Guardian Firewall + VPN	vpn	808692	p		
+com.yaclasses.app	YouAligned	other	808692	p		
+com.lgzy.app	LGZY TV	video	de2720	p		
+com.immrnk.qurantv	Quran Lite TV	music	42b66c	p		
+com.yogadownload.andtv	Yoga Download TV 2800+	tool	b96baf	p		
+com.tulix.vietchannelsandroidtv	Viet Channels	video	e5c01c	p		
+com.losmedia.sndvslzrtv	Sound Visualizer	video	e8994a	p		
+ott.khouse	KHouse TV	video	072042	p		
+tv.polbox.amazontv	PolBox.TV	video	e4292b	p		
+ott.creaturefeaturestv	Creature Features TV	video	9e72cd	p		
+com.niennaonline.mitvgolatino	WBGS MI TV GO LATINO	video	a3bbc5	p		
+tv.titanplayer.app	Titan Player	video	7c2e90	p		
+com.ipcloud.citytv	City TV	video	d5b019	p		
+com.mariatv.localTv	Local TV	video	0e324a	p		
+com.aydymtv.product	Aydym Tv	music	808692	p		
+com.clockfaces.v1.ca.ut.android	Clock Faces	tool	5e5d5d	p		
+com.mdplayer.mdplayer	Orbit Video Player All	video	03ebfb	p		
+com.yeelink.yeelightflow.hisense.overseas	YEELIGHT TV Orchestra	tool	201342	p		
+com.waxrain.airplaydmr3	AirPin PRO	video	98d2bf	p		
+com.screen.go.tv	ScreenGo TV	tool	1c6aff	p		
+video.gideo.scifimoviechannel	Scifi Movie Channel	video	75ec68	p		
+com.hdsoft.footballmatchtv	Football Match TV	sport	18a34b	p		
+com.fabriquefutur.speedyt	Speedyt	tool	2dd3be	p		
+com.streann.panam_sports_channel.tv	Panam Sports Channel	sport	e3003c	p		
+com.uscreen.walkathome	Walk At Home	other	ed1c3c	p		
+com.CarecoTV.OutdoorActionTV	Outdoor Action TV	video	3b4542	p		
+com.bluepeak.tv.platform	Bluepeak TV	video	090f9c	p		
+com.masjidal.aliqama	Al Iqamah	tool	009000	p		
+com.monoplayer.app	Mono IPTV Player	video	1572da	p		
+pl.vox.multimedia	Radio VOX FM na TV	music	006cff	p		
+com.tivo.androidtv.llacr	Liberty Next TV	video	0780ee	p		
+com.axxelapp.iptvplayer	IPTV Smart Pro+	video	0029a8	p		
+com.reactdc	zone ify	video	ac7e7d	p		
+com.explusalpha.C64Emu	C64.emu	tool	6345b3	p		
+com.deutschegrammophon.stageplus	STAGE+ Stream Classical	music	62693d	p		
+com.arrowfilms	Arrow Video Channel	video	e12331	p		
+com.megastream.androidtv.aviationchannel	Aviation Channel	video	838c99	p		
+com.jellywatch.tv	JellyWatch	video	7652c3	p		
+com.epbstreamtv.tv.platform	EPB Fi TV	video	2099f9	p		
+io.klebo.gphoto	TV Gallery for Google	tool	8a9156	p		
+ve.movistargo.tv	Movistar GO	video	0183cc	p		
+com.discovery.apltve	Animal Planet GO	video	0274ff	p		
+app.ibocast.android	IBOCAST IPTV Player	video	d74d55	p		
+video.gideo.zombietelevision	Zombie Television	video	ea1706	p		
+com.travelxp.androidtv	Travelxp	video	d92941	p		
+com.wb.wbfyc	WBFYC Screeners	video	d3a83f	p		
+com.tromanow	Troma NOW!	video	72c916	p		
+com.videostorm.netplaytv	NetPlayTV	video	ab4954	p		
+pl.insys.trwamtv.androidtv	Trwam TV na	news	d91309	p		
+com.shanttv.armtvs	Shant Digital TV	video	502383	p		
+not.a.bug.tweetup	Tweetup	other	6498b9	p		
+com.timesnow.timesplay.android_tv	Times Play	news	060723	p		
+com.tvdevfactory.smarttvapkdownloader	Smart TV APK downloader	tool	387bc3	p		
+ni.tv.tigosports	Tigo Sports Nicaragua 4K	sport	fec10d	p		
+com.mtv.sendfilestotv	Send to TV	tool	01a0fc	p		
+com.dmr.retrocrush.tv	RetroCrush	video	20c2b8	p		
+com.corazontelenovelas.tv	Corazon Telenovelas	video	c2183b	p		
+tv.tvrain.livestream	Дождь	video	d83a88	p		
+tv.uscreen.flywithgreg	Fly With Greg	other	e91013	p		
+com.megastream.androidtv.thefishingchannel	The Fishing Channel	video	507593	p		
+com.digitizercommunity.syriatv	Syria TV	video	808692	p		
+com.x22hbg.fm_world	FM-world TV	music	039f98	p		
+ott.heybearproductions	Hey Bear Sensory	video	808692	p		
+co.appmastery.karostream	KaroStream	video	fe0607	p		
+com.magical_dance_time_tv	Magical Dance Time TV	video	a3526c	p		
+ott.game20	GAME Network	sport	ec272e	p		
+com.lingopie.tv	LingopieTV	video	ff6c00	p		
+com.dogus.kral.tv	Kral	video	483853	p		
+com.aetnd.svod.crimecentral.androidtv	A&E Crime Central	video	f3dc08	p		
+io.homeassistant.companion.androidtv	HA TV Dashboard	tool	03a8f4	p		
+com.androtv.classicreruns	Classic Reruns TV	video	1f419e	p		
+com.masjidal.athantv	Masjidal Athan+ TV	video	0045aa	p		
+vn.mediatech.hoabinhsmart	PTVgo cho	news	e71622	p		
+uc.flex.bg.smarttv	ЕОN TV Bulgaria	video	6aac95	p		
+org.localstreaming.weta	WETA+ PBS	video	7f2f83	p		
+com.zdworks.bluetoothatvscannerpaid	Bluetooth Scanner	tool	ff9c00	p		
+com.famiplay.app	Famiplay	video	a9735e	p		
+com.tvafrikanetwork.TVAfrikaAndroidTV	TV Afrika Network	tool	30728d	p		
+pl.emocjetv	Emocje.TV	sport	d94c23	p		
+no.canalmotorstv	Canal Motor	sport	65341b	p		
+com.edde746.plezy	Plezy	video	df6e4c	p		
+com.griffin.firetv.news9	News 9 TV	news	2d3b65	p		
+com.sbtn	SBTN go	video	1245d6	p		
+com.christmaschannel.tv	The Christmas Channel	video	9c5a4c	p		
+com.uscreen.wptv	WP TV	video	00263d	p		
+com.pnm.truecrimetv	True Crime TV Channel	video	c31411	p		
+com.screamify.app	Screamify	video	de0812	p		
+com.sandbrix.tvapp	Sandbrix TV	video	db1c36	p		
+com.release.redcoraluniverse	Red Coral Universe	video	b4376a	p		
+com.tulix.EBSTVAndroidtv	EBS TV	video	e68038	p		
+ott.cdubnetwork	The CDub Network	music	f61c35	p		
+gonemad.quasi.tv	QuasiTV	video	0087a6	p		
+com.cbcnewmedia.wral.androidtv	WRAL-TV North Carolina	news	b0b9cc	p		
+com.clockthemes.v1.ca.ut.android	Digital & Analog Clock TV	tool	808692	p		
+com.htctv.tv.platform	HTC TV MAX	video	2083c3	p		
+com.jeet_studio.localstream4k	LocalStream File & Server	tool	293a64	p		
+com.tvipplayer.app	TVIP PLAYER	video	7a42c6	p		
+tv.goodtv.app.goodtv	GOODTV+	video	2c76be	p		
+com.lightcast.android.tv.worldwrestlingnetwork	World Wrestling Network	sport	8a2222	p		
+com.warriornotes	Warrior Notes TV	video	6e344d	p		
+com.syqel.hz_player	HZP	music	3bd552	p		
+com.ooredoo.tv.atv	Ooredoo TV	video	e30d0d	p		
+com.beamafilm.tv	Beamafilm	video	b3865e	p		
+ott.catchthefire	Catch The Fire TV	music	1a2144	p		
+com.weighdown	Truthstream	video	0c4ade	p		
+com.aljonix.buttonbuddy	Button Buddy Pro	tool	0178f9	p		
+com.streamfire.motorbikes	Motorbikes and Engines	other	76663d	p		
+com.screenmanager	Digital Signage Screen	tool	00cb91	p		
+mbc.intent.mu.mbcplaytv	MBC Play TV	video	5a8dd6	p		
+com.saksham.developer.tvinfo	Tv Info	tool	c2d7c4	p		
+com.phoenix.limetv.androidtv	Lime TV	video	d3d687	p		
+com.anabelotero	Plenamente	other	223c4d	p		
+tv.brunstad.app	BCC Media	video	7c8ac4	p		
+com.tivix.player	Tivix Player	video	d9383c	p		
+cz.masterapp.buddy	Dog Monitor Buddy & Pet	tool	6e637f	p		
+com.apolotvr.apro3	APOLO TV	video	002c6a	p		
+com.americanassociationbaseball	American Association TV	sport	00244c	p		
+video.gideo.grindhousemoviechannel	Grindhouse Movie Channel	video	a50000	p		
+ae.etisalat.elifeontv	etisalat TV	video	e00800	p		
+com.seven.tv	7TV	video	197ee7	p		
+com.bringstream.naturesoundscapetv	Nature Soundscape 4K TV	video	15c161	p		
+com.amazingfacts.amazingfactstv	Amazing Facts TV	video	0e4cbf	p		
+com.maz.tvod250	Night Flight	video	929184	p		
+com.kiswe.androidtv.myaew	MyAEW	sport	c79f52	p		
+com.streamnxttv.plus	StreamNxt+	video	8f3d89	p		
+com.danielkorgel.projectivy.plugin.cinemaglow	Movie Art for Projectivy	tool	17b6d8	p		
+org.nativescript.pixtopperandroid	PixTopper Gallery	tool	ff4e50	p		
+com.bauermedia.tvapp.rock	Rádio ROCK	music	808692	p		
+ott.watcherentertainment	WatcherTV	video	6c3560	p		
+ie.tg4.cula4	Cúla4	video	6a227e	p		
+com.digicelcert.tv	Digicel+ TV	video	c31cb5	p		
+app.oneplayer	One Player	video	000128	p		
+com.didipro.player	DIDI TV PLAYER	video	2b1f14	p		
+com.cloud.ioandroid.tv	SHARP Life TV	tool	e61939	p		
+com.onetv.armeniaandroidtv	1TV Armenia	video	0463bf	p		
+am.team.teamtv.plus	Team Plus	other	01425f	p		
+com.vvicat.elauncher.tv	Vvi Launcher TV	tool	bc905c	p		
+com.ddm.timeuntil	CTimer	tool	feca3e	p		
+com.afromobile.afromobile.tv	MTN TV	video	f8c41a	p		
+com.uniqcast.uniqtv.citynettv.stb	Citynet TV	video	bcb732	p		
+com.bringstream.calm.wildlife	Calm Wildlife 4K TV	video	b88738	p		
+video.gideo.spacealiensufos	Space, Aliens & UFOs	video	8a9ca0	p		
+lt.balticum.app.release	Balticum	video	002699	p		
+com.windowsight.windowsighttv	WindowSight	tool	ff3c38	p		
+com.manoramanews.mmtvctv	Manorama News	news	352cb4	p		
+com.dmr.midnightpulp.tv	Midnight Pulp	video	808692	p		
+com.comporium.tv.platform	Comporium Stream TV	video	eaa22e	p		
+com.arcelik.mucizelezzetler	Mucize Lezzetler	video	d60018	p		
+de.twokit.universal.tv.remote.control	Remote for Roku	tool	00beff	p		
+com.multiview	Multiview	video	6e60fe	p		
+com.lga775drm.app	IPTV MPD Player	video	0599ee	p		
+com.maz.combo2443	DoYogaWithMe	other	408a9c	p		
+ott.speirpilates	Speir On Demand	other	d7c8be	p		
+com.deepakpk.tvpptxviewer	TV PPTX Viewer / Presenter	tool	0a55d5	p		
+at.orf.hitradioo3	Hitradio Ö3	music	f17997	p		
+live.symphony.app	Symphony.live	music	fa6c2d	p		
+com.zaaptv.mw.client.atv	ZaapTV	video	eb9732	p		
+com.jsolwindlabs.usbotg	JS USB OTG	tool	9c7849	p		
+studio.goodegg.capsule	Capsule	music	e1be7b	p		
+com.fourthwall.wla.channel5	C5.NOW	video	262ecb	p		
+com.rcmx.yolo3v	YOLO PLAY	video	00d8e0	p		
+com.xstar.icon	Prayer	other	e44d19	p		
+am.ucom.smarttvapp	Uplay Armenia	video	b1f038	p		
+com.aimitv.wdiv.news	Local 4+	news	e6272d	p		
+com.androidtv.godtv	GOD TV	video	808692	p		
+ott.thebricktv	The Brick TV	video	ddaa3e	p		
+video.gideo.mysterymoviesnow	Mystery Movies Now	video	87705a	p		
+ott.wvrcmedia	MetroNews Television	news	dd1c24	p		
+by4a.bluetoothsettings.tv	Bluetooth Settings	tool	ef4137	p		
+com.tivo.androidtv.llapr	Liberty Hub TV	video	3195d9	p		
+com.mistykuu.iptvdeck	IPTV Deck	video	f4b130	p		
+tv.amasian.androidtv	Amasian TV	video	f54e7f	p		
+com.goldenmedia.wutang.tv	Wu Tang Collection	video	3a86dc	p		
+com.androtv.westernflix	WesternFlix	video	1c701c	p		
+sk.tcx.topscoreboard.tv.free	SCOREA board TV	sport	2f2868	p		
+com.uscreen.xuanlanyoga	Xuan Lan Yoga	other	808692	p		
+com.faithnetwork.faithchannel	FaithChannel	video	008fb9	p		
+ag.justtv	JustTV	video	180e37	p		
+oneam.me.adventv	AdvenTV	video	76a690	p		
+quickcast.tv.best_movies	Amazing Movies	video	eac389	p		
+com.zoho.cliqtv	Zoho Cliq	tool	356bab	p		
+com.cbn.cbnnews.app.android.tv.christian.news	CBN News	news	5e5f60	p		
+com.publisherstoolbox.squashtv	SQUASHTV	sport	37d06a	p		
+com.broadfybrasil.tvabertasptv	TV Aberta SP	tool	971545	p		
+com.skymedia.androidtv	Sky Media	video	7a5831	p		
+app.lumoslabs.chillio	Chillio IPTV Smart Player	video	d75a64	p		
+com.locals.googletv	LocalsTV	video	e73348	p		
+com.puwell.tv.homev	Home V-TV	tool	00a7cc	p		
+com.footballpitchtv.app	Football Pitch TV	sport	439b5c	p		
+com.foundtv.androidtv	Found TV	video	f60000	p		
+tv.ottflow.ruralmediagrouprfdtv.rfdtvnow	RFD+	video	edc25a	p		
+com.tduk.appklr	TDUK APP Killer	tool	096dbb	p		
+com.calkins.grahamksat	KSAT Plus	news	834279	p		
+com.aimitv.kprc.news	KPRC+	news	1656bb	p		
+com.emulator.fpse64	FPseNG	tool	f31e1b	p		
+com.psperl.projectMTV	projectM Music Visualizer	music	4f5b9a	p		
+com.orapro.app	Ora Pro IPTV Player	tool	df0812	p		
+com.shady.reefin	Reefin	video	b6d9af	p		
+video.gideo.militarywartv	Military War TV	video	c9ba17	p		
+com.gamma.iptv.player	GAMMA IPTV PLAYER	video	31abc8	p		
+com.secretofnet.secretotoolstv	SecretoTools TV	tool	0187fa	p		
+ott.nyse	NYSE TV	video	71c6ea	p		
+com.gfam.plus	GFam+	video	4c0c1a	p		
+com.morescreens.launcher.hajduktv_atv_prd	Hajduk Digital TV	video	cd1316	p		
+com.deardhruv.openstore	Open Store	tool	4d9cef	p		
+pl.eskarock.multimedia	Radio Eska ROCK na TV	music	e71b24	p		
+uc.flex.si.smarttv	EON TV Slovenija	video	544e8c	p		
+com.discovery.scitve	Science Channel GO	video	5b9bd3	p		
+com.pnm.classicwesternmoviesandtvshows.channel	Classic Western Movies	video	c18d34	p		
+quickcast.tv.all_about_ai	All About AI	other	1b1e59	p		
+com.truthsocial.android.tv.tplus	Truth+ TV	video	141130	p		
+com.projectorllc.projectorapptv	Projector	video	00b3ee	p		
+com.ngine.qwest	Qwest TV GO	music	808692	p		
+tv.uscreen.wayh	WAYH TV	video	bc964c	p		
+io.github.sudnep.sideplay	Sideplay for AirPlay	tool	fe8b72	p		
+com.primeasiatv.apnelivetvatv	Apne Live Tv	video	808692	p		
+com.newsnation.live	News Nation Live TV	news	a20000	p		
+com.deepakpk.usbplayer	Dino USB Player	video	7d862e	p		
+ru.xpage.tv.tv_start	TVSTART	sport	ed0e0d	p		
+com.ott.dns.platform.tvapp	Fridaay	video	3dafd5	p		
+cz.sledujteto.tv	Sledujteto TV	video	b81c15	p		
+tv.perception.clients.tv.android.afroland	AfroLandTV	video	1d5835	p		
+com.spauldhaliwal.plexchannelconnect	Channel Connect for Plex	video	e6a902	p		
+com.tveione.android	TIVI	video	937d52	p		
+com.styxnepal.tvapp	StyxNepal TV	video	d82840	p		
+com.ioglessons	IOG Bible TV	video	05629e	p		
+com.wpplay.tv	WP Play TV	video	95c3aa	p		
+com.immichframe.immichframe	ImmichFrame	tool	a48f72	p		
+uk.co.hometv.andtv	My Home TV UK	video	e01e53	p		
+online.consoletranslator.tvtest	Console Translator	tool	0055bf	p		
+com.madarat.orbittv	Orbit Now	video	179bd6	p		
+com.lekfit	LEKFIT online studio	other	000000	p		
+com.ymp.tv.screensaver.Japan_theme	Japan	tool	bd0f29	p		
+com.comfortertv.tvapp	Comforter TV	video	b5c8da	p		
+com.loltv.android_tv	LOLTV	video	034995	p		
+com.morescreens.launcher.prd_touch_atv	Touch TV	video	01b6eb	p		
+de.andreashuth.pushtv	PushTV	tool	0404ff	p		
+ott.relevantradio	Relevant Radio+	music	01bdf2	p		
+com.streamfire.cyclingchannel	The Cycling Channel	video	2b575e	p		
+com.megastream.androidtv.thefashionchannel	The Fashion Channel	video	908f8e	p		
+com.bold.elcuatrotv	El Cuatro GO TV	video	806a8e	p		
+ra.tv.app	ROCK ANTENNE	music	e6001e	p		
+com.pnm.ultimateclassicwrestling	Ultimate Classic Wrestling	sport	902d5e	p		
+com.overdevs.kyulauncher	Kyu Launcher	tool	2d225e	p		
+com.tduk.cacheclean	TDUK APP Cache Cleaner	tool	62cf84	p		
+com.chinese_language_lessons	Chinese Language Lessons	other	f0b081	p		
+app.tochkadostupa	Точка Доступа	video	d54242	p		
+com.maz.tvod829	UPLIFT TV	video	f8a001	p		
+com.gss_media.iptv.apollon.tv	Apollon TV	video	c51616	p		
+com.iptv_go.app	IPTV Go	video	e43935	p		
+com.maz.combo3403	RISE TV	video	87376a	p		
+com.light.lighttv	TV Lighting	tool	cdb2b3	p		
+com.unknown991.streamium	Streamium IPTV Player	video	069af3	p		
+com.deepakpk.tvdocxviewer	TV DocX Viewer	tool	2b5e9b	p		
+io.middlepoint.tvls	Launcher Switch	tool	f1b45a	p		
+cz.betatv.tv	Beta TV	video	5d7bf4	p		
+ec.speedytv.tv	SpeedyTV	video	425c9d	p		
+com.blueframetech.tsrn	TSBN Sports	sport	c7ac65	p		
+com.nitro_car_club	Nitro Car Club	sport	d21512	p		
+com.idalisvelazquez.uplift	Made4	other	808692	p		
+net.easyjoin.fobb	FOBB	tool	f44336	p		
+com.tcl.smartlink.tv	TCL LINK	tool	ed4b55	p		
+tv.uscreen.roping	Roping.com	sport	d09036	p		
+com.radoxo.radio	Online Radio	music	e8246b	p		
+com.kiswe.androidtv.utahjazz	SEG+	sport	808692	p		
+tv.etmedia.atv	ET Media	video	4c2dc3	p		
+ht.telehaiti.telehaititv	TeleHaiti TV	video	fe9832	p		
+com.ipcloud.phoenixtv	Phoenix Tv	video	cd2a5e	p		
+com.aimitv.wjxt.news	News4JAX+	news	0d2f5a	p		
+com.zeustv.app	Zeus Media Player	video	808692	p		
+tv.itiswritten.app	It Is Written TV	video	3d7eb0	p		
+com.deepakpk.tvepubviewer	TV ePUB Viewer	tool	8ec061	p		
+com.tv.mxplus	MXPlus	video	688ccf	p		
+uc.flex.hr.smarttv	EON TV Hrvatska	video	697190	p		
+com.deepakpk.tvdrop	TV Drop	tool	1e6ac1	p		
+com.rco.buttonmapper	TV Remote Button Mapper	tool	4d7ec9	p		
+com.app.kott.tv.play	K OTT TV	video	938984	p		
+com.iptvplayer.tvreceiver.casttotv.mediacasting	Screen Mirroring TV	tool	0725ff	p		
+stormcastcinema.amazing.classics	Amazing Classic Movies	video	e11a1a	p		
+com.binarybytes.stopwatch	StopWatch TV	tool	456287	p		
+com.explusalpha.SaturnEmu	Saturn.emu	tool	2a7ae3	p		
+com.invicttusx.opensettings_v1_sca_ut_gtv	TV Settings Quick Access	tool	222224	p		
+com.lightcast.androidtv.thefishermantv	The Fisherman TV	sport	d2252c	p		
+com.AI.TV.Inc.channel	AI TV	video	808692	p		
+com.app.uhunttv	Uhunt	sport	ff441e	p		
+com.multicom.thearchive.tv	The Archive TV	video	5a9dd4	p		
+com.televicentro.tv	DTVC+	sport	262261	p		
+com.morescreens.launcher.prd_svodrts_atv	Planeta Plus	video	9b171d	p		
+com.bauermedia.tvapp.expres	Rádio Expres	music	ec8500	p		
+com.qmc.tvflix	Tabie QMC	video	661f7e	p		
+ch.hbenecke.twinclock	TwinClock	tool	8f6c5c	p		
+com.ait.tv.android	AFRICA INDEPENDENT TV	video	bc3c01	p		
+tv.homey	Homey	tool	908e81	p		
+io.middlepoint.tvcp	TVCP TV Control	video	808692	p		
+com.amazinganimalplanet.app	Amazing Animal Planet	video	876a22	p		
+video.gideo.hockeytpnahl	NAHLTV	sport	da8a9e	p		
+com.iptv.pix.player	PixPlayer	video	0fa1f2	p		
+app.lumoslabs.chillhub	ChillHub	tool	9f3ec0	p		
+quickcast.tv.food_tv_channel	Food TV Channel	video	92bc9e	p		
+com.dmr.yuyu.tv	Cineverse	video	01143d	p		
+com.nexfy.launcher	Nexfy Launcher	tool	556bf5	p		
+com.swagnerdgang.silkstv	Silks TV	sport	b7051a	p		
+com.sfr.androidtv.redtv	RED TV	video	00de92	p		
+com.bauermedia.tvapp.europa	Europa 2	music	8c315a	p		
+com.look_cook	Look & Cook	other	997226	p		
+com.uniqcast.uniqtv.ptk	TV Vala Kosovo Telecom	video	a577a6	p		
+com.schange.android.tv.cview.newteksavvy	TekSavvy TV	video	808692	p		
+com.tivo.androidtv.bluu	Stream Bluu	video	0d316a	p		
+com.streamfire.mountainbikechannel	Mountain Bike TV	video	765849	p		
+com.beesmart.softnet.stb	Predvajaj.si TV	video	64b7b6	p		
+com.birddog.nditvmonitor	BirdDog NDI TV Monitor	tool	207d4a	p		
+pl.supernova.multimedia	Radio ESKA2 na TV	music	ec1c24	p		
+shadeed.Mix4K	Mix 4K Player	video	af055f	p		
+io.sakke.flashcard	World Wonderer	other	669c8e	p		
+com.cidm.screambox.tv	Screambox	video	8a1a1e	p		
+com.bartvsports.tvapp	BarTV Sports TV App	sport	808692	p		
+org.iqamah.iqamahtv	Iqamah TV	tool	366c73	p		
+com.cineflixtv.app	CineFlix TV	video	cb8326	p		
+com.espritsolutions.mp3qurantv	Mp3Quran TV	music	32abcf	p		
+com.griffin.firetv.newson6	News On 6 TV	news	2b3a64	p		
+com.aymsports.itvdeportes.tv	ITV Deportes	video	9a785b	p		
+com.antagrioin.brainwavegenerator	Brainwave	other	9c7ff5	p		
+com.ratri.androidtv	Ratri	video	89a2a9	p		
+com.vianeos.oroom	STARZ ON Business	video	c1f3ce	p		
+com.tvapp.tsat	TSAT	other	b54c4e	p		
+com.crypto_currency_tv	Crypto Currency TV	video	ffbc54	p		
+com.freshtracks	Fresh Tracks+	video	e97625	p		
+quickcast.tv.kozoom_tv	KOZOOM TV	sport	2c2d59	p		
+com.aksys.shakstv	SHAKS Gamehub	tool	bd0b3d	p		
+quickcast.tv.crime_line_tv	CrimeLine TV	video	753a21	p		
+com.vixi.halidonmusic	HalidonMusic	music	a27e56	p		
+ott.speeduniontv	Speed Union TV	sport	947d8e	p		
+ca.compugeek.tivi	TIVI Launcher	tool	0090c7	p		
+com.megastream.androidtv.naturestreamtv	NatureStream.TV Ambient	video	a2673f	p		
+tv.smartlabs.Lime	SmartLabs LIME	video	53cb4a	p		
+stormcastcinema.westernmania	Western Movies	video	df1c02	p		
+net.fluidstream.djossotv	Dj Osso Radio	music	c4a046	p		
+informer.rs.tv	Informer TV	news	e6272a	p		
+com.runtv.tv	RunTV	video	5d37c6	p		
+com.lumas.artstream	ARTSTREAM	video	bc9836	p		
+com.haiti.haitinewschannel	Haiti News Channel	news	4a12a8	p		
+quickcast.tv.adventure_sports_tv	Adventure Sports TV	sport	006e7b	p		
+ve.powerlinkgo.tv	Power Link GO	video	f0cc2e	p		
+com.invicttusx.developeroptions_v1_sca_ut_gtv	Quick Access Developer	tool	222224	p		
+com.ntd.android.tv	NTD	news	1b55ce	p		
+com.tivo.androidtv.midco	MidcoTV	video	615ae2	p		
+ott.thecushion	The Cushion	sport	ec9810	p		
+com.lightweb	LightWeb	tool	318be7	p		
+com.jetpack.iptv	Jetpack IPTV Player	video	808692	p		
+com.catholictvallapp.firetv	CatholicTV	video	b9202f	p		
+com.ymp.tv.screensaver.the_matrix_code	The Matrix Code	tool	144413	p		
+net.fluidstream.companytv	Radio Company TV	music	2ae3fc	p		
+com.megastream.androidtv.thefrancechannel	The France Channel	video	5c606d	p		
+com.lightcast.androidtv.thecatholicchannel	The Catholic Channel	video	9c6e3f	p		
+com.amazon.rialto.webapp.tvbrazilusa	TV Brazil USA	video	4bc03e	p		
+com.bauermedia.tvapp.melody	Rádio Melody	music	357b6a	p		
+ca.devmesh.overseerrtv	OverseerrTV	video	9c85f3	p		
+com.kiswe.androidtv.mountainwest	MW+	sport	6b4fa0	p		
+com.rainier.tv.platform	Lightcurve Stream TV	video	4871a5	p		
+com.brkchen.tvone	TVDrive for OneDrive	video	10b5d7	p		
+com.logicahost.unotv	Uno TV	video	ffff00	p		
+com.altimatel.androidtv	Altima TV	video	ef4823	p		
+ott.thelouiechannel	Moving Art	video	3281a4	p		
+com.secreto.tvshortcuts	Secreto TV Shortcuts	tool	3d76c8	p		
+com.vista.weathertv	Vista Weather TV	tool	1167b1	p		
+tv.visaic.androidtv.canadawest	CanadaWest.TV	sport	e4233e	p		
+com.med1anetwork.tvplayer	GreekMovieFlix TV Player	video	fed800	p		
+com.pixee.tv	Pixee	video	308495	p		
+com.sanlytilsimat.musicapp.tv	Belet Music TV	music	e83d3e	p		
+com.itgd.gnttv	Good News Today	news	a0000e	p		
+quickcast.tv.fishing_with_dan_hernandez	Fishing with Dan Hernandez	sport	66c4b4	p		
+com.getchannels.app	Channels for HDHomeRun	video	5244a1	p		
+com.learn_arabic_today	Learn Arabic Today	other	ae7004	p		
+ott.lighthousetv	Lighthouse TV Online	video	fdda49	p		
+com.remynetwork.ott.tv	Remy Network	video	0c6dde	p		
+com.docplus.androidtv	DOCUMENTARY+	video	808692	p		
+com.zeule.hegemonlauncher	Hegemon	tool	a8674e	p		
+com.tivicon.tv2smart.atv	TV2Smart	video	17416a	p		
+com.codethefuture.advancediptv	Advanced IPTV	video	858dd2	p		
+com.yuvod.app.store.mastv	Mas + TV	video	03b1d6	p		
+ro.ead.primaplayApp.tv	Prima Play	sport	c31d25	p		
+net.protyposis.android.eyedrop	Eyedrop Music Visualizer	music	a9fb09	p		
+ky.c3.puretv.tv	PURE TV	video	f2e200	p		
+de.herber_edevelopment.m3uiptv_premium	M3U IPTV Premium	video	4a93d7	p		
+dxidev.primaltvlauncher	Primal TV Launcher	tool	b0855a	p		
+com.ciaousa.tv	Ciao USA TV	video	902e22	p		
+com.mylocaltv.khq.tv	Nonstop Local News	news	c51e27	p		
+com.jd.liquidlauncher.tv	Liquid Launcher TV	tool	8d8587	p		
+mn.tvroom.tvroom.tv	TV Room.tv	video	7550a5	p		
+com.tivo.androidtv.xtreamtv	XtreamTV	video	f39421	p		
+com.deepakpk.browsepad	BrowsePad	tool	618eda	p		
+com.secretotools.hub	Secreto Hub	tool	5a8ff6	p		
+hu.levels.ittottandroidtv	IttOtt TV	video	f5e030	p		
+com.pinstripe.nextpvr	NextPVR	video	004a8d	p		
+com.korsmotion.tvsleeptimer	TV Sleep Timer	tool	3c7ae9	p		
+ru.inventos.fnl.atv	ФНЛ ТВ	sport	08ee90	p		
+com.click.androidtv	CLICK	video	808692	p		
+dxidev.sideloadchannel3	Sideload Channel Launcher	tool	a57c52	p		
+com.ipixelcorp.exercitetv.tv	Exercite TV	video	808692	p		
+com.tivratv.tv	TIVRA IPTV Player & Sports	sport	21d0eb	p		
+com.megastream.androidtv.thecountrymusicchannel	The Country Music Channel	music	bc8030	p		
+com.secreto.tvscreentest	Secreto TV Screen Test	tool	7dc3ff	p		
+com.fanmuay.tv.app	Pryde TV	sport	cdb24f	p		
+com.AfghanTV.Procast	Afghan TV Procast	tool	ab463b	p		
+com.tvfish	TV Fish	video	bfb948	p		
+com.cultpix.tv	Cultpix	video	fb274d	p		
+com.videowalllive.tv	Video Wall for Ring	tool	6f8f98	p		
+com.taponyourglass.autohdmi	AutoHDMI	tool	40556a	p		
+com.tulix.ustvnownet	USTVNow.net	video	808692	p		
+com.megastream.androidtv.thethailandchannel	The Thailand Channel	video	9e8943	p		
+com.cctvbridge.tv	CCTV Bridge	tool	0265cc	p		
+tv.andorratelecom.androidtv	Andorra Telecom TV	video	d40072	p		
+fit.appetit.tv	Appetit Fit TV	video	ff0057	p		
+com.lightcast.androidtv.puertoricochannel	The Puerto Rico Channel	video	693d4b	p		
+com.nxtplayerapp.tv	NXT Player	video	e44039	p		
+com.shieldglow.tv	ScreenGlow	tool	715065	p		
+net.fluidstream.etv	èTV	music	294468	p		
+app.tvtoolbox	TV Toolbox	tool	99d323	p		
+com.svpteam.tv	SVPlayer Lite	video	b99376	p		
+com.simpleappsfarm.orchardtv	Orchard TV for Apple Music	music	f14c5e	p		
+com.familychannel.tvapp	Family Channel TV	video	c6a150	p		
+com.streamora.androidtv	Streamora IPTV Player	video	e5560e	p		
+com.ymp.wled.tv	WLED TV App	tool	4358b8	p		
+com.blackmoviemax.live.tv	Black Movie Max	video	808692	p		
+liveit.liveitandroidtv	Liveit	video	04a1fa	p		
+com.broadfybrasil.tvjudaicabr	TV Judaica	tool	4d8173	p		
+com.mangonet.mangotv	MangoTV	video	044ca3	p		
+com.emmanueltvlive.tv	EmmanuelTV Live	video	fc0000	p		
+clapps.be.tvcalendar	TVcalendar for Google	tool	ef714d	p		
+com.lightcast.androidtv.thesportschannel	The Sports Channel	sport	9c1a2b	p		
+com.tivo.androidtv.llacar	HubTV	video	1f9dd8	p		
+com.personassistant.casttv.receiver	CastTV Receiver	tool	a748b2	p		
+com.xgimi.instruction	XGIMI Play	tool	5e6484	p		
+ar.tv.app	Absolut Radio	music	904682	p		
+quickcast.tv.android_mastery	Android Mastery	other	40962c	p		
+tv.uscreen.albunyaan2tv	Albunyaan	video	5b846c	p		
+com.vista.frametvweather	Pomodoro TV	tool	975829	p		
+com.notifytv.tv	NotifyTV	tool	3551c2	p		
+com.kitin.tvchilenasmart	IPTV Chilena Smart	video	1e25ea	p		
+com.tulix.ginikoplusandroidtv	GINIKO+ TV	video	4659a9	p		
+com.androidtv.shalomtv	Shalom TV	video	2098cc	p		
+com.fedir.anma	ANMA	tool	3d8931	p		
+tv.perception.clients.tv.android.softnethr	Gledaj.hr TV	video	64b7b6	p		
+us.smartmediaproduction.truckertv	USA Road Trips Trucker TV	video	0d447b	p		
+tv.kitiki	Kitiki	video	808692	p		
+com.indianexpress.ctv.android	Express Play	news	e93327	p		
+com.streamunotvApp	Stream Uno Tv	video	80759b	p		
+com.buzztv.iptv.tv	BuzzTV 6 For G-Series	video	a21a00	p		
+com.tivo.androidtv.astound	Astound TV+	video	3d9871	p		
+com.birddog.cloudtvplayer	Cloud Connect	video	22b14c	p		
+com.live.hilaal.and.tv	Hilaal TV	video	003f63	p		
+com.gen_ai_tv	GenAI TV	video	4d5264	p		
+com.streamfire.duckhuntingtv	Duck Hunting TV	video	3d86b8	p		
+com.discoveriesamazing.adtv	Amazing Discoveries TV	video	808692	p		
+com.apps.biz.ds	M Sign	tool	3789fc	p		
+com.ax.tvbrowser	AX TV Web Browser	tool	0bccb3	p		
+net.fluidstream.parmatv12smart	12 TV Parma	video	abb0b9	p		
+com.future.infamoustv	InFamous TV	video	645452	p		
+com.StarzPlay.Business	STARZPLAY Business	video	a6fbf8	p		
+com.dashbd.stickynotes	Sticky Notes	tool	fdd564	p		
+com.autosoftshujaa.captureone	CaptureOne	tool	4cd6c4	p		
+com.a424appslab.customchannels	Custom Channels	tool	304470	p		
+com.tecworks.jinedbrowser	Jined TV Browser	tool	88be94	p		
+com.easyiptv.tv	Easy IP TV	video	42c2f5	p		
+com.jettsoftware.immichin	Immichin	tool	bf7572	p		
+com.kitin.iptvargentinasmart	Tv Argentina Smart	video	62829e	p		
+com.uscreen.totalgymtv	Total Gym TV	video	23648b	p		
+com.tivo.androidtv.blueridge	Blue Ridge Stream TV	video	4947c5	p		
+com.fedir.joystickforest	Joystick Forest	tool	71c381	p		
+com.brkchen.tvdrop	TVDrive for Dropbox	video	217cf3	p		
+com.future.boldbakingnetwork	Bold Baking Network	video	af7e67	p		
+com.yogashalatv.app	Yoga Shala TV	video	808692	p		
+it.mediastreaming.offroadtv	OffRoad TV	video	808692	p		
+com.yigitcan.matinee	Matinee	tool	f1b033	p		
+com.vimnicast.receiver	Cast&mirror screen	tool	653f72	p		
+com.aixbrowser.tv	AIX TV Browser	tool	6dd577	p		
+com.builtbyboard.playerzero.tv	Zero TV	video	5e8efb	p		
+us.smartmediaproduction.zodiactarot	Zodiac Tarot TV	video	dfdd4c	p		
+com.blitzinteractive.alquran	Al QURAN	other	1a5c38	p		
+br.dev.juniormelo.camerastv	Câmeras TV	tool	57bea0	p		
+com.streamly.iptv.tv	Streamly TV	video	b73030	p		
+com.rsupport.mobizentv.viewer	MobizenTV	tool	7660f3	p		
+com.binarybytes.fluidsimulation	Fluid Simulation TV	video	43a82e	p		
+com.deepakpk.tvcomicbookreader	TV Comic Book Reader	video	686369	p		
+com.lightcast.androidtv.deniseaustintv	Denise Austin TV	video	c06b7f	p		
+com.kwickplayer.official	Kwick Player	video	859571	p		
+ly.telfaz.app	Telfaz.ly	video	feab17	p		
+com.tvstartup.theclassicfilmandatv	The Classic Film & TV	video	808692	p		
+com.kazutoro.browser	Reliable Web Browser	tool	89b3fd	p		
+com.telered.tv	Grupo Mas Televisión	video	808692	p		
+com.websprix.ws_iptv	WSTV	video	f3e034	p		
+com.orangebook.tv	Orange Book	other	f77921	p		
+com.vt.tv.artmode	Canvas Gallery	tool	f7b22b	p		
+com.basketballtemple.scoreboard	BT Basketball Scoreboard	sport	919b9b	p		
+com.madbrand.nirotvtv	Niro TV	video	808692	p		
+net.fluidstream.wowtv	Radio WoW TV	music	ff0000	p		
+com.hirondellemedia.tv	Radio Tv Hirondelle	music	132932	p		
+com.big_catch_tv	Big Catch TV	sport	9ee3fb	p		
+com.flare.hubtv	FlareHub TV	video	d9413a	p		
+clapps.be.tvcloud	Oklu	video	8e6a38	p		
+com.bodet.haumeatv	Scorepad TV	sport	fcea03	p		
+de.twokit.tv.test	TV Test	tool	a039f2	p		
+com.m3uplayer	Chaipa	video	dfaf5e	p		
+com.livingtv	Living TV	video	eec319	p		
+com.tulix.festivatvandroidtv	Festiva TV & Radio	music	d0690c	p		
+com.tivihub.tv	TeeviHub TV	video	86502e	p		
+tv.dsplay.app	DSPlus TV	video	808692	p		
+com.zoho.salesiq.tv	Zoho SalesIQ	other	e32527	p		
+com.thekeey.app	K IPTV	video	d1e223	p		
+com.onescor.tv	1SCOR TV	sport	800020	p		
+com.soft.user.link.tv	UniEase TV	tool	157cdd	p		
+com.ktismammg.org.vanaviltv	Vanavil TV Kallakurichi	video	b43f1d	p		
+com.streamfire.bigcitytv	Big City TV	video	85020f	p		
+com.megastream.androidtv.thecomedychannel	The Comedy Channel	video	c1d300	p		
+com.foodie_guide	Foodie Guide	other	808692	p		
+com.gtopanotti.stvlauncher	S Launcher	tool	2082c0	p		
+tv.wordpress	WordPress.tv	video	003de0	p		
+com.brkchen.tvmega	TVDrive for MEGA	video	eb2c4f	p		
+com.insysvt.igo.demo.androidtv	InsysGO N	video	be847d	p		
+com.megastream.androidtv.babychannel	Baby Channel	video	ffd536	p		
+com.bsvur.durobrowsertv	Duro Browser TV	tool	2f6fc3	p		
+com.outofthebox.clockontoptvpro	Clock On Top	tool	fc2c1e	p		
+com.streamfire.paraglidingtv	Paragliding TV	video	535557	p		
+com.tcl.tv.plus.fastlane	FASTLane	video	65b7d0	p		
+net.fluidstream.easynetworktv	Radio Easy Network TV	music	eb1e25	p		
+io.rwcs.noscope	NoScope	video	ef1b21	p		
+net.darkforeststudios.scorebox	ScoreBox	sport	808692	p		
+com.tecworks.analyzer	Smart TV Analyzer	tool	978a62	p		
+com.farabi.dashbordify	dashboridfy :TV Dashboard	tool	808692	p		
+com.dashbd.countdown	Countdown	tool	1f3756	p		
+gg.walter.tv	Walter TV	video	e64142	p		
+app.islamhub.audioquranforandroidtv	Quran Player	other	7dc66c	p		
+net.fluidstream.freeradiotv	Free Radio Conselve	music	7141da	p		
+com.smart.television.mapviewerpro	Map Viewer Pro	tool	add399	p		
+com.cvte.tv.pictorial	GAIArt	other	4d9bff	p		
+pl.nanogym.app	Nano Gym TV	tool	e1011b	p		
+com.mercyott.tv	Mercy TV	video	b88330	p		
+org.fdroid.fdroid	F-Droid	tool	4a9490			
+com.aurora.store	Aurora Store	tool	7369f2			
+InfinityLoop1309.NewPipeEnhanced	PipePipe	tool	700e3d			
+com.github.andreyasadchy.xtra	Xtra	tool	5d4098			
+dev.imranr.obtainium.fdroid	Obtainium	tool	6c40ba			
+deckers.thibault.aves.libre	Aves Libre	tool	979883			
+com.looker.droidify	Droid-ify	tool	638662			
+eu.darken.sdmse	SD Maid 2/SE	tool	5dce8b			
+com.github.catfriend1.syncthingfork	Syncthing-Fork	tool	189cd1			
+me.zhanghai.android.files	Material Files	tool	1d75e8			
+io.github.muntashirakon.AppManager	App Manager	tool	d8ac72			
+app.flicky	Flicky	tool	808692			
+org.fdroid.basic	F-Droid Basic	tool	509e90			
+org.schabi.newpipe	NewPipe	tool	cb2120			
+org.proninyaroslav.libretorrent	LibreTorrent	tool	952ba8			
+com.github.libretube	LibreTube	video	fd9498			
+io.github.sds100.keymapper	Key Mapper	tool	6f4d7d			
+de.szalkowski.activitylauncher	Activity Launcher	tool	808692			
+it.fast4x.riplay	RiPlay	music	5ed88e			
+io.github.samolego.canta	Canta	tool	c91818			
+org.koreader.launcher.fdroid	KOReader	tool	1b77d2			
+com.ichi2.anki	AnkiDroid	other	1a9ddf			
+net.gsantner.markor	Markor	tool	594b53			
+io.github.choganhq.chogan	Chogan	tool	4ec2f5			
+com.amaze.filemanager	Amaze File Manager	tool	409ce7			
+com.forrestguice.suntimeswidget	Suntimes	tool	f6ad00			
+com.wasimaster.wmkeyboard	WM Keyboard	tool	24285b			
+com.emanuelef.remote_capture	PCAPdroid	tool	502fa0			
+is.xyz.mpv	mpv-android	video	4f2457			
+me.timschneeberger.shizustore	ShizuStore	tool	6c4ec4			
+dev.anilbeesetti.nextplayer	Next Player	video	8ed3d0			
+dev.bikram.obtainx	ObtainX	tool	6642b3			
+app.fluffy	Fluffy	tool	321534			
+free.rm.skytube.oss	SkyTube	video	26abe0			
+com.luc4n3x.levyra	Levyra	tool	5d3fdf			
+net.slions.fulguris.full.fdroid	Fulguris Web Browser	tool	1e3a6b			
+com.voyagerfiles	Voyager	tool	694cbb			
+com.activitymanager	Activity Manager	tool	02629c			
+ru.yourok.torrserve	TorrServe	tool	c7944a			
+dev.clombardo.dnsnet	DNSNet	tool	e37eb3			
+com.chiller3.basicsync	BasicSync	tool	43a047			
+me.knighthat.kreate	Kreate	tool	9f24fd			
+news.androidtv.launchonboot	Launch on Boot	tool	2da1cd			
+be.ppareit.swiftp_free	FTP Server	tool	2f879a			
+com.tachibana.downloader	Download Navi	tool	25aea6			
+com.nevar.nzik.foss	N-Zik	tool	4b1c94			
+cx.ring	Jami	tool	1a76b1			
+us.materialio.app	Materialious	tool	893ba4			
+com.ismartcoding.plain	PlainApp	tool	2378e8			
+org.primftpd	Primitive FTPd	tool	3295e7			
+io.github.jqssun.airplay	AirPlay Server	tool	808692			
+de.yaacc	YAACC	tool	808692			
+com.machiav3lli.backup	Neo Backup	tool	b12563			
+com.sshborg	SSHBorg	tool	6bab91			
+com.armanmaurya.internetradio	Internet Radio	music	9d9abb			
+com.github.soundpod	SoundPod	tool	f4f4f6			
+com.blazify.music	Blazify	tool	fe7103			
+com.samyak.iptvminepro	IPTV Mine Pro	video	12a2aa			
+ch.rmy.android.http_shortcuts	HTTP Request Shortcuts	tool	1984cc			
+webtor.app	Torrent Player	tool	d8b764			
+de.reimardoeffinger.quickdic	QuickDic	tool	996a5f			
+com.ericlowry.dnstoggle	DNS Toggle	tool	e08f85			
+com.luncher.launcher	Luncher	tool	a8c8f4			
+org.mupen64plusae.v3.alpha	Mupen64Plus AE	tool	5b9165			
+com.vayunmathur.youpipe	MA YouPipe	tool	808692			
+de.christinecoenen.code.zapp	Zapp	tool	df077c			
+io.github.jqssun.displaymirror	Mirror	tool	808692			
+com.vladpen.cams	Cams	tool	808692			
+org.codeberg.theoden8.webspace	WebSpace	tool	0441a9			
+com.termux.nix	Nix-on-Droid	tool	808692			
+org.androidlabs.applistbackup	AppListBackup	tool	808692			
+io.github.sak.read.it.later	Read Later	tool	017ab8			
+org.draken.usagi	Usagi	tool	555c7a			
+com.reteclock	ReteClock	tool	9b1b30			
+com.ounben.amaradio	AMARadio	music	9b7a48			
+de.felixnuesse.extract	Round Sync	tool	4bae4f			
+ua.com.radiokot.photoprism	Gallery for PhotoPrism	tool	c3d7ff			
+org.openhab.habdroid.beta	openHAB Beta	tool	e64c1c			
+site.leos.apps.lespas	Les Pas	tool	dd6b44			
+io.github.munzzyy.tern	Tern	tool	3730a7			
+org.exbin.bined.editor.android	BinEd	tool	2d6e47			
+com.relaypony.android	RelayPony Secure File	tool	14abdc			
+com.craftworks.music	Chora	tool	808692			
+github.paroj.dsub2000	DSub2000	tool	7eaa8b			
+org.hlwd.bible	The Light	tool	808692			
+com.abhinavxt.debforge	DebForge	tool	e16219			
+com.sakayori.music	Sakayori Music	music	1f1f1f			
+org.opengrind	Open Grind	tool	fcaf02			
+app.cclauncher	CClauncher	tool	0000ff			
+com.weenas.castbay	CastBay	tool	bb9cea			
+io.github.jqssun.displayextend	Extend	tool	808692			
+com.fmsys.snapdrop	Snapdrop & PairDrop	tool	4284f4			
+com.siddarthkay.syncup	SyncUp	tool	2f59c2			
+io.github.x0b.rcx	RCX	tool	53ae57			
+com.barghest.mesh	MESH	tool	808692			
+la.daube.photochiotte	PhotoChiotte	tool	7f8a8a			
+uk.org.retallack.onvifcamera	ONVIF Camera	tool	808692			
+com.thomas.pedot.gitlalchemy	Gitalchemy	tool	ac5b37			
+com.vadimfrolov.duorem	Duorem	tool	b88330			
+com.learntube.app	LearnTube	video	cb2120			
+org.application.shikiapp	ShikiApp	tool	808692			
+org.galexander.sshd	SimpleSSHD	tool	ab6020			
+page.tine.app	Tine	tool	17bb85			
+io.github.yazanj082.momiji	Momiji	tool	ea6232			
+com.gianlu.aria2android	Aria2Android	tool	9c27b0			
+com.oF2pks.jquarks	jQuarks viewer	tool	797979			
+org.haziffe.dropsauce	DropSauce	tool	5ac8fa			
+app.rufin.rufin	Rufin	tool	cc653a			
+space.karrarnazim.ConsoleFlow	ConsoleFlow	tool	808692			
+it.danieleverducci.ojo	Ojo RTSP IP Camera viewer	tool	6200ee			
+com.oF2pks.classyshark3xodus	ClassyShark3xodus	tool	798eaf			
+dev.daika.davy	DAVY	tool	feb8a2			
+de.badaix.snapcast	Snapcast	tool	fbc014			
+app.usp	USP	tool	8e9670			
+ar.kevinroberts.nicotind	NicotinD	tool	6265f0			
+ar.kevinroberts.nicotind.tv	NicotinD TV	video	6265f0			
+com.bosun.app	Bosun	tool	254138			
+com.caniwebview.android	CanIWebView	tool	005a9c			
+com.github.catfriend1.syncthinglite	Syncthing-Lite	tool	d24b18			
+com.github.livingwithhippos.unchained	Unchained	tool	ed4f6d			
+com.hardbacknutter.sshd	Sshd4a	tool	7cbcbc			
+com.jairaj.janglegmail.motioneye	Motion Eye	tool	808692			
+com.mpx.player	MPx Player	video	808692			
+com.nooto.app	Nooto	tool	88b7eb			
+com.odiousapps.mx3buttonmapper	MX3 Button Mapper	tool	5047c8			
+com.odiousapps.mx3launcher	MX3 Launcher	tool	4f47c7			
+com.odiousapps.weewxweather	WeeWX Weather App	tool	72989f			
+com.odiousapps.z2mdash	Z2M Dash	tool	02adc2			
+com.rabbitcompany.passky	Passky	tool	547cff			
+com.rws.kittylauncher	Kitty Launcher	tool	ba845b			
+com.safrone.trackexploder	Track Exploder	tool	8a0381			
+com.tzii.thysttv	ThystTV	video	446ff8			
+de.uwrplan.app	UWR Planer	tool	0fb7f1			
+dev.midnightbeam	MidnightBeam	tool	c35d45			
+edu.berkeley.boinc	BOINC	tool	52655c			
+github.daneren2005.dsub	DSub	tool	82c1cb			
+io.theoneapp	The One App	tool	b58850			
+io.timelimit.android.open	Open TimeLimit	tool	673ab7			
+ir.ammari.nodelook	NodeLook	tool	978564			
+moe.dic1911.urlsanitizer	URLSanitizer	tool	61423c			
+net.asksakis.massdroidv2.tv	MassDroid TV	video	808692			
+net.curiana.recipes	Twili Recipes	tool	e95c84			
+net.m4j.ViMusic	ViMusic	music	4046bf			
+nl.neerdael.projectmtv	ProjectM TV	video	4955d8			
+org.musicpd	MPD	tool	0c75b0			
+orinasa.njarasoa.maripanatokana	maripànaTokana	tool	647d9d			
+ru.netstatus.app	White List?	tool	fccaba			
+systems.sieber.vscreensaver	Video Screensaver	tool	4faa5e			
+com.amaze.fileutilities	Amaze File Utilities	tool	67563c			
+com.OxGames.OxShell	Ox Shell	tool	eace22			
+com.ap.transmission.btc	Transmission BTC	tool	808692			
+com.apkupdater.ci	APKUpdater	tool	e6b747			
+com.arn.scrobble	Pano Scrobbler	tool	b1446e			
+com.box.project.recording_app	Recording WebCam	tool	80bba8			
+com.boxlabs.hexdroid	HexDroid IRC	tool	242f4e			
+com.clusterrr.usbserialtelnetserver	USB Serial Telnet Server	tool	308b33			
+com.harsh.shah.saavnmp3	Melotune	tool	808692			
+com.hoptodesk.app	HopToDesk	tool	f3b202			
+com.iiordanov.freeaRDP	aRDP Free	tool	96a055			
+com.iiordanov.freebVNC	bVNC Free	tool	56278a			
+com.leanbitlab.ltvL	LTvLauncher	tool	794de8			
+com.metrolist.music	Metrolist	music	808692			
+com.reddnek.syncplay	Synkplay	video	bd5dc7			
+com.vivi.vivimusic	vivi	tool	5e54f3			
+io.github.aedev.flow	Flow	tool	ff0101			
+io.github.aldrinzigmundv.digilogtv	Digilog TV	video	1c227e			
+moe.sable.client	Sable	tool	9987f7			
+org.polymorphicshade.tubular	Tubular	tool	cd2221			
+org.screenlite.webkiosk	Screenlite Web Kiosk	tool	808692			
+org.wisso.newpipematerial	WizeStream	video	c32126			
+watch.migu	Migu	tool	38aafc			
+com.tencent.qqlivei18n	WeTV	video	76b777	p		
+iflix.play	iflix	video	ec1c24	p		
+ru.more.play	Okko	video	2a0665	p		
+com.turkcell.ott	TV+ Turkcell	video	4d4b2b	p		
+com.directv.dtvlatam	DGO	video	b38950	p		
+com.coupang.mobile.play	Coupang Play	video	88a1e5	p		
+gpm.tnt_premier	PREMIER	video	cdb13c	p		
+limehd.ru.ctv	Цифровое ТВ	video	a77612	p		
+com.quickplay.android.bellmediaplayer	Bell Fibe TV	video	1868c6	p		
+com.spacetoon.vod	Spacetoon Go	video	e6d41c	p		
+jp.co.tver.tvapp	TVer	video	02acd9	p		
+fr.playsoft.teleloisirs	Télé-Loisirs	video	fc004a	p		
+com.lionsgateplay.videoapp	Lionsgate Play	video	668f79	p		
+br.com.sbt.mais	+SBT	video	c27f37	p		
+ru.rt.video.app.tv	Wink	video	fc5e21	p		
+com.ttnet.muzik	Muud	video	7746e7	p		
+com.applicaster.pe.frecuencia	Latina	video	00ab80	p		
+com.caracol.streaming	ditu	video	6e27e6	p		
+au.net.abc.iview	ABC iview	video	2ebcb9	p		
+au.com.tenplay	10	video	0048f4	p		
+de.toggo	TOGGO	video	ff5400	p		
+com.bstar.intl.tv	bilibili	video	3572d9	p		
+com.truedmp.idtv	TrueID TV	video	99544a	p		
+net.cj.em.tving	TVING	video	ff143b	p		
+com.astro.sott	sooka	video	8502d4	p		
+ru.haier.evo	evo	video	5d14a8	p		
+com.mgmedia.androidApp	CHILI	video	808692	p		
+ag.tv.a24h	24ТВ	video	0381f2	p		
+vn.mytvnet.b2cott	MyTV	video	df782d	p		
+tw.com.gamer.android.animad	Ani Gamer	video	7ab2b3	p		
+jp.tmediahd.android.tsutaya_tv_atv	TSUTAYA Premium NEXT	video	8d7d34	p		
+com.viu.tv	Viu	video	ffbf00	p		
+com.applicaster.iReshet	Reshet 13	video	000035	p		
+com.jio.media.jiotvplus	JioTV+	video	d91526	p		
+se.aftonbladet.start	Aftonbladet Nyheter	video	f8e417	p		
+com.brightcove.evod	eVOD	video	d70000	p		
+jp.ne.docomo.lemino.androidtv	Lemino	video	ff4f56	p		
+vng.zing.mp3	Zing MP3	video	9d0d6f	p		
+tv.lanet.android	Lanet.TV	video	808692	p		
+com.youview.poa	YouView	video	143b75	p		
+ro.orange.tvlive	Orange TV Go	video	ff7800	p		
+com.taiwanmobile.myVideotv	MyVideo	video	f39a30	p		
+fr.anidn	ADN	video	09cffb	p		
+br.com.skymais	SKY+ Brasil	video	e10714	p		
+com.ssportplus.dice	S Sport Plus	video	59296a	p		
+com.js.litv.home	LiTV	video	5c0d74	p		
+jp.co.jsportsondemand	J SPORTS	video	e70011	p		
+com.hktve.viutv	ViuTV	video	107ee8	p		
+com.chocolabs.app.chocotv.tv	LINE TV	video	0bcd4c	p		
+com.fancode.tv	FanCode	video	ff5000	p		
+tv.limehd.stb	Лайм HD TV	video	8dac0a	p		
+tv.stv.android.player	STV Player	video	808692	p		
+com.noticias.caracol.app	Noticias Caracol	video	314f84	p		
+com.orange.owtv.tv	Orange TV France	video	ff7900	p		
+com.telekom.androidtv.sport	MagentaSport	video	ed1383	p		
+nhk.app.screen	NHK ONE	video	9ab38b	p		
+com.ertelecom.domrutvstb	Movix	video	0d48df	p		
+com.spbtv.velcom	VOKA	video	2f0380	p		
+com.catchplay.asiaplay.common.tv	CATCHPLAY+	video	f26e20	p		
+uz.allplay.apptv	Allplay	video	fb9808	p		
+de.hdplus.tvapp.androidtv	HD+	video	808692	p		
+com.telekom.magiogo	Magio TV	video	ed1383	p		
+nz.co.tvnz.ondemand.tv	TVNZ+	video	2b1f5d	p		
+my.gov.rtm.tv	rtmklik	video	b5b52b	p		
+ag.a24h.evotvch	evo TV	video	24194f	p		
+com.ais.mimo.aisplay.tv	AIS PLAY TV	video	9ab23d	p		
+net.cme.voyo.cz.tvapp	Oneplay	video	8b3e59	p		
+com.orange.es.androidtv	Orange TV España	video	f56200	p		
+com.nttdocomo.android.danimestb	d Anime Store	video	eb5528	p		
+com.tvup.tivify.app.tv	Tivify	video	00ffc0	p		
+com.mdstrm.michv	MiCHV	video	ff2785	p		
+com.indiatv.androidtv.livetv	VETO Live Sports	video	d25837	p		
+com.canalplus.canalplus	CANAL+ Austria	video	808692	p		
+com.tataskymore.open.uat	Tata Play Binge	video	8d09c6	p		
+de.couchfunk.liveevents	TV.de	video	fbb600	p		
+ro.digionline.tv	DIGI TV	video	002bff	p		
+com.kktv.kktv.tv	KKTV	video	e05158	p		
+com.drei.tv	Drei TV	video	04a1d2	p		
+pl.tvp.sport.tv	TVP Sport	video	e4f901	p		
+jp.co.rakuten.video.rakutentvapp	Rakuten TV Japan	video	bf0202	p		
+com.rds.multisports	RDS	video	d60202	p		
+jp.videomarket.android.cc	VideoMarket	video	7da0a2	p		
+nz.co.lightbox.androidtv	Neon NZ	video	effe3e	p		
+com.virgoplay.veedz	Veedz.TV	video	e5684c	p		
+playboxtv.tv.android.in	PlayboxTV	video	c02127	p		
+gr.antenna.ant1.screen	ANT1+	video	b9587c	p		
+tv.lfstrm.ttktv	ТТК ТВ	video	dc3c3b	p		
+com.grameenphone.bioscope	Bioscope+	video	6d7feb	p		
+il.net.hot.hot	HOT	video	fe1a4b	p		
+com.nagra.ion.claroco	Claro tv+ Colombia	video	e12920	p		
+com.sporty.android.tv	SportyTV	video	ff3c4f	p		
+com.ttnet.tivibutv	Tivibu GO	video	808692	p		
+sport.dyn.app.android.prod	Dyn Sport	video	233c65	p		
+com.kpn.kpnandroidtv	KPN TV+	video	00c200	p		
+hr.telekom.android.maxtvp	MAXtv	video	ed1483	p		
+es.caixaforum.cxplus	CaixaForum+	video	8dfcb2	p		
+nz.co.skytv.fanpass.ced	Sky Sport Now	video	051951	p		
+jp.co.tvtokyo.webapi	TV Tokyo BIZ	video	e60113	p		
+br.tv.watch.watchbrasil.androidtv	Watch TV	video	ff501a	p		
+com.ua.mytrinity.tvplayer	TRINITY TV	video	43732d	p		
+com.tm.unifitv.tv	Unifi TV	video	fac05e	p		
+com.vimtv	Vi Movies & TV	video	ee2938	p		
+kg.megacom.megacomtv	Mega TV	video	2a085d	p		
+il.net.hot.nexttv	NEXT TV	video	808692	p		
+com.bch.sp.bchmembershipapp	Bandai Channel	video	cc1025	p		
+com.zappntv	JOYN Österreich	video	03a69b	p		
+nl.streamgroup.focussat	FOCUS+	video	808692	p		
+pl.tvn.tvn24go.tv	TVN24	video	031b4d	p		
+tv.hls.omegatv.box	OmegaTV	video	6742f6	p		
+com.astro.ultraview	Astro	video	eb0081	p		
+com.teliacompany.tv.teletext	Teletext	video	35144c	p		
+de.o2tv	o2 TV	video	0050ff	p		
+pl.tvsmart.app	TV Smart GO	video	e8b42d	p		
+tv.ntvplus.app1	НТВ-ПЛЮС ТВ	video	01a657	p		
+fr.bouyguestelecom.tv.bbui	B.tv	video	395a6f	p		
+jp.or.nhk.nhkondemand.tv	NHK on Demand	video	808692	p		
+nl.newfaithnetwork.app	New Faith Network	video	d80625	p		
+com.litv.tyt	ofiii	video	fb0264	p		
+tv.kompas.kompastv	Kompas TV	video	253d93	p		
+xploretv.android.tv	A1 Xplore TV	video	da2e22	p		
+de.kika.player.androidtv	KiKA	video	fadf37	p		
+com.volia.tv	lifecell TV	video	ffc40c	p		
+tr.com.turksattvheryerde	TÜRKSAT TV Her Yerde	video	0092d2	p		
+jp.videomarket.mb	music.jp	video	702b2b	p		
+gr.sportfmtv.app	SPORTFM TV	video	5d0a1e	p		
+com.amcnetworks.cbscatchup	WatchFreeUK	video	7332f9	p		
+lt.telia.tv	Telia Play LT	video	9809e2	p		
+ee.telia.teliatv	Telia TV Estonia	video	1f002e	p		
+tv2.play.tv	TV2 Play Hungary	video	d6b874	p		
+com.rogers.citytvplus	Citytv+	video	808692	p		
+voyo.rs.android	VOYO.rs	video	6e32dc	p		
+net.cme.voyo.ro.tvapp	VOYO.ro	video	3f213b	p		
+com.jazztel.es.androidtv	Jazztel TV	video	4a4321	p		
+kg.nurtelecom.otv	O!TV	video	f0057f	p		
+ca.virginmobile.tv.android	Virgin Plus TV	video	e00a0a	p		
+be.tadaam	TADAAM	video	37f65c	p		
+com.nextinteractive.rmcbfmplay.tv	RMC+	video	9789fa	p		
+com.tataplay.livetv	Tata Play Smart	video	f60094	p		
+com.news18.atv	News18	video	d0b4b6	p		
+com.fit.supertennix	SuperTennis+	video	1b3d5e	p		
+ru.pix.online.cinema	Пикс	video	131656	p		
+nl.streamgroup.telesat	TÉLÉSAT	video	ff0e00	p		
+com.adc.basquetpass	Basquet Pass	video	c72c2c	p		
+bg.yettel.tv.selfcare	Yettel TV Bulgaria	video	002340	p		
+rs.yettel.tv	Yettel TV Serbia	video	aef801	p		
+com.cartv.atv.movil	Aragón Play	video	f86812	p		
+com.viju	viju	video	00b19c	p		
+com.pl.tmobile.magentatv	MagentaTV Poland	video	e10074	p		
+tv.sweet.tvplayer.ergo	ERGO TV	video	e22038	p		
+bg.btvplus.tv	btvplus.bg	video	1c90da	p		
+one.adastra.tvcom	TVCOM livestream	video	752c52	p		
+lt.cgates.app	Cgates TV	video	24b04b	p		
+ru.ufanet.iptv	Уфанет ТВ	video	ff6e48	p		
+uz.cinerama	CINERAMA	video	fdfd4c	p		
+com.vtvcab.onsportstv	ON Plus	video	e91c24	p		
+ua.vodafone.tv.app	Vodafone TV	video	fb0000	p		
+tv.accedo.ott.flow.i24news	i24NEWS	video	082544	p		
+com.loitv.ie.loitv	LOITV	video	78f600	p		
+no.rikstv.atv	RiksTV	video	ef4642	p		
+is.ruv.flutterspilari	RÚV	video	808692	p		
+ru.ag.beelinekg	Ukmush TV	video	fcd300	p		
+ag.kinom	KINOM	video	0a82fc	p		
+com.yettel.xtv	Yettel TV Hungary	video	002240	p		
+br.com.ittv.mw.client.atv	ITTV	video	957662	p		
+salt.tv.play	Salt TV	video	808692	p		
+im.micro.dimm.tv.stb.impulsTv	Impuls TV	video	0d235d	p		
+tv.akadotv	АКАДО ТВ	video	ef0000	p		
+com.telekom.digi.tvapp	DSK TV	video	2f235f	p		
+io.tiv.tv	JOJ Play	video	a43c8c	p		
+com.dialog.tv	Dialog Television	video	eb1b24	p		
+tv.nashnet.tv	Nashnet.TV	video	0b95d2	p		
+com.optivamedia.clicTV	CLICtv	video	7f5f9a	p		
+com.dunyatvnews.androidtv	Dunya News	video	2a28bc	p		
+com.viusasatv	ViusasaTV	video	e42129	p		
+com.appomroepbrabant	Brabant+	video	c41a1c	p		
+com.melita.tv.app	Melita NexTV	video	6654d8	p		
+tv.inetcom.inetcomtv	Инетком.ТВ	video	036097	p		
+com.bfbs.player	BFBS TV Player	video	e8c10b	p		
+com.apponeplus	oneplus TV	video	029db6	p		
+com.figc.vivoazzurrotv	Vivo Azzurro TV	video	033484	p		
+tv.lfstrm.sevenskytv	Seven Sky TV	video	4976d2	p		
+is.vodafone.play.vodafone_play	SÝN Sjónvarp	video	e13a4e	p		
+ca.rivertv.gtv	RiverTV	video	34b3ca	p		
+com.sattvgo.android	SAT TV GO	video	0081bb	p		
+il.co.partnertv.atv	Partner tv+	video	2bd3c2	p		
+dk.tvmidtvest.play	TV MIDTVEST Play	video	6116b0	p		
+com.mekmedia.sdtv	SPORTEUROPE.TV	video	fabc00	p		
+com.yetplus.app	YET+	video	f76a24	p		
+uz.optimedia.app	Optimedia TV	video	808692	p		
+tv.fournetwork.android.swango	4KA TV	video	00b1ac	p		
+sk.antik.antiktv.stb	Antik TV	video	1f477f	p		
+ua.tenet.androidtvtenettv	TENET-TV	video	808692	p		
+no.strim.atv	Strim Norge	video	f9ec6f	p		
+pl.simplay.telewizjaonline.androidtv	Telewizja Online	video	537e9f	p		
+com.cleartv	ClearTV+	video	ae484f	p		
+tv.fournetwork.android.sattitv	SATT iTV	video	00a954	p		
+com.mediahub_bg.android.ottplayer.playtv	tPLAY	video	f79743	p		
+ar.com.antinaplay.app	Antina Play+	video	73cb00	p		
+com.rockstreamer.iscreentv	iScreen Tv	video	b7171e	p		
+ua.maxnet.sweet.columbus	Columbus WEB TV	video	d23722	p		
+vn.mediatech.bgtv.tv	BTV Plus	video	2050da	p		
+com.ligaportugal.ligatv	LIGA TV	video	00113f	p		
+com.w4a.mysports	mySports	video	e6500b	p		
+si.rtvslo.rtv4dandroidtv_ab	RTV 365	video	91835f	p		
+ib3.mobil	IB3	video	cc007b	p		
+com.mvtv.android	MVTV	video	9e3723	p		
+be.telenet.playsports	Play Sports	video	00e44f	p		
+uz.frame.cinema	Frame	video	00ab78	p		
+br.tv.watch.watchbrasil.vero	Vero Vídeo	video	d63066	p		
+com.tvlux.tvlux	TV LUX	video	91193f	p		
+tv.ukrainske.mobile	Ukrainske.TV	video	d8dc00	p		
+com.ibp.auratv	Aura TV+ Pro	video	1ac9e4	p		
+com.cnnbrasil.androidtv	CNN Brasil	video	cb0000	p		
+ru.iptvportal.myiptv	MY-IP.TV	video	808692	p		
+tv.fournetwork.android	4NET.TV	video	cb076d	p		
+ca.fizz_app.tv	Fizz TV	video	00d672	p		
+tv.telepark.androidtv	Telepark.TV	video	49a9dc	p		
+com.deltatre.legabasket	LBATV	video	c99167	p		
+com.otl.tarangplustv	Tarang Plus	video	b4593e	p		
+net.ammantv.android	Amman TV	video	be0f0b	p		
+tv.lsoft.metroset	MetroTV	video	fe3b3b	p		
+voyo.ba.android	VOYO.ba	video	6c32dc	p		
+com.gmanmi.entertainment.tv	GMA Play	video	d07080	p		
+io.tiv.oktagon.tv	OKTAGON TV	video	fd4100	p		
+lu.post.telecom.tvgo	POP TV Go	video	80b4a6	p		
+io.vimai.sctvonline.androidtv	SCTVOnline	video	b6813d	p		
+no.telenor.twe	Telenor T-We	video	00c6fd	p		
+ca.knowledge.kapp	Knowledge	video	808692	p		
+au.com.skyracing.skyactive.tv	Sky Racing Active	video	0e1f3a	p		
+si.titan.stb.atv	NEO TV Lite	video	1c68cd	p		
+com.bisv.tv	Bisv.TV	video	132e7a	p		
+tv.fournetwork.android.fibertv	FIBER TV	video	7cbb45	p		
+tv.fournetwork.android.peckatv	Pecka.TV	video	e0ff00	p		
+nl.streamgroup.tnd	TriNed TV App	video	ec1b32	p		
+air.com.knowledge.GOApp	Knowledge Kids	video	e8dc84	p		
+tv.uscreen.ntv	NTV+	video	aa9544	p		
+com.rhemamedia	Shine TV	video	eda826	p		
+lt.lrt.epika	LRT Epika	video	1d2242	p		
+com.great.tv.android	Great! Player	video	d4a8e7	p		
+ua.triolan.tv.tv	triolan.tv	video	ee0000	p		
+com.yoigo.yoigotv.androidtv	Yoigo TV	video	2d7eb5	p		
+de.tvbayern.tvo	TVO	video	265685	p		
+ca.vmedia.tv	VMedia TV	video	808692	p		
+com.cooolbox.coooltv	coool.tv	video	bcca31	p		
+com.eitv.sattvgo	SATTV+	video	00a5ed	p		
+net.obltelecom.tv	ObltelecomTV	video	72a99f	p		
+com.tivo.android.tds	TDS TV+	video	1a65c0	p		
+com.rfaf.playrfaf	FootballClub	video	e73f12	p		
+im.micro.dimm.tv.stb.elkatv	Ёлка	video	bd160a	p		
+tv.fournetwork.android.intertv	Interaktivní TV	video	aac802	p		
+com.digitalproserver.t13plus	T13+	video	ff4800	p		
+com.kugo_tv.android	KUGO TV	video	fe0303	p		
+com.tvokids.tvokids	TVOkids	video	a6815f	p		
+uk.co.tptvencore.android	TPTV Encore	video	c49343	p		
+tv.fournetwork.android.enet.supertv	e-Net SuperTV	video	428fac	p		
+tv.dyvy.app	DyvyTV	video	808692	p		
+im.micro.dimm.tv.stb.telePlus	Теле-Плюс ТВ	video	3f074c	p		
+tv.lsoft.lovit	Lovit ТВ	video	808692	p		
+de.tvbayern.tvaost	TVA Ostbayern	video	309ace	p		
+ag.cablesystem	Своё ТВ	video	7bbef9	p		
+ua.threenet.tv	3NET TV	video	808692	p		
+lt.lrt.androidtv	LRT	video	1e2243	p		
+com.tvbthaianywhere.android	TVBAnywhere Thai	video	ec1d25	p		
+md.moldtelecom.tv.android	Moldtelecom TV	video	32ad67	p		
+wl.tivi.bg	Tivi.bg Navigator	video	dc143c	p		
+tv.poda.tv	PODA.tv	video	67487b	p		
+br.com.simtv.oletv	SimTV	video	bd8b22	p		
+com.atom.yatha.tv	ATOM Yatha	video	695db2	p		
+tv.uscreen.cinelux	CINELUX	video	c9194d	p		
+tv.mazana2023	Mazaná.TV 2.0	video	ef7c2e	p		
+nl.solcon.tvplus	Solcon TV+	video	f1902e	p		
+com.eitv.netondaplay	NPlay	video	640098	p		
+br.tv.watch.alares	Alares Play TV	video	5c6aaa	p		
+tv.uscreen.chevaltv	Cheval TV	video	901d29	p		
+tv.vrott.leanback	VROTT TV	video	6014c8	p		
+com.bromteck.intv_vmax_digital.android.streaming	VMAX TV	video	fc740a	p		
+cz.wia.tv	WIA TV	video	467c2f	p		
+by.beltelecom.cinema.androidtv	Ого!Кино	video	c26e3b	p		
+vn.mediatech.stvsmart	STV Go	video	214f8c	p		
+ca.freedommobile.tv	Freedom TV	video	957769	p		
+org.tvo.tvoott	TVO Today	video	e7131a	p		
+com.bfi.android	BFI Player	video	808692	p		
+com.filmin.androidtv.catalan	Filmin CAT TV	video	218762	p		
+cz.edisonfilmhub.go	Edisonline	video	808692	p		
+nl.hollandsnieuwe.tv	hollandsnieuwe tv	video	dcd0f6	p		
+ag.tv.vtv	VTV	video	d9241c	p		
+ua.limanet.tv	LIMANET TV	video	2135c1	p		
+br.tv.watch.watchbrasil.giga	Giga+TV	video	046566	p		
+ma.snrt.assadissalive	Assadissa	video	046d4e	p		
+com.alghad.android	ALGHADTV	video	04208a	p		
+ag.sarpi	OKTV	video	614dc6	p		
+com.eitv.primeconnecttv	PRIME CONNECT TV	video	d41c22	p		
+ru.net.tritel.tv	Tritel TV	video	bf0000	p		
+com.ninetv.stream.app	9tv Stream	video	0065c6	p		
+com.espial.elevate.custom.purplecow	Purple Cow TV	video	a97ce5	p		
+vn.com.admon.sdtv	SDTV TV	video	218065	p		
+com.uniqcast.uniqtv.stv	STV iTV	video	00318c	p		
+br.tv.watch.brasil.ligga	Ligga Play	video	f85114	p		
+tv.ipko.atv	IPKO TV	video	da1017	p		
+vn.mediatech.haiphongsmart	THP On	video	204487	p		
+bg.go.escom	Escom GO	video	e5d239	p		
+cz.ceznettv.tv	ČEZNET TV	video	f14f00	p		
+tv.glenten.play	Glenten TV	video	808692	p		
+com.espial.elevate.custom.telmax	MAXview	video	808692	p		
+tv.lsoft.avanta	Аванта ТВ	video	26993c	p		
+ua.utels.tv.tv	UTELS.TV	video	18aa02	p		
+io.tiv.dvtv.tv	DVTV	video	808692	p		
+lt.helpnet.tvzone.airnet	Airnet TV	video	696394	p		
+com.morescreens.launcher.rtcg_atv_prd	MNE Play	video	808692	p		
+lv.lsm.telpa	LSM Telpa	video	8a0005	p		
+tv.fournetwork.android.sprintel	Sprintel TV	video	fdc705	p		
+io.tiv.karoltv.tv	Karol TV	video	4076b9	p		
+br.tv.watchtv.desktop.androidtv	Desktop Play	video	d8c4af	p		

@@ -64,6 +64,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.ui.screens.home.WatchedShade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
@@ -617,6 +618,7 @@ fun ContentCard(
                 }
 
                 if (isWatched) {
+                    WatchedShade(focused = isFocused)
                     WatchedMarker(
                         modifier = Modifier
                             .align(Alignment.TopEnd)

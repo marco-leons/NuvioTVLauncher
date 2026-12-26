@@ -57,6 +57,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.core.aerial.AerialVideos
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
@@ -190,9 +191,12 @@ internal fun HeroLandingHost(
     val allSlides by viewModel.slides.collectAsStateWithLifecycle()
     val settled by viewModel.settled.collectAsStateWithLifecycle()
     val mobile = com.nuvio.tv.mobile.rememberIsMobileView()
+    // Aerial videos in the carousel's place (HomeAerialHero.kt): the same page and keys, with a video instead of a title.
+    val aerial = rememberAerialOnHome(mobile)
     val enabled = enabledSetting && !mobile
-    val slides = if (enabled) allSlides else emptyList()
-    val active = slides.isNotEmpty()
+    val slides = if (enabled && !aerial) allSlides else emptyList()
+    val pages = if (aerial) AerialVideos.all.size else slides.size
+    val active = pages > 0
 
     val peek = viewModel.peek
     val touch = active && com.nuvio.tv.mobile.rememberTouchHome()
@@ -213,8 +217,10 @@ internal fun HeroLandingHost(
     // The last page change was the remote's: the carousel then waits longer before it moves on by itself.
     var pagedByHand by remember { mutableStateOf(false) }
     val buttons = remember { HeroButtons() }
+    // Counts the remote's presses, for the aerial videos to stop when nobody is there.
+    var presses by remember { mutableIntStateOf(0) }
     val shownItem = slides.getOrNull(slideIndex)?.item
-    val shownButtons = listOfNotNull(
+    val shownButtons = if (aerial) emptyList() else listOfNotNull(
         HeroButton.PLAY,
         HeroButton.LIBRARY.takeIf { actions != null && shownItem != null },
         HeroButton.RATE.takeIf { actions?.rating != null && shownItem != null }
@@ -229,8 +235,11 @@ internal fun HeroLandingHost(
     val menuKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
     val openSideMenu = LocalOpenSidebar.current
 
-    /** OK on [button], or on the [choice] of rating Rate has opened. */
+    fun next() { slideIndex = (slideIndex + 1) % pages }
+
+    /** OK on [button], or on the [choice] of rating Rate has opened. Over an aerial video it asks for another one. */
     fun press(button: HeroButton, choice: DiscoverRating?) {
+        if (aerial) return next()
         val slide = slides.getOrNull(slideIndex) ?: return
         val item = slide.item
         if (item == null || actions == null || button == HeroButton.PLAY) {
@@ -252,7 +261,7 @@ internal fun HeroLandingHost(
     fun Modifier.heroOpens(): Modifier = semantics(mergeDescendants = true) {
         role = Role.Button
         onClick {
-            slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
+            if (aerial) next() else slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
             true
         }
     }
@@ -331,13 +340,14 @@ internal fun HeroLandingHost(
             .onSizeChanged { pageHeightPx = it.height; peek.pagePx = it.height }
             .mobileHeroSwipe(touch, bottomPx = { pageHeightPx - peek.heightPx(pageHeightPx.toFloat(), margin) - (peek.touchScroll?.invoke() ?: 0f) }) { forward ->
                 buttons.closeChoices()
-                slideIndex = Math.floorMod(slideIndex + if (forward) 1 else -1, slides.size)
+                slideIndex = Math.floorMod(slideIndex + if (forward) 1 else -1, pages)
                 pagedByHand = true
             }
             .then(if (active) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
                 if (event.type == KeyEventType.KeyDown && !active) landing = false
+                if (aerial && event.type == KeyEventType.KeyDown) presses++
                 false
             }
     ) {
@@ -377,7 +387,7 @@ internal fun HeroLandingHost(
                             // Along the buttons first. Then right goes on to the next title, and round again, and left opens the
                             // side menu, asked for outright: a focus search could land on a card of a row scrolled sideways underneath.
                             event.key == nextKey -> {
-                                if (!buttons.move(forward = true, shownButtons)) { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = true }
+                                if (!buttons.move(forward = true, shownButtons)) { next(); pagedByHand = true }
                                 true
                             }
                             event.key == menuKey -> { if (!buttons.move(forward = false, shownButtons)) openSideMenu(); true }
@@ -400,11 +410,18 @@ internal fun HeroLandingHost(
                     HeroLanding.attached = true
                     onDispose { HeroLanding.attached = false }
                 }
-                HeroLandingSlides(
+                if (aerial) HomeAerialHero(
+                    video = AerialVideos.all[slideIndex % pages],
+                    // Not beside the Live TV row's own preview: some boxes play one video at a time.
+                    visible = showLanding,
+                    textBottomPx = { screenPx -> peek.heightPx(screenPx, PEEK_BOTTOM_MARGIN.toPx()) },
+                    presses = { presses },
+                    onNext = ::next
+                ) else HeroLandingSlides(
                     slides = slides,
                     textBottomPx = { screenPx -> peek.heightPx(screenPx, PEEK_BOTTOM_MARGIN.toPx()) },
                     index = slideIndex.coerceIn(0, slides.lastIndex),
-                    onAdvance = { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = false },
+                    onAdvance = { next(); pagedByHand = false },
                     pagedByHand = pagedByHand,
                     visible = if (touch) onScreen else showLanding || onScreen,
                     touch = touch,

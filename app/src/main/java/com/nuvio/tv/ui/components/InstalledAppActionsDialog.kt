@@ -28,6 +28,8 @@ import com.nuvio.tv.core.apps.AppFolderActions
 import com.nuvio.tv.core.apps.AppLocks
 import com.nuvio.tv.core.apps.AppPin
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.core.notification.LauncherNotificationListenerService
+import com.nuvio.tv.core.notification.MutedApps
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
 
@@ -121,8 +123,21 @@ fun InstalledAppActionsDialog(
         if (canChangeBackground && app.folder == null) NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
         if (folders != null) AppFolderRows(app, folders, onDone = onDismiss)
         AppLockRow(app.packageName, onDone = onDismiss)
-        if (app.folder == null) NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
+        if (app.folder == null && !app.isInput) AppMuteRow(app.packageName, onDone = onDismiss)
+        if (app.folder == null && !app.isInput) NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
     }
+}
+
+/** Leaves [packageName]'s notifications out of Nuvio, or lets them in again. Only while Nuvio may see notifications. */
+@Composable
+internal fun AppMuteRow(packageName: String, onDone: () -> Unit) {
+    val context = LocalContext.current
+    if (!remember { LauncherNotificationListenerService.isAccessGranted(context) }) return
+    val muted = packageName in remember { MutedApps.flow(context) }.collectAsState().value.orEmpty()
+    NuvioMenuRow(
+        stringResource(if (muted) R.string.app_action_unmute else R.string.app_action_mute),
+        onClick = { MutedApps.setMuted(context, packageName, !muted); onDone() }
+    )
 }
 
 /** Locks the app or folder [id], or takes its lock off after the PIN. The first lock also chooses the PIN. */

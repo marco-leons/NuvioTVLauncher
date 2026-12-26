@@ -156,7 +156,7 @@ fun InstalledAppsHomeRow(
         val index = apps.indexOfFirst { it.packageName == app.packageName }
         if (index < 0) actionsFor = null else InstalledAppActionsDialog(
             app = app,
-            canMove = apps.size > 1,
+            canMove = apps.size > 1 && !com.nuvio.tv.core.apps.APPS_SORT_THEMSELVES.on(context).value,
             onMove = {
                 move.pickUp(app.packageName)
                 Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()

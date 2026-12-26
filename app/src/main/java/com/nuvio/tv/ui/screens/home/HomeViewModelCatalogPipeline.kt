@@ -895,6 +895,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     val heroSectionEnabled = _uiState.value.heroSectionEnabled
     val hideUnreleased = _uiState.value.hideUnreleasedContent
     val titlesSnapshot = customCatalogTitles
+    val watchedToHide = if (HIDE_WATCHED.on(appContext).value) _uiState.value.movieWatchedStatus else null
 
     val (displayRows, baseHeroItems, baseGridItems, fullRowsFiltered) = withContext(catalogUpdateComputeDispatcher) {
         val rawRows = orderedKeys.mapNotNull { key ->
@@ -994,7 +995,8 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
             else -> emptyList()
         }
 
-        val computedDisplayRows = orderedRows.map { row ->
+        val computedDisplayRows = orderedRows.map { full ->
+            val row = watchedToHide?.let(full::withoutWatched) ?: full
             val key = row.legacyKey()
             val limit = if (currentLayout == HomeLayout.MODERN) shortRows.limit(key) else 24
             if (row.items.size > limit) {
@@ -1278,7 +1280,8 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         heroItemOrder = emptyList()
     }
 
-    schedulePosterStatusReconcilePipeline(displayRows)
+    // A hidden title's status is still followed, so it comes back when it is marked unwatched.
+    schedulePosterStatusReconcilePipeline(if (watchedToHide != null) fullRowsFiltered else displayRows)
 }
 
 private fun stableHeroSortKey(

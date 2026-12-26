@@ -114,6 +114,15 @@ Everything since 1.3.0-beta.1.
 - Phones: arrange the TV's Home from TV Remote. Drag its rows or its apps, or turn a row off, and the TV follows.
 - Reorder Home Catalogs is now Arrange Home: each row shows its first posters, and its menu renames it, takes it off or sorts the apps of the Apps row.
 - Music: Karaoke, the microphone button in Now Playing. Large lyrics in time with the song that stay open from song to song, with a countdown to the singing, both voices of a duet, and the next song with the friend who added it in Party.
+- Experimental, in the side menu: an App Store that installs and updates apps from GitHub, F-Droid and IzzyOnDroid, with 2,900 apps to browse. Apps that are only on Google Play open their page in the Play Store app. Updates are only offered when they come from the same maker as the app you have.
+- Experimental: aerial videos can play at the top of Home, where the carousel of titles is. Off by default.
+- Experimental: a sky behind Home that follows the time of day. Off by default.
+- Experimental: titles you have finished can be dimmed on Home's rows, or left out. Off by default.
+- Experimental: Home's Apps row can put the apps you use most first. Off by default.
+- Experimental: the TV's HDMI inputs can stand among your apps as tiles. Off by default.
+- Experimental: a tile in Quick Settings with the data the TV has used today. Off by default.
+- Experimental: notifications can pop up for a moment over other apps. Off by default.
+- Mute an app's notifications: hold OK on a notification, or on the app. Muted apps are listed in Experimental > Settings.
 
 ## 1.3.0-beta.1
 
