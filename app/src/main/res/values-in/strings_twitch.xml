@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Akun Twitch</string>
+    <string name="nutube_twitch_followed">Channel yang Anda Ikuti Sedang Live</string>
+    <string name="nutube_twitch_popular">Paling Banyak Ditonton Sekarang</string>
+    <string name="nutube_twitch_categories">Kategori</string>
+    <string name="nutube_twitch_viewers">%1$s penonton</string>
+    <string name="nutube_twitch_link">Tautkan Akun Twitch Anda</string>
+    <string name="nutube_twitch_sign_in">Masuk ke Twitch untuk menonton siaran langsung</string>
+    <string name="nutube_twitch_open_app">Buka di Aplikasi Twitch</string>
+    <string name="nutube_twitch_no_app">Aplikasi Twitch tidak terpasang di perangkat ini.</string>
+    <string name="nutube_twitch_failed">Tidak dapat memutar %1$s</string>
+    <string name="nutube_twitch_failed_detail">Periksa koneksi Anda dan pastikan Android System WebView sudah diperbarui.</string>
+    <string name="nutube_twitch_unmute">Bunyikan</string>
+    <string name="nutube_twitch_show_chat">Tampilkan Chat</string>
+    <string name="nutube_twitch_hide_chat">Sembunyikan Chat</string>
+    <string name="nutube_twitch_pointer">Tampilkan Penunjuk</string>
+    <string name="nutube_twitch_pointer_detail">Untuk tombol milik Twitch, seperti peringatan konten.</string>
+</resources>

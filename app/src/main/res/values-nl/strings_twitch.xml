@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch-account</string>
+    <string name="nutube_twitch_followed">Livekanalen die je volgt</string>
+    <string name="nutube_twitch_popular">Nu het meest bekeken</string>
+    <string name="nutube_twitch_categories">Categorieën</string>
+    <string name="nutube_twitch_viewers">%1$s kijkers</string>
+    <string name="nutube_twitch_link">Koppel je Twitch-account</string>
+    <string name="nutube_twitch_sign_in">Log in bij Twitch om livestreams te kijken</string>
+    <string name="nutube_twitch_open_app">Openen in Twitch-app</string>
+    <string name="nutube_twitch_no_app">De Twitch-app is niet op dit apparaat geïnstalleerd.</string>
+    <string name="nutube_twitch_failed">Kan %1$s niet afspelen</string>
+    <string name="nutube_twitch_failed_detail">Controleer je verbinding en of Android System WebView is bijgewerkt.</string>
+    <string name="nutube_twitch_unmute">Geluid aan</string>
+    <string name="nutube_twitch_show_chat">Chat tonen</string>
+    <string name="nutube_twitch_hide_chat">Chat verbergen</string>
+    <string name="nutube_twitch_pointer">Aanwijzer tonen</string>
+    <string name="nutube_twitch_pointer_detail">Voor de knoppen van Twitch zelf, zoals een inhoudswaarschuwing.</string>
+</resources>

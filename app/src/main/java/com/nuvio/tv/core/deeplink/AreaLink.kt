@@ -25,6 +25,8 @@ sealed interface AreaLink {
     data class NuTubeVideo(val id: String) : AreaLink
     data class NuTubePlaylist(val id: String) : AreaLink
     data class NuTubeChannel(val id: String) : AreaLink
+    /** A Twitch channel's live stream, by its name in twitch.tv's address. */
+    data class Twitch(val login: String) : AreaLink
 
     companion object {
         /** The link in [url], or null when it is another kind (a title, an add-on). */
@@ -54,6 +56,7 @@ sealed interface AreaLink {
                     "video" -> NuTubeVideo(id).takeIf { id.isNotEmpty() }
                     "playlist" -> NuTubePlaylist(id).takeIf { id.isNotEmpty() }
                     "channel" -> NuTubeChannel(id).takeIf { id.isNotEmpty() }
+                    "twitch" -> Twitch(id.lowercase()).takeIf { TWITCH_LOGIN.matches(it.login) }
                     else -> null
                 }
                 "livetv" -> if (kind == "search") search(Area.LIVE_TV) else LiveTv(link.replace(" ", "%20"))
@@ -72,6 +75,7 @@ sealed interface AreaLink {
         }
 
         private const val SCHEME = "nuvio://"
+        private val TWITCH_LOGIN = Regex("[a-z0-9_]{1,25}")
         private fun encode(value: String) = URLEncoder.encode(value, "UTF-8")
         private fun decode(value: String) = runCatching { URLDecoder.decode(value, "UTF-8") }.getOrDefault(value)
     }

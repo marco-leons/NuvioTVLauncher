@@ -18,13 +18,17 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.twitch.TwitchCardMenu
 
 /** What opens over the nuTube page: a card's menu, its download sheet, and the Shorts player. */
 @Composable
 internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -> Unit) {
     val cardMenu by viewModel.menu.collectAsState()
     var downloading by remember { mutableStateOf<YtDownloadTarget?>(null) }
-    cardMenu?.let { open ->
+    cardMenu?.takeIf { it.item.twitchId != null }?.let { open ->
+        TwitchCardMenu(open.item, onOpen = { viewModel.openCard(open.item, emptyList(), onPlay) }, onClose = { viewModel.closeMenu() })
+    }
+    cardMenu?.takeIf { it.item.twitchId == null }?.let { open ->
         YouTubeItemMenuDialog(
             menu = open,
             onClose = { viewModel.closeMenu() },

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch Hesabı</string>
+    <string name="nutube_twitch_followed">Takip Ettiğiniz Canlı Kanallar</string>
+    <string name="nutube_twitch_popular">Şu An En Çok İzlenenler</string>
+    <string name="nutube_twitch_categories">Kategoriler</string>
+    <string name="nutube_twitch_viewers">%1$s izleyici</string>
+    <string name="nutube_twitch_link">Twitch Hesabınızı Bağlayın</string>
+    <string name="nutube_twitch_sign_in">Canlı yayınları izlemek için Twitch\'te oturum açın</string>
+    <string name="nutube_twitch_open_app">Twitch Uygulamasında Aç</string>
+    <string name="nutube_twitch_no_app">Twitch uygulaması bu cihazda yüklü değil.</string>
+    <string name="nutube_twitch_failed">%1$s oynatılamadı</string>
+    <string name="nutube_twitch_failed_detail">Bağlantınızı ve Android System WebView\'ın güncel olduğunu kontrol edin.</string>
+    <string name="nutube_twitch_unmute">Sesi Aç</string>
+    <string name="nutube_twitch_show_chat">Sohbeti Göster</string>
+    <string name="nutube_twitch_hide_chat">Sohbeti Gizle</string>
+    <string name="nutube_twitch_pointer">İşaretçi Göster</string>
+    <string name="nutube_twitch_pointer_detail">Twitch\'in kendi düğmeleri için, örneğin içerik uyarısı.</string>
+</resources>

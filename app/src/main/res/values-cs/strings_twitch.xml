@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Účet Twitch</string>
+    <string name="nutube_twitch_followed">Sledované kanály, které vysílají</string>
+    <string name="nutube_twitch_popular">Právě nejsledovanější</string>
+    <string name="nutube_twitch_categories">Kategorie</string>
+    <string name="nutube_twitch_viewers">Diváci: %1$s</string>
+    <string name="nutube_twitch_link">Propojte svůj účet Twitch</string>
+    <string name="nutube_twitch_sign_in">Přihlaste se k Twitchi a sledujte živá vysílání</string>
+    <string name="nutube_twitch_open_app">Otevřít v aplikaci Twitch</string>
+    <string name="nutube_twitch_no_app">Aplikace Twitch není na tomto zařízení nainstalovaná.</string>
+    <string name="nutube_twitch_failed">%1$s se nepodařilo přehrát</string>
+    <string name="nutube_twitch_failed_detail">Zkontrolujte připojení a zda je Android System WebView aktuální.</string>
+    <string name="nutube_twitch_unmute">Zapnout zvuk</string>
+    <string name="nutube_twitch_show_chat">Zobrazit chat</string>
+    <string name="nutube_twitch_hide_chat">Skrýt chat</string>
+    <string name="nutube_twitch_pointer">Zobrazit ukazatel</string>
+    <string name="nutube_twitch_pointer_detail">Pro vlastní tlačítka Twitche, třeba upozornění na obsah.</string>
+</resources>

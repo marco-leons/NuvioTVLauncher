@@ -149,6 +149,7 @@ internal fun YouTubeViewModel.load(label: String, fetch: () -> Feed) {
                         // load then), so do it now, while you're still choosing.
                         feed.rows.firstOrNull()?.items?.firstOrNull { it.kind == YtKind.VIDEO }?.let { lookup(it) }
                     }
+                    is Feed.Cards -> _state.update { it.copy(loading = false, rows = emptyList(), grid = feed.items, canLoadMore = false) }
                     is Feed.Grid -> {
                         currentGroup = feed.group
                         _state.update {

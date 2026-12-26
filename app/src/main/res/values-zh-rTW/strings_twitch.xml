@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch 帳號</string>
+    <string name="nutube_twitch_followed">你追蹤的直播頻道</string>
+    <string name="nutube_twitch_popular">目前最多人觀看</string>
+    <string name="nutube_twitch_categories">分類</string>
+    <string name="nutube_twitch_viewers">%1$s 位觀眾</string>
+    <string name="nutube_twitch_link">連結你的 Twitch 帳號</string>
+    <string name="nutube_twitch_sign_in">登入 Twitch 以觀看直播</string>
+    <string name="nutube_twitch_open_app">在 Twitch 應用程式中開啟</string>
+    <string name="nutube_twitch_no_app">此裝置未安裝 Twitch 應用程式。</string>
+    <string name="nutube_twitch_failed">無法播放 %1$s</string>
+    <string name="nutube_twitch_failed_detail">請檢查網路連線，並確認 Android System WebView 已更新。</string>
+    <string name="nutube_twitch_unmute">取消靜音</string>
+    <string name="nutube_twitch_show_chat">顯示聊天室</string>
+    <string name="nutube_twitch_hide_chat">隱藏聊天室</string>
+    <string name="nutube_twitch_pointer">顯示指標</string>
+    <string name="nutube_twitch_pointer_detail">用於按 Twitch 自己的按鈕，例如內容警告。</string>
+</resources>

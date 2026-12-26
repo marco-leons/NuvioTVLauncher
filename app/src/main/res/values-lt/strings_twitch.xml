@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch paskyra</string>
+    <string name="nutube_twitch_followed">Stebimi kanalai tiesiogiai</string>
+    <string name="nutube_twitch_popular">Dabar žiūrimiausi</string>
+    <string name="nutube_twitch_categories">Kategorijos</string>
+    <string name="nutube_twitch_viewers">Žiūrovų: %1$s</string>
+    <string name="nutube_twitch_link">Susiekite savo Twitch paskyrą</string>
+    <string name="nutube_twitch_sign_in">Prisijunkite prie Twitch, kad žiūrėtumėte tiesiogines transliacijas</string>
+    <string name="nutube_twitch_open_app">Atidaryti Twitch programoje</string>
+    <string name="nutube_twitch_no_app">Twitch programa šiame įrenginyje neįdiegta.</string>
+    <string name="nutube_twitch_failed">Nepavyko paleisti %1$s</string>
+    <string name="nutube_twitch_failed_detail">Patikrinkite ryšį ir ar atnaujinta Android System WebView.</string>
+    <string name="nutube_twitch_unmute">Įjungti garsą</string>
+    <string name="nutube_twitch_show_chat">Rodyti pokalbį</string>
+    <string name="nutube_twitch_hide_chat">Slėpti pokalbį</string>
+    <string name="nutube_twitch_pointer">Rodyti žymeklį</string>
+    <string name="nutube_twitch_pointer_detail">Paties Twitch mygtukams, pvz., įspėjimui apie turinį.</string>
+</resources>

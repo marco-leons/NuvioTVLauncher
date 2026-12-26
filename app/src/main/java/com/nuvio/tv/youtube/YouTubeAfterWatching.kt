@@ -9,6 +9,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.FEED_MAX_AGE_MS
 import com.nuvio.tv.youtube.YouTubeViewModel.Companion.TAG
+import com.nuvio.tv.youtube.twitch.TWITCH_MAX_AGE_MS
 
 /*
  * Fork: pages that change when you watch something are brought up to date when you come back from the player,
@@ -24,7 +25,11 @@ private const val WATCH_DEPENDENT_MAX_AGE_MS = 5 * 60 * 1000L
 
 /** How long a tab's saved page is shown again before it's loaded afresh. */
 internal fun tabCacheMaxAge(tab: YtTab): Long =
-    if (tab in WATCH_DEPENDENT_TABS) WATCH_DEPENDENT_MAX_AGE_MS else FEED_MAX_AGE_MS
+    when (tab) {
+        in WATCH_DEPENDENT_TABS -> WATCH_DEPENDENT_MAX_AGE_MS
+        YtTab.TWITCH -> TWITCH_MAX_AGE_MS
+        else -> FEED_MAX_AGE_MS
+    }
 
 /** A video started playing: the pages that depend on it are out of date. */
 internal fun YouTubeViewModel.noteWatched() {

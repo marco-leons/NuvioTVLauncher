@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">חשבון Twitch</string>
+    <string name="nutube_twitch_followed">ערוצים במעקב בשידור חי</string>
+    <string name="nutube_twitch_popular">הנצפים ביותר עכשיו</string>
+    <string name="nutube_twitch_categories">קטגוריות</string>
+    <string name="nutube_twitch_viewers">%1$s צופים</string>
+    <string name="nutube_twitch_link">קישור חשבון Twitch</string>
+    <string name="nutube_twitch_sign_in">יש להתחבר ל-Twitch כדי לצפות בשידורים חיים</string>
+    <string name="nutube_twitch_open_app">פתיחה באפליקציית Twitch</string>
+    <string name="nutube_twitch_no_app">אפליקציית Twitch לא מותקנת במכשיר הזה.</string>
+    <string name="nutube_twitch_failed">לא ניתן להפעיל את %1$s</string>
+    <string name="nutube_twitch_failed_detail">כדאי לבדוק את החיבור ואם Android System WebView מעודכן.</string>
+    <string name="nutube_twitch_unmute">ביטול ההשתקה</string>
+    <string name="nutube_twitch_show_chat">הצגת הצ\'אט</string>
+    <string name="nutube_twitch_hide_chat">הסתרת הצ\'אט</string>
+    <string name="nutube_twitch_pointer">הצגת סמן</string>
+    <string name="nutube_twitch_pointer_detail">ללחצנים של Twitch עצמו, כמו אזהרת תוכן.</string>
+</resources>

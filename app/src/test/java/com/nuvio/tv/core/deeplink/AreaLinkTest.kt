@@ -14,6 +14,7 @@ class AreaLinkTest {
         assertEquals(AreaLink.NuTubeVideo("dQw4w9WgXcQ"), AreaLink.parse("nuvio://nutube/video/dQw4w9WgXcQ"))
         assertEquals(AreaLink.NuTubePlaylist("PLabc-_1"), AreaLink.parse("nuvio://nutube/playlist/PLabc-_1"))
         assertEquals(AreaLink.NuTubeChannel("UCabc"), AreaLink.parse("nuvio://nutube/channel/UCabc"))
+        assertEquals(AreaLink.Twitch("some_one"), AreaLink.parse("nuvio://nutube/twitch/Some_One"))
         assertEquals(AreaLink.LiveTv("nuvio://livetv/channel/BBC%20One"), AreaLink.parse("nuvio://livetv/channel/BBC One"))
         assertEquals(AreaLink.MusicPlay(""), AreaLink.parse("nuvio://music/play"))
     }
@@ -34,5 +35,6 @@ class AreaLinkTest {
         assertNull(AreaLink.parse("nuvio://music.example.com/manifest.json"))
         assertNull(AreaLink.parse("stremio://search?q=x"))
         assertNull(AreaLink.parse("nuvio://music/playlist"))
+        assertNull(AreaLink.parse("nuvio://nutube/twitch/not a name"))
     }
 }

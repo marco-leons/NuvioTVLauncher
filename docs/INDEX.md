@@ -28,6 +28,7 @@ Read these before grepping; grep only inside the package they point to.
 | Audio sync (speech engine download) | `ui/screens/player/audiosync/`, `.../asr/AsrModel.kt`; `launcher/SherpaRuntime.kt` |
 | Picture-in-picture window (nuTube, Live TV, cameras) | `launcher/PipWindow.kt` (state, Hold Back, moving), `launcher/PipWindowHost.kt` (window, menu, size setting); sources `youtube/NuTubeBackground.kt`, `livetv/ui/LiveTvPip.kt` |
 | Cameras (quick settings) | `cameras/`: `CamerasPanel.kt` (the page and its dialogs), `CameraView.kt` (full screen and the window's picture), `CameraPlayer.kt`, `OnvifCameras.kt` (finding them), `HomeAssistantCameras.kt`, `CameraPhoneServer.kt` + `assets/cameras/phone.html` |
+| Twitch in nuTube (tab, sign-in, player with chat) | `youtube/twitch/`; strings `strings_twitch.xml` |
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
 | Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
 | What changed since the last beta (one plain line per change, for the "everything new" page) | `docs/CHANGELOG.md` |

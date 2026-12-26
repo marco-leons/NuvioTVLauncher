@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_twitch_account">Twitch račun</string>
+    <string name="nutube_twitch_followed">Kanali koje pratite uživo</string>
+    <string name="nutube_twitch_popular">Najgledanije sada</string>
+    <string name="nutube_twitch_categories">Kategorije</string>
+    <string name="nutube_twitch_viewers">%1$s gledatelja</string>
+    <string name="nutube_twitch_link">Povežite svoj Twitch račun</string>
+    <string name="nutube_twitch_sign_in">Prijavite se na Twitch za gledanje prijenosa uživo</string>
+    <string name="nutube_twitch_open_app">Otvori u aplikaciji Twitch</string>
+    <string name="nutube_twitch_no_app">Aplikacija Twitch nije instalirana na ovom uređaju.</string>
+    <string name="nutube_twitch_failed">Nije moguće reproducirati %1$s</string>
+    <string name="nutube_twitch_failed_detail">Provjerite vezu i je li Android System WebView ažuriran.</string>
+    <string name="nutube_twitch_unmute">Uključi zvuk</string>
+    <string name="nutube_twitch_show_chat">Prikaži chat</string>
+    <string name="nutube_twitch_hide_chat">Sakrij chat</string>
+    <string name="nutube_twitch_pointer">Prikaži pokazivač</string>
+    <string name="nutube_twitch_pointer_detail">Za Twitchove gumbe, primjerice upozorenje o sadržaju.</string>
+</resources>
