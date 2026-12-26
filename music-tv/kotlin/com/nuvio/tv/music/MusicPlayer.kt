@@ -834,7 +834,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * The addon search runs beside the YouTube lookup and only gets a short window: if it has not
      * found a confident match by then, YouTube starts as usual. Setting is off by default.
      */
-    /** [id] in the app's language; [fallback] before [init] has run. */
     /** [song] starts on the other screen; what is on it comes back through [remoteState]. */
     private fun showRemote(to: MusicRemote, song: Song) {
         val from = resumePositionMs.takeIf { resumeVideoId == song.videoId } ?: 0L
@@ -851,6 +850,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         to.load(song, from)
     }
 
+    /** [id] in the app's language; [fallback] before [init] has run. */
     private fun text(@StringRes id: Int, fallback: String): String =
         appContext?.withAppLocale()?.getString(id) ?: fallback
 

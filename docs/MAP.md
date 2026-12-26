@@ -92,6 +92,25 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SevenBandEqualizerSettings.kt`: EqualizerOwner, SevenBandPreset, SevenBandEqualizerProfile, SevenBandEqualizerSettings
 
+## tv/core/cast
+
+- `CastController.kt`: CastState, CastEntryPoint, CastController
+- `CastMedia.kt`: CastMedia, CastSubtitle, CastFailure, CastTypes
+- `CastPlaylists.kt`: CastPlaylists
+- `CastProbe.kt`: CastProbe
+- `CastRelay.kt`: CastRelay
+- `CastRoute.kt`: CastDevice, CastPlayback, CastRoute, CastRequest
+- `CastSubtitles.kt`: CastSubtitles
+- `CastTsFeed.kt`: CastTsFeed
+- `GoogleCastRoute.kt`: GoogleCastRoute
+- `HandedOverPlace.kt`: HandedOverPlace
+- `NuvioCastOptions.kt`: NuvioCastOptions
+- `NuvioTvRoute.kt`: NuvioTvRoute
+- `PlayMessages.kt`: PlayMessages
+- `PlayOnTvFeature.kt`: PlayOnTvFeature, PlayOnTvModule
+- `PlayTarget.kt`: PlayTarget
+- `TvPlayback.kt`: TvPlaybackSource, TvPlayback
+
 ## tv/core/catalog
 
 - `BuiltInCatalogs.kt`: BuiltInCatalogProvider, BuiltInCatalogs, BuiltInCatalogsModule
@@ -544,6 +563,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/player
 
+- `LiveTvCast.kt`: castRequest(), LiveTvSource
 - `LiveTvPlaybackEngine.kt`: playerBufferPolicy(), buildPanePlayer(), buildPlayer(), bindLivePlayer(), restartOnNewScreen(), checkPictureKeepsMoving(), stuck()
 - `LiveTvPlaybackListener.kt`: playerListener()
 - `LiveTvPlaybackPane.kt`: continueFromPane()
@@ -657,6 +677,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), +1
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
+- `MobileCast.kt`: CastPick, MobileCast, rememberCanCast(), castIcon(), MobileCastHost(), MobileCastBar(), CastBarRow(), castStatus(), CastPickerSheet()
+- `MobileCastControls.kt`: MobileCastControls(), CastProgressLine()
 - `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
@@ -770,6 +792,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
+- `CastNavigation.kt`: openCastHere(), openPlayTarget(), TvPlaybackEffects()
 - `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverMixesPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
 - `NuTubePlayerTransition.kt`: NuTubePlayerTransition
 - `NuvioNavDetailRoute.kt`: detailDestination()
@@ -973,6 +996,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
 - `PlayerProgressControls.kt`: PlayerControlsProgressBarHost(), PlayerControlsTimeTextHost(), ReportControlButton(), LocalControlLabelAbove, ControlButton(), SeekOverlayHost()
 - `PlayerRuntimeControllerAudioDelay.kt`: AUDIO_AMPLIFICATION_MIN_DB, AUDIO_AMPLIFICATION_MAX_DB, CENTER_MIX_LEVEL_MIN_DB, CENTER_MIX_LEVEL_MAX_DB, AUDIO_DELAY_MIN_MS, AUDIO_DELAY_MAX_MS, AUDIO_DELAY_STEP_MS, AUDIO_DELAY_HOLD_STEP_MS, AUDIO_DELAY_HOLD_FAST_STEP_MS, AUDIO_DELAY_HOLD_THRESHOLD_MS, +14
+- `PlayerRuntimeControllerCast.kt`: castRequest(), castPick(), PlayerTvSource
 - `PlayerRuntimeControllerDeadLink.kt`: showDeadLinkCard(), dismissDeadLinkCard(), playNextBestMatchAfterDeadLink()
 - `PlayerRuntimeControllerDiagnostics.kt`: isDolbyVisionDecoderFailure(), isUnexpectedLoaderNullPointer(), isStuckPlayingNoProgress(), isMediaPeriodHolderStateCrash(), safeHost(), recordFirstFrameDiagnostics(), videoBoundsFraction()
 - `PlayerRuntimeControllerEpisodesPanel.kt`: showEpisodesPanel(), dismissEpisodesPanel(), selectEpisodesSeason(), loadEpisodesIfNeeded(), loadStreamsForEpisode(), buildEpisodeRequestKey(), replacePreparedFlatStreams(), filterByAddon(), reloadEpisodeStreams(), showEpisodeStreamPicker()
@@ -1191,6 +1215,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NuTubeBackground.kt`: NuTubeBackground, NuTubeBackgroundPlayerHooks()
 - `NuTubeCardSize.kt`: CARD_PADDING, FOCUS_ROOM, ROW_TOP_INSET, CARD_GAP, CARD_EDGE, rememberNuTubeCardWidth(), nuTubeGridColumns(), nuTubeGridCells()
+- `NuTubeCast.kt`: NuTubeCast
 - `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader(), toggleChannelPin()
 - `NuTubeChannelPictures.kt`: NuTubeChannelPictures
 - `NuTubeColors.kt`: NuTubeColors
@@ -1295,6 +1320,12 @@ shared helpers: `docs/HELPERS.md`.
 - `IconChoiceTest.kt`: IconChoiceTest
 - `IconPackManagerTest.kt`: IconPackManagerTest
 - `InstalledAppsRefreshTest.kt`: InstalledAppsRefreshTest
+
+## app/src/test/java/com/nuvio/tv/core/cast
+
+- `CastControllerTest.kt`: CastControllerTest
+- `CastMediaTest.kt`: CastMediaTest
+- `CastRelayTest.kt`: CastRelayTest
 
 ## app/src/test/java/com/nuvio/tv/core/cloud
 
@@ -1535,6 +1566,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BackdropFocusTest.kt`: BackdropFocusTest
 - `MenuPillRoomTest.kt`: MenuPillRoomTest
 - `MobileBottomBarTest.kt`: MobileBottomBarTest
+- `MobileCastTest.kt`: MobileCastTest
 - `MobileDetailHeroTest.kt`: MobileDetailHeroTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
@@ -1904,6 +1936,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
 - `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
+- `MusicCast.kt`: MusicRemote, MusicCast, MusicSource
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
@@ -2126,25 +2159,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarRepository.kt`: CALENDAR_FETCH_CONCURRENCY, CALENDAR_FETCH_BATCH_SIZE, CalendarRepository
 - `CalendarSnapshots.kt`: CALENDAR_PULL_OVERLAP_SECONDS, withResults(), withRemote(), pruned(), calendarPullSince()
 - `CalendarTargets.kt`: CALENDAR_MAX_TARGETS, CALENDAR_RECENT_PROGRESS_MS, CalendarTarget, calendarTargets(), validSiblingIds(), videoSeriesId(), isFollowedList(), isPausedOrDropped()
-
-## tv/core/cast
-
-- `CastController.kt`: CastState, CastEntryPoint, CastController
-- `CastMedia.kt`: CastMedia, CastSubtitle, CastFailure, CastTypes
-- `CastPlaylists.kt`: CastPlaylists
-- `CastProbe.kt`: CastProbe
-- `CastRelay.kt`: CastRelay
-- `CastRoute.kt`: CastDevice, CastPlayback, CastRoute, CastRequest
-- `CastSubtitles.kt`: CastSubtitles
-- `CastTsFeed.kt`: CastTsFeed
-- `GoogleCastRoute.kt`: GoogleCastRoute
-- `HandedOverPlace.kt`: HandedOverPlace
-- `NuvioCastOptions.kt`: NuvioCastOptions
-- `NuvioTvRoute.kt`: NuvioTvRoute
-- `PlayMessages.kt`: PlayMessages
-- `PlayOnTvFeature.kt`: PlayOnTvFeature, PlayOnTvModule
-- `PlayTarget.kt`: PlayTarget
-- `TvPlayback.kt`: TvPlaybackSource, TvPlayback
 
 ## tv/core/cloud
 
@@ -3187,7 +3201,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTsBuffer.kt`: LiveTsBuffer
 - `LiveTsFeed.kt`: LIVE_PROVIDER_SETTLE_MS, LiveTsFeed
 - `LiveTvBufferPolicy.kt`: LiveTvBufferPolicy
-- `LiveTvCast.kt`: castRequest(), LiveTvSource
 - `LiveTvDecoderFallback.kt`: LiveTvDecoderFallback
 - `LiveTvPlaybackController.kt`: LivePlaybackState, LiveTrackOption, LiveTvPlaybackController
 - `LiveTvPlayerHooks.kt`: LiveTvPlayerHooks, BackupIndex
@@ -3449,11 +3462,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileCast.kt`: CastPick, MobileCast, rememberCanCast(), castIcon(), MobileCastHost(), MobileCastBar(), CastBarRow(), castStatus(), CastPickerSheet()
-- `MobileCastControls.kt`: MobileCastControls(), CastProgressLine()
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3551,7 +3559,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
-- `CastNavigation.kt`: openCastHere(), openPlayTarget(), TvPlaybackEffects()
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
@@ -3810,7 +3817,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerAudioDelayRoutes.kt`: BluetoothRoutePlaybackAction, decideBluetoothRoutePlaybackAction(), MpvBluetoothAudioPolicy, audioDelayMsToSeconds(), applyStoredAudioDelayForCurrentRouteIfEnabled(), persistAudioDelayForCurrentRoute(), registerAudioDelayRouteCallback(), unregisterAudioDelayRouteCallback(), applyBluetoothAudioRouteInPlace(), applyMpvBluetoothAudioRouteInPlace()
 - `PlayerRuntimeControllerAutomaticSubtitleSync.kt`: autoSyncExtractorsFactory(), prefetchAutoSyncIndex(), runSelectedAutomaticSubtitleSync(), cancelAutomaticSubtitleSync(), invalidateAutomaticSubtitleSyncUserIntent(), invalidateAutomaticSubtitleSyncPlayback(), maybeRunAutomaticSubtitleSync(), isLibassAddonSubtitle()
 - `PlayerRuntimeControllerBdavAutoSync.kt`: configureBdavAutoSync(), BdavAutoSyncSources
-- `PlayerRuntimeControllerCast.kt`: castRequest(), castPick(), PlayerTvSource
 - `PlayerRuntimeControllerChapters.kt`: shouldReadMpvChapters(), refreshMpvChapters(), seekToChapter(), showChaptersPanel(), dismissChaptersPanel(), loadExoChapters(), recomputeChapterSkipIntervalsIfNeeded(), clearChapterSkipState(), setExternalChapters()
 - `PlayerRuntimeControllerDiscTitles.kt`: showDiscTitles(), resetDiscTitles(), isPlayingDiscExtra(), isPlayingDiscExtra, loadDiscTitleLanguages(), returnToDiscFeature(), returnToFeatureAfterExtraFailure(), returnToFeatureAfterExtraEnded(), selectDiscTitle()
 - `PlayerRuntimeControllerEngineFailover.kt`: maybeAutoSwitchInternalPlayerOnStartupError(), switchToInternalPlayerEngine(), switchInternalPlayerEngineManually(), clearPendingEngineSwitchTrackPreference(), buildRememberedInternalSubtitleSelectionForEngineSwitch(), subtitleLanguageOrdinalHintForEngineSwitch()
@@ -4155,7 +4161,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/youtube
 
 - `HttpStreamRecovery.kt`: mediaHttpStatus(), HttpStreamRecovery
-- `NuTubeCast.kt`: NuTubeCast
 - `NuTubeDownloads.kt`: YtDownloadTarget, YtDownloadChoice, youTubeDownloadChoices(), NuTubeDownloadQuality, NuTubeDownloadSheet(), rememberVideoDownloaded(), VideoFolderSetting()
 - `PlaybackFormats.java`
 - `ShortsPlayer.kt`: ShortsMotion, ShortsPlayer()
