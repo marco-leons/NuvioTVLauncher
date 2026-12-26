@@ -78,4 +78,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_nutube">"OK: putar di P%1$d · Kembali: tutup"</string>
     <string name="iptv_multiview_queue_added_nutube">"Ditambahkan ke Multiview (%1$d dari %2$d). Buka dengan tombol Multiview di bagian atas nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">Reaksi</string>
 </resources>

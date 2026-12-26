@@ -3116,7 +3116,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewPlaybackSession.kt`: MultiviewPaneState, MultiviewState, MultiviewPlaybackSession, StalkerPlayerEntryPoint, MultiviewPlaybackErrors
 - `MultiviewQueue.kt`: MultiviewQueue
 - `MultiviewScreen.kt`: MultiviewScreen(), MultiviewReturn
-- `MultiviewSessionCore.kt`: MultiviewLayout, MultiviewBufferBudget, MultiviewPanePlayback, MultiviewPanePlayer, MultiviewAudioFocus, MultiviewSessionCore
+- `MultiviewSessionCore.kt`: MultiviewLayout, MultiviewCorner, MultiviewBufferBudget, MultiviewPanePlayback, MultiviewPanePlayer, MultiviewAudioFocus, MultiviewSessionCore
 - `MultiviewSourcePolicy.kt`: MultiviewSourcePolicy
 - `MultiviewUiPolicy.kt`: MultiviewPaneBounds, MultiviewDirection, multiviewPaneBounds(), multiviewVisiblePane(), multiviewNextPane(), MULTIVIEW_OVERLAY_MS, multiviewOverlaysStay(), multiviewPaneKeepsLabel(), multiviewPaneUsesVideoWindow(), MULTIVIEW_MAX_GRID_WINDOWS, +13
 - `MultiviewVideoWindows.kt`: MultiviewVideoWindows

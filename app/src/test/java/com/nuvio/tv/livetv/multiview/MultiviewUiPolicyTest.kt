@@ -13,7 +13,7 @@ import org.junit.Test
 class MultiviewUiPolicyTest {
     @Test
     fun `layouts cover the video area once with stable visible pane IDs`() {
-        for (layout in MultiviewLayout.entries) {
+        for (layout in MultiviewLayout.entries.filter { it.smallCorner == null }) {
             val panes = multiviewPaneBounds(layout)
             assertEquals((0 until layout.paneCount).toList(), panes.map { it.id })
             var area = 0f
@@ -28,6 +28,22 @@ class MultiviewUiPolicyTest {
                 }
             }
             assertEquals(1f, area, 1e-5f)
+        }
+    }
+
+    @Test
+    fun `a reaction layout has one full picture and a small one in its corner`() {
+        for (layout in MultiviewLayout.entries) {
+            val corner = layout.smallCorner ?: continue
+            val (big, small) = multiviewPaneBounds(layout)
+            assertEquals(MultiviewPaneBounds(0, 0f, 0f, 1f, 1f), big)
+            assertTrue(small.left > 0f && small.top > 0f && small.right < 1f && small.bottom < 1f)
+            assertEquals(corner.right, small.left > .5f)
+            assertEquals(corner.bottom, small.top > .5f)
+            assertEquals(if (corner.right) 1 else 0, multiviewNextPane(layout, 0, MultiviewDirection.RIGHT))
+            assertEquals(if (corner.right) 0 else 1, multiviewNextPane(layout, 1, MultiviewDirection.LEFT))
+            assertEquals(if (corner.bottom) 1 else 0, multiviewNextPane(layout, 0, MultiviewDirection.DOWN))
+            assertEquals(if (corner.bottom) 0 else 1, multiviewNextPane(layout, 1, MultiviewDirection.UP))
         }
     }
 

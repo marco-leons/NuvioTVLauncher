@@ -78,4 +78,5 @@
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_hint_nutube">"OK: prehrať v P%1$d · Späť: zavrieť"</string>
     <string name="iptv_multiview_queue_added_nutube">"Pridané do Multiview (%1$d z %2$d). Otvorte ho tlačidlom Multiview v hornej časti nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">Reakcia</string>
 </resources>

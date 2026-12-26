@@ -136,7 +136,12 @@ internal fun MultiviewPane(
     fullScreen: Boolean = false,
     hint: String? = null,
     hideVideo: Boolean = false,
+    /** A reaction layout's small window, drawn over the big picture. */
+    overOther: Boolean = false,
+    /** A reaction layout's big picture: it fills the screen, and its labels keep out of the small window's corner. */
+    coveredCorner: MultiviewCorner? = null,
 ) {
+    val edgeToEdge = fullScreen || coveredCorner != null
     var focused by remember { mutableStateOf(false) }
     val ring = NuvioTheme.focusRing.brush()
     val empty = pane.channelKey == null && pane.error == null
@@ -147,12 +152,12 @@ internal fun MultiviewPane(
     val overlayGone by remember { derivedStateOf { overlay.value < 1f } }
     Box(
         modifier.onFocusChanged { focused = it.isFocused }
-            .graphicsLayer { val s = if (focused && !fullScreen) 1f + 0.02f * overlay.value else 1f; scaleX = s; scaleY = s }
-            .clip(if (fullScreen) RectangleShape else PaneShape)
+            .graphicsLayer { val s = if (focused && !edgeToEdge) 1f + 0.02f * overlay.value else 1f; scaleX = s; scaleY = s }
+            .clip(if (edgeToEdge) RectangleShape else PaneShape)
             .background(if (empty) LiveLook.Tint.copy(alpha = 0.025f) else LiveLook.Shade)
             .drawWithContent {
                 drawContent()
-                if (fullScreen) return@drawWithContent
+                if (edgeToEdge) return@drawWithContent
                 val w = (if (focused) 3.dp else 1.dp).toPx()
                 val topLeft = Offset(w / 2, w / 2)
                 val box = Size(size.width - w, size.height - w)
@@ -176,8 +181,11 @@ internal fun MultiviewPane(
             // picture is visible then, and the TV's HDR handling stops them looking dark), and in
             // the grid they may when the session says so (a guarded trial, or a box that passed
             // one); see UiPolicy. The kind is fixed when the view is made, so a change makes a new one.
-            val useWindow = multiviewPaneUsesVideoWindow(pane.inVideoWindow, fullScreen, pane.isHdr, pane.gridWindow)
-            androidx.compose.runtime.key(useWindow) {
+            // A window sits behind the screen's own drawing, so the small picture over another one is drawn
+            // with the screen on every box; a protected one can't be, and asks for a window above the big one's.
+            val useWindow = if (overOther) pane.isProtected
+                else multiviewPaneUsesVideoWindow(pane.inVideoWindow, edgeToEdge, pane.isHdr, pane.gridWindow)
+            androidx.compose.runtime.key(useWindow, useWindow && overOther) {
                 val layout = if (useWindow) R.layout.live_tv_surface_player_view else R.layout.live_tv_texture_player_view
                 AndroidView(
                     factory = { context ->
@@ -190,6 +198,7 @@ internal fun MultiviewPane(
                             setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
                             // A dropped stream reconnects behind its last picture instead of going black.
                             setKeepContentOnPlayerReset(true)
+                            if (overOther) (videoSurfaceView as? android.view.SurfaceView)?.setZOrderMediaOverlay(true)
                         }
                     },
                     modifier = Modifier.fillMaxSize(),
@@ -203,7 +212,7 @@ internal fun MultiviewPane(
             }
         }
         if (empty) {
-            LiveText(stringResource(R.string.iptv_multiview_pane_short, pane.id + 1), Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(5.dp))
+            LiveText(stringResource(R.string.iptv_multiview_pane_short, pane.id + 1), Modifier.align(if (coveredCorner == MultiviewCorner.TOP_LEFT) Alignment.TopEnd else Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(5.dp))
                 .background(LiveLook.Tint.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
                 color = NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, weight = FontWeight.ExtraBold)
         }
@@ -244,15 +253,16 @@ internal fun MultiviewPane(
         if (showReconnecting && pane.isReconnecting) {
             LiveText(
                 stringResource(R.string.iptv_multiview_reconnecting),
-                Modifier.align(Alignment.BottomEnd).padding(9.dp).clip(RoundedCornerShape(6.dp))
+                Modifier.align(if (coveredCorner == null) Alignment.BottomEnd else Alignment.BottomCenter).padding(9.dp).clip(RoundedCornerShape(6.dp))
                     .background(LabelChip).padding(horizontal = 7.dp, vertical = 2.dp),
                 color = NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, weight = FontWeight.SemiBold
             )
         }
+        val soundCorner = if (coveredCorner == MultiviewCorner.TOP_RIGHT) Alignment.TopStart else Alignment.TopEnd
         if (audible && pane.channelKey != null && overlayGone && !fullScreen) {
             // What is left when everything else has faded: which pane the sound is coming from.
             Box(
-                Modifier.align(Alignment.TopEnd).padding(9.dp).graphicsLayer { alpha = 1f - overlay.value }
+                Modifier.align(soundCorner).padding(9.dp).graphicsLayer { alpha = 1f - overlay.value }
                     .size(18.dp).clip(RoundedCornerShape(9.dp)).background(LiveLook.Shade.copy(alpha = 0.30f)),
                 contentAlignment = Alignment.Center,
             ) {
@@ -261,7 +271,7 @@ internal fun MultiviewPane(
         }
         if (audible && pane.channelKey != null && overlayVisible) {
             Row(
-                Modifier.align(Alignment.TopEnd).padding(9.dp).graphicsLayer { alpha = overlay.value }.clip(RoundedCornerShape(6.dp))
+                Modifier.align(soundCorner).padding(9.dp).graphicsLayer { alpha = overlay.value }.clip(RoundedCornerShape(6.dp))
                     .background(NuvioTheme.colors.Secondary).padding(horizontal = 7.dp, vertical = 2.dp),
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalAlignment = Alignment.CenterVertically,
@@ -272,7 +282,7 @@ internal fun MultiviewPane(
         }
         if (overlayVisible && pane.channelKey != null) {
             Row(
-                Modifier.align(Alignment.BottomStart).padding(8.dp).graphicsLayer { alpha = overlay.value }.clip(RoundedCornerShape(10.dp))
+                Modifier.align(if (coveredCorner == MultiviewCorner.BOTTOM_LEFT) Alignment.BottomEnd else Alignment.BottomStart).padding(8.dp).graphicsLayer { alpha = overlay.value }.clip(RoundedCornerShape(10.dp))
                     .background(LabelChip).padding(start = 5.dp, end = 10.dp, top = 4.dp, bottom = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                 verticalAlignment = Alignment.CenterVertically,

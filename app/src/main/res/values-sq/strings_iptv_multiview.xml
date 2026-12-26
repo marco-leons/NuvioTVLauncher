@@ -78,4 +78,5 @@
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
     <string name="iptv_multiview_hint_nutube">"OK: luaj në P%1$d · Kthehu: mbyll"</string>
     <string name="iptv_multiview_queue_added_nutube">"U shtua te Multiview (%1$d nga %2$d). Hapeni me butonin Multiview në krye të nuTube."</string>
+    <string name="iptv_multiview_layout_reaction">Reagim</string>
 </resources>
