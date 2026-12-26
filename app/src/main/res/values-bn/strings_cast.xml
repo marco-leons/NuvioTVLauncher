@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"কাস্ট করুন"</string>
+    <string name="cast_to">"এখানে কাস্ট করুন"</string>
+    <string name="cast_pair">"আগে এই টিভি পেয়ার করুন"</string>
+    <string name="cast_searching">"আপনার ওয়াই-ফাইতে স্ক্রিন খোঁজা হচ্ছে…"</string>
+    <string name="cast_none_found">"এখনও কোনো স্ক্রিন পাওয়া যায়নি। এই ফোন ও স্ক্রিন একই ওয়াই-ফাইতে আছে কি না দেখুন।"</string>
+    <string name="cast_connecting">"%1$s-এ সংযোগ করা হচ্ছে…"</string>
+    <string name="cast_playing_on">"%1$s-এ চলছে"</string>
+    <string name="cast_watch_here">"এখানে দেখুন"</string>
+    <string name="cast_listen_here">"এখানে শুনুন"</string>
+    <string name="cast_stop">"কাস্ট বন্ধ করুন"</string>
+    <string name="cast_back_10">"১০ সেকেন্ড পিছনে"</string>
+    <string name="cast_forward_30">"৩০ সেকেন্ড সামনে"</string>
+    <string name="cast_position">"প্লেব্যাকের অবস্থান"</string>
+    <string name="cast_volume">"ভলিউম"</string>
+    <string name="cast_open_controls">"কাস্টের কন্ট্রোল খুলুন"</string>
+    <string name="cast_error_stream">"এই স্ক্রিন এই স্ট্রিম চালাতে পারে না। অন্য উৎস চেষ্টা করুন।"</string>
+    <string name="cast_error_format">"কাস্ট ডিভাইস এই ধরনের ফাইল চালাতে পারে না। অন্য উৎস চেষ্টা করুন।"</string>
+    <string name="cast_error_connection">"স্ক্রিনের সঙ্গে সংযোগ করা যায়নি।"</string>
+    <string name="cast_error_network">"এই ফোনটি স্ক্রিনের একই ওয়াই-ফাইতে সংযুক্ত করুন।"</string>
+    <string name="cast_error_phone_only">"এই উৎস শুধু এই ফোনে চলে। কাস্ট করতে অন্য উৎস বেছে নিন।"</string>
+    <string name="cast_error_tv_profile">"আগে টিভিতে একটি প্রোফাইল বেছে নিন, তারপর আবার চেষ্টা করুন।"</string>
+    <string name="cast_error_tv_channel">"ওই চ্যানেলটি এই টিভির প্লেলিস্টে নেই।"</string>
+    <string name="cast_error_tv_screen">"আগে টিভিতে Nuvio খুলুন, তারপর আবার চেষ্টা করুন।"</string>
+    <string name="cast_error_protected">"সুরক্ষিত চ্যানেল কাস্ট করা যায় না।"</string>
+</resources>

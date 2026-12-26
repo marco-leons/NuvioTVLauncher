@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Streamen"</string>
+    <string name="cast_to">"Streamen auf"</string>
+    <string name="cast_pair">"Diesen Fernseher zuerst koppeln"</string>
+    <string name="cast_searching">"Bildschirme in deinem WLAN werden gesucht…"</string>
+    <string name="cast_none_found">"Noch keine Bildschirme gefunden. Prüfe, ob dieses Handy und der Bildschirm im selben WLAN sind."</string>
+    <string name="cast_connecting">"Verbindung mit %1$s…"</string>
+    <string name="cast_playing_on">"Läuft auf %1$s"</string>
+    <string name="cast_watch_here">"Hier ansehen"</string>
+    <string name="cast_listen_here">"Hier anhören"</string>
+    <string name="cast_stop">"Streamen beenden"</string>
+    <string name="cast_back_10">"10 Sekunden zurück"</string>
+    <string name="cast_forward_30">"30 Sekunden vor"</string>
+    <string name="cast_position">"Wiedergabeposition"</string>
+    <string name="cast_volume">"Lautstärke"</string>
+    <string name="cast_open_controls">"Cast-Steuerung öffnen"</string>
+    <string name="cast_error_stream">"Dieser Bildschirm kann diesen Stream nicht abspielen. Versuche eine andere Quelle."</string>
+    <string name="cast_error_format">"Cast-Geräte können diese Art von Datei nicht abspielen. Versuche eine andere Quelle."</string>
+    <string name="cast_error_connection">"Keine Verbindung zum Bildschirm möglich."</string>
+    <string name="cast_error_network">"Verbinde dieses Handy mit demselben WLAN wie den Bildschirm."</string>
+    <string name="cast_error_phone_only">"Diese Quelle läuft nur auf diesem Handy. Wähle eine andere Quelle zum Streamen."</string>
+    <string name="cast_error_tv_profile">"Wähle zuerst ein Profil auf dem Fernseher und versuche es dann erneut."</string>
+    <string name="cast_error_tv_channel">"Dieser Sender ist nicht in den Playlists dieses Fernsehers."</string>
+    <string name="cast_error_tv_screen">"Öffne zuerst Nuvio auf dem Fernseher und versuche es dann erneut."</string>
+    <string name="cast_error_protected">"Geschützte Sender können nicht gestreamt werden."</string>
+</resources>

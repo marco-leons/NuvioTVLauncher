@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Трансляція"</string>
+    <string name="cast_to">"Транслювати на"</string>
+    <string name="cast_pair">"Спочатку підключіть цей телевізор"</string>
+    <string name="cast_searching">"Пошук екранів у вашій мережі Wi-Fi…"</string>
+    <string name="cast_none_found">"Екранів поки не знайдено. Перевірте, чи телефон і екран в одній мережі Wi-Fi."</string>
+    <string name="cast_connecting">"Підключення до %1$s…"</string>
+    <string name="cast_playing_on">"Відтворюється на %1$s"</string>
+    <string name="cast_watch_here">"Дивитися тут"</string>
+    <string name="cast_listen_here">"Слухати тут"</string>
+    <string name="cast_stop">"Зупинити трансляцію"</string>
+    <string name="cast_back_10">"Назад на 10 секунд"</string>
+    <string name="cast_forward_30">"Вперед на 30 секунд"</string>
+    <string name="cast_position">"Позиція відтворення"</string>
+    <string name="cast_volume">"Гучність"</string>
+    <string name="cast_open_controls">"Відкрити керування трансляцією"</string>
+    <string name="cast_error_stream">"Цей екран не може відтворити цей потік. Спробуйте інше джерело."</string>
+    <string name="cast_error_format">"Пристрої Cast не відтворюють файли такого типу. Спробуйте інше джерело."</string>
+    <string name="cast_error_connection">"Не вдалося підключитися до екрана."</string>
+    <string name="cast_error_network">"Підключіть телефон до тієї ж мережі Wi-Fi, що й екран."</string>
+    <string name="cast_error_phone_only">"Це джерело працює лише на цьому телефоні. Виберіть інше джерело для трансляції."</string>
+    <string name="cast_error_tv_profile">"Спочатку виберіть профіль на телевізорі та повторіть спробу."</string>
+    <string name="cast_error_tv_channel">"Цього каналу немає в плейлистах цього телевізора."</string>
+    <string name="cast_error_tv_screen">"Спочатку відкрийте Nuvio на телевізорі та повторіть спробу."</string>
+    <string name="cast_error_protected">"Захищені канали не можна транслювати."</string>
+</resources>

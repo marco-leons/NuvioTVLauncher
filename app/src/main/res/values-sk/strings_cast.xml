@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Prenášať"</string>
+    <string name="cast_to">"Prenášať do"</string>
+    <string name="cast_pair">"Najprv spárujte tento televízor"</string>
+    <string name="cast_searching">"Hľadajú sa obrazovky vo vašej Wi-Fi…"</string>
+    <string name="cast_none_found">"Zatiaľ sa nenašli žiadne obrazovky. Skontrolujte, či sú telefón a obrazovka v rovnakej Wi-Fi."</string>
+    <string name="cast_connecting">"Pripája sa k zariadeniu %1$s…"</string>
+    <string name="cast_playing_on">"Prehráva sa na zariadení %1$s"</string>
+    <string name="cast_watch_here">"Pozerať tu"</string>
+    <string name="cast_listen_here">"Počúvať tu"</string>
+    <string name="cast_stop">"Zastaviť prenášanie"</string>
+    <string name="cast_back_10">"Späť o 10 sekúnd"</string>
+    <string name="cast_forward_30">"Vpred o 30 sekúnd"</string>
+    <string name="cast_position">"Pozícia prehrávania"</string>
+    <string name="cast_volume">"Hlasitosť"</string>
+    <string name="cast_open_controls">"Otvoriť ovládanie prenášania"</string>
+    <string name="cast_error_stream">"Táto obrazovka nedokáže prehrať tento stream. Skúste iný zdroj."</string>
+    <string name="cast_error_format">"Zariadenia Cast nedokážu prehrať tento druh súboru. Skúste iný zdroj."</string>
+    <string name="cast_error_connection">"K obrazovke sa nepodarilo pripojiť."</string>
+    <string name="cast_error_network">"Pripojte telefón k rovnakej Wi-Fi ako obrazovku."</string>
+    <string name="cast_error_phone_only">"Tento zdroj sa prehrá iba v tomto telefóne. Na prenášanie vyberte iný zdroj."</string>
+    <string name="cast_error_tv_profile">"Najprv na televízore vyberte profil a skúste to znova."</string>
+    <string name="cast_error_tv_channel">"Tento kanál nie je v playlistoch tohto televízora."</string>
+    <string name="cast_error_tv_screen">"Najprv na televízore otvorte Nuvio a skúste to znova."</string>
+    <string name="cast_error_protected">"Chránené kanály sa nedajú prenášať."</string>
+</resources>

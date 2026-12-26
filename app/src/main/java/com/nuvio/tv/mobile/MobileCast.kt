@@ -163,7 +163,7 @@ private fun CastBarRow(state: CastState) {
             if (state.connecting || state.playback.phase == CastPlayback.Phase.LOADING) LoadingIndicator(size = NuvioTheme.spacing.xxl)
             else NuvioRoundButton(
                 if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-                stringResource(if (playing) R.string.cast_pause else R.string.cast_play), CastController::togglePlay
+                stringResource(if (playing) R.string.music_p2_pause else R.string.music_action_play), CastController::togglePlay
             )
         }
         if (!request.live) CastProgressLine(state.playback)

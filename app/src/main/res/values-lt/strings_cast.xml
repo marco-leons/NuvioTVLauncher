@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Perduoti"</string>
+    <string name="cast_to">"Perduoti į"</string>
+    <string name="cast_pair">"Pirmiausia susiekite šį televizorių"</string>
+    <string name="cast_searching">"Ieškoma ekranų jūsų „Wi-Fi“ tinkle…"</string>
+    <string name="cast_none_found">"Ekranų dar nerasta. Patikrinkite, ar telefonas ir ekranas yra tame pačiame „Wi-Fi“ tinkle."</string>
+    <string name="cast_connecting">"Jungiamasi prie %1$s…"</string>
+    <string name="cast_playing_on">"Leidžiama per %1$s"</string>
+    <string name="cast_watch_here">"Žiūrėti čia"</string>
+    <string name="cast_listen_here">"Klausyti čia"</string>
+    <string name="cast_stop">"Stabdyti perdavimą"</string>
+    <string name="cast_back_10">"Atgal 10 sekundžių"</string>
+    <string name="cast_forward_30">"Pirmyn 30 sekundžių"</string>
+    <string name="cast_position">"Atkūrimo vieta"</string>
+    <string name="cast_volume">"Garsumas"</string>
+    <string name="cast_open_controls">"Atidaryti perdavimo valdiklius"</string>
+    <string name="cast_error_stream">"Šis ekranas negali paleisti šio srauto. Išbandykite kitą šaltinį."</string>
+    <string name="cast_error_format">"„Cast“ įrenginiai negali paleisti tokio failo. Išbandykite kitą šaltinį."</string>
+    <string name="cast_error_connection">"Nepavyko prisijungti prie ekrano."</string>
+    <string name="cast_error_network">"Prijunkite telefoną prie to paties „Wi-Fi“ tinklo kaip ekranas."</string>
+    <string name="cast_error_phone_only">"Šis šaltinis veikia tik šiame telefone. Pasirinkite kitą šaltinį perdavimui."</string>
+    <string name="cast_error_tv_profile">"Pirmiausia televizoriuje pasirinkite profilį, tada bandykite dar kartą."</string>
+    <string name="cast_error_tv_channel">"Šio kanalo nėra šio televizoriaus grojaraščiuose."</string>
+    <string name="cast_error_tv_screen">"Pirmiausia televizoriuje atidarykite „Nuvio“, tada bandykite dar kartą."</string>
+    <string name="cast_error_protected">"Apsaugotų kanalų perduoti negalima."</string>
+</resources>

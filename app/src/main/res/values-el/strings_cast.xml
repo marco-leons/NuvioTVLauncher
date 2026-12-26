@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Μετάδοση"</string>
+    <string name="cast_to">"Μετάδοση σε"</string>
+    <string name="cast_pair">"Κάντε πρώτα σύζευξη με αυτήν την τηλεόραση"</string>
+    <string name="cast_searching">"Αναζήτηση οθονών στο Wi-Fi σας…"</string>
+    <string name="cast_none_found">"Δεν βρέθηκαν ακόμη οθόνες. Ελέγξτε ότι το τηλέφωνο και η οθόνη είναι στο ίδιο Wi-Fi."</string>
+    <string name="cast_connecting">"Σύνδεση με %1$s…"</string>
+    <string name="cast_playing_on">"Αναπαραγωγή σε %1$s"</string>
+    <string name="cast_watch_here">"Προβολή εδώ"</string>
+    <string name="cast_listen_here">"Ακρόαση εδώ"</string>
+    <string name="cast_stop">"Διακοπή μετάδοσης"</string>
+    <string name="cast_back_10">"10 δευτερόλεπτα πίσω"</string>
+    <string name="cast_forward_30">"30 δευτερόλεπτα μπροστά"</string>
+    <string name="cast_position">"Θέση αναπαραγωγής"</string>
+    <string name="cast_volume">"Ένταση ήχου"</string>
+    <string name="cast_open_controls">"Άνοιγμα χειριστηρίων μετάδοσης"</string>
+    <string name="cast_error_stream">"Αυτή η οθόνη δεν μπορεί να παίξει αυτήν τη ροή. Δοκιμάστε άλλη πηγή."</string>
+    <string name="cast_error_format">"Οι συσκευές Cast δεν παίζουν αυτόν τον τύπο αρχείου. Δοκιμάστε άλλη πηγή."</string>
+    <string name="cast_error_connection">"Δεν ήταν δυνατή η σύνδεση με την οθόνη."</string>
+    <string name="cast_error_network">"Συνδέστε το τηλέφωνο στο ίδιο Wi-Fi με την οθόνη."</string>
+    <string name="cast_error_phone_only">"Αυτή η πηγή παίζει μόνο σε αυτό το τηλέφωνο. Επιλέξτε άλλη πηγή για μετάδοση."</string>
+    <string name="cast_error_tv_profile">"Επιλέξτε πρώτα προφίλ στην τηλεόραση και δοκιμάστε ξανά."</string>
+    <string name="cast_error_tv_channel">"Αυτό το κανάλι δεν υπάρχει στις λίστες αυτής της τηλεόρασης."</string>
+    <string name="cast_error_tv_screen">"Ανοίξτε πρώτα το Nuvio στην τηλεόραση και δοκιμάστε ξανά."</string>
+    <string name="cast_error_protected">"Τα προστατευμένα κανάλια δεν μπορούν να μεταδοθούν."</string>
+</resources>

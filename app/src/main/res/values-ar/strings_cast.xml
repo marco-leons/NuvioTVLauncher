@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"بث"</string>
+    <string name="cast_to">"البث إلى"</string>
+    <string name="cast_pair">"اربط هذا التلفزيون أولاً"</string>
+    <string name="cast_searching">"جارٍ البحث عن شاشات على شبكة Wi-Fi…"</string>
+    <string name="cast_none_found">"لم يُعثر على شاشات بعد. تأكد من أن هذا الهاتف والشاشة على شبكة Wi-Fi نفسها."</string>
+    <string name="cast_connecting">"جارٍ الاتصال بـ %1$s…"</string>
+    <string name="cast_playing_on">"يُشغَّل على %1$s"</string>
+    <string name="cast_watch_here">"المشاهدة هنا"</string>
+    <string name="cast_listen_here">"الاستماع هنا"</string>
+    <string name="cast_stop">"إيقاف البث"</string>
+    <string name="cast_back_10">"رجوع 10 ثوانٍ"</string>
+    <string name="cast_forward_30">"تقديم 30 ثانية"</string>
+    <string name="cast_position">"موضع التشغيل"</string>
+    <string name="cast_volume">"مستوى الصوت"</string>
+    <string name="cast_open_controls">"فتح عناصر التحكم في البث"</string>
+    <string name="cast_error_stream">"لا يمكن لهذه الشاشة تشغيل هذا البث. جرّب مصدراً آخر."</string>
+    <string name="cast_error_format">"لا يمكن لأجهزة Cast تشغيل هذا النوع من الملفات. جرّب مصدراً آخر."</string>
+    <string name="cast_error_connection">"تعذّر الاتصال بالشاشة."</string>
+    <string name="cast_error_network">"وصّل هذا الهاتف بشبكة Wi-Fi نفسها المتصلة بها الشاشة."</string>
+    <string name="cast_error_phone_only">"يعمل هذا المصدر على هذا الهاتف فقط. اختر مصدراً آخر للبث."</string>
+    <string name="cast_error_tv_profile">"اختر ملفاً شخصياً على التلفزيون أولاً، ثم أعد المحاولة."</string>
+    <string name="cast_error_tv_channel">"هذه القناة غير موجودة في قوائم تشغيل هذا التلفزيون."</string>
+    <string name="cast_error_tv_screen">"افتح Nuvio على التلفزيون أولاً، ثم أعد المحاولة."</string>
+    <string name="cast_error_protected">"لا يمكن بث القنوات المحمية."</string>
+</resources>

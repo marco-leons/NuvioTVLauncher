@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Casten"</string>
+    <string name="cast_to">"Casten naar"</string>
+    <string name="cast_pair">"Koppel deze tv eerst"</string>
+    <string name="cast_searching">"Schermen op je wifi zoeken…"</string>
+    <string name="cast_none_found">"Nog geen schermen gevonden. Controleer of deze telefoon en het scherm op dezelfde wifi zitten."</string>
+    <string name="cast_connecting">"Verbinden met %1$s…"</string>
+    <string name="cast_playing_on">"Speelt af op %1$s"</string>
+    <string name="cast_watch_here">"Hier kijken"</string>
+    <string name="cast_listen_here">"Hier luisteren"</string>
+    <string name="cast_stop">"Stoppen met casten"</string>
+    <string name="cast_back_10">"10 seconden terug"</string>
+    <string name="cast_forward_30">"30 seconden vooruit"</string>
+    <string name="cast_position">"Afspeelpositie"</string>
+    <string name="cast_volume">"Volume"</string>
+    <string name="cast_open_controls">"Castbediening openen"</string>
+    <string name="cast_error_stream">"Dit scherm kan deze stream niet afspelen. Probeer een andere bron."</string>
+    <string name="cast_error_format">"Castapparaten kunnen dit soort bestand niet afspelen. Probeer een andere bron."</string>
+    <string name="cast_error_connection">"Kan geen verbinding maken met het scherm."</string>
+    <string name="cast_error_network">"Verbind deze telefoon met dezelfde wifi als het scherm."</string>
+    <string name="cast_error_phone_only">"Deze bron speelt alleen op deze telefoon. Kies een andere bron om te casten."</string>
+    <string name="cast_error_tv_profile">"Kies eerst een profiel op de tv en probeer het opnieuw."</string>
+    <string name="cast_error_tv_channel">"Die zender staat niet in de afspeellijsten van deze tv."</string>
+    <string name="cast_error_tv_screen">"Open eerst Nuvio op de tv en probeer het opnieuw."</string>
+    <string name="cast_error_protected">"Beveiligde zenders kunnen niet worden gecast."</string>
+</resources>

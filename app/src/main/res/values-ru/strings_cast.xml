@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Трансляция"</string>
+    <string name="cast_to">"Транслировать на"</string>
+    <string name="cast_pair">"Сначала подключите этот телевизор"</string>
+    <string name="cast_searching">"Поиск экранов в вашей сети Wi-Fi…"</string>
+    <string name="cast_none_found">"Экраны пока не найдены. Проверьте, что телефон и экран в одной сети Wi-Fi."</string>
+    <string name="cast_connecting">"Подключение к %1$s…"</string>
+    <string name="cast_playing_on">"Воспроизводится на %1$s"</string>
+    <string name="cast_watch_here">"Смотреть здесь"</string>
+    <string name="cast_listen_here">"Слушать здесь"</string>
+    <string name="cast_stop">"Остановить трансляцию"</string>
+    <string name="cast_back_10">"Назад на 10 секунд"</string>
+    <string name="cast_forward_30">"Вперёд на 30 секунд"</string>
+    <string name="cast_position">"Позиция воспроизведения"</string>
+    <string name="cast_volume">"Громкость"</string>
+    <string name="cast_open_controls">"Открыть управление трансляцией"</string>
+    <string name="cast_error_stream">"Этот экран не может воспроизвести этот поток. Попробуйте другой источник."</string>
+    <string name="cast_error_format">"Устройства Cast не воспроизводят файлы такого типа. Попробуйте другой источник."</string>
+    <string name="cast_error_connection">"Не удалось подключиться к экрану."</string>
+    <string name="cast_error_network">"Подключите телефон к той же сети Wi-Fi, что и экран."</string>
+    <string name="cast_error_phone_only">"Этот источник работает только на этом телефоне. Выберите другой источник для трансляции."</string>
+    <string name="cast_error_tv_profile">"Сначала выберите профиль на телевизоре и повторите попытку."</string>
+    <string name="cast_error_tv_channel">"Этого канала нет в плейлистах этого телевизора."</string>
+    <string name="cast_error_tv_screen">"Сначала откройте Nuvio на телевизоре и повторите попытку."</string>
+    <string name="cast_error_protected">"Защищённые каналы нельзя транслировать."</string>
+</resources>

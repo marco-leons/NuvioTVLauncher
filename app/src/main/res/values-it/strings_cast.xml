@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Trasmetti"</string>
+    <string name="cast_to">"Trasmetti a"</string>
+    <string name="cast_pair">"Associa prima questa TV"</string>
+    <string name="cast_searching">"Ricerca di schermi sul tuo Wi-Fi…"</string>
+    <string name="cast_none_found">"Nessuno schermo trovato per ora. Controlla che questo telefono e lo schermo siano sullo stesso Wi-Fi."</string>
+    <string name="cast_connecting">"Connessione a %1$s…"</string>
+    <string name="cast_playing_on">"In riproduzione su %1$s"</string>
+    <string name="cast_watch_here">"Guarda qui"</string>
+    <string name="cast_listen_here">"Ascolta qui"</string>
+    <string name="cast_stop">"Interrompi trasmissione"</string>
+    <string name="cast_back_10">"Indietro di 10 secondi"</string>
+    <string name="cast_forward_30">"Avanti di 30 secondi"</string>
+    <string name="cast_position">"Posizione di riproduzione"</string>
+    <string name="cast_volume">"Volume"</string>
+    <string name="cast_open_controls">"Apri i controlli di trasmissione"</string>
+    <string name="cast_error_stream">"Questo schermo non può riprodurre questo stream. Prova un’altra fonte."</string>
+    <string name="cast_error_format">"I dispositivi Cast non possono riprodurre questo tipo di file. Prova un’altra fonte."</string>
+    <string name="cast_error_connection">"Impossibile connettersi allo schermo."</string>
+    <string name="cast_error_network">"Collega questo telefono allo stesso Wi-Fi dello schermo."</string>
+    <string name="cast_error_phone_only">"Questa fonte si riproduce solo su questo telefono. Scegli un’altra fonte da trasmettere."</string>
+    <string name="cast_error_tv_profile">"Scegli prima un profilo sulla TV, poi riprova."</string>
+    <string name="cast_error_tv_channel">"Quel canale non è nelle playlist di questa TV."</string>
+    <string name="cast_error_tv_screen">"Apri prima Nuvio sulla TV, poi riprova."</string>
+    <string name="cast_error_protected">"I canali protetti non possono essere trasmessi."</string>
+</resources>

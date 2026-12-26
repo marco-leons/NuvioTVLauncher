@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cast_button">"Transmisikan"</string>
+    <string name="cast_to">"Transmisikan ke"</string>
+    <string name="cast_pair">"Sandingkan TV ini terlebih dahulu"</string>
+    <string name="cast_searching">"Mencari layar di Wi-Fi Anda…"</string>
+    <string name="cast_none_found">"Belum ada layar yang ditemukan. Periksa apakah ponsel ini dan layar berada di Wi-Fi yang sama."</string>
+    <string name="cast_connecting">"Menghubungkan ke %1$s…"</string>
+    <string name="cast_playing_on">"Diputar di %1$s"</string>
+    <string name="cast_watch_here">"Tonton di Sini"</string>
+    <string name="cast_listen_here">"Dengarkan di Sini"</string>
+    <string name="cast_stop">"Hentikan Transmisi"</string>
+    <string name="cast_back_10">"Mundur 10 Detik"</string>
+    <string name="cast_forward_30">"Maju 30 Detik"</string>
+    <string name="cast_position">"Posisi pemutaran"</string>
+    <string name="cast_volume">"Volume"</string>
+    <string name="cast_open_controls">"Buka kontrol transmisi"</string>
+    <string name="cast_error_stream">"Layar ini tidak dapat memutar stream ini. Coba sumber lain."</string>
+    <string name="cast_error_format">"Perangkat Cast tidak dapat memutar jenis file ini. Coba sumber lain."</string>
+    <string name="cast_error_connection">"Tidak dapat terhubung ke layar."</string>
+    <string name="cast_error_network">"Hubungkan ponsel ini ke Wi-Fi yang sama dengan layar."</string>
+    <string name="cast_error_phone_only">"Sumber ini hanya dapat diputar di ponsel ini. Pilih sumber lain untuk ditransmisikan."</string>
+    <string name="cast_error_tv_profile">"Pilih profil di TV terlebih dahulu, lalu coba lagi."</string>
+    <string name="cast_error_tv_channel">"Saluran itu tidak ada di daftar putar TV ini."</string>
+    <string name="cast_error_tv_screen">"Buka Nuvio di TV terlebih dahulu, lalu coba lagi."</string>
+    <string name="cast_error_protected">"Saluran yang dilindungi tidak dapat ditransmisikan."</string>
+</resources>

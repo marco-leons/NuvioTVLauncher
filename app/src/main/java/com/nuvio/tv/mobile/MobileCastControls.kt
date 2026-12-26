@@ -72,7 +72,7 @@ internal fun MobileCastControls(state: CastState, onDismiss: () -> Unit) = Mobil
             }
         }
         state.error?.let { Text(stringResource(it), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.Error, textAlign = TextAlign.Center) }
-        if (request.live) Text(stringResource(R.string.cast_live), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
+        if (request.live) Text(stringResource(R.string.radio_live), style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
         else SeekLine(playback)
         PlayButtons(state)
         playback.volume?.let { VolumeLine(it) }
@@ -93,14 +93,14 @@ private fun PlayButtons(state: CastState) {
     val seeks = state.request?.live == false
     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl), verticalAlignment = Alignment.CenterVertically) {
         val songs = state.request?.target is PlayTarget.Music
-        if (songs) NuvioRoundButton(Icons.Default.SkipPrevious, stringResource(R.string.cast_previous), { CastController.skip(forward = false) })
+        if (songs) NuvioRoundButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), { CastController.skip(forward = false) })
         else if (seeks) NuvioRoundButton(Icons.Default.Replay10, stringResource(R.string.cast_back_10), { CastController.seekTo(playback.positionMs - BACK_MS) })
         if (state.connecting || playback.phase == CastPlayback.Phase.LOADING) LoadingIndicator()
         else NuvioRoundButton(
             if (playing) Icons.Default.Pause else Icons.Default.PlayArrow,
-            stringResource(if (playing) R.string.cast_pause else R.string.cast_play), CastController::togglePlay, selected = true
+            stringResource(if (playing) R.string.music_p2_pause else R.string.music_action_play), CastController::togglePlay, selected = true
         )
-        if (songs) NuvioRoundButton(Icons.Default.SkipNext, stringResource(R.string.cast_next), { CastController.skip(forward = true) })
+        if (songs) NuvioRoundButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), { CastController.skip(forward = true) })
         else if (seeks) NuvioRoundButton(Icons.Default.Forward30, stringResource(R.string.cast_forward_30), { CastController.seekTo(playback.positionMs + FORWARD_MS) })
     }
 }
