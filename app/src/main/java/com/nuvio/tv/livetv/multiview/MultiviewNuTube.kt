@@ -98,7 +98,7 @@ internal fun nuTubePickerItems(state: YtUiState): List<NuTubePickerItem> = build
 
 /** Live first, as that is what Multiview is mostly for, then your nuTube tabs that list videos. */
 internal fun nuTubePickerTabs(visible: List<YtTab>): List<YtTab> =
-    (listOf(YtTab.LIVE) + visible).distinct() - setOf(YtTab.PLAYLISTS, YtTab.SHORTS)
+    (listOf(YtTab.LIVE) + visible).distinct() - setOf(YtTab.PLAYLISTS, YtTab.SHORTS, YtTab.TWITCH)
 
 private val SEARCH_FILTERS = listOf(YtSearchFilter.ALL, YtSearchFilter.LIVE, YtSearchFilter.VIDEOS)
 
