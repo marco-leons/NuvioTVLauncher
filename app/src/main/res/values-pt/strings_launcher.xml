@@ -670,6 +670,8 @@
     <string name="radio_settings_in_library_sub">As tuas coleções de rádio aparecem entre as playlists</string>
     <string name="radio_scrobble_title">Enviar músicas do rádio ao Last.fm</string>
     <string name="radio_scrobble_sub">Músicas que uma emissora informa estar tocando contam como ouvidas na sua conta do Last.fm</string>
+    <string name="music_artist_picture">Foto do artista</string>
+    <string name="music_artist_picture_none">Não há imagem para esta música</string>
     <string name="side_menu_radio_sub">A aba Rádio de Música como uma página própria no menu</string>
     <string name="music_pin">Fixar</string>
     <string name="music_pinned">Fixado</string>

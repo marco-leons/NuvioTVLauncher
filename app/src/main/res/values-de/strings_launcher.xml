@@ -667,6 +667,8 @@
     <string name="radio_settings_in_library_sub">Deine Radiosammlungen erscheinen zwischen deinen Playlists</string>
     <string name="radio_scrobble_title">Radiotitel an Last.fm senden</string>
     <string name="radio_scrobble_sub">Titel, die ein Sender als laufend meldet, zählen in deinem Last.fm-Konto als gehört</string>
+    <string name="music_artist_picture">Künstlerbild</string>
+    <string name="music_artist_picture_none">Für diesen Titel gibt es kein Bild</string>
     <string name="side_menu_radio_sub">Der Radio-Tab von Musik als eigene Seite im Menü</string>
     <string name="music_pin">Anpinnen</string>
     <string name="music_pinned">Angepinnt</string>

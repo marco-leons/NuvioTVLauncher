@@ -664,6 +664,8 @@
     <string name="radio_settings_in_library_sub">Các bộ sưu tập radio hiển thị giữa các danh sách phát</string>
     <string name="radio_scrobble_title">Gửi bài hát radio đến Last.fm</string>
     <string name="radio_scrobble_sub">Bài hát mà đài cho biết đang phát được tính là đã nghe trên tài khoản Last.fm của bạn</string>
+    <string name="music_artist_picture">Ảnh nghệ sĩ</string>
+    <string name="music_artist_picture_none">Không có ảnh cho bài hát này</string>
     <string name="side_menu_radio_sub">Tab Radio của Âm nhạc thành một trang riêng trong menu</string>
     <string name="music_pin">Ghim</string>
     <string name="music_pinned">Đã ghim</string>

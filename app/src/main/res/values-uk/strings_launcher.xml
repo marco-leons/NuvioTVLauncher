@@ -673,6 +673,8 @@
     <string name="radio_settings_in_library_sub">Ваші радіоколекції показуються серед плейлистів</string>
     <string name="radio_scrobble_title">Надсилати пісні з радіо в Last.fm</string>
     <string name="radio_scrobble_sub">Пісні, про які повідомляє станція, зараховуються як прослухані у вашому обліковому записі Last.fm</string>
+    <string name="music_artist_picture">Фото виконавця</string>
+    <string name="music_artist_picture_none">Для цієї пісні немає фото</string>
     <string name="side_menu_radio_sub">Вкладка «Радіо» з розділу «Музика» окремою сторінкою в меню</string>
     <string name="music_pin">Закріпити</string>
     <string name="music_pinned">Закріплено</string>
