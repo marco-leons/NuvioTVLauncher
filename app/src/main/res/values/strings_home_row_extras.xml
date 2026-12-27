@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Experimental's Home Rows section, and what its switches add to Add Row and Arrange Home -->
+<resources>
+    <string name="experimental_section_home_rows">Home Rows and Titles</string>
+    <string name="home_rows_more_filters">More Row Filters</string>
+    <string name="home_rows_more_filters_sub">Make Your Own in Add Row can filter by country and by number of votes, and takes more than one genre or streaming service.</string>
+    <string name="home_rows_shuffled">Shuffled Rows</string>
+    <string name="home_rows_shuffled_sub">Give a row from a list or your own filters a new order every day or every week. Choose it in the row\'s menu in Arrange Home.</string>
+    <string name="home_rows_combined">Several Lists in One Row</string>
+    <string name="home_rows_combined_sub">Put rows from lists and your own filters together into one row, without doubles. Choose it in the row\'s menu in Arrange Home.</string>
+    <string name="add_row_filter_genres_match">Match</string>
+    <string name="add_row_filter_genres_any">Any Genre</string>
+    <string name="add_row_filter_genres_all">All Genres</string>
+    <string name="add_row_filter_votes">Votes</string>
+    <string name="add_row_filter_votes_from">At least %1$s</string>
+    <!-- The first one picked, and how many more -->
+    <string name="add_row_filter_and_more">%1$s +%2$d</string>
+    <string name="arrange_home_shuffle">Shuffle</string>
+    <string name="arrange_home_shuffle_daily">Every Day</string>
+    <string name="arrange_home_shuffle_weekly">Every Week</string>
+    <string name="arrange_home_combine">Add Another Row to This One</string>
+    <string name="arrange_home_combine_sub">Its titles go into this row, and that row goes away. You can take them apart again.</string>
+    <string name="arrange_home_combine_none">Add another list or your own filters in Add Row first.</string>
+    <string name="arrange_home_take_apart">Take This Row Apart</string>
+    <string name="poster_ratings">Ratings on Posters</string>
+    <string name="poster_ratings_sub">Show a title\'s rating in the corner of its poster. Posters from a custom poster service keep their own.</string>
+
+    <!-- Anime: AniList and MAL are names -->
+    <string name="anime_heading">Anime</string>
+    <string name="anime_rows">Anime Rows</string>
+    <string name="anime_rows_sub">Add Row gets a page with rows of anime from AniList, such as this season\'s. No account needed. Matched to TMDB with Fribb\'s anime-lists (ODbL).</string>
+    <string name="anime_details">Anime Details</string>
+    <string name="anime_details_sub">An anime\'s page shows its original title, season, studio, score and next episode, from AniList.</string>
+    <string name="anime_row_trending">Trending Anime</string>
+    <string name="anime_row_this_season">Anime This Season</string>
+    <string name="anime_row_next_season">Anime Next Season</string>
+    <string name="anime_row_popular">Popular Anime</string>
+    <string name="anime_row_top_rated">Top Rated Anime</string>
+    <string name="anime_row_films">Anime Films</string>
+    <string name="anime_next_episode">Next Episode</string>
+    <string name="anime_season">Season</string>
+    <string name="anime_winter">Winter %1$d</string>
+    <string name="anime_spring">Spring %1$d</string>
+    <string name="anime_summer">Summer %1$d</string>
+    <string name="anime_fall">Fall %1$d</string>
+    <string name="anime_studio">Studio</string>
+    <string name="anime_based_on">Based On</string>
+    <string name="anime_score">AniList Score</string>
+    <string name="anime_native_title">Original Title</string>
+    <string name="anime_source_original">Its Own Story</string>
+    <string name="anime_source_manga">A Manga</string>
+    <string name="anime_source_light_novel">A Light Novel</string>
+    <string name="anime_source_novel">A Novel</string>
+    <string name="anime_source_web_novel">A Web Novel</string>
+    <string name="anime_source_visual_novel">A Visual Novel</string>
+    <string name="anime_source_game">A Game</string>
+    <string name="anime_source_comic">A Comic</string>
+
+    <string name="letterboxd_name" translatable="false">Letterboxd</string>
+    <string name="letterboxd_lists_sub">Add Row gets a page for Letterboxd: what a public profile watched last, and the watchlist and lists in the file you export from your account.</string>
+    <string name="letterboxd_lists">Letterboxd Lists</string>
+    <string name="letterboxd_name_hint">Letterboxd name or profile address</string>
+    <string name="letterboxd_watched_by">Watched by %1$s</string>
+    <string name="letterboxd_from_file">Add From a File</string>
+    <string name="letterboxd_about">Type a name to add what that profile watched last. For your watchlist and lists, export your data on letterboxd.com under Settings, Data, and send the file here. A list that is on MDBList too can be added under Public Lists.</string>
+    <string name="letterboxd_looking">Looking for this profile…</string>
+    <string name="letterboxd_none">There is no public profile with this name, or it has no films in its diary.</string>
+    <string name="letterboxd_scan">Scan this with the phone or computer that has your Letterboxd file.</string>
+    <string name="letterboxd_not_found">Its films couldn\'t be looked up. Try again.</string>
+    <!-- Films looked up so far, and all of them -->
+    <string name="letterboxd_matching">Looking up films: %1$d of %2$d</string>
+    <plurals name="letterboxd_films">
+        <item quantity="one">%1$d film</item>
+        <item quantity="other">%1$d films</item>
+    </plurals>
+    <string name="letterboxd_watchlist">My Watchlist</string>
+    <string name="letterboxd_watched">Films I Watched</string>
+    <string name="letterboxd_rated">Films I Rated</string>
+    <string name="letterboxd_diary">My Film Diary</string>
+    <string name="letterboxd_liked">Films I Like</string>
+    <string name="letterboxd_web_how">On letterboxd.com, open Settings, then Data, and choose Export Your Data. Send the zip file here, or one of the CSV files in it.</string>
+    <string name="letterboxd_web_choose">Choose the File</string>
+    <string name="letterboxd_web_done">Your lists are on the TV. Pick the ones you want there.</string>
+    <string name="letterboxd_web_wrong">This isn\'t a file from Letterboxd\'s export.</string>
+
+    <string name="tmdb_info">Movie Info Without an Add-on</string>
+    <string name="tmdb_info_sub">The pages of films and series come from TMDB first and from Cinemeta when TMDB has nothing, so they also work without an add-on for it. Your other add-ons stay as they are.</string>
+</resources>

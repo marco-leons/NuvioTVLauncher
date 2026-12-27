@@ -20,6 +20,15 @@ class HomeRowPlace @Inject constructor(
         syncService.triggerPush()
     }
 
+    /** Right under the row [above], in the order given, and switched on. */
+    suspend fun putUnder(above: String, keys: List<String>) {
+        val order = layout.homeCatalogOrderKeys.first().filterNot { it in keys }
+        val at = order.indexOf(above) + 1
+        layout.setHomeCatalogOrderKeys(order.take(at) + keys + order.drop(at))
+        keys.forEach { switchOn(it) }
+        syncService.triggerPush()
+    }
+
     /** Leaves nothing behind of a row that is gone. */
     suspend fun forget(key: String) {
         val order = layout.homeCatalogOrderKeys.first()

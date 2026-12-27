@@ -30,7 +30,7 @@ object SetupShareFilter {
     private const val NAME = 80
     private const val KEY = 200
     private const val URL = 500
-    private const val LIST_DATA = 4_000
+    private const val LIST_DATA = 16_000
     private const val MOST_ROWS = 300
     private const val MOST_COLLECTIONS = 60
     private const val MOST_FOLDERS = 100

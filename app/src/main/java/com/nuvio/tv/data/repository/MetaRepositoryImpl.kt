@@ -26,10 +26,12 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.CacheControl
 import java.net.URLEncoder
@@ -40,10 +42,13 @@ import javax.inject.Singleton
 @Singleton
 class MetaRepositoryImpl @Inject constructor(
     @ApplicationContext private val context: Context,
-    private val api: AddonApi,
+    api: AddonApi,
     private val addonRepository: AddonRepository,
-    private val serverCatalog: ServerCatalog
+    private val serverCatalog: ServerCatalog,
+    private val tmdbInfo: TmdbInfo? = null
 ) : MetaRepository {
+    private val api: AddonApi = if (tmdbInfo == null) api else TmdbFirstApi(api, tmdbInfo)
+
     companion object {
         private const val TAG = "MetaRepository"
         /** Default TTL when addon response has no Cache-Control header (6 hours). */
@@ -137,6 +142,11 @@ class MetaRepositoryImpl @Inject constructor(
     private val inFlightMeta = ConcurrentHashMap<String, Deferred<Meta?>>()
     private val inFlightAddonMeta = ConcurrentHashMap<String, Deferred<MetaLookupResult>>()
     private val inFlightPrimaryMeta = ConcurrentHashMap<String, Deferred<Meta?>>()
+
+    init {
+        // What was read from the other source isn't kept when the switch is turned.
+        tmdbInfo?.let { info -> repositoryScope.launch { info.on.drop(1).collect { clearCache() } } }
+    }
 
     override fun getMeta(
         addonBaseUrl: String,
@@ -686,7 +696,7 @@ class MetaRepositoryImpl @Inject constructor(
     private suspend fun installedAddonsOrEmpty(): List<Addon> =
         withTimeoutOrNull(INSTALLED_ADDONS_WAIT_MS) {
             addonRepository.getInstalledAddons().filter { it.isNotEmpty() }.firstOrNull()
-        }.orEmpty().enabledAddons()
+        }.orEmpty().enabledAddons() + listOfNotNull(tmdbInfo?.takeIf { it.on.value }?.addon)
 
     /** The installed, enabled addon at [baseUrl], if it is still installed. */
     private suspend fun findAddonByBaseUrl(baseUrl: String): Addon? {

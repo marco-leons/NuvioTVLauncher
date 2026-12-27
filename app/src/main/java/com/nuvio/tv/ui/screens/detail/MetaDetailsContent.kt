@@ -237,6 +237,7 @@ internal fun MetaDetailsContent(
     val isSeries = remember(meta.type, meta.videos) {
         meta.type == ContentType.SERIES || meta.videos.isNotEmpty()
     }
+    val animeFacts = rememberAnimeFacts(meta, isSeries, selectedSeason)
     val defaultSeriesVideo = remember(meta.behaviorHints?.defaultVideoId, meta.videos) {
         val defaultVideoId = meta.behaviorHints?.defaultVideoId
         meta.videos.firstOrNull { it.id == defaultVideoId && it.available != false }
@@ -2058,6 +2059,8 @@ internal fun MetaDetailsContent(
                 }
             }
             
+            animeFacts?.let { facts -> item(key = "anime", contentType = "anime") { AnimeSection(facts, meta.name) } }
+
             // Collection as separate section when there are too many tabs
             if (shouldSplitCollection && collection.isNotEmpty()) {
                 item(key = "collection_section", contentType = "horizontal_row") {

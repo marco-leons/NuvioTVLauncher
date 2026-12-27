@@ -146,6 +146,14 @@ Everything since 1.3.0-beta.1.
 - Experimental: Public TV in On Demand, also without a playlist: live channels of public broadcasters from 17 countries and world news, and newest programs from Germany, Austria and Switzerland. Only channels that play where you are are shown. Off by default.
 - Experimental: a Free Channels tab on the Public TV page, with channels like Red Bull TV and Bloomberg TV. Off by default.
 - Experimental: a Results tab on the page of a past Formula 1 race, with the order, tyres, fastest laps and pit stops. Off by default.
+- Experimental: Add Row > Make Your Own can ask for several genres and services at once, a country, and how many people rated a title. Off by default.
+- Experimental: hold OK on a row in Arrange Home to give it another order every day or every week. Off by default.
+- Experimental: several lists can go together in one Home row, without doubles, and apart again. Off by default.
+- Experimental: a title's rating on its poster. A poster that can already have ratings on it, from RPDB or your own source, stays as it is. Off by default.
+- Experimental: ready-made rows of anime in Add Row, and facts about an anime on its page, from AniList, without signing in. Off by default.
+- Experimental: Letterboxd in Add Row, with what somebody watched last by their name, and the lists in the file you export there. Off by default.
+- Experimental: subtitles made from the sound for a video in English that has none, made on the TV itself. It uses the speech model from the subtitle sync settings. Off by default.
+- Experimental: movie and series info from TMDB, so a title opens without an info add-on too. Cinemeta still answers what TMDB can't. Off by default.
 
 ## 1.3.0-beta.1
 

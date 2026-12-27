@@ -72,4 +72,20 @@ class HomeListRowsStoreTest {
         store.remove(row.id)
         assertTrue(store.rows.first().isEmpty())
     }
+
+    @Test
+    fun `rows go together and apart again`() = runTest {
+        val one = store.add(trakt, now = 1)!!
+        val two = store.add(trakt.copy(name = "Other", listId = 7), now = 2)!!
+        store.shuffle(one.id, HomeRowShuffle.WEEKLY)
+        assertEquals(HomeRowShuffle.WEEKLY, store.row(one.id)!!.shuffle)
+        assertTrue(store.combine(one.id, two.id))
+        val row = store.rows.first().single()
+        assertEquals(one.id to listOf(42L, 7L), row.id to row.parts.map { it.listId })
+        assertFalse(store.combine(one.id, "gone"))
+        val others = store.takeApart(one.id)!!
+        assertEquals(listOf(42L, 7L), listOf(one.id, others.single()).map { store.row(it)!!.listId })
+        assertEquals("Other", store.row(others.single())!!.name)
+        assertNull(store.takeApart(one.id))
+    }
 }

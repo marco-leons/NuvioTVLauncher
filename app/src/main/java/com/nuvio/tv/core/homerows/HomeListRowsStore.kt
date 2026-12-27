@@ -60,6 +60,39 @@ class HomeListRowsStore @Inject constructor(
         }
     }
 
+    suspend fun shuffle(id: String, shuffle: HomeRowShuffle?) = store().edit { prefs ->
+        val key = stringPreferencesKey(HOME_LIST_ROW_PREFIX + id)
+        prefs[key]?.let(::decodeHomeListRow)?.let { prefs[key] = encodeHomeListRow(it.copy(shuffle = shuffle)) }
+    }
+
+    /** Puts the lists of [other] in the row [id], which keeps its name and place, and drops [other]. False when they don't fit in one row. */
+    suspend fun combine(id: String, other: String): Boolean {
+        var done = false
+        store().edit { prefs ->
+            val rows = readHomeListRows(prefs)
+            val one = rows.firstOrNull { it.id == id } ?: return@edit
+            val combined = rows.firstOrNull { it.id == other }?.let(one::combinedWith) ?: return@edit
+            prefs[stringPreferencesKey(HOME_LIST_ROW_PREFIX + id)] = encodeHomeListRow(combined)
+            prefs.remove(stringPreferencesKey(HOME_LIST_ROW_PREFIX + other))
+            done = true
+        }
+        return done
+    }
+
+    /** Makes a row of each list of the combined row [id] again; the first keeps its id. Returns the ids of the others, or null when Home can't hold them. */
+    suspend fun takeApart(id: String): List<String>? {
+        var others: List<String>? = null
+        store().edit { prefs ->
+            val rows = readHomeListRows(prefs)
+            val row = rows.firstOrNull { it.id == id && it.kind == HomeListKind.COMBINED } ?: return@edit
+            if (rows.size + row.parts.size - 1 > HOME_LIST_ROWS_MAX) return@edit
+            val apart = row.parts.mapIndexed { index, part -> part.copy(id = if (index == 0) id else UUID.randomUUID().toString(), addedAt = row.addedAt) }
+            apart.forEach { prefs[stringPreferencesKey(HOME_LIST_ROW_PREFIX + it.id)] = encodeHomeListRow(it) }
+            others = apart.drop(1).map { it.id }
+        }
+        return others
+    }
+
     suspend fun remove(id: String) {
         store().edit { it.remove(stringPreferencesKey(HOME_LIST_ROW_PREFIX + id)) }
     }

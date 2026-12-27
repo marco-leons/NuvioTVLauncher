@@ -64,7 +64,7 @@ private fun <T> AddRowTabs(choices: List<Pair<T, String>>, selected: T, onPick: 
 }
 
 @Composable
-private fun AddRowPageColumn(content: @Composable () -> Unit) =
+internal fun AddRowPageColumn(content: @Composable () -> Unit) =
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { content() }
 
 /** Discover's ready-made rows, a group at a time. */
@@ -166,7 +166,7 @@ internal fun AddOwnRows(section: HomeRowSection, viewModel: HomeRowsSetupViewMod
 }
 
 @Composable
-private fun AddRowSearch(query: String, hint: String, onQuery: (String) -> Unit) =
+internal fun AddRowSearch(query: String, hint: String, onQuery: (String) -> Unit) =
     NuvioTextField(query, onQuery, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xs), placeholder = hint)
 
 @Composable
@@ -176,7 +176,7 @@ private fun AddRowResults(state: AddRowCards, onRetry: () -> Unit, cards: LazyGr
     else -> AddRowGrid(content = cards)
 }
 
-private fun LazyGridScope.listCards(cards: List<PublicListCard>, added: Set<String>, viewModel: AddRowViewModel) =
+internal fun LazyGridScope.listCards(cards: List<PublicListCard>, added: Set<String>, viewModel: AddRowViewModel) =
     items(cards, key = { it.row.sourceKey }) { card ->
         AddRowCard(card.row.name, card.line, card.pictures, card.row.sourceKey in added, onClick = { viewModel.toggle(card.row) })
     }

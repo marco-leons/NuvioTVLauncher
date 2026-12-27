@@ -1439,7 +1439,7 @@ internal class AudioSubtitleSyncController(
         @Volatile
         private var cachedWeights: SileroVadWeights? = null
 
-        private fun loadWeights(context: Context): SileroVadWeights {
+        internal fun loadWeights(context: Context): SileroVadWeights {
             cachedWeights?.let { return it }
             return synchronized(this) {
                 cachedWeights ?: context.resources.openRawResource(R.raw.silero_vad_v5_16k).use {
@@ -1454,7 +1454,7 @@ internal class AudioSubtitleSyncController(
          * Same audio track, tolerating the Format differences between the extractor output and the
          * player's track groups (MergingMediaSource prefixes ids with the child index, e.g. "0:2").
          */
-        private fun matches(a: Format, b: Format): Boolean {
+        internal fun matches(a: Format, b: Format): Boolean {
             if (a == b) return true
             if (a.sampleMimeType != b.sampleMimeType) return false
             val aId = a.id?.replace(periodPrefix, "")

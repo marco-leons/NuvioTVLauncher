@@ -8,8 +8,10 @@ import com.nuvio.tv.core.catalog.BuiltInCatalogs
 import com.nuvio.tv.core.discover.DiscoverCatalogProvider
 import com.nuvio.tv.core.discover.DiscoverFolderSupport
 import com.nuvio.tv.core.homerows.HomeListCatalogProvider
+import com.nuvio.tv.core.homerows.HomeListRow
 import com.nuvio.tv.core.homerows.HomeListRowsStore
 import com.nuvio.tv.core.homerows.HomeRowPlace
+import com.nuvio.tv.core.homerows.HomeRowShuffle
 import com.nuvio.tv.core.homerows.homeListRowKey
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.sync.HomeCatalogSettingsSyncService
@@ -28,6 +30,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapNotNull
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.coroutines.flow.stateIn
@@ -118,6 +121,47 @@ class ArrangeHomeViewModel @Inject constructor(
             place.forget(item.key)
         }
     }
+
+    /** The rows from lists and filters, by their key on Home. */
+    val lists: StateFlow<Map<String, HomeListRow>> = listRows.rows.map { rows -> rows.associateBy { homeListRowKey(it.id) } }
+        .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
+
+    fun shuffle(row: HomeListRow, shuffle: HomeRowShuffle?) {
+        viewModelScope.launch {
+            listRows.shuffle(row.id, shuffle)
+            newPictures(row)
+        }
+    }
+
+    /** Puts the lists of [other] in [row]. */
+    fun combine(row: HomeListRow, other: HomeListRow) {
+        viewModelScope.launch {
+            if (!listRows.combine(row.id, other.id)) return@launch
+            place.forget(homeListRowKey(other.id))
+            newPictures(row)
+        }
+    }
+
+    /** Makes a combined row's lists rows of their own again, under each other. */
+    fun takeApart(row: HomeListRow) {
+        viewModelScope.launch {
+            val others = listRows.takeApart(row.id) ?: return@launch
+            place.putUnder(homeListRowKey(row.id), others.map(::homeListRowKey))
+            newPictures(row)
+        }
+    }
+
+    /** A row that shows something else gets its pictures anew. */
+    private fun newPictures(row: HomeListRow) {
+        val key = homeListRowKey(row.id)
+        asked -= key
+        _again.update { it + 1 }
+    }
+
+    private val _again = MutableStateFlow(0)
+
+    /** Goes up when a row's pictures have to be asked for again. */
+    val again: StateFlow<Int> = _again.asStateFlow()
 
     /** The Apps row's apps as Home shows them. */
     val apps: StateFlow<List<InstalledApp>> = installedApps.homeApps.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())

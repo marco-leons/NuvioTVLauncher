@@ -71,7 +71,7 @@ private fun PlayerRuntimeController.translationTarget(state: PlayerUiState): Str
     if (selectedAudioLanguageTarget(audio)?.let { PlayerSubtitleUtils.matchesLanguageCode(it, target) } == true) return null
     if (findBestInternalSubtitleTrackIndex(state.subtitleTracks, listOf(target), normalOnly = true, selectedAudioTrack = audio) >= 0) return null
     if (state.serverSubtitleTracks.any { PlayerSubtitleUtils.matchesLanguageCode(it.language, target) }) return null
-    if (state.addonSubtitles.any { !addonSubtitleIsForced(it) && PlayerSubtitleUtils.matchesLanguageCode(it.lang, target) }) return null
+    if (state.addonSubtitles.any { !it.isFromSound && !addonSubtitleIsForced(it) && PlayerSubtitleUtils.matchesLanguageCode(it.lang, target) }) return null
     return target
 }
 
@@ -190,7 +190,7 @@ private suspend fun PlayerRuntimeController.translateWhilePlaying(subtitle: Subt
     }
 }
 
-private fun PlayerRuntimeController.sayWhy(message: String) = Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+internal fun PlayerRuntimeController.sayWhy(message: String) = Toast.makeText(context, message, Toast.LENGTH_LONG).show()
 
 internal fun translatedCues(lines: List<SubtitleSyncCue>, translated: Map<String, String>): List<CuesWithTiming> =
     PlayerSubtitleRtlFix.fixTimedCues(lines.map { line ->

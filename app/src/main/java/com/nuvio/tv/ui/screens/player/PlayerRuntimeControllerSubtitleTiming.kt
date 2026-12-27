@@ -232,7 +232,7 @@ internal suspend fun PlayerRuntimeController.downloadSubtitleBody(
     languageHint: String? = null,
     headers: Map<String, String>? = null
 ): String =
-    if (url.isTranslatedSubtitle) translatedSubtitleBody() else withContext(Dispatchers.IO) {
+    if (url.isTranslatedSubtitle) translatedSubtitleBody() else if (url.isSoundSubtitle) soundSubtitleBody() else withContext(Dispatchers.IO) {
         var lastError: Exception? = null
         repeat(SUBTITLE_DOWNLOAD_MAX_ATTEMPTS) { attempt ->
             try {

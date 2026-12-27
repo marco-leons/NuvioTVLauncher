@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.core.homerows.COMBINED_ROWS
+import com.nuvio.tv.core.homerows.HomeListKind
+import com.nuvio.tv.core.homerows.SHUFFLED_ROWS
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -53,6 +56,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -90,10 +94,24 @@ fun CatalogOrderScreen(
     var sortingApps by rememberSaveable { mutableStateOf(false) }
     var menuKey by remember { mutableStateOf<String?>(null) }
     var renamingKey by remember { mutableStateOf<String?>(null) }
+    val lists by arrange.lists.collectAsState()
+    val again by arrange.again.collectAsState()
+    var shufflingKey by remember { mutableStateOf<String?>(null) }
+    var combiningKey by remember { mutableStateOf<String?>(null) }
+    val context = LocalContext.current
+    val mayShuffle by remember { SHUFFLED_ROWS.on(context) }.collectAsState()
+    val mayCombine by remember { COMBINED_ROWS.on(context) }.collectAsState()
+    lists[shufflingKey]?.let { row -> ShuffleRowMenu(row, onPick = { arrange.shuffle(row, it) }, onDismiss = { shufflingKey = null }) }
+    lists[combiningKey]?.let { row ->
+        CombineRowMenu(row, lists.values.toList(), onPick = { arrange.combine(row, it) }, onDismiss = { combiningKey = null })
+    }
     fun actionsOf(item: CatalogOrderItem) = RowActions(
         options = item.liveRow?.let { row -> { editingRowId = row.id } },
         rename = if (item.canRename) ({ renamingKey = item.key }) else null,
         sortApps = if (item.key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) ({ sortingApps = true }) else null,
+        shuffle = lists[item.key]?.takeIf { mayShuffle }?.let { { shufflingKey = item.key } },
+        combine = lists[item.key]?.takeIf { mayCombine && lists.size > 1 }?.let { { combiningKey = item.key } },
+        takeApart = lists[item.key]?.takeIf { it.kind == HomeListKind.COMBINED }?.let { row -> { arrange.takeApart(row) } },
         remove = if (item.canRemove) ({ arrange.remove(item) }) else null
     )
     uiState.items.firstOrNull { it.key == menuKey }?.let { item -> RowMenu(item, actionsOf(item), onDismiss = { menuKey = null }) }
@@ -214,7 +232,7 @@ fun CatalogOrderScreen(
                     useHeaderAwareBringIntoView = true,
                     scrollToTopOnEdgeItem = true,
                 ) { item, isMoving, onStartMove, onConfirmMove ->
-                    LaunchedEffect(item.key) { arrange.wantPictures(item) }
+                    LaunchedEffect(item.key, again) { arrange.wantPictures(item) }
                     CatalogOrderCard(
                         item = item,
                         pictures = pictures[item.key].orEmpty(),
