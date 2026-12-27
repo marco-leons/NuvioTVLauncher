@@ -30,6 +30,12 @@ include(":vpn-android")
 include(":baselineprofile")
 include(":ffmpeg-decoder-downmix")
 
+// Moonlight's streaming code (moonlight-android v12.2, GPLv3). See moonlight/README.md.
+include(":moonlight")
+
+// Runs the retro game cores (LibretroDroid 0.14.0, GPLv3). See libretrodroid/README.md.
+include(":libretrodroid")
+
 // SmartTube's YouTube engine (MediaServiceCore, MIT). See mediaservicecore/LICENSE-*.
 include(":mediaservicecore:mediaserviceinterfaces")
 include(":mediaservicecore:youtubeapi")
