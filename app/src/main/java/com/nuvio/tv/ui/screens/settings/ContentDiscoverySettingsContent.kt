@@ -14,6 +14,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Dns
 import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Power
+import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +29,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.search.SearchSourcesDialog
 
 @Composable
 internal fun ContentDiscoverySettingsContent(
@@ -105,6 +107,8 @@ private fun ContentDiscoveryHub(
         }
 
     val hubScrollState = rememberScrollState()
+    var searchSourcesOpen by remember { mutableStateOf(false) }
+    if (searchSourcesOpen) SearchSourcesDialog(onDismiss = { searchSourcesOpen = false })
     Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
@@ -126,6 +130,12 @@ private fun ContentDiscoveryHub(
                     onClick = onNavigateToAddons,
                     leadingIcon = Icons.Default.Extension,
                     modifier = rowModifier(ADDONS_ROW)
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.search_sources_title),
+                    subtitle = stringResource(R.string.search_sources_desc),
+                    onClick = { searchSourcesOpen = true },
+                    leadingIcon = Icons.Default.Search
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.settings_media_servers),
