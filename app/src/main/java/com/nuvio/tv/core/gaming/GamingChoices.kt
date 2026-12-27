@@ -20,6 +20,12 @@ enum class RetroPicture(@param:StringRes val label: Int) {
     SHARP(R.string.gaming_picture_sharp), SMOOTH(R.string.gaming_picture_smooth), OLD_TV(R.string.gaming_picture_old_tv), HANDHELD(R.string.gaming_picture_handheld)
 }
 
+/** How hard the chess puzzles are. [key] is Lichess' own word for it. */
+enum class PuzzleLevel(val key: String, @param:StringRes val label: Int) {
+    NORMAL("normal", R.string.gaming_chess_level_normal), EASIEST("easiest", R.string.gaming_chess_level_easiest), EASIER("easier", R.string.gaming_chess_level_easier),
+    HARDER("harder", R.string.gaming_chess_level_harder), HARDEST("hardest", R.string.gaming_chess_level_hardest)
+}
+
 /** Gaming's settings in Experimental › Settings. */
 object GamingChoices {
     val picture = ExperimentalChoice("gaming_pc_picture", R.string.gaming_pc_picture, R.string.gaming_pc_picture_sub, PcPicture.entries)
@@ -28,4 +34,5 @@ object GamingChoices {
     val hdr = ExperimentalSwitch("gaming_pc_hdr", R.string.gaming_pc_hdr, R.string.gaming_pc_hdr_sub)
     val surround = ExperimentalSwitch("gaming_pc_surround", R.string.gaming_pc_surround, R.string.gaming_pc_surround_sub)
     val retro = ExperimentalChoice("gaming_retro_picture", R.string.gaming_retro_picture, R.string.gaming_retro_picture_sub, RetroPicture.entries)
+    val puzzles = ExperimentalChoice("gaming_chess_puzzles", R.string.gaming_chess_puzzles, R.string.gaming_chess_puzzles_sub, PuzzleLevel.entries)
 }

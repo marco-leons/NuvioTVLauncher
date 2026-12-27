@@ -125,7 +125,7 @@ class StreamActivity : GameActivity(), SurfaceHolder.Callback, NvConnectionListe
 
         val saved = getSharedPreferences(CRASHES, MODE_PRIVATE)
         MediaCodecHelper.initialize(this, StreamDisplay.graphicsChip())
-        @Suppress("DEPRECATION") val screenHdr = windowManager.defaultDisplay.hdrCapabilities?.supportedHdrTypes.orEmpty()
+        @Suppress("DEPRECATION") val screenHdr = windowManager.defaultDisplay.hdrCapabilities?.supportedHdrTypes ?: IntArray(0)
         val wantsHdr = GamingChoices.hdr.on(this).value && Display.HdrCapabilities.HDR_TYPE_HDR10 in screenHdr
         val metered = getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
         decoder = MediaCodecDecoderRenderer(

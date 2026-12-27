@@ -228,7 +228,7 @@ internal fun FoundDialog(@StringRes title: Int, spots: List<Spot>, onDismiss: ()
 
 /** Asks for one line of text. [onDone] works with it, and says what is wrong with it or null. */
 @Composable
-private fun AskDialog(
+internal fun AskDialog(
     @StringRes title: Int, @StringRes about: Int?, @StringRes hint: Int, @StringRes action: Int, onDismiss: () -> Unit, secret: Boolean = false, onDone: suspend (String) -> Int?
 ) = NuvioDialog(onDismiss, stringResource(title), about?.let { stringResource(it) }, suppressFirstKeyUp = false, contentSpacing = NuvioTheme.spacing.md) {
     AskForm(hint, action, onDismiss, secret, onDone)

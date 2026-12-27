@@ -11,13 +11,13 @@ MIN_DOVI_BYTES=${MIN_DOVI_BYTES:-200000}
 status=0
 for apk in "$@"; do
   libs=$(unzip -Z1 "$apk" | grep '^lib/' || true)
-  bad=$(grep -E '^lib/x86(_64)?/|/libvlc(jni)?\.so$|/libonnxruntime\.so$|/libsherpa-onnx-jni\.so$|/libcronet[^/]*\.so$|/libmediainfo\.so$' <<<"$libs" || true)
+  bad=$(grep -E '^lib/x86(_64)?/|/libvlc(jni)?\.so$|/libonnxruntime\.so$|/libsherpa-onnx-jni\.so$|/libcronet[^/]*\.so$|/libmediainfo\.so$|/libmoonlight-core\.so$|/liblibretrodroid\.so$|_libretro_android\.so$' <<<"$libs" || true)
   # The Usenet engine stays out until the app has code that starts it (app/launcher.gradle).
   if [ ! -d app/src/main/java/com/nuvio/tv/core/usenet ]; then
     bad+=$(grep -E '/libnuvio_usenet\.so$' <<<"$libs" || true)
   fi
   if [ -n "$bad" ]; then
-    echo "::error::$(basename "$apk") contains libraries we leave out (x86, VLC, the bundled speech engine, Cronet or MediaInfo):"
+    echo "::error::$(basename "$apk") contains libraries we leave out (x86, VLC, the bundled speech engine, Cronet, MediaInfo or the gaming parts):"
     echo "$bad"
     status=1
   fi

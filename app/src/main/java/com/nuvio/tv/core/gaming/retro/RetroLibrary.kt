@@ -86,9 +86,13 @@ class RetroSaves(folder: File, game: RetroGame) {
     /** The cartridge's or memory card's own save. */
     val own = Save(File(folder, game.id + ".srm"))
     /** Where the game was left the last time. */
-    val left = Save(File(folder, game.id + ".auto"))
+    val left = Save(File(folder, game.id + LEFT))
     /** Save Place in the game's menu. */
     val kept = Save(File(folder, game.id + ".state"))
+
+    fun delete() = listOf(own, left, kept).forEach { it.delete() }
+
+    companion object { const val LEFT = ".auto" }
 
     class Save(private val file: File) {
         val exists: Boolean get() = file.length() > 0

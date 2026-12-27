@@ -9,6 +9,7 @@ import com.nuvio.tv.livetv.calendar.hasPage
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.ui.screens.appstore.AppStoreScreen
 import com.nuvio.tv.ui.screens.experimental.ExperimentalSettingsScreen
+import com.nuvio.tv.ui.screens.gaming.GamingScreen
 import com.nuvio.tv.ui.screens.settings.SettingsLockGate
 import com.nuvio.tv.ui.screens.smarthome.SmartHomeScreen
 import com.nuvio.tv.ui.screens.today.TodayScreen
@@ -54,7 +55,8 @@ private fun ExperimentalPageContent(page: ExperimentalPage, navController: NavHo
             onAllSettings = { navController.navigate(ExperimentalPage.SETTINGS.route) { launchSingleTop = true } }
         )
         ExperimentalPage.SMART_HOME -> SmartHomeScreen()
+        ExperimentalPage.GAMING -> GamingScreen(onAllSettings = { navController.navigate(ExperimentalPage.SETTINGS.route) { launchSingleTop = true } })
         // Not built yet, so never opened.
-        ExperimentalPage.WEB, ExperimentalPage.GAMING -> Unit
+        ExperimentalPage.WEB -> Unit
     }
 }

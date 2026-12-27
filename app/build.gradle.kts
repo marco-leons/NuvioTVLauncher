@@ -616,6 +616,9 @@ dependencies {
     implementation("io.ktor:ktor-serialization-kotlinx-json:" + libs.versions.ktor.get())
     implementation(project(":vpn-android"))
     implementation(project(":vpn-core"))
+    // Gaming: Moonlight and the retro engine, without their native halves (GamingParts downloads those)
+    implementation(project(":moonlight"))
+    implementation(project(":libretrodroid"))
     // nuTube (SmartTube engine) and Music
     implementation(project(":mediaservicecore:youtubeapi"))
     implementation(project(":mediaservicecore:sharedutils"))

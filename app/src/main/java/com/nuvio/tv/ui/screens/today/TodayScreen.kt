@@ -128,7 +128,7 @@ internal fun TodayScreen(onShow: (CalendarEntry) -> Unit, onTitle: (MetaPreview)
 
 /** Runs [work] while the page is on screen and [on]. */
 @Composable
-private fun WhileSeen(on: Boolean, key: Any = Unit, work: suspend () -> Unit) {
+internal fun WhileSeen(on: Boolean, key: Any = Unit, work: suspend () -> Unit) {
     val owner = LocalLifecycleOwner.current
     LaunchedEffect(on, key, owner) { if (on) owner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) { work() } }
 }
