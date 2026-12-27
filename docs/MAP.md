@@ -72,6 +72,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AerialVideos.kt`: AerialVideo, AerialVideos
 
+## tv/core/anime
+
+- `AniList.kt`: ANIME_ROWS, ANIME_DETAILS, ANIME_PAGE, AnimeRow, AnimePage, AnimeFacts, AniList, readAnimePage(), readAnimeFacts()
+- `AnimeIds.kt`: AnimeId, AnimeIds, line(), animeId(), readAnimeIds()
+- `AnimeTitles.kt`: AnimeTitles, animeParts()
+
 ## tv/core/apps
 
 - `AppBackgroundStore.kt`: AppBackgroundStore
@@ -231,8 +237,9 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionPack.kt`: CollectionPack, SharedPack, parseSharedPack(), PackCatalogs, readyForHome()
 - `CollectionPacks.kt`: CollectionPacks
 - `HomeListCatalogProvider.kt`: HOME_LIST_PAGE, HomeListPage, HomeListCatalogProvider, HomeListCatalogModule
-- `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, folderListId(), folderList(), encodeHomeListRow(), decodeHomeListRow(), +3
+- `HomeListRow.kt`: HOME_ROW_NAME_LIMIT, HOME_ROW_PARTS_MAX, HOME_ROW_FILMS_MAX, HomeListKind, HomeRowShow, HomeRowSort, HomeRowFilter, HomeListRow, folderListId(), folderList(), +6
 - `HomeListRowsStore.kt`: HOME_LIST_ROWS_FEATURE, HOME_LIST_ROW_PREFIX, HOME_LIST_ROWS_MAX, HomeListRowsStore, homeListRowKey(), readHomeListRows()
+- `HomeRowMixing.kt`: SHUFFLED_ROWS, COMBINED_ROWS, HomeRowShuffle, homeRowDays(), ShuffledRows, CombinedRows, combinedWith()
 - `HomeRowPlace.kt`: HomeRowPlace
 - `MdbListPublic.kt`: MdbListCard, MdbListTitle, MdbListPublic, parseMdbListCards(), parseMdbListTitles()
 - `PublicLists.kt`: PublicListSite, PublicListCard, PublicLists, parsePublicListLink()
@@ -297,6 +304,13 @@ shared helpers: `docs/HELPERS.md`.
 - `TurnOnStart.kt`: TurnOnStartEntryPoint, TurnOnTarget, TurnOnStart
 - `WakeFocusRescue.kt`: WakeFocusRescue
 - `WakeHomeRecovery.kt`: WakeHomeRecovery
+
+## tv/core/letterboxd
+
+- `LetterboxdDiary.kt`: LETTERBOXD, isLetterboxdName(), letterboxdName(), LetterboxdDiary, readLetterboxdFeed()
+- `LetterboxdExport.kt`: LETTERBOXD_FILE_MAX, LetterboxdFilm, LetterboxdList, readLetterboxdExport(), readCsv()
+- `LetterboxdFilms.kt`: LetterboxdFilms, bestFilm()
+- `LetterboxdUploadServer.kt`: LetterboxdUploadServer, letterboxdPage()
 
 ## tv/core/media
 
@@ -505,6 +519,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/repository
 
 - `AnimeFiller.kt`: MARK_FILLER, AnimeFiller, AnimeFillerEntryPoint, rememberFiller()
+- `TmdbInfo.kt`: TMDB_INFO, TmdbInfo, tmdbMeta(), TmdbFirstApi
 - `WatchProgressRepositoryHistory.kt`: addonEpisodeVideoId(), resolveAddonContentType(), removeFromHistoryInternal(), removeFromHistoryBatchInternal(), emitAddonWatchedEvents(), markAsCompletedInternal(), markAsCompletedBatchInternal(), resolveRemoteDeleteKeys()
 - `WatchProgressRepositoryMetadata.kt`: canAttemptMetadata(), recordMetadataAttempt(), hydrateMetadata(), fetchContentMetadata(), enrichWithMetadata(), hydrateProgressArtwork(), parseRuntimeToMs()
 - `WatchProgressRepositoryProviders.kt`: acknowledgeReportedProviderMarks(), pendingMarksReportedBy(), activeProgressProviderFlow(), profileProgressProviderFlow(), activeProgressProvider(), connectedProgressProviders(), isMalformedNextUpSeedContentId()
@@ -885,6 +900,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
 - `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
+- `PosterRating.kt`: POSTER_RATINGS, posterRating(), PosterRating()
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
@@ -925,15 +941,19 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
-- `ArrangeHomeParts.kt`: RowPictures(), NoRowMenu(), RowActions, RowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
+- `ArrangeHomeParts.kt`: RowPictures(), NoRowMenu(), RowActions, RowMenu(), ShuffleRowMenu(), CombineRowMenu(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
 - `ArrangeHomeViewModel.kt`: ROW_PICTURES, ArrangeHomeViewModel, canRemove, canRename
 
 ## tv/ui/screens/addrow
 
+- `AddAnime.kt`: AddAnimeViewModel, AddAnimeRows()
+- `AddLetterboxd.kt`: AddLetterboxd(), LetterboxdUploadPage()
+- `AddLetterboxdViewModel.kt`: LetterboxdUpload, LetterboxdFileList, AddLetterboxdViewModel
 - `AddRowCards.kt`: AddRowCard(), AddRowMark(), AddRowGrid(), AddRowLoading(), AddRowNothing()
-- `AddRowFilters.kt`: AddOwnFilters()
+- `AddRowFilters.kt`: AddOwnFilters(), FilterButton()
+- `AddRowMoreFilters.kt`: MORE_ROW_FILTERS, MoreFilters(), PickSeveral()
 - `AddRowPacks.kt`: packCards(), AddPackCollections()
-- `AddRowPages.kt`: AddDiscoverRows(), AddPublicLists(), AddCollections(), AddAddonRows(), AddOwnRows()
+- `AddRowPages.kt`: AddRowPageColumn(), AddDiscoverRows(), AddPublicLists(), AddCollections(), AddAddonRows(), AddOwnRows(), AddRowSearch(), listCards()
 - `AddRowScreen.kt`: AddRowPage, AddRowScreen()
 - `AddRowViewModel.kt`: AddRowCards, AddRowPreview, AddRowViewModel
 - `CollectionPacksViewModel.kt`: PackState, CollectionPacksViewModel
@@ -974,6 +994,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/detail
 
+- `AnimeSection.kt`: AnimeTitlesEntryPoint, rememberAnimeFacts(), AnimeSection()
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
 - `DiscoverRateAction.kt`: DiscoverDetailRating(), DetailRate, rememberDetailRate()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
@@ -1036,6 +1057,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ComputerExperimentalSettings.kt`: COMPUTER_EXPERIMENTS, ComputerState, ComputerViewModel, ComputerPopup()
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
 - `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS, AccessibilityServiceRow()
+- `HomeRowsExperimentalSettings.kt`: HOME_ROW_EXPERIMENTS
 - `LibraryExperimentalSettings.kt`: LIBRARY_EXPERIMENTS, OwnFoldersDialog(), OwnFoldersMenu()
 - `MusicExperimentalSettings.kt`: MUSIC_EXPERIMENTS
 - `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
@@ -1165,13 +1187,14 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerRenderers.kt`: SubtitleOffsetRenderersFactory, applyDownmixSettings(), createDolbyVisionFallbackCodecSelector(), softwareVideoCodecSelector(), applyMapDv7ToHevcIfSupported(), SafeBandwidthMeter
 - `PlayerRuntimeControllerScrobbleEvents.kt`: refreshScrobbleItem(), buildScrobbleItem(), emitAddonPlayerEvent(), emitScrobbleStart(), emitScrobbleStartAboveCompletionBar(), emitScrobbleStop(), emitScrobblePause(), emitCompletionScrobbleStop(), emitStopScrobbleForCurrentProgress(), emitBackgroundStopScrobble(), +5
 - `PlayerRuntimeControllerSkipBackSubtitles.kt`: SUBTITLES_ON_SKIP_BACK, SKIP_BACK_REACH_MS, skipBackSubtitlesUntil(), SkipBackSubtitles, showSubtitlesForSkipBack()
+- `PlayerRuntimeControllerSoundSubtitles.kt`: SOUND_SUBTITLES, isFromSound, isSoundSubtitle, isMadeHere, offerSoundSubtitle(), startSoundSubtitle(), soundSubtitleBody()
 - `PlayerRuntimeControllerSourcePanel.kt`: scheduleSourceBadgeApplication(), scheduleEpisodeBadgeApplication(), showSourcesPanel(), buildSourceRequestKey(), SourceStreamsRequest, currentSourceStreamsRequest(), loadSourceStreams(), dismissSourcesPanel(), filterSourceStreamsByAddon(), expandSourceFilteredStreamsIfNeeded(), +3
 - `PlayerRuntimeControllerStartupTracks.kt`: resolvePreferredAudioLanguages(), resolveDeviceAudioLanguages(), prepareStartupSubtitles(), resetAddonSubtitleStateForNewStream(), prepareStreamStartSubtitles(), applyStartupSubtitlePreparation(), buildStartupSubtitleConfigurations(), resetLoadingOverlayForNewStream()
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
 - `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
 - `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
-- `PlayerRuntimeControllerTranslatedSubtitles.kt`: TRANSLATED_SUBTITLES, isTranslated, isTranslatedSubtitle, TRANSLATE_LINES, TRANSLATE_LINES_NOW, nextLinesToTranslate(), translationLocale(), offerTranslatedSubtitle(), startTranslatedSubtitle(), translatedCues(), +1
+- `PlayerRuntimeControllerTranslatedSubtitles.kt`: TRANSLATED_SUBTITLES, isTranslated, isTranslatedSubtitle, TRANSLATE_LINES, TRANSLATE_LINES_NOW, nextLinesToTranslate(), translationLocale(), offerTranslatedSubtitle(), startTranslatedSubtitle(), sayWhy(), +2
 - `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
 - `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
@@ -1195,6 +1218,11 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
 - `YouTubePageScrollUi.kt`: YouTubePageScrollUi
+
+## tv/ui/screens/player/audiosync/asr
+
+- `SoundLines.kt`: soundCues(), withSoundCues(), SpeechPace, nextStretch()
+- `SoundListener.kt`: SoundListener
 
 ## tv/ui/screens/player/autosync
 
@@ -1518,6 +1546,10 @@ shared helpers: `docs/HELPERS.md`.
 - `CameraPhoneServerTest.kt`: CameraPhoneServerTest
 - `CamerasTest.kt`: CamerasTest
 
+## app/src/test/java/com/nuvio/tv/core/anime
+
+- `AnimeTest.kt`: AnimeTest
+
 ## app/src/test/java/com/nuvio/tv/core/apps
 
 - `AppFoldersTest.kt`: AppFoldersTest
@@ -1603,6 +1635,7 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionPackTest.kt`: CollectionPackTest
 - `HomeListRowTest.kt`: HomeListRowTest
 - `HomeListRowsStoreTest.kt`: HomeListRowsStoreTest
+- `HomeRowMixingTest.kt`: HomeRowMixingTest
 
 ## app/src/test/java/com/nuvio/tv/core/image
 
@@ -1630,6 +1663,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSetupTest.kt`: LauncherSetupTest
 - `StockLauncherSwitchTest.kt`: StockLauncherSwitchTest
 - `TurnOnStartTest.kt`: TurnOnStartTest
+
+## app/src/test/java/com/nuvio/tv/core/letterboxd
+
+- `LetterboxdTest.kt`: LetterboxdTest
 
 ## app/src/test/java/com/nuvio/tv/core/media
 
@@ -1740,6 +1777,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/data/repository
 
 - `AnimeFillerTest.kt`: AnimeFillerTest
+- `TmdbInfoTest.kt`: TmdbInfoTest
 
 ## app/src/test/java/com/nuvio/tv/domain/model
 
@@ -1890,6 +1928,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioTileTest.kt`: NuvioTileTest
 - `OpenLinkTest.kt`: OpenLinkTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
+- `PosterRatingTest.kt`: PosterRatingTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 
 ## app/src/test/java/com/nuvio/tv/ui/discover
@@ -1911,6 +1950,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/addrow
 
+- `AddRowExtrasLayoutTest.kt`: AddRowExtrasLayoutTest
 - `AddRowLayoutTest.kt`: AddRowLayoutTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
@@ -1981,6 +2021,10 @@ shared helpers: `docs/HELPERS.md`.
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
 - `WatchingAidsRulesTest.kt`: WatchingAidsRulesTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/player/audiosync/asr
+
+- `SoundLinesTest.kt`: SoundLinesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player/iec
 
@@ -4338,7 +4382,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AnimeSkipSettingsScreen.kt`: AnimeSkipSettingsContent()
 - `AnimeSkipSettingsViewModel.kt`: AnimeSkipSettingsViewModel
 - `AppIconPicker.kt`: AppIconPickerDialog(), AppIconChangeConfirmationDialog(), iconResource, localizedName()
-- `AudioSyncSettingsItems.kt`: audioSyncSettingsItems()
+- `AudioSyncSettingsItems.kt`: audioSyncSettingsItems(), SpeechModelRow()
 - `AutoSyncSettingsItems.kt`: autoSyncSettingsItems()
 - `BackupOrderSettings.kt`: backupGroupByLabel(), backupQualityLabel(), livetvQualityHeading(), BackupOrderDialog()
 - `BuiltInUsenetNoticeDialog.kt`: BuiltInUsenetNoticeDialog()

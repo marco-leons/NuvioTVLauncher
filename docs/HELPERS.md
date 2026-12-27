@@ -297,6 +297,10 @@ to change a line, change the KDoc.
   - `LocalAlwaysBackdropWithLogo`
   - `PosterCardStyle`
   - `PosterCardDefaults`
+- `PosterRating.kt`
+  - `POSTER_RATINGS`: A title's rating in the corner of its poster, from what the app already knows about it.
+  - `posterRating()`: The rating to draw over the title's own poster: none on a poster from a custom source, which may have its own.
+  - `PosterRating()`: [item]'s rating in the corner of its card, when [POSTER_RATINGS] is on.
 - `ProfileAvatarCircle.kt`
   - `ProfileAvatarCircle()`
 - `ProfileBackgroundPicker.kt`

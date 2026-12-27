@@ -16,10 +16,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.core.anime.AnimeFacts
@@ -126,6 +130,11 @@ class AddRowExtrasLayoutTest {
     @Test fun anime() = onTv { AddAnimeRows(adding, anime) }
     @Test fun letterboxd() = onTv { AddLetterboxd(adding, {}, letterboxd) }
 
+    private fun press(text: String) {
+        compose.onNode(hasClickAction() and hasText(text, substring = true)).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+    }
+
     @Test
     fun `picking several`() {
         var picked by mutableStateOf(listOf(1, 3))
@@ -133,11 +142,10 @@ class AddRowExtrasLayoutTest {
             val first = remember { FocusRequester() }
             NuvioMenuDialog("Genre", {}) { PickSeveral(List(6) { it to "A Long Genre $it" }, picked, { picked = it }, first) }
         }
-        compose.onNodeWithText("A Long Genre 3").performClick()
-        settle()
+        press("A Long Genre 3")
         assertEquals(listOf(1), picked)
-        compose.onNodeWithText("A Long Genre 5").performClick()
-        assertEquals(listOf(1, 3, 5), picked)
+        press("A Long Genre 5")
+        assertEquals(listOf(1, 5), picked)
     }
 
     @Test
