@@ -74,6 +74,9 @@ releaseType.buildConfigField("String", "IMDB_RATINGS_API_BASE_URL", "\"${launche
 dependencies.add("implementation", "com.google.android.gms:play-services-cast-framework:22.3.1")
 dependencies.add("implementation", "androidx.mediarouter:mediarouter:1.8.1")
 
+// Separate website sign-ins for each profile (core/web). The version nuTube's engine brings along anyway.
+dependencies.add("implementation", "androidx.webkit:webkit:1.11.0")
+
 // On-device ADB client used by the phone-driven Home button setup (runs the commands on this TV).
 dependencies.add("fullImplementation", "com.github.MuntashirAkon:libadb-android:3.0.0")
 // libadb-android only exposes BouncyCastle at runtime; used to create the ADB identity cert.

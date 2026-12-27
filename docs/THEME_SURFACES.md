@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 59 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 60 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -79,6 +79,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ThemeUploadPage.kt`
 - `ui/screens/stream/`
   - `StreamScreenCard.kt`
+- `ui/screens/web/`
+  - `WebSiteScreen.kt`
 - `youtube/`
   - `YouTubePlayerPanel.kt`
   - `YouTubeSponsorBlock.kt`
@@ -90,7 +92,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 352 in 209 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 356 in 211 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -317,6 +319,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `TodayListsTab.kt`
   - `TodayNewsTab.kt` ×2
   - `TodaySetup.kt` ×2
+- `ui/screens/web/`
+  - `WebScreen.kt` ×2
+  - `WebSiteScreen.kt` ×2
 - `youtube/`
   - `NuTubeQueue.kt`
   - `NuTubeSheet.kt`
@@ -343,7 +348,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 270 in 69 files.
+`NuvioMenuRow`. 278 in 71 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -428,6 +433,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/today/`
   - `TodayScreen.kt`
   - `TodaySetup.kt` ×10
+- `ui/screens/web/`
+  - `WebScreen.kt`
+  - `WebSiteScreen.kt` ×7
 - `youtube/`
   - `NuTubeQueue.kt` ×3
   - `NuTubeSheet.kt`

@@ -439,7 +439,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvKeys.kt`: TvKeys
 - `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
 - `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
-- `TvTextBox.kt`: TextBoxState, TvTextBox
+- `TvTextBox.kt`: TextBoxState, OpenTextBox, KeepsTextBox, TvTextBox
 
 ## tv/core/util
 
@@ -2749,6 +2749,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PlaybackVpn.kt`: awaitVpnForPlayback(), protectHttpFactory(), awaitNativeVpnProxy()
 
+## tv/core/web
+
+- `WebGuard.kt`: WebGuard, lockedAppOf()
+- `WebProfiles.kt`: WebProfiles, WebProfileData, WebModule
+- `WebSites.kt`: WebSite, WebSiteLook, BUILT_IN_SITES, WebChoices, WebSites, webAddress(), hostOf()
+
 ## tv/core/webhook
 
 - `PlaybackEvents.kt`: WebhookOptions, MediaKind, PlayingItem, ChapterMarker, PlaybackEvent, PlaybackEvents
@@ -3898,6 +3904,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
 
+## tv/ui/screens/experimental
+
+- `WebExperimentalSettings.kt`: WEB_EXPERIMENTS
+
 ## tv/ui/screens/home
 
 - `ClassicFocusGradientBackdrop.kt`: ClassicFocusArtwork, ClassicFocusGradientBackdrop()
@@ -4334,6 +4344,13 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbEntityBrowseScreen.kt`: TmdbEntityBrowseScreen()
 - `TmdbEntityBrowseUiState.kt`: TmdbEntityBrowseUiState
 - `TmdbEntityBrowseViewModel.kt`: TmdbEntityBrowseViewModel
+
+## tv/ui/screens/web
+
+- `PointerFrame.kt`: PointerMotion, PointerFrame
+- `WebPage.kt`: WebPage, desktopAgent(), siteName()
+- `WebScreen.kt`: WebScreen(), WebContent(), AddressDialog(), WebGate()
+- `WebSiteScreen.kt`: webSiteRoute(), webSite(), WebSiteScreen(), SiteMenuRows()
 
 ## tv/ui/theme
 
