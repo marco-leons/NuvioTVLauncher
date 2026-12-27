@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -19,6 +20,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.listTopFade
+import com.nuvio.tv.songfilter.SongFilterBar
+import com.nuvio.tv.songfilter.SongFilters
+import com.nuvio.tv.songfilter.rememberSongFiltersOn
 
 /** The Discover tab: your mixes as large tiles with the card that opens New ([MusicNewScreen]) among them, then new releases by artists you play and artists close to them ([MusicCurator]). */
 @Composable
@@ -32,10 +36,13 @@ internal fun MusicDiscoverScreen(
     newFocus: FocusRequester,
     /** The cover on New's card. */
     newCover: String?,
+    onFindSongs: (SongFilters, String) -> Unit = { _, _ -> },
+    findFocus: FocusRequester = remember { FocusRequester() },
     modifier: Modifier = Modifier
 ) {
     // New (null) comes right after Discover Weekly, before the mixes: two full lines of three.
     val tiles = listOfNotNull(curation.discoverWeekly) + null + curation.dailyMixes.take(4)
+    val filtersOn = rememberSongFiltersOn()
     val listState = rememberLazyListState()
     val columns = if (rememberIsMobileView()) 1 else 3
     LazyColumn(
@@ -45,6 +52,7 @@ internal fun MusicDiscoverScreen(
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
         item(key = "discover-title") { MusicTabTitle(stringResource(R.string.music_tab_discover), stringResource(R.string.music_discover_subtitle)) }
+        if (filtersOn) item(key = "filters") { SongFilterBar(onFindSongs, findFocus) }
         item(key = "mixes") {
             MusicTileGrid(tiles, columns, gap = 14) { _, mix, width ->
                 if (mix == null) MusicMixTile(

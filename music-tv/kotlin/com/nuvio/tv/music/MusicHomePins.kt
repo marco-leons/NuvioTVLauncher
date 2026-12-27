@@ -8,6 +8,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.radio.RadioStation
+import com.nuvio.tv.songfilter.SongFilters
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -66,7 +67,7 @@ internal data class MusicHomePin(
         fun of(browseId: String?, title: String, subtitle: String, imageUrl: String?): MusicHomePin? = when {
             browseId.isNullOrBlank() || browseId.startsWith("account:group:") -> null
             browseId.startsWith("UC") -> MusicHomePin(KIND_ARTIST, browseId, title, subtitle, imageUrl)
-            isCollectionId(browseId) || browseId.startsWith(SPOTIFY_PAGE_PREFIX) -> MusicHomePin(KIND_COLLECTION, browseId, title, subtitle, imageUrl)
+            isCollectionId(browseId) || browseId.startsWith(SPOTIFY_PAGE_PREFIX) || browseId.startsWith(SongFilters.PAGE_PREFIX) -> MusicHomePin(KIND_COLLECTION, browseId, title, subtitle, imageUrl)
             else -> null
         }
     }

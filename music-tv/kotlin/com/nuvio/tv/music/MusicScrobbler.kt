@@ -11,6 +11,7 @@ import android.content.SharedPreferences
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.podcast.PodcastEpisode
 import com.nuvio.tv.radio.RadioScrobble
 import com.nuvio.tv.radio.RadioStation
 import kotlinx.coroutines.CoroutineScope
@@ -187,7 +188,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
                 val config = _config.value
                 if (!config.sends && !library.musicListenBrainz.config.value.sends) return@collect
                 // Radio sends its songs itself (RadioScrobble), when that is on.
-                val song = state.song?.takeUnless(RadioStation::isRadio) ?: return@collect
+                val song = state.song?.takeUnless { RadioStation.isRadio(it) || PodcastEpisode.isEpisode(it) } ?: return@collect
                 if (song.videoId != lastSongId) {
                     lastSongId = song.videoId
                     lastPositionMs = 0L

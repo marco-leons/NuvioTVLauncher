@@ -56,6 +56,8 @@ import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.youtube.focusSoon
+import com.nuvio.tv.songfilter.SongFilterSaveButton
+import com.nuvio.tv.songfilter.SongFilters
 import kotlinx.coroutines.flow.first
 
 /** An album, playlist or artist: its header over the cover's colour (an artist's photo), its songs, then its other releases. */
@@ -142,6 +144,7 @@ internal fun MusicDetailScreen(
                 if (state.songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, toSongs, onPlay = { onPlay(0) }, onShuffle = onShuffle)
                     MusicDownloadAllButton(state.songs.filterNot { it.isUnmatchedSpotify }, toSongs)
+                    if (state.browseId.startsWith(SongFilters.PAGE_PREFIX)) SongFilterSaveButton(state.title, state.songs, toSongs)
                 }
                 val context = LocalContext.current
                 remember(context) { MusicHomePins.init(context) }

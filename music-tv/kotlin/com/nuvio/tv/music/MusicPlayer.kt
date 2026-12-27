@@ -41,6 +41,8 @@ import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.mediaextras.livePlayback
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.podcast.PodcastEpisode
+import com.nuvio.tv.podcast.PodcastLibrary
 import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.radio.RadioReconnect
 import com.nuvio.tv.radio.RadioSongLike
@@ -106,7 +108,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
     private var appContext: Context? = null
     private var player: ExoPlayer? = null
-    /** For radio: like the player's own sources, but past the song cache. */
+    /** For radio and podcasts: like the player's own sources, but past the song cache. */
     private var liveSourceFactory: DefaultMediaSourceFactory? = null
     private var session: MediaSession? = null
     private var trackSelector: DefaultTrackSelector? = null
@@ -161,6 +163,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         MusicListeningStore.init(app)
         MusicStreamResolver.init(app)
         MusicSettings.init(app)
+        PodcastLibrary.init(app)
         MusicDownloads.init(app)
         MusicWebDav.init(app)
         MusicScrobbler.init(app)
@@ -252,7 +255,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         resumePositionMs = 0L
         originalQueue = playable
         val safeStart = startIndex.coerceIn(0, playable.lastIndex)
-        val shuffled = _state.value.shuffle
+        val shuffled = _state.value.shuffle && !PodcastEpisode.isEpisode(playable[safeStart])
         val queue = if (shuffled) {
             val picked = playable[safeStart]
             listOf(picked) + playable.filterNot { it.videoId == picked.videoId }.shuffled()
@@ -286,6 +289,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Hands the songs to [to], or takes them back with null: paused, where they were. */
     internal fun playOn(to: MusicRemote?) {
         val now = _state.value
+        PodcastLibrary.heard(now.song, now.positionMs, now.durationMs)
         remote = null // So this pauses what plays here, not what is on the other screen by now
         pause()
         remote = to
@@ -362,8 +366,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
             return
         }
+        // An episode is over: it isn't repeated, and neither are the ones before it.
+        val episode = PodcastEpisode.isEpisode(current.song)
+        if (auto) PodcastLibrary.heard(current.song, current.durationMs, current.durationMs)
+        val repeatMode = if (episode) RepeatMode.OFF else current.repeatMode
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
-        if (auto && current.repeatMode == RepeatMode.ONE) {
+        if (auto && repeatMode == RepeatMode.ONE) {
             if (remote != null) return playCurrent()
             resetListenTracking()
             player?.seekTo(0)
@@ -377,7 +385,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 _state.update { it.copy(index = it.index + 1) }
                 playCurrent()
             }
-            current.repeatMode == RepeatMode.ALL -> {
+            repeatMode == RepeatMode.ALL -> {
                 _state.update { it.copy(index = 0) }
                 playCurrent()
             }
@@ -589,7 +597,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     fun setPlaybackSpeed(speed: Float) {
         val safe = speed.coerceIn(0.5f, 2.0f)
         MusicSettings.setPlaybackSpeed(safe)
-        player?.setPlaybackSpeed(safe)
+        applySpeed()
+    }
+
+    /** Podcasts have a speed of their own ([PodcastLibrary.speed]), next to Music's. */
+    fun applySpeed() {
+        player?.setPlaybackSpeed(if (PodcastEpisode.isEpisode(_state.value.song)) PodcastLibrary.speed.value else MusicSettings.playbackSpeed.value)
     }
 
     fun setFadeSeconds(seconds: Int) {
@@ -732,6 +745,10 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             resumeVideoId = null
             resumePositionMs = 0L
         }
+        if (resumePositionMs == 0L) PodcastLibrary.leftAt(song)?.let {
+            resumeVideoId = song.videoId
+            resumePositionMs = it
+        }
         resolutionJob?.cancel()
         prefetchJob?.cancel()
         remote?.let { return showRemote(it, song) }
@@ -753,6 +770,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                     videoSong = null
                 )
             }
+            applySpeed()
             persistQueue()
             // Local files skip YouTube lookup entirely.
             val localUri = library.musicEmby.streamUrl(song) ?: song.localUri
@@ -760,8 +778,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
                 // A station skips the song cache: that kept the first copy of an HLS playlist, which is fetched again
-                // every few seconds, so play stopped after about 30 s; and an endless stream filled it.
-                val live = liveSourceFactory?.takeIf { RadioStation.isRadio(song) }
+                // every few seconds, so play stopped after about 30 s; and an endless stream filled it. An episode of an hour would too.
+                val live = liveSourceFactory?.takeIf { RadioStation.isRadio(song) || PodcastEpisode.isEpisode(song) }
                 if (live != null) p.setMediaSource(live.createMediaSource(song.toMediaItem(localUri)))
                 else p.setMediaItem(song.toMediaItem(localUri))
                 p.prepare()
@@ -769,7 +787,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    if (!NuTubeBackground.owns(song) && !RadioStation.isRadio(song)) MusicLibrary.recordPlayed(song)
+                    if (!NuTubeBackground.owns(song) && !RadioStation.isRadio(song) && !PodcastEpisode.isEpisode(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -846,7 +864,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             )
         }
         persistQueue()
-        if (!RadioStation.isRadio(song)) MusicLibrary.recordPlayed(song)
+        if (!RadioStation.isRadio(song) && !PodcastEpisode.isEpisode(song)) MusicLibrary.recordPlayed(song)
         to.load(song, from)
     }
 
@@ -863,6 +881,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val id = song.videoId
         return when {
             RadioStation.isRadio(song) -> text(R.string.radio_nav_label, "Radio")
+            PodcastEpisode.isEpisode(song) -> text(R.string.podcasts, "Podcasts")
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
             id.startsWith(MusicEmbyStore.PREFIX) -> if (MusicEmby.config.value.isJellyfin) "Jellyfin" else "Emby"
@@ -1020,6 +1039,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _state.update { it.copy(isPlaying = isPlaying) }
             if (isPlaying) RadioReconnect.playing(_state.value.song)
+            else player?.takeIf { it.playbackState == Player.STATE_READY }?.let { PodcastLibrary.heard(_state.value.song, it.currentPosition, it.duration) }
         }
 
         /** A radio stream names the song on air: show it under the station's name. */
@@ -1196,7 +1216,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Counts only time the track is actually playing, not pauses or buffering. */
     private fun trackListening() {
         val p = player ?: return
-        val song = _state.value.song?.takeUnless(RadioStation::isRadio) ?: return
+        val song = _state.value.song?.takeUnless { RadioStation.isRadio(it) || PodcastEpisode.isEpisode(it) } ?: return
         if (!p.isPlaying) {
             lastListenTickMs = 0L
             return
@@ -1251,6 +1271,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                     if (now - lastPersistMs >= 5_000L) {
                         lastPersistMs = now
                         persistQueue()
+                        PodcastLibrary.heard(_state.value.song, p.currentPosition, p.duration)
                     }
                     maybeFadeOut()
                 }

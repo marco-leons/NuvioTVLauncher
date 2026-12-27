@@ -64,6 +64,7 @@ internal object LauncherSettingsSync {
         Store("nuvio_radio", local = setOf("recents", "country", "picked_countries")),
         Store("nuvio_radio_collections"),
         Store("nuvio_radio_scrobble"),
+        Store(com.nuvio.tv.podcast.PodcastLibrary.PREFS, local = com.nuvio.tv.podcast.PodcastLibrary.LOCAL_KEYS),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
     )
     private val byName = stores.associateBy { it.name }
@@ -224,6 +225,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.music.MusicHomePins.reload()
         com.nuvio.tv.radio.RadioLibrary.reload()
         com.nuvio.tv.radio.RadioCollections.reload()
+        com.nuvio.tv.podcast.PodcastLibrary.reload()
         com.nuvio.tv.radio.RadioScrobble.reload()
         com.nuvio.tv.music.MusicGeminiSettings.reload()
     }
