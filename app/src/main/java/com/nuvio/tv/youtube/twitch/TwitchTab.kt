@@ -12,10 +12,11 @@ import com.nuvio.tv.youtube.YtItem
 import com.nuvio.tv.youtube.YtKind
 import com.nuvio.tv.youtube.YtRow
 import com.nuvio.tv.youtube.YtTab
-import com.nuvio.tv.youtube.load
-import com.nuvio.tv.youtube.pushPage
 import com.nuvio.tv.youtube.search
 import com.nuvio.tv.youtube.selectTab
+import com.nuvio.tv.youtube.sites.openCardsPage
+import com.nuvio.tv.youtube.sites.searchSite
+import com.nuvio.tv.youtube.sites.site
 import com.nuvio.tv.youtube.text
 import com.nuvio.tv.youtube.uniqueKey
 import dagger.hilt.EntryPoint
@@ -117,11 +118,13 @@ internal fun YouTubeViewModel.openTwitch(item: YtItem, onOpen: (YtItem) -> Unit)
     onOpen(item)
 }
 
-/** The search box: Twitch's live channels from the Twitch tab, YouTube from everywhere else. */
+/** The search box: Twitch's live channels from the Twitch tab, another site's videos from its tab, YouTube from everywhere else. */
 internal fun YouTubeViewModel.searchHere(query: String) {
     val page = _state.value
     val words = query.trim()
-    if (page.tab != YtTab.TWITCH || page.search != null || words.isEmpty()) search(query)
+    val site = page.tab.site
+    if (site != null && page.search == null && words.isNotEmpty()) searchSite(site, words)
+    else if (page.tab != YtTab.TWITCH || page.search != null || words.isEmpty()) search(query)
     else openTwitchPage(text(R.string.nutube_results_for, words), returnKey = null) { search(it, words) }
 }
 
@@ -130,18 +133,8 @@ private fun YouTubeViewModel.openTwitchPage(
     title: String,
     returnKey: String?,
     find: suspend TwitchRepository.(profile: Int) -> Result<List<TwitchStream>>
-) {
-    _error.value = null
-    pendingReturnKey = returnKey
-    pushPage()
-    _state.update {
-        it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false, subTitle = title)
-    }
-    load(title) {
-        Feed.Cards(runBlocking {
-            twitch.twitchRepository().find(twitch.profileManager().activeProfileId.value).getOrThrow().map(::card)
-        })
-    }
+) = openCardsPage(title, returnKey) {
+    twitch.twitchRepository().find(twitch.profileManager().activeProfileId.value).getOrThrow().map(::card)
 }
 
 /** A live channel known only by its login (a link). */

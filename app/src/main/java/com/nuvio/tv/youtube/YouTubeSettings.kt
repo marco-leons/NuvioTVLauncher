@@ -3,6 +3,7 @@ package com.nuvio.tv.youtube
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import android.content.Context
+import com.nuvio.tv.youtube.sites.isOffered
 import com.nuvio.tv.core.performance.PerformanceMode
 import java.util.Locale
 
@@ -181,7 +182,7 @@ object YouTubeSettings {
             ?.mapNotNull { name -> YtTab.entries.firstOrNull { it.name == name } }
             .orEmpty()
             .distinct()
-        return saved + YtTab.entries.filter { it !in saved }
+        return (saved + YtTab.entries.filter { it !in saved }).filter { it.isOffered(context) }
     }
 
     fun setTabOrder(context: Context, order: List<YtTab>) =

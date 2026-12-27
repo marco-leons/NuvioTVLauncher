@@ -9,6 +9,7 @@ import kotlinx.coroutines.withContext
 import okhttp3.Cache
 import okhttp3.CacheControl
 import okhttp3.OkHttpClient
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.File
@@ -44,6 +45,10 @@ class TodayHttp @Inject constructor(@ApplicationContext context: Context) {
 
     /** Sends an empty POST, which is how Todoist ticks a task off. */
     suspend fun post(url: String, key: String) { ask(request(url, key).post(ByteArray(0).toRequestBody()).build()) }
+
+    /** Sends [body], for a source that takes its question that way. What it answers, as text. */
+    suspend fun send(url: String, body: String, type: String): String =
+        String(ask(request(url, key = null).post(body.toByteArray().toRequestBody(type.toMediaType())).build()), Charsets.UTF_8)
 
     private fun request(url: String, key: String?) = Request.Builder().url(url).header("User-Agent", USER_AGENT)
         .apply { if (key != null) header("Authorization", "Bearer $key") }

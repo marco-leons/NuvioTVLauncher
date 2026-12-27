@@ -162,6 +162,7 @@ private const val TAB_TABLE = "table"
 private const val TAB_INFO = "info"
 private const val TAB_PLAYERS = "players"
 private const val TAB_CHANCE = "chance"
+private const val TAB_F1 = "f1"
 
 /**
  * The game's buttons (Record, Score alerts, Pin score, Follow…): round icons that only show their name while the
@@ -299,8 +300,10 @@ internal fun MuiGamePage(
     val x = extras
     val overviewHas = remember(x, plays, ev, hideScores) { overviewHasContent(ev, x, plays, hideScores, sides) }
     val tableRows = remember(st, ev.id) { st?.let { tableFor(it, sides) } }
+    val f1 = rememberF1Races(ev, hideScores)
     val tabs = buildList {
         add((if (finished) TAB_REPLAYS else TAB_CHANNELS) to (if (finished) stringResource(R.string.msp_tab_replays) else stringResource(R.string.mpb_channels)))
+        if (f1.isNotEmpty()) add(TAB_F1 to stringResource(R.string.f1_results))
         if (overviewHas) add(TAB_OVERVIEW to stringResource(R.string.iptv_sports_overview))
         if (!hideScores && x != null && (x.form.isNotEmpty() || x.meetings.isNotEmpty()) || (!hideScores && x?.form.isNullOrEmpty() && tableRows?.formOf?.isNotEmpty() == true))
             add(TAB_FORM to stringResource(R.string.iptv_sports_tab_form))
@@ -541,6 +544,7 @@ internal fun MuiGamePage(
                     backKey = backReplay,
                 )
                 TAB_OVERVIEW -> overviewTab(ev, x, plays, sides, sport, hideScores, use24h, lineups) { lineups = !lineups }
+                TAB_F1 -> f1Tab(f1)
                 TAB_FORM -> formTab(x, sides, tableRows)
                 TAB_TABLE -> tableTab(st, tableRows, x, fullTable, columns = if (upright) 3 else 6) { fullTable = true }
                 TAB_INFO -> infoTab(ev, x, use24h, settings)

@@ -22,7 +22,7 @@ import kotlinx.coroutines.launch
 import java.util.concurrent.TimeoutException
 import javax.inject.Inject
 
-enum class YtKind { VIDEO, CHANNEL, PLAYLIST, TWITCH_LIVE, TWITCH_CATEGORY }
+enum class YtKind { VIDEO, CHANNEL, PLAYLIST, TWITCH_LIVE, TWITCH_CATEGORY, SITE_VIDEO, SITE_PAGE }
 
 /** One card. Kept separate from MediaServiceCore's types so the UI never touches them. */
 data class YtItem(
@@ -46,10 +46,12 @@ data class YtItem(
     val hasNew: Boolean = false,
     /** On the Twitch tab (youtube/twitch): the channel's login, or the category's id. */
     val twitchId: String? = null,
+    /** On another site's tab (youtube/sites): what to play or open there. */
+    val site: com.nuvio.tv.youtube.sites.SiteRef? = null,
     internal val source: MediaItem
 ) {
     /** Plays when picked, rather than opening a page. */
-    internal val plays: Boolean get() = kind == YtKind.VIDEO || kind == YtKind.TWITCH_LIVE
+    internal val plays: Boolean get() = kind == YtKind.VIDEO || kind == YtKind.TWITCH_LIVE || kind == YtKind.SITE_VIDEO
 }
 
 data class YtRow(
@@ -77,6 +79,10 @@ enum class YtTab(
     LIVE("Live", R.string.nutube_tab_live),
     /** Twitch's live channels, with its own sign-in (youtube/twitch). */
     TWITCH("Twitch", R.string.nutube_tab_twitch),
+    /** Other video sites, each behind its switch in Experimental (youtube/sites). */
+    KICK("Kick", R.string.video_kick),
+    DAILYMOTION("Dailymotion", R.string.video_dailymotion),
+    ARCHIVE("Internet Archive", R.string.video_archive),
     MUSIC("Music", R.string.nutube_tab_music),
     GAMING("Gaming", R.string.nutube_tab_gaming),
     NEWS("News", R.string.nutube_tab_news),
@@ -182,7 +188,8 @@ internal fun YtItem.uniqueKey(): String = cardKey(
     channelId = channelId,
     reloadPageKey = source.reloadPageKey,
     title = title,
-    twitchId = twitchId
+    twitchId = twitchId,
+    siteKey = site?.key
 )
 
 /** [YtItem.uniqueKey] without needing a whole engine item to work it out. */
@@ -192,13 +199,16 @@ internal fun cardKey(
     channelId: String?,
     reloadPageKey: String?,
     title: String,
-    twitchId: String? = null
+    twitchId: String? = null,
+    siteKey: String? = null
 ): String = when (kind) {
     YtKind.PLAYLIST -> "p:" + title.trim().lowercase()
     YtKind.CHANNEL -> "c:" + (channelId ?: reloadPageKey ?: title)
     YtKind.VIDEO -> "v:" + (videoId ?: title)
     YtKind.TWITCH_LIVE -> "tl:" + twitchId
     YtKind.TWITCH_CATEGORY -> "tc:" + twitchId
+    YtKind.SITE_VIDEO -> "sv:" + siteKey
+    YtKind.SITE_PAGE -> "sp:" + siteKey
 }
 
 /**

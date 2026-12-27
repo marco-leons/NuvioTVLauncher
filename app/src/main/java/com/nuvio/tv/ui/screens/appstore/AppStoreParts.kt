@@ -112,10 +112,9 @@ internal fun StoreRow(app: StoreApp, about: String, action: String, onClick: () 
 
 /** The page's search box, as tall as the tabs beside it. */
 @Composable
-internal fun StoreSearch(query: String, onQuery: (String) -> Unit, modifier: Modifier = Modifier) {
+internal fun StoreSearch(query: String, onQuery: (String) -> Unit, modifier: Modifier = Modifier, hint: String = stringResource(R.string.app_store_search_hint)) {
     var focused by remember { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
-    val hint = stringResource(R.string.app_store_search_hint)
     BasicTextField(
         query, onQuery,
         // All of the box is the field, so a finger can tap it anywhere.

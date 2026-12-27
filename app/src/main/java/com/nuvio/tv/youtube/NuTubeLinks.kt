@@ -29,7 +29,7 @@ object NuTubeLinks {
         YtKind.PLAYLIST -> item.source.playlistId?.let { Link.Playlist(it, item.title) }
         YtKind.VIDEO -> item.videoId?.let { Link.Video(it) }
         YtKind.TWITCH_LIVE -> item.twitchId?.let { Link.Twitch(it) }
-        YtKind.TWITCH_CATEGORY -> null
+        YtKind.TWITCH_CATEGORY, YtKind.SITE_VIDEO, YtKind.SITE_PAGE -> null
     }
 }
 
