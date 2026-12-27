@@ -583,6 +583,19 @@ class LayoutSettingsViewModel @Inject constructor(
             is LayoutSettingsEvent.SetCustomPosterScreenEnabled -> setCustomPosterScreenEnabled(event.screen, event.enabled)
         }
     }
+    private fun newStreamBadgeServer(listen: Boolean = true): StreamBadgeConfigServer? = StreamBadgeConfigServer.startOnAvailablePort(
+        currentSettingsProvider = { _streamBadgeUiState.value.settings },
+        onSettingsChanged = { settings ->
+            _streamBadgeUiState.update { it.copy(settings = settings) }
+            viewModelScope.launch { streamBadgeSettingsDataStore.setSettings(settings) }
+        },
+        context = context,
+        logoProvider = { logoBytes },
+        listen = listen
+    )
+
+    /** The badges' page for Settings on Your Computer, which shows it itself. */
+    fun streamBadgePage() = newStreamBadgeServer(listen = false)
 
     fun startStreamBadgeQrMode() {
         val ip = DeviceIpAddress.get(context)
@@ -591,15 +604,7 @@ class LayoutSettingsViewModel @Inject constructor(
             return
         }
         stopStreamBadgeServer()
-        streamBadgeServer = StreamBadgeConfigServer.startOnAvailablePort(
-            currentSettingsProvider = { _streamBadgeUiState.value.settings },
-            onSettingsChanged = { settings ->
-                _streamBadgeUiState.update { it.copy(settings = settings) }
-                viewModelScope.launch { streamBadgeSettingsDataStore.setSettings(settings) }
-            },
-            context = context,
-            logoProvider = { logoBytes }
-        )
+        streamBadgeServer = newStreamBadgeServer()
         val server = streamBadgeServer
         if (server == null) {
             _streamBadgeUiState.update { it.copy(serverError = context.getString(R.string.error_server_ports_unavailable)) }
@@ -1100,6 +1105,18 @@ class LayoutSettingsViewModel @Inject constructor(
 
     private val _customPosterQrState = MutableStateFlow(CustomPosterQrState())
     val customPosterQrState: StateFlow<CustomPosterQrState> = _customPosterQrState.asStateFlow()
+    private fun newCustomPosterServer(listen: Boolean = true): com.nuvio.tv.core.server.CustomPosterConfigServer? = com.nuvio.tv.core.server.CustomPosterConfigServer.startOnAvailablePort(
+        currentPatternProvider = { _uiState.value.customPosterUrlPattern },
+        onPatternChanged = { pattern ->
+            _uiState.update { it.copy(customPosterUrlPattern = pattern) }
+            viewModelScope.launch { layoutPreferenceDataStore.setCustomPosterUrlPattern(pattern) }
+        },
+        context = context,
+        listen = listen
+    )
+
+    /** The posters' page for Settings on Your Computer, which shows it itself. */
+    fun customPosterPage() = newCustomPosterServer(listen = false)
 
     fun startCustomPosterQrMode() {
         val ip = DeviceIpAddress.get(context)
@@ -1108,14 +1125,7 @@ class LayoutSettingsViewModel @Inject constructor(
             return
         }
         stopCustomPosterServer()
-        customPosterServer = com.nuvio.tv.core.server.CustomPosterConfigServer.startOnAvailablePort(
-            currentPatternProvider = { _uiState.value.customPosterUrlPattern },
-            onPatternChanged = { pattern ->
-                _uiState.update { it.copy(customPosterUrlPattern = pattern) }
-                viewModelScope.launch { layoutPreferenceDataStore.setCustomPosterUrlPattern(pattern) }
-            },
-            context = context
-        )
+        customPosterServer = newCustomPosterServer()
         val server = customPosterServer
         if (server == null) {
             _customPosterQrState.update { it.copy(serverError = context.getString(com.nuvio.tv.R.string.error_server_ports_unavailable)) }

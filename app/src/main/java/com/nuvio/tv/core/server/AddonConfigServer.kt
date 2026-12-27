@@ -234,7 +234,9 @@ class AddonConfigServer(
             traktSearchProvider: ((TraktSourceSearchRequest) -> List<TraktSourceSearchResultInfo>)? = null,
             logoProvider: (() -> ByteArray?)? = null,
             startPort: Int = 8080,
-            maxAttempts: Int = 10
+            maxAttempts: Int = 10,
+            /** False: another server answers for it, so it takes no port of its own. */
+            listen: Boolean = true
         ): AddonConfigServer? {
             for (port in startPort until startPort + maxAttempts) {
                 try {
@@ -250,7 +252,7 @@ class AddonConfigServer(
                         logoProvider = logoProvider,
                         port = port
                     )
-                    server.start(SOCKET_READ_TIMEOUT, false)
+                    if (listen) server.start(SOCKET_READ_TIMEOUT, false)
                     return server
                 } catch (e: Exception) {
                     // Port in use, try next

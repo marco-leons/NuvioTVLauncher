@@ -84,8 +84,25 @@ affiliated with or endorsed by Google or YouTube.
 | I/O utilities | Apache Commons IO 2.8.0 by The Apache Software Foundation. [Apache 2.0](optional-videos/assets/licenses/mediaservicecore/commons-io-2.8.0/LICENSE.txt) and [NOTICE](optional-videos/assets/licenses/mediaservicecore/commons-io-2.8.0/NOTICE.txt) |
 | Playback, storage and network integration | [AndroidX Media3](https://github.com/androidx/media) and [AndroidX Security Crypto](https://developer.android.com/jetpack/androidx/releases/security) by the Android Open Source Project and contributors, [Ktor](https://github.com/ktorio/ktor) by JetBrains and contributors. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 | Seek pictures from Seekr | [Seekr Android SDK](https://github.com/AKhalil609/seekr-android-sdk) (seekr-core 0.6.0) by AKhalil609. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| PC games | [Moonlight for Android](https://github.com/moonlight-stream/moonlight-android) 12.2 by the Moonlight Game Streaming Project. [GPL 3.0](LICENSE). What is changed is in [moonlight/README.md](moonlight/README.md) |
+| Old console games | [LibretroDroid](https://github.com/Swordfish90/LibretroDroid) 0.14.0 by Filippo Scognamiglio. [GPL 3.0](LICENSE). What is changed is in [libretrodroid/README.md](libretrodroid/README.md) |
+| Chess pieces | Colin M.L. Burnett (cburnett), from [Lichess](https://github.com/lichess-org/lila). GPL 2.0 or later, used here under [GPL 3.0](LICENSE) |
+
+## Downloaded when Gaming is set up
+
+These are not in the TV build. The TV gets them from their own projects, and a console's core only when one of its
+games is first played.
+
+- Moonlight's and LibretroDroid's native libraries, from the releases named above.
+- The consoles' [libretro](https://www.libretro.com/) cores, from [LemuroidCores](https://github.com/Swordfish90/LemuroidCores):
+  FCEUmm, Snes9x, Gambatte, mGBA, Mupen64Plus-Next, Genesis Plus GX, PCSX ReARMed, Beetle PCE Fast, Stella, ProSystem,
+  Handy, Beetle NeoPop and Beetle Cygne. Each has its own licence. Those of Snes9x and Genesis Plus GX don't allow
+  selling them.
 
 ## Online services and contributed data
+
+- Chess puzzles, Lichess TV and games come from [Lichess](https://lichess.org/), a free and open source chess server.
+  Its puzzles are in the public domain ([CC0](https://creativecommons.org/publicdomain/zero/1.0/)).
 
 - [SponsorBlock](https://sponsor.ajay.app/) segment data and [DeArrow](https://dearrow.ajay.app/)
   titles and thumbnails come from Ajay Ramachandran and their contributing communities.

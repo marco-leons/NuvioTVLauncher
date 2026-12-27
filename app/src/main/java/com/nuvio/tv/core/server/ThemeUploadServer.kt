@@ -57,10 +57,11 @@ class ThemeUploadServer(
     companion object {
         internal fun AppSkin.title() = name.lowercase().replaceFirstChar(Char::uppercase)
 
-        fun start(context: Context, onTheme: (UserTheme) -> Boolean, logo: () -> ByteArray?, palette: () -> ThemeColorPalette = { ThemeColors.Ocean }): ThemeUploadServer? {
+        /** Without [listen] another server answers for it, so it takes no port of its own. */
+        fun start(context: Context, onTheme: (UserTheme) -> Boolean, logo: () -> ByteArray?, palette: () -> ThemeColorPalette = { ThemeColors.Ocean }, listen: Boolean = true): ThemeUploadServer? {
             for (port in 8114 until 8120) {
                 val server = ThemeUploadServer(context, onTheme, logo, palette, port)
-                if (runCatching { server.start(SOCKET_READ_TIMEOUT, false) }.isSuccess) return server
+                if (!listen || runCatching { server.start(SOCKET_READ_TIMEOUT, false) }.isSuccess) return server
             }
             return null
         }

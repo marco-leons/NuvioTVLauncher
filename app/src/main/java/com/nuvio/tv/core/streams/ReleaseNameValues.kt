@@ -67,13 +67,13 @@ internal object ReleaseNameValues {
         return GROUP.find(text)?.groupValues?.get(1)?.takeUnless { text.endsWith("WEB-DL", ignoreCase = true) }
     }
 
-    private class Name(val title: String?, val year: Int?, val season: Int?, val episodes: List<Int>, val rest: String)
+    class Name(val title: String?, val year: Int?, val season: Int?, val episodes: List<Int>, val rest: String)
 
     /**
      * The title ends where the year, the episode or the first quality tag starts. Of the years before
      * that tag the last is the release year, so a title that holds a year keeps it.
      */
-    private fun parse(release: String): Name {
+    fun parse(release: String): Name {
         val text = EXTENSION.replace(release.take(2048), "")
         val start = ANIME_GROUP.find(text)?.range?.last?.plus(1) ?: 0
         val tag = TAG.find(text, start)?.range?.first ?: text.length

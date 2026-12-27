@@ -91,6 +91,36 @@ class DebridSettingsViewModel @Inject constructor(
     fun setPreferredResolverProviderId(providerId: String) {
         update { dataStore.setPreferredResolverProviderId(providerId) }
     }
+    private fun newFormatterServer(listen: Boolean = true): DebridFormatterConfigServer? = DebridFormatterConfigServer.startOnAvailablePort(
+        currentSettingsProvider = {
+            val state = _uiState.value
+            DebridFormatterSettings(
+                nameTemplate = state.streamNameTemplate,
+                descriptionTemplate = state.streamDescriptionTemplate,
+                streamPreferences = state.streamPreferences
+            )
+        },
+        onSettingsChanged = { settings ->
+            _uiState.update { it.copy(
+                streamNameTemplate = settings.nameTemplate,
+                streamDescriptionTemplate = settings.descriptionTemplate,
+                streamPreferences = settings.streamPreferences
+            ) }
+            viewModelScope.launch {
+                dataStore.setStreamTemplates(
+                    nameTemplate = settings.nameTemplate,
+                    descriptionTemplate = settings.descriptionTemplate
+                )
+                dataStore.setStreamPreferences(settings.streamPreferences)
+            }
+        },
+        context = context,
+        logoProvider = { logoBytes },
+        listen = listen
+    )
+
+    /** The formatter's page for Settings on Your Computer, which shows it itself. */
+    fun computerPage() = newFormatterServer(listen = false)
 
     fun startFormatterQrMode() {
         val ip = DeviceIpAddress.get(context)
@@ -99,32 +129,7 @@ class DebridSettingsViewModel @Inject constructor(
             return
         }
         stopFormatterServer()
-        formatterServer = DebridFormatterConfigServer.startOnAvailablePort(
-            currentSettingsProvider = {
-                val state = _uiState.value
-                DebridFormatterSettings(
-                    nameTemplate = state.streamNameTemplate,
-                    descriptionTemplate = state.streamDescriptionTemplate,
-                    streamPreferences = state.streamPreferences
-                )
-            },
-            onSettingsChanged = { settings ->
-                _uiState.update { it.copy(
-                    streamNameTemplate = settings.nameTemplate,
-                    streamDescriptionTemplate = settings.descriptionTemplate,
-                    streamPreferences = settings.streamPreferences
-                ) }
-                viewModelScope.launch {
-                    dataStore.setStreamTemplates(
-                        nameTemplate = settings.nameTemplate,
-                        descriptionTemplate = settings.descriptionTemplate
-                    )
-                    dataStore.setStreamPreferences(settings.streamPreferences)
-                }
-            },
-            context = context,
-            logoProvider = { logoBytes }
-        )
+        formatterServer = newFormatterServer()
         val server = formatterServer
         if (server == null) {
             _uiState.update { it.copy(serverError = context.getString(R.string.error_server_ports_unavailable)) }

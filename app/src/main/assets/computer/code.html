@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html {{html}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#000;color:#fff;padding:48px 16px;max-width:420px;margin:auto;line-height:1.45;text-align:center}
+img{height:44px;margin-bottom:20px}
+h1{font-size:26px;margin-bottom:8px}
+p{color:rgba(255,255,255,.65);font-size:15px}
+input{width:100%;margin-top:22px;padding:14px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:600 28px monospace;letter-spacing:.3em;text-align:center}
+button{width:100%;margin-top:14px;padding:14px;border-radius:100px;border:0;background:#fff;color:#000;font:inherit;font-size:16px;font-weight:600;cursor:pointer}
+.message{color:#ff9d9d;margin-top:14px}
+.message:empty{display:none}
+</style>
+</head>
+<body>
+<img src="/logo.png" alt="" onerror="this.remove()">
+<h1>{{title}}</h1>
+<p>{{sub}}</p>
+<form method="post" action="/enter">
+<input name="code" aria-label="{{label}}" inputmode="numeric" autocomplete="off" maxlength="7" dir="ltr" autofocus required>
+<p class="message" role="alert">{{message}}</p>
+<button>{{enter}}</button>
+</form>
+</body>
+</html>

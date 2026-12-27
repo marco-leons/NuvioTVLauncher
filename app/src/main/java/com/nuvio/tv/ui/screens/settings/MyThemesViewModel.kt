@@ -51,11 +51,16 @@ class MyThemesViewModel @Inject constructor(
         viewModelScope.launch { store.removeTheme(theme) }
     }
 
+    private fun newServer(listen: Boolean = true) = ThemeUploadServer.start(context, ::added, { logo }, ::palette, listen)
+
+    /** The phone page for Settings on Your Computer. */
+    fun computerPage() = newServer(listen = false)
+
     fun open() {
         close()
         val words = context.withAppLocale()
         val ip = DeviceIpAddress.get(context) ?: return show(ThemeUpload(problem = words.getString(R.string.error_network_required)))
-        val started = ThemeUploadServer.start(context, ::added, { logo }, ::palette)
+        val started = newServer()
             ?: return show(ThemeUpload(problem = words.getString(R.string.error_server_ports_unavailable)))
         server = started
         val address = "http://$ip:${started.listeningPort}"

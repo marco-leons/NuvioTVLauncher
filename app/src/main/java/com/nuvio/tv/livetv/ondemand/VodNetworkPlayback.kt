@@ -3,15 +3,22 @@ package com.nuvio.tv.livetv.ondemand
 import fi.iki.elonen.NanoHTTPD
 import fi.iki.elonen.NanoHTTPD.Response.Status
 import java.io.ByteArrayInputStream
+import java.io.InputStream
 import java.util.UUID
+
+/** A file [VodNetworkPlayback] has a link for. */
+internal interface ServedFile : AutoCloseable {
+    val size: Long
+    fun stream(start: Long, length: Long): InputStream
+}
 
 /** A seekable, loopback-only link for the TV player. URLs never contain SMB credentials or paths. */
 internal object VodNetworkPlayback : NanoHTTPD("127.0.0.1", 0) {
     private const val PATH = "/saved-vod/"
-    private val files = LinkedHashMap<String, () -> VodNetworkStorage.Reader?>(16, .75f, true)
+    private val files = LinkedHashMap<String, () -> ServedFile?>(16, .75f, true)
 
     @Synchronized
-    fun url(extension: String, open: () -> VodNetworkStorage.Reader?): String {
+    fun url(extension: String, open: () -> ServedFile?): String {
         if (!isAlive) start(SOCKET_READ_TIMEOUT, true)
         val token = UUID.randomUUID()
         val path = "$PATH$token.$extension"

@@ -108,7 +108,7 @@ private fun GameFolderDialog(onChosen: (String) -> Unit, onDismiss: () -> Unit) 
         lifecycle.addObserver(listener)
         onDispose { lifecycle.removeObserver(listener) }
     }
-    if (allowed) return DriveFolderDialog(Locale.getDefault(), onDismiss, onChosen, forReading = true)
+    if (allowed) return DriveFolderDialog(Locale.getDefault(), onDismiss, onChosen, onlyReads = true)
     var failed by remember { mutableStateOf(false) }
     GamingMenu(stringResource(R.string.gaming_retro_folder), stringResource(if (failed) R.string.iptv_od_no_file_settings else R.string.gaming_retro_access), onDismiss) { first ->
         NuvioMenuRow(stringResource(R.string.gaming_retro_allow), { failed = !DriveFolders.openAccessSettings(context) }, Modifier.focusRequester(first))

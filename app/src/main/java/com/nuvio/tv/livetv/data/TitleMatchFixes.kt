@@ -233,6 +233,7 @@ class TitleMatchFixes @Inject constructor(
             return null
         }
 
-        private fun norm(s: String): String = s.lowercase(Locale.ROOT).replace("&", "and").filter { it.isLetterOrDigit() }
+        /** A title without what is spelled differently from place to place: capitals, spaces, punctuation and "&". */
+        internal fun norm(s: String): String = s.lowercase(Locale.ROOT).replace("&", "and").filter { it.isLetterOrDigit() }
     }
 }

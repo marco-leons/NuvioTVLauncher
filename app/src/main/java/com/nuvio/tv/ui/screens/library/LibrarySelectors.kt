@@ -84,6 +84,7 @@ internal fun LibraryViewModeRow(
                         LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
                         LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud)
                         LibraryViewMode.Servers -> stringResource(R.string.library_source_servers)
+                        LibraryViewMode.Files -> stringResource(R.string.own_files)
                     },
                     selected = selected,
                     onClick = { onSelected(mode) },

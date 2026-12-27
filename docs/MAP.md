@@ -348,6 +348,14 @@ shared helpers: `docs/HELPERS.md`.
 - `MutedApps.kt`: MutedApps
 - `NotificationPopup.kt`: NOTIFICATION_POPUPS, NotificationPopup
 
+## tv/core/ownfiles
+
+- `OwnFileStreams.kt`: OwnFilesEntryPoint, ownFiles(), isOwnFile, OwnFileStreams
+- `OwnFiles.kt`: OWN_FILES, OwnFilesStatus, OwnFiles
+- `OwnFolders.kt`: OwnFolder, OwnFolders, OwnPlace, DrivePlace
+- `OwnIndex.kt`: OwnFile, OwnTitle, OwnMatch, OwnItem, OwnIndex, readFolder(), bestMatch()
+- `OwnName.kt`: OwnName
+
 ## tv/core/party
 
 - `PartyVote.kt`: PARTY_VOTE, PartyBallot, PartyCandidate, partyCandidates(), partyWinner(), partyEpisode()
@@ -421,6 +429,13 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
+
+## tv/core/server/computer
+
+- `ComputerLock.kt`: ComputerLock
+- `ComputerServer.kt`: ComputerPage, ComputerSwitches, ComputerServer
+- `ComputerSettings.kt`: ComputerSwitch, ComputerSection, ComputerGroup, ComputerSettings
+- `SettingDefaults.kt`: SettingDefaults
 
 ## tv/core/setupshare
 
@@ -1040,9 +1055,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/experimental
 
+- `ComputerExperimentalSettings.kt`: COMPUTER_EXPERIMENTS, ComputerState, ComputerViewModel, ComputerPopup()
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
 - `GamingExperimentalSettings.kt`: GAMING_EXPERIMENTS
 - `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS, AccessibilityServiceRow()
+- `LibraryExperimentalSettings.kt`: LIBRARY_EXPERIMENTS, OwnFoldersDialog(), OwnFoldersMenu()
 - `MusicExperimentalSettings.kt`: MUSIC_EXPERIMENTS
 - `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
 - `ProfilesExperimentalSettings.kt`: ProfilesExperimentsEntryPoint, PROFILE_EXPERIMENTS
@@ -1131,6 +1148,8 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/library
 
 - `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
+- `LibraryFilesContent.kt`: libraryFilesContent(), LibraryFilesButtons(), LibraryFilesDialogs(), OwnItemMenu(), OwnFilesMenu()
+- `LibraryFilesViewModel.kt`: LibraryFilesDialog, LibraryFilesViewModel
 - `LibrarySelectors.kt`: LibraryViewModeRow(), CloudRefreshButton(), LibrarySelectorsRow(), LibraryDropdownPicker(), LibraryOption, LibraryActionsRow(), ConfirmDeleteDialog()
 
 ## tv/ui/screens/party
@@ -1660,6 +1679,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NotificationPopupTest.kt`: NotificationPopupTest
 
+## app/src/test/java/com/nuvio/tv/core/ownfiles
+
+- `OwnFilesTest.kt`: OwnFilesTest
+
 ## app/src/test/java/com/nuvio/tv/core/party
 
 - `PartyVoteTest.kt`: PartyVoteTest
@@ -1692,6 +1715,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/server
 
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
+
+## app/src/test/java/com/nuvio/tv/core/server/computer
+
+- `ComputerServerTest.kt`: ComputerServerTest
 
 ## app/src/test/java/com/nuvio/tv/core/setupshare
 
@@ -1947,6 +1974,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ExperimentalSettingsScreenTest.kt`: ExperimentalSettingsScreenTest
 - `HomeExperimentsTest.kt`: HomeExperimentsTest
+- `LibraryAndComputerExperimentsTest.kt`: LibraryAndComputerExperimentsTest
 - `PlayerExperimentsTest.kt`: PlayerExperimentsTest
 - `ProfileExperimentsTest.kt`: ProfileExperimentsTest
 - `VideoExperimentsTest.kt`: VideoExperimentsTest
@@ -3611,7 +3639,7 @@ shared helpers: `docs/HELPERS.md`.
 - `VodHomeWindow.kt`: vodHomeWindow()
 - `VodLanguageTags.kt`: VodLanguageTags
 - `VodMatchJson.kt`: VodMatchJson
-- `VodNetworkPlayback.kt`: VodNetworkPlayback, vodByteRange()
+- `VodNetworkPlayback.kt`: ServedFile, VodNetworkPlayback, vodByteRange()
 - `VodNetworkStorage.kt`: VodNetworkStorage
 - `VodPictureFailures.kt`: VodPictureFailures
 - `VodPictureFiles.kt`: VodPictureFiles
@@ -4478,7 +4506,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersSettingsScreen.kt`: MediaServersSettingsContent(), ServerSignInRoute(), ServerSectionLabel(), statusText(), statusLabel(), serverLogoRes()
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
-- `NetworkFolderDialog.kt`: NetworkFolderDialog()
+- `NetworkFolderDialog.kt`: NetworkFolderUse, NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()

@@ -117,7 +117,7 @@ class LichessReturn private constructor(address: String, port: Int, private val 
 
     companion object {
         /** Null when no port is free. */
-        fun open(address: String, thanks: String, onCode: (String) -> Unit): LichessReturn? = (8140..8149).firstNotNullOfOrNull { port ->
+        fun open(address: String, thanks: String, onCode: (String) -> Unit): LichessReturn? = (8150..8159).firstNotNullOfOrNull { port ->
             runCatching { LichessReturn(address, port, thanks, onCode).also { it.start(SOCKET_READ_TIMEOUT, true) } }.getOrNull()
         }
     }

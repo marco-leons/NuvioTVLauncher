@@ -86,8 +86,6 @@
     <string name="gaming_retro_leave_sub">You continue here the next time.</string>
     <string name="gaming_retro_failed">This game didn\'t start. The file may be damaged or not meant for this console.</string>
     <string name="gaming_retro_place_lost">Couldn\'t return to where you were</string>
-    <string name="drive_folder_use_here">Use this folder</string>
-    <string name="drive_folder_pick_to_read">Choose a drive and folder.</string>
 
     <!-- Chess, on lichess.org -->
     <string name="gaming_chess_tab_puzzles">Puzzles</string>

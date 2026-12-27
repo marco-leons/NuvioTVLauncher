@@ -79,6 +79,8 @@ class StreamLinkCacheDataStore @Inject constructor(
         usenetSeason: Int? = null,
         usenetEpisode: Int? = null
     ) {
+        // Its link works only while the app runs, and your own files are found again at once.
+        if (com.nuvio.tv.core.ownfiles.OwnFileStreams.owns(url)) return
         // Loopback Usenet capabilities expire with the playback process; the release is kept instead.
         if (com.nuvio.tv.core.usenet.UsenetSidecar.isSessionUrl(url)) return
         val payload = JSONObject().apply {
