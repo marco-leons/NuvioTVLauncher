@@ -481,7 +481,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TvKeys.kt`: TvKeys
 - `TvRemote.kt`: EverywhereState, RemoteTextBox, RemoteState, TvRemote
 - `TvRemoteFeature.kt`: TvRemoteFeature, TvRemoteModule
-- `TvTextBox.kt`: TextBoxState, TvTextBox
+- `TvTextBox.kt`: TextBoxState, OpenTextBox, KeepsTextBox, TvTextBox
 
 ## tv/core/util
 
@@ -492,6 +492,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/core/vpn
 
 - `VpnPhoneServer.kt`: VpnPhoneServer, labels, file
+
+## tv/core/web
+
+- `WebGuard.kt`: WebGuard, lockedAppOf()
+- `WebProfiles.kt`: WebProfiles, WebProfileData, WebModule
+- `WebSites.kt`: WebSite, WebSiteLook, BUILT_IN_SITES, WebChoices, WebSites, webAddress(), hostOf()
 
 ## tv/data/local
 
@@ -1067,6 +1073,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SmartHomeExperimentalSettings.kt`: SMART_HOME_EXPERIMENTS
 - `TodayExperimentalSettings.kt`: TODAY_EXPERIMENTS
 - `VideoExperimentalSettings.kt`: VIDEO_EXPERIMENTS
+- `WebExperimentalSettings.kt`: WEB_EXPERIMENTS
 
 ## tv/ui/screens/gaming
 
@@ -1408,6 +1415,13 @@ shared helpers: `docs/HELPERS.md`.
 - `TodayTravelTab.kt`: TravelTab(), DepartureRow(), DriveRow()
 - `TodayViewModel.kt`: Looked, TodayState, TodayViewModel
 - `TodayWeatherTab.kt`: WeatherTab(), WeatherNow(), PollenLine(), skyName(), airName()
+
+## tv/ui/screens/web
+
+- `PointerFrame.kt`: PointerMotion, PointerFrame
+- `WebPage.kt`: WebPage, desktopAgent(), siteName()
+- `WebScreen.kt`: WebScreen(), WebContent(), AddressDialog(), WebGate()
+- `WebSiteScreen.kt`: webSiteRoute(), webSite(), WebSiteScreen(), SiteMenuRows()
 
 ## tv/ui/theme
 
@@ -1754,6 +1768,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LanguagePacksTest.kt`: LanguagePacksTest
 - `PlainMessageTest.kt`: PlainMessageTest
 
+## app/src/test/java/com/nuvio/tv/core/web
+
+- `WebSitesTest.kt`: WebSitesTest
+
 ## app/src/test/java/com/nuvio/tv/data/local
 
 - `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
@@ -2053,6 +2071,11 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/today
 
 - `TodayPageTest.kt`: TodayPageTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/web
+
+- `PointerFrameTest.kt`: PointerFrameTest
+- `WebPageTest.kt`: FocusableWebView, WebPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 

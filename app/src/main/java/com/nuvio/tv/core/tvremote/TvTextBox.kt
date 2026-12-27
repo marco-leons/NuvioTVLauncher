@@ -9,6 +9,12 @@ import android.view.inputmethod.InputConnection
 /** The text box being typed in: [box] changes with every box, [text] is null for a password. */
 internal data class TextBoxState(val box: Int, val text: String?, val secret: Boolean, val numbers: Boolean, val action: Int)
 
+/** The connection a view's keyboard types through. */
+internal class OpenTextBox(val connection: InputConnection, val info: EditorInfo)
+
+/** A view that gives its text box's connection only to the TV's own keyboard, and keeps it here for the phone: a website. */
+internal interface KeepsTextBox { val textBox: OpenTextBox? }
+
 /**
  * Types into the text box Nuvio has open, the way an on-screen keyboard does and beside the one the TV shows.
  * Main thread only.
@@ -23,10 +29,11 @@ internal class TvTextBox(private val focusedView: () -> View? = { OwnWindows.foc
     fun read(): TextBoxState? {
         val now = focusedView()?.takeIf { it.onCheckIsTextEditor() }
         if (now == null) { forget(); return null }
+        val kept = if (now is KeepsTextBox) now.textBox ?: run { forget(); return null } else null
         // A box that closed leaves its connection empty-handed: take the new one's
-        val text = (if (now === view) connection?.content() else null) ?: run {
-            info = EditorInfo()
-            connection = now.onCreateInputConnection(info) ?: return null
+        val text = (if (now === view && (kept == null || kept.connection === connection)) connection?.content() else null) ?: run {
+            info = kept?.info ?: EditorInfo()
+            connection = kept?.connection ?: now.onCreateInputConnection(info) ?: return null
             view = now
             box++
             connection?.content() ?: return null

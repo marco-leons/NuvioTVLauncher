@@ -1,7 +1,13 @@
 package com.nuvio.tv.core.tvremote
 
+import android.content.Context
+import android.text.InputType
 import android.view.View
+import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.ExtractedText
+import android.view.inputmethod.ExtractedTextRequest
+import android.view.inputmethod.InputConnection
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -16,6 +22,7 @@ import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -79,5 +86,35 @@ class TvTextBoxTest {
         assertNull(open.text)
         compose.runOnIdle { assertFalse(box.write(old, "x")); assertTrue(box.write(open.box, "hunter2")) }
         compose.runOnIdle { assertEquals("hunter2", password); assertEquals("ab", search); assertNull(box.read()!!.text) }
+    }
+
+    /** As a website's: asked for its connection by anyone but the keyboard, it gives none. */
+    private class Website(context: Context) : View(context), KeepsTextBox {
+        override var textBox: OpenTextBox? = null
+        fun open(text: String, type: Int = InputType.TYPE_CLASS_TEXT) = object : BaseInputConnection(this, true) {
+            override fun getExtractedText(request: ExtractedTextRequest?, flags: Int) = ExtractedText().also { it.text = editable.toString() }
+        }.also {
+            it.commitText(text, 1)
+            textBox = OpenTextBox(it, EditorInfo().apply { inputType = type })
+        }
+        override fun onCheckIsTextEditor() = textBox != null
+        override fun onCreateInputConnection(outAttrs: EditorInfo): InputConnection? = null
+    }
+
+    @Test fun `a website's boxes are typed in through the keyboard's connection`() {
+        val site = Website(ApplicationProvider.getApplicationContext())
+        val phone = TvTextBox { site }
+        assertNull(phone.read())
+        val name = site.open("me")
+        val first = phone.read()!!
+        assertTrue(phone.write(first.box, "marco"))
+        assertEquals("marco", name.editable.toString())
+        val password = site.open("", InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_WEB_PASSWORD)
+        val second = phone.read()!!
+        assertNotEquals(first.box, second.box)
+        assertTrue(second.secret)
+        assertFalse(phone.write(first.box, "x"))
+        assertTrue(phone.write(second.box, "hunter2"))
+        assertEquals("hunter2", password.editable.toString())
     }
 }
