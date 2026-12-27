@@ -71,6 +71,17 @@ class ChessTest {
         assertEquals(PuzzleStage.YOUR_TURN, replying.played(replying.next!!).stage)
     }
 
+    @Test fun `a puzzle as Lichess sent it`() {
+        val real = Lichess.readPuzzle(
+            """{"game":{"id":"H3SvuRjE","rated":true,"pgn":"e4 g6 d4 d6 c4 Bg7 Nc3 Nc6 Be3 Nf6 f3 O-O Qd2 e5 Nge2 exd4 Nxd4 Nxd4 Bxd4 Re8 O-O-O Be6 Kb1 c6 Be3 Qa5 Bh6 Bxh6 Qxh6 b5 Rxd6 bxc4 Bxc4 Bxc4 Rxf6 Rab8 Rc1 Bd3+ Ka1 Rxb2 Kxb2 Rb8+ Ka1","clock":"3+0"},
+            "puzzle":{"id":"f593X","rating":1536,"plays":1627,"solution":["a5c3","c1c3","b8b1"],"themes":["mateIn2"],"initialPly":42}}"""
+        )!!
+        val position = ChessBoard.of("1r4k1/p4p1p/2p2RpQ/q7/4P3/2Nb1P2/P5PP/K1R5 b - - 1 1")!!
+        (0..63).forEach { assertEquals(position[it], real.board[it]) }
+        assertEquals(ChessMove.of("b2a1"), real.last)
+        assertTrue(real.solution.fold(real.board) { board, move -> board.after(move) }.isMate)
+    }
+
     @Test fun `another mate solves a puzzle too`() {
         val board = ChessBoard.of("6k1/5ppp/8/8/8/8/8/RR4K1 w - - 0 1")!!
         val play = PuzzlePlay(puzzle.copy(board = board, solution = listOf(ChessMove.of("a1a8")!!)))
