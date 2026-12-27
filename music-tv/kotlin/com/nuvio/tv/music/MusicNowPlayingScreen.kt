@@ -94,6 +94,11 @@ import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.podcast.PodcastEpisode
+import com.nuvio.tv.podcast.PodcastEpisodeInfo
+import com.nuvio.tv.podcast.PodcastFollowButton
+import com.nuvio.tv.podcast.PodcastSkipButton
+import com.nuvio.tv.podcast.PodcastSpeedButton
 import com.nuvio.tv.radio.RadioNowPlayingBackdrop
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
@@ -141,6 +146,10 @@ internal fun MusicNowPlayingScreen(
     val song = state.song
     // A radio station: live, so nothing to seek, shuffle or read along to, and Like is for the song on air.
     val station = song?.takeIf { RadioStation.isRadio(it) }
+    // A podcast's episode: no lyrics, video or likes, and its own buttons for skipping and speed.
+    val episode = song?.takeIf(PodcastEpisode::isEpisode)
+    val isSong = station == null && episode == null
+    val opensArtist = stringResource(if (episode != null) R.string.podcast_open else R.string.music_p2_open_artist)
     val context = LocalContext.current
     val isLiked = if (station != null) rememberRadioLiked(station) else song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
     val download = rememberSongDownload(song)
@@ -170,7 +179,11 @@ internal fun MusicNowPlayingScreen(
     val (tint, onArt) = rememberArtTint(song?.thumbnailUrl)
     val colors = tint?.let { lerp(it, MusicPalette.background, 0.6f) to it } ?: musicAuroraColors()
     var nowTab by remember { mutableStateOf(NowPlayingTab.LYRICS) }
-    val tabs = if (station != null) listOf(NowPlayingTab.INFO, NowPlayingTab.PICTURE) else NowPlayingTab.entries
+    val tabs = when {
+        station != null -> listOf(NowPlayingTab.INFO, NowPlayingTab.PICTURE)
+        episode != null -> listOf(NowPlayingTab.INFO, NowPlayingTab.QUEUE)
+        else -> NowPlayingTab.entries
+    }
     val pictureShown = nowTab == NowPlayingTab.PICTURE && !onPhone && !panels.lyricsExpanded && !panels.karaoke
     val picture by rememberArtistPicture(song, pictureShown)
 
@@ -181,10 +194,10 @@ internal fun MusicNowPlayingScreen(
 
     LaunchedEffect(song?.videoId) {
         panels.lyricsExpanded = false
-        if (nowTab != NowPlayingTab.PICTURE) nowTab = tabs.first() // The artist's picture stays on from song to song.
-        if (station != null) panels.karaoke = false
-        lyricsViewModel.load(song.takeIf { station == null })
-        if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
+        if (nowTab != NowPlayingTab.PICTURE || nowTab !in tabs) nowTab = tabs.first() // The artist's picture stays on from song to song.
+        if (!isSong) panels.karaoke = false
+        lyricsViewModel.load(song.takeIf { isSong })
+        if (isSong) MusicPlayer.prepareVideoForCurrentTrack()
     }
 
     LaunchedEffect(windowInfo) {
@@ -213,7 +226,7 @@ internal fun MusicNowPlayingScreen(
         MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (rememberCanCast()) MusicRoundButton(castIcon(), stringResource(R.string.cast_button), { MusicCast.press(state) })
             download?.let { MusicRoundButton(it.icon, it.label, it.onClick, active = it.active, progress = it.progress) }
-            if (station == null) MusicRoundButton(
+            if (isSong) MusicRoundButton(
                 icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                 label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
                 active = panels.lyricsExpanded,
@@ -222,7 +235,7 @@ internal fun MusicNowPlayingScreen(
                     if (panels.lyricsExpanded) nowTab = NowPlayingTab.LYRICS
                 }
             )
-            if (station == null) MusicRoundButton(Icons.Default.Mic, stringResource(R.string.music_karaoke), { panels.karaoke = true })
+            if (isSong) MusicRoundButton(Icons.Default.Mic, stringResource(R.string.music_karaoke), { panels.karaoke = true })
             MusicRoundButton(
                 icon = Icons.Default.Tune,
                 label = stringResource(R.string.music_settings_screen_title),
@@ -240,13 +253,14 @@ internal fun MusicNowPlayingScreen(
 
         if (panels.karaoke) MusicKaraoke(state, lyricsState, playFocus, onClose = { panels.karaoke = false })
         else if (onPhone) NowPlayingUpright(
-            state = state, lyrics = lyricsState, panels = panels, station = station,
+            state = state, lyrics = lyricsState, panels = panels, station = station, episode = episode,
             album = albumName, liked = isLiked, download = download, playFocus = playFocus, onArt = onArt,
             onLike = like, onClose = onClose, onOpenVideo = openVideo, onOpenSettings = onOpenSettings, onSettingsAt = { button, at -> phoneButton = button; topButtonsAt = at },
             onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null,
             onOpenAlbum = if (albumId != null && song?.localUri == null) ({ song?.let { onOpenAlbum(it.copy(albumId = albumId, albumName = albumName)) } }) else null,
             info = {
                 if (station != null) RadioNowPlayingInfo(station)
+                else if (episode != null) PodcastEpisodeInfo(episode)
                 else NowInfoPanel(song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum)
             }
         ) else Column(Modifier.fillMaxSize().padding(horizontal = sizes.sidePadding, vertical = 14.dp)) {
@@ -343,7 +357,7 @@ internal fun MusicNowPlayingScreen(
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 NowPlayingLink(
-                                    song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
+                                    song?.artist.orEmpty(), opensArtist,
                                     Modifier.weight(1f, fill = false).then(if (canOpenArtist) Modifier.focusRequester(artistFocus) else Modifier),
                                     onClick = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, room = if (rememberIsPhoneDevice()) 8.dp else 2.dp
                                 )
@@ -368,14 +382,17 @@ internal fun MusicNowPlayingScreen(
                                     Modifier
                                 })
                             ) {
-                                MusicPlayerButton(
+                                if (episode != null) {
+                                    PodcastFollowButton(episode, focusRequester = likeFocus)
+                                    PodcastSpeedButton()
+                                } else MusicPlayerButton(
                                     icon = if (isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                     label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
                                     focusRequester = likeFocus,
                                     active = isLiked,
                                     onClick = like
                                 )
-                                MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
+                                if (episode == null) MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
                                     Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
                                 }
                                 song?.let { MusicNowPlayingPins(it) }
@@ -389,6 +406,7 @@ internal fun MusicNowPlayingScreen(
                                 openVideo?.let { MusicPlayerButton(Icons.Outlined.Videocam, stringResource(R.string.music_p2_music_video), it) }
                             } }
 
+                            Spacer(Modifier.height(4.dp)) // A highlighted button grows; clear of the bar.
                             NowPlayingProgress(state, live = station != null)
                             Spacer(Modifier.height(4.dp))
                             Row(
@@ -405,7 +423,12 @@ internal fun MusicNowPlayingScreen(
                                 MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
                                 Spacer(Modifier.width(16.dp))
                                 MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
-                                if (station == null) {
+                                if (episode != null) {
+                                    Spacer(Modifier.width(16.dp))
+                                    PodcastSkipButton(forward = false)
+                                    Spacer(Modifier.width(16.dp))
+                                    PodcastSkipButton(forward = true)
+                                } else if (station == null) {
                                     Spacer(Modifier.width(16.dp))
                                     ShuffleButton(state)
                                     Spacer(Modifier.width(16.dp))
@@ -447,7 +470,7 @@ internal fun MusicNowPlayingScreen(
                                         modifier = Modifier.fillMaxSize()
                                     )
                                     NowPlayingTab.QUEUE -> QueuePanel(state = state, playFocus = playFocus)
-                                    NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(
+                                    NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else if (episode != null) PodcastEpisodeInfo(episode) else NowInfoPanel(
                                         song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
                                     )
                                     NowPlayingTab.PICTURE -> ArtistPicturePanel(picture)

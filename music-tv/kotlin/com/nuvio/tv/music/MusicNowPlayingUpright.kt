@@ -69,6 +69,9 @@ import com.nuvio.tv.mobile.MobileSheetRow
 import com.nuvio.tv.mobile.castIcon
 import com.nuvio.tv.mobile.rememberCanCast
 import com.nuvio.tv.ui.components.LocalGlassButtons
+import com.nuvio.tv.podcast.PodcastFollowButton
+import com.nuvio.tv.podcast.PodcastSkipButton
+import com.nuvio.tv.podcast.PodcastSpeedButton
 import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -90,6 +93,7 @@ internal fun NowPlayingUpright(
     lyrics: MusicLyricsViewModel.State,
     panels: NowPlayingPanels,
     station: Song?,
+    episode: Song?,
     album: String?,
     liked: Boolean,
     download: SongDownload?,
@@ -106,8 +110,9 @@ internal fun NowPlayingUpright(
     info: @Composable () -> Unit,
 ) {
     val song = state.song
-    // A station has no lyrics and nothing after it.
-    val shown = panels.inPlaceOfArt?.takeIf { station == null || it == NowPlayingTab.INFO }
+    val isSong = station == null && episode == null
+    // A station has no lyrics and nothing after it, an episode no lyrics.
+    val shown = panels.inPlaceOfArt?.takeIf { isSong || it == NowPlayingTab.INFO || (episode != null && it == NowPlayingTab.QUEUE) }
     fun toggle(tab: NowPlayingTab) { panels.inPlaceOfArt = if (shown == tab) null else tab }
     var more by remember { mutableStateOf(false) }
 
@@ -135,15 +140,15 @@ internal fun NowPlayingUpright(
                     }
                 }
                 Spacer(Modifier.height(20.dp))
-                SongLine(state, liked, onLike, onOpenArtist)
+                SongLine(state, episode, liked, onLike, onOpenArtist)
                 Spacer(Modifier.height(4.dp))
                 if (state.error != null) Text(knownText(state.error), color = MusicPalette.error, fontSize = MusicType.Small, lineHeight = MusicType.HeadingLine, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.fillMaxWidth())
-                else if (station == null) SungNow(lyrics.takeIf { shown != NowPlayingTab.LYRICS }, state.positionMs) { toggle(NowPlayingTab.LYRICS) }
+                else if (isSong) SungNow(lyrics.takeIf { shown != NowPlayingTab.LYRICS }, state.positionMs) { toggle(NowPlayingTab.LYRICS) }
                 Spacer(Modifier.height(4.dp))
                 NowPlayingProgress(state, live = station != null)
                 Spacer(Modifier.height(8.dp))
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                    if (station == null) ShuffleButton(state, quiet = true) else Spacer(Modifier.size(NuvioTheme.spacing.xxxl))
+                    if (episode != null) PodcastSkipButton(forward = false, quiet = true) else if (isSong) ShuffleButton(state, quiet = true) else Spacer(Modifier.size(NuvioTheme.spacing.xxxl))
                     MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
                     MusicPlayerButton(
                         if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
@@ -151,17 +156,18 @@ internal fun NowPlayingUpright(
                         onClick = { MusicPlayer.toggle() }, focusRequester = playFocus, main = true
                     )
                     MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
-                    if (station == null) RepeatButton(state, quiet = true) else Spacer(Modifier.size(NuvioTheme.spacing.xxxl))
+                    if (episode != null) PodcastSkipButton(forward = true, quiet = true) else if (isSong) RepeatButton(state, quiet = true) else Spacer(Modifier.size(NuvioTheme.spacing.xxxl))
                 }
                 Spacer(Modifier.height(12.dp))
                 Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
-                    if (station == null) MusicPlayerButton(Icons.Default.FormatQuote, stringResource(R.string.music_p2_lyrics), { toggle(NowPlayingTab.LYRICS) }, active = shown == NowPlayingTab.LYRICS, quiet = true)
-                    MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
+                    if (episode != null) PodcastSpeedButton(quiet = true)
+                    if (isSong) MusicPlayerButton(Icons.Default.FormatQuote, stringResource(R.string.music_p2_lyrics), { toggle(NowPlayingTab.LYRICS) }, active = shown == NowPlayingTab.LYRICS, quiet = true)
+                    if (episode == null) MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
                         Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_p2_add_to_playlist), open, quiet = true) }
                     }
                     onOpenVideo?.let { MusicPlayerButton(Icons.Outlined.Videocam, stringResource(R.string.music_p2_music_video), it, quiet = true) }
-                    if (station != null) MusicPlayerButton(Icons.Outlined.Info, stringResource(R.string.music_p2_info), { toggle(NowPlayingTab.INFO) }, active = shown == NowPlayingTab.INFO, quiet = true)
-                    else MusicPlayerButton(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.music_p2_up_next), { toggle(NowPlayingTab.QUEUE) }, active = shown == NowPlayingTab.QUEUE, quiet = true)
+                    if (!isSong) MusicPlayerButton(Icons.Outlined.Info, stringResource(R.string.music_p2_info), { toggle(NowPlayingTab.INFO) }, active = shown == NowPlayingTab.INFO, quiet = true)
+                    if (station == null) MusicPlayerButton(Icons.AutoMirrored.Filled.QueueMusic, stringResource(R.string.music_p2_up_next), { toggle(NowPlayingTab.QUEUE) }, active = shown == NowPlayingTab.QUEUE, quiet = true)
                 }
                 Spacer(Modifier.height(12.dp))
             }
@@ -170,13 +176,13 @@ internal fun NowPlayingUpright(
 
     if (more) MusicNuvioSize {
         MobileSheet(onDismiss = { more = false }) { close ->
-            onOpenArtist?.let { SheetRow(Icons.Default.Person, stringResource(R.string.music_p2_open_artist)) { close(it) } }
+            onOpenArtist?.let { SheetRow(Icons.Default.Person, stringResource(if (episode != null) R.string.podcast_open else R.string.music_p2_open_artist)) { close(it) } }
             onOpenAlbum?.let { SheetRow(Icons.Default.Album, stringResource(R.string.music_p2_open_album)) { close(it) } }
             download?.let { SheetRow(it.icon, it.label, it.active) { close(it.onClick) } }
             // These stay open: a pin shows that it is on, and Collections opens over it.
             song?.let { MusicNowPlayingPins(it) { icon, label, on, onClick -> SheetRow(icon, label, on, onClick) } }
             if (song != null && song.localUri == null && station == null) SheetRow(Icons.Outlined.Radio, stringResource(R.string.music_p2_radio)) { close { MusicPlayer.startRadio(song) } }
-            if (station == null) {
+            if (isSong) {
                 SheetRow(Icons.Default.Fullscreen, stringResource(R.string.music_p2_canvas_lyrics)) { close { panels.lyricsExpanded = true } }
                 SheetRow(Icons.Default.Mic, stringResource(R.string.music_karaoke)) { close { panels.karaoke = true } }
                 SheetRow(Icons.Outlined.Info, stringResource(R.string.music_p2_info)) { close { panels.lyricsExpanded = false; panels.inPlaceOfArt = NowPlayingTab.INFO } }
@@ -219,7 +225,7 @@ private fun TopLine(
 
 /** The song's name over its artist, with Like at the end. */
 @Composable
-private fun SongLine(state: MusicPlayerStore.State, liked: Boolean, onLike: () -> Unit, onOpenArtist: (() -> Unit)?) =
+private fun SongLine(state: MusicPlayerStore.State, episode: Song?, liked: Boolean, onLike: () -> Unit, onOpenArtist: (() -> Unit)?) =
     Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(12.dp), Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
             Text(
@@ -227,11 +233,11 @@ private fun SongLine(state: MusicPlayerStore.State, liked: Boolean, onLike: () -
                 lineHeight = MusicType.HeadingLine, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.spokenHeading()
             )
             NowPlayingLink(
-                state.song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
+                state.song?.artist.orEmpty(), stringResource(if (episode != null) R.string.podcast_open else R.string.music_p2_open_artist),
                 if (onOpenArtist != null) Modifier.offset(x = -LINK_ROOM) else Modifier.padding(vertical = LINK_ROOM), onOpenArtist, room = 8.dp
             )
         }
-        MusicPlayerButton(
+        if (episode != null) PodcastFollowButton(episode) else MusicPlayerButton(
             if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder, stringResource(if (liked) R.string.music_p2_liked else R.string.music_p2_like),
             onLike, active = liked
         )

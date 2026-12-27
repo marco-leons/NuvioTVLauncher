@@ -29,6 +29,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.songfilter.NoSongsFound
+import com.nuvio.tv.songfilter.SongFilters
+import com.nuvio.tv.songfilter.UnknownArtist
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
@@ -46,6 +49,7 @@ enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     LIBRARY("Library", R.string.music_tab_library),
     LOCAL("Local", R.string.music_tab_local),
     RADIO("Radio", R.string.radio_nav_label),
+    PODCASTS("Podcasts", R.string.podcasts),
     SEARCH("Search", R.string.music_tab_search)
 }
 
@@ -283,7 +287,7 @@ class MusicViewModel @Inject constructor(
             // The Search page shows the moods and genres.
             MusicTab.SEARCH -> exploreOnce()
             MusicTab.LIBRARY -> loadAccountLibrary()
-            MusicTab.LOCAL, MusicTab.RADIO -> Unit
+            MusicTab.LOCAL, MusicTab.RADIO, MusicTab.PODCASTS -> Unit
         }
     }
 
@@ -713,7 +717,7 @@ class MusicViewModel @Inject constructor(
                 )
             )
         }
-        if (browseId.startsWith(SPOTIFY_PAGE_PREFIX)) {
+        if (browseId.startsWith(SPOTIFY_PAGE_PREFIX) || browseId.startsWith(SongFilters.PAGE_PREFIX)) {
             followSpotifyPage(browseId)
             return
         }
@@ -855,7 +859,12 @@ class MusicViewModel @Inject constructor(
         val page = MusicSpotify.open(context, browseId).also { spotifyPage = it }
         detailJob = viewModelScope.launch {
             page.state.collect { shown ->
-                val error = shown.error?.let { plainError(context, it, text(R.string.music_error_page)) }
+                val error = when (shown.error) {
+                    null -> null
+                    is NoSongsFound -> text(R.string.song_filter_none)
+                    is UnknownArtist -> text(R.string.song_filter_unknown_artist)
+                    else -> plainError(context, shown.error, text(R.string.music_error_page))
+                }
                 _state.update { it.copy(detail = it.detail.copy(loading = shown.loading, songs = shown.songs, error = error)) }
             }
         }

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The song filters at the top of Music's Discover (com/nuvio/tv/songfilter). -->
+    <string name="song_filters">Song Filters</string>
+    <string name="song_filters_sub">Discover in Music gets filters at the top: mood, genre, decade, country, artists like the one you name, and hits or hidden gems. Pick one or more and get a list of songs.</string>
+    <string name="song_filter_title">Find Songs</string>
+    <string name="song_filter_find">Find Songs</string>
+    <string name="song_filter_clear">Clear Filters</string>
+    <string name="song_filter_mood">Mood</string>
+    <string name="song_filter_genre">Genre</string>
+    <string name="song_filter_decade">Decade</string>
+    <string name="song_filter_country">Country</string>
+    <string name="song_filter_artist">Artists Like</string>
+    <string name="song_filter_artist_picked">Like %1$s</string>
+    <string name="song_filter_known">Hits or Hidden Gems</string>
+    <string name="song_filter_any">Any</string>
+    <string name="song_filter_artist_hint">Type the name of an artist. Leave it empty for any artist.</string>
+    <string name="song_filter_decade_name">%1$ds</string>
+    <string name="song_filter_hits">Hits</string>
+    <string name="song_filter_gems">Hidden Gems</string>
+    <string name="song_filter_none">No songs match all of these filters. Leave one out and try again.</string>
+    <string name="song_filter_unknown_artist">No artist by that name was found.</string>
+    <string name="song_filter_save">Save as Playlist</string>
+    <string name="song_filter_saving">Saving…</string>
+    <string name="song_filter_saved">Saved to Playlists</string>
+
+    <string name="song_mood_happy">Happy</string>
+    <string name="song_mood_sad">Sad</string>
+    <string name="song_mood_chill">Chill</string>
+    <string name="song_mood_energetic">Energetic</string>
+    <string name="song_mood_romantic">Romantic</string>
+    <string name="song_mood_party">Party</string>
+    <string name="song_mood_melancholic">Melancholic</string>
+
+    <string name="song_genre_pop">Pop</string>
+    <string name="song_genre_rock">Rock</string>
+    <string name="song_genre_hip_hop">Hip Hop</string>
+    <string name="song_genre_rnb">R&amp;B</string>
+    <string name="song_genre_soul">Soul</string>
+    <string name="song_genre_funk">Funk</string>
+    <string name="song_genre_electronic">Electronic</string>
+    <string name="song_genre_dance">Dance</string>
+    <string name="song_genre_house">House</string>
+    <string name="song_genre_techno">Techno</string>
+    <string name="song_genre_ambient">Ambient</string>
+    <string name="song_genre_indie">Indie</string>
+    <string name="song_genre_punk">Punk</string>
+    <string name="song_genre_metal">Metal</string>
+    <string name="song_genre_jazz">Jazz</string>
+    <string name="song_genre_blues">Blues</string>
+    <string name="song_genre_classical">Classical</string>
+    <string name="song_genre_country">Country</string>
+    <string name="song_genre_folk">Folk</string>
+    <string name="song_genre_reggae">Reggae</string>
+    <string name="song_genre_latin">Latin</string>
+    <string name="song_genre_kpop">K-Pop</string>
+    <string name="song_genre_soundtrack">Soundtracks</string>
+</resources>
