@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.search.SearchSourcesDialog
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.PageSettingsPanel
 import com.nuvio.tv.ui.screens.settings.PanelSwitch
@@ -196,7 +197,7 @@ internal fun MuiSearchTabs(
 
 /**
  * The search settings, dropping down from the search tabs' button: which tab a search from the guide / from On Demand
- * opens on, how the Live TV results look and the channel preview. The order of the results is in Settings.
+ * opens on, how the Live TV results look, the channel preview and which addons are searched. The order of the results is in Settings.
  */
 @Composable
 internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) {
@@ -204,6 +205,7 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
     val allSettings = LocalAllSettings.current
     val guideStart = muiSearchStartTab(LiveTvSearchBridge.GUIDE, s)
     val onDemandStart = muiSearchStartTab(LiveTvSearchBridge.ON_DEMAND, s)
+    var sourcesOpen by remember { mutableStateOf(false) }
     val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
     PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(SettingsCategory.LIVE_TV) }) { first ->
         NuvioMenuRow(
@@ -226,6 +228,8 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
         PanelSwitch(stringResource(R.string.iptv_settings_preview_channels_behind_search), s.searchPreview) {
             model.update { it.copy(searchPreview = !it.searchPreview) }
         }
+        NuvioMenuRow(stringResource(R.string.search_sources_title), onClick = { sourcesOpen = true })
+        if (sourcesOpen) SearchSourcesDialog(onDismiss = { sourcesOpen = false })
     }
 }
 
