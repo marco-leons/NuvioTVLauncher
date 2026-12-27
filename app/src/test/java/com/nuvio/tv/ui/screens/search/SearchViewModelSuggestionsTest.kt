@@ -479,6 +479,7 @@ class SearchViewModelSuggestionsTest {
             metaRepository = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferences,
             searchHistoryDataStore = history,
+            searchHiddenDataStore = mockk { every { hidden } returns flowOf(emptySet()) },
             watchProgressRepository = watchProgress,
             watchedSeriesStateHolder = watchedSeries,
             posterOptions = mockk<PosterOptionsController>(relaxed = true),
