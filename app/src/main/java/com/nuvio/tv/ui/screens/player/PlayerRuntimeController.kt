@@ -304,6 +304,8 @@ class PlayerRuntimeController(
     internal val sourceFallbackTriedKeys = sourcesTriedBeforePlayback?.keys.orEmpty().toMutableSet()
     internal var sourceFallbackJob: Job? = null
     internal var sourceStartupTimeoutJob: Job? = null
+    internal val smoothCheck = SmoothCheckState()
+    internal var switchSourcesThatStop: Boolean = false
 
     fun getCurrentStreamUrl(): String = currentStreamUrl
     fun getCurrentHeaders(): Map<String, String> = currentHeaders
@@ -369,6 +371,7 @@ class PlayerRuntimeController(
             backdrop = backdrop,
             logo = logo,
             showLoadingOverlay = true,
+            contentId = contentId,
             currentSeason = currentSeason,
             currentEpisode = currentEpisode,
             currentVideoId = currentVideoId,
@@ -681,7 +684,6 @@ class PlayerRuntimeController(
         PlayerSettings.DEFAULT_SOURCE_STARTUP_TIMEOUT_SECONDS
     internal var streamAutoPlayNextEpisodeEnabledSetting: Boolean = false
     internal var streamAutoPlayPreferBingeGroupForNextEpisodeSetting: Boolean = false
-    internal var streamAutoPlayTimeoutSecondsSetting: Int = 10
     internal var preloadNextEpisodeSourcesSetting: Boolean = false
     internal var nextEpisodeThresholdModeSetting: NextEpisodeThresholdMode = NextEpisodeThresholdMode.PERCENTAGE
     internal var nextEpisodeThresholdPercentSetting: Float = 98f
@@ -694,6 +696,8 @@ class PlayerRuntimeController(
     internal var mpvPreferredAudioLanguages: List<String> = emptyList()
     internal var losslessAudioDefaultAppliedForStream: Boolean = false
     internal var losslessAudioDefaultStreamUrl: String? = null
+    internal var nuTubeAudioPreferenceAppliedForStream: Boolean = false
+    internal var nuTubeAudioPreferenceStreamUrl: String? = null
     internal var currentStreamBingeGroup: String? = navigationArgs.bingeGroup
     internal var recordedPluginPlayIdentity: String? = null
     // Per-device delay + current stream's behaviorHints.audioDelayMs + the user's tweak on that stream.
@@ -942,6 +946,7 @@ class PlayerRuntimeController(
         observePlayerStatsHud()
         observeStreamDelayTrackSelection()
         scope.launch { com.nuvio.tv.core.night.followNightAudio({ _exoPlayer }) { playbackSpeedAwareAudioSink?.playsUndecoded() == true } }
+        startSmoothCheck()
     }
 
     // The stream delay hint can be scoped to a language: re-apply it whenever the selected tracks change.

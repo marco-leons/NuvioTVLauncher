@@ -185,6 +185,40 @@ internal fun PlayerControlsOverlay(
         progressBarFocusRequester
     }
 
+    if (showYouTubeButton && rememberIsPhoneDevice()) { // Fork: a phone has its own (MobileNuTubeControls.kt)
+        val upright = com.nuvio.tv.youtube.LocalNuTubeUpright.current
+        com.nuvio.tv.mobile.MobileNuTubeControls(
+            uiState, viewModel, isLivePlayback, youtubeChannelName, youtubeLiked, youtubeDisliked, youtubeChatOn,
+            com.nuvio.tv.mobile.MobileNuTubeActions(
+                onPlayPause, onYouTubePrevious, onYouTubeNext, onShowSubtitleDialog.takeIf { uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty() },
+                onShowChaptersPanel, onYouTubeLike, onYouTubeDislike, onYouTubeComments, onYouTubeSavePlaylist, onYouTubeChat,
+                autoplay = youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
+                onAutoplay = onYouTubeLoop?.takeIf { !isLivePlayback }?.let { press -> { repeat(youtubeRepeat.pressesToAutoplay()) { press() } } },
+                onStay = onResetHideTimer
+            ),
+            com.nuvio.tv.mobile.nuTubeMenu(
+                uiState, isLivePlayback, upright, youtubeChannelHidden, youtubeRepeat,
+                onYouTubeQuality, onShowSpeedDialog, onShowAudioDialog, onShowChaptersPanel, onYouTubeLoop,
+                onYouTubeCarryOn?.takeIf { !isLivePlayback }?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) } },
+                onYouTubeCarryOn?.let { go -> { go(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) } },
+                onShowYouTubeDescription, onYouTubeDownload, onYouTubeChannel, onToggleAspectRatio, onShowZoomDialog,
+                onYouTubeHideChannel, onOpenInExternalPlayer, onShowStreamInfo, onReportPlaybackIssue
+            ),
+            playPauseFocusRequester, progressBarFocusRequester, onClearance = { if (it > 0f) controlsClearancePx = it }
+        )
+        return
+    }
+
+    if (com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // Fork: a film on an upright phone (MobileFilmUpright.kt)
+        com.nuvio.tv.mobile.MobileFilmControls(uiState, viewModel, playPauseFocusRequester, progressBarFocusRequester, onResetHideTimer)
+        return
+    }
+
+    // nuTube on the TV: Down from the buttons goes to the row of other videos under them (NuTubePlayerRow.kt).
+    val moreVideos = com.nuvio.tv.youtube.LocalNuTubePlayerRow.current.takeIf { showYouTubeButton && !rememberIsPhoneDevice() }
+    val moreVideosFocus = remember { FocusRequester() }
+    val onButtonsDown: () -> Unit = if (moreVideos?.videos.isNullOrEmpty()) onHideControls else ({ runCatching { moreVideosFocus.requestFocus() }; Unit })
+
     Box(modifier = Modifier.fillMaxSize()) {
         // Top gradient
         Box(
@@ -279,11 +313,12 @@ internal fun PlayerControlsOverlay(
                         }
                     }
 
-                    if (uiState.currentSeason != null && uiState.currentEpisode != null) {
+                    val (shownSeason, shownEpisode) = uiState.shownEpisode
+                    if (shownSeason != null && shownEpisode != null) {
                         val seasonEpisodeCode = stringResource(
                             R.string.season_episode_format,
-                            uiState.currentSeason,
-                            uiState.currentEpisode
+                            shownSeason,
+                            shownEpisode
                         )
                         val appContext = LocalContext.current
                         val localizedEpisodeTitle = uiState.currentEpisodeTitle
@@ -433,7 +468,7 @@ internal fun PlayerControlsOverlay(
                         onClick = onPlayPause,
                         focusRequester = playPauseFocusRequester,
                         upFocusRequester = progressUpTarget,
-                        onDownKey = onHideControls,
+                        onDownKey = onButtonsDown,
                         onFocused = onResetHideTimer
                     )
 
@@ -468,7 +503,7 @@ internal fun PlayerControlsOverlay(
                         moreOpen = uiState.showMoreDialog,
                         onToggleMore = onToggleMoreActions,
                         upFocusRequester = progressUpTarget,
-                        onHideControls = onHideControls,
+                        onHideControls = onButtonsDown,
                         onResetHideTimer = onResetHideTimer
                     ) {
                         ReportControlButton(
@@ -478,7 +513,7 @@ internal fun PlayerControlsOverlay(
                             enabled = uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sending &&
                                 uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sent,
                             upFocusRequester = progressUpTarget,
-                            onDownKey = onHideControls,
+                            onDownKey = onButtonsDown,
                             onFocused = onResetHideTimer
                         )
                     }
@@ -488,6 +523,7 @@ internal fun PlayerControlsOverlay(
                 PlayerControlsTimeTextHost(viewModel = viewModel)
             }
             }
+            if (moreVideos != null) com.nuvio.tv.youtube.NuTubePlayerRow(moreVideos, moreVideosFocus, playPauseFocusRequester, onResetHideTimer)
         }
     }
 

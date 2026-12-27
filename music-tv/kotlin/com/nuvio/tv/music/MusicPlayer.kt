@@ -114,7 +114,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var trackSelector: DefaultTrackSelector? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
     private var resolutionJob: Job? = null
-    private var recovery = HttpStreamRecovery("Music")
+    private var recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES, timeoutMs = 30_000L)
     private var onlineTrack: ResolvedMusicStream? = null
     private var prefetchJob: Job? = null
     private var videoJob: Job? = null
@@ -136,6 +136,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var resumePositionMs: Long = 0L
     /** Prepare the next track without starting audio (used while its music video is open). */
     private var startPaused = false
+    /** Spotify songs in a row that YouTube Music doesn't have. */
+    private var notFound = 0
 
     /** Headers for the track currently being resolved, read when each data source is opened. */
     @Volatile
@@ -217,18 +219,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                             com.nuvio.tv.youtube.VideoSource(headerAwareFactory.createDataSource(), allowLocalMusic = true)
                         }
                     )
-                )
+                ).setLoadErrorHandlingPolicy(com.nuvio.tv.youtube.RefusedLinksPolicy)
             )
             .build()
             .apply {
                 setAudioSessionId(audioSessionId)
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setUsage(C.USAGE_MEDIA)
-                        .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
-                        .build(),
-                    true
-                )
+                setAudioAttributes(soundKind, true)
                 setHandleAudioBecomingNoisy(true)
                 setWakeMode(C.WAKE_MODE_NETWORK)
                 setSkipSilenceEnabled(MusicSettings.skipSilence.value)
@@ -246,8 +242,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         ensureTicker()
     }
 
-    /** Plays [songs] from [startIndex]. The list becomes the up-next queue. */
+    /** Plays [songs] from [startIndex]. The list becomes the up-next queue. On a phone connected to a TV, the TV plays them. */
     fun playQueue(songs: List<Song>, startIndex: Int = 0) {
+        if (com.nuvio.tv.mobile.PlayOnTv.takesSongs(songs, startIndex)) {
+            if (_state.value.isPlaying || _state.value.isBuffering) pause()
+            return
+        }
         if (player == null) appContext?.let { init(it) }
         val playable = songs.filter { it.videoId.isNotBlank() }
         if (playable.isEmpty()) return
@@ -303,6 +303,11 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     internal fun remoteState(playing: Boolean, buffering: Boolean, positionMs: Long, durationMs: Long) = _state.update {
         it.copy(isPlaying = playing, isBuffering = buffering, positionMs = positionMs, durationMs = durationMs.takeIf { ms -> ms > 0 } ?: it.durationMs)
     }
+
+    private val soundKind = AudioAttributes.Builder().setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MUSIC).build()
+
+    /** [on]: another player starting doesn't pause this one (nuTube's video taking over from its own sound). */
+    fun playAlongside(on: Boolean) { player?.setAudioAttributes(soundKind, !on) }
 
     /** The playhead right now; the state's position only follows a few times a second. */
     fun currentPositionMs(): Long = if (remote != null) _state.value.positionMs else player?.currentPosition?.coerceAtLeast(0L) ?: 0L
@@ -507,6 +512,16 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         persistQueue()
     }
 
+    /** Puts [song] wherever the queue has the Spotify song under [pendingId]: its YouTube Music song was found. */
+    internal fun replaceQueued(pendingId: String, song: Song) {
+        fun List<Song>.changed() = map { if (it.videoId == pendingId) song else it }
+        if (_state.value.queue.none { it.videoId == pendingId }) return
+        originalQueue = originalQueue.changed()
+        if (resumeVideoId == pendingId) resumeVideoId = song.videoId
+        _state.update { it.copy(queue = it.queue.changed(), song = if (it.song?.videoId == pendingId) song else it.song) }
+        persistQueue()
+    }
+
     /** Removes an upcoming track; the playing track cannot be removed this way. */
     fun removeUpcoming(videoId: String): Boolean {
         val current = _state.value
@@ -621,7 +636,11 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         if (seed.videoId.isBlank() || MusicAddonRegistry.isAddonTrack(seed.videoId)) return
         scope.launch {
             val result = withContext(Dispatchers.IO) {
-                YtMusicRepository.radio(seed.videoId)
+                try {
+                    library.musicSpotify.matched(seed)?.let { YtMusicRepository.radio(it.videoId) } ?: Result.success(emptyList())
+                } catch (e: SearchFailed) {
+                    Result.failure(e)
+                }
             }
             result.fold(
                 onSuccess = { songs ->
@@ -655,6 +674,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             song.videoId.startsWith("webdav:") ||
             song.videoId.startsWith("navidrome:") ||
             song.videoId.startsWith(MusicEmbyStore.PREFIX) ||
+            song.isUnmatchedSpotify ||
             MusicAddonRegistry.isAddonTrack(song.videoId)
         ) {
             return
@@ -731,8 +751,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private fun playCurrent() {
         recovery.cancel()
         onlineTrack = null
-        recovery = HttpStreamRecovery("Music")
-        val song = _state.value.queue.getOrNull(_state.value.index) ?: return
+        recovery = HttpStreamRecovery("Music", tries = REFRESH_TRIES, timeoutMs = 30_000L)
+        val picked = _state.value.queue.getOrNull(_state.value.index) ?: return
         val p = player ?: return
         val paused = startPaused
         if (!paused) appContext?.livePlayback()?.stop()
@@ -741,7 +761,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         videoJob?.cancel()
         resolvedVideoSong = null
         videoPreparedFor = null
-        if (resumeVideoId != null && resumeVideoId != song.videoId) {
+        if (resumeVideoId != null && resumeVideoId != picked.videoId) {
             resumeVideoId = null
             resumePositionMs = 0L
         }
@@ -758,12 +778,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         resolutionJob = scope.launch {
             _state.update {
                 it.copy(
-                    song = song,
+                    song = picked,
                     isBuffering = true,
                     isPlaying = false,
-                    playbackSource = sourceLabel(song),
+                    playbackSource = sourceLabel(picked),
                     positionMs = 0L,
-                    durationMs = song.durationMillis(),
+                    durationMs = picked.durationMillis(),
                     error = null,
                     videoAvailable = false,
                     videoLoading = false,
@@ -772,6 +792,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
             applySpeed()
             persistQueue()
+            val song = if (picked.isUnmatchedSpotify) spotifySong(picked, p, paused) ?: return@launch else picked
             // Local files skip YouTube lookup entirely.
             val localUri = library.musicEmby.streamUrl(song) ?: song.localUri
             if (!localUri.isNullOrBlank()) {
@@ -844,6 +865,35 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 }
             )
         }
+    }
+
+    /**
+     * The YouTube Music song to play for Spotify's [picked]. When there is none it leaves the queue and the next one plays;
+     * null then, and when YouTube Music can't be asked.
+     */
+    private suspend fun spotifySong(picked: Song, p: ExoPlayer, paused: Boolean): Song? {
+        val error = try {
+            library.musicSpotify.matched(picked)?.let { notFound = 0; return it }
+            R.string.music_err_track_play
+        } catch (e: SearchFailed) {
+            if (e.tooMuch) R.string.music_error_limiting else R.string.music_err_track_play
+        }
+        val current = _state.value
+        val rest = current.queue.filterNot { it.videoId == picked.videoId }
+        val next = if (current.index < rest.size) current.index else 0
+        if (picked.pendingSpotifyId in library.musicSpotify.missing.value && ++notFound < NOT_FOUND_TRIES &&
+            rest.isNotEmpty() && (next > 0 || current.index == 0 || current.repeatMode == RepeatMode.ALL)
+        ) {
+            originalQueue = originalQueue.filterNot { it.videoId == picked.videoId }
+            _state.update { it.copy(queue = rest, index = next) }
+            startPaused = paused
+            playCurrent()
+            return null
+        }
+        notFound = 0
+        p.clearMediaItems() // Play tries this song again, not the one before it.
+        _state.update { it.copy(isBuffering = false, isPlaying = false, error = text(error, "This track couldn't be played.")) }
+        return null
     }
 
     /**
@@ -990,11 +1040,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val next: Song = current.queue.getOrNull(current.index + 1)
             ?: (if (current.repeatMode == RepeatMode.ALL) current.queue.firstOrNull() else null)
             ?: return
+        library.musicSpotify.lookAhead(current.queue.drop(current.index + 1))
         if (next.localUri != null) return
         if (MusicStreamResolver.cached(next.videoId) != null) return
         prefetchJob?.cancel()
         prefetchJob = scope.launch(Dispatchers.IO) {
-            runCatching { MusicStreamResolver.resolve(next.videoId) }
+            runCatching { library.musicSpotify.matched(next)?.let { MusicStreamResolver.resolve(it.videoId) } }
         }
     }
 
@@ -1059,7 +1110,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             ) {
                 if (recovery.attempt(
                     scope, error, p.currentPosition, eligible = true,
-                    refresh = { library.musicStreamResolver.refreshPlayback(stream) },
+                    refresh = { library.musicStreamResolver.refreshPlayback(stream, refused = error.mediaHttpStatus() == 403) },
                     current = { player === p && onlineTrack === stream && _state.value.song?.videoId == song.videoId },
                     resume = { fresh, position ->
                         currentHeaders = fresh.headers
@@ -1108,6 +1159,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Saves the current queue and playhead without waiting for the next tick. */
     fun persistNow() {
         persistQueue()
+        MusicSaver.finish()
     }
 
     private fun persistQueue() {
@@ -1280,3 +1332,9 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
     }
 }
+
+/** New links for one song: each lookup skips the clients YouTube refused before, so another try asks for another kind. */
+private const val REFRESH_TRIES = 3
+
+/** After so many Spotify songs in a row without a YouTube Music one, play stops. */
+private const val NOT_FOUND_TRIES = 5

@@ -37,6 +37,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
@@ -49,6 +50,9 @@ import androidx.tv.material3.Icon
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
+import com.nuvio.tv.ui.components.ROW_FADE
+import com.nuvio.tv.ui.components.clearOfFades
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -76,11 +80,8 @@ internal fun <T : Enum<T>> ArrangeStrip(
     val list = rememberLazyListState()
     LaunchedEffect(Unit) { focus.requestFocusAfterFrames() }
     // The strip follows the chosen piece where the pieces are wider than the window.
-    LaunchedEffect(at) {
-        val info = list.layoutInfo
-        val piece = info.visibleItemsInfo.firstOrNull { it.index == at }
-        if (piece == null || piece.offset < 0 || piece.offset + piece.size > info.viewportEndOffset) list.animateScrollToItem(at)
-    }
+    val fade = with(LocalDensity.current) { ROW_FADE.roundToPx() }
+    LaunchedEffect(at) { if (at !in list.clearOfFades(fade)) list.animateScrollToItem(at, -fade) }
     fun moveTo(index: Int) { pieces.getOrNull(index)?.takeIf { it != chosen }?.let(onMoveTo) }
     fun step(by: Int) {
         if (grabbed) moveTo(at + by) else pieces.getOrNull(at + by)?.let(onChoose)
@@ -95,6 +96,7 @@ internal fun <T : Enum<T>> ArrangeStrip(
             .fillMaxWidth()
             .background(NuvioTheme.colors.Background, RoundedCornerShape(NuvioTheme.radii.lg))
             .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, RoundedCornerShape(NuvioTheme.radii.lg))
+            .rowEdgeFade(list)
             .onFocusChanged {
                 stripFocused = it.isFocused
                 if (!it.isFocused) grabbed = false

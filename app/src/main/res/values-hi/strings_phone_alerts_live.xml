@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">सूचनाएं</string>
+    <string name="phone_alerts_starts">%1$s बजे शुरू</string>
+    <string name="phone_alerts_starts_on">%1$s बजे %2$s पर शुरू</string>
+    <string name="phone_alerts_allow">सूचनाओं की अनुमति दें</string>
+    <string name="phone_alerts_allow_sub">Android इस ऐप के लिए इन्हें रोक रहा है। इसकी सेटिंग खोलने के लिए टैप करें।</string>
+    <string name="phone_alerts_shows">शो</string>
+    <string name="phone_alerts_shows_sub">रिमाइंडर वाले शो, या घंटी चालू किए गए शो के नए एपिसोड से 5 मिनट पहले।</string>
+    <string name="phone_alerts_games">मैच</string>
+    <string name="phone_alerts_games_sub">आपकी टीमों के खेलने से पहले, या रिमाइंडर वाले मैच से पहले। कितना पहले, यह स्पोर्ट्स सेटिंग में है।</string>
+    <string name="phone_alerts_twitch_sub">जब आपका फ़ॉलो किया चैनल लाइव हो। 15 मिनट तक की देरी हो सकती है, फ़ोन के स्लीप में होने पर और ज़्यादा।</string>
+    <string name="phone_alerts_twitch_signed_out">फ़ॉलो किया चैनल कब लाइव होता है, यह जानने के लिए इस फ़ोन पर nuTube में Twitch में साइन इन करें।</string>
+    <string name="phone_alerts_live">%1$s लाइव है</string>
+    <string name="phone_alerts_connect_tv">अपना टीवी कनेक्ट करें</string>
+    <string name="phone_alerts_connect_tv_sub">तब टीवी के रिमाइंडर और टीमें भी गिनी जाएंगी, और सूचना पर टैप करने से वह वहीं खुलेगी।</string>
+    <string name="phone_alerts_open_tv">टीवी पर खोलें</string>
+    <string name="phone_alerts_watch_here">यहां देखें</string>
+    <string name="phone_alerts_opening">आपके टीवी पर खुल रहा है</string>
+    <string name="phone_alerts_no_tv">टीवी ने जवाब नहीं दिया, इसलिए यहां खुल रहा है</string>
+</resources>

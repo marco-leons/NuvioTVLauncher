@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Benachrichtigungen</string>
+    <string name="phone_alerts_starts">Beginnt um %1$s</string>
+    <string name="phone_alerts_starts_on">Beginnt um %1$s auf %2$s</string>
+    <string name="phone_alerts_allow">Benachrichtigungen erlauben</string>
+    <string name="phone_alerts_allow_sub">Android blockiert sie für diese App. Tippe, um ihre Einstellungen zu öffnen.</string>
+    <string name="phone_alerts_shows">Sendungen</string>
+    <string name="phone_alerts_shows_sub">5 Minuten vor einer Sendung mit Erinnerung oder einer neuen Folge einer Serie mit aktivierter Glocke.</string>
+    <string name="phone_alerts_games">Spiele</string>
+    <string name="phone_alerts_games_sub">Bevor deine Teams spielen oder vor einem Spiel mit Erinnerung. Wie früh, steht in den Sport-Einstellungen.</string>
+    <string name="phone_alerts_twitch_sub">Wenn ein Kanal, dem du folgst, live geht. Kann bis zu 15 Minuten später kommen, im Ruhezustand des Handys auch mehr.</string>
+    <string name="phone_alerts_twitch_signed_out">Melde dich in nuTube auf diesem Handy bei Twitch an, um zu erfahren, wann ein Kanal live geht, dem du folgst.</string>
+    <string name="phone_alerts_live">%1$s ist live</string>
+    <string name="phone_alerts_connect_tv">Fernseher verbinden</string>
+    <string name="phone_alerts_connect_tv_sub">Dann zählen auch die Erinnerungen und Teams deines Fernsehers, und ein Tipp auf eine Benachrichtigung öffnet sie dort.</string>
+    <string name="phone_alerts_open_tv">Auf dem TV öffnen</string>
+    <string name="phone_alerts_watch_here">Hier ansehen</string>
+    <string name="phone_alerts_opening">Wird auf deinem Fernseher geöffnet</string>
+    <string name="phone_alerts_no_tv">Dein Fernseher hat nicht geantwortet, daher wird es hier geöffnet</string>
+</resources>

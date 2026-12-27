@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.pageRowFade
 import com.nuvio.tv.ui.util.RtlKeyUtils
 import com.nuvio.tv.ui.util.isRtlLayout
 import android.view.KeyEvent as AndroidKeyEvent
@@ -30,6 +31,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.core.tracking.TrackingMediaReference
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.domain.model.EpisodeOptionsOverlayStyle
+import com.nuvio.tv.domain.model.listEpisode
 
 private const val EPISODE_CARD_CONTENT_TYPE = "episode_card"
 internal const val EPISODE_SCROLL_REPEAT_THROTTLE_MS = 80L
@@ -53,6 +55,8 @@ fun EpisodesRow(
     canPlayEpisode: (Video) -> Boolean = { true },
     onEpisodeManualPlayClick: (Video) -> Unit = onEpisodeClick,
     onDownload: ((Video) -> Unit)? = null,
+    /** One of [episodes] for the queue of films and shows; null when it can't hold it. */
+    queuedEpisode: (Video) -> com.nuvio.tv.core.player.QueuedTitle? = { null },
     onEpisodeStartFromBeginningClick: (Video) -> Unit = onEpisodeClick,
     onToggleEpisodeWatched: (Video) -> Unit,
     onMarkEpisodeRewatched: (Video) -> Unit = {},
@@ -194,7 +198,7 @@ fun EpisodesRow(
 
     val endKey = RtlKeyUtils.endDpadKey(isRtlLayout())
     LazyRow(
-        modifier = Modifier
+        modifier = Modifier.pageRowFade(lazyListState)
             .fillMaxWidth()
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent
@@ -289,10 +293,9 @@ fun EpisodesRow(
             }
         } ?: false
         val isPending = episodeWatchedPendingKeys.contains(episodePendingKey(selectedEpisode))
-        val firstEpisodeInSeason = dedupedEpisodes.minByOrNull { it.episode ?: Int.MAX_VALUE }
+        val firstEpisodeInSeason = dedupedEpisodes.minByOrNull { it.listEpisode ?: Int.MAX_VALUE }
         val hasPreviousEpisodes = selectedEpisode.episode != null &&
-            firstEpisodeInSeason?.episode != null &&
-            selectedEpisode.episode > firstEpisodeInSeason.episode
+            (firstEpisodeInSeason?.listEpisode ?: Int.MAX_VALUE) < (selectedEpisode.listEpisode ?: 0)
 
         EpisodeOptionsOverlay(
             episode = selectedEpisode,
@@ -327,6 +330,10 @@ fun EpisodesRow(
                         optionsEpisode = null
                         onDownload(selectedEpisode)
                     })
+                }
+                queuedEpisode(selectedEpisode)?.let { episode ->
+                    val (label, act) = com.nuvio.tv.ui.components.rememberQueueAction(episode)
+                    add(label to { optionsEpisode = null; act() })
                 }
                 liveTvLines.forEach { (label, action) -> add(label to { optionsEpisode = null; action() }) }
             },

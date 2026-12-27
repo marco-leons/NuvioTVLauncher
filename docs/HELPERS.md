@@ -88,6 +88,9 @@ to change a line, change the KDoc.
   - `ErrorState()`
   - `formatErrorStateMessage()`
   - `buildErrorStateAnnotatedMessage()`
+- `FocusFromStart.kt`
+  - `FocusFromStart`: For a button that can get the highlight in the moment it appears, as when it takes the place of the button just pressed.
+  - `rememberFocusFromStart()`
 - `FocusMarqueeText.kt`
   - `MarqueeIterations`
   - `FocusMarqueeText()`: The same for a text with pictures in it, [inlineContent].
@@ -192,7 +195,7 @@ to change a line, change the KDoc.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioDropDown.kt`
-  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it.
+  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it, or at its end when the menu has notesAtEnd.
   - `NuvioChoiceMenu()`: A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens.
   - `LONG_MENU`: A menu with more rows than this builds them only as they scroll into view ([NuvioLongMenu]).
   - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
@@ -310,6 +313,12 @@ to change a line, change the KDoc.
 - `ProfileEditorTabs.kt`
   - `ProfileEditorTab`
   - `ProfileEditorTabs()`
+- `PromoTile.kt`
+  - `PromoTile()`: A see-through tile of the promo art, for the setup's pages and pop-ups; highlighted it is lit and edged in the slogan's colours.
+  - `PromoChoice()`: One answer as a wide [PromoTile]: a plain [icon], the answer in bold and, under it, [note]: what it does.
+  - `PROMO_PANEL`: The promo art's panel, for the windows of the setup and Setup Sync.
+  - `PROMO_EDGE`
+  - `PROMO_TEXT`
 - `RefreshFilterChip.kt`
   - `RefreshFilterChip()`
 - `RewatchMarker.kt`
@@ -318,10 +327,13 @@ to change a line, change the KDoc.
   - `RewatchPromptOverlay()`: The rewatch question, drawn above whatever is on screen.
 - `ScrollEdgeFade.kt`
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
-  - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
+  - `rowEdgeFade()`: The same for a row that is not lazy: put it before the row's `horizontalScroll`.
+  - `pageRowFade()`: [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do.
+  - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].
   - `listTopFade()`: The same fade for a grid.
   - `listEdgeFade()`: The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
+  - `clearOfFades()`: The items in full view and out of the fades ([fade], in pixels) at the edges with more behind them: where a highlight that the code moves may rest.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SelectedTabFocus.kt`
@@ -351,6 +363,7 @@ to change a line, change the KDoc.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `darkGlassPanel()`: A pop-up as dark, see-through glass over the blurred page, like the side menu with its blur on.
   - `skinCard()`: A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge.
   - `skinPanelAround()`: The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size.
   - `drawFocusGlow()`: The glow round a highlighted card, as rings that fade outwards: nothing is blurred.
@@ -385,7 +398,7 @@ to change a line, change the KDoc.
   - `StreamImportedBadgeChip()`
 - `Synopsis.kt`
   - `SynopsisDescription()`
-  - `SynopsisOverlay()`
+  - `SynopsisOverlay()`: The whole of a description, over the page.
 - `ThemeGlow.kt`
   - `dimGlow()`: Home's Apps-row glow: a dim version of the Live TV guide's glow in colours [a] and [b].
   - `ProfileGlowBackground()`: The profile picker's background: the Apps-row glow in [color] (a profile's colour), fading between colours.
@@ -402,6 +415,10 @@ to change a line, change the KDoc.
   - `computeSlotTops()`
   - `visibleSlotRangeFromTops()`
   - `tvReorderDisabledFocusBorder()`
+- `WatchQueueLine.kt`
+  - `rememberWatchQueue()`: The queue of films and shows: this device's, or on a phone connected to a TV, the TV's.
+  - `rememberQueueAction()`: "Add to Queue" for [title], or "Remove from Queue" while it (or, for a show, an episode of it) waits there; and what it does.
+  - `WatchQueueLine()`: The queue's row in a film's or show's menu; none for what the queue can't hold (null).
 - `WatchedMarker.kt`
   - `WatchedMarker()`
 - `PosterListPickerDialog.kt`
@@ -703,6 +720,8 @@ to change a line, change the KDoc.
 
 - `AppLocaleContext.kt`
   - `withAppLocale()`: Resolves this context against the app's own language setting.
+  - `useAppLocaleForFormats()`: Dates and numbers in the app's own language too.
+  - `languageOnly()`: [locale] and nothing else: what isn't set keeps following the system.
 - `AppLogo.kt`
   - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
 - `EpisodeReleaseDateParser.kt`

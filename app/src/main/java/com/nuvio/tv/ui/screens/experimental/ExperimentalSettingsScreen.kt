@@ -31,7 +31,6 @@ import com.nuvio.tv.ui.screens.settings.SettingsSingleChoiceDialog
 import com.nuvio.tv.ui.screens.settings.SettingsStandaloneScaffold
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /** One part of the app's new features in Experimental › Settings: its [switches], then any other [rows] they need. */
@@ -59,7 +58,7 @@ internal fun ExperimentalSettingsScreen(sections: List<ExperimentalSection> = EX
         Box(Modifier.weight(1f)) {
             LazyColumn(
                 state = listState,
-                modifier = Modifier.fillMaxSize().settingsArrowRoom(listState),
+                modifier = Modifier.fillMaxSize(),
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.lg),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {

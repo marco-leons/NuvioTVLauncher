@@ -167,6 +167,8 @@ fun MobileScaffold(
                 )
             )
         }
+        if (baseRoute == "home" && !com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled)
+            MobileTvButton(Modifier.align(Alignment.TopEnd).padding(top = topInset + NuvioTheme.spacing.sm, end = NuvioTheme.spacing.md))
         if (!liveFullNow) androidx.compose.animation.AnimatedVisibility(
             visible = hasBottomBar(currentRoute),
             modifier = Modifier.align(Alignment.BottomCenter),
@@ -174,6 +176,8 @@ fun MobileScaffold(
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
         ) {
             Column(Modifier.onSizeChanged { barHeight = with(density) { it.height.toDp() } }) {
+                if (baseRoute == "home") MobileTvFoundCard()
+                MobileOnTvBar()
                 MobileCastBar()
                 MobileBottomBar(
                     pages = barItems(pages, ownOrder), selectedRoute = litRoute, moreSelected = litRoute == settingsItem?.route || more.any { it.route == litRoute },

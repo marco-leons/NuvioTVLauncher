@@ -73,6 +73,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.PhoneTvLink
 import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
@@ -113,6 +114,8 @@ fun MusicScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showNowPlaying by remember { mutableStateOf(false) }
+    /** Something was started: its player opens, unless a TV this phone is connected to plays it. */
+    fun played() { if (!PhoneTvLink.state.value.connected) showNowPlaying = true }
     var showSettings by remember { mutableStateOf(false) }
     var showParty by remember { mutableStateOf(false) }
     var showWebDav by remember { mutableStateOf(false) }
@@ -206,7 +209,7 @@ fun MusicScreen(
     fun play(items: List<Song>, index: Int) {
         if (items.isEmpty()) return
         viewModel.play(items, index.coerceIn(0, items.lastIndex))
-        showNowPlaying = true
+        played()
     }
 
     fun openShelfItem(shelf: HomeShelf, index: Int) {
@@ -236,7 +239,7 @@ fun MusicScreen(
             )
         } else if (item.videoId != null) {
             viewModel.playShelfItem(shelf, index)
-            showNowPlaying = true
+            played()
         } else {
             item.browseId?.let { id ->
                 viewModel.openDetail(
@@ -399,7 +402,9 @@ fun MusicScreen(
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
         Column(Modifier.fillMaxSize()) {
-            MusicTopNavigation(
+            // Upright, these pages have only their own name and Back at the top.
+            val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
+            if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
                 playback = playback,
@@ -451,7 +456,7 @@ fun MusicScreen(
                             showWebDav = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showNavidrome -> MusicNavidromeScreen(
@@ -463,7 +468,7 @@ fun MusicScreen(
                             showNavidrome = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showEmby -> MusicEmbyScreen(
@@ -475,7 +480,7 @@ fun MusicScreen(
                             showEmby = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showSources -> MusicSourcesScreen(
@@ -507,10 +512,10 @@ fun MusicScreen(
                         state = state.detail,
                         onBack = viewModel::closeDetail,
                         onPlay = { index ->
-                            viewModel.playDetail(index) { showNowPlaying = true }
+                            viewModel.playDetail(index) { played() }
                         },
                         onShuffle = {
-                            viewModel.shuffleDetail { showNowPlaying = true }
+                            viewModel.shuffleDetail { played() }
                         },
                         pageArt = pageArt,
                         onRetry = {
@@ -526,7 +531,7 @@ fun MusicScreen(
                         onShelfItemClick = ::openShelfItem,
                         onLoadMore = viewModel::loadMoreDetail
                     )
-                    podcast != null -> podcast?.let { show -> PodcastPage(show, onBack = { podcast = null }, onPlayed = { showNowPlaying = true }, pageArt = pageArt) }
+                    podcast != null -> podcast?.let { show -> PodcastPage(show, onBack = { podcast = null }, onPlayed = { played() }, pageArt = pageArt) }
                     // A mood opened from Home or the Search tab, over whichever it was.
                     state.explore.selected != null -> MusicMoodScreen(
                         state = state.explore,
@@ -680,14 +685,14 @@ fun MusicScreen(
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
-                        onStationPlayed = { showNowPlaying = true },
+                        onStationPlayed = { played() },
                         pageArt = pageArt,
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
-                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { showNowPlaying = true })
-                    state.tab == MusicTab.PODCASTS -> PodcastTab(onOpen = { podcast = it }, onPlayed = { showNowPlaying = true })
+                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { played() })
+                    state.tab == MusicTab.PODCASTS -> PodcastTab(onOpen = { podcast = it }, onPlayed = { played() })
                     !state.search.submitted -> MusicMoodBrowser(state.explore.sections, viewModel::openMood)
                     else -> MusicSearchScreen(
                         state = state.search,
@@ -711,7 +716,7 @@ fun MusicScreen(
                             )
                         },
                         onLoadMore = viewModel::loadMoreSearch,
-                        onStationPlayed = { showNowPlaying = true },
+                        onStationPlayed = { played() },
                         onOpenPodcast = { podcast = it },
                         filterFocus = searchFilterFocus,
                         searchFocus = search.iconFocus,

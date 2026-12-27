@@ -10,7 +10,6 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
-import android.content.res.Configuration
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.util.Log
@@ -166,6 +165,8 @@ import com.nuvio.tv.core.player.dismissAutoNextOverlay
 import com.nuvio.tv.core.player.onActivityResult
 import com.nuvio.tv.core.player.onExternalPlayerCoveredApp
 import com.nuvio.tv.core.player.raiseAutoNextOverlayOnReturn
+import com.nuvio.tv.core.util.useAppLocaleForFormats
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.calendar.start
 import android.view.ViewTreeObserver
 import com.nuvio.tv.livetv.record.LiveTvRecordingService
@@ -386,20 +387,14 @@ open class MainActivity : ComponentActivity() {
     @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class)
     override fun getResources(): android.content.res.Resources = com.nuvio.tv.core.util.LanguagePacks.attach(this, super.getResources())
     override fun attachBaseContext(newBase: Context) {
-        val tag = LocaleCache.localeTag.takeIf { it != LocaleCache.UNSET }
+        // Without a language yet (a very early cold start, before Application.onCreate has read it), the system's is used until the next launch.
+        useAppLocaleForFormats()
+        super.attachBaseContext(newBase.withAppLocale())
+    }
 
-        if (!tag.isNullOrEmpty()) {
-            val locale = Locale.forLanguageTag(tag)
-            Locale.setDefault(locale)
-            val config = Configuration(newBase.resources.configuration)
-            config.setLocale(locale)
-            super.attachBaseContext(newBase.createConfigurationContext(config))
-        } else {
-            // Cache not ready yet (very early cold start) — use system locale
-            // The IO coroutine in Application.onCreate will finish before any activity
-            // is usually created, but if not, we just use system locale until next launch
-            super.attachBaseContext(newBase)
-        }
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        useAppLocaleForFormats()
+        super.onConfigurationChanged(newConfig)
     }
 
     @OptIn(ExperimentalFoundationApi::class)
@@ -807,7 +802,7 @@ open class MainActivity : ComponentActivity() {
                     LocalFastHorizontalNavigationEnabled provides mainUiPrefs.fastHorizontalNavigationEnabled,
                     LocalRecompositionHighlighterEnabled provides highlighterEnabled,
                     LocalCardDepthStyle provides mainUiPrefs.cardDepthStyle,
-                    LocalLandscapePosterMode provides (mainUiPrefs.landscapePosterMode && !com.nuvio.tv.mobile.rememberIsMobileView()), // Posters are always vertical on the phone,
+                    LocalLandscapePosterMode provides mainUiPrefs.landscapePosterMode,
                     LocalAlwaysBackdropWithLogo provides mainUiPrefs.alwaysBackdropWithLogo,
                     LocalMemberAccess provides mainUiPrefs.memberAccess,
                     LocalAmbientIdleController provides ambientIdleController,
@@ -952,7 +947,7 @@ open class MainActivity : ComponentActivity() {
                     val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
                         com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)
                     val modernSidebarBlurEnabled =
-                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && // Glass: no live blur
+                        mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && !com.nuvio.tv.mobile.rememberIsPhoneDevice() && // Glass, phones: no live blur
                             android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
                     val hideBuiltInHeadersForFloatingPill = modernSidebarEnabled && !sidebarCollapsed
 
@@ -1126,14 +1121,13 @@ open class MainActivity : ComponentActivity() {
                         when (val deepLink = DeepLinkParser.parse(url)) {
                             is AppDeepLink.Meta -> {
                                 pendingDeepLinkUrl.value = null
+                                com.nuvio.tv.launcher.AreaLinks.closeVideo(navController)
                                 navController.navigate(
                                     Screen.Detail.createRoute(
                                         itemId = deepLink.id,
                                         itemType = deepLink.type
                                     )
-                                ) {
-                                    launchSingleTop = true
-                                }
+                                ) { launchSingleTop = true }
                             }
                             AppDeepLink.DiscoverAsk -> navController.navigate(Screen.DiscoverAsk.route) { launchSingleTop = true }.also { pendingDeepLinkUrl.value = null }
                             is AppDeepLink.Party -> {

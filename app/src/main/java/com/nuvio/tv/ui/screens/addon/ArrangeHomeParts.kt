@@ -60,7 +60,6 @@ import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 private const val PICTURE_WIDTH = 200
@@ -223,7 +222,7 @@ internal fun SortNames(
         onMoveBy = onMoveBy,
         onConfirmMove = { onDrop() },
         onCancelMove = onCancel,
-        modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll),
+        modifier = Modifier.fillMaxSize(),
         scrollState = scroll,
         rowSpacing = NuvioTheme.spacing.md,
         contentPadding = padding,

@@ -29,6 +29,7 @@ import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.domain.model.MetaPreview
@@ -58,6 +59,7 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -126,7 +128,7 @@ class HomeViewModel @Inject constructor(
         private const val HOME_CATALOG_REFRESH_TTL_MS = 15L * 60L * 1000L
         internal const val EXTERNAL_META_PREFETCH_FOCUS_DEBOUNCE_MS = 220L
         internal const val EXTERNAL_META_PREFETCH_ADJACENT_DEBOUNCE_MS = 120L
-        private const val MAX_ENRICHMENT_CACHE_SIZE = 64
+        internal const val MAX_ENRICHMENT_CACHE_SIZE = 64
         private const val MAX_PREFETCH_CACHE_SIZE = 64
         private const val MAX_CW_CACHE_SIZE = 64
 
@@ -210,9 +212,8 @@ class HomeViewModel @Inject constructor(
 
     internal fun addEnrichedPreview(id: String, preview: MetaPreview) {
         _enrichedPreviews.update { current ->
-            val updated = current + (id to preview)
-            if (updated.size <= MAX_ENRICHMENT_CACHE_SIZE) updated
-            else LinkedHashMap(updated).apply { while (size > MAX_ENRICHMENT_CACHE_SIZE) remove(keys.first()) }
+            if (current[id] == preview) return@update current
+            putEnrichedPreviewBounded(current, id, preview)
         }
     }
 
@@ -500,6 +501,7 @@ class HomeViewModel @Inject constructor(
             observeHideWatched()
             observeBuiltInRowChangesPipeline()
             observeAgeLimitPipeline()
+            observeWatchQueueRow()
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
@@ -804,10 +806,10 @@ class HomeViewModel @Inject constructor(
                     }
                 }
         }
-        // When "next up from furthest episode" changes, clear CW caches and retrigger pipeline
+        // When "next up from furthest episode" or a show's playback order changes, clear CW caches and retrigger pipeline
         viewModelScope.launch {
             var initial = true
-            layoutPreferenceDataStore.nextUpFromFurthestEpisode
+            combine(layoutPreferenceDataStore.nextUpFromFurthestEpisode, EpisodeOrders.active, ::Pair).distinctUntilChanged()
                 .collect {
                     if (initial) {
                         initial = false

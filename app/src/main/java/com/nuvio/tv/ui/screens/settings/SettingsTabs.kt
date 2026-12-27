@@ -29,6 +29,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -121,9 +122,11 @@ internal fun <T> SettingsTabStrip(
     val selectedInView = remember { BringIntoViewRequester() }
     // A search result can open a tab past the edge.
     LaunchedEffect(Unit) { selectedInView.bringIntoView() }
+    val scroll = rememberScrollState()
     Row(
         Modifier.fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
+            .rowEdgeFade(scroll, NUVIO_TAB_LIFT_ROOM / 2)
+            .horizontalScroll(scroll)
             .onFocusChanged { rowHasFocus = it.hasFocus }
             .focusGroup()
             // Room for a focused tab to lift without being cut off by the scrolling row.

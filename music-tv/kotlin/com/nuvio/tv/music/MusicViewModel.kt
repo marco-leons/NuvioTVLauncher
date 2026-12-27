@@ -858,7 +858,9 @@ class MusicViewModel @Inject constructor(
     private fun followSpotifyPage(browseId: String) {
         val page = MusicSpotify.open(context, browseId).also { spotifyPage = it }
         detailJob = viewModelScope.launch {
+            var ahead = false
             page.state.collect { shown ->
+                if (!ahead && shown.songs.isNotEmpty()) { ahead = true; MusicSpotify.lookAhead(shown.songs) }
                 val error = when (shown.error) {
                     null -> null
                     is NoSongsFound -> text(R.string.song_filter_none)
@@ -1129,12 +1131,11 @@ class MusicViewModel @Inject constructor(
         MusicPlayer.playQueue(songs, start)
     }
 
-    /** Plays the whole detail page from [startIndex]. */
-    /** [onStarted] runs once something plays: a Spotify song has to be found on YouTube Music first. */
+    /** Plays the whole detail page from [startIndex]; [onStarted] runs when there was something to play. */
     fun playDetail(startIndex: Int, onStarted: () -> Unit) {
         val page = spotifyPage
         if (page != null) {
-            viewModelScope.launch { if (page.play(startIndex)) onStarted() }
+            if (page.play(startIndex)) onStarted()
             return
         }
         val detail = _state.value.detail
@@ -1147,7 +1148,7 @@ class MusicViewModel @Inject constructor(
     fun shuffleDetail(onStarted: () -> Unit) {
         val page = spotifyPage
         if (page != null) {
-            viewModelScope.launch { if (page.shuffle()) onStarted() }
+            if (page.shuffle()) onStarted()
             return
         }
         MusicPlayer.playQueue(_state.value.detail.songs.shuffled())

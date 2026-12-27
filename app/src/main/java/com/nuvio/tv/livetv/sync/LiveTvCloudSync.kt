@@ -14,6 +14,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -25,6 +26,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import org.json.JSONObject
 import java.io.File
 import java.security.MessageDigest
@@ -53,18 +55,19 @@ enum class CloudPrompt {
     BackUp,
     /** This account already has a saved setup, and this TV has a different one. */
     Choose,
-    /** Synced before our server did, and carried over by itself: says so once, and offers the recovery code. */
-    Moved,
-    /** Synced before our server did, but another device was first: this one has to be let in. */
-    LetIn
+    /** Synced before our server did, and carried over by itself: says so once. */
+    Moved
 }
+
+/** The first-run setup's look for a setup this account already saved ([LiveTvCloudSync.lookForSaved]). */
+enum class SavedSetup { LOOKING, FOUND, NONE }
 
 enum class CloudChoice { UseSaved, Combine, Later }
 
 /**
  * Setup Sync: keeps the Nuvio setup the same on every device connected to the same account.
  *
- * The one saved copy is on our own server, locked so that only the person's devices can open it ([SetupVault]). A
+ * The one saved copy is on our own server, encrypted so that only the person's devices can open it ([SetupVault]). A
  * build without that server keeps it as a file in their own Google Drive ([LiveTvDriveSync]).
  *
  * Two copies are combined setting by setting against what both sides agreed on last time, playlists and guides
@@ -127,6 +130,8 @@ class LiveTvCloudSync @Inject constructor(
         // A connection made just now, or one from before the app opened: both arrive here.
         scope.launch { place.account.collect { onAccount(it) } }
         if (vault != null && place.account.value == null) scope.launch { carryOver(vault) }
+        // The first-run setup asks about Setup Sync itself.
+        if (vault != null && !duringSetup) scope.launch { vault.person.collect { if (it != null) joinByItself(vault) } }
         // Portable setup or native VPN backup changed. Per-TV history/status never gets here.
         scope.launch {
             prefs.changes.drop(1).debounce(8_000).collect {
@@ -180,22 +185,33 @@ class LiveTvCloudSync @Inject constructor(
             val first = vault.startQuietly(owner)
             if (first == true) return carriedOver()
             store.edit().remove(KEY_TELL_MOVED).apply()
-            if (first == false) _state.value = _state.value.copy(prompt = CloudPrompt.LetIn)
+            // Another of their devices was first: this one asks to be let in, which shows the one dialog about it.
+            if (first == false) {
+                carriedOver()
+                connect()
+            }
         }.onFailure {
             store.edit().remove(KEY_TELL_MOVED).apply()
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Setup Sync: couldn't carry on from the earlier version yet")
         }
     }
 
+    /**
+     * Someone who syncs on their other devices signed in to Nuvio here: this device joins, and then asks what to do with
+     * its own setup if it has one. Only where Setup Sync was never on or answered: one that was removed, or turned off,
+     * stays out.
+     */
+    private suspend fun joinByItself(vault: SetupVault) {
+        if (!joinsByItself()) return
+        com.nuvio.tv.livetv.startup.AppSettled.awaitDrawn(60_000L)
+        com.nuvio.tv.livetv.data.BackgroundWork.awaitIdle()
+        vault.joinByLogin()
+    }
+
+    private fun joinsByItself() = needsAsking() && store.all.keys.none { it.startsWith(KEY_DECLINED + "vault_") }
+
     /** From now on the choices made for our server count, not the ones from before. */
     private fun carriedOver() = store.edit().apply { syncedBefore().forEach { remove(KEY_ENABLED + it) } }.apply()
-
-    /** The answer to [CloudPrompt.LetIn]. */
-    fun answerLetIn(yes: Boolean) {
-        _state.value = _state.value.copy(prompt = null)
-        carriedOver()
-        if (yes) connect()
-    }
 
     /** [CloudPrompt.Moved] was read. With [turnOff] the new copy is deleted again; this device keeps its setup. */
     fun answerMoved(turnOff: Boolean) {
@@ -275,6 +291,23 @@ class LiveTvCloudSync @Inject constructor(
     fun needsAsking(): Boolean = canSetUp() && place.account.value == null && !place.state.value.connected &&
         (vault == null || syncedBefore().isEmpty()) && !store.getBoolean(KEY_ASKED, false) &&
         store.all.none { (key, value) -> key.startsWith(KEY_DECLINED) && value == true }
+
+    private val _saved = MutableStateFlow(SavedSetup.LOOKING)
+    val saved: StateFlow<SavedSetup> = _saved.asStateFlow()
+
+    /**
+     * Whoever already syncs doesn't have to say so again on a new device: it joins with the Nuvio sign-in alone. What to
+     * do with a setup of its own is then the only question ([CloudPrompt.Choose]). [SavedSetup.NONE]: nothing found, so
+     * the setup asks whether to sync at all.
+     */
+    fun lookForSaved() {
+        _saved.value = SavedSetup.LOOKING
+        scope.launch {
+            val joining = scope.async { vault != null && joinsByItself() && vault.joinByLogin() }
+            val found = withTimeoutOrNull(LOOK_MS) { joining.await() } == true
+            _saved.value = if (found) SavedSetup.FOUND else SavedSetup.NONE
+        }
+    }
 
     /** Setup Sync's page was shown and answered on this device. */
     fun markAsked() = store.edit().putBoolean(KEY_ASKED, true).apply()
@@ -562,9 +595,10 @@ class LiveTvCloudSync @Inject constructor(
             when {
                 remote != null && usable(remote.data) -> {
                     val remoteView = initialUpload(parts.strip(remote.data))
-                    val merged = withEnabledValues(
-                        mergeSetups(readBase(uid), parts.freshen(local, remoteView), remoteView, removedHere),
-                        local, remoteView
+                    val base = readBase(uid)
+                    val merged = VpnListGuard.keep(
+                        withEnabledValues(mergeSetups(base, parts.freshen(local, remoteView), remoteView, removedHere), local, remoteView),
+                        base, local, remoteView, AccountSwitches.turningOn(SharingPolicy.current, SyncPart.VPN.name)
                     )
                     val changedHere = merged.toString() != local.toString()
                     if (changedHere) {
@@ -800,6 +834,7 @@ class LiveTvCloudSync @Inject constructor(
         MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
 
     private companion object {
+        private const val LOOK_MS = 20_000L
         private const val RETURN_CHECK_GAP_MS = 2 * 60_000L
         private const val KEY_ENABLED = "enabled_"
         private const val KEY_DECLINED = "declined_"

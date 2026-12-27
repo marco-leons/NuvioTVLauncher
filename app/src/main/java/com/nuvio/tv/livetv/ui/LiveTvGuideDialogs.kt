@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.ui.components.nuvioFieldLook
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import androidx.compose.runtime.getValue
@@ -48,6 +49,7 @@ import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.descriptionText
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
@@ -307,10 +309,11 @@ internal fun ProgramInfoDialog(
         ReadableDescription(p?.descriptionText?.takeIf { it.isNotBlank() } ?: stringResource(R.string.iptv_gx_no_description), scroll, size = LiveType.Title, maxLines = 12)
         Spacer(Modifier.height(18.dp))
         // Scrolls sideways if the buttons don't all fit.
+        val buttons = rememberScrollState()
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             // clip-check: ok: its buttons keep their size when highlighted
-            modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())
+            modifier = Modifier.rowEdgeFade(buttons).horizontalScroll(buttons)
         ) {
             val live = schedule == null && block != null && now >= block.startMs && now < block.stopMs
             val archive = p != null && p.stopMs <= now && CatchupUrlBuilder.isAvailable(target.channel, p, now)
@@ -464,14 +467,15 @@ internal fun TextInputDialog(
     confirmLabel: String,
     onDismiss: () -> Unit,
     onConfirm: (String) -> Unit,
-    numeric: Boolean = false
+    numeric: Boolean = false,
+    maxLength: Int = Int.MAX_VALUE
 ) {
     var text by remember { mutableStateOf(initial) }
     val fieldFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss) {
         LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
-        LiveTextField(value = text, onValueChange = { text = it }, hint = hint, focusRequester = fieldFocus, numeric = numeric, onDone = { onConfirm(text) })
+        LiveTextField(value = text, onValueChange = { text = it.take(maxLength) }, hint = hint, focusRequester = fieldFocus, numeric = numeric, onDone = { onConfirm(text) })
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             LiveFocusRow(onClick = { onConfirm(text) }) { f -> LiveText(confirmLabel, color = focusedTextColor(f)) }

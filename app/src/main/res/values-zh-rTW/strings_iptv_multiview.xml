@@ -69,12 +69,12 @@
     <string name="iptv_multiview_error_gone">"此串流無法使用。請嘗試其他頻道。"</string>
     <string name="iptv_multiview_error_provider_trouble">"供應商發生問題。請稍後再試。"</string>
     <string name="iptv_multiview_error_provider_failed">"供應商無法開啟此串流。請重試。"</string>
-    <string name="iptv_multiview_error_decode">"此電視無法同時解碼此串流和其他串流。請移除一個窗格或選擇其他頻道。"</string>
+    <string name="iptv_multiview_error_decode">"此裝置無法同時解碼此串流和其他串流。請移除一個窗格或選擇其他頻道。"</string>
     <string name="iptv_multiview_error_drm">"無法解鎖此受保護的頻道。請嘗試其他頻道。"</string>
     <string name="iptv_multiview_error_unreachable">"無法連上此串流。請檢查連線或重試。"</string>
     <string name="iptv_multiview_error_failed">"無法播放此串流。請重試或選擇其他頻道。"</string>
     <string name="iptv_multiview_error_lost">"與此串流的連線已中斷。請重試或選擇其他頻道。"</string>
-    <string name="iptv_multiview_error_start">"此電視無法啟動此串流。請嘗試其他頻道。"</string>
+    <string name="iptv_multiview_error_start">"此裝置無法啟動此串流。請嘗試其他頻道。"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_hint_nutube">"OK：在 P%1$d 播放 · 返回：關閉"</string>
     <string name="iptv_multiview_queue_added_nutube">"已新增到多畫面（%1$d / %2$d）。請用 nuTube 頂部的多畫面按鈕開啟。"</string>

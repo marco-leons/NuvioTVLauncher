@@ -205,6 +205,7 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
         val streamArgs = backStackEntry.arguments
         val streamTitle = streamArgs?.getString("contentId")?.takeIf { it.isNotBlank() } ?: streamArgs?.getString("videoId")
         if (!ageLimitAllows(streamTitle, streamArgs?.getString("contentType")) { navController.popBackStack() }) return@composable
+        if (com.nuvio.tv.mobile.playsOnTv(navController, backStackEntry)) return@composable
         val streamSavedState = backStackEntry.savedStateHandle
         val restoreSourceSelection by streamSavedState.getStateFlow(
             SOURCE_SELECTION_RESTORE_STATE_KEY, false

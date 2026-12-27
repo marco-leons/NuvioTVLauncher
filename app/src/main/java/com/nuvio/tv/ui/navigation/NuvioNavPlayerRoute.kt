@@ -82,7 +82,11 @@ import com.nuvio.tv.music.MusicVideoSession
 import kotlinx.coroutines.flow.first
 import com.nuvio.tv.youtube.SponsorBlockUi
 import com.nuvio.tv.youtube.SponsorSkipCard
+import com.nuvio.tv.youtube.NuTubeChatSheet
 import com.nuvio.tv.youtube.YouTubeChatOverlay
+import com.nuvio.tv.youtube.sendChat
+import com.nuvio.tv.youtube.startChat
+import com.nuvio.tv.youtube.stopChat
 import com.nuvio.tv.youtube.YouTubePlayerPanel
 import com.nuvio.tv.youtube.YouTubeUpNext
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
@@ -287,6 +291,7 @@ internal fun NavGraphBuilder.playerDestination(
         )
     ) { backStackEntry ->
         if (!ageLimitAllows(backStackEntry.arguments?.getString("contentId"), backStackEntry.arguments?.getString("contentType")) { navController.popBackStack() }) return@composable
+        if (com.nuvio.tv.mobile.playsOnTv(navController, backStackEntry)) return@composable
         fun popBackToStream(): Boolean {
             val autoPlayNavigation = backStackEntry.arguments
                 ?.getString("autoPlayNav")
@@ -347,6 +352,7 @@ internal fun NavGraphBuilder.playerDestination(
         // The same view model the player screen uses, so the card can follow the playback position.
         val upNextPlayerVm: com.nuvio.tv.ui.screens.player.PlayerViewModel =
             androidx.hilt.navigation.compose.hiltViewModel()
+        com.nuvio.tv.ui.screens.player.TvLinkPlayerHook(upNextPlayerVm)
 
         val ytPlayerVm: com.nuvio.tv.youtube.YouTubePlayerViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 
@@ -402,13 +408,33 @@ internal fun NavGraphBuilder.playerDestination(
         androidx.compose.runtime.DisposableEffect(upNextVideoId) {
             onDispose {
                 SponsorBlockUi.clear()
-                ytPlayerVm.stopChat()
             }
+        }
+        // The chat is followed only while it can be seen: over the video, or on the page under an upright one.
+        val chatUnder = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val chatSheetOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        val chatWriting = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
+        // By touch the chat opens beside or under the video, with a box to write in; a TV has it over the video.
+        val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val openChat = {
+            chatSheetOn.value = true
+            upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
+        }
+        androidx.lifecycle.compose.LifecycleStartEffect(ytState.info?.liveChatKey, chatOn.value || chatUnder.value || chatSheetOn.value) {
+            if (chatOn.value || chatUnder.value || chatSheetOn.value) ytPlayerVm.startChat()
+            onStopOrDispose { ytPlayerVm.stopChat() }
         }
         // nuTube carries on when you leave a video with Background Audio or Picture-in-Picture.
         com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
-        PlayerScreen(
+        // TV: the row of other videos under the player's buttons
+        val moreVideos = androidx.compose.runtime.remember(ytState.related) { com.nuvio.tv.youtube.playerRowVideos(ytState.related) }
+        val moreVideosRow = if (upNextVideoId == null || youtubeVm == null || musicVideo) null else com.nuvio.tv.youtube.NuTubePlayerRowSource(moreVideos, ytPlayerVm::loadRelated, ytState.relatedRows, ytPlayerVm::loadMoreRelated) { item ->
+            youtubeVm.start(item, ytState.related) { picked ->
+                navController.navigate(youtubeStartRoute(picked)) { popUpTo(backStackEntry.destination.id) { inclusive = true } }
+            }
+        }
+        CompositionLocalProvider(com.nuvio.tv.youtube.LocalNuTubePlayerRow provides moreVideosRow) { PlayerScreen(
             previewKeyHook = hook@{ e ->
                 val key = e.key
                 val confirm = key == androidx.compose.ui.input.key.Key.DirectionCenter ||
@@ -477,15 +503,10 @@ internal fun NavGraphBuilder.playerDestination(
                 )
             }) else null,
             onYouTubeChat = if (ytState.info?.liveChatKey != null) ({
-                if (!chatOn.value) {
-                    // First press: show the chat and its settings together, so changes are visible.
+                if (touch) openChat() else {
+                    // The chat and its menu together, so changes are visible; Hide is in the menu.
                     chatOn.value = true
                     chatSettingsOn.value = true
-                    ytPlayerVm.startChat()
-                } else {
-                    chatOn.value = false
-                    chatSettingsOn.value = false
-                    ytPlayerVm.stopChat()
                 }
             }) else null,
             // The YouTube page has to be underneath for the panel and buttons to work.
@@ -504,7 +525,8 @@ internal fun NavGraphBuilder.playerDestination(
             onYouTubeSubscribe = if (upNextVideoId != null) ({ ytPlayerVm.toggleSubscribe() }) else null,
             onYouTubeLike = if (upNextVideoId != null) ({ ytPlayerVm.toggleLike() }) else null,
             onYouTubeDislike = if (upNextVideoId != null) ({ ytPlayerVm.toggleDislike() }) else null,
-            onYouTubeComments = if (upNextVideoId != null) ({
+            // A live stream has its chat instead.
+            onYouTubeComments = if (upNextVideoId != null && ytState.info?.liveChatKey == null) ({
                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments)
             }) else null,
             onYouTubeSavePlaylist = if (upNextVideoId != null) ({
@@ -526,16 +548,24 @@ internal fun NavGraphBuilder.playerDestination(
                         youtubeVm.openChannel(id, name)
                         navController.popBackStack()
                     }
+                    androidx.compose.runtime.DisposableEffect(Unit) {
+                        chatUnder.value = true
+                        onDispose { chatUnder.value = false }
+                    }
+                    val chat = ytPlayerVm.chat.collectAsState()
                     com.nuvio.tv.youtube.NuTubeUprightPage(
+                        chat = { chat.value },
                         state = ytState,
                         fallbackTitle = playerUi.title,
                         actions = com.nuvio.tv.youtube.NuTubeUprightActions(
                             onLoadRelated = ytPlayerVm::loadRelated,
+                            onLoadComments = { ytPlayerVm.loadComments() },
                             onChannel = { ytState.info?.let { info -> info.channelId?.let { openChannel(it, info.author) } } },
                             onSubscribe = ytPlayerVm::toggleSubscribe,
                             onLike = ytPlayerVm::toggleLike,
                             onDislike = ytPlayerVm::toggleDislike,
                             onComments = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments) },
+                            onChat = openChat,
                             onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
                             onDownload = if (ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
                             onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
@@ -577,7 +607,8 @@ internal fun NavGraphBuilder.playerDestination(
                     )
                     if (ytState.info?.isLive == true && (playerUi.showControls || !playerUi.isPlaying)) {
                         com.nuvio.tv.youtube.YouTubeLiveBadge(
-                            androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.TopStart)
+                            androidx.compose.ui.Modifier.align(androidx.compose.ui.Alignment.TopStart),
+                            besideBack = touch
                         )
                     }
                     SponsorSkipCard()
@@ -595,9 +626,21 @@ internal fun NavGraphBuilder.playerDestination(
                                 chatAppearance.value = updated
                                 com.nuvio.tv.youtube.saveChatAppearance(updated, playerContext)
                             },
+                            onWrite = { chatSettingsOn.value = false; chatWriting.value = true },
+                            onHide = { chatSettingsOn.value = false; chatOn.value = false },
                             onClose = { chatSettingsOn.value = false }
                         )
                     }
+                    // Closes once YouTube took the message; until then the words stay in it.
+                    if (chatWriting.value) com.nuvio.tv.livetv.ui.TextInputDialog(
+                        title = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_chat_write),
+                        initial = "",
+                        hint = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_live_chat),
+                        confirmLabel = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nutube_comment_send),
+                        onDismiss = { chatWriting.value = false },
+                        onConfirm = { words -> ytPlayerVm.sendChat(words) { chatWriting.value = false } },
+                        maxLength = com.nuvio.tv.youtube.CHAT_MESSAGE_LENGTH
+                    )
                     if (downloadOpen.value) com.nuvio.tv.youtube.NuTubeDownloadSheet(
                         com.nuvio.tv.youtube.YtDownloadTarget(
                             videoId = upNextVideoId,
@@ -609,7 +652,13 @@ internal fun NavGraphBuilder.playerDestination(
                         ),
                         youtubeVm
                     ) { downloadOpen.value = false }
-                    if (playerUi.showYouTubePanel) {
+                    val closePanel = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnDismissTransientOverlay) }
+                    // Closed by whatever closed the panel it stands in for.
+                    androidx.compose.runtime.LaunchedEffect(playerUi.showYouTubePanel) { if (!playerUi.showYouTubePanel) chatSheetOn.value = false }
+                    if (playerUi.showYouTubePanel && chatSheetOn.value) {
+                        val chat by ytPlayerVm.chat.collectAsState()
+                        NuTubeChatSheet(chat, ytState.posting, { words, done -> ytPlayerVm.sendChat(words, done) }, closePanel)
+                    } else if (playerUi.showYouTubePanel) {
                         YouTubePlayerPanel(
                             videoId = upNextVideoId,
                             viewModel = ytPlayerVm,
@@ -774,6 +823,11 @@ internal fun NavGraphBuilder.playerDestination(
             },
             onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                 val args = backStackEntry.arguments
+                if (exitReason == null || exitReason == PlayerExitReason.DiscoverMixNext) upNextPlayerVm.takeQueuedNext()?.let { next ->
+                    discoverMixNav.backPressed(args?.getString("contentId"), watched = true) // The Mix under it, if any, waits
+                    navController.playQueued(next, closing = postPlayRecommendationPopUpRoute(navController.previousBackStackEntry?.destination?.route))
+                    return@PlayerScreen
+                }
                 if (discoverMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
                 // A video that ends by itself carries on with the next one, if autoplay is on.
                 val endedYouTubeId = args?.getString("contentId")
@@ -983,7 +1037,7 @@ internal fun NavGraphBuilder.playerDestination(
                     }
                 }
             }
-        )
+        ) }
     }
 }
 

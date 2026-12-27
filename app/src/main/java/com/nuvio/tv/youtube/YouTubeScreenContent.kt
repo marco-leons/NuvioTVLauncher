@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.mobile.MobileNuTubePages
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -148,6 +149,9 @@ internal fun Content(
         // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
         account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCheckSignIn, onCancelSignIn)
+
+        // A phone's channel page keeps its header while one of its tabs loads.
+        upright && state.channel?.homeRows != null -> MobileNuTubePages(phonePages, page, queueRow, viewModel, onPlay, phoneTopTick, header)
 
         state.loading || com.nuvio.tv.launcher.NuTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }
@@ -321,14 +325,16 @@ internal fun Content(
                         CompositionLocalProvider(LocalBringIntoViewSpec provides rememberNuTubeRowScroll(defaultBringIntoViewSpec, rowState, FOCUS_ROOM)) { // Home's: the card stays at the row's start
                         LazyRow(
                             // A channel's first row sits on its picture, where a fade in the page's colour shows as a dark patch.
-                            modifier = (if (header != null && rowIndex == 0) Modifier.tabStripEdgeFade(rowState) else Modifier.nuTubeRowEndFade(rowState)).feedRow(nav, rowKey, feedScope),
+                            modifier = (if (header != null && rowIndex == 0) Modifier.rowEdgeFade(rowState) else Modifier.nuTubeRowEndFade(rowState)).feedRow(nav, rowKey, feedScope),
                             state = rowState,
                             // Room for the highlighted card to grow without being clipped by the row.
                             contentPadding = PaddingValues(horizontal = FOCUS_ROOM, vertical = FOCUS_ROOM),
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
+                            // A row of Shorts has upright cards, as on Subscriptions.
+                            val tall = row.items.all { it.isShorts }
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (isQueue) playQueueFocus else if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(if (tall) usualCardWidth * SHORT_CARD_SHARE else usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (isQueue) playQueueFocus else if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, tall = tall, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on

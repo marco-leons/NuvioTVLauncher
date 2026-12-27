@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Pranešimai</string>
+    <string name="phone_alerts_starts">Prasideda %1$s</string>
+    <string name="phone_alerts_starts_on">Prasideda %1$s per %2$s</string>
+    <string name="phone_alerts_allow">Leisti pranešimus</string>
+    <string name="phone_alerts_allow_sub">„Android“ juos blokuoja šiai programai. Bakstelėkite, kad atidarytumėte jos nustatymus.</string>
+    <string name="phone_alerts_shows">Laidos</string>
+    <string name="phone_alerts_shows_sub">Likus 5 minutėms iki laidos su priminimu arba naujos serialo, kurio varpelis įjungtas, serijos.</string>
+    <string name="phone_alerts_games">Rungtynės</string>
+    <string name="phone_alerts_games_sub">Prieš jūsų komandų rungtynes arba rungtynes su priminimu. Kiek anksčiau, pasirenkama sporto nustatymuose.</string>
+    <string name="phone_alerts_twitch_sub">Kai jūsų sekamas kanalas pradeda tiesioginę transliaciją. Gali vėluoti iki 15 minučių arba ilgiau, kol telefonas miega.</string>
+    <string name="phone_alerts_twitch_signed_out">Prisijunkite prie „Twitch“ per „nuTube“ šiame telefone, kad sužinotumėte, kada sekamas kanalas transliuoja tiesiogiai.</string>
+    <string name="phone_alerts_live">%1$s transliuoja tiesiogiai</string>
+    <string name="phone_alerts_connect_tv">Prijungti televizorių</string>
+    <string name="phone_alerts_connect_tv_sub">Tada galioja ir televizoriaus priminimai bei komandos, o bakstelėjus pranešimą jis atidaromas ten.</string>
+    <string name="phone_alerts_open_tv">Atidaryti televizoriuje</string>
+    <string name="phone_alerts_watch_here">Žiūrėti čia</string>
+    <string name="phone_alerts_opening">Atidaroma televizoriuje</string>
+    <string name="phone_alerts_no_tv">Televizorius neatsakė, todėl atidaroma čia</string>
+</resources>

@@ -263,6 +263,7 @@ class ProfileManager internal constructor(
         KidsTime.forget(context, profileId)
         com.nuvio.tv.core.badges.BadgeNews.forget(context, profileId)
         com.nuvio.tv.livetv.ondemand.NewEpisodeShows.forget(context, profileId)
+        com.nuvio.tv.core.player.WatchQueue.forget(context, profileId)
         if (profileId == 1) return
 
         VpnPlaybackProtection.removeUserProfile(profileId)

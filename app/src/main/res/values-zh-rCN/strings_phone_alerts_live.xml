@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">通知</string>
+    <string name="phone_alerts_starts">%1$s 开始</string>
+    <string name="phone_alerts_starts_on">%1$s 在 %2$s 开始</string>
+    <string name="phone_alerts_allow">允许通知</string>
+    <string name="phone_alerts_allow_sub">Android 正在阻止此应用的通知。点按可打开其设置。</string>
+    <string name="phone_alerts_shows">节目</string>
+    <string name="phone_alerts_shows_sub">在设有提醒的节目，或已开启铃铛的剧集新一集开始前 5 分钟。</string>
+    <string name="phone_alerts_games">比赛</string>
+    <string name="phone_alerts_games_sub">在您的球队比赛或设有提醒的比赛开始前。提前多久可在体育设置中选择。</string>
+    <string name="phone_alerts_twitch_sub">您关注的频道开播时。可能延迟最多 15 分钟，手机休眠时会更久。</string>
+    <string name="phone_alerts_twitch_signed_out">在此手机的 nuTube 中登录 Twitch，即可在您关注的频道开播时收到通知。</string>
+    <string name="phone_alerts_live">%1$s 正在直播</string>
+    <string name="phone_alerts_connect_tv">连接您的电视</string>
+    <string name="phone_alerts_connect_tv_sub">电视上的提醒和球队也会计入，点按通知会在电视上打开。</string>
+    <string name="phone_alerts_open_tv">在电视上打开</string>
+    <string name="phone_alerts_watch_here">在此观看</string>
+    <string name="phone_alerts_opening">正在您的电视上打开</string>
+    <string name="phone_alerts_no_tv">电视没有响应，因此在此打开</string>
+</resources>

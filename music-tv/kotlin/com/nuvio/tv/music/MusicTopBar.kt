@@ -65,12 +65,12 @@ import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioTabRow
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.NuTubeSearchBox
 import com.nuvio.tv.youtube.NuTubeSearchState
 import com.nuvio.tv.youtube.NuTubeSearchSuggestions
-import com.nuvio.tv.youtube.tabStripEdgeFade
 
 private val MusicTopTabs = listOf(
     MusicTab.HOME to R.string.music_tab_home,
@@ -170,7 +170,7 @@ internal fun MusicTopNavigation(
                 modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
             ) else
             // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
-            NuvioTabRow(Modifier.weight(1f).tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
+            NuvioTabRow(Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
                 shownTabs.forEach { (tab, label) ->
                     NuvioTab(
                         stringResource(label),

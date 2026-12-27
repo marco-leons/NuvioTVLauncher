@@ -31,6 +31,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     fun removeData() {
         removed = true
         job.cancel()
+        MusicSaver.finish()
     }
     fun name(base: String) = "${base}_p$profile"
     val localMusicRepository by lazy { LocalMusicRepositoryStore(this) }
@@ -59,7 +60,6 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicSettings by lazy { MusicSettingsStore(profile, job) }
     val musicShareServerManager by lazy { MusicShareServerManagerStore(this) }
     val musicSpotify by lazy { MusicSpotifyStore(this) }
-    val musicSpotifyImport by lazy { MusicSpotifyImportStore(this) }
     val musicSpotifyWebSession by lazy { MusicSpotifyWebSessionStore(this) }
     val musicStreamResolver by lazy { MusicStreamResolverStore(this) }
     val musicWebDav by lazy { MusicWebDavStore(this) }
@@ -68,11 +68,12 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     // keystore must not take IPTV or the personal file picker down with it.
     fun prepare(app: Context) {
         MusicImport.run(app, this)
+        musicSpotify.app = app
         MusicHomeRows.init(app)
         MusicHomeRows.useProfile(profile)
         MusicHomePins.init(app)
         prepareRadio(app)
-        for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
+        for (store in listOf("nuvio_music_queue", "nuvio_music_queue_playhead", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_listenbrainz_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)
@@ -143,7 +144,6 @@ internal val MusicSecurePreferences get() = library.musicSecurePreferences
 val MusicSettings get() = library.musicSettings
 val MusicShareServerManager get() = library.musicShareServerManager
 internal val MusicSpotify get() = library.musicSpotify
-val MusicSpotifyImport get() = library.musicSpotifyImport
 val MusicSpotifyWebSession get() = library.musicSpotifyWebSession
 val MusicStreamResolver get() = library.musicStreamResolver
 val MusicWebDav get() = library.musicWebDav

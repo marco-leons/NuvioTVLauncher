@@ -420,7 +420,7 @@ fun PlayerScreen(
             viewModel.onEvent(PlayerEvent.OnDismissSkipIntro)
         } else if (uiState.postPlayMode is PostPlayMode.StillWatching) {
             viewModel.onEvent(PlayerEvent.OnDismissStillWatchingPrompt)
-        } else if (com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) { // Fork: a phone's nuTube full screen goes back to upright
+        } else if (viewModel.isYouTubePlayback() && com.nuvio.tv.youtube.NuTubeUpright.back()) { // Fork: a phone's nuTube video leaves full screen, then goes on in the small window
             viewModel.hideControls()
         } else if (uiState.showControls) {
             viewModel.hideControls()
@@ -494,7 +494,7 @@ fun PlayerScreen(
             when (event) {
                 Lifecycle.Event.ON_PAUSE -> {
                     // Going to the phone's home screen keeps playing in a picture-in-picture window
-                    if (!com.nuvio.tv.mobile.MobileMode.pipReady) viewModel.pauseForLifecycle()
+                    if (!com.nuvio.tv.mobile.MobileMode.pipReady && !com.nuvio.tv.mobile.PhoneFilmWindow.keeps(viewModel)) viewModel.pauseForLifecycle()
                 }
                 Lifecycle.Event.ON_STOP -> {
                     // This back stack entry also stops when the player is navigated away from or
@@ -558,13 +558,13 @@ fun PlayerScreen(
     // A phone plays in landscape, and goes back to however it was held when the player closes
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     // Full screen on a phone (no status or navigation bar), and a picture-in-picture window when the app is left
-    // nuTube upright (NuTubeUpright.kt): the phone turns as it is held; sideways is full screen, upright shows the
-    // video at the top. Otherwise a phone always plays full screen in landscape.
-    val uprightSetting = phoneDevice && viewModel.isYouTubePlayback() && remember { com.nuvio.tv.youtube.NuTubeUpright.enabled(context) }
-    com.nuvio.tv.mobile.MobileFullscreenLandscape(active = !uprightSetting)
+    // Upright (NuTubeUpright.kt, MobileFilmUpright.kt): the phone turns as it is held; sideways is full screen, upright
+    // shows the video at the top. Films open sideways. nuTube with that switched off always plays in landscape.
+    val uprightSetting = phoneDevice && remember { !viewModel.isYouTubePlayback() || com.nuvio.tv.youtube.NuTubeUpright.enabled(context) }
+    com.nuvio.tv.mobile.MobileFullscreenLandscape(active = !uprightSetting); com.nuvio.tv.mobile.PhoneSideRelease(uprightSetting, { com.nuvio.tv.youtube.NuTubeUpright.sideways }) { com.nuvio.tv.youtube.NuTubeUpright.sideways = null }
     val uprightNow = uprightSetting &&
         androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
-    remember { if (!com.nuvio.tv.mobile.MobileMode.hold) com.nuvio.tv.youtube.NuTubeUpright.sideways = null } // Kept from one video to the next
+    remember { if (!com.nuvio.tv.mobile.MobileMode.hold) com.nuvio.tv.youtube.NuTubeUpright.sideways = true.takeUnless { viewModel.isYouTubePlayback() || viewModel.playbackTimeline.value.duration > 0L } } // Kept from one video to the next; back from the small window a film is as the phone is held
     com.nuvio.tv.mobile.MobileFullscreenFollowRotation(active = uprightSetting, fullScreen = !uprightNow, sideways = com.nuvio.tv.youtube.NuTubeUpright.sideways)
     val playerPanelOpen = uiState.showYouTubePanel || uiState.showAudioOverlay || uiState.showSubtitleOverlay || uiState.showSubtitleStylePanel ||
         uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog || uiState.showChaptersPanel || uiState.showStreamInfoOverlay ||
@@ -666,7 +666,7 @@ fun PlayerScreen(
     com.nuvio.tv.youtube.NuTubeUprightFrame(
         enabled = uprightSetting,
         upright = uprightNow,
-        details = youtubeUprightPage,
+        details = if (viewModel.isYouTubePlayback()) youtubeUprightPage else ({ com.nuvio.tv.mobile.MobileFilmPage(viewModel) }),
     ) {
     Box(
         modifier = Modifier
@@ -679,9 +679,9 @@ fun PlayerScreen(
             .then(if (nuTubeTouch != null) Modifier else Modifier.mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) })) // Tap shows or hides the controls, double-tap skips 10s on a phone
             .nuTubeFullScreenDrag( // Fork: drag up for full screen, down to leave it or for the small window
                 enabled = uprightSetting && !playerPanelOpen, upright = uprightNow,
-                canShrink = { onYouTubeCarryOn != null && viewModel.playbackTimeline.value.let { it.duration > 0 && !it.isLive } },
-                onDrag = { nuTubeTouch?.slowDown() },
-                onSmall = { com.nuvio.tv.youtube.NuTubeBackground.shrunk(context, uiState.isPlaying); onYouTubeCarryOn?.invoke(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) }
+                canShrink = { if (viewModel.isYouTubePlayback()) onYouTubeCarryOn != null && viewModel.playbackTimeline.value.duration > 0 else com.nuvio.tv.mobile.PhoneFilmWindow.canShrink(viewModel) },
+                onDrag = { nuTubeTouch?.slowDown() }, onReady = { if (viewModel.isYouTubePlayback()) com.nuvio.tv.youtube.NuTubeBackground.getReady(context, viewModel.youtubeVideoId()) },
+                onSmall = { if (!viewModel.isYouTubePlayback()) com.nuvio.tv.mobile.PhoneFilmWindow.shrink(context, viewModel) else com.nuvio.tv.youtube.NuTubeHandoff.toWindow(context, activity, viewModel.youtubeVideoId(), uiState.isPlaying, onYouTubeCarryOn) }
             )
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // nuTube
@@ -1159,7 +1159,7 @@ fun PlayerScreen(
         val fallbackSubtitleLiftPx = with(LocalDensity.current) { SUBTITLE_CONTROLS_LIFT.toPx() }
         val playerSurfaceModifier = Modifier
             .align(Alignment.TopEnd)
-            .padding(end = postPlayRecommendationPlayerPadding, top = postPlayRecommendationPlayerPadding)
+            .padding(end = postPlayRecommendationPlayerPadding + com.nuvio.tv.youtube.nuTubeSideRoom(uiState), top = postPlayRecommendationPlayerPadding)
             .fillMaxWidth(postPlayRecommendationPlayerWidth)
             // A phone is wider than 16:9: a 16:9 box as wide as its screen lost the picture's top and bottom.
             .then(if (phoneDevice && !uprightNow && postPlayRecommendationPlayerWidth >= 0.999f) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))
@@ -1349,7 +1349,7 @@ fun PlayerScreen(
             },
             progress = uiState.loadingProgress.takeUnless { uiState.isEpisodeAutoPlaySearching },
             modifier = Modifier
-                .fillMaxSize()
+                .then(if (uprightNow) Modifier.fillMaxWidth().aspectRatio(16f / 9f) else Modifier.fillMaxSize()) // Fork: over an upright nuTube video, not the page or comments under it
                 .zIndex(2f)
         )
         if (uiState.playbackIssueReportsEnabled &&
@@ -1372,14 +1372,14 @@ fun PlayerScreen(
         }
 
         PauseOverlay(
-            visible = uiState.showPauseOverlay && uiState.error == null &&
+            visible = uiState.showPauseOverlay && !uprightNow && uiState.error == null &&
                 !uiState.showLoadingOverlay && !postPlayRecommendationState.isVisible,
             onClose = { viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay) },
             title = uiState.title,
             logo = uiState.logo,
             episodeTitle = uiState.currentEpisodeTitle,
-            season = uiState.currentSeason,
-            episode = uiState.currentEpisode,
+            season = uiState.shownEpisode.first,
+            episode = uiState.shownEpisode.second,
             year = uiState.releaseYear,
             type = uiState.contentType,
             description = uiState.description,
@@ -1404,12 +1404,12 @@ fun PlayerScreen(
                 .zIndex(2.6f)
                 .then(playerControlsDim)
         )
-
         if (nuTubeTouch != null && !inPip) NuTubeTouchHints(nuTubeTouch)
+        if (uprightNow && !inPip) com.nuvio.tv.youtube.NuTubeUprightOver(uiState, viewModel, Modifier.align(Alignment.TopCenter).zIndex(2.8f))
         if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
-            onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) exitPlayer() },
+            onBack = { if (playerPanelOpen) handleBackPress() else if (!viewModel.isYouTubePlayback() || !com.nuvio.tv.youtube.NuTubeUpright.back()) exitPlayer() },
             upright = uprightNow,
-            onFullScreen = if (!uprightSetting || playerPanelOpen) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) }), cast = viewModel.castPick(exitPlayer)
+            onFullScreen = if (!uprightSetting || playerPanelOpen || (playerControlsVisible && (uprightNow || viewModel.isYouTubePlayback()))) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) }), cast = viewModel.castPick(exitPlayer)
         )
 
         if (uiState.playerStatsHudEnabled && uiState.playerStatsHudButtonAvailable && uiState.error == null) {
@@ -1454,10 +1454,10 @@ fun PlayerScreen(
         // Dead-link card: the link that is playing stopped like a placeholder.
         DeadLinkOverlay(
             visible = uiState.deadLinkCardVisible && uiState.error == null,
+            keepsStopping = uiState.deadLinkCardStops,
             onPlayNextBest = { viewModel.onEvent(PlayerEvent.OnDeadLinkPlayNextBest) },
             onKeepWatching = { viewModel.onEvent(PlayerEvent.OnDeadLinkKeepWatching) },
-            modifier = Modifier
-                .align(Alignment.BottomEnd)
+            modifier = Modifier.align(Alignment.BottomEnd)
                 .padding(end = 26.dp, bottom = if (uiState.showControls) 122.dp else 30.dp)
                 .zIndex(2.1f)
         )
@@ -1588,7 +1588,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        val showClockOverlay = uiState.showControls && !uprightNow && // Fork: no room in the upright nuTube video
+        val showClockOverlay = uiState.showControls && !uprightNow && !(phoneDevice && showYouTubeButton) && // Fork: no room in the upright nuTube video, nor beside a phone's buttons
             uiState.osdClockEnabled &&
             uiState.error == null &&
             !uiState.showLoadingOverlay &&

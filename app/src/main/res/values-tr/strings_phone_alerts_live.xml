@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Bildirimler</string>
+    <string name="phone_alerts_starts">Başlangıç: %1$s</string>
+    <string name="phone_alerts_starts_on">Başlangıç: %1$s, %2$s</string>
+    <string name="phone_alerts_allow">Bildirimlere İzin Ver</string>
+    <string name="phone_alerts_allow_sub">Android bu uygulama için bildirimleri engelliyor. Ayarlarını açmak için dokunun.</string>
+    <string name="phone_alerts_shows">Programlar</string>
+    <string name="phone_alerts_shows_sub">Hatırlatıcılı bir programdan veya zili açık bir dizinin yeni bölümünden 5 dakika önce.</string>
+    <string name="phone_alerts_games">Maçlar</string>
+    <string name="phone_alerts_games_sub">Takımlarınız oynamadan veya hatırlatıcılı bir maçtan önce. Ne kadar önce olacağı Spor ayarlarında seçilir.</string>
+    <string name="phone_alerts_twitch_sub">Takip ettiğiniz bir kanal canlı yayına geçtiğinde. 15 dakikaya kadar, telefon uykudayken daha fazla gecikebilir.</string>
+    <string name="phone_alerts_twitch_signed_out">Takip ettiğiniz bir kanalın ne zaman canlı yayına geçtiğini öğrenmek için bu telefonda nuTube içinden Twitch\'e giriş yapın.</string>
+    <string name="phone_alerts_live">%1$s canlı yayında</string>
+    <string name="phone_alerts_connect_tv">TV\'nizi Bağlayın</string>
+    <string name="phone_alerts_connect_tv_sub">Böylece TV\'nizin hatırlatıcıları ve takımları da sayılır, bildirime dokunmak onu orada açar.</string>
+    <string name="phone_alerts_open_tv">TV\'de Aç</string>
+    <string name="phone_alerts_watch_here">Burada İzle</string>
+    <string name="phone_alerts_opening">TV\'nizde açılıyor</string>
+    <string name="phone_alerts_no_tv">TV\'niz yanıt vermedi, bu yüzden burada açılıyor</string>
+</resources>

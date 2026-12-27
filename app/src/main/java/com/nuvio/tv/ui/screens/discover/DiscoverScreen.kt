@@ -80,7 +80,6 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.livetv.mui.MuiStillScroll
-import com.nuvio.tv.livetv.mui.muiEdgeFade
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -93,6 +92,7 @@ import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
@@ -120,6 +120,7 @@ private const val TAB_MOOD = "mood_"
 private const val TAB_TUNE = "tune_"
 private const val TAB_SURPRISE = "tab_surprise"
 private const val TAB_PICK = "tab_pick"
+private const val TAB_LIBRARY = "tab_library"
 private const val TAB_FILTERS = "tab_filters"
 private const val ASK_INPUT = "ask_input"
 private const val CHOOSING_LENGTH = "length"
@@ -250,7 +251,12 @@ fun DiscoverScreen(
     val taste = tasteModel?.state?.collectAsStateWithLifecycle()?.value
 
     if (showThumbs && taste != null && tasteModel != null) {
-        LaunchedEffect(taste.thumbs) { if (taste.thumbs == 0) showThumbs = false }
+        LaunchedEffect(taste.thumbs) {
+            if (taste.thumbs == 0) {
+                viewModel.focusKey = TAB_TASTE // The button that led here is gone with the last thumb
+                showThumbs = false
+            }
+        }
         Box(
             Modifier
                 .fillMaxSize()
@@ -260,9 +266,11 @@ fun DiscoverScreen(
             DiscoverThumbsPage(
                 entries = taste.profile.ratings.values.sortedByDescending { it.ratedAt },
                 onRate = { entry, chosen -> tasteModel.setRating(entry.title, chosen) },
-                titleModifier = Modifier.besideMenuPill(com.nuvio.tv.mobile.discoverEdgeTall())
+                titleModifier = Modifier.besideMenuPill(com.nuvio.tv.mobile.discoverEdgeTall()),
+                onStartFresh = { confirmFresh = true }
             )
         }
+        if (confirmFresh) DiscoverFreshDialog(taste.thumbs, onClose = { confirmFresh = false }, onFresh = tasteModel::startFresh)
         return
     }
 
@@ -347,11 +355,10 @@ fun DiscoverScreen(
                 focus = ::focus,
                 down = when {
                     onTaste -> null
-                    mixesOpen -> readyState?.let { entry(discoverReadyTabKey(it)) }
-                    countryOpen -> entry(discoverCountryTabKey(countryState))
+                    mixesOpen -> entry(READY_FOCUS_PLAY)
                     pickOpen -> pickState?.let { entry(discoverPickEntryKey(it)) }
-                    state.asking -> entry(ASK_INPUT)
-                    else -> (tabs.firstOrNull { it.selected } ?: tabs.firstOrNull())?.let { entry(it.key) }
+                    state.asking && !countryOpen -> entry(ASK_INPUT)
+                    else -> entry(DISCOVER_FOCUS_PLAY)
                 },
                 onWatch = {
                     mixesOpen = false
@@ -401,6 +408,9 @@ fun DiscoverScreen(
             if (mixesOpen && readyState != null && readyModel != null) {
                 val play = { id: String -> readyModel.prepare(id) { onPlayMix(id) } }
                 val open = { id: String -> readyModel.prepare(id) { onOpenMix(id) } }
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
+                    DiscoverReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
+                }
                 DiscoverReadyTabs(
                     state = readyState,
                     focus = ::focus,
@@ -408,18 +418,11 @@ fun DiscoverScreen(
                     onTab = readyModel::focusTab,
                     onOwn = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe(family = true).encode() else null) }
                 )
-                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
-                    DiscoverReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
-                }
                 DiscoverReadyTiles(readyState, mixTileHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
                 DiscoverReadyFirstFocus(readyState, viewModel.focusKey, entry)
             } else if (countryOpen) {
                 val row = countryState.shownTab
                 val title = countryState.focusedTitle
-                DiscoverCountryTabs(countryState, ::focus, entry, onTab = countryModel::focusTab, changing = choosing == CHOOSING_COUNTRY, onChanging = { choosing = CHOOSING_COUNTRY.takeIf { _ -> it } }, onChoose = {
-                    countryModel.choose(it)
-                    choosing = null
-                })
                 Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     if (row != null && title != null) {
                         val pick = title.pick
@@ -442,6 +445,10 @@ fun DiscoverScreen(
                         )
                     }
                 }
+                DiscoverCountryTabs(countryState, ::focus, entry, onTab = countryModel::focusTab, changing = choosing == CHOOSING_COUNTRY, onChanging = { choosing = CHOOSING_COUNTRY.takeIf { _ -> it } }, onChoose = {
+                    countryModel.choose(it)
+                    choosing = null
+                })
                 DiscoverCountryTiles(
                     state = countryState,
                     tileHeight = stripHeight,
@@ -489,7 +496,6 @@ fun DiscoverScreen(
                     onOpenTitle = onOpenTitle,
                     onOpenPerson = onOpenPerson,
                     onThumbs = { showThumbs = true },
-                    onStartFresh = { confirmFresh = true },
                     onStats = {
                         statsPlace = null
                         viewModel.focusKey = TASTE_STATS_KEY
@@ -498,34 +504,10 @@ fun DiscoverScreen(
                     modifier = Modifier.weight(1f)
                 )
             } else {
+                val tabOn = tabs.firstOrNull { it.selected }
+                val heroShown = state.hero != null && !state.askBusy && state.askFailure == null && !state.nothing
                 if (state.asking) Box(Modifier.fillMaxWidth().padding(DiscoverRowRoom)) {
-                    AskInputBar(onAsk = viewModel::ask, focusIn = entry(ASK_INPUT), down = entry(DISCOVER_FOCUS_FOR_YOU))
-                }
-                key(state.surprise, state.asking) {
-                    DiscoverTabs(
-                        items = tabs,
-                        selected = tabs.firstOrNull { it.selected }?.let { entry(it.key) } ?: FocusRequester.Default,
-                        entry = { entry(it.key) },
-                        focus = ::focus,
-                        onFocused = { item ->
-                            if (!state.surprise && !state.asking) when {
-                                item.key == DISCOVER_FOCUS_FOR_YOU -> viewModel.focusTab(DiscoverTab.ForYou)
-                                item.key.startsWith(TAB_MOOD) -> moodOf(item.key)?.let { viewModel.focusTab(DiscoverTab.Feeling(it)) }
-                            }
-                        },
-                        onClick = { item ->
-                            when {
-                                state.asking -> viewModel.backToMoods()
-                                item.key == TAB_SURPRISE -> viewModel.surprise()
-                                item.key == TAB_PICK -> pickOpen = true
-                                item.key == TAB_FILTERS -> onOpenPicker()
-                                item.key == DISCOVER_FOCUS_THREE_MORE -> viewModel.threeMore()
-                                item.key.startsWith(TAB_TUNE) -> DiscoverTune.entries.firstOrNull { it.code == item.key.removePrefix(TAB_TUNE) }?.let(viewModel::pressTune)
-                            }
-                        },
-                        down = entry(DISCOVER_FOCUS_PLAY),
-                        startAt = TAB_PICK.takeIf { viewModel.focusKey == it }
-                    )
+                    AskInputBar(onAsk = viewModel::ask, focusIn = entry(ASK_INPUT), down = entry(if (heroShown) DISCOVER_FOCUS_PLAY else DISCOVER_FOCUS_FOR_YOU))
                 }
                 Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     val hero = state.hero
@@ -545,29 +527,47 @@ fun DiscoverScreen(
                             onRate = { rate(hero.pick, it) },
                             kind = when {
                                 state.moreLike != null -> stringResource(R.string.discover_more_like, state.moreLike!!)
+                                state.fromLibrary -> stringResource(R.string.discover_from_my_library)
                                 state.surprise -> stringResource(R.string.discover_tile_surprise)
                                 else -> null
                             }
                         )
                     }
                 }
-                DiscoverPickRow(state, saved, stripHeight, ::focus, entry, viewModel, ::openPick) { pick ->
+                key(state.surprise, state.asking) {
+                    DiscoverTabs(
+                        items = tabs,
+                        selected = tabOn?.let { entry(it.key) } ?: FocusRequester.Default,
+                        entry = { entry(it.key) },
+                        focus = ::focus,
+                        onFocused = { item ->
+                            if (!state.surprise && !state.asking) when {
+                                item.key == DISCOVER_FOCUS_FOR_YOU -> viewModel.focusTab(DiscoverTab.ForYou)
+                                item.key.startsWith(TAB_MOOD) -> moodOf(item.key)?.let { viewModel.focusTab(DiscoverTab.Feeling(it)) }
+                            }
+                        },
+                        onClick = { item ->
+                            when {
+                                state.asking -> viewModel.backToMoods()
+                                item.key == TAB_SURPRISE -> viewModel.surprise()
+                                item.key == TAB_LIBRARY -> viewModel.pressFromLibrary()
+                                item.key == TAB_PICK -> pickOpen = true
+                                item.key == TAB_FILTERS -> onOpenPicker()
+                                item.key == DISCOVER_FOCUS_THREE_MORE -> viewModel.threeMore()
+                                item.key.startsWith(TAB_TUNE) -> DiscoverTune.entries.firstOrNull { it.code == item.key.removePrefix(TAB_TUNE) }?.let(viewModel::pressTune)
+                            }
+                        },
+                        up = entry(DISCOVER_FOCUS_PLAY),
+                        startAt = TAB_PICK.takeIf { viewModel.focusKey == it }
+                    )
+                }
+                DiscoverPickRow(state, saved, stripHeight, entry((tabOn ?: tabs.first()).key), ::focus, entry, viewModel, ::openPick) { pick ->
                     posterOptions.controller.show(pick.toPreview(), null)
                 }
             }
             Spacer(Modifier.height(NuvioTheme.spacing.sm))
         }
         }
-    }
-
-    if (tasteModel != null && taste != null) {
-        DiscoverTasteDialogs(
-            viewModel = tasteModel,
-            thumbs = taste.thumbs,
-            confirmFresh = confirmFresh,
-            onCloseFresh = { confirmFresh = false },
-            onFresh = { requesters[TAB_TASTE]?.let { runCatching { it.requestFocus() } } }
-        )
     }
 
     if (state.pinFor == null && choosing == CHOOSING_WHO) {
@@ -615,6 +615,11 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
     if (state.surprise) {
         return buildList {
             add(DiscoverTabItem(DISCOVER_FOCUS_THREE_MORE, stringResource(R.string.discover_tune_more), false))
+            if (state.libraryOffered || state.fromLibrary) {
+                add(DiscoverTabItem(TAB_LIBRARY, stringResource(R.string.discover_from_my_library), state.fromLibrary))
+            }
+            // The tunes ask TMDB for other titles, which a saved list can't give.
+            if (state.fromLibrary) return@buildList
             DiscoverTune.entries.filter { it != DiscoverTune.FROM_COUNTRY }.forEach {
                 add(DiscoverTabItem(TAB_TUNE + it.code, stringResource(it.labelRes), it in answers.tunes))
             }
@@ -670,7 +675,6 @@ internal fun DiscoverTopRow(
     onTrailers: (() -> Unit)? = null
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-    // The tabs begin where the row of moods below them does.
     val tabs: @Composable () -> Unit = {
         DiscoverKindTabs(
             watch = answers.watch,
@@ -718,10 +722,7 @@ internal fun DiscoverTopRow(
         if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { NuvioTabRow(Modifier.padding(start = FOCUS_ROOM)) { tabs() } }
         else Row(modifier.then(exits).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val scroll = rememberScrollState()
-            Box(
-                Modifier.weight(1f)
-                    .muiEdgeFade(start = if (scroll.canScrollBackward) FOCUS_ROOM else 0.dp, end = if (scroll.canScrollForward) FOCUS_ROOM else 0.dp)
-            ) { MuiStillScroll { NuvioTabRow(Modifier.horizontalScroll(scroll).padding(horizontal = FOCUS_ROOM), compact = true) { tabs() } } }
+            Box(Modifier.weight(1f).rowEdgeFade(scroll, FOCUS_ROOM)) { MuiStillScroll { NuvioTabRow(Modifier.horizontalScroll(scroll).padding(horizontal = FOCUS_ROOM), compact = true) { tabs() } } }
             icons()
         }
     }
@@ -741,6 +742,7 @@ private fun DiscoverPickRow(
     state: DiscoverScreenState,
     saved: Set<String>,
     height: Dp,
+    up: FocusRequester,
     focus: (String) -> Modifier,
     entry: (String) -> FocusRequester,
     viewModel: DiscoverViewModel,
@@ -748,7 +750,7 @@ private fun DiscoverPickRow(
     onLongPress: (DiscoverPick) -> Unit
 ) {
     key(state.rowTurn) {
-        DiscoverStrip(height, up = entry(DISCOVER_FOCUS_PLAY), first = state.row.firstOrNull()?.let { entry("pick_${it.key}") }) {
+        DiscoverStrip(height, up = up, first = state.row.firstOrNull()?.let { entry("pick_${it.key}") }) {
             items(state.row, key = { it.key }) { pick ->
                 DiscoverPosterTile(
                     picture = pick.poster ?: pick.backdrop,

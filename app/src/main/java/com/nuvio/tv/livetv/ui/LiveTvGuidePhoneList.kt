@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -64,6 +65,8 @@ import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.mobile.MobileTouchDialog
+import com.nuvio.tv.mobile.mobileTabSwipe
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
@@ -128,11 +131,12 @@ internal fun GuidePhoneTop(
         }
         Spacer(Modifier.height(8.dp))
         val row = rememberLazyListState()
+        val fade = with(androidx.compose.ui.platform.LocalDensity.current) { ROW_FADE.roundToPx() }
         LaunchedEffect(selectedId, shown.size) {
             val at = shown.indexOfFirst { it.id == selectedId }
-            if (at >= 0) row.animateScrollToItem(at)
+            if (at >= 0) row.animateScrollToItem(at, -fade)
         }
-        LazyRow(state = row, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyRow(modifier = Modifier.rowEdgeFade(row), state = row, contentPadding = PaddingValues(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item(key = "all_groups") {
                 Box(
                     Modifier.size(width = 44.dp, height = 40.dp).clip(RoundedCornerShape(50)).background(guideSurface())
@@ -151,6 +155,16 @@ internal fun GuidePhoneTop(
         onHold = { allGroups = false; onGroupMenu(it) },
         onDismiss = { allGroups = false }
     )
+}
+
+/** The groups a sideways swipe goes through: the buttons' order, past the locked ones (they ask for the PIN when tapped). */
+internal fun swipeGroups(groups: List<ChannelGroup>): List<ChannelGroup> = groups.filter { it.id != ChannelGroup.SEARCH && !it.locked }
+
+/** The phone's channel list: a swipe sideways goes to the group beside this one, as nuTube's tabs do. The timeline's swipe is the time. */
+@Composable
+internal fun Modifier.guidePhoneGroupSwipe(groups: List<ChannelGroup>, selectedId: String?, onGroup: (ChannelGroup) -> Unit): Modifier {
+    val order = remember(groups) { swipeGroups(groups) }
+    return mobileTabSwipe(order.indexOfFirst { it.id == selectedId }, order.size) { at -> order.getOrNull(at)?.let(onGroup) }
 }
 
 @Composable

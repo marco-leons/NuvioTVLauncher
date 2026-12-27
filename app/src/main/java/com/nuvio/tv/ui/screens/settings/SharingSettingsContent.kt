@@ -75,7 +75,6 @@ internal fun SharingSettingsContent(
     val drive by live.cloudSync.connection.collectAsStateWithLifecycle()
     val vault = live.cloudSync.vault
     val vaultErasedAt = vault?.erasedAt?.collectAsStateWithLifecycle()?.value
-    val noCode = vault?.hasCode?.collectAsStateWithLifecycle()?.value == false
     var vaultPage by remember { mutableStateOf<String?>(null) }
     val liveSettings by live.settings.collectAsStateWithLifecycle()
     val primary = active == 1
@@ -112,6 +111,7 @@ internal fun SharingSettingsContent(
     val viewFirst = remember { FocusRequester() }
     val sectionRows = remember { mutableMapOf<String, FocusRequester>() }
     val phone = com.nuvio.tv.mobile.rememberIsMobileView()
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     fun sectionRequester(key: String) = sectionRows.getOrPut(key) { FocusRequester() }
 
     fun startCopy(target: Int?) {
@@ -298,7 +298,6 @@ internal fun SharingSettingsContent(
                                         item(key = "vault_devices") {
                                             SettingsActionRow(context.getString(R.string.setup_vault_devices), context.getString(R.string.setup_vault_devices_note), onClick = { vaultPage = "devices" }, modifier = indent)
                                         }
-                                        if (noCode) item(key = "vault_no_code") { SettingsNote(context.getString(R.string.setup_vault_no_code), indent, SettingsNoteTone.Warning) }
                                         item(key = "vault_code") {
                                             SettingsActionRow(context.getString(R.string.setup_vault_code), context.getString(R.string.setup_vault_code_note), onClick = { vaultPage = "code" }, modifier = indent)
                                         }
@@ -344,7 +343,7 @@ internal fun SharingSettingsContent(
                                 withLogins {
                                     backupMessage = context.getString(R.string.iptv_backup_saving)
                                     live.saveBackupOnTv { where ->
-                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else context.getString(R.string.iptv_backup_save_failed)
+                                        backupMessage = if (where != null) context.getString(R.string.iptv_backup_saved_to, where) else com.nuvio.tv.mobile.touchDescription(context.getString(R.string.iptv_backup_save_failed))
                                     }
                                 }
                             })
@@ -352,7 +351,7 @@ internal fun SharingSettingsContent(
                         item(key = "backup_restore") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_restore_on_tv), context.getString(R.string.iptv_backup_restore_on_tv_description), onClick = { dialog = SyncDialog.BackupsOnTv }, modifier = indent)
                         }
-                        item(key = "backup_phone") {
+                        if (!onPhone) item(key = "backup_phone") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_with_phone), context.getString(R.string.iptv_backup_with_phone_description), onClick = { withLogins { dialog = SyncDialog.BackupPhone } }, modifier = indent)
                         }
                         shareSetupRows(setupMessage, setupBusy, setupUndo, indent) { setup.clearMessage(); setupStep = it }

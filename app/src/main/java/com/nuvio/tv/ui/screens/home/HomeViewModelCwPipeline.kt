@@ -5,7 +5,9 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.core.player.PlayerSessionTracker
 import com.nuvio.tv.core.ratinglimit.RatedTitle
 import com.nuvio.tv.core.ratinglimit.withinAgeLimit
+import com.nuvio.tv.data.local.mixPlayKey
 import com.nuvio.tv.domain.model.ContinueWatchingSortMode
+import com.nuvio.tv.domain.model.EpisodeOrders
 import com.nuvio.tv.domain.model.WatchProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.CancellationException
@@ -129,7 +131,13 @@ internal fun HomeViewModel.loadContinueWatchingPipeline(
                 // the seed it is given, and with the run as the seed that is the next step of the
                 // run. A run whose series has no local seed at all is added as a seed, because with
                 // a provider owning the completed history there is nothing else to carry it.
-                val nextUpSeeds = progressWithinAgeLimit(applyRewatchRunPositions(seedsOutsideMixes, snapshot.rewatchRuns))
+                val orderedSeeds = if (EpisodeOrders.active.value.isEmpty()) seedsOutsideMixes else seedsInChosenOrder(
+                    seedsOutsideMixes,
+                    watchProgressRepository.watchedItems.first()
+                        .filterNot { mixPlayKey(it.contentId, it.season, it.episode) in mixPlayed },
+                    snapshot.nextUpFromFurthestEpisode
+                )
+                val nextUpSeeds = progressWithinAgeLimit(applyRewatchRunPositions(orderedSeeds, snapshot.rewatchRuns))
                 val daysCap = snapshot.daysCap
                 // Closing a run used to leave a dismissal under the card's content id. A new run of
                 // the same title opened on Simkl is a running run, so it outranks that dismissal.

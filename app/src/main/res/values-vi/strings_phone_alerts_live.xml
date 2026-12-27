@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Thông báo</string>
+    <string name="phone_alerts_starts">Bắt đầu lúc %1$s</string>
+    <string name="phone_alerts_starts_on">Bắt đầu lúc %1$s trên %2$s</string>
+    <string name="phone_alerts_allow">Cho phép thông báo</string>
+    <string name="phone_alerts_allow_sub">Android đang chặn thông báo của ứng dụng này. Nhấn để mở cài đặt.</string>
+    <string name="phone_alerts_shows">Chương trình</string>
+    <string name="phone_alerts_shows_sub">5 phút trước chương trình có lời nhắc, hoặc tập mới của chương trình đã bật chuông.</string>
+    <string name="phone_alerts_games">Trận đấu</string>
+    <string name="phone_alerts_games_sub">Trước khi đội của bạn thi đấu, hoặc trận đấu có lời nhắc. Báo trước bao lâu được chọn trong cài đặt Thể thao.</string>
+    <string name="phone_alerts_twitch_sub">Khi kênh bạn theo dõi phát trực tiếp. Có thể trễ tới 15 phút, hoặc lâu hơn khi điện thoại ở chế độ ngủ.</string>
+    <string name="phone_alerts_twitch_signed_out">Đăng nhập Twitch trong nuTube trên điện thoại này để biết khi nào kênh bạn theo dõi phát trực tiếp.</string>
+    <string name="phone_alerts_live">%1$s đang phát trực tiếp</string>
+    <string name="phone_alerts_connect_tv">Kết nối TV của bạn</string>
+    <string name="phone_alerts_connect_tv_sub">Khi đó lời nhắc và đội trên TV cũng được tính, và nhấn vào thông báo sẽ mở ở đó.</string>
+    <string name="phone_alerts_open_tv">Mở trên TV</string>
+    <string name="phone_alerts_watch_here">Xem tại đây</string>
+    <string name="phone_alerts_opening">Đang mở trên TV của bạn</string>
+    <string name="phone_alerts_no_tv">TV không phản hồi nên mở tại đây</string>
+</resources>

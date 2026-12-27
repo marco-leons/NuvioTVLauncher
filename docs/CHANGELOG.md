@@ -2,6 +2,152 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.3
+
+Everything since 1.3.0-beta.2.
+
+- Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
+- Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
+- Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.
+- Side menu: it is as wide as its longest name needs, so the space on both sides matches.
+- Playback Order: when a show can be watched in more than one order (DVD, absolute, story), its Shuffle button becomes Playback Order. Shuffle stays first in its menu, and each order says what it means. The episode list, the next episode and Continue Watching follow it, and what you've watched stays as it was. No key needed; turn it off in Settings › Playback.
+- Play on TV: with a TV running Nuvio Launcher on the same Wi-Fi, a TV button shows on your phone's Home and title pages. Tap it, choose Allow once on the TV, and movies, shows, Live TV, nuTube, music and radio you play on the phone play on the TV.
+- Your phone is a remote for that TV: arrows, OK, Back, Home, pause and skip. A bar at the bottom of the phone shows what the TV plays; tap it for the remote.
+- The first time your phone finds a TV, a card on its Home says you can play on the TV or use the phone as its remote. It shows once.
+- Queue for movies and shows: hold OK on a title or an episode and choose Add to Queue. What you queued plays one after another, and a Queue row shows on Home until it is empty.
+- With your phone connected to the TV, Add to Queue on the phone adds to the TV's queue, and the remote lists what is next.
+- Music's player on a TV now looks like the one on a tablet held sideways: a larger cover beside the lyrics, with the song, its buttons and a full-width seek bar under them.
+- Fire TV setup: your phone shows the two questions the TV will ask and which buttons to press, and setup waits until you're back in Nuvio before it asks them.
+- Fire TV setup: you get 3 minutes for each question, and setup tries once more by itself if the TV drops the connection.
+- Fire TV setup: "Connection failed" now says what went wrong and what to do next.
+- nuTube: downloading a video or a song works again. It stopped at once when YouTube sent the download on to another of its servers. If YouTube refuses a video's links partway, it gets new ones and goes on.
+- nuTube and Music: a video or song no longer stops after some seconds, with a long pause or an error, because YouTube refuses its links.
+- Switch Sources That Keep Stopping (Settings › Playback): when a source loads too slowly or stands still, Nuvio tests other sources and goes on with a faster one from the same place, often before the picture stops. For a source you picked yourself, it asks first.
+- A source that doesn't start makes way for the next best one by itself. It was a setting that was off; it is on now, and you can turn it off (Settings › Playback).
+- Best Match skips dead links while the title's page is open, however many there are, and gets the best one that works ready. When one site's links are dead, your other add-ons come before the rest of its mirrors.
+- Load Before Play also works for add-ons that give plain web links, not only for links marked as ready.
+- Button Mapper: a remote button can be Previous Channel. It switches back to the channel you watched before; outside Live TV it opens the last channel you watched.
+- nuTube: a short video no longer shows "This Link Isn't Working".
+- Live TV on an upright phone: swipe the channel list left or right to go to the next or previous group (#123).
+- Live TV on an upright phone: drag the channel up for full screen or down to the small window, as nuTube, movies and shows do.
+- Phones and tablets: notifications (Settings › Notifications) for new episodes of shows whose bell you rang, new nuTube videos, reminders, games about to start, score alerts, and finished recordings and downloads. All off until you turn them on, each with its own switch, and with Quiet Hours.
+- Music and nuTube in the background: they no longer stop after about 30 seconds where YouTube refuses a stream's links. New links are fetched another way and it plays on.
+- Live TV: TV Guide on the player's bar opens the guide on a TV, instead of going back to the channel.
+- Live TV: a channel opened straight into full screen from another page (Home, Sports, a reminder) shows its picture. It could be black with only sound.
+- Glass theme: the channel details beside Live TV's channel list are readable, and the guide's frame shows its bottom edge.
+- nuTube on a phone: a video's menu opens only when you hold it on purpose, not when you stop the list with your thumb.
+- Live TV on a phone: leave Nuvio while a channel plays full screen and it plays on in a small window over your other apps, as movies do.
+- Movies, shows, On Demand and recordings on a phone: a small window inside Nuvio, as nuTube has. Use the Picture-in-Picture button or drag the video down, and it plays on while you look around.
+- Movies and shows on a phone: turn the phone upright and the video sits at the top with its title, description and buttons under it. Turn it sideways for full screen.
+- Live TV on a phone: the channel you pick plays at the top of the channel list. Turn the phone sideways, or tap the full screen button, to fill the screen; turn it back and you're on the list again with the channel still playing.
+- Phones and tablets: Remember Last Profile (Settings › Advanced) is now the phone's own choice. Setting it there doesn't change your TV, and the TV doesn't change it.
+- nuTube: a new Library tab with your history, playlists, Watch Later, liked videos and downloads. It replaces the History and Playlists tabs.
+- nuTube on a TV: while a video plays, Down from the row of other videos opens a full page of related videos. The video plays on behind it.
+- Live TV: adding or editing a playlist or Xtream login has a Use HTTPS switch, for a provider whose address starts with https://.
+- Home's apps: App Background (Settings › Launcher › App Tiles) can be None, for Home's plain background behind them.
+- Setup Sync: turning on VPN profiles from a device with no VPNs no longer empties the list on your other devices.
+- Phones and tablets: a tap counts when your finger slides a little or is slow to lift. This was most noticeable when picking a source.
+- Phones and tablets: picture settings made for a TV (tunneled playback, frame rate and resolution matching, True Black Bars, menu blur) are no longer used there when they arrive with your TV's setup.
+- Phones and tablets: Live TV and VPN settings no longer offer to add things "from your phone" by QR code; paste the link right there instead.
+- nuTube: hold a video on the History tab to remove it from your watch history.
+- nuTube on a phone: a cleaner player. Play is in the middle, the seek bar runs along the bottom, and everything used less is behind the gear. A thin line shows how far the video is while the buttons are away.
+- Small window on a phone: a large Play button, full screen and close, with a line for how far the video is.
+- nuTube on a phone: Back shrinks the video to the small window and it keeps playing, instead of stopping it.
+- nuTube on a phone: your picture opens a You page with your history, playlists, Watch Later, liked videos and downloads. nuTube's settings are behind the gear there.
+- nuTube on a phone: a bell lists the newest videos from your subscriptions, with a dot when there are new ones.
+- nuTube on a phone: the video in view plays without sound as you scroll. Never on mobile data. Turn it off with Preview While Scrolling (Settings › nuTube).
+- nuTube on a phone: Like, Comments and Save are under each video, without opening it.
+- nuTube on a phone: a switch on the player turns playing the next video on or off.
+- nuTube on a phone: Shorts in a list are two big cards across instead of a small row.
+- nuTube on a phone: pull any page down to refresh it.
+- nuTube on a phone: every page goes on loading as you scroll, with no Show More button.
+- nuTube: a live video keeps playing in the small window instead of closing.
+- Films and shows: Best quality no longer picks a link your debrid service still has to download, which played a "downloading" clip, while there is one that is ready. Opening a title's page no longer starts such a download either.
+- Films and shows: the first seconds of the video load while its title page is open, so it starts sooner when you press Play. Never on mobile data. Turn it off with Load Before Play (Settings › Playback › Stream Selection).
+- Films and shows: auto-play starts as soon as a good source is ready, instead of waiting for every source or the full auto-play wait.
+- Films and shows: with Custom Buffer or Nuvio Performance Mode on, a video starts after 1.5 seconds of loading instead of 5 or 3. A buffer time you chose yourself stays.
+- nuTube: while a video plays, Down from the player's buttons goes to a row of other videos, and the video plays on.
+- nuTube: a channel's page shows the channel's own banner, its handle, how many videos it has and what it says about itself.
+- nuTube: Shorts are bigger, with larger titles beside them, and a row of Shorts has upright cards.
+- Phones, and tablets held upright: Landscape Poster Mode (Settings › Layout) now works there too, on Home, in folders, See All and Library. It follows the launcher's setting.
+- Phones, and tablets held upright: the art on Home, title pages and Discover is framed better, so people are cut off at the edge less often.
+- nuTube on phones: swipe left or right to go to the next tab.
+- nuTube on phones: comments slide up from the bottom, with replies under each comment. Like, dislike, copy or reply, and write your own.
+- nuTube on phones: the top comments show under the video.
+- nuTube on phones: with comments open, a tap on the video shows play and pause.
+- nuTube on phones: swipe up or down anywhere on a Short for the next or the one before, and a tall Short fills the screen up to the top.
+- nuTube on phones: the Back arrow is in the same place on every page, in Shorts and on a video, on the same line as search and your picture.
+- nuTube on phones: a channel's page has its banner across the whole top and its description, and tabs for its videos, Shorts, live videos, playlists and posts.
+- nuTube: a channel opened from Subscriptions is always the right one, and has its picture, Subscribe and Pin at the top.
+- Phones: pulling a nuTube video down shows the page behind it, and the video goes to the small window and back to the top without disappearing in between.
+- Phones and tablets: drag the small window off the bottom of the screen to close it, from wherever it is.
+- Phones: Settings, backups and messages say "this device" instead of "this TV".
+- Backups: the note under Backup File says everything a backup holds, including Discover, nuTube, VPN profiles and the launcher's settings.
+- Music: the picture at the top of Home keeps its shape, so words in it are no longer cut off.
+- Phones, and tablets held upright: Settings opens where you left it when you come back from a page.
+- Phones, and tablets held upright: a setting's long value is under its text instead of squeezing it, and Layout and Playback show their name once.
+- Phones and tablets: settings that only work with a remote (Focused Poster, Fast Horizontal Navigation, Nuvio Focus Scrolling, nuTube's Preview on Highlight) and backing up by scanning a code with your phone are no longer shown.
+- Phones, and tablets held upright: the message about a guide that couldn't update is at the bottom, so it no longer covers Live TV's buttons.
+- Home: with Full Hero Carousel on, a highlighted title's trailer plays in the picture above the rows again. It had gone black there.
+- Home: moving between the Full Hero Carousel and the rows, the edges of the picture above the rows no longer show for a moment.
+- Music: skipping ahead in a song keeps playing. When YouTube refuses the rest of a song, the app now gets it another way instead of asking the same way again and stopping with "Could not connect to server".
+- Setup Sync: on devices updated from an older version, launcher, nuTube and Music settings had been left out of sync without telling you. They now sync everywhere, hidden Quick Settings included; the first time, the saved setup's choices win.
+- Setup Sync also carries nuTube's SponsorBlock choices, "Are You Still Watching?" time, videos marked Not Interested and upright player, the order and hidden sports of the Sports row, Watch Stats on or off, TorBox for list channels, and a phone's choice of channel list or timeline.
+- Setup Sync also carries nuTube's Preview While Scrolling choice and what to be notified about (Settings › Notifications) between phones and tablets. Allow Notifications is still switched on per device.
+- Setup Sync: going back to an app's own name in the side menu, to the standard icons or to automatic weather location is no longer undone by the next sync.
+- Setup Sync: changes made in a new profile are noticed right away.
+- Setup: Setup Sync is one step. If your Nuvio account has a saved setup, sync is on by itself and you only choose whether to use it or combine it with what's on the TV. No opt-in page, pop-up or confirmation.
+- Setup: the wizard moves on the moment YouTube is approved instead of a few seconds later, and skips that step if you are already signed in.
+- Setup on your phone: while a sign-in page is open, the setup page says what it is waiting for.
+- Phones: nuTube and Music come back as soon as YouTube is approved, and say they are signing you in.
+- Setup Sync's page in setup has a new look, in the purple of the first sign-in page, and each button says what it does.
+- Setup Sync's pop-ups are dark, see-through and blurred like the side menu, and say where the saved setup comes from and what each choice does with your settings.
+- Setup Sync: signing in to Nuvio is enough on a new device. It gets your saved setup without approval or a recovery code, and asks whether to use it, combine it with what is there, or skip. Your other devices join by themselves once one that already syncs has this version.
+- Setup Sync: only your Nuvio account can open your saved setup. The key is kept there instead of only on your devices, and still never on our server.
+- Setup Sync: if a device does have to be approved, it shows one dialog about it instead of two. The recovery code is now only a spare way in, without warnings about it.
+- Setup Sync's texts say your setup is encrypted instead of locked, in every language.
+- TV guide: closing the side menu goes back to the group you were on, instead of jumping to the Guide button at the top.
+- TV guide: with Hold Left for Groups on, holding Left opens the groups from any show, not only from what's on now.
+- After an automatic update, "Updated to" is a banner across the top of the page instead of a pop-up, and its Release Notes button is always there and opens them.
+- Music: signing in to Spotify brings in your playlists and Liked Songs by itself, all at once, however many there are. The song to play is looked up when it's its turn. From then on, songs you like or unlike in Nuvio change on Spotify too, and the other way round.
+- Music: thousands of Spotify songs are read several pages at a time, and playlists and Liked Songs together, so a big library is in sooner.
+- Music: a very long queue or Liked Songs list no longer holds the app up for a moment each time it is saved.
+- Music: Spotify is first on the Integrations page, and its card shows how the sync is going. Copying one playlist by its link is gone.
+- Music on an upright phone: Integrations, Music Sources, WebDAV, Navidrome and Emby no longer start with a large empty space at the top.
+- Music on an upright phone: Play and the other buttons on an artist, album or playlist page are on one line.
+- Music on an upright phone: an artist's or album's description opens over the whole screen, under their picture, and uses the full width. Other descriptions on phones use the full width too.
+- Music on an upright phone: Home's picture fills the top of the screen and fades out behind the song's name.
+- nuTube on a phone: less clutter under a video. The title is one line that slides by when it's long, with the channel, views and age in one line under it; tap it for the full title and description.
+- nuTube on a phone: Like, Dislike and Share are plain icons beside Subscribe, and Download and Save to a Playlist are behind the three dots.
+- nuTube on a phone: the Comments button under a video is gone; tap the comments card to open them all, also while it is still loading.
+- nuTube on an upright phone: a live stream shows its live chat under the video. Tap it to read along, scroll back and write a message.
+- nuTube on a TV: write in a live stream's chat from the chat button. It opens a menu with Write a Message, how the chat looks, and Hide Live Chat.
+- nuTube on a tablet or phone held sideways: a live stream's chat opens beside the video, with a box to write in, and the video shrinks to stay whole. Comments, playlists and the description also stand beside the whole video now.
+- nuTube: a live stream shows its chat instead of an empty Comments page.
+- nuTube on a tablet: the chat no longer closes at once on a stream you opened sideways and then turned upright.
+- nuTube on a phone or tablet: the LIVE badge is beside the back arrow, not under it.
+- nuTube: live chat no longer repeats old messages after the connection drops for a moment.
+- Settings: pages no longer fade out at the top and bottom. The arrows show when there is more, as in the original Nuvio.
+- Rows that run past the side of the screen fade out there instead of being cut off in many more places: Your Taste and Channels in Discover, a title's cast, seasons and episodes, nuTube, Live TV, Sports, the players and Settings.
+- Rows of tabs, such as Music's beside the search button, fade fully as soon as a name is cut, not only after they have scrolled on.
+- Home's Sports rows show the same tiles as the Sports page, on TV and phone: the design you picked in Sports settings, with the game's name, day and channel under it. The score is on the tile once a game is over.
+- Phone, Settings: a page inside a section (such as Integrations › TMDB) has one title with the back arrow beside it, and the arrow goes back to the section instead of to the top of Settings.
+- Phone, Home's rows (Settings › Layout): Edit sits under a row's name, so the name of a Sports or Live TV row is no longer squeezed.
+- Live TV: the picture's round corners no longer show dark blue squares behind them.
+- Phone: videos no longer play with sound but a black screen when the app's language is set to anything but the system's, which Setup Sync also did by bringing over the TV's language.
+- Films and shows: Play picks the best source by itself, unless you chose another way in Settings › Playback. The new Sources button beside Play opens the full list.
+- Shows: Play no longer picks a file with a whole season in it for one episode, unless there is nothing else. It is still in the list.
+- Films and shows: what you played in the last 24 hours starts again from the same link, without a new search. A link that has expired is found again by itself. (Settings › Playback: Reuse Last Link)
+- Shows: the next episode's source, link and first seconds are ready before this one ends. (Settings › Playback: Preload Next Episode Sources)
+- Films and shows: a source whose server is down makes way for the next one at once, instead of after about 15 seconds.
+- Films and shows: Load Before Play works for HLS streams too.
+- Discover: Surprise Me can pick from your own saved titles. Press From My Library and it draws from what you saved to watch, or your tracker's watchlist, and follows Movies, Series and the length you chose.
+- First-time setup: movies and series from your playlists now start loading as soon as your saved setup arrives, like the channels, not only once Home is open. If Nuvio restarts during setup, loading goes on at once.
+- First-time setup: every page on the TV now looks like the first one, with a bold title, one short explanation, and buttons that each say what they do.
+- First-time setup: the logo slides up once after the first page and then stays put. Titles and buttons keep their places too, so only the words change from page to page.
+- Home: a highlighted title keeps its age rating and original language when rows reload, ratings refresh, or you come back from its page (#130, thanks to HeliumMarcos).
+- Cloud Library: AllDebrid's files show again for accounts where the page only said "Expected BEGIN_ARRAY but was BEGIN_OBJECT".
+
 ## 1.3.0-beta.2
 
 Everything since 1.3.0-beta.1.
@@ -18,7 +164,7 @@ Everything since 1.3.0-beta.1.
 - Phone app: notifications for what you follow. You get one before a show with a reminder or a new episode with the bell on, before your teams play, and when a Twitch channel you follow goes live. A tap opens it on your TV, or on the phone if the TV is off. Choose which you want in Settings › Notifications.
 - nuTube has a Twitch tab: the channels you follow that are live, the most watched streams, categories and search. Streams play in Twitch's own player, with the chat beside it if you like. Sign in with a code from twitch.tv/activate, once on each device and profile.
 - Night Mode (Settings > Appearance > Night Mode, and a tile in Quick Settings): a dimmer, warmer picture and quieter loud scenes, on a schedule or whenever you want. It can dim other apps too. The old Night Mode in the audio settings is now called Boost Quiet Sounds.
-- Setup Sync works again, on our own server (the one it used before no longer accepts this app: error 410). Your setup is locked on your device before it is saved, so only your own devices can open it, and nobody else, including us. If you synced before, it carries on by itself on your first device; approve the others once by comparing a number.
+- Setup Sync works again, on our own server (the one it used before no longer accepts this app: error 410). Your setup is encrypted on your device before it is saved, so only your own devices can open it, and nobody else, including us. If you synced before, it carries on by itself on your first device; approve the others once by comparing a number.
 - Setup Sync: save a recovery code in Settings › Account & Profiles › Sync to your other devices. It opens your saved setup if you lose all your devices, and nothing else can. The page warns you while you have none.
 - Setup Sync: Your Devices shows which devices sync and removes one you lost, so it can no longer open your saved setup.
 - Setup Sync: changes from your other devices also arrive soon after you come back to the app or wake the TV.

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">الإشعارات</string>
+    <string name="phone_alerts_starts">يبدأ في %1$s</string>
+    <string name="phone_alerts_starts_on">يبدأ في %1$s على %2$s</string>
+    <string name="phone_alerts_allow">السماح بالإشعارات</string>
+    <string name="phone_alerts_allow_sub">يحظرها Android لهذا التطبيق. اضغط لفتح إعداداته.</string>
+    <string name="phone_alerts_shows">البرامج</string>
+    <string name="phone_alerts_shows_sub">قبل 5 دقائق من برنامج له تذكير، أو حلقة جديدة من برنامج فعّلت جرسه.</string>
+    <string name="phone_alerts_games">المباريات</string>
+    <string name="phone_alerts_games_sub">قبل مباريات فرقك، أو مباراة لها تذكير. يُحدَّد الوقت في إعدادات الرياضة.</string>
+    <string name="phone_alerts_twitch_sub">عندما تبدأ قناة تتابعها البث. قد يتأخر حتى 15 دقيقة، أو أكثر أثناء سكون الهاتف.</string>
+    <string name="phone_alerts_twitch_signed_out">سجّل الدخول إلى Twitch في nuTube على هذا الهاتف لتعرف متى تبدأ قناة تتابعها البث.</string>
+    <string name="phone_alerts_live">%1$s يبث الآن</string>
+    <string name="phone_alerts_connect_tv">توصيل التلفاز</string>
+    <string name="phone_alerts_connect_tv_sub">عندها تُحتسب تذكيرات التلفاز وفرقه أيضًا، والضغط على إشعار يفتحه هناك.</string>
+    <string name="phone_alerts_open_tv">فتح على التلفاز</string>
+    <string name="phone_alerts_watch_here">المشاهدة هنا</string>
+    <string name="phone_alerts_opening">يُفتح على التلفاز</string>
+    <string name="phone_alerts_no_tv">لم يستجب التلفاز، لذا يُفتح هنا</string>
+</resources>
