@@ -15,6 +15,7 @@ import com.nuvio.tv.core.cast.CastTypes
 import com.nuvio.tv.core.cast.PlayTarget
 import com.nuvio.tv.core.cast.TvPlaybackSource
 import com.nuvio.tv.mobile.MobileCast
+import com.nuvio.tv.podcast.PodcastEpisode
 import com.nuvio.tv.radio.RadioStation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -88,7 +89,7 @@ internal class MusicCast(private val player: MusicPlayerStore) : MusicRemote {
     fun target(positionMs: Long): PlayTarget.Music {
         val now = player.state.value
         val from = (now.index - TRACKS_BEFORE).coerceAtLeast(0)
-        val songs = now.queue.drop(from).take(MAX_TRACKS).map { PlayTarget.Track(it.videoId, it.title, it.artist, it.thumbnailUrl, it.durationText) }
+        val songs = now.queue.drop(from).take(MAX_TRACKS).map { PlayTarget.Track(it.videoId, it.title, it.artist, it.thumbnailUrl, it.durationText, it.localUri.takeIf { _ -> PodcastEpisode.isEpisode(it) }) }
         return PlayTarget.Music(songs, (now.index - from).coerceAtLeast(0), positionMs)
     }
 
@@ -126,7 +127,7 @@ internal class MusicCast(private val player: MusicPlayerStore) : MusicRemote {
                 player.jumpTo(here.index, target.positionMs)
                 return
             }
-            player.playQueue(target.songs.map { Song(videoId = it.id, title = it.title, artist = it.artist, thumbnailUrl = it.art, durationText = it.duration) }, target.index)
+            player.playQueue(target.songs.map { Song(videoId = it.id, title = it.title, artist = it.artist, thumbnailUrl = it.art, durationText = it.duration, localUri = it.uri) }, target.index)
             val at = player.state.value.index
             if (target.positionMs > 0) player.jumpTo(at, target.positionMs)
         }

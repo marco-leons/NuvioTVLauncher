@@ -47,6 +47,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.spokenSeekBar
+import com.nuvio.tv.podcast.PodcastEpisode
 import com.nuvio.tv.radio.RadioLiveBar
 import com.nuvio.tv.radio.RadioStation
 
@@ -61,6 +62,7 @@ internal fun playingFrom(state: MusicPlayerStore.State): String {
     val song = state.song ?: return stringResource(R.string.music_p2_now_playing)
     val source = state.playbackSource?.takeIf { it.isNotBlank() } ?: when {
         RadioStation.isRadio(song) -> stringResource(R.string.radio_nav_label)
+        PodcastEpisode.isEpisode(song) -> stringResource(R.string.podcasts)
         song.videoId.startsWith("webdav:") -> stringResource(R.string.music_integrations_webdav)
         song.videoId.startsWith("navidrome:") -> stringResource(R.string.music_integrations_navidrome)
         song.videoId.startsWith(MusicEmbyStore.PREFIX) -> stringResource(R.string.music_emby_name)

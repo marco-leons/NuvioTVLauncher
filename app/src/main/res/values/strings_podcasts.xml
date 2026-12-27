@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Podcasts in Music (com/nuvio/tv/podcast). -->
+    <string name="podcasts">Podcasts</string>
+    <string name="podcasts_sub">Music gets a Podcasts tab, and its search finds podcasts too. Follow the ones you like, and an episode carries on where you left it.</string>
+    <string name="podcast">Podcast</string>
+    <string name="podcast_continue">Continue Listening</string>
+    <string name="podcast_new_episodes">New Episodes</string>
+    <string name="podcast_following">Following</string>
+    <string name="podcast_follow">Follow</string>
+    <string name="podcast_unfollow">Stop Following</string>
+    <string name="podcast_popular_genre">%1$s, Popular in %2$s</string>
+    <string name="podcast_empty">No podcasts here</string>
+    <string name="podcast_empty_sub">Apple lists none for this country. Pick another one, or look for a podcast with Search.</string>
+    <string name="podcast_failed">Podcasts couldn\'t be loaded</string>
+    <string name="podcast_failed_page">This podcast\'s episodes couldn\'t be loaded.</string>
+    <string name="podcast_no_episodes">No episodes yet</string>
+    <string name="podcast_no_episodes_sub">This podcast has nothing to play right now.</string>
+    <plurals name="podcast_episodes">
+        <item quantity="one">%1$d episode</item>
+        <item quantity="other">%1$d episodes</item>
+    </plurals>
+    <string name="podcast_play_latest">Play Latest</string>
+    <string name="podcast_carry_on">Continue</string>
+    <string name="podcast_newest_first">Newest First</string>
+    <string name="podcast_oldest_first">Oldest First</string>
+    <string name="podcast_open">Open Podcast</string>
+    <string name="podcast_mark_played">Mark as Played</string>
+    <string name="podcast_mark_unplayed">Mark as Not Played</string>
+    <string name="podcast_played">Played</string>
+    <string name="podcast_minutes">%1$d min</string>
+    <string name="podcast_minutes_left">%1$d min left</string>
+    <string name="podcast_back_15">Back 15 Seconds</string>
+    <string name="podcast_forward_30">Forward 30 Seconds</string>
+    <string name="podcast_speed">Speed %1$s×</string>
+
+    <string name="podcast_genre_news">News</string>
+    <string name="podcast_genre_comedy">Comedy</string>
+    <string name="podcast_genre_true_crime">True Crime</string>
+    <string name="podcast_genre_society">Society &amp; Culture</string>
+    <string name="podcast_genre_history">History</string>
+    <string name="podcast_genre_sports">Sports</string>
+    <string name="podcast_genre_tv_film">TV &amp; Film</string>
+    <string name="podcast_genre_technology">Technology</string>
+    <string name="podcast_genre_science">Science</string>
+    <string name="podcast_genre_business">Business</string>
+    <string name="podcast_genre_health">Health &amp; Fitness</string>
+    <string name="podcast_genre_education">Education</string>
+    <string name="podcast_genre_fiction">Fiction</string>
+    <string name="podcast_genre_music">Music</string>
+    <string name="podcast_genre_arts">Arts</string>
+    <string name="podcast_genre_leisure">Leisure</string>
+    <string name="podcast_genre_kids">Kids &amp; Family</string>
+    <string name="podcast_genre_religion">Religion &amp; Spirituality</string>
+    <string name="podcast_genre_government">Government</string>
+</resources>

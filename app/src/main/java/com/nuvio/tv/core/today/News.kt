@@ -141,7 +141,7 @@ class News @Inject constructor(private val http: TodayHttp) {
         }
 
         /** All the text inside the tag [xml] is at, and past its end. */
-        private fun inside(xml: XmlPullParser): String {
+        internal fun inside(xml: XmlPullParser): String {
             val text = StringBuilder()
             val depth = xml.depth
             while (!(xml.next() == XmlPullParser.END_TAG && xml.depth == depth)) {
@@ -175,11 +175,11 @@ class News @Inject constructor(private val http: TodayHttp) {
             }.take(MOST_COMMENTS)
         }
 
-        private fun time(written: String): Instant? = written.trim().let { text ->
+        internal fun time(written: String): Instant? = written.trim().let { text ->
             runCatching { OffsetDateTime.parse(text).toInstant() }.getOrNull() ?: runCatching { Instant.from(DateTimeFormatter.RFC_1123_DATE_TIME.parse(text)) }.getOrNull()
         }
 
-        private fun plain(html: String, lines: Boolean = false): String {
+        internal fun plain(html: String, lines: Boolean = false): String {
             // Android draws a picture in the text as this character.
             val text = Html.fromHtml(html, Html.FROM_HTML_MODE_COMPACT).toString().replace("\uFFFC", "")
             return if (lines) text.trim() else text.replace(Regex("\\s+"), " ").trim()

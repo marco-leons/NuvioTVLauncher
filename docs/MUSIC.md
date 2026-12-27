@@ -31,3 +31,11 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
   `sp-miss:`, which nothing may play, like or download. One public playlist can still be copied by its link;
   Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.
   ListenBrainz (`MusicListenBrainz*.kt`): sent beside Last.fm by `MusicScrobbler.kt`, also to a server that speaks its language.
+- Podcasts (`podcast/`, off until switched on in Experimental): `PodcastApi` finds them in Apple's public directory and reads
+  the shows' own feeds, no key. An episode plays through Music's player as a `Song` with id `podcast:<show>:<episode>` and its
+  address in `localUri`, like a station: check `PodcastEpisode.isEpisode` wherever songs get lyrics, likes, history, shuffle or
+  scrobbles. `PodcastLibrary` keeps what you follow, how far you are and the podcast speed, for each profile.
+- Song filters at the top of Discover (`songfilter/`, off until switched on in Experimental): `SongFinder` asks MusicBrainz for
+  artists by genre, country and time (one question a second) and ListenBrainz for songs, moods, alike artists and listener
+  numbers. Neither needs a key; ListenBrainz's own radio prompt and top songs of an artist do, so don't use those. The page's id is
+  `songs:<the filters>` and works like a Spotify playlist's (`MusicSpotifyPage`). There is no language filter: no free source knows it.
