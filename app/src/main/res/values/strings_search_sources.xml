@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="search_sources_title">Addons in Search</string>
+    <string name="search_sources_desc">Choose which addons, and which of their catalogs, show up when you search.</string>
+    <string name="search_sources_show_addon">Show in Search</string>
+    <!-- How many of an addon's catalogs are in search: "2 of 5" -->
+    <string name="search_sources_some">%1$d of %2$d</string>
+    <string name="search_sources_all_hidden">All your addons are hidden from search. Turn them on in Addons in Search.</string>
+</resources>

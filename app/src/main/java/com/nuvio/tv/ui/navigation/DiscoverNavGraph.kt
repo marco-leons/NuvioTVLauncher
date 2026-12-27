@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.navigation
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
@@ -26,6 +27,8 @@ import com.nuvio.tv.ui.screens.discover.DiscoverQuickStartGate
 import com.nuvio.tv.ui.screens.discover.DiscoverQuickStartScreen
 import com.nuvio.tv.ui.screens.discover.DiscoverScreen
 import com.nuvio.tv.ui.screens.discover.DiscoverWordsScreen
+import com.nuvio.tv.ui.screens.discover.TRAILER_FEED
+import com.nuvio.tv.ui.screens.discover.TrailerFeedScreen
 import com.nuvio.tv.ui.screens.discover.ask.AskAccessViewModel
 import com.nuvio.tv.ui.screens.discover.ask.AskScreen
 
@@ -86,6 +89,10 @@ internal fun NavGraphBuilder.discoverPages(navController: NavHostController) {
         )
     }
 
+    composable(Screen.DiscoverTrailers.route) {
+        TrailerFeedScreen(onOpenTitle = { id, type -> navController.navigate(Screen.Detail.createRoute(id, type, null)) })
+    }
+
     composable(Screen.DiscoverQuickStart.route) {
         DiscoverQuickStartScreen(onDone = { navController.popBackStack() })
     }
@@ -129,6 +136,7 @@ private fun BackToOpener(navController: NavHostController) {
 private fun DiscoverPage(navController: NavHostController, startOnTaste: Boolean = false, startOnMixes: Boolean = false) {
     val askAccess: AskAccessViewModel = hiltViewModel()
     val askHasKey by askAccess.hasKey.collectAsStateWithLifecycle()
+    val trailers by TRAILER_FEED.on(LocalContext.current).collectAsStateWithLifecycle()
     DiscoverScreen(
         onOpenTitle = { id, type -> navController.navigate(Screen.Detail.createRoute(id, type, null)) },
         onOpenPicker = { navController.navigate(Screen.DiscoverPicker.route) },
@@ -136,6 +144,7 @@ private fun DiscoverPage(navController: NavHostController, startOnTaste: Boolean
         onOpenSlice = { sliceId ->
             navController.navigate(Screen.FolderDetail.createRoute(DiscoverCatalogProvider.TILES_COLLECTION_ID, sliceId))
         },
+        onTrailers = if (trailers) { { navController.navigate(Screen.DiscoverTrailers.route) } } else null,
         onAsk = if (askHasKey) { { navController.navigate(Screen.DiscoverAsk.route) } } else null,
         startOnTaste = startOnTaste,
         startOnMixes = startOnMixes,

@@ -101,6 +101,8 @@ internal fun MuiTidyHeader(
     onSearch: () -> Unit,
     searchFocus: FocusRequester,
     onSettings: () -> Unit,
+    /** Null while Public TV is off. */
+    onPublicTv: (() -> Unit)? = null,
 ) {
     val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onSettings)
     val upright = com.nuvio.tv.mobile.rememberIsMobileView() // No room for the switch beside the buttons there
@@ -112,6 +114,7 @@ internal fun MuiTidyHeader(
             MuiTab(stringResource(R.string.iptv_od_series), selected = !moviesSelected, onClick = onSeries)
         }
         MuiTab(stringResource(R.string.iptv_od_downloads), selected = false, requester = downloadsFocus, onClick = onDownloads)
+        if (onPublicTv != null) MuiTab(stringResource(R.string.video_public_tv), selected = false, onClick = onPublicTv)
         if (upright) MuiTidySwitch(tidyOn, onTidy)
     }, buttons = {
         if (!upright) MuiTidySwitch(tidyOn, onTidy)

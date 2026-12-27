@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 60 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 85 in 61 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -85,6 +85,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubePlayerPanel.kt`
   - `YouTubeSponsorBlock.kt`
   - `YouTubeUpNext.kt`
+- `youtube/sites/`
+  - `SitePlayerScreen.kt`
 - `youtube/twitch/`
   - `TwitchPlayerScreen.kt`
 - `music/`
@@ -92,7 +94,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 356 in 211 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 359 in 213 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -238,6 +240,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `KidsTimeDialogs.kt` ×3
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×2
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -331,6 +335,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeScreen.kt`
   - `YouTubeScreenMenu.kt`
   - `YouTubeTabMenu.kt`
+- `youtube/sites/`
+  - `SiteTab.kt`
 - `youtube/twitch/`
   - `TwitchSignIn.kt` ×2
 - `updater/ui/`
@@ -348,7 +354,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 278 in 71 files.
+`NuvioMenuRow`. 287 in 74 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -359,7 +365,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
-  - `MuiSearch.kt` ×3
+  - `MuiSearch.kt` ×4
 - `livetv/ondemand/`
   - `NewEpisodeShowsRow.kt`
   - `PlaylistDownloadsScreen.kt` ×4
@@ -415,6 +421,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AgeLimitsDialog.kt` ×2
   - `KidsTimeDialogs.kt` ×9
   - `ProfileSelectionScreen.kt` ×8
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×3
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
@@ -444,6 +452,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeScreen.kt`
   - `YouTubeScreenMenu.kt` ×19
   - `YouTubeTabMenu.kt` ×2
+- `youtube/sites/`
+  - `SitePlayerScreen.kt` ×3
+  - `SiteTab.kt` ×2
 - `youtube/twitch/`
   - `TwitchPlayerScreen.kt` ×7
   - `TwitchSignIn.kt` ×3

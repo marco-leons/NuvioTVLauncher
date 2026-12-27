@@ -2,6 +2,7 @@ package com.nuvio.tv.youtube.twitch
 
 import android.content.Context
 import android.view.KeyEvent
+import android.webkit.WebView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -80,7 +81,7 @@ import com.nuvio.tv.youtube.focusSoon
  */
 
 /** The options beside the video. With them open the video still has the 400 x 300 Twitch asks for on every TV. */
-private val PANEL_WIDTH = 300.dp
+internal val PANEL_WIDTH = 300.dp
 
 /** The video's 400 and a chat wide enough to read. */
 private val ROOM_FOR_CHAT = 640.dp
@@ -169,8 +170,8 @@ private fun TvStage(player: TwitchPlayer, login: String, name: String) {
                 }
                 .focusable(!options) // theme-check: ok: the video itself; a phone gets PhoneStage
         ) {
-            TwitchPicture(player, touch = false)
-            if (pointing) Pointer(player)
+            player.view?.let { WebPicture(it, player.ready, touch = false) }
+            if (pointing) Pointer(player::tap)
         }
         if (options) OptionsPanel(
             player, login, name, chat, firstOption,
@@ -279,15 +280,14 @@ private fun PhoneStage(player: TwitchPlayer, login: String, name: String, onBack
                     { openTwitchApp(context, login) }
                 )
             }
-            Box(Modifier.weight(1f).fillMaxHeight()) { TwitchPicture(player, touch = true) }
+            Box(Modifier.weight(1f).fillMaxHeight()) { player.view?.let { WebPicture(it, player.ready, touch = true) } }
         }
     }
 }
 
-/** Twitch's page. The spinner is there only until Twitch's player is, so it never covers it. */
+/** A site's page with its player. The spinner is there only until that player is [ready], so it never covers it. */
 @Composable
-private fun TwitchPicture(player: TwitchPlayer, touch: Boolean) {
-    val view = player.view ?: return
+internal fun WebPicture(view: WebView, ready: Boolean, touch: Boolean) {
     AndroidView(
         factory = {
             // The remote's keys are ours: a page that takes the focus would swallow them, Back included.
@@ -297,12 +297,12 @@ private fun TwitchPicture(player: TwitchPlayer, touch: Boolean) {
         },
         modifier = Modifier.fillMaxSize()
     )
-    if (!player.ready) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
+    if (!ready) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
 }
 
-/** A pointer the arrows move and OK presses with, for what only Twitch's own page can ask (a content warning). */
+/** A pointer the arrows move and OK presses with, for what only the site's own page can ask (a content warning). */
 @Composable
-private fun Pointer(player: TwitchPlayer) {
+internal fun Pointer(onPress: (x: Float, y: Float) -> Unit) {
     val density = LocalDensity.current
     val step = with(density) { POINTER_STEP.toPx() }
     val half = with(density) { (POINTER_SIZE / 2).toPx() }
@@ -331,7 +331,7 @@ private fun Pointer(player: TwitchPlayer) {
                 if (move != null && key.action == KeyEvent.ACTION_DOWN) {
                     at = Offset((at.x + move.x).coerceIn(0f, area.width - 1f), (at.y + move.y).coerceIn(0f, area.height - 1f))
                 } else if (move == null && key.action == KeyEvent.ACTION_UP) {
-                    player.tap(at.x, at.y)
+                    onPress(at.x, at.y)
                 }
                 true
             }
@@ -345,14 +345,14 @@ private fun Pointer(player: TwitchPlayer) {
     }
 }
 
-private val BUTTONS_WIDTH = 64.dp
-private const val PANEL_ROW_SCALE = 1.04f
+internal val BUTTONS_WIDTH = 64.dp
+internal const val PANEL_ROW_SCALE = 1.04f
 
 private val OK_KEYS = setOf(KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER)
-private val OPTION_KEYS = OK_KEYS + setOf(
+internal val OPTION_KEYS = OK_KEYS + setOf(
     KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MENU
 )
-private val PLAY_KEYS = setOf(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE)
+internal val PLAY_KEYS = setOf(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY, KeyEvent.KEYCODE_MEDIA_PAUSE)
 
 private fun preferences(context: Context) = context.getSharedPreferences("twitch_player", Context.MODE_PRIVATE)
 private fun chatShown(context: Context) = preferences(context).getBoolean("chat", false)
