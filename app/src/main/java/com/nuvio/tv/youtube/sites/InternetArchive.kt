@@ -13,7 +13,8 @@ internal class InternetArchive(private val http: TodayHttp) {
     /** The videos of [collection] that people open most. */
     suspend fun popular(collection: String): List<ArchiveItem> = ask("collection:($collection)", sort = "&sort%5B%5D=week+desc")
 
-    suspend fun search(words: String): List<ArchiveItem> = ask("(${plain(words)})", sort = "")
+    /** Videos with [words] in their title: descriptions name far too much else. */
+    suspend fun search(words: String): List<ArchiveItem> = ask("title:(${plain(words)})", sort = "")
 
     /** The videos in [id], each once, in the order the Archive has them. */
     suspend fun files(id: String): List<ArchiveFile> = files(JSONObject(http.text("https://archive.org/metadata/${id.forUrl()}")))

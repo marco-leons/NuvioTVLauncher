@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.publictv
 
 import com.nuvio.tv.core.today.TodayHttp
 import java.time.Instant
+import java.util.Locale
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -38,11 +39,19 @@ internal class MediathekView(private val http: TodayHttp) {
                 .put("offset", 0).put("size", SIZE).put("duration_min", SHORTEST_SECONDS).toString()
         }
 
-        internal fun programs(answer: String): List<PublicProgram> {
+        /** The broadcasters write in the address where a video may be seen. */
+        private val ONLY_IN = mapOf("/cms-austria" to setOf("AT"), "/de/" to setOf("DE"), "/dach/" to setOf("DE", "AT", "CH"))
+
+        /** The same program again, for people who are blind or deaf. */
+        private val VARIANTS = listOf("Audiodeskription", "Gebärdensprache", "(ÖGS)", "Hörfassung")
+
+        internal fun programs(answer: String, here: String = Locale.getDefault().country): List<PublicProgram> {
             val results = JSONObject(answer).optJSONObject("result")?.optJSONArray("results") ?: return emptyList()
             return (0 until results.length()).mapNotNull { i ->
                 val one = results.getJSONObject(i)
                 val address = listOf("url_video_hd", "url_video", "url_video_low").map { one.optString(it) }.firstOrNull { it.startsWith("https://") } ?: return@mapNotNull null
+                if (ONLY_IN.any { (part, countries) -> part in address && here !in countries }) return@mapNotNull null
+                if (VARIANTS.any { it in one.optString("title") }) return@mapNotNull null
                 PublicProgram(
                     id = one.optString("id").ifBlank { address },
                     channel = one.optString("channel"),
@@ -52,7 +61,6 @@ internal class MediathekView(private val http: TodayHttp) {
                     seconds = one.optInt("duration"),
                     address = address
                 )
-                // The same program comes again with sign language or spoken descriptions.
             }.distinctBy { it.channel to it.title }
         }
     }

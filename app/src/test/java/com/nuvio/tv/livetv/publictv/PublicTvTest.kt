@@ -74,4 +74,14 @@ class PublicTvTest {
         assertEquals(listOf("https://a/sd.mp4"), found.map { it.address })
         assertEquals(1700000000L, found.single().at.epochSecond)
     }
+
+    @Test
+    fun programsOnlyForTheirOwnCountryAndCopiesForTheBlindOrDeafAreLeftOut() {
+        val answer = """{"result":{"results":[
+            {"id":"1","title":"Home","url_video":"https://a/cms-austria/1.mp4"},
+            {"id":"2","title":"World","url_video":"https://a/cms-worldwide/2.mp4"},
+            {"id":"3","title":"World (Audiodeskription)","url_video":"https://a/int/3.mp4"}]}}"""
+        assertEquals(listOf("World"), MediathekView.programs(answer, here = "NL").map { it.title })
+        assertEquals(listOf("Home", "World"), MediathekView.programs(answer, here = "AT").map { it.title })
+    }
 }
