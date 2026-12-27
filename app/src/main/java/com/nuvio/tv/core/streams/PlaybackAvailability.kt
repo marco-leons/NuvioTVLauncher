@@ -27,7 +27,9 @@ internal data class PlaybackAvailability(
     /** True when the built-in Usenet sources are enabled and have a provider and an indexer. */
     val usenetReady: Boolean = false,
     private val cachedMeta: (String, String) -> Meta? = { _, _ -> null },
-    private val serverStreams: (String, String) -> Boolean = { _, _ -> false }
+    private val serverStreams: (String, String) -> Boolean = { _, _ -> false },
+    /** Whether one of your own files is the title with this id. */
+    private val ownFiles: (String) -> Boolean = { false }
 ) {
     fun canStream(
         type: String,
@@ -40,7 +42,7 @@ internal data class PlaybackAvailability(
         scrapers.any { it.enabled && it.supportsType(type) } ||
         // Built-in sources are searched on play, so a title can play even with no addon installed.
         (usenetReady && builtInUsenetCanSearch(type, videoId)) ||
-        serverStreams(type, videoId) ||
+        serverStreams(type, videoId) || ownFiles(contentId) ||
         // Your IPTV provider's On Demand may have it (offered as "📡 On Demand").
         ((type == "movie" || type == "series") && com.nuvio.tv.livetv.ondemand.OnDemandStreams.offeredInStreams)
 }

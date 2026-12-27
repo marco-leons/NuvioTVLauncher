@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Settings on Your Computer: the page a browser opens (core/server/computer, assets/computer) and its pop-up on the TV. -->
+    <string name="experimental_section_computer">Computer</string>
+    <string name="computer_title">Settings on Your Computer</string>
+    <string name="computer_row_sub">Change settings, add-ons and Home\'s rows in a browser on your computer or phone.</string>
+    <string name="computer_dialog_sub">On a computer or phone on the same network, open this address and type the code. The page works until you close this.</string>
+    <string name="computer_address">Address</string>
+    <string name="computer_code">Code</string>
+    <string name="computer_scan">Or scan this with a phone.</string>
+    <string name="computer_connected">Connected. Keep this open while you use the page.</string>
+    <string name="computer_locked">Too many wrong codes. Close this and open it again for a new one.</string>
+    <string name="computer_starting">Starting…</string>
+
+    <string name="computer_code_sub">Type the code that your TV shows.</string>
+    <string name="computer_code_wrong">That isn\'t the code on your TV. Look again, as it may have changed.</string>
+    <string name="computer_enter">Continue</string>
+    <string name="computer_page_sub">Changes are saved on your TV right away, for the profile in use.</string>
+    <string name="computer_search">Search settings</string>
+    <string name="computer_search_none">No settings found.</string>
+    <string name="computer_failed">Your TV couldn\'t save that. Try again.</string>
+    <string name="computer_gone">Your TV doesn\'t answer. Open Settings on Your Computer on it again.</string>
+    <string name="computer_back">All Settings</string>
+
+    <string name="computer_addons">Add-ons and Home</string>
+    <string name="computer_addons_sub">Add-ons, Home\'s rows and collections</string>
+    <string name="computer_plugins">Plugins</string>
+    <string name="computer_plugins_sub">Plugin repositories</string>
+    <string name="computer_badges">Stream Badges</string>
+    <string name="computer_badges_sub">Pictures beside streams</string>
+    <string name="computer_posters">Custom Posters</string>
+    <string name="computer_posters_sub">Where posters come from</string>
+    <string name="computer_formatter">Stream Names</string>
+    <string name="computer_formatter_sub">How debrid streams are described</string>
+    <string name="computer_usenet">Usenet Sources</string>
+    <string name="computer_usenet_sub">Providers and indexers</string>
+    <string name="computer_fonts">Subtitle Fonts</string>
+    <string name="computer_fonts_sub">Send a font to your TV</string>
+    <string name="computer_themes">Your Themes</string>
+    <string name="computer_themes_sub">Make a theme or send one</string>
+</resources>

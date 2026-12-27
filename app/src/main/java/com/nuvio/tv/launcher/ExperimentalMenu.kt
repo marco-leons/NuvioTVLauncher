@@ -32,7 +32,7 @@ internal const val EXPERIMENTAL_ROUTE = "experimental"
 enum class ExperimentalPage(val route: String, @param:StringRes val label: Int, val icon: ImageVector, private val isBuilt: Boolean = false) {
     TODAY("$EXPERIMENTAL_ROUTE/today", R.string.calendar_today, Icons.Default.WbSunny, isBuilt = true),
     SMART_HOME("$EXPERIMENTAL_ROUTE/smart_home", R.string.experimental_smart_home, Icons.Default.Lightbulb, isBuilt = true),
-    WEB("$EXPERIMENTAL_ROUTE/web", R.string.cloud_library_type_web, Icons.Default.Language),
+    WEB("$EXPERIMENTAL_ROUTE/web", R.string.cloud_library_type_web, Icons.Default.Language, isBuilt = true),
     GAMING("$EXPERIMENTAL_ROUTE/gaming", R.string.nutube_tab_gaming, Icons.Default.SportsEsports),
     APP_STORE("$EXPERIMENTAL_ROUTE/app_store", R.string.experimental_app_store, Icons.Default.Shop, isBuilt = AppFeaturePolicy.inAppUpdatesEnabled),
     /** In the menu once a feature has a section in [EXPERIMENTAL_SECTIONS]. */

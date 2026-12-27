@@ -29,7 +29,7 @@ import java.time.LocalDateTime
 
 /**
  * Time limits per profile: so much a day, and a bedtime. What counts is a video playing in Nuvio or, on a TV, another
- * app in front; browsing Home and music don't. They only hold while there is a PIN ([AppPin]), which gives more time.
+ * app or a website in front; browsing Home and music don't. They only hold while there is a PIN ([AppPin]), which gives more time.
  * Main thread only, except [timeUpNow].
  */
 object KidsTime {
@@ -46,6 +46,9 @@ object KidsTime {
     private val _timeUp = MutableStateFlow<KidsTimeUp?>(null)
     /** Why the profile in use is closed now, or null when it isn't. */
     val timeUp: StateFlow<KidsTimeUp?> = _timeUp.asStateFlow()
+
+    /** A website is open on the Web page: like another app in front, all of that time counts. */
+    @Volatile var siteOpen = false
 
     private var started = false
     private var dreaming = false
@@ -143,7 +146,7 @@ object KidsTime {
         lastTick = now
         val watching = watches(app) && LauncherInFront.screenIsOn.value && !dreaming
         val otherApp = !LauncherInFront.nuvioIsOn.value && !MobileMode.isPhoneDevice(app)
-        if (watching && _timeUp.value == null && (otherApp || videoPlaying(app))) addUsed(app, ActiveProfile.id, step)
+        if (watching && _timeUp.value == null && (otherApp || siteOpen || videoPlaying(app))) addUsed(app, ActiveProfile.id, step)
         val before = _timeUp.value
         refresh(app)
         if (!watching) return
@@ -169,7 +172,7 @@ object KidsTime {
     private fun soundPlaying(context: Context) = context.getSystemService(AudioManager::class.java)?.isMusicActive == true
 
     /** Sound that isn't Nuvio's own Music, radio or a video carried on as audio. */
-    private fun videoPlaying(context: Context) = soundPlaying(context) && NowPlaying.inApp.value?.isPlaying != true
+    internal fun videoPlaying(context: Context) = soundPlaying(context) && NowPlaying.inApp.value?.isPlaying != true
 
     private fun usedMs(context: Context, id: Int): Long {
         val prefs = prefs(context)

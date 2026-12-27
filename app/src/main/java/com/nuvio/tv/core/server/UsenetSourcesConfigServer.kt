@@ -246,11 +246,13 @@ class UsenetSourcesConfigServer(
             text: (Int) -> String,
             logo: () -> ByteArray? = { null },
             startPort: Int = 8100,
-            maxAttempts: Int = 10
+            maxAttempts: Int = 10,
+            /** False: another server answers for it, so it takes no port of its own. */
+            listen: Boolean = true
         ): UsenetSourcesConfigServer? {
             for (port in startPort until startPort + maxAttempts) {
                 try {
-                    return UsenetSourcesConfigServer(setup, page, text, logo, port).apply { start(SOCKET_READ_TIMEOUT, false) }
+                    return UsenetSourcesConfigServer(setup, page, text, logo, port).apply { if (listen) start(SOCKET_READ_TIMEOUT, false) }
                 } catch (_: Exception) {
                     // Port in use, try the next one.
                 }

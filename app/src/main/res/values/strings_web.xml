@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Web page (ui/screens/web) and its settings. -->
+    <string name="web_go_to">Go to a Website</string>
+    <string name="web_go_to_sub">Type an address, or words to search for</string>
+    <string name="web_go_to_hint">example.com</string>
+    <string name="web_go">Go</string>
+    <string name="web_remove">Remove This Shortcut</string>
+    <string name="web_put_back">Put Back Removed Shortcuts</string>
+    <string name="web_age_limit">Websites have no age rating, so this profile can\'t use them.</string>
+    <string name="web_age_limit_pin">This profile has an age limit, and websites have no age rating. Enter the PIN to use them.</string>
+
+    <string name="web_hint">Hold OK for the menu</string>
+    <string name="web_menu">Menu</string>
+    <string name="web_close">Close This Website</string>
+    <string name="web_reload">Reload</string>
+    <string name="web_desktop">Show the Computer Version</string>
+    <string name="web_mobile">Show the Phone Version</string>
+    <string name="web_other_sub">For when a website looks wrong or doesn\'t work</string>
+    <string name="web_add">Add to the Web Page</string>
+    <string name="web_no_downloads">Files can\'t be downloaded from websites here</string>
+    <string name="web_failed">Couldn\'t Open This Website</string>
+    <string name="web_failed_sub">%1$s can\'t be reached. Check the address and the internet connection.</string>
+    <string name="web_broken">This Website Stopped</string>
+    <string name="web_broken_sub">This device couldn\'t show %1$s. It may need too much memory, or Android System WebView needs an update.</string>
+
+    <string name="web_ask_both">Let %1$s Use the Camera and Microphone?</string>
+    <string name="web_ask_camera">Let %1$s Use the Camera?</string>
+    <string name="web_ask_microphone">Let %1$s Use the Microphone?</string>
+    <string name="web_ask_yes">Allow</string>
+    <string name="web_ask_no">Don\'t Allow</string>
+
+    <string name="web_sign_out">Sign Out of All Websites</string>
+    <string name="web_sign_out_sub">Signs this profile out of every website and clears what they saved. Other profiles stay signed in.</string>
+    <string name="web_signed_out">Signed out of all websites</string>
+</resources>

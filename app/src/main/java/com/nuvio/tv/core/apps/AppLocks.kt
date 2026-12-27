@@ -37,11 +37,13 @@ object AppLocks {
     }
 
     /** Whether [id] needs the PIN by itself or through a locked folder of any profile. */
-    fun isLocked(context: Context, id: String): Boolean {
+    fun isLocked(context: Context, id: String): Boolean = id in all(context)
+
+    /** Everything that needs the PIN: package names and folder ids, those in locked folders too. */
+    fun all(context: Context): Set<String> {
         val own = get(context)
-        if (own.isEmpty()) return false
-        val all = packages ?: withFolders(own, allFolders(context)).also { packages = it }
-        return id in all
+        if (own.isEmpty()) return emptySet()
+        return packages ?: withFolders(own, allFolders(context)).also { packages = it }
     }
 
     /** Folders changed. */

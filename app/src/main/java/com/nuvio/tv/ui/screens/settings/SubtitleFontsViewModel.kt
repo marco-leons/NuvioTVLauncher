@@ -54,6 +54,12 @@ class SubtitleFontsViewModel @Inject constructor(
         }
     }
 
+    private fun newServer(listen: Boolean = true) =
+        SubtitleFontUploadServer.startOnAvailablePort(context, ::importUploadedFont, { logoBytes }, listen = listen)
+
+    /** The phone page for Settings on Your Computer. */
+    fun computerPage() = newServer(listen = false)
+
     fun startImport() {
         stopServer()
         val ip = DeviceIpAddress.get(context)
@@ -61,11 +67,7 @@ class SubtitleFontsViewModel @Inject constructor(
             showImportError(R.string.error_network_required)
             return
         }
-        val startedServer = SubtitleFontUploadServer.startOnAvailablePort(
-            context = context,
-            onFontUploaded = ::importUploadedFont,
-            logoProvider = { logoBytes }
-        )
+        val startedServer = newServer()
         if (startedServer == null) {
             showImportError(R.string.error_server_ports_unavailable)
             return

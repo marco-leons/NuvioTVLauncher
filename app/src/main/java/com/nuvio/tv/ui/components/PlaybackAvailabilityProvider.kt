@@ -9,6 +9,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.ownfiles.OwnFiles
 import com.nuvio.tv.core.streams.PlaybackAvailability
 import com.nuvio.tv.core.usenet.UsenetSourceSettings
 import com.nuvio.tv.data.local.PluginDataStore
@@ -37,7 +38,8 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
     metaRepository: MetaRepository,
     usenetSettings: UsenetSourceSettings,
     serverRepository: ServerRepository,
-    serverStreams: ServerStreams
+    serverStreams: ServerStreams,
+    ownFiles: OwnFiles
 ) : ViewModel() {
     private val enabledScrapers = if (AppFeaturePolicy.pluginsEnabled) {
         combine(
@@ -61,15 +63,17 @@ internal class PlaybackAvailabilityViewModel @Inject constructor(
         addonRepository.getInstalledAddons(),
         enabledScrapers,
         serverRepository.uiState,
-        usenetReady
-    ) { addons, scrapers, _, usenet ->
+        usenetReady,
+        ownFiles.shown
+    ) { addons, scrapers, _, usenet, own ->
         PlaybackAvailability(
             addons,
             scrapers,
             isLoaded = true,
             usenetReady = usenet,
             cachedMeta = metaRepository::getCachedMeta,
-            serverStreams = serverStreams::canServe
+            serverStreams = serverStreams::canServe,
+            ownFiles = { id -> own?.has(id) == true }
         )
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), PlaybackAvailability())
 }

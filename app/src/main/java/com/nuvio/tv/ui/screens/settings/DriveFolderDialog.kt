@@ -43,6 +43,8 @@ internal fun DriveFolderDialog(
     /** Open straight into this drive ([DriveFolders.idOf]) instead of the list of drives. */
     startDrive: String? = null,
     forDownloads: Boolean = false,
+    /** Only files that are there already are read: the folder needn't be one that can be saved in. */
+    onlyReads: Boolean = false,
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -85,24 +87,24 @@ internal fun DriveFolderDialog(
         }
     } else buildList<Pair<String, () -> Unit>> {
         val d = drive!!
-        val saveHere = if (forDownloads) context.getString(R.string.iptv_drive_folder_save_downloads) else context.getString(R.string.iptv_drive_folder_save_here)
+        val saveHere = if (onlyReads) context.getString(R.string.iptv_network_find_use_folder) else if (forDownloads) context.getString(R.string.iptv_drive_folder_save_downloads) else context.getString(R.string.iptv_drive_folder_save_here)
         add(saveHere to {
             if (!busy) {
                 busy = true
                 scope.launch {
-                    val ok = withContext(Dispatchers.IO) { DriveFolders.canWrite(here) }
+                    val ok = withContext(Dispatchers.IO) { onlyReads || DriveFolders.canWrite(here) }
                     busy = false
                     val path = DriveFolders.pathOn(d, here)
                     if (!ok || path == null) problem = context.getString(R.string.iptv_drive_folder_cant_write)
                     else {
                         val saved = DriveFolders.Saved(d.id, path)
-                        if (!forDownloads) DriveFolders.add(context, saved)
+                        if (!forDownloads && !onlyReads) DriveFolders.add(context, saved)
                         onChosen(saved.id)
                     }
                 }
             }
         })
-        if (folders.none { it.name.equals(suggested, ignoreCase = true) }) {
+        if (!onlyReads && folders.none { it.name.equals(suggested, ignoreCase = true) }) {
             add(context.getString(R.string.iptv_drive_folder_make, suggested) to {
                 scope.launch {
                     val made = withContext(Dispatchers.IO) { DriveFolders.makeFolder(here, suggested) }
@@ -119,7 +121,7 @@ internal fun DriveFolderDialog(
     val subtitle = problem ?: when {
         drive == null && drives.isEmpty() -> context.getString(R.string.iptv_drive_folder_no_drives)
         drive == null && forDownloads -> context.getString(R.string.iptv_drive_folder_pick_for_downloads)
-        drive == null -> context.getString(R.string.iptv_drive_folder_pick_drive)
+        drive == null -> context.getString(if (onlyReads) R.string.own_files_pick_drive else R.string.iptv_drive_folder_pick_drive)
         else -> {
             val path = here?.let { DriveFolders.pathOn(drive!!, it) }.orEmpty()
             context.getString(R.string.iptv_drive_folder_here, if (path.isEmpty()) "/" else "/$path")

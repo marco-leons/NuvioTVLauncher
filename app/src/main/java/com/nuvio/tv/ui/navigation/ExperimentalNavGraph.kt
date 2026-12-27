@@ -12,6 +12,9 @@ import com.nuvio.tv.ui.screens.experimental.ExperimentalSettingsScreen
 import com.nuvio.tv.ui.screens.settings.SettingsLockGate
 import com.nuvio.tv.ui.screens.smarthome.SmartHomeScreen
 import com.nuvio.tv.ui.screens.today.TodayScreen
+import com.nuvio.tv.ui.screens.web.WebScreen
+import com.nuvio.tv.ui.screens.web.webSite
+import com.nuvio.tv.ui.screens.web.webSiteRoute
 import com.nuvio.tv.ui.theme.SettingsTheme
 
 /** Experimental's pages ([ExperimentalPage]) that are built. They sit beside the side menu, and Back opens it. */
@@ -19,6 +22,7 @@ internal fun NavGraphBuilder.experimentalPages(navController: NavHostController)
     ExperimentalPage.built.forEach { page ->
         rootComposable(page.route, PAGE_START_MARGIN) { ExperimentalPageContent(page, navController) }
     }
+    webSite(navController)
 }
 
 /** What is on [page]. */
@@ -54,7 +58,8 @@ private fun ExperimentalPageContent(page: ExperimentalPage, navController: NavHo
             onAllSettings = { navController.navigate(ExperimentalPage.SETTINGS.route) { launchSingleTop = true } }
         )
         ExperimentalPage.SMART_HOME -> SmartHomeScreen()
+        ExperimentalPage.WEB -> WebScreen(onOpen = { navController.navigate(webSiteRoute(it)) }, onLeave = { navController.popBackStack() })
         // Not built yet, so never opened.
-        ExperimentalPage.WEB, ExperimentalPage.GAMING -> Unit
+        ExperimentalPage.GAMING -> Unit
     }
 }

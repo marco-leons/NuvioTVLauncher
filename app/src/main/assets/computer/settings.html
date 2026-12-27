@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html {{html}}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#000;color:#fff;line-height:1.45;padding:28px 20px 60px;max-width:1080px;margin:auto}
+header{display:flex;align-items:center;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+header img{height:36px}
+h1{font-size:26px}
+header p{color:rgba(255,255,255,.65);font-size:14px}
+.pages{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin-bottom:26px}
+.pages a{display:block;background:#161616;border:1px solid transparent;border-radius:16px;padding:14px 16px;color:#fff;text-decoration:none}
+.pages a:hover,.pages a:focus-visible{border-color:#fff}
+.pages b{display:block;font-size:16px}
+.pages span{color:rgba(255,255,255,.65);font-size:13px}
+.search{width:100%;padding:13px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;font:inherit;font-size:16px;margin-bottom:16px}
+.settings{display:flex;gap:26px;align-items:flex-start}
+nav{position:sticky;top:16px;width:230px;flex:none;display:flex;flex-direction:column;gap:4px}
+nav button{font:inherit;font-size:15px;text-align:start;color:rgba(255,255,255,.75);background:none;border:0;border-radius:100px;padding:9px 14px;cursor:pointer}
+nav button:hover{color:#fff}
+nav button[aria-current=true]{background:#fff;color:#000;font-weight:600}
+main{flex:1;min-width:0}
+h2{font-size:15px;color:rgba(255,255,255,.65);font-weight:600;margin:20px 4px 8px}
+main>section:first-child h2{margin-top:0}
+.box{background:#161616;border-radius:16px;overflow:hidden}
+label{display:flex;gap:16px;align-items:center;justify-content:space-between;padding:13px 16px;cursor:pointer}
+label+label{border-top:1px solid rgba(255,255,255,.08)}
+label:hover{background:#1f1f1f}
+label small{display:block;color:rgba(255,255,255,.6);font-size:13px}
+input[type=checkbox]{appearance:none;flex:none;width:46px;height:26px;border-radius:100px;background:#444;position:relative;cursor:pointer;transition:background .15s}
+input[type=checkbox]::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}
+input[type=checkbox]:checked{background:#2e9e5b}
+input[type=checkbox]:checked::after{inset-inline-start:23px}
+input:focus-visible,button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.none{color:rgba(255,255,255,.65);padding:16px 4px}
+#message{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#5f1f1f;border-radius:12px;padding:12px 18px;max-width:90vw}
+#message:empty{display:none}
+@media(max-width:720px){.settings{display:block}nav{position:static;width:auto;flex-direction:row;overflow-x:auto;margin-bottom:16px}nav button{white-space:nowrap}}
+</style>
+</head>
+<body>
+<header><img src="/logo.png" alt="" onerror="this.remove()"><div><h1>{{title}}</h1><p>{{sub}}</p></div></header>
+<div class="pages">{{pages}}</div>
+<input class="search" id="search" type="search" placeholder="{{search}}" aria-label="{{search}}">
+<div class="settings"><nav id="groups"></nav><main id="list"></main></div>
+<div id="message" role="alert"></div>
+<p id="texts" hidden data-none="{{none}}" data-failed="{{failed}}" data-gone="{{gone}}"></p>
+<script>
+const texts = document.getElementById('texts').dataset;
+const list = document.getElementById('list'), nav = document.getElementById('groups'), search = document.getElementById('search');
+let groups = [], open = 0, timer;
+
+function element(tag, text) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  return e;
+}
+function say(text) {
+  document.getElementById('message').textContent = text;
+  clearTimeout(timer);
+  timer = setTimeout(() => say(''), 5000);
+}
+function row(item) {
+  const label = element('label'), words = element('span', item.label), box = element('input');
+  if (item.about) words.append(element('small', item.about));
+  box.type = 'checkbox';
+  box.checked = item.on;
+  box.onchange = async () => {
+    const on = box.checked;
+    box.disabled = true;
+    try {
+      const answer = await fetch('/api/settings', { method: 'POST', body: new URLSearchParams({ id: item.id, on }) });
+      if (answer.ok) item.on = on; else { box.checked = !on; say(texts.failed); }
+    } catch (e) { box.checked = !on; say(texts.gone); }
+    box.disabled = false;
+  };
+  label.append(words, box);
+  return label;
+}
+function draw() {
+  const wanted = search.value.trim().toLowerCase();
+  nav.replaceChildren(...groups.map((group, i) => {
+    const button = element('button', group.title);
+    button.setAttribute('aria-current', String(!wanted && i === open));
+    button.onclick = () => { open = i; search.value = ''; draw(); };
+    return button;
+  }));
+  const shown = wanted ? groups : groups.slice(open, open + 1);
+  const sections = [];
+  for (const group of shown) for (const section of group.sections) {
+    const items = section.switches.filter(s => !wanted || (s.label + ' ' + (s.about || '')).toLowerCase().includes(wanted));
+    if (!items.length) continue;
+    const part = element('section'), box = element('div');
+    box.className = 'box';
+    box.append(...items.map(row));
+    part.append(element('h2', wanted ? group.title + ' › ' + section.title : section.title), box);
+    sections.push(part);
+  }
+  if (!sections.length && wanted) { const none = element('p', texts.none); none.className = 'none'; sections.push(none); }
+  list.replaceChildren(...sections);
+}
+search.oninput = draw;
+fetch('/api/settings').then(a => a.ok ? a.json() : Promise.reject()).then(all => { groups = all; draw(); }).catch(() => say(texts.gone));
+</script>
+</body>
+</html>
