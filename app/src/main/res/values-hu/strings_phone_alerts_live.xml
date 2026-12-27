@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Értesítések</string>
+    <string name="phone_alerts_starts">Kezdés: %1$s</string>
+    <string name="phone_alerts_starts_on">Kezdés: %1$s, %2$s</string>
+    <string name="phone_alerts_allow">Értesítések engedélyezése</string>
+    <string name="phone_alerts_allow_sub">Az Android letiltja őket ennél az alkalmazásnál. Koppints a beállításai megnyitásához.</string>
+    <string name="phone_alerts_shows">Műsorok</string>
+    <string name="phone_alerts_shows_sub">5 perccel egy emlékeztetővel jelölt műsor vagy egy bekapcsolt csengős sorozat új része előtt.</string>
+    <string name="phone_alerts_games">Meccsek</string>
+    <string name="phone_alerts_games_sub">A csapataid meccsei vagy egy emlékeztetővel jelölt meccs előtt. Hogy mennyivel előbb, a Sport beállításaiban adható meg.</string>
+    <string name="phone_alerts_twitch_sub">Amikor egy követett csatorna élőben jelentkezik. Akár 15 percet is késhet, alvó telefonnál többet is.</string>
+    <string name="phone_alerts_twitch_signed_out">Jelentkezz be a Twitchre a nuTube-ban ezen a telefonon, hogy megtudd, mikor élő egy követett csatorna.</string>
+    <string name="phone_alerts_live">%1$s élőben van</string>
+    <string name="phone_alerts_connect_tv">TV csatlakoztatása</string>
+    <string name="phone_alerts_connect_tv_sub">Ekkor a TV emlékeztetői és csapatai is számítanak, és az értesítésre koppintva ott nyílik meg.</string>
+    <string name="phone_alerts_open_tv">Megnyitás a TV-n</string>
+    <string name="phone_alerts_watch_here">Megnézés itt</string>
+    <string name="phone_alerts_opening">Megnyitás a TV-n</string>
+    <string name="phone_alerts_no_tv">A TV nem válaszolt, ezért itt nyílik meg</string>
+</resources>

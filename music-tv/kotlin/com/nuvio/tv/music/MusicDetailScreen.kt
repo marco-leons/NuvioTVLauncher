@@ -134,6 +134,7 @@ internal fun MusicDetailScreen(
                 line = listOfNotNull(state.subtitle.withoutMusicServiceBrand().takeIf { it.isNotBlank() && !artist }, tracks.takeIf { !artist })
                     .joinToString(" · "),
                 description = if (artist || state.type == BrowseType.ALBUM) state.description else "",
+                picture = state.thumbnailUrl,
                 glow = tint,
                 onBack = onBack,
                 backFocus = backFocus,
@@ -141,7 +142,7 @@ internal fun MusicDetailScreen(
             ) {
                 if (state.songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, toSongs, onPlay = { onPlay(0) }, onShuffle = onShuffle)
-                    MusicDownloadAllButton(state.songs.filterNot { it.isUnmatchedSpotify }, toSongs)
+                    MusicDownloadAllButton(state.songs, toSongs)
                 }
                 val context = LocalContext.current
                 remember(context) { MusicHomePins.init(context) }
@@ -266,6 +267,8 @@ private fun DetailTrack(
     song: Song, index: Int, columns: MusicTrackColumns?, onPlay: (Int) -> Unit, modifier: Modifier, numbered: Boolean = true, cover: Dp = 44.dp
 ) {
     val playing by rememberPlayingSong()
+    val missing by MusicSpotify.missing.collectAsState()
+    val isMissing = song.pendingSpotifyId in missing
     MusicTrackRow(
         song = song,
         index = index,
@@ -275,7 +278,7 @@ private fun DetailTrack(
         columns = columns,
         numbered = numbered,
         cover = cover,
-        modifier = if (song.isMissingSpotify) modifier.alpha(0.5f) else modifier,
-        trailing = if (song.isMissingSpotify) ({ MuiText(stringResource(R.string.ambient_mode_album_missing), size = 13, color = MusicPalette.textMuted) }) else null
+        modifier = if (isMissing) modifier.alpha(0.5f) else modifier,
+        trailing = if (isMissing) ({ MuiText(stringResource(R.string.ambient_mode_album_missing), size = 13, color = MusicPalette.textMuted) }) else null
     )
 }

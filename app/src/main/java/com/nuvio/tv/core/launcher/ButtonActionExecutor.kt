@@ -265,6 +265,7 @@ class ButtonActionExecutor(
             ButtonAction.OpenAppDrawer,
             ButtonAction.OpenLiveTv,
             ButtonAction.OpenTvGuide,
+            ButtonAction.PreviousChannel,
             is ButtonAction.OpenPage,
             ButtonAction.OpenQuickSettings -> executeNuvioDestinationAction(action, fromLaunchIntent)
 

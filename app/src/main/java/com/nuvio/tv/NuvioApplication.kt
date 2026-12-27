@@ -77,6 +77,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
     @Inject lateinit var imagePerformancePreferences: dagger.Lazy<ImagePerformancePreferences>
     @Inject lateinit var simklAnimeIdPreferenceHolder: dagger.Lazy<SimklAnimeIdPreferenceHolder>
     @Inject lateinit var serverUserStateProjection: dagger.Lazy<ServerUserStateProjection>
+    @Inject lateinit var episodeOrderStore: dagger.Lazy<com.nuvio.tv.data.local.EpisodeOrderStore>
     @Inject lateinit var onDemandAdultGuard: dagger.Lazy<com.nuvio.tv.livetv.ondemand.OnDemandAdultGuard>
     @Inject lateinit var plexArtworkSigner: dagger.Lazy<PlexArtworkSigner>
     @Inject lateinit var siloArtworkRefresher: dagger.Lazy<SiloArtworkRefresher>
@@ -164,6 +165,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         Thread { com.nuvio.tv.core.player.PlaybackDeviceSupport.warm() }.start()
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
+        com.nuvio.tv.alerts.PhoneAlerts.start(this) // Notifications, on a phone or tablet
         CustomInjection.inject(this)
         com.nuvio.tv.settings.sharing.SharingPolicy.bindAccount(
             { sharingAuth.get().currentUserId.orEmpty() },
@@ -197,6 +199,8 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.livetv.data.MemoryPressure.start(this)
         // The DNS setting (Live TV settings), before any Live TV or player request.
         com.nuvio.tv.livetv.data.ForkDns.init(this)
+        // The order each show's episodes are listed in, before a page or Continue Watching reads one.
+        episodeOrderStore.get().start()
         // Adult On Demand titles never stay in Continue watching.
         onDemandAdultGuard.get().start()
         // Load locale synchronously so it's available before Activity.attachBaseContext.

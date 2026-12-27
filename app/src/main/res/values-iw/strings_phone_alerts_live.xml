@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">התראות</string>
+    <string name="phone_alerts_starts">מתחיל בשעה %1$s</string>
+    <string name="phone_alerts_starts_on">מתחיל בשעה %1$s בערוץ %2$s</string>
+    <string name="phone_alerts_allow">אישור התראות</string>
+    <string name="phone_alerts_allow_sub">Android חוסם אותן באפליקציה הזו. הקישו כדי לפתוח את ההגדרות שלה.</string>
+    <string name="phone_alerts_shows">תוכניות</string>
+    <string name="phone_alerts_shows_sub">5 דקות לפני תוכנית עם תזכורת, או פרק חדש של סדרה שהפעמון שלה פועל.</string>
+    <string name="phone_alerts_games">משחקים</string>
+    <string name="phone_alerts_games_sub">לפני משחקים של הקבוצות שלכם, או משחק עם תזכורת. כמה זמן מראש נקבע בהגדרות הספורט.</string>
+    <string name="phone_alerts_twitch_sub">כשערוץ שאתם עוקבים אחריו עולה לשידור חי. ייתכן עיכוב של עד 15 דקות, או יותר כשהטלפון במצב שינה.</string>
+    <string name="phone_alerts_twitch_signed_out">היכנסו ל-Twitch ב-nuTube בטלפון הזה כדי לדעת מתי ערוץ שאתם עוקבים אחריו משדר בשידור חי.</string>
+    <string name="phone_alerts_live">%1$s בשידור חי</string>
+    <string name="phone_alerts_connect_tv">חיבור הטלוויזיה</string>
+    <string name="phone_alerts_connect_tv_sub">אז גם התזכורות והקבוצות של הטלוויזיה נכללות, והקשה על התראה פותחת אותה שם.</string>
+    <string name="phone_alerts_open_tv">פתיחה בטלוויזיה</string>
+    <string name="phone_alerts_watch_here">צפייה כאן</string>
+    <string name="phone_alerts_opening">נפתח בטלוויזיה</string>
+    <string name="phone_alerts_no_tv">הטלוויזיה לא הגיבה, אז זה נפתח כאן</string>
+</resources>

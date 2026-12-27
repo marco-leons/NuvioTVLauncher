@@ -50,6 +50,8 @@ button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .primary{display:block;width:100%;padding:16px;border-radius:30px;font-size:17px;font-weight:700;color:#150c25;background:#fff;margin:0;text-align:center}
 .primary.off{opacity:.45;pointer-events:none}
 .quiet{width:100%;padding:16px;background:none;color:#b9b0cd;font-size:16px;font-weight:600;margin:4px 0 0}
+.primary.second{background:rgba(255,255,255,.1);color:#f2eefa;margin-top:12px}
+.wait.gap{margin:18px 0 6px}
 .wait{display:flex;gap:12px;align-items:center;color:#c4bcd6;font-size:15px}
 .spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.2);border-top-color:#f2eefa;border-radius:50%;animation:s 1s linear infinite;flex:none}@keyframes s{to{transform:rotate(360deg)}}
 .steps{display:flex;flex-direction:column;gap:20px;margin:4px 0 24px}
@@ -60,6 +62,7 @@ button,a{font:inherit;border:0;cursor:pointer;text-decoration:none}
 .step.ok{opacity:1}.step.ok .ic{border:0;background:#f2eefa}
 .step.ok .ic:after{content:'';width:9px;height:5px;border-left:2px solid #150c25;border-bottom:2px solid #150c25;transform:rotate(-45deg) translate(1px,-1px)}
 .step.no{opacity:1}.step.no .ic{border:0;color:#f3c579;font-size:22px}.step.no .ic:after{content:'\26A0'}
+.step.ask2{opacity:1}.step.ask2 .ic{font-size:13px;font-weight:700}.step.ask2 span b{display:inline;font-size:inherit;line-height:inherit;color:#f2eefa}
 .ask{background:rgba(243,197,121,.10);border-radius:14px;padding:14px 16px;color:#f3d79c;font-size:15px;line-height:1.45;margin:0 0 20px}
 #code{font-size:32px;letter-spacing:12px;text-indent:12px;text-align:center;width:100%;padding:14px 0;border-radius:20px;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.06);color:#fff;font-family:inherit}
 .chip{color:#b9b0cd;font-size:14px;margin:14px 0 0;text-align:center}.chip b{color:#fff;letter-spacing:1px;white-space:nowrap;user-select:all;-webkit-user-select:all}
@@ -86,6 +89,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5"/></svg></div><h1>Sign In to Nuvio</h1>
 <p>Brings your add-ons, library and watch progress to this TV, and gets them loading while you finish the setup. You can also do it later in the TV's Settings.</p>
 <a class="primary off" id="signBtn">Sign In</a>
+<div class="wait gap hide" id="signWait"><div class="spin"></div>Waiting for Nuvio. This page moves on by itself.</div>
 <button class="quiet" id="signSkip">Skip Sign-In</button>
 <p class="small">Sign-in opens in a new tab. Once it says “Device linked”, close that tab to come back here; this page carries on by itself.</p>
 </div>
@@ -96,8 +100,15 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <div class="err fold" id="accErr"></div>
 <a class="primary" id="accYes"></a>
 <div class="chip" id="accCodeBox">Code <b id="accCode"></b></div>
+<button class="primary second" id="accMix">Combine Both</button>
+<div class="wait gap" id="accWait"><div class="spin"></div><span id="accWaitText"></span></div>
 <button class="quiet" id="accNo">Skip</button>
-<p class="small">The code is copied when you tap, so paste it if the page asks for one. Then come back to this tab.</p>
+<p class="small" id="accHint">The code is copied when you tap, so paste it if the page asks for one. Then come back to this tab.</p>
+</div>
+
+<div id="hold" class="page hide">
+<div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8"/></svg></div><h1 id="holdTitle"></h1>
+<div class="wait"><div class="spin"></div><span id="holdText"></span></div>
 </div>
 
 <div id="dev" class="page hide">
@@ -120,10 +131,20 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <button class="primary" id="pairBtn">Pair</button>
 </div>
 
+<div id="ahead" class="page hide">
+<div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8"/></svg></div><h1 id="aheadTitle"></h1>
+<p id="aheadBody"></p>
+<div class="steps">
+<div class="step ask2"><div class="ic">1</div><div><b>Connection request</b><span>Press <b>Down</b>, then <b>OK</b>. It only lets the setup reach this TV and closes when setup ends.</span></div></div>
+<div class="step ask2"><div class="ic">2</div><div><b>Allow debugging?</b><span>Tick <b>Always allow</b>, then choose <b>OK</b> (some TVs say <b>Allow</b>). If nothing is highlighted, press <b>Down</b> first.</span></div></div>
+</div>
+<div class="wait"><div class="spin"></div><span id="aheadWait"></span></div>
+</div>
+
 <div id="work" class="page hide">
 <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2.5"/><path d="M8 21h8"/></svg></div><h1>Almost Done</h1>
 <div class="ask hide" id="tunnel">Your TV is showing a <b>Connection request</b> from Nuvio. It only lets the setup reach this TV and closes when setup ends. On the remote, press <b>Down</b>, then <b>OK</b>.</div>
-<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>Allow</b> with your remote. If nothing is highlighted, press <b>Down</b> first.</div>
+<div class="ask hide" id="allow">Your TV is asking <b>Allow debugging?</b> Tick <b>Always allow</b>, then choose <b>OK</b> or <b>Allow</b> with your remote. If nothing is highlighted, press <b>Down</b> first.</div>
 <div class="steps">
 <div class="step" data-s="connect"><div class="ic"></div><div><b>Connecting to Your TV</b><span>Through the debugging switch you just turned on.</span></div></div>
 <div class="step" data-s="home"><div class="ic"></div><div><b>Taking Over the Home Button</b><span>So pressing Home on your remote opens Nuvio.</span></div></div>
@@ -150,7 +171,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 <li>On the TV, choose <b>?</b> on the setup screen, then <b>Check TV Settings</b>. When it says <b>Ready for Launch!</b>, you're good to go.</li>
 <li>Put your phone and the TV on the same Wi-Fi. Turn off any VPN on the phone, and don't use a guest network.</li>
 <li class="tWireless">Pairing codes change every time. Type the one on the TV right now, and leave its box open while you pair.</li>
-<li class="tNetwork">If the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b>, then choose <b>Allow</b> with the remote.</li>
+<li class="tNetwork">If the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b>, then choose <b>OK</b> or <b>Allow</b> with the remote.</li>
 <li>Still stuck? Switch debugging off and on again on the TV, then try again.</li>
 </ul>
 <button class="primary" id="retry">Try Again</button>
@@ -163,11 +184,11 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </details>
 </div>
 <script>
-var signTab=null,tabFor='',accId='',lostSince=0,info=null,started=false,asked=false,setupDone=false,signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
+var signTab=null,opened={},tabFor='',accId='',lostSince=0,info=null,started=false,asked=false,setupDone=false,signinDone=false,signSince=0,last='',steps=['connect','home','notifications','checks'];
 function el(i){return document.getElementById(i)}
-function show(id){['welcome','dev','debug','pair','work','signin','account','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)});
+function show(id){['welcome','dev','debug','pair','ahead','work','signin','hold','account','done','fail'].forEach(function(s){el(s).classList.toggle('hide',s!==id)});
  el('more').classList.toggle('hide',['welcome','done','fail'].indexOf(id)<0);
- var at=id==='signin'?0:id==='account'?(accId==='sync'?1:2):id==='welcome'||id==='fail'?-1:3;
+ var at=id==='signin'?0:id==='hold'||id==='account'?(accId==='youtube'?2:1):id==='welcome'||id==='fail'?-1:3;
  el('dots').classList.toggle('hide',at<0);el('dots').querySelectorAll('i').forEach(function(i,n){i.className=n<=at?'on':''})}
 function post(url,body){return fetch(url,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body||''}).then(function(r){return r.json()})}
 function runSetup(code){asked=true;setupDone=false;post('/api/setup',code?('code='+code):'').then(function(d){if(d.state==='failed'&&code){el('codeErr').textContent=d.message;asked=false}})}
@@ -180,7 +201,10 @@ function render(d){
  if(!started){el('start').textContent=d.setUpBefore?'Run Setup Again':'Start';return}
  // First run: Nuvio sign-in comes first (or Skip), so the account syncs on the TV while the rest runs.
  if(d.signInPending&&!signinDone&&d.state==='idle'){signIn(d);return}
- if(d.accountsPending&&d.state==='idle'){if(d.account)account(d.account);return}
+ if(d.accountsPending&&d.state==='idle'){if(d.account)account(d.account);else hold('One Moment','Getting the next step ready.');return}
+ if(d.state==='working'&&d.step==='ahead'){show('ahead');var o=d.nuvioOpen;el('aheadTitle').textContent=o?'Look at Your TV':'Go Back to Nuvio on Your TV';
+  el('aheadBody').innerHTML=o?'It may ask two questions, one after the other:':'Press <b>Back</b> on the remote until you see Nuvio. The TV may then ask two questions, one after the other:';
+  el('aheadWait').textContent=o?'Starting in a moment':'Waiting for Nuvio on the TV';return}
  if(d.state==='working'){show('work');ticks(d.step||'connect');return}
  if(d.state==='needs_code'){show('pair');el('pairHint').innerHTML=d.pairingOpen?'Enter the code shown on the TV.':'On the TV, under Wireless debugging, choose <b>Pair device with pairing code</b>. A code appears; type it here.';asked=false;return}
  if(d.state==='done'){setupDone=true;show('done');el('doneMsg').textContent=(d.message||'').replace(/\n/g,'\n\n');return}
@@ -198,23 +222,35 @@ function row(id,on,name,path){var e=el(id);e.className='step '+(on?'ok':'no');e.
 function signIn(d){
  if(!signSince)signSince=Date.now();show('signin');var u=d.signInUrl;
  // Greyed out until the link arrives, so nothing moves under your finger.
- var b=el('signBtn');b.classList.toggle('off',!u);if(u)b.href=u}
+ var b=el('signBtn');b.classList.toggle('off',!u);if(u)b.href=u;
+ b.textContent=opened.nuvio?'Open Nuvio Again':'Sign In';el('signWait').classList.toggle('hide',!opened.nuvio)}
+// Nothing to press: the TV is busy for a moment.
+function hold(title,text){show('hold');el('holdTitle').textContent=title;el('holdText').textContent=text}
 // The optional accounts, one after the other. The service's code is already here, so one tap copies it and opens the page.
-var ACC={sync:{title:'Sync This TV?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re saved in your own Google Drive.',locked:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re locked before they\'re saved, so only your own devices can open them.',yes:'Turn On Sync'},
-youtube:{title:'Connect YouTube and Music',body:'Brings your subscriptions, playlists and liked songs to nuTube and Music, with one Google sign-in. You can also do it later on the TV.',yes:'Connect'}};
+var ACC={sync:{title:'Sync This TV?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re saved in your own Google Drive.',locked:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re encrypted before they\'re saved, and only your Nuvio account can open them.',yes:'Turn On Sync',site:'Google'},
+youtube:{title:'Connect YouTube and Music',body:'Brings your subscriptions, playlists and liked songs to nuTube and Music, with one Google sign-in. You can also do it later on the TV.',yes:'Connect',site:'YouTube'}};
+// This account syncs already, so it isn't asked whether to, only what to do with what is on this TV.
+var FOUND={title:'We Found a Saved Setup',locked:'Your settings, playlists and guides were saved from another device or an earlier install. This TV has its own setup too. Use the saved one in its place, or combine both. If a setting differs, the saved one is used.',yes:'Use the Saved Setup'};
 function account(a){
- var t=ACC[a.id],ready=!!(a.link&&a.code),busy=a.started&&!ready&&!a.message;accId=a.id;show('account');
+ if(a.looking){accId=a.id;hold('Syncing Your Setup','Looking for a setup saved with your Nuvio account.');return}
+ var t=a.found?FOUND:ACC[a.id],ready=!!(a.link&&a.code),busy=!!a.started&&!ready&&!a.message;accId=a.id;show('account');
  el('iconSync').classList.toggle('hide',a.id!=='sync');el('iconYoutube').classList.toggle('hide',a.id==='sync');
  el('accTitle').textContent=t.title;el('accBody').textContent=a.locked?t.locked:t.body;el('accErr').textContent=ready?'':(a.message||'');
  el('accCode').textContent=a.code||'';el('accCodeBox').style.visibility=ready?'visible':'hidden';
- var y=el('accYes');y.classList.toggle('off',busy);y.textContent=!ready&&a.message?'Try Again':t.yes;
+ // Sync on our own server has no page to open, so no code either.
+ var waiting=ready&&opened[a.id]===a.code;
+ el('accCodeBox').classList.toggle('hide',!!a.locked);el('accHint').classList.toggle('hide',!!a.locked);
+ el('accMix').classList.toggle('hide',!a.found);el('accNo').textContent=a.found?'Not Now':'Skip';
+ el('accWait').classList.toggle('hide',!waiting);el('accWaitText').textContent='Waiting for '+t.site+'. This page moves on by itself.';
+ var y=el('accYes');y.classList.toggle('off',busy);y.textContent=!ready&&a.message?'Try Again':waiting?'Open '+t.site+' Again':t.yes;
  if(ready)y.href=a.link;else y.removeAttribute('href')}
-function answer(yes){post('/api/account','id='+accId+'&yes='+(yes?1:0)).then(poll).catch(poll)}
+function answer(yes,combine){post('/api/account','id='+accId+'&yes='+(yes?1:0)+(combine?'&combine=1':'')).then(poll).catch(poll)}
 // No answer from the TV. While you're in its Settings, or while it connects, it's only out of reach: keep asking. The
 // last steps can restart Nuvio, so give those a while too, then say plainly that the phone couldn't confirm them.
 function unreachable(){
  if(setupDone||!started)return;
  if(!lostSince)lostSince=Date.now();var gone=Date.now()-lostSince;
+ if(last==='ahead')return;
  if(last==='needs_code'){el('pairHint').innerHTML='Can\'t reach the TV right now. Keep this page open: once the TV shows the code, type it here.';return}
  if(gone<5000||((last==='home'||last==='notifications'||last==='checks')&&gone<40000))return;
  if(last==='home'||last==='notifications'||last==='checks')fail('Nuvio restarted on the TV while finishing, so this page can\'t confirm the last steps. Look at the TV: its setup screen puts a check next to everything that is on.');
@@ -227,10 +263,12 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden)poll
 // Opened from here, the sign-in tab can be closed from here too, which brings this page back.
 // Not Nuvio's: its site cuts a tab off from the page that opened it (Cross-Origin-Opener-Policy) and takes no return
 // address, so that step says to come back.
-function openTab(e,a,what){var t=window.open(a.href,'nuvioSignIn');if(t){e.preventDefault();signTab=t;tabFor=what}}
+function openTab(e,a,what){var t=window.open(a.href,'nuvioSignIn');if(t){e.preventDefault();signTab=t;tabFor=what}
+ opened[what]=what==='nuvio'?true:el('accCode').textContent;if(info)render(info)}
 el('signBtn').onclick=function(e){openTab(e,this,'nuvio')};
 el('accYes').onclick=function(e){if(!this.href){e.preventDefault();this.classList.add('off');answer(true);return}
  fb(el('accCode').textContent,function(){});openTab(e,this,accId)};
+el('accMix').onclick=function(){answer(true,true)};
 el('accNo').onclick=function(){answer(false)};
 el('signSkip').onclick=function(){signinDone=true;post('/api/skip-signin')};
 el('start').onclick=function(){started=true;el('welcome').classList.add('hide')};

@@ -101,12 +101,15 @@ import com.nuvio.tv.data.local.setRememberAudioDelayPerDevice
 import com.nuvio.tv.data.local.setRememberVideoZoom
 import com.nuvio.tv.data.local.setResolutionMatchingEnabled
 import com.nuvio.tv.data.local.setBestMatch
+import com.nuvio.tv.data.local.setLoadBeforePlay
 import com.nuvio.tv.data.local.setSecondaryPreferredAudioLanguage
 import com.nuvio.tv.data.local.setShowPlayerLoadingStatus
 import com.nuvio.tv.data.local.setSkipIntroEnabled
 import com.nuvio.tv.data.local.setSkipSilence
 import com.nuvio.tv.data.local.setStillWatchingEnabled
 import com.nuvio.tv.data.local.setStillWatchingEpisodeThreshold
+import com.nuvio.tv.data.local.setPlaybackOrders
+import com.nuvio.tv.data.local.setSwitchSourcesThatStop
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackMaxSources
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackOnFailure
 import com.nuvio.tv.data.local.setStreamAutoPlayFallbackStartupTimeoutSeconds
@@ -745,6 +748,18 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setPreloadNextEpisodeSources(enabled: Boolean) {
         playerSettingsDataStore.setPreloadNextEpisodeSources(enabled)
+    }
+
+    suspend fun setPlaybackOrders(enabled: Boolean) {
+        playerSettingsDataStore.setPlaybackOrders(enabled)
+    }
+
+    suspend fun setSwitchSourcesThatStop(enabled: Boolean) {
+        playerSettingsDataStore.setSwitchSourcesThatStop(enabled)
+    }
+
+    suspend fun setLoadBeforePlay(enabled: Boolean) {
+        playerSettingsDataStore.setLoadBeforePlay(enabled)
     }
 
     suspend fun setBestMatch(enabled: Boolean) {

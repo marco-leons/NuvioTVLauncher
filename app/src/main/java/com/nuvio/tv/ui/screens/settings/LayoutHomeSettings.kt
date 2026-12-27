@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -130,8 +132,10 @@ internal fun LayoutHomeLayoutSection(
                 color = NuvioTheme.colors.TextTertiary
             )
             val firstHeroCatalogFocusRequester = remember { FocusRequester() }
+            val catalogRow = rememberLazyListState()
             LazyRow(
-                modifier = Modifier.settingsOptionRow(firstHeroCatalogFocusRequester),
+                modifier = Modifier.rowEdgeFade(catalogRow).settingsOptionRow(firstHeroCatalogFocusRequester),
+                state = catalogRow,
                 contentPadding = PaddingValues(end = NuvioTheme.spacing.sm),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
@@ -282,7 +286,7 @@ internal fun LayoutSidebarSection(
         onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(!uiState.modernSidebarEnabled)) }
     )
     if (uiState.modernSidebarEnabled || touch) {
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+        if (!touch && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_modern_sidebar_blur),
                 subtitle = stringResource(R.string.layout_modern_sidebar_blur_sub),

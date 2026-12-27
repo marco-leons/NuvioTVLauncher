@@ -185,7 +185,7 @@
     
 <string name="setup_flow_title">Make Nuvio Your Home Screen</string>
     
-<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications. Each one takes a moment, and you can do any of it later in Settings → Launcher.</string>
+<string name="setup_flow_welcome_body">A few quick steps make the Home button open Nuvio and show your TV\'s notifications.</string>
 <string name="setup_compile_title">Getting things set up for you…</string>
 <string name="setup_compile_body">This should only take a minute.</string>
 <string name="setup_compile_why">Why Am I Seeing This?</string>
@@ -211,11 +211,10 @@
 <string name="preflight_item_pairing">Phone Pairing</string>
 <string name="preflight_pairing_body">Go to %1$s → Developer options → Wireless debugging and choose Pair device with pairing code. Leave the code on the screen and type it into your phone.</string>
 <string name="setup_sync_title">Setup Sync</string>
-<string name="setup_sync_working">Bringing Your Setup to This TV…</string>
+<string name="setup_sync_working">Bringing Your Setup to This Device…</string>
 <string name="setup_sync_background">Carry On While It Syncs</string>
-<string name="setup_sync_done">Your Setup Is Here</string>
 <string name="setup_sync_not_done">Setup Not Synced Yet</string>
-<string name="setup_sync_not_done_body">Couldn\'t confirm that your setup reached this TV. Check the TV\'s internet connection and try again.</string>
+<string name="setup_sync_not_done_body">Couldn\'t confirm that your setup reached this device. Check the device\'s internet connection and try again.</string>
 <string name="setup_sync_retry">Try Again</string>
 <string name="setup_sync_later">Do It Later</string>
 <string name="preflight_ready_title">Ready for Launch!</string>
@@ -237,17 +236,17 @@
 <string name="setup_no_phone">Set Up Without a Phone</string>
 <string name="setup_help_remote">Just use your remote</string>
 <string name="setup_check_tv">Check TV Settings</string>
-<string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
-<string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio Launcher, then Set as default.</string>
+    <string name="setup_home_note">Pick Nuvio Launcher, then Set as default.</string>
+<string name="setup_home_body">Android will ask you to choose a Home app.</string>
     
-<string name="setup_home_title">Make Nuvio your Home app</string>
+<string name="setup_home_title">Make Nuvio Your Home App</string>
     
 <string name="setup_notifications_body">Lets Nuvio show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">In the list that opens, switch on Nuvio Launcher, then press Back.</string>
+<string name="setup_notifications_hint">Switch on Nuvio Launcher, then press Back.</string>
     
-<string name="setup_notifications_title">Show your TV\'s notifications</string>
+<string name="setup_notifications_title">Show Your TV\'s Notifications</string>
     
 <string name="setup_open_notifications">Open Notification Settings</string>
     
@@ -255,32 +254,33 @@
     
 <string name="setup_override_body">Google TV opens its own home screen first. The Home button override lets Nuvio take over from it.</string>
     
-<string name="setup_override_note">Android will warn that Nuvio can see what you type. Nuvio only uses this to open itself when you press Home.</string>
+<string name="setup_override_note">Android will warn that Nuvio can see what you type. Nuvio uses this for your remote\'s buttons, not to read what you type.</string>
     
-<string name="setup_override_title">Make the Home button open Nuvio</string>
+<string name="setup_override_title">Make the Home Button Open Nuvio</string>
     
 <string name="setup_skip">Skip This Step</string>
     
 <string name="setup_notifications_unavailable">This TV doesn\'t let apps open its notification access page.</string>
 <string name="setup_home_unavailable">This TV didn\'t open a Home app chooser.</string>
-<string name="setup_step_failed_hint">You can do this from a computer with ADB instead, or carry on without it.</string>
 <string name="setup_show_computer_steps">Show Computer Steps</string>
+<string name="setup_computer_note">For a computer with ADB on the same Wi-Fi.</string>
 <string name="setup_continue">Continue</string>
 <string name="setup_next">Next</string>
-<string name="setup_back">Back</string>
 <string name="setup_step_done">This step is already done.</string>
 <string name="setup_computer_title">Set Up from a Computer</string>
 <string name="setup_computer_intro">On a computer on the same Wi-Fi with ADB installed, connect to this TV, then run the command below.</string>
 <string name="setup_finish_title">Getting Everything Ready</string>
-<string name="setup_finish_body">Optimizing the app takes about a minute and makes Nuvio run smoother, with steady playback from the very start. Your sign-in and library finish loading in the meantime.</string>
-<string name="setup_finish_optimize">Optimize Now (About a Minute)</string>
-<string name="setup_finish_skip">Skip, Do It Later</string>
-<string name="setup_finish_skip_hint">That is fine. It happens by itself the first time this TV goes to standby.</string>
+<string name="setup_finish_body">Nuvio can optimize itself for this TV, so it runs smoothly from the start.</string>
+<string name="setup_finish_optimize">Optimize Now</string>
+<string name="setup_finish_optimize_note">Takes about a minute.</string>
+<string name="setup_finish_skip_hint">It happens by itself in standby.</string>
 <string name="setup_finish_working">Optimizing… This Takes About a Minute</string>
 <string name="setup_suggest_title">Suggested Settings for This TV</string>
-<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother. You can undo them any time in Settings → Playback → Set up for this TV.</string>
+<string name="setup_suggest_body">Nuvio checked what this TV can play. These changes should make playback smoother.</string>
 <string name="setup_suggest_apply">Apply Suggestions</string>
+<string name="setup_suggest_apply_note">You can undo them in Settings → Playback.</string>
 <string name="setup_suggest_keep">Keep My Settings</string>
+<string name="setup_suggest_keep_note">Playback stays as it is now.</string>
 <string name="launcher_tool_check_home">Check the Home Button</string>
 <string name="launcher_tool_check_home_desc">Shows which launcher opens when you press Home.</string>
 <string name="launcher_tool_restore">Go Back to the TV\'s Own Launcher</string>
@@ -319,22 +319,18 @@
     
 <string name="wizard_make_home">Make This the Home App</string>
     
-<string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again. Turn it back on below.</string>
+<string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again.</string>
     
 <string name="wizard_skip">Not Now, Just Use the App</string>
 <string name="setup_skip_launcher">Skip Launcher Setup</string>
     
 <string name="wizard_start">Start</string>
     
-<string name="wizard_status_home">Home app</string>
     
-<string name="wizard_status_notifications">Notifications</string>
     
-<string name="wizard_status_override">Home button override</string>
     
 <string name="wizard_turn_on_override">Turn On Home Button Override</string>
     
-<string name="wizard_welcome_points">• Home opens the launcher\'s home page\n• Double-tap Home to switch profile\n• Back never drops you out of the launcher</string>
     
     <string name="appearance_app_tile_shape_banner">Banner</string>
     <string name="appearance_app_tile_shape_rounded_square">Rounded square</string>
@@ -402,7 +398,6 @@
     <string name="quick_settings_library">Library</string>
     <string name="update_notes_dismiss">Dismiss</string>
     <string name="update_banner_updated_to">Updated to %1$s</string>
-    <string name="update_banner_see_notes">Open Release notes to see what\'s new.</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">Nuvio + IPTV</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">This app is a fork of Nuvio + IPTV by homelessbrian (GPL-3.0): the Live TV guide, Sports hub and the sync and sports data services all come from it. Not affiliated with or endorsed by Nuvio + IPTV.</string>
     <string name="apps_row_wallpaper_title">Apps Row Background</string>
@@ -464,6 +459,7 @@
 <string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colors.</string>
 <string name="launcher_settings_background_artwork_desc">Behind Home while an app is highlighted: that app\'s own artwork, blurred.</string>
 <string name="launcher_settings_background_custom_desc">Behind Home while an app is highlighted: a picture of your own.</string>
+<string name="launcher_settings_background_none_desc">Behind Home while an app is highlighted: just the plain background.</string>
 <string name="launcher_settings_wallpaper_desc">An image from your TV\'s storage or a USB drive.</string>
 <string name="launcher_settings_choose">Choose</string>
 <string name="launcher_settings_icon_pack_desc">Icons from an icon pack app, for every app. Hold OK on an app to change just its icon.</string>
@@ -659,7 +655,7 @@
     <string name="camera_add">Add</string>
     <string name="camera_added">Added</string>
     <string name="cameras_searching">Searching Your Network…</string>
-    <string name="cameras_none_found">No cameras answered. Check that they\'re on the same network as the TV and that ONVIF is switched on in the camera\'s own app, then search again.</string>
+    <string name="cameras_none_found">No cameras answered. Check that they\'re on the same network as this device and that ONVIF is switched on in the camera\'s own app, then search again.</string>
     <string name="cameras_search_again">Search Again</string>
     <string name="camera_login_sub">The name and password set in the camera\'s own app.</string>
     <string name="camera_user">User name</string>
@@ -668,13 +664,13 @@
     <string name="camera_no_stream">The camera answered but gave no video. Check that ONVIF and RTSP are switched on in its own app.</string>
     <string name="camera_checking">Checking…</string>
     <string name="home_assistant_title">Home Assistant</string>
-    <string name="home_assistant_sub">Make a long-lived access token in Home Assistant: your profile, Security, Create Token. It stays on this TV.</string>
+    <string name="home_assistant_sub">Make a long-lived access token in Home Assistant: your profile, Security, Create Token. It stays on this device.</string>
     <string name="home_assistant_address">homeassistant.local:8123</string>
     <string name="home_assistant_token">Access token</string>
     <string name="home_assistant_connect">Connect</string>
     <string name="home_assistant_change">Change Address or Token</string>
     <string name="home_assistant_wrong_token">Home Assistant didn\'t accept that token.</string>
-    <string name="home_assistant_no_answer">Home Assistant didn\'t answer. Check the address, and that the TV is on the same network.</string>
+    <string name="home_assistant_no_answer">Home Assistant didn\'t answer. Check the address, and that this device is on the same network.</string>
     <string name="home_assistant_no_cameras">Home Assistant has no cameras yet.</string>
     <string name="cameras_done">Done</string>
     <string name="camera_phone_title">Add Cameras from Your Phone</string>
@@ -829,6 +825,8 @@
     <string name="radio_favorite">Favorite</string>
     <string name="radio_favorited">Favorited</string>
     <string name="radio_stations">Radio Stations</string>
+    <string name="button_mapper_previous_channel">"Previous Channel"</string>
+    <string name="button_mapper_previous_channel_sub">"Switch back to the channel you watched before. Outside Live TV, open the last channel you watched"</string>
 
     <!-- Share Your Setup: a setup as a code -->
     <string name="share_setup_title">Share Your Setup</string>

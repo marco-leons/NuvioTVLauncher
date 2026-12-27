@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Сповіщення</string>
+    <string name="phone_alerts_starts">Початок о %1$s</string>
+    <string name="phone_alerts_starts_on">Початок о %1$s на %2$s</string>
+    <string name="phone_alerts_allow">Дозволити сповіщення</string>
+    <string name="phone_alerts_allow_sub">Android блокує їх для цього застосунку. Торкніться, щоб відкрити його налаштування.</string>
+    <string name="phone_alerts_shows">Передачі</string>
+    <string name="phone_alerts_shows_sub">За 5 хвилин до передачі з нагадуванням або нової серії серіалу з увімкненим дзвіночком.</string>
+    <string name="phone_alerts_games">Матчі</string>
+    <string name="phone_alerts_games_sub">Перед іграми ваших команд або матчем із нагадуванням. За скільки хвилин, вибирається в налаштуваннях спорту.</string>
+    <string name="phone_alerts_twitch_sub">Коли канал, за яким ви стежите, виходить в ефір. Можлива затримка до 15 хвилин, а коли телефон спить, то й більше.</string>
+    <string name="phone_alerts_twitch_signed_out">Увійдіть у Twitch у nuTube на цьому телефоні, щоб дізнаватися, коли ваші канали виходять в ефір.</string>
+    <string name="phone_alerts_live">%1$s в ефірі</string>
+    <string name="phone_alerts_connect_tv">Підключити телевізор</string>
+    <string name="phone_alerts_connect_tv_sub">Тоді враховуються нагадування й команди з телевізора, а дотик до сповіщення відкриває його там.</string>
+    <string name="phone_alerts_open_tv">Відкрити на ТБ</string>
+    <string name="phone_alerts_watch_here">Дивитися тут</string>
+    <string name="phone_alerts_opening">Відкривається на телевізорі</string>
+    <string name="phone_alerts_no_tv">Телевізор не відповів, тому відкривається тут</string>
+</resources>

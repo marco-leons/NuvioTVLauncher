@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Notifikasi</string>
+    <string name="phone_alerts_starts">Mulai pukul %1$s</string>
+    <string name="phone_alerts_starts_on">Mulai pukul %1$s di %2$s</string>
+    <string name="phone_alerts_allow">Izinkan Notifikasi</string>
+    <string name="phone_alerts_allow_sub">Android memblokirnya untuk aplikasi ini. Ketuk untuk membuka setelannya.</string>
+    <string name="phone_alerts_shows">Acara</string>
+    <string name="phone_alerts_shows_sub">5 menit sebelum acara dengan pengingat, atau episode baru dari acara yang loncengnya aktif.</string>
+    <string name="phone_alerts_games">Pertandingan</string>
+    <string name="phone_alerts_games_sub">Sebelum tim Anda bermain, atau pertandingan dengan pengingat. Seberapa awal diatur di setelan Olahraga.</string>
+    <string name="phone_alerts_twitch_sub">Saat channel yang Anda ikuti mulai live. Bisa terlambat hingga 15 menit, atau lebih saat ponsel tidur.</string>
+    <string name="phone_alerts_twitch_signed_out">Masuk ke Twitch di nuTube pada ponsel ini untuk tahu kapan channel yang Anda ikuti mulai live.</string>
+    <string name="phone_alerts_live">%1$s sedang live</string>
+    <string name="phone_alerts_connect_tv">Hubungkan TV Anda</string>
+    <string name="phone_alerts_connect_tv_sub">Pengingat dan tim di TV Anda juga ikut dihitung, dan mengetuk notifikasi membukanya di sana.</string>
+    <string name="phone_alerts_open_tv">Buka di TV</string>
+    <string name="phone_alerts_watch_here">Tonton di Sini</string>
+    <string name="phone_alerts_opening">Membuka di TV Anda</string>
+    <string name="phone_alerts_no_tv">TV Anda tidak menjawab, jadi dibuka di sini</string>
+</resources>

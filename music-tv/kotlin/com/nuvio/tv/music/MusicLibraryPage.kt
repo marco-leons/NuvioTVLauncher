@@ -274,7 +274,7 @@ internal fun MusicLibraryScreen(
     Column(modifier.fillMaxSize().padding(horizontal = mobileDp(26.dp, 16.dp), vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
         MusicTextAndActions(
             text = { width ->
-                Row(width.mobileScrollX(fade = true), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                     LibChip.entries.forEach { c ->
                         MusicSubTab(stringResource(c.label), selected = chip == c, onClick = { chip = if (chip == c) null else c })
                     }
@@ -481,7 +481,12 @@ private fun StatTile(modifier: Modifier, label: String, value: String, onClick: 
 }
 
 /** The songs liked on this TV and in the YouTube account, each once. */
-internal fun allLiked(liked: List<Song>, accountLiked: List<Song>): List<Song> = (liked + accountLiked).distinctBy { it.videoId }
+internal fun allLiked(liked: List<Song>, accountLiked: List<Song>): List<Song> {
+    // A Spotify song that didn't play yet has another id than the account's: those are told by their names.
+    val named = if (accountLiked.isEmpty()) emptySet() else liked.filter { it.isUnmatchedSpotify }.mapTo(HashSet()) { MusicMatchKeys.song(it.title, it.artist) }
+    val account = if (named.isEmpty()) accountLiked else accountLiked.filter { MusicMatchKeys.song(it.title, it.artist) !in named }
+    return (liked + account).distinctBy { it.videoId }
+}
 
 /** Liked Songs, opened from Library and from Home's card. */
 @Composable
@@ -545,6 +550,8 @@ private fun SongListPage(
             }
         }
     }
+    // What you are likely to play next is ready by then.
+    LaunchedEffect(list.firstOrNull()?.title, query, sort, filter) { MusicSpotify.lookAhead(list, withLink = query.isNotBlank()) }
     val minutes = remember(songs) {
         songs.sumOf { s ->
             s.durationText?.split(':')?.mapNotNull { it.trim().toIntOrNull() }?.fold(0) { acc, n -> acc * 60 + n } ?: 0
@@ -593,7 +600,7 @@ private fun SongListPage(
             MusicTextAndActions(
                 modifier = page.padding(bottom = 8.dp),
                 text = { width ->
-                    Row(width.mobileScrollX(fade = true), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                    Row(width.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                         SongFilter.entries.forEach { f ->
                             MusicSubTab(stringResource(f.label), selected = filter == f, onClick = { filter = f })
                         }

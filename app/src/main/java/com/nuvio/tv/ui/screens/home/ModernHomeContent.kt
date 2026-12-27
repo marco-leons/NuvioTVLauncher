@@ -131,7 +131,7 @@ fun ModernHomeContent(
     val heroPeek = LocalHeroPeek.current
     val touchHome = com.nuvio.tv.mobile.rememberTouchHome() // Hero and rows scroll as one page, by finger
     val touchHero = touchHome && heroPeek?.touchScroll == null // This hero, not the full one, is the page's top
-    val useLandscapePosters = uiState.modernLandscapePostersEnabled && !com.nuvio.tv.mobile.rememberIsMobileView() // Vertical posters on a phone
+    val useLandscapePosters = uiState.modernLandscapePostersEnabled
     val alwaysShowLandscapeClearlogo = uiState.alwaysShowLandscapeClearlogo
     val presentation = modernPresentation
     val carouselRows = presentation.rows
@@ -173,7 +173,7 @@ fun ModernHomeContent(
         !showingLive && uiState.focusedPosterBackdropTrailerEnabled &&
             (useLandscapePosters || uiState.focusedPosterBackdropExpandEnabled)
     val landscapeExpandedCardMode =
-        useLandscapePosters &&
+        useLandscapePosters && !com.nuvio.tv.mobile.rememberIsMobileView() &&
             effectiveAutoplayEnabled &&
             trailerPlaybackTarget == FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD
     val effectiveExpandEnabled =
@@ -960,6 +960,7 @@ fun ModernHomeContent(
             ) {
                 derivedStateOf {
                     isScrollStoppedState.value &&
+                        heroPeek?.rowsHeroWhole() != false && // Not under the Full Hero Carousel
                         effectiveAutoplayEnabled &&
                         !isSidebarExpanded.value &&
                         !isRapidHorizontalNav.value &&
@@ -979,6 +980,7 @@ fun ModernHomeContent(
                     val collectionUrl = collectionHeroVideoUrlState.value
                     val collectionPlaybackKey = collectionHeroVideoPlaybackKeyState.value
                     isScrollStoppedState.value &&
+                        heroPeek?.rowsHeroWhole() != false &&
                         !isSidebarExpanded.value &&
                         !showingLive && !collectionUrl.isNullOrBlank() &&
                         collectionPlaybackKey != null &&
@@ -1165,15 +1167,17 @@ fun ModernHomeContent(
                         .height(screenHeight - rowsViewportHeight - 32.dp)
                         .aspectRatio(16f / 9f, matchHeightConstraintsFirst = true)
                 )
-            } else ModernHeroSection(
-                heroSceneState = heroSceneStateLambda,
-                isFullScreen = isFullScreenLambda,
-                heroMediaWidthPx = heroMediaWidthPx,
-                heroMediaHeightPx = heroMediaHeightPx,
-                modifier = heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier).hiddenUnderAppsRowBackdrop(),
-                onTrailerEnded = onTrailerEndedLambda,
-                onFirstFrameRendered = onFirstFrameRenderedLambda
-            )
+            } else Box(heroMediaModifier.then(if (fullScreenBackdrop) Modifier.underSideMenu() else Modifier.fadesWithItsShade(heroPeek))) { // Full-screen there is no edge to see
+                ModernHeroSection(
+                    heroSceneState = heroSceneStateLambda,
+                    isFullScreen = isFullScreenLambda,
+                    heroMediaWidthPx = heroMediaWidthPx,
+                    heroMediaHeightPx = heroMediaHeightPx,
+                    modifier = Modifier.fillMaxSize().hiddenUnderAppsRowBackdrop(),
+                    onTrailerEnded = onTrailerEndedLambda,
+                    onFirstFrameRendered = onFirstFrameRenderedLambda
+                )
+            }
             // A highlighted Apps-row app replaces the hero picture with its own artwork.
             val appsRowShowing = AppsRowBackdrop(coverHero = true)
 

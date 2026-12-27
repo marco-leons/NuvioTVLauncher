@@ -157,7 +157,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         val scroll = rememberScrollState()
         Box(Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
+            modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
         @Composable
@@ -262,6 +262,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                     AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
                     AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
                     AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
+                    AppsBackdropMode.NONE -> R.string.launcher_settings_background_none_desc
                 }
             ),
             options = AppsBackdropMode.values().toList(),
@@ -523,6 +524,7 @@ private fun AppsBackdropMode.label(): String = stringResource(
         AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow
         AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork
         AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom
+        AppsBackdropMode.NONE -> R.string.launcher_settings_none
     }
 )
 

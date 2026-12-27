@@ -17,6 +17,7 @@
     <string name="discover_family_night">Family night</string>
     <string name="discover_more_filters">More filters</string>
     <string name="discover_tune_more">Three more</string>
+    <string name="discover_from_my_library">From My Library</string>
     <string name="discover_tune_lighter">Lighter</string>
     <string name="discover_tune_newer">Newer</string>
     <string name="discover_tune_older">Older</string>
@@ -185,11 +186,11 @@
     <string name="discover_country_why_made_film">A film made in %1$s, among the most popular right now.</string>
     <string name="discover_country_change">Change Country</string>
     <string name="discover_country_choose">Choose a Country</string>
-    <string name="discover_country_this_tv">This TV</string>
+    <string name="discover_country_this_tv">This device</string>
     <string name="discover_country_empty">Nothing to show for %1$s right now</string>
     <string name="discover_country_empty_sub">Try again later, or change the country.</string>
     <string name="discover_country_setting">Show My Country in Discover</string>
-    <string name="discover_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your Android TV is set to; Change Country on the page picks another.</string>
+    <string name="discover_country_setting_sub">A Top 10 to stream, what\'s in cinemas and what\'s made in your country. It starts on the country your device is set to; Change Country on the page picks another.</string>
     <string name="licenses_attributions_justwatch_body">Streaming availability data from JustWatch.</string>
     <string name="discover_pick_for_me">Pick for me</string>
     <string name="discover_pick_time_question">How much time do you have?</string>

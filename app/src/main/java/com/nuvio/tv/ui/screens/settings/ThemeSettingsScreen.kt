@@ -185,7 +185,6 @@ fun ThemeSettingsContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .settingsArrowRoom(themeScrollState)
                 .verticalScroll(themeScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {

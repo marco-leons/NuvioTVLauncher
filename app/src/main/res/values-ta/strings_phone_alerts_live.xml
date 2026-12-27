@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">அறிவிப்புகள்</string>
+    <string name="phone_alerts_starts">%1$s மணிக்கு தொடங்கும்</string>
+    <string name="phone_alerts_starts_on">%2$s இல் %1$s மணிக்கு தொடங்கும்</string>
+    <string name="phone_alerts_allow">அறிவிப்புகளை அனுமதி</string>
+    <string name="phone_alerts_allow_sub">இந்த ஆப்ஸுக்கு Android அவற்றைத் தடுக்கிறது. அமைப்புகளைத் திறக்க தட்டவும்.</string>
+    <string name="phone_alerts_shows">நிகழ்ச்சிகள்</string>
+    <string name="phone_alerts_shows_sub">நினைவூட்டல் உள்ள நிகழ்ச்சிக்கு, அல்லது மணி இயக்கப்பட்ட தொடரின் புதிய எபிசோடுக்கு 5 நிமிடம் முன்.</string>
+    <string name="phone_alerts_games">போட்டிகள்</string>
+    <string name="phone_alerts_games_sub">உங்கள் அணிகள் விளையாடும் முன், அல்லது நினைவூட்டல் உள்ள போட்டிக்கு முன். எவ்வளவு முன்பு என்பது விளையாட்டு அமைப்புகளில் உள்ளது.</string>
+    <string name="phone_alerts_twitch_sub">நீங்கள் பின்தொடரும் சேனல் நேரலைக்கு வரும்போது. 15 நிமிடம் வரை தாமதமாகலாம், ஃபோன் உறக்கத்தில் இருந்தால் இன்னும் அதிகம்.</string>
+    <string name="phone_alerts_twitch_signed_out">பின்தொடரும் சேனல் எப்போது நேரலைக்கு வருகிறது என அறிய, இந்த ஃபோனில் nuTube இல் Twitch இல் உள்நுழையவும்.</string>
+    <string name="phone_alerts_live">%1$s நேரலையில்</string>
+    <string name="phone_alerts_connect_tv">உங்கள் டிவியை இணை</string>
+    <string name="phone_alerts_connect_tv_sub">டிவியின் நினைவூட்டல்களும் அணிகளும் சேரும், அறிவிப்பைத் தட்டினால் அங்கே திறக்கும்.</string>
+    <string name="phone_alerts_open_tv">டிவியில் திற</string>
+    <string name="phone_alerts_watch_here">இங்கே பார்</string>
+    <string name="phone_alerts_opening">உங்கள் டிவியில் திறக்கிறது</string>
+    <string name="phone_alerts_no_tv">டிவி பதிலளிக்கவில்லை, எனவே இங்கே திறக்கிறது</string>
+</resources>

@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.detail
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.pageRowFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinTabFill
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.ui.components.NuvioTile
@@ -47,6 +50,8 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalComposeUiApi::class)
@@ -65,7 +70,7 @@ fun EpisodeRatingsSection(
 ) {
     val seasonNumbers = remember(episodes) {
         episodes
-            .mapNotNull { it.season }
+            .mapNotNull { it.listSeason }
             .filter { it > 0 } // Never show specials season (S0)
             .distinct()
             .sorted()
@@ -92,9 +97,9 @@ fun EpisodeRatingsSection(
 
     val episodesForSeason = remember(episodes, selectedSeason) {
         episodes
-            .filter { it.season == selectedSeason && it.episode != null }
+            .filter { it.listSeason == selectedSeason && it.episode != null }
             .distinctBy { it.season to it.episode }
-            .sortedBy { it.episode }
+            .sortedBy { it.listEpisode }
     }
     val defaultChipColor = NuvioTheme.colors.BackgroundCard
     val defaultChipTextColor = NuvioTheme.colors.TextSecondary
@@ -108,8 +113,8 @@ fun EpisodeRatingsSection(
             val chipTextColor = rating?.let(::ratingTextColor) ?: defaultChipTextColor
             EpisodeRatingChipUi(
                 id = episode.id,
-                seasonNumber = season,
-                episodeNumber = episodeNumber,
+                seasonNumber = episode.listSeason ?: season,
+                episodeNumber = episode.listEpisode ?: episodeNumber,
                 ratingText = ratingText,
                 chipColor = chipColor,
                 chipTextColor = chipTextColor
@@ -163,11 +168,13 @@ fun EpisodeRatingsSection(
                 )
             }
             else -> {
+                val seasonRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier
+                    modifier = Modifier.rowEdgeFade(seasonRow)
                         .fillMaxWidth()
                         .focusRestorer { selectedSeasonRequester }
                         .focusGroup(),
+                    state = seasonRow,
                     contentPadding = PaddingValues(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
@@ -217,12 +224,14 @@ fun EpisodeRatingsSection(
                     modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = NuvioTheme.spacing.xxs)
                 )
 
+                val ratingRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier
+                    modifier = Modifier.pageRowFade(ratingRow)
                         .fillMaxWidth()
                         .focusRequester(effectiveRatingsGridFocusRequester)
                         .focusRestorer(firstEpisodeRatingFocusRequester)
                         .focusGroup(),
+                    state = ratingRow,
                     contentPadding = PaddingValues(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp), vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                 ) {

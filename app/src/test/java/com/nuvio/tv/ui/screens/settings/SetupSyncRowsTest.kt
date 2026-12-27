@@ -34,6 +34,14 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Rule
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.performSemanticsAction
+import com.nuvio.tv.livetv.sync.CloudChoice
+import com.nuvio.tv.livetv.sync.CloudPrompt
+import com.nuvio.tv.livetv.sync.SavedSetup
+import io.mockk.verify
+import org.junit.Assert.assertEquals
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -57,10 +65,10 @@ class SetupSyncRowsTest {
         val vault = mockk<SetupVault>(relaxed = true) {
             every { join } returns MutableStateFlow(null)
             every { approval } returns MutableStateFlow(null)
-            every { hasCode } returns MutableStateFlow(if (on) false else null)
             every { erasedAt } returns MutableStateFlow(if (on) 1_766_000_000_000L else null)
         }
         every { this@mockk.vault } returns vault
+        every { saved } returns MutableStateFlow(SavedSetup.NONE)
         every { state } returns MutableStateFlow(CloudSyncState(available = true, signedIn = on, enabled = on, checked = on))
         every { enabledParts } returns MutableStateFlow(emptySet())
         every { connection } returns MutableStateFlow(DriveSyncState(connected = on))
@@ -118,7 +126,6 @@ class SetupSyncRowsTest {
         row(text(R.string.setup_vault_add_note))
         row(text(R.string.setup_vault_devices_note))
         row(text(R.string.setup_vault_code_note))
-        compose.onNode(hasText(text(R.string.setup_vault_no_code))).assertExists()
         row(text(R.string.setup_vault_turn_off_note))
     }
 
@@ -133,10 +140,24 @@ class SetupSyncRowsTest {
         compose.assertNothingCutOff { settle() }
     }
 
-    @Test fun `the setup's page once it is on`() {
+    @Test fun `the setup's page once it is on goes straight on`() {
+        val done = mutableListOf<Boolean>()
         val sync = sync(on = true)
-        show { SetupSyncPage(sync, onBack = {}, onDone = {}) }
+        show { SetupSyncPage(sync, onBack = {}, onDone = { done += it }) }
+        assertEquals(listOf(true), done)
+    }
+
+    @Test fun `a saved setup and one on this device are one page, and the answer goes straight on`() {
+        val done = mutableListOf<Boolean>()
+        val sync = sync(on = true)
+        every { sync.state } returns MutableStateFlow(CloudSyncState(available = true, signedIn = true, checked = true, prompt = CloudPrompt.Choose))
+        show { SetupSyncPage(sync, onBack = {}, onDone = { done += it }) }
         compose.assertNothingCutOff { settle() }
+        assertEquals(emptyList<Boolean>(), done)
+        compose.onNode(hasText(text(R.string.iptv_setup_sync_combine)) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        verify { sync.answerChoose(CloudChoice.Combine) }
+        assertEquals(listOf(true), done)
     }
 
     private fun text(id: Int) = androidx.test.core.app.ApplicationProvider.getApplicationContext<android.app.Application>().getString(id)
