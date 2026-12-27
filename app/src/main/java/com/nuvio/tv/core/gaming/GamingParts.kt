@@ -70,8 +70,9 @@ object GamingParts {
     )
 
     /** What this process runs as, not what the chip could: a 32-bit app can't open 64-bit files. */
-    private val abi: String? =
+    private val abi: String? = runCatching { // The side menu reads this, also in tests that have no Android
         (if (Process.is64Bit()) Build.SUPPORTED_64_BIT_ABIS else Build.SUPPORTED_32_BIT_ABIS).firstOrNull { it == ARM64 || it == ARM32 }
+    }.getOrNull()
 
     /** A build for the Play Store may not download code, and only ARM devices have these files. */
     val supported: Boolean get() = AppFeaturePolicy.inAppUpdatesEnabled && abi != null
