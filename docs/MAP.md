@@ -464,6 +464,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +2
 - `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSecondSubtitleStyle(), updateSecondSubtitleStyle(), setSecondSubtitleAutoLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), +17
 - `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +19
+- `SearchHiddenDataStore.kt`: SearchHiddenDataStore
 - `SecondSubtitleStyle.kt`: SecondSubtitlePosition, SecondSubtitleStyle
 
 ## tv/data/mediaserver
@@ -1234,6 +1235,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), withStations(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
 - `SearchInputField.kt`: SearchInputField()
 - `SearchRecent.kt`: RecentSearchesSection()
+- `SearchSources.kt`: SearchSource, searchSources(), visibleSearchTargets()
+- `SearchSourcesDialog.kt`: SearchSourcesState, SearchSourcesViewModel, SearchSourcesDialog(), SearchSourcesMenu(), SearchSourceMenu()
 
 ## tv/ui/screens/settings
 
@@ -1941,6 +1944,8 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/search
 
 - `MusicSearchRowsTest.kt`: MusicSearchRowsTest
+- `SearchSourcesDialogTest.kt`: SearchSourcesDialogTest
+- `SearchSourcesTest.kt`: SearchSourcesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
