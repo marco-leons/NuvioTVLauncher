@@ -8,10 +8,9 @@ import org.junit.Test
 
 class StartupLoadingPolicyTest {
     @Test
-    fun `profile selection transitions through loading into experience setup`() {
+    fun `profile selection transitions through loading into setup`() {
         assertFalse(show(StartupDestination.ProfileSelection))
         assertTrue(show(StartupDestination.Loading))
-        assertFalse(show(startupDestinationForRoute(Screen.ExperienceModeSelection.route)))
         assertFalse(show(startupDestinationForRoute(Screen.LayoutSelection.route)))
         assertTrue(show(startupDestinationForRoute(Screen.Home.route)))
         assertFalse(show(StartupDestination.Home, complete = true))

@@ -69,6 +69,7 @@ import com.nuvio.tv.core.apps.rememberAppNameMode
 import com.nuvio.tv.core.apps.rememberAppTileShape
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
 import com.nuvio.tv.launcher.NowPlayingControl
 import com.nuvio.tv.launcher.NowPlayingControls
@@ -83,7 +84,12 @@ import kotlinx.coroutines.launch
  * sounds, going back to the profile picker and the Home-button tools, with the phone page's, LauncherDeviceTools). Settings → Appearance and Sidebar no longer carry launcher cards.
  */
 @Composable
-internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
+internal fun DefaultLauncherSettingsContent(
+    initialFocusRequester: FocusRequester? = null,
+    /** Just this section, open ("apps": the Apps page's panel in the side menu). */
+    only: String? = null
+) {
+    val advanced = LocalSettingsDepth.current.shows(AdvancedArea.LAUNCHER)
     val setup = rememberLauncherSetupState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -94,7 +100,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
     var leaveKeysToTv by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherKeyFilter.leavesKeysToTv(context)) }
     // Folding sections, as in Layout: all closed when the page opens. A list so it survives a dialog or rotation.
-    var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
+    var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOfNotNull(only)) }
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
     val tileShape = rememberAppTileShape()
@@ -149,32 +155,36 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         ) {
         @Composable
         fun Section(key: String, title: Int, description: Int, icon: ImageVector, content: @Composable () -> Unit) {
+            if (only != null && only != key) return
             val expanded = key in openSections
             SettingsCollapsibleSection(
                 title = stringResource(title),
                 description = stringResource(description),
                 icon = icon,
                 expanded = expanded,
-                onToggle = { openSections = if (expanded) openSections - key else openSections + key }
+                onToggle = { openSections = if (expanded) openSections - key else openSections + key },
+                focusRequester = initialFocusRequester.takeIf { only == key }
             ) { content() }
         }
 
-        // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
-        PageRow(
-            label = stringResource(R.string.launcher_settings_home_button),
-            icon = Icons.Default.Home,
-            value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
-            description = stringResource(
-                when {
-                    homeWorks -> R.string.launcher_settings_home_desc_works
-                    else -> R.string.launcher_settings_home_desc_setup
-                }
-            ),
-            chevron = true,
-            // The whole first-run setup again, from its first screen.
-            onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
-            modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
-        )
+        if (only == null) {
+            // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
+            PageRow(
+                label = stringResource(R.string.launcher_settings_home_button),
+                icon = Icons.Default.Home,
+                value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
+                description = stringResource(
+                    when {
+                        homeWorks -> R.string.launcher_settings_home_desc_works
+                        else -> R.string.launcher_settings_home_desc_setup
+                    }
+                ),
+                chevron = true,
+                // The whole first-run setup again, from its first screen.
+                onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
+                modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+            )
+        }
 
         Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
         // Per profile, unlike hiding the row in Layout → Home Content (shared by profiles that use the main add-ons).
@@ -329,7 +339,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             LauncherClockWeatherSettings()
         }
 
-        Section("troubleshooting", R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc, Icons.Default.Build) {
+        if (advanced) Section("troubleshooting", R.string.launcher_settings_troubleshooting, R.string.launcher_settings_troubleshooting_desc, Icons.Default.Build) {
             PageToggle(
                 label = stringResource(R.string.launcher_settings_navigation_sounds),
                 icon = Icons.Default.VolumeUp,
@@ -417,6 +427,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 )
             }
         }
+        if (only == null) AdvancedAreaRows(AdvancedArea.LAUNCHER)
         }
         SettingsVerticalScrollIndicators(state = scroll)
         }

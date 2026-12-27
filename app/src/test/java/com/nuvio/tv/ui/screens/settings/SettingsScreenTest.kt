@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import org.junit.Assert.assertEquals
+import com.nuvio.tv.domain.model.AdvancedArea
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
@@ -139,6 +141,33 @@ class SettingsScreenTest {
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
         compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+    }
+
+    @Test fun `Essential turns on advanced Playback settings by themselves, and off again`() {
+        val harness = SettingsScreenHarness(mode = ExperienceMode.ESSENTIAL)
+        open(SettingsCategory.PLAYBACK, harness)
+        val switch = hasText("Advanced Playback Settings")
+        repeat(20) { press(Key.DirectionDown) }
+        compose.onNode(isFocused()).assert(switch)
+        compose.onNode(hasText("Skip Segments")).assertDoesNotExist()
+        press(Key.DirectionCenter)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(setOf(AdvancedArea.PLAYBACK), harness.areas.value)
+        compose.onNode(isFocused()).assert(switch) // The page is another one now, the highlight stays on its switch
+        press(Key.DirectionCenter)
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(emptySet<AdvancedArea>(), harness.areas.value)
+        compose.onNode(isFocused()).assert(switch)
+    }
+
+    @Test fun `Essential's Advanced page has a switch per area, then everything at once`() {
+        open(SettingsCategory.ADVANCED, SettingsScreenHarness(mode = ExperienceMode.ESSENTIAL))
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNode(isFocused()).assert(hasText("Advanced Poster Settings"))
+        repeat(20) { press(Key.DirectionDown) }
+        compose.onNode(isFocused()).assert(hasText("Switch to Advanced"))
+        nothingCutOff()
     }
 
     /** Highlights everything on the page. The rail is left out: resting on a section there opens its page. */

@@ -536,10 +536,6 @@
     <string name="settings_advanced_subtitle">Performanse, navigacija, keš i dijagnostika</string>
     <string name="experience_mode_essential">Osnovno</string>
     <string name="experience_mode_advanced">Napredno</string>
-    <string name="experience_mode_choose_title">Izaberite vaše Nuvio iskustvo</string>
-    <string name="experience_mode_choose_subtitle">Počnite jednostavno ili otključajte svako prilagođavanje. Možete promeniti bilo kada.</string>
-    <string name="experience_mode_essential_card_subtitle">Fokusirano podešavanje, dodaci, osnove reprodukcije, Trakt i podešavanja naloga.</string>
-    <string name="experience_mode_advanced_card_subtitle">Puna podešavanja, kontrole rasporeda, redosled kataloga, kolekcije, priključci i dijagnostika.</string>
     <string name="experience_mode_group_title">Režim iskustva</string>
     <string name="essential_addon_continue_for_now">Nastavi za sada</string>
     <string name="essential_playback_basics">Osnove reprodukcije</string>
@@ -593,7 +589,6 @@
     <string name="experience_mode_switch_to_essential">Pređi na Osnovno</string>
     <string name="experience_mode_switch_to_essential_subtitle">Sakrij napredne površine podešavanja bez promene sačuvanih vrednosti.</string>
     <string name="experience_mode_switch_to_advanced">Pređi na Napredno</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Pređite na Napredno za potpunu površinu podešavanja.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Prikaži pun raspored, priključke, integracije, katalog, kolekcije i podešavanja finog podešavanja.</string>
     <string name="experience_mode_confirm_essential_title">Preći na Osnovno?</string>
     <string name="experience_mode_confirm_advanced_title">Preći na Napredno?</string>

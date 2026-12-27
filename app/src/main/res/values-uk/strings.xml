@@ -377,10 +377,6 @@
     <string name="settings_advanced_subtitle">Запуск діагностики швидкості мережі</string>
     <string name="experience_mode_essential">Базовий</string>
     <string name="experience_mode_advanced">Розширений</string>
-    <string name="experience_mode_choose_title">Оберіть свій режим Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Почніть з простого або розблокуйте всі налаштування. Можна змінювати в будь-який час.</string>
-    <string name="experience_mode_essential_card_subtitle">Спрощене налаштування: адони, базове відтворення, Trakt та акаунт.</string>
-    <string name="experience_mode_advanced_card_subtitle">Повні налаштування: інтерфейс, порядок каталогів, колекції, плагіни та діагностика.</string>
     <string name="experience_mode_group_title">Режим роботи</string>
     <string name="essential_addon_continue_for_now">Продовжити поки так</string>
     <string name="essential_playback_basics">Основи відтворення</string>
@@ -434,7 +430,6 @@
     <string name="experience_mode_switch_to_essential">Перейти на Базовий</string>
     <string name="experience_mode_switch_to_essential_subtitle">Приховати розширені налаштування без зміни збережених значень.</string>
     <string name="experience_mode_switch_to_advanced">Перейти на Розширений</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Перейдіть на Розширений для повного набору налаштувань.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Показати повні налаштування: інтерфейс, плагіни, інтеграції, каталоги, колекції та тонке налаштування.</string>
     <string name="experience_mode_confirm_essential_title">Перейти на Базовий?</string>
     <string name="experience_mode_confirm_advanced_title">Перейти на Розширений?</string>

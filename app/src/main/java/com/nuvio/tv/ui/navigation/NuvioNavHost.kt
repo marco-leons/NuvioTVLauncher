@@ -51,10 +51,8 @@ import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave roo
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.ui.screens.CatalogSeeAllScreen
-import com.nuvio.tv.ui.screens.ExperienceModeSelectionScreen
 import com.nuvio.tv.ui.screens.LayoutSelectionScreen
 import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
@@ -146,6 +144,7 @@ fun NuvioNavHost(
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
                 }
                 DiscoverAskOverlay(navController)
+                com.nuvio.tv.launcher.SidebarPageMenu(navController) // Hold OK on a side-menu page: its settings, move, hide
                 NuTubePageCopy() // A phone's page while a video goes to that window
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
             }
@@ -325,21 +324,6 @@ private fun PlaybackNavHost(
             }
         }
     ) {
-        composable(Screen.ExperienceModeSelection.route) {
-            ExperienceModeSelectionScreen(
-                onContinue = { mode ->
-                    val destination = if (mode == ExperienceMode.ESSENTIAL) {
-                        Screen.Home.route
-                    } else {
-                        Screen.LayoutSelection.route
-                    }
-                    navController.navigate(destination) {
-                        popUpTo(Screen.ExperienceModeSelection.route) { inclusive = true }
-                    }
-                }
-            )
-        }
-
         composable(Screen.LayoutSelection.route) {
             LayoutSelectionScreen(
                 onContinue = {

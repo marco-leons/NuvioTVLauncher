@@ -30,6 +30,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.livetv.calendar.SideMenuPages
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
@@ -49,8 +50,9 @@ private data class PageRow(val title: String, val subtitle: String, val on: Bool
  * menu, and the page the app opens on. Settings is always there, at the bottom.
  */
 @Composable
-fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essentialMode: Boolean = false) {
+fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val context = LocalContext.current
+    val depth = LocalSettingsDepth.current
     val musicLabel = stringResource(R.string.music_nav_label)
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
     val prefs = remember { entry.liveTvPreferences() }
@@ -251,7 +253,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 }
                 if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
                     SettingsGroupCard(title = stringResource(R.string.iptv_settings_look)) {
-                        if (!essentialMode) {
+                        if (depth.shows(AdvancedArea.SIDE_MENU)) {
                             val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
                             val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()
                             LayoutSidebarSection(layoutState, layoutSettings::onEvent)
@@ -284,6 +286,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                         )
                     }
                 }
+                if (!depth.all && !phone) item(key = ADVANCED_AREAS_KEY) { AdvancedAreaRows(AdvancedArea.SIDE_MENU) }
             }
             SettingsVerticalScrollIndicators(state = list)
         }

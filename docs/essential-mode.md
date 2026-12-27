@@ -107,23 +107,17 @@ Advanced mode is for users who want:
 
 ### New Users
 
-For a fresh install, show a mode choice before the current layout selection step:
+Nothing to choose: a new profile starts in Essential with the recommended setup (`launcher/RecommendedSetup.kt`, the one
+place to add a recommended setting). With an account, the settings saved there are fetched first and win
+(`launcher/FirstStartSetup.kt`). Then Add-on Setup, if no add-ons are installed.
 
-- Essential: recommended, simple setup, default for most TV users.
-- Advanced: full customization and all settings.
+### Between Essential and Advanced
 
-If the user chooses Essential:
-
-1. Mark the mode as Essential.
-2. Set the home layout to Modern.
-3. Mark layout selection as completed.
-4. Continue to Add-on Setup if no add-ons are installed.
-
-If the user chooses Advanced:
-
-1. Mark the mode as Advanced.
-2. Continue to the existing `LayoutSelectionScreen`.
-3. Show the full app experience after layout selection.
+- Essential hides a page's advanced settings behind a switch at its end ("Advanced Poster Settings"). The areas are
+  `AdvancedArea`; a page asks `LocalSettingsDepth.current.shows(area)` (`ui/screens/settings/SettingsDepth.kt`).
+- Settings > Advanced lists every area's switch, and Switch to Advanced, which shows everything at once.
+- Settings' search finds the hidden ones too, and opening one turns its area on.
+- A switch only shows or hides settings. It never changes a value.
 
 ### Existing Users
 
@@ -620,19 +614,11 @@ Current logic:
 New logic:
 
 1. Load experience mode state.
-2. If mode is unknown and this is a new install, show `ExperienceModeSelectionScreen`.
+2. If mode is unknown and this is a new install, apply `RecommendedSetup` (`FirstStartSetup`).
 3. If Essential is selected, call `layoutPreferenceDataStore.setLayout(HomeLayout.MODERN)` so `hasChosenLayout` becomes true.
 4. If Advanced is selected, keep current `LayoutSelectionScreen`.
 
-Add screen:
-
-- `app/src/main/java/com/nuvio/tv/ui/screens/ExperienceModeSelectionScreen.kt`
-
 ### 5. Update Navigation
-
-Add route:
-
-- `Screen.ExperienceModeSelection`
 
 Keep root drawer items stable in both modes:
 

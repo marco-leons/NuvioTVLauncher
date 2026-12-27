@@ -481,10 +481,6 @@
     <string name="settings_advanced_subtitle">Desempenho, navegação, cache e diagnóstico</string>
     <string name="experience_mode_essential">Essencial</string>
     <string name="experience_mode_advanced">Avançado</string>
-    <string name="experience_mode_choose_title">Escolha a sua experiência Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Comece de forma simples ou desbloqueie toda a personalização. Pode mudar a qualquer momento.</string>
-    <string name="experience_mode_essential_card_subtitle">Configuração focada, extensões, definições básicas de reprodução, Trakt e conta.</string>
-    <string name="experience_mode_advanced_card_subtitle">Definições completas, controlos de disposição, ordem dos catálogos, coleções, plugins e diagnóstico.</string>
     <string name="experience_mode_group_title">Modo de experiência</string>
     <string name="essential_addon_continue_for_now">Continuar por agora</string>
     <string name="essential_playback_basics">Noções básicas de reprodução</string>
@@ -538,7 +534,6 @@
     <string name="experience_mode_switch_to_essential">Mudar para Essencial</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ocultar ecrãs de configuração avançada sem alterar os seus valores guardados.</string>
     <string name="experience_mode_switch_to_advanced">Mudar para Avançado</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Muda para Avançado para aceder a todas as definições.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Mostrar todas as definições de disposição, plugins, integrações, catálogos, coleções e ajustes.</string>
     <string name="experience_mode_confirm_essential_title">Mudar para Essencial?</string>
     <string name="experience_mode_confirm_advanced_title">Mudar para Avançado?</string>

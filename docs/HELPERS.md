@@ -187,6 +187,7 @@ to change a line, change the KDoc.
   - `DropDownRows()`: The rows of a menu, as wide as the panel; they scroll when there are more than fit.
   - `DropDownPanel()`: The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels).
   - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it.
+  - `StillWindow()`: Sets up a drop-down's window so nothing on the page moves: Android's own pop-up animation would shrink its copy of the button over the page's, and a status b...
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A menu of actions: over the page, or dropping down from the [MenuButton] that opened it.
   - `NuvioMenuWidth`: How wide every menu and pick list is, so going from one into the next never makes the window jump.

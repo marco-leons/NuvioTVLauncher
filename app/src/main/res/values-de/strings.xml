@@ -381,10 +381,6 @@
 <string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
     <string name="experience_mode_essential">Standard</string>
     <string name="experience_mode_advanced">Fortgeschritten</string>
-    <string name="experience_mode_choose_title">Wähle dein Nuvio-Erlebnis</string>
-    <string name="experience_mode_choose_subtitle">Start simple or unlock every customization. You can switch anytime.</string>
-    <string name="experience_mode_essential_card_subtitle">Focused setup, add-ons, playback basics, Trakt, and account settings.</string>
-    <string name="experience_mode_advanced_card_subtitle">Full settings, layout controls, catalog order, collections, plug-ins, and diagnostics.</string>
     <string name="experience_mode_group_title">Experience mode</string>
     <string name="essential_addon_continue_for_now">Continue for now</string>
     <string name="essential_playback_basics">Playback basics</string>
@@ -437,7 +433,6 @@
     <string name="experience_mode_switch_to_essential">Switch to Essential</string>
     <string name="experience_mode_switch_to_essential_subtitle">Hide advanced setup surfaces without changing your saved values.</string>
     <string name="experience_mode_switch_to_advanced">Switch to Advanced</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Switch to Advanced for the full settings surface.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Show full layout, plug-in, integration, catalog, collection, and tuning settings.</string>
     <string name="experience_mode_confirm_essential_title">Switch to Essential?</string>
     <string name="experience_mode_confirm_advanced_title">Switch to Advanced?</string>

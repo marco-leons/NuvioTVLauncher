@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.data.local.InternalPlayerEngine
 import com.nuvio.tv.data.local.PlayerSettings
 import org.junit.Assert.assertEquals
@@ -59,22 +60,31 @@ class SettingsStructureTest {
                 LayoutSection.DETAIL_PAGE,
                 LayoutSection.STREAMS
             ),
-            visibleLayoutSections(essentialMode = false, focusedPosterHasOptions = true)
+            visibleLayoutSections(SettingsDepth(), focusedPosterHasOptions = true)
         )
     }
 
     @Test
-    fun `essential layout only offers the home layout`() {
+    fun `essential layout has the everyday sections, and an area adds its own`() {
+        val everyday = listOf(LayoutSection.HOME_LAYOUT, LayoutSection.HOME_CONTENT, LayoutSection.CONTINUE_WATCHING)
+        assertEquals(everyday, visibleLayoutSections(SettingsDepth(all = false), focusedPosterHasOptions = true))
         assertEquals(
-            listOf(LayoutSection.HOME_LAYOUT),
-            visibleLayoutSections(essentialMode = true, focusedPosterHasOptions = true)
+            everyday + LayoutSection.DETAIL_PAGE + LayoutSection.STREAMS,
+            visibleLayoutSections(SettingsDepth(all = false, areas = setOf(AdvancedArea.TITLE_PAGES)), focusedPosterHasOptions = true)
         )
+    }
+
+    @Test
+    fun `Home's own panel leaves out the sections about a title's page`() {
+        val sections = visibleLayoutSections(SettingsDepth(), focusedPosterHasOptions = true, homeOnly = true)
+        assertTrue(LayoutSection.POSTER_CARD in sections)
+        assertFalse(LayoutSection.DETAIL_PAGE in sections || LayoutSection.STREAMS in sections)
     }
 
     @Test
     fun `focused poster section is hidden when it has nothing to show`() {
         assertFalse(
-            LayoutSection.FOCUSED_POSTER in visibleLayoutSections(essentialMode = false, focusedPosterHasOptions = false)
+            LayoutSection.FOCUSED_POSTER in visibleLayoutSections(SettingsDepth(), focusedPosterHasOptions = false)
         )
     }
 

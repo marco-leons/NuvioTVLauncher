@@ -389,10 +389,6 @@
     <string name="settings_advanced_subtitle">Výkon, navigace, mezipaměť a diagnostika</string>
     <string name="experience_mode_essential">Základní</string>
     <string name="experience_mode_advanced">Pokročilý</string>
-    <string name="experience_mode_choose_title">Vyberte si režim Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Začněte jednoduše nebo si odemkněte veškeré přizpůsobení. Kdykoli můžete přepnout.</string>
-    <string name="experience_mode_essential_card_subtitle">Základní nastavení, doplňky, základy přehrávání, Trakt a účet.</string>
-    <string name="experience_mode_advanced_card_subtitle">Plné nastavení, ovládání rozvržení, pořadí katalogů, kolekce, pluginy a diagnostika.</string>
     <string name="experience_mode_group_title">Režim zkušenosti</string>
     <string name="essential_addon_continue_for_now">Zatím pokračovat bez doplňku</string>
     <string name="essential_playback_basics">Základy přehrávání</string>
@@ -446,7 +442,6 @@
     <string name="experience_mode_switch_to_essential">Přepnout na Základní</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skrýt pokročilé plochy nastavení bez změny uložených hodnot.</string>
     <string name="experience_mode_switch_to_advanced">Přepnout na Pokročilé</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Přepnout na Pokročilé pro úplnou plochu nastavení.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Zobrazit plné nastavení rozvržení, pluginů, integrací, katalogů, kolekcí a ladění.</string>
     <string name="experience_mode_confirm_essential_title">Přepnout na Základní?</string>
     <string name="experience_mode_confirm_advanced_title">Přepnout na Pokročilé?</string>

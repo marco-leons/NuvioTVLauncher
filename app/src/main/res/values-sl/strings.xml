@@ -353,10 +353,6 @@
     <string name="settings_advanced_subtitle">Zmogljivost, navigacija, predpomnilnik in diagnostika</string>
     <string name="experience_mode_essential">Osnovno</string>
     <string name="experience_mode_advanced">Napredno</string>
-    <string name="experience_mode_choose_title">Izberite svojo izkušnjo Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Začnite preprosto ali odklenite vsako prilagoditev. Kadarkoli lahko preklopite.</string>
-    <string name="experience_mode_essential_card_subtitle">Osredotočena nastavitev, dodatki, osnove predvajanja, Trakt in nastavitve računa.</string>
-    <string name="experience_mode_advanced_card_subtitle">Vse nastavitve, kontrolniki postavitve, vrstni red kataloga, zbirke, vtičniki in diagnostika.</string>
     <string name="experience_mode_group_title">Način izkušnje</string>
     <string name="essential_addon_continue_for_now">Za zdaj nadaljuj</string>
     <string name="essential_playback_basics">Osnove predvajanja</string>
@@ -409,7 +405,6 @@
     <string name="experience_mode_switch_to_essential">Preklopi na Osnovno</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skrijte napredne nastavitve brez spreminjanja shranjenih vrednosti.</string>
     <string name="experience_mode_switch_to_advanced">Preklopi na Napredno</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Preklopite na Napredno za popoln nabor nastavitev.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Prikažite celotno postavitev ter nastavitve vtičnikov, integracij, kataloga, zbirk in prilagajanja.</string>
     <string name="experience_mode_confirm_essential_title">Preklopim na Osnovno?</string>
     <string name="experience_mode_confirm_advanced_title">Preklopim na Napredno?</string>

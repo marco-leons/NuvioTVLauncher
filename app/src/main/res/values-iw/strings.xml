@@ -535,10 +535,6 @@
     <string name="settings_advanced_subtitle">הפעלת אבחון מהירות רשת</string>
     <string name="experience_mode_essential">בסיסי</string>
     <string name="experience_mode_advanced">מתקדם</string>
-    <string name="experience_mode_choose_title">בחירת חוויית ה-Nuvio</string>
-    <string name="experience_mode_choose_subtitle">אפשר להתחיל בפשטות או לפתוח את כל האפשרויות להגדרה. ניתן להחליף בכל עת.</string>
-    <string name="experience_mode_essential_card_subtitle">הגדרה ממוקדת, תוספים, הפעלה בסיסית, Trakt והגדרות חשבון.</string>
-    <string name="experience_mode_advanced_card_subtitle">הגדרות מלאות, בחירת תצוגה, סדר קטלוגים, אוספים, פלאגינים ואבחון.</string>
     <string name="experience_mode_group_title">מצב חווית שימוש</string>
     <string name="essential_addon_continue_for_now">המשך לעת עתה</string>
     <string name="essential_playback_basics">הפעלה בסיסית</string>
@@ -592,7 +588,6 @@
     <string name="experience_mode_switch_to_essential">מעבר למצב בסיסי</string>
     <string name="experience_mode_switch_to_essential_subtitle">הסתרת משטחי הגדרה מתקדמים, מבלי לשנות את הערכים השמורים שלך.</string>
     <string name="experience_mode_switch_to_advanced">מעבר למצב מתקדם</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">יש לעבור למצב מתקדם כדי לקבל את משטח ההגדרות המלא.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">הצגת הגדרות תצוגה, פלאגינים, אינטגרציה, קטלוג, אוספים וכוונון מלאות.</string>
     <string name="experience_mode_confirm_essential_title">לעבור למצב בסיסי?</string>
     <string name="experience_mode_confirm_advanced_title">לעבור למצב מתקדם?</string>

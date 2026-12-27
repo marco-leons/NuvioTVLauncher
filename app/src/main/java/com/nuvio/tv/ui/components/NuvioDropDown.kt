@@ -377,7 +377,7 @@ private class GrowingPanel(private val place: DropDownPlace, private val share: 
  * the button over the page's, and a status bar the page has hidden ([barHidden]) would come back and push things down.
  */
 @Composable
-private fun StillWindow(barHidden: Boolean) {
+internal fun StillWindow(barHidden: Boolean) {
     val window = (LocalView.current.parent as? DialogWindowProvider)?.window ?: return
     // While composing, before the window is first shown.
     remember(window) {

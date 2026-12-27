@@ -14,7 +14,10 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.music.MusicRuntime
+import com.nuvio.tv.ui.screens.settings.AdvancedAreaRows
+import com.nuvio.tv.ui.screens.settings.LocalSettingsDepth
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
@@ -59,6 +62,8 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                 com.nuvio.tv.music.MusicSettingsBody(
                     profile = session.profile,
                     runtime = online,
+                    quick = !LocalSettingsDepth.current.shows(AdvancedArea.MUSIC),
+                    radio = true,
                     choice = { title, detail, options, selected, onSelect ->
                         SettingsActionRow(
                             title = title,
@@ -73,6 +78,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                     group = { title, content -> SettingsGroupCard(title = title, content = content) },
                 )
             }
+            AdvancedAreaRows(AdvancedArea.MUSIC)
             // Where downloaded songs are saved: Settings › Playback › Downloads.
         }
     }

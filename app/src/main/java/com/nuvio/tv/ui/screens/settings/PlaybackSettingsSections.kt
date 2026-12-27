@@ -11,6 +11,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -18,6 +19,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.data.local.PlayerSettings
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.ui.components.P2pConsentDialog
 
 internal object PlaybackSettingsTestTags {
@@ -40,7 +42,9 @@ internal fun PlaybackSettingsSections(
     val sections = visiblePlaybackSections(playerSettings)
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(jump?.destination?.section) { mutableStateOf(listOfNotNull(jump?.destination?.section)) }
-    val listState = rememberSettingsSearchListState()
+    val depth = LocalSettingsDepth.current
+    // Its own switch (the last row) brought this page here in place of Essential's: start where the highlight is.
+    val listState = rememberSettingsSearchListState(remember { if (depth.pressed.value == AdvancedArea.PLAYBACK) sections.size else 0 })
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -80,6 +84,7 @@ internal fun PlaybackSettingsSections(
                     )
                 }
             }
+            if (!depth.all) item(key = ADVANCED_AREAS_KEY) { AdvancedAreaRows(AdvancedArea.PLAYBACK) }
         }
         SettingsVerticalScrollIndicators(state = listState)
     }

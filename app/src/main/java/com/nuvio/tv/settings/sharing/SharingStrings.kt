@@ -128,6 +128,7 @@ internal object SharingStrings {
         "live/clock_opacity" to R.string.sharing_f_live_clock_opacity,
         "live/clock_position" to R.string.sharing_f_live_clock_position,
         "live/clock_size" to R.string.sharing_f_live_clock_size,
+        "profile:experience_settings/advanced_areas" to R.string.advanced_areas_title,
         "profile:experience_settings/mode" to R.string.sharing_f_profile_experience_settings_mode,
         "shared:image_performance/hardware_bitmaps_enabled" to R.string.sharing_f_shared_image_performance_hardware_bitmaps_enabled,
         "shared:image_performance/rgb565_enabled" to R.string.sharing_f_shared_image_performance_rgb565_enabled,

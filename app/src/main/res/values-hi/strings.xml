@@ -1182,10 +1182,6 @@
     <string name="experience_mode_advanced">"उन्नत"</string>
     <string name="settings_advanced_subtitle">"परफ़ॉर्मेंस, नेविगेशन, कैश और डायग्नोस्टिक्स"</string>
     <string name="experience_mode_essential">"आसान"</string>
-    <string name="experience_mode_choose_title">"अपना Nuvio अनुभव चुनें"</string>
-    <string name="experience_mode_choose_subtitle">"सरल शुरुआत करें या हर कस्टमाइज़ेशन खोलें। आप कभी भी बदल सकते हैं।"</string>
-    <string name="experience_mode_essential_card_subtitle">"ज़रूरी सेटअप, ऐड-ऑन, बुनियादी प्लेबैक, Trakt और अकाउंट सेटिंग्स।"</string>
-    <string name="experience_mode_advanced_card_subtitle">"सभी सेटिंग्स, लेआउट कंट्रोल, कैटलॉग क्रम, कलेक्शन, प्लग-इन और डायग्नोस्टिक्स।"</string>
     <string name="experience_mode_group_title">"अनुभव मोड"</string>
     <string name="essential_addon_continue_for_now">"अभी के लिए जारी रखें"</string>
     <string name="essential_playback_basics">"प्लेबैक की बुनियादी बातें"</string>
@@ -1239,7 +1235,6 @@
     <string name="experience_mode_switch_to_essential">"आसान पर जाएँ"</string>
     <string name="experience_mode_switch_to_essential_subtitle">"सहेजे गए मान बदले बिना उन्नत सेटअप विकल्प छिपाएँ।"</string>
     <string name="experience_mode_switch_to_advanced">"उन्नत पर जाएँ"</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">"सभी सेटिंग्स के लिए उन्नत पर जाएँ।"</string>
     <string name="experience_mode_switch_to_advanced_subtitle">"लेआउट, प्लग-इन, इंटीग्रेशन, कैटलॉग, कलेक्शन और ट्यूनिंग की सभी सेटिंग्स दिखाएँ।"</string>
     <string name="experience_mode_confirm_essential_title">"आसान पर जाएँ?"</string>
     <string name="experience_mode_confirm_advanced_title">"उन्नत पर जाएँ?"</string>

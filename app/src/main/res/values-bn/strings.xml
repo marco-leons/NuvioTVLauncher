@@ -450,10 +450,6 @@
     <string name="settings_advanced_subtitle">পারফরম্যান্স, নেভিগেশন, ক্যাশে এবং ডায়াগনস্টিকস</string>
     <string name="experience_mode_essential">এসেনশিয়াল</string>
     <string name="experience_mode_advanced">উন্নত</string>
-    <string name="experience_mode_choose_title">আপনার Nuvio এক্সপেরিয়েন্স বেছে নিন</string>
-    <string name="experience_mode_choose_subtitle">সহজভাবে শুরু করুন বা প্রতিটি কাস্টমাইজেশন আনলক করুন। আপনি যেকোনো সময় সুইচ করতে পারবেন।</string>
-    <string name="experience_mode_essential_card_subtitle">ফোকাসড সেটআপ, অ্যাডন, প্লেব্যাক বেসিক, Trakt এবং অ্যাকাউন্ট সেটিংস।</string>
-    <string name="experience_mode_advanced_card_subtitle">সম্পূর্ণ সেটিংস, লেআউট কন্ট্রোল, ক্যাটালগ অর্ডার, কালেকশন, প্লাগইন এবং ডায়াগনস্টিকস।</string>
     <string name="experience_mode_group_title">এক্সপেরিয়েন্স মোড</string>
     <string name="essential_addon_continue_for_now">আপাতত চালিয়ে যান</string>
     <string name="essential_playback_basics">প্লেব্যাক বেসিক</string>
@@ -506,7 +502,6 @@
     <string name="experience_mode_switch_to_essential">Essential-এ সুইচ করুন</string>
     <string name="experience_mode_switch_to_essential_subtitle">আপনার সেভ করা ভ্যালু পরিবর্তন না করেই অ্যাডভান্সড সেটআপ সারফেসগুলো লুকান।</string>
     <string name="experience_mode_switch_to_advanced">Advanced-এ সুইচ করুন</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">সম্পূর্ণ সেটিংস সারফেসের জন্য Advanced-এ সুইচ করুন।</string>
     <string name="experience_mode_switch_to_advanced_subtitle">সম্পূর্ণ লেআউট, প্লাগইন, ইন্টিগ্রেশন, ক্যাটালগ, কালেকশন এবং টিউনিং সেটিংস দেখান।</string>
     <string name="experience_mode_confirm_essential_title">Essential-এ সুইচ করবেন?</string>
     <string name="experience_mode_confirm_advanced_title">Advanced-এ সুইচ করবেন?</string>

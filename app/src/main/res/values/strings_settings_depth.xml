@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Essential's switches for advanced settings per area (SettingsDepth.kt), and a page's settings in the side menu. -->
+<resources>
+    <string name="advanced_areas_title">Advanced Settings</string>
+    <string name="advanced_areas_page_sub">Turn on more settings for just the parts you want to fine-tune. Everything keeps the value it has.</string>
+    <string name="advanced_everything_title">Everything at Once</string>
+    <string name="advanced_area_posters">Advanced Poster Settings</string>
+    <string name="advanced_area_posters_sub">Poster size, corners and depth, what a highlighted poster does, and custom posters</string>
+    <string name="advanced_area_title_pages">Advanced Title Page Settings</string>
+    <string name="advanced_area_title_pages_sub">Trailers, episodes and ratings on a movie or show\'s page, and badges on its streams</string>
+    <string name="advanced_area_playback">Advanced Playback Settings</string>
+    <string name="advanced_area_playback_sub">Player, stream picking, skipping, audio, subtitles, video and buffering</string>
+    <string name="advanced_area_side_menu">Advanced Sidebar Settings</string>
+    <string name="advanced_area_side_menu_sub">The sidebar\'s style, blur and when it folds away</string>
+    <string name="advanced_area_launcher">Advanced Launcher Settings</string>
+    <string name="advanced_area_launcher_sub">Navigation sounds, the Home button override and troubleshooting</string>
+    <string name="advanced_area_live_tv">Advanced Live TV Settings</string>
+    <string name="advanced_area_live_tv_sub">Channel names, groups, picture and sound, how many days of listings are kept, and search</string>
+    <string name="advanced_area_nutube">Advanced nuTube Settings</string>
+    <string name="advanced_area_nutube_sub">Device compatibility, video format, volume, hidden words and channels, and better titles</string>
+    <string name="advanced_area_music">Advanced Music Settings</string>
+    <string name="advanced_area_music_sub">Skip silence, playback speed and Music\'s row on Home</string>
+</resources>

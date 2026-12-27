@@ -1309,10 +1309,6 @@
     <string name="tracking_trakt_progress_required">"Tilgjengelig når Trakt er kilden for seerfremdrift"</string>
     <string name="experience_mode_essential">"Enkel"</string>
     <string name="experience_mode_advanced">"Avansert"</string>
-    <string name="experience_mode_choose_title">"Velg din Nuvio-opplevelse"</string>
-    <string name="experience_mode_choose_subtitle">"Start enkelt eller lås opp all tilpasning. Du kan bytte når som helst."</string>
-    <string name="experience_mode_essential_card_subtitle">"Enkelt oppsett, tillegg, grunnleggende avspilling, Trakt og kontoinnstillinger."</string>
-    <string name="experience_mode_advanced_card_subtitle">"Alle innstillinger, oppsettvalg, katalogrekkefølge, samlinger, programtillegg og diagnostikk."</string>
     <string name="experience_mode_group_title">"Opplevelsesmodus"</string>
     <string name="essential_addon_continue_for_now">"Fortsett inntil videre"</string>
     <string name="essential_playback_basics">"Grunnleggende avspilling"</string>
@@ -1366,7 +1362,6 @@
     <string name="experience_mode_switch_to_essential">"Bytt til Enkel"</string>
     <string name="experience_mode_switch_to_essential_subtitle">"Skjul avanserte oppsettvalg uten å endre lagrede verdier."</string>
     <string name="experience_mode_switch_to_advanced">"Bytt til Avansert"</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">"Bytt til Avansert for å få alle innstillingene."</string>
     <string name="experience_mode_switch_to_advanced_subtitle">"Vis alle innstillinger for oppsett, programtillegg, integrasjoner, kataloger, samlinger og finjustering."</string>
     <string name="experience_mode_confirm_essential_title">"Bytte til Enkel?"</string>
     <string name="experience_mode_confirm_advanced_title">"Bytte til Avansert?"</string>

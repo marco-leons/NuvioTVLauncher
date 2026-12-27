@@ -28,6 +28,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.screens.account.InputField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -46,6 +47,8 @@ internal data class SettingsSearchResult(
     val breadcrumb: String,
     val description: String = "",
     val destination: SettingsSearchDestination? = null,
+    /** Hidden in Essential until this area's advanced settings are on. */
+    val unlocks: AdvancedArea? = null,
 )
 
 internal class SettingsSearchJump(val destination: SettingsSearchDestination, val title: String) {

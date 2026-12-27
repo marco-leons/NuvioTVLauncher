@@ -23,6 +23,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.data.local.AudioLanguageOption
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.SubtitleLanguageOption
@@ -47,7 +48,9 @@ fun EssentialPlaybackSettingsContent(
     }
     val settings = playerSettings
 
-    val listState = rememberSettingsSearchListState()
+    val depth = LocalSettingsDepth.current
+    // Back from the full page by the switch at its end: start at that switch, the last item.
+    val listState = rememberSettingsSearchListState(remember { if (depth.pressed.value == AdvancedArea.PLAYBACK) LAST_ITEM else 0 })
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -173,6 +176,7 @@ fun EssentialPlaybackSettingsContent(
                     onToggle = { downloadsOpen = !downloadsOpen }
                 ) { DownloadsSettingsSection() }
             }
+            item(key = ADVANCED_AREAS_KEY) { AdvancedAreaRows(AdvancedArea.PLAYBACK) }
         }
         SettingsVerticalScrollIndicators(state = listState)
     }
@@ -233,3 +237,6 @@ fun EssentialPlaybackSettingsContent(
         )
     }
 }
+
+/** The list's [AdvancedAreaRows], after its header and three groups. */
+private const val LAST_ITEM = 4

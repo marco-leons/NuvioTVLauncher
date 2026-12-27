@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 
 @Composable
@@ -56,7 +57,8 @@ fun LayoutSettingsScreen(
 fun LayoutSettingsContent(
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    essentialMode: Boolean = false,
+    /** Only what changes Home, for Home's panel in the side menu. */
+    homeOnly: Boolean = false,
     onNavigateToCatalogOrder: (() -> Unit)? = null,
     onNavigateToCollections: (() -> Unit)? = null
 ) {
@@ -64,13 +66,15 @@ fun LayoutSettingsContent(
     val streamBadgeUiState by viewModel.streamBadgeUiState.collectAsStateWithLifecycle()
     val customPosterQrState by viewModel.customPosterQrState.collectAsStateWithLifecycle()
     val context = LocalContext.current
+    val depth = LocalSettingsDepth.current
     val sections = visibleLayoutSections(
-        essentialMode = essentialMode,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nothing is highlighted on a touch screen
+        depth = depth,
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice(), // Nothing is highlighted on a touch screen
+        homeOnly = homeOnly
     )
     val jump = LocalSettingsSearchJump.current
-    var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
-        mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeIf { essentialMode }))
+    var expandedSections by rememberSaveable(depth.all, jump?.destination?.section) {
+        mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeUnless { depth.all }))
     }
     // The Home Content row that opened another screen: focus goes back to it, not to the first section.
     var returnRow by rememberSaveable { mutableStateOf<String?>(null) }
@@ -108,9 +112,7 @@ fun LayoutSettingsContent(
         SettingsDetailHeader(
             // A phone shows one title: the name the page has in the list, beside the back arrow
             title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
-            subtitle = stringResource(
-                if (essentialMode) R.string.layout_selection_subtitle else R.string.layout_subtitle
-            )
+            subtitle = stringResource(R.string.layout_subtitle)
         )
 
         Box(
@@ -154,6 +156,9 @@ fun LayoutSettingsContent(
                                     streamBadgeQrFocusRequester = streamBadgeQrFocusRequester
                                 )
                             }
+                        }
+                        if (!depth.all) item(key = ADVANCED_AREAS_KEY) {
+                            AdvancedAreaRows(*if (homeOnly) arrayOf(AdvancedArea.POSTERS) else arrayOf(AdvancedArea.POSTERS, AdvancedArea.TITLE_PAGES))
                         }
                     }
                     SettingsVerticalScrollIndicators(state = listState)

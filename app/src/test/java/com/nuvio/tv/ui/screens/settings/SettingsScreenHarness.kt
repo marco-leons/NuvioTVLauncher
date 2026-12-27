@@ -20,6 +20,7 @@ import com.nuvio.tv.core.torrent.TorrentCacheState
 import com.nuvio.tv.core.torrent.TorrentSettingsData
 import com.nuvio.tv.core.torrent.TorrentState
 import com.nuvio.tv.data.local.PlayerSettings
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.ExperienceMode
@@ -65,6 +66,7 @@ internal class SettingsScreenHarness(
     private val skin: AppSkin = AppSkin.CLASSIC,
     mode: ExperienceMode = ExperienceMode.ADVANCED,
 ) {
+    val areas = MutableStateFlow(emptySet<AdvancedArea>())
     private val store = ViewModelStore()
     private val owner = object : ViewModelStoreOwner {
         override val viewModelStore = store
@@ -78,7 +80,13 @@ internal class SettingsScreenHarness(
             every { isPrimaryProfileActive } returns MutableStateFlow(true)
             every { isAddonManagementReadOnly } returns MutableStateFlow(false)
         })
-        put(mockk<ExperienceModeSettingsViewModel>(relaxed = true) { every { this@mockk.mode } returns flowOf(mode) })
+        put(mockk<ExperienceModeSettingsViewModel>(relaxed = true) {
+            every { this@mockk.mode } returns flowOf(mode)
+            every { advancedAreas } returns areas
+            every { setAreaAdvanced(any(), any()) } answers {
+                areas.value = if (secondArg()) areas.value + firstArg<AdvancedArea>() else areas.value - firstArg<AdvancedArea>()
+            }
+        })
         put(mockk<PartyViewModel>(relaxed = true) { every { party.available } returns MutableStateFlow(false) })
         put(mockk<ThemeSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(

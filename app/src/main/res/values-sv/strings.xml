@@ -2131,10 +2131,6 @@
     <string name="settings_advanced_subtitle">Prestanda, navigering, cache och diagnostik</string>
     <string name="experience_mode_essential">Grundläge</string>
     <string name="experience_mode_advanced">Avancerat läge</string>
-    <string name="experience_mode_choose_title">Välj hur du vill använda Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Börja enkelt eller lås upp alla anpassningsmöjligheter. Du kan ändra när som helst.</string>
-    <string name="experience_mode_essential_card_subtitle">Grundläggande inställningar, tillägg, uppspelningsinställningar, Trakt och kontoinställningar.</string>
-    <string name="experience_mode_advanced_card_subtitle">Alla inställningar för layout, katalogordning, samlingar, insticksmoduler och diagnostik.</string>
     <string name="experience_mode_group_title">Användarläge</string>
     <string name="essential_addon_continue_for_now">Fortsätt tills vidare</string>
     <string name="essential_playback_basics">Grundläggande uppspelningsinställningar</string>
@@ -2188,7 +2184,6 @@
     <string name="experience_mode_switch_to_essential">Byt till grundläge</string>
     <string name="experience_mode_switch_to_essential_subtitle">Dölj avancerade inställningar utan att påverka dina sparade val.</string>
     <string name="experience_mode_switch_to_advanced">Byt till avancerat läge</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Byt till avancerat läge för att visa alla inställningar.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Visa alla inställningar för layout, insticksmoduler, integrationer, kataloger, samlingar och finjustering.</string>
     <string name="experience_mode_confirm_essential_title">Byta till grundläge?</string>
     <string name="experience_mode_confirm_advanced_title">Byta till avancerat läge?</string>

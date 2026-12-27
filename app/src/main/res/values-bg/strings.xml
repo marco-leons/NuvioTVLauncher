@@ -479,10 +479,6 @@
     <string name="settings_advanced_subtitle">Производителност, навигация, кеш и диагностика</string>
     <string name="experience_mode_essential">Основно</string>
     <string name="experience_mode_advanced">Разширено</string>
-    <string name="experience_mode_choose_title">Изберете вашето Nuvio изживяване</string>
-    <string name="experience_mode_choose_subtitle">Започнете с простото или отключете всяка персонализация. Можете да превключвате по всяко време.</string>
-    <string name="experience_mode_essential_card_subtitle">Фокусирана настройка, добавки, основи на възпроизвеждането, Trakt и настройки на акаунта.</string>
-    <string name="experience_mode_advanced_card_subtitle">Пълни настройки, контроли за оформление, подреждане в каталога, колекции, плъгини и диагностика.</string>
     <string name="experience_mode_group_title">Режим на преживяване</string>
     <string name="essential_addon_continue_for_now">Продължи засега</string>
     <string name="essential_playback_basics">Основни принципи на възпроизвеждането</string>
@@ -536,7 +532,6 @@
     <string name="experience_mode_switch_to_essential">Превключване към Essential</string>
     <string name="experience_mode_switch_to_essential_subtitle">Скриване на разширените настройки, без да се променят запазените стойности.</string>
     <string name="experience_mode_switch_to_advanced">Превключване към Разширен режим</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Превключете към „Разширени“ за пълните настройки.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Показване на пълните настройки за оформление, плъгин, интеграция, каталог, колекция и оптимизация.</string>
     <string name="experience_mode_confirm_essential_title">Преминаване към Essential?</string>
     <string name="experience_mode_confirm_advanced_title">Превключване към „Разширено“?</string>

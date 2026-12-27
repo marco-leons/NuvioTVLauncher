@@ -224,6 +224,7 @@ fun SettingsScreen(
 
     com.nuvio.tv.mobile.MobileCamerasHost()
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
+    val depth = rememberSettingsDepth(experienceModeViewModel, isEssentialMode)
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
@@ -305,7 +306,7 @@ fun SettingsScreen(
     var settingsQuery by rememberSaveable { mutableStateOf("") }
     var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
     var returnToSearch by remember { mutableStateOf(false) }
-    val openSearchResult: (SettingsSearchResult) -> Unit = { result ->
+    val openSearchResult = rememberUnlockingOpener(depth) { result ->
         searchJump = result.destination?.let { SettingsSearchJump(it, result.title) }
         returnToSearch = true
         allowDetailAutofocus = true
@@ -320,8 +321,8 @@ fun SettingsScreen(
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
     val context = LocalContext.current
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    val searchCatalogue = remember(context, searchCategories, isEssentialMode, onPhone) {
-        lazy { settingsSearchCatalogue(searchCategories, isEssentialMode, onPhone, context::getString) }
+    val searchCatalogue = remember(context, searchCategories, depth, onPhone) {
+        lazy { settingsSearchCatalogue(searchCategories, depth, onPhone, context::getString) }
     }
     val searchResults = remember(searchCatalogue, settingsQuery) {
         if (settingsQuery.isBlank()) emptyList() else findSettings(searchCatalogue.value, settingsQuery)
@@ -872,7 +873,7 @@ fun SettingsScreen(
                                 selectedCategory = animatedCategory,
                                 searchPane = searchPane,
                                 searchJump = searchJump?.takeIf { it.destination.category == animatedCategory },
-                                isEssentialMode = isEssentialMode,
+                                depth = depth,
                                 isAddonManagementReadOnly = isAddonManagementReadOnly,
                                 allowDetailAutofocus = allowDetailAutofocus,
                                 contentFocusRequesters = contentFocusRequesters,
@@ -1046,7 +1047,7 @@ fun SettingsScreen(
                         selectedCategory = selectedCategory,
                         searchPane = searchPane,
                         searchJump = searchJump?.takeIf { it.destination.category == selectedCategory },
-                        isEssentialMode = isEssentialMode,
+                        depth = depth,
                         isAddonManagementReadOnly = isAddonManagementReadOnly,
                         allowDetailAutofocus = allowDetailAutofocus,
                         contentFocusRequesters = contentFocusRequesters,

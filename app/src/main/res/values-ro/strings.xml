@@ -513,10 +513,6 @@
     <string name="settings_advanced_subtitle">Performanță, navigare, cache și diagnosticare</string>
     <string name="experience_mode_essential">Esențial</string>
     <string name="experience_mode_advanced">Avansat</string>
-    <string name="experience_mode_choose_title">Alege experiența Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Începe simplu sau deblochează toate personalizările. Poți schimba oricând.</string>
-    <string name="experience_mode_essential_card_subtitle">Configurare rapidă, addon-uri, setări de bază pentru redare, Trakt și cont.</string>
-    <string name="experience_mode_advanced_card_subtitle">Setări complete, controale de aranjament, ordinea cataloagelor, colecții, plugin-uri și diagnosticare.</string>
     <string name="experience_mode_group_title">Mod experiență</string>
     <string name="essential_addon_continue_for_now">Continuă deocamdată</string>
     <string name="essential_playback_basics">Bazele redării</string>
@@ -570,7 +566,6 @@
     <string name="experience_mode_switch_to_essential">Treci la modul Esențial</string>
     <string name="experience_mode_switch_to_essential_subtitle">Ascunde setările avansate fără să îți modifice valorile salvate.</string>
     <string name="experience_mode_switch_to_advanced">Treci la modul Avansat</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Treci la modul Avansat pentru toate setările disponibile.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Afișează toate setările de aranjament, plugin-uri, integrări, cataloage, colecții și reglaje.</string>
     <string name="experience_mode_confirm_essential_title">Treci la modul Esențial?</string>
     <string name="experience_mode_confirm_advanced_title">Treci la modul Avansat?</string>

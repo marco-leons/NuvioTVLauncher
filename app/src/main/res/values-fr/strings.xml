@@ -521,10 +521,6 @@
     <string name="settings_advanced_subtitle">Performance, navigation, cache et diagnostics</string>
     <string name="experience_mode_essential">Essentiel</string>
     <string name="experience_mode_advanced">Avancé</string>
-    <string name="experience_mode_choose_title">Choisissez votre expérience Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Commencez simplement ou débloquez toutes les options de personnalisation. Vous pouvez changer à tout moment.</string>
-    <string name="experience_mode_essential_card_subtitle">Configuration ciblée, addons, bases de la lecture, Trakt et paramètres du compte</string>
-    <string name="experience_mode_advanced_card_subtitle">Tous les paramètres, contrôles de disposition, ordre des catalogues, collections, plugins et diagnostics</string>
     <string name="experience_mode_group_title">Mode d’expérience</string>
     <string name="essential_addon_continue_for_now">Continuer pour l’instant</string>
     <string name="essential_playback_basics">Bases de la lecture</string>
@@ -578,7 +574,6 @@
     <string name="experience_mode_switch_to_essential">Passer en mode Essentiel</string>
     <string name="experience_mode_switch_to_essential_subtitle">Masquer les écrans de configuration avancée sans modifier vos valeurs enregistrées.</string>
     <string name="experience_mode_switch_to_advanced">Passer en mode Avancé</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Passez en mode Avancé pour accéder à l’ensemble des paramètres.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Afficher tous les paramètres de disposition, de plugins, d’intégrations, de catalogues, de collections et de réglage fin.</string>
     <string name="experience_mode_confirm_essential_title">Passer en mode Essentiel&#160;?</string>
     <string name="experience_mode_confirm_advanced_title">Passer en mode Avancé&#160;?</string>

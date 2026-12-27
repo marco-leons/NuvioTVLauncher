@@ -521,10 +521,6 @@
     <string name="settings_advanced_subtitle">Prestaties, navigatie, cache en diagnostiek</string>
     <string name="experience_mode_essential">Essentieel</string>
     <string name="experience_mode_advanced">Geavanceerd</string>
-    <string name="experience_mode_choose_title">Kies je Nuvio-ervaring</string>
-    <string name="experience_mode_choose_subtitle">Begin eenvoudig of ontgrendel elke aanpassing. Je kunt altijd wisselen.</string>
-    <string name="experience_mode_essential_card_subtitle">Gerichte installatie, add-ons, afspeelbasis, Trakt en accountinstellingen.</string>
-    <string name="experience_mode_advanced_card_subtitle">Volledige instellingen, indelingsopties, catalogusvolgorde, collecties, plug-ins en diagnostiek.</string>
     <string name="experience_mode_group_title">Ervaringsmodus</string>
     <string name="essential_addon_continue_for_now">Voorlopig doorgaan</string>
     <string name="essential_playback_basics">Basis van afspelen</string>
@@ -578,7 +574,6 @@
     <string name="experience_mode_switch_to_essential">Overschakelen naar Essentieel</string>
     <string name="experience_mode_switch_to_essential_subtitle">Verberg geavanceerde instelschermen zonder je opgeslagen waarden te wijzigen.</string>
     <string name="experience_mode_switch_to_advanced">Overschakelen naar Geavanceerd</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Schakel over naar Geavanceerd voor alle instellingen.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Toon alle instellingen voor indeling, plug-ins, integraties, catalogi, collecties en afstemming.</string>
     <string name="experience_mode_confirm_essential_title">Overschakelen naar Essentieel?</string>
     <string name="experience_mode_confirm_advanced_title">Overschakelen naar Geavanceerd?</string>

@@ -5,6 +5,7 @@ import android.content.Context
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AdvancedArea
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -175,6 +176,8 @@ internal fun LiveTvSettingsContent(
     onOpenSharing: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
+    val depth = LocalSettingsDepth.current
+    val advanced = depth.shows(AdvancedArea.LIVE_TV)
     // HUB: one Live TV page with its own row of tabs; the tab picked is the page shown.
     val hub = page == LiveTvPage.HUB
     val jump = LocalSettingsSearchJump.current
@@ -393,7 +396,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Channels
-            if (show(LiveTvPage.MAIN)) item(key = "channels") {
+            if (advanced && show(LiveTvPage.MAIN)) item(key = "channels") {
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_channels),
                     summary = context.getString(R.string.iptv_settings_name_cleanup_hidden_channels_and_groups_your_groups),
@@ -491,7 +494,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Groups
-            if (show(LiveTvPage.MAIN)) item(key = "groups") {
+            if (advanced && show(LiveTvPage.MAIN)) item(key = "groups") {
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_groups),
                     summary = context.getString(R.string.iptv_settings_the_group_list_on_the_left_of_the),
@@ -1077,7 +1080,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Picture, Sound & Clock
-            if (show(LiveTvPage.PLAYBACK)) item(key = "picture") {
+            if (advanced && show(LiveTvPage.PLAYBACK)) item(key = "picture") {
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_picture_sound_clock),
                     summary = context.getString(R.string.iptv_settings_the_clock_frame_rate_pausing_and_catch_up),
@@ -1257,7 +1260,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Guide Listings
-            if (show(LiveTvPage.GUIDE)) item(key = "listings") {
+            if (advanced && show(LiveTvPage.GUIDE)) item(key = "listings") {
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_guide_listings),
                     summary = context.getString(R.string.iptv_settings_how_far_the_guide_reaches),
@@ -1417,7 +1420,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Search & Streams
-            if (show(LiveTvPage.INTEGRATION)) item(key = "search_streams") {
+            if (advanced && show(LiveTvPage.INTEGRATION)) item(key = "search_streams") {
                 var pickingStreamsPosition by remember { mutableStateOf(false) }
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_search_streams),
@@ -1937,6 +1940,7 @@ internal fun LiveTvSettingsContent(
                     }
                 }
             }
+            if (!depth.all && !show(LiveTvPage.RECORDINGS) && !show(LiveTvPage.ON_DEMAND)) item(key = ADVANCED_AREAS_KEY) { AdvancedAreaRows(AdvancedArea.LIVE_TV) }
         }
         } // LocalLiveFlat
         } // key(page)

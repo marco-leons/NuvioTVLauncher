@@ -416,7 +416,6 @@
     <string name="settings_advanced">"Avançadas"</string>
     <string name="experience_mode_essential">"Essencial"</string>
     <string name="experience_mode_advanced">"Avançado"</string>
-    <string name="experience_mode_choose_title">"Escolha a sua experiência Nuvio"</string>
     <string name="experience_mode_group_title">"Modo de experiência"</string>
     <string name="essential_addon_continue_for_now">"Continuar por agora"</string>
     <string name="essential_playback_basics">"Noções básicas de reprodução"</string>
@@ -2652,9 +2651,6 @@
     <string name="tracking_library_source_dialog_subtitle">"Escolha o serviço que o Nuvio lê para a Biblioteca. A reprodução é registada em todos os serviços ligados."</string>
     <string name="tracking_trakt_progress_required">"Disponível quando o Trakt é a fonte do progresso de visualização"</string>
     <string name="settings_advanced_subtitle">"Desempenho, navegação, cache e diagnóstico"</string>
-    <string name="experience_mode_choose_subtitle">"Comece de forma simples ou desbloqueie toda a personalização. Pode mudar quando quiser."</string>
-    <string name="experience_mode_essential_card_subtitle">"Configuração essencial, extensões, reprodução básica, Trakt e definições da conta."</string>
-    <string name="experience_mode_advanced_card_subtitle">"Todas as definições, controlos de disposição, ordem dos catálogos, coleções, plugins e diagnóstico."</string>
     <string name="essential_playback_header_subtitle">"Preferências simples de reprodução, legendas, áudio e P2P."</string>
     <string name="essential_stream_selection_subtitle">"Escolha manualmente ou reproduza automaticamente o primeiro stream disponível."</string>
     <string name="essential_autoplay_next_episode_subtitle">"Passar ao episódio seguinte quando um stream terminar."</string>
@@ -2662,7 +2658,6 @@
     <string name="account_error_qr_login_outdated">"O serviço de início de sessão por QR está desatualizado. Volte a aplicar a configuração SQL do início de sessão na TV."</string>
     <string name="account_error_qr_login_missing_setup">"Falta configuração no backend de início de sessão por QR. Atualize a configuração SQL do início de sessão na TV."</string>
     <string name="experience_mode_switch_to_essential_subtitle">"Ocultar as opções avançadas sem alterar os valores guardados."</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">"Mude para Avançado para ver todas as definições."</string>
     <string name="experience_mode_switch_to_advanced_subtitle">"Mostrar todas as definições de disposição, plugins, integrações, catálogos, coleções e afinação."</string>
     <string name="experience_mode_confirm_essential_subtitle">"As opções avançadas serão ocultadas, mas as definições guardadas não mudam. Pode voltar quando quiser."</string>
     <string name="experience_mode_confirm_advanced_subtitle">"Isto mostra todas as definições, incluindo a configuração avançada e os controlos de catálogos, coleções e afinação."</string>

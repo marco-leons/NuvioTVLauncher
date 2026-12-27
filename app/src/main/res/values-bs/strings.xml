@@ -1593,10 +1593,6 @@
     <string name="tracking_trakt_progress_required">"Dostupno kada je Trakt izvor napretka gledanja"</string>
     <string name="experience_mode_essential">"Osnovno"</string>
     <string name="experience_mode_advanced">"Napredno"</string>
-    <string name="experience_mode_choose_title">"Odaberi svoje Nuvio iskustvo"</string>
-    <string name="experience_mode_choose_subtitle">"Počni jednostavno ili otključaj sve prilagodbe. Možeš promijeniti bilo kada."</string>
-    <string name="experience_mode_essential_card_subtitle">"Sažete postavke, addoni, osnove reprodukcije, Trakt i postavke računa."</string>
-    <string name="experience_mode_advanced_card_subtitle">"Sve postavke, kontrole rasporeda, redoslijed kataloga, kolekcije, pluginovi i dijagnostika."</string>
     <string name="experience_mode_group_title">"Režim iskustva"</string>
     <string name="essential_addon_continue_for_now">"Nastavi za sada"</string>
     <string name="essential_playback_basics">"Osnove reprodukcije"</string>
@@ -1650,7 +1646,6 @@
     <string name="experience_mode_switch_to_essential">"Prebaci na Osnovno"</string>
     <string name="experience_mode_switch_to_essential_subtitle">"Sakrij napredne postavke bez mijenjanja sačuvanih vrijednosti."</string>
     <string name="experience_mode_switch_to_advanced">"Prebaci na Napredno"</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">"Prebaci na Napredno za sve postavke."</string>
     <string name="experience_mode_switch_to_advanced_subtitle">"Prikaži sve postavke rasporeda, pluginova, integracija, kataloga, kolekcija i podešavanja."</string>
     <string name="experience_mode_confirm_essential_title">"Prebaciti na Osnovno?"</string>
     <string name="experience_mode_confirm_advanced_title">"Prebaciti na Napredno?"</string>

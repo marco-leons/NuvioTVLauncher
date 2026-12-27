@@ -72,6 +72,8 @@ Menu rules:
   It drops down from the button (`rememberSettingsButton` on the button, `NuvioSettingsDropDown` for the panel; nuTube's
   profile picture: `NuvioMenuDropDown`), with five or six short rows and no descriptions, so it fits without scrolling.
 - A menu that opens from a button on the page is a drop-down (below). One that opens by holding OK stays in the middle.
+  The exception: holding OK on a side-menu page with settings opens those beside the page
+  (`launcher/SidebarSettingsPanel.kt`, contents in `ui/screens/settings/SideMenuPageSettings.kt`).
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).

@@ -474,10 +474,6 @@
     <string name="settings_advanced_subtitle">效能、導航、快取與診斷</string>
     <string name="experience_mode_essential">基礎模式</string>
     <string name="experience_mode_advanced">進階模式</string>
-    <string name="experience_mode_choose_title">選擇您的 Nuvio 使用體驗</string>
-    <string name="experience_mode_choose_subtitle">從簡潔開始或解鎖所有自訂選項。您隨時可以切換。</string>
-    <string name="experience_mode_essential_card_subtitle">專注於設定、擴充套件、播放基礎、Trakt 和帳戶設定。</string>
-    <string name="experience_mode_advanced_card_subtitle">完整設定、佈局控制、目錄順序、收藏、外掛和診斷。</string>
     <string name="experience_mode_group_title">使用體驗模式</string>
     <string name="essential_addon_continue_for_now">暫時繼續</string>
     <string name="essential_playback_basics">播放基礎</string>
@@ -531,7 +527,6 @@
     <string name="experience_mode_switch_to_essential">切換至基礎模式</string>
     <string name="experience_mode_switch_to_essential_subtitle">隱藏進階設定介面，但不會更改已儲存的數值。</string>
     <string name="experience_mode_switch_to_advanced">切換至進階模式</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">切換至進階模式以顯示完整設定介面。</string>
     <string name="experience_mode_switch_to_advanced_subtitle">顯示完整的佈局、外掛、整合、目錄、收藏和調校設定。</string>
     <string name="experience_mode_confirm_essential_title">切換至基礎模式？</string>
     <string name="experience_mode_confirm_advanced_title">切換至進階模式？</string>

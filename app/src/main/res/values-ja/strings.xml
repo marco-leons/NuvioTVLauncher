@@ -535,10 +535,6 @@
     <string name="settings_advanced_subtitle">パフォーマンス、ナビゲーション、キャッシュ、診断</string>
     <string name="experience_mode_essential">基本</string>
     <string name="experience_mode_advanced">詳細</string>
-    <string name="experience_mode_choose_title">Nuvioのエクスペリエンスを選択</string>
-    <string name="experience_mode_choose_subtitle">シンプルに始めるか、すべてのカスタマイズを解除。いつでも切り替え可能です。</string>
-    <string name="experience_mode_essential_card_subtitle">基本設定、アドオン、再生の基本、Trakt、アカウント設定に焦点。</string>
-    <string name="experience_mode_advanced_card_subtitle">すべての設定、レイアウト制御、カタログ順序、コレクション、プラグイン、診断。</string>
     <string name="experience_mode_group_title">エクスペリエンスモード</string>
     <string name="essential_addon_continue_for_now">とりあえず続ける</string>
     <string name="essential_playback_basics">再生の基本</string>
@@ -592,7 +588,6 @@
     <string name="experience_mode_switch_to_essential">基本に切り替え</string>
     <string name="experience_mode_switch_to_essential_subtitle">保存された値を変更せずに詳細設定を非表示にします。</string>
     <string name="experience_mode_switch_to_advanced">詳細に切り替え</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">詳細設定全体を表示するために詳細に切り替えます。</string>
     <string name="experience_mode_switch_to_advanced_subtitle">レイアウト、プラグイン、連携、カタログ、コレクション、チューニング設定をすべて表示します。</string>
     <string name="experience_mode_confirm_essential_title">基本に切り替えますか？</string>
     <string name="experience_mode_confirm_advanced_title">詳細に切り替えますか？</string>

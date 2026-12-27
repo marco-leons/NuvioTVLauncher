@@ -7,12 +7,14 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 58 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 59 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt`
+- `launcher/`
+  - `SidebarSettingsPanel.kt`
 - `livetv/mui/`
   - `MuiBackups.kt`
   - `MuiGamePage.kt`
@@ -426,7 +428,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 95 in 63 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 94 in 62 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -448,7 +450,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `SourceStatusFilterChip.kt` ×2
   - `TrackingAddonConsentDialog.kt` ×2
 - `ui/screens/`
-  - `ExperienceModeSelectionScreen.kt`
   - `LayoutSelectionScreen.kt` ×3
 - `ui/screens/account/`
   - `InputField.kt` ×2
@@ -683,13 +684,15 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 177 in 82 files.
+Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
 
 - `./`
   - `MainActivity.kt`
   - `MainSidebarLegacy.kt` ×6
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
+- `launcher/`
+  - `SidebarSettingsPanel.kt`
 - `livetv/mui/`
   - `MuiGlass.kt` ×3
   - `MuiKit.kt`

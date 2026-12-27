@@ -895,13 +895,11 @@ open class MainActivity : ComponentActivity() {
                     } else {
 
                     val layoutChosen = mainUiPrefs.hasChosenLayout
-                    val prefsLoading = layoutChosen == null || !mainUiPrefs.experienceModeLoaded || installedAddons == null
+                    val firstStartReady = com.nuvio.tv.launcher.rememberFirstStartReady(activeProfileId, mainUiPrefs.experienceModeLoaded, mainUiPrefs.experienceMode, layoutChosen)
+                    val prefsLoading = layoutChosen == null || !mainUiPrefs.experienceModeLoaded || installedAddons == null || !firstStartReady
                     if (!prefsLoading) {
-                    val effectiveExperienceMode = mainUiPrefs.experienceMode
-                        ?: if (layoutChosen) ExperienceMode.ADVANCED else null
-                    val needsExperienceSelection = effectiveExperienceMode == null
                     val needsEssentialAddonSetup =
-                        effectiveExperienceMode == ExperienceMode.ESSENTIAL &&
+                        mainUiPrefs.experienceMode == ExperienceMode.ESSENTIAL &&
                             installedAddons.orEmpty().isEmpty() &&
                             !mainUiPrefs.addonSetupSkipped
                     val pendingDeepLink by pendingDeepLinkUrl.collectAsState()
@@ -965,7 +963,6 @@ open class MainActivity : ComponentActivity() {
                         com.nuvio.tv.livetv.startup.StartPage.cachedRoute(this@MainActivity, profileManager.activeProfileId.value)
                     }
                     val startDestination = when {
-                        needsExperienceSelection -> Screen.ExperienceModeSelection.route
                         layoutChosen -> openOnRoute ?: Screen.Home.route
                         else -> Screen.LayoutSelection.route
                     }
@@ -984,7 +981,6 @@ open class MainActivity : ComponentActivity() {
 
                     LauncherNavigationEffects(launcher, navController, layoutChosen, actualRoute) { com.nuvio.tv.core.launcher.StartPageReturn.route(this@MainActivity, profileManager.activeProfileId.value) }
                     com.nuvio.tv.launcher.LauncherSidebarAppMenu() // Hold OK on a side-menu app for its menu
-                    com.nuvio.tv.launcher.SidebarPageMenu() // Hold OK on a side-menu page: move, hide
 
                     // The player and home are routes inside this activity, so leaving the
                     // player or returning home never reaches onResume. Ask for the same

@@ -3,7 +3,9 @@ package com.nuvio.tv.data.local
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import androidx.datastore.preferences.core.stringSetPreferencesKey
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.domain.model.ExperienceMode
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -22,6 +24,7 @@ class ExperienceModeDataStore @Inject constructor(
     }
 
     private val modeKey = stringPreferencesKey("mode")
+    private val advancedAreasKey = stringSetPreferencesKey("advanced_areas")
     private val addonSetupSkippedKey = booleanPreferencesKey("addon_setup_skipped")
 
     private fun store(profileId: Int = profileManager.activeProfileId.value) =
@@ -39,6 +42,12 @@ class ExperienceModeDataStore @Inject constructor(
         }
     }
 
+    /** The areas whose advanced settings are on in Essential. */
+    val advancedAreas: Flow<Set<AdvancedArea>> = profileFlow { prefs ->
+        val names = prefs[advancedAreasKey].orEmpty()
+        AdvancedArea.entries.filterTo(mutableSetOf()) { it.name in names }
+    }
+
     val addonSetupSkipped: Flow<Boolean> = profileFlow { prefs ->
         prefs[addonSetupSkippedKey] ?: false
     }
@@ -46,6 +55,13 @@ class ExperienceModeDataStore @Inject constructor(
     suspend fun setMode(mode: ExperienceMode) {
         store().edit { prefs ->
             prefs[modeKey] = mode.name
+        }
+    }
+
+    suspend fun setAreaAdvanced(area: AdvancedArea, on: Boolean) {
+        store().edit { prefs ->
+            val names = prefs[advancedAreasKey].orEmpty()
+            prefs[advancedAreasKey] = if (on) names + area.name else names - area.name
         }
     }
 

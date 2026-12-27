@@ -381,10 +381,6 @@
     <string name="settings_advanced_subtitle">Performa, navigasi, cache, dan diagnostik</string>
     <string name="experience_mode_essential">Esensial</string>
     <string name="experience_mode_advanced">Lanjutan</string>
-    <string name="experience_mode_choose_title">Pilih pengalaman Nuvio Anda</string>
-    <string name="experience_mode_choose_subtitle">Mulai sederhana atau buka semua kustomisasi. Anda bisa beralih kapan saja.</string>
-    <string name="experience_mode_essential_card_subtitle">Pengaturan terfokus, add-on, dasar pemutaran, Trakt, dan pengaturan akun.</string>
-    <string name="experience_mode_advanced_card_subtitle">Pengaturan lengkap, kontrol tata letak, urutan katalog, koleksi, plug-in, dan diagnostik.</string>
     <string name="experience_mode_group_title">Mode pengalaman</string>
     <string name="essential_addon_continue_for_now">Lanjutkan untuk sekarang</string>
     <string name="essential_playback_basics">Dasar pemutaran</string>
@@ -437,7 +433,6 @@
     <string name="experience_mode_switch_to_essential">Beralih ke Esensial</string>
     <string name="experience_mode_switch_to_essential_subtitle">Sembunyikan tampilan pengaturan lanjutan tanpa mengubah nilai yang disimpan.</string>
     <string name="experience_mode_switch_to_advanced">Beralih ke Lanjutan</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Beralih ke Lanjutan untuk tampilan pengaturan penuh.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Tampilkan pengaturan tata letak, plug-in, integrasi, katalog, koleksi, dan penyetelan lengkap.</string>
     <string name="experience_mode_confirm_essential_title">Beralih ke Esensial?</string>
     <string name="experience_mode_confirm_advanced_title">Beralih ke Lanjutan?</string>

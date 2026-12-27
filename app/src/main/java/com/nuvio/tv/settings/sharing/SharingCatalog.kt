@@ -46,6 +46,7 @@ internal object SharingCatalog {
         SharingField("live","clock_opacity","Clock opacity",SharingCategory.APPEARANCE,"Clock",true,false,null,emptyList(),true,null,"i",false),
         SharingField("live","clock_position","Clock position",SharingCategory.APPEARANCE,"Clock",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","clock_size","Clock size",SharingCategory.APPEARANCE,"Clock",true,false,null,emptyList(),true,null,"str",false),
+        SharingField("profile:experience_settings","advanced_areas","Advanced settings per area",SharingCategory.APPEARANCE,"Experience mode",true,true,null,emptyList(),false,"experience_settings","s",false),
         SharingField("profile:experience_settings","mode","Experience mode",SharingCategory.APPEARANCE,"Experience mode",true,true,null,emptyList(),false,"experience_settings","str",false),
         SharingField("shared:image_performance","hardware_bitmaps_enabled","Hardware artwork bitmaps",SharingCategory.APPEARANCE,"Image memory & rendering",false,true,null,emptyList(),false,null,null,false),
         SharingField("shared:image_performance","rgb565_enabled","Use smaller artwork bitmaps",SharingCategory.APPEARANCE,"Image memory & rendering",false,true,null,emptyList(),false,null,null,false),

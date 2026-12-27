@@ -409,10 +409,6 @@
     <string name="settings_advanced_subtitle">Performanca, navigimi, cache-i dhe diagnostikimi</string>
     <string name="experience_mode_essential">Bazë</string>
     <string name="experience_mode_advanced">Të avancuara</string>
-    <string name="experience_mode_choose_title">Zgjidh përvojën tënde në Nuvio</string>
-    <string name="experience_mode_choose_subtitle">Fillo thjesht ose zhblloko çdo personalizim. Mund ta ndryshosh në çdo kohë.</string>
-    <string name="experience_mode_essential_card_subtitle">Konfigurim i fokusuar, shtesa, bazat e riprodhimit, Trakt dhe cilësimet e llogarisë.</string>
-    <string name="experience_mode_advanced_card_subtitle">Cilësime të plota, kontrolle të paraqitjes, renditje katalogësh, koleksione, shtojca dhe diagnostikim.</string>
     <string name="experience_mode_group_title">Modaliteti i përvojës</string>
     <string name="essential_addon_continue_for_now">Vazhdo për tani</string>
     <string name="essential_playback_basics">Bazat e riprodhimit</string>
@@ -466,7 +462,6 @@
     <string name="experience_mode_switch_to_essential">Kalo në modalitetin Bazë</string>
     <string name="experience_mode_switch_to_essential_subtitle">Fshih sipërfaqet e konfigurimit të avancuar pa ndryshuar vlerat e ruajtura.</string>
     <string name="experience_mode_switch_to_advanced">Kalo në modalitetin e avancuar</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Kalo në modalitetin e avancuar për të gjitha cilësimet.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Shfaq paraqitjen e plotë, shtojcat, integrimet, katalogët, koleksionet dhe cilësimet e imta.</string>
     <string name="experience_mode_confirm_essential_title">Të kalosh në modalitetin Bazë?</string>
     <string name="experience_mode_confirm_advanced_title">Të kalosh në modalitetin e avancuar?</string>

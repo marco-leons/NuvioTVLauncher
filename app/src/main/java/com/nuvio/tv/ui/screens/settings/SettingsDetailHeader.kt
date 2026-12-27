@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -16,6 +17,9 @@ import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
+/** Off in a page's panel in the side menu, which has the page's name above it (SideMenuPageSettings.kt). */
+internal val LocalSettingsHeaderShown = staticCompositionLocalOf { true }
+
 /** The title and line at the top of a Settings page. */
 @Composable
 internal fun SettingsDetailHeader(
@@ -23,6 +27,7 @@ internal fun SettingsDetailHeader(
     subtitle: String,
     modifier: Modifier = Modifier
 ) {
+    if (!LocalSettingsHeaderShown.current) return
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN -> Column(
             modifier = modifier

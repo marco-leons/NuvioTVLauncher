@@ -500,10 +500,6 @@
     <!-- ExperienceMode -->
     <string name="experience_mode_essential">Basit</string>
     <string name="experience_mode_advanced">Gelişmiş</string>
-    <string name="experience_mode_choose_title">Nuvio deneyimini seç</string>
-    <string name="experience_mode_choose_subtitle">Basit başla veya tüm özelleştirmeleri aç. İstediğin zaman değiştirebilirsin.</string>
-    <string name="experience_mode_essential_card_subtitle">Odaklı kurulum, eklentiler, oynatma temelleri, Trakt ve hesap ayarları.</string>
-    <string name="experience_mode_advanced_card_subtitle">Tam ayarlar, düzen kontrolleri, katalog sırası, koleksiyonlar, uzantılar ve teşhis.</string>
     <string name="experience_mode_group_title">Deneyim modu</string>
     <string name="essential_addon_continue_for_now">Şimdilik devam et</string>
     <string name="essential_playback_basics">Oynatma temelleri</string>
@@ -557,7 +553,6 @@
     <string name="experience_mode_switch_to_essential">Basit\'e geç</string>
     <string name="experience_mode_switch_to_essential_subtitle">Kaydedilen değerleri değiştirmeden gelişmiş kurulum ekranlarını gizle.</string>
     <string name="experience_mode_switch_to_advanced">Gelişmiş\'e geç</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Tam ayar yüzeyine geçmek için Gelişmiş\'i seçin.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Tam düzen, uzantı, entegrasyon, katalog, koleksiyon ve ayar kontrollerini göster.</string>
     <string name="experience_mode_confirm_essential_title">Basit\'e geçilsin mi?</string>
     <string name="experience_mode_confirm_advanced_title">Gelişmiş\'e geçilsin mi?</string>

@@ -21,6 +21,8 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ondemand.OnDemandRepository
 import com.nuvio.tv.livetv.sports.SportsRepository
 import com.nuvio.tv.livetv.sports.SportsSettings
+import com.nuvio.tv.ui.screens.settings.LocalSettingsDepth
+import com.nuvio.tv.ui.screens.settings.SettingsDepth
 import com.nuvio.tv.ui.screens.settings.SideMenuSettingsContent
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.testing.assertTapsFit
@@ -31,6 +33,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import androidx.compose.runtime.CompositionLocalProvider
 import org.junit.After
 import org.junit.Before
 import org.junit.Assert.assertEquals
@@ -79,7 +82,9 @@ class PhoneMenuPageTest {
     @After fun clear() { MobileMode.phoneDevice = false }
 
     private fun show() {
-        compose.setContent { NuvioTheme { Box(Modifier.fillMaxSize()) { SideMenuSettingsContent(essentialMode = true) } } }
+        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalSettingsDepth provides SettingsDepth(all = false)) {
+            Box(Modifier.fillMaxSize()) { SideMenuSettingsContent() }
+        } } }
         compose.waitForIdle()
     }
 
@@ -113,12 +118,12 @@ class PhoneMenuPageTest {
 
     @Test
     @Config(qualifiers = "w960dp-h540dp-land-television-xhdpi")
-    fun `on a TV nothing in the three groups is cut off`() {
+    fun `on a TV nothing in the groups is cut off`() {
         MobileMode.phoneDevice = false
         show()
         compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists()
         assertEquals(0, compose.onAllNodesWithText(text(R.string.phone_same_menu)).fetchSemanticsNodes().size)
-        for (group in 0..2) {
+        for (group in 0..3) {
             compose.onNode(hasScrollToIndexAction()).performScrollToIndex(group)
             compose.assertNothingCutOff {
                 compose.mainClock.advanceTimeBy(1_000)

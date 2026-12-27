@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.youtube.YouTubeContentRegion
 import com.nuvio.tv.youtube.YouTubeSettings
@@ -59,6 +60,7 @@ internal fun YouTubeSettingsContent(
     LaunchedEffect(Unit) { viewModel.refresh() }
 
     val context = LocalContext.current
+    val advanced = LocalSettingsDepth.current.shows(AdvancedArea.NUTUBE)
     var sponsorOn by remember { mutableStateOf(YouTubeSettings.sponsorBlockEnabled(context)) }
     var categories by remember { mutableStateOf(YouTubeSettings.sponsorCategoriesOn(context)) }
     var quality by remember { mutableStateOf(YouTubeSettings.preferredHeight(context)) }
@@ -210,42 +212,44 @@ internal fun YouTubeSettingsContent(
             com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
             com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
             com.nuvio.tv.launcher.PipSizeSettingRow()
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_device_compatibility),
-                subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
-                value = YouTubeSettings.compatibilityLabel(context, compatibility),
-                onClick = {
-                    val next = when (compatibility) {
-                        "auto" -> "on"
-                        "on" -> "off"
-                        else -> "auto"
+            if (advanced) {
+                SettingsActionRow(
+                    title = stringResource(R.string.nutube_settings_device_compatibility),
+                    subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
+                    value = YouTubeSettings.compatibilityLabel(context, compatibility),
+                    onClick = {
+                        val next = when (compatibility) {
+                            "auto" -> "on"
+                            "on" -> "off"
+                            else -> "auto"
+                        }
+                        YouTubeSettings.setCompatibilityMode(context, next)
+                        compatibility = next
                     }
-                    YouTubeSettings.setCompatibilityMode(context, next)
-                    compatibility = next
-                }
-            )
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_video_format),
-                subtitle = if (YouTubeSettings.compatibilityActive(context))
-                    stringResource(R.string.nutube_codec_sub_compat)
-                else stringResource(R.string.nutube_codec_sub),
-                value = YouTubeSettings.codecLabel(context, codec),
-                onClick = {
-                    val before = compatibility
-                    val choices = YouTubeSettings.codecChoices
-                    codec = choices[(choices.indexOf(codec).coerceAtLeast(0) + 1) % choices.size]
-                    YouTubeSettings.setCodecPreference(context, codec)
-                    YouTubeSettings.onUserSelectedCodec(context, codec)
-                    compatibility = YouTubeSettings.compatibilityMode(context)
-                    if (before != "off" && compatibility == "off") {
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.nutube_compat_off_codec),
-                            Toast.LENGTH_SHORT,
-                        ).show()
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.nutube_settings_video_format),
+                    subtitle = if (YouTubeSettings.compatibilityActive(context))
+                        stringResource(R.string.nutube_codec_sub_compat)
+                    else stringResource(R.string.nutube_codec_sub),
+                    value = YouTubeSettings.codecLabel(context, codec),
+                    onClick = {
+                        val before = compatibility
+                        val choices = YouTubeSettings.codecChoices
+                        codec = choices[(choices.indexOf(codec).coerceAtLeast(0) + 1) % choices.size]
+                        YouTubeSettings.setCodecPreference(context, codec)
+                        YouTubeSettings.onUserSelectedCodec(context, codec)
+                        compatibility = YouTubeSettings.compatibilityMode(context)
+                        if (before != "off" && compatibility == "off") {
+                            Toast.makeText(
+                                context,
+                                context.getString(R.string.nutube_compat_off_codec),
+                                Toast.LENGTH_SHORT,
+                            ).show()
+                        }
                     }
-                }
-            )
+                )
+            }
             SettingsActionRow(
                 title = stringResource(R.string.nutube_settings_default_quality),
                 subtitle = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
@@ -275,16 +279,18 @@ internal fun YouTubeSettingsContent(
                     }
                 }
             )
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_volume_offset),
-                subtitle = stringResource(R.string.nutube_settings_makes_nutube_quieter_or_louder_than_the_other),
-                value = YouTubeSettings.volumeOffsetLabel(volumeOffset),
-                onClick = {
-                    val choices = YouTubeSettings.volumeOffsetChoices
-                    volumeOffset = choices[(choices.indexOf(volumeOffset).coerceAtLeast(0) + 1) % choices.size]
-                    YouTubeSettings.setVolumeOffsetDb(context, volumeOffset)
-                }
-            )
+            if (advanced) {
+                SettingsActionRow(
+                    title = stringResource(R.string.nutube_settings_volume_offset),
+                    subtitle = stringResource(R.string.nutube_settings_makes_nutube_quieter_or_louder_than_the_other),
+                    value = YouTubeSettings.volumeOffsetLabel(volumeOffset),
+                    onClick = {
+                        val choices = YouTubeSettings.volumeOffsetChoices
+                        volumeOffset = choices[(choices.indexOf(volumeOffset).coerceAtLeast(0) + 1) % choices.size]
+                        YouTubeSettings.setVolumeOffsetDb(context, volumeOffset)
+                    }
+                )
+            }
         }
 
         SettingsGroupCard(
@@ -415,107 +421,110 @@ internal fun YouTubeSettingsContent(
             )
         }
 
-        SettingsGroupCard(
-            title = stringResource(R.string.nutube_settings_hidden_words_and_channels),
-            subtitle = stringResource(R.string.nutube_settings_videos_with_these_words_in_the_title_or)
-        ) {
-            // The keyboard only opens once you choose to type, not when you scroll past the field.
-            if (!addingWord) {
-                SettingsActionRow(
-                    title = stringResource(R.string.nutube_settings_add_a_word_or_phrase),
-                    subtitle = stringResource(R.string.nutube_settings_press_ok_to_type_one),
-                    onClick = { addingWord = true }
-                )
-            } else {
-                val wordFocus = remember { FocusRequester() }
-                val keyboard = LocalSoftwareKeyboardController.current
-                LaunchedEffect(Unit) {
-                    runCatching { wordFocus.requestFocus() }
-                    keyboard?.show()
-                }
-                // Back puts the box away without adding anything.
-                BackHandler {
-                    newWord = ""
-                    addingWord = false
-                }
-                OutlinedTextField(
-                    value = newWord,
-                    onValueChange = { newWord = it },
-                    singleLine = true,
-                    label = { Text(stringResource(R.string.nutube_settings_type_a_word_or_phrase_then_press_done)) },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = {
-                        YouTubeSettings.addHiddenKeyword(context, newWord)
-                        hiddenWords = YouTubeSettings.hiddenKeywords(context)
+        if (advanced) {
+            SettingsGroupCard(
+                title = stringResource(R.string.nutube_settings_hidden_words_and_channels),
+                subtitle = stringResource(R.string.nutube_settings_videos_with_these_words_in_the_title_or)
+            ) {
+                // The keyboard only opens once you choose to type, not when you scroll past the field.
+                if (!addingWord) {
+                    SettingsActionRow(
+                        title = stringResource(R.string.nutube_settings_add_a_word_or_phrase),
+                        subtitle = stringResource(R.string.nutube_settings_press_ok_to_type_one),
+                        onClick = { addingWord = true }
+                    )
+                } else {
+                    val wordFocus = remember { FocusRequester() }
+                    val keyboard = LocalSoftwareKeyboardController.current
+                    LaunchedEffect(Unit) {
+                        runCatching { wordFocus.requestFocus() }
+                        keyboard?.show()
+                    }
+                    // Back puts the box away without adding anything.
+                    BackHandler {
                         newWord = ""
                         addingWord = false
-                        keyboard?.hide()
-                    }),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedTextColor = NuvioTheme.colors.TextPrimary,
-                        unfocusedTextColor = NuvioTheme.colors.TextPrimary,
-                        cursorColor = Color.White,
-                        focusedBorderColor = Color.White,
-                        unfocusedBorderColor = Color.Gray,
-                        focusedLabelColor = Color.White,
-                        unfocusedLabelColor = Color.Gray
-                    ),
-                    modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs).focusRequester(wordFocus).textBoxKeys()
-                )
-            }
-            hiddenWords.forEach { word ->
-                SettingsActionRow(
-                    title = word,
-                    subtitle = stringResource(R.string.nutube_settings_press_ok_to_stop_hiding_this_word),
-                    onClick = {
-                        YouTubeSettings.removeHiddenKeyword(context, word)
-                        hiddenWords = YouTubeSettings.hiddenKeywords(context)
                     }
-                )
+                    OutlinedTextField(
+                        value = newWord,
+                        onValueChange = { newWord = it },
+                        singleLine = true,
+                        label = { Text(stringResource(R.string.nutube_settings_type_a_word_or_phrase_then_press_done)) },
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
+                        keyboardActions = KeyboardActions(onDone = {
+                            YouTubeSettings.addHiddenKeyword(context, newWord)
+                            hiddenWords = YouTubeSettings.hiddenKeywords(context)
+                            newWord = ""
+                            addingWord = false
+                            keyboard?.hide()
+                        }),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = NuvioTheme.colors.TextPrimary,
+                            unfocusedTextColor = NuvioTheme.colors.TextPrimary,
+                            cursorColor = Color.White,
+                            focusedBorderColor = Color.White,
+                            unfocusedBorderColor = Color.Gray,
+                            focusedLabelColor = Color.White,
+                            unfocusedLabelColor = Color.Gray
+                        ),
+                        modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs).focusRequester(wordFocus).textBoxKeys()
+                    )
+                }
+                hiddenWords.forEach { word ->
+                    SettingsActionRow(
+                        title = word,
+                        subtitle = stringResource(R.string.nutube_settings_press_ok_to_stop_hiding_this_word),
+                        onClick = {
+                            YouTubeSettings.removeHiddenKeyword(context, word)
+                            hiddenWords = YouTubeSettings.hiddenKeywords(context)
+                        }
+                    )
+                }
+                hiddenChannels.forEach { (id, name) ->
+                    SettingsActionRow(
+                        title = name,
+                        subtitle = stringResource(R.string.nutube_settings_hidden_channel_press_ok_to_show_it_again),
+                        onClick = {
+                            YouTubeSettings.unhideChannel(context, id)
+                            hiddenChannels = YouTubeSettings.hiddenChannels(context)
+                        }
+                    )
+                }
+                if (hiddenWords.isEmpty() && hiddenChannels.isEmpty()) {
+                    Text(
+                        text = stringResource(R.string.nutube_settings_nothing_hidden_yet_hide_a_channel_from_the),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = NuvioTheme.colors.TextSecondary,
+                        modifier = Modifier.padding(vertical = NuvioTheme.spacing.sm)
+                    )
+                }
             }
-            hiddenChannels.forEach { (id, name) ->
-                SettingsActionRow(
-                    title = name,
-                    subtitle = stringResource(R.string.nutube_settings_hidden_channel_press_ok_to_show_it_again),
-                    onClick = {
-                        YouTubeSettings.unhideChannel(context, id)
-                        hiddenChannels = YouTubeSettings.hiddenChannels(context)
-                    }
-                )
-            }
-            if (hiddenWords.isEmpty() && hiddenChannels.isEmpty()) {
-                Text(
-                    text = stringResource(R.string.nutube_settings_nothing_hidden_yet_hide_a_channel_from_the),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = NuvioTheme.colors.TextSecondary,
-                    modifier = Modifier.padding(vertical = NuvioTheme.spacing.sm)
-                )
-            }
-        }
 
-        SettingsGroupCard(
-            title = stringResource(R.string.nutube_settings_dearrow),
-            subtitle = stringResource(R.string.nutube_settings_community_written_titles_and_thumbnails_in_place_of)
-        ) {
-            SettingsToggleRow(
-                title = stringResource(R.string.nutube_settings_better_titles),
-                subtitle = stringResource(R.string.nutube_settings_plain_titles_where_the_community_has_written_one),
-                checked = deTitles,
-                onToggle = {
-                    deTitles = !deTitles
-                    YouTubeSettings.setDeArrowTitles(context, deTitles)
-                }
-            )
-            SettingsToggleRow(
-                title = stringResource(R.string.nutube_settings_better_thumbnails),
-                subtitle = stringResource(R.string.nutube_settings_thumbnails_picked_from_the_video_itself),
-                checked = deThumbs,
-                onToggle = {
-                    deThumbs = !deThumbs
-                    YouTubeSettings.setDeArrowThumbnails(context, deThumbs)
-                }
-            )
+            SettingsGroupCard(
+                title = stringResource(R.string.nutube_settings_dearrow),
+                subtitle = stringResource(R.string.nutube_settings_community_written_titles_and_thumbnails_in_place_of)
+            ) {
+                SettingsToggleRow(
+                    title = stringResource(R.string.nutube_settings_better_titles),
+                    subtitle = stringResource(R.string.nutube_settings_plain_titles_where_the_community_has_written_one),
+                    checked = deTitles,
+                    onToggle = {
+                        deTitles = !deTitles
+                        YouTubeSettings.setDeArrowTitles(context, deTitles)
+                    }
+                )
+                SettingsToggleRow(
+                    title = stringResource(R.string.nutube_settings_better_thumbnails),
+                    subtitle = stringResource(R.string.nutube_settings_thumbnails_picked_from_the_video_itself),
+                    checked = deThumbs,
+                    onToggle = {
+                        deThumbs = !deThumbs
+                        YouTubeSettings.setDeArrowThumbnails(context, deThumbs)
+                    }
+                )
+            }
         }
+        AdvancedAreaRows(AdvancedArea.NUTUBE)
     }
 
     if (pickingTabs) {

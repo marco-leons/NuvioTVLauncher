@@ -1076,10 +1076,6 @@
     <string name="settings_advanced_subtitle">Našumas, naršymas, podėlis ir diagnostika</string>
     <string name="experience_mode_essential">Pagrindinis</string>
     <string name="experience_mode_advanced">Išplėstinis</string>
-    <string name="experience_mode_choose_title">Pasirinkite „Nuvio“ naudojimo režimą</string>
-    <string name="experience_mode_choose_subtitle">Pradėkite nuo paprastų nustatymų arba įjunkite visas tinkinimo galimybes. Režimą galėsite pakeisti bet kada.</string>
-    <string name="experience_mode_essential_card_subtitle">Pagrindiniai nustatymai, priedai, atkūrimas, „Trakt“ ir paskyra.</string>
-    <string name="experience_mode_advanced_card_subtitle">Visi nustatymai, išdėstymas, katalogų tvarka, kolekcijos, įskiepiai ir diagnostika.</string>
     <string name="experience_mode_group_title">Naudojimo režimas</string>
     <string name="essential_addon_continue_for_now">Kol kas tęsti</string>
     <string name="essential_playback_basics">Pagrindiniai atkūrimo nustatymai</string>
@@ -1132,7 +1128,6 @@
     <string name="experience_mode_switch_to_essential">Įjungti pagrindinį režimą</string>
     <string name="experience_mode_switch_to_essential_subtitle">Slėpti išplėstinius nustatymus nekeičiant išsaugotų reikšmių.</string>
     <string name="experience_mode_switch_to_advanced">Įjungti išplėstinį režimą</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Įjunkite išplėstinį režimą, kad matytumėte visus nustatymus.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Rodyti visus išdėstymo, įskiepių, integracijų, katalogų, kolekcijų ir derinimo nustatymus.</string>
     <string name="experience_mode_confirm_essential_title">Įjungti pagrindinį režimą?</string>
     <string name="experience_mode_confirm_advanced_title">Įjungti išplėstinį režimą?</string>

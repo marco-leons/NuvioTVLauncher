@@ -365,10 +365,6 @@
     <string name="settings_advanced_subtitle">செயல்திறன், வழிசெலுத்தல், கேச் மற்றும் ஆய்வு</string>
     <string name="experience_mode_essential">எளிமை</string>
     <string name="experience_mode_advanced">மேம்பட்டது</string>
-    <string name="experience_mode_choose_title">உங்கள் நுவியோ பயன்பாட்டு முறையை தேர்ந்தெடுக்கவும்</string>
-    <string name="experience_mode_choose_subtitle">எளிமையாக தொடங்கவும் அல்லது முழு தனிப்பயனாக்கத்தையும் திறக்கவும். எப்போது வேண்டுமானாலும் மாற்றலாம்.</string>
-    <string name="experience_mode_essential_card_subtitle">அடிப்படை அமைப்பு, ஆட்-ஆன்கள், இயக்கம் மற்றும் அக்கவுண்ட் அமைப்புகள்.</string>
-    <string name="experience_mode_advanced_card_subtitle">முழு அமைப்புகள், வடிவமைப்பு கட்டுப்பாடுகள், தொகுப்புகள் மற்றும் ஆய்வுகள்.</string>
     <string name="experience_mode_group_title">பயன்பாட்டு முறை</string>
     <string name="essential_addon_continue_for_now">இப்போது தொடர்க</string>
     <string name="essential_playback_basics">அடிப்படை இயக்கம்</string>
@@ -421,7 +417,6 @@
     <string name="experience_mode_switch_to_essential">எளிமை நிலைக்கு மாறு</string>
     <string name="experience_mode_switch_to_essential_subtitle">சேமித்த மதிப்புகளை மாற்றாமல் மேம்பட்ட அமைப்புகளை மறை.</string>
     <string name="experience_mode_switch_to_advanced">மேம்பட்ட நிலைக்கு மாறு</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">முழு அமைப்புகளுக்காக மேம்பட்ட நிலைக்கு மாறு.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">முழு வடிவமைப்பு, பிளகின், ஒருங்கிணைப்பு, கேட்டலாக், தொகுப்பு மற்றும் நுணுக்க அமைப்புகளை காட்டு.</string>
     <string name="experience_mode_confirm_essential_title">எளிமை நிலைக்கு மாறவா?</string>
     <string name="experience_mode_confirm_advanced_title">மேம்பட்ட நிலைக்கு மாறவா?</string>

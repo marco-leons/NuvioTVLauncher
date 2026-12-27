@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
@@ -23,6 +25,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.domain.model.ExperienceMode
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.OndemandVideo
@@ -32,7 +35,7 @@ internal fun SettingsDetailPane(
     selectedCategory: SettingsCategory,
     searchPane: @Composable () -> Unit,
     searchJump: SettingsSearchJump?,
-    isEssentialMode: Boolean,
+    depth: SettingsDepth,
     allowDetailAutofocus: Boolean,
     contentFocusRequesters: Map<SettingsCategory, FocusRequester>,
     experienceModeViewModel: ExperienceModeSettingsViewModel,
@@ -61,7 +64,7 @@ internal fun SettingsDetailPane(
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump) {
+    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalSettingsDepth provides depth) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
         SettingsCategory.VPN -> VpnSettingsContent(
@@ -116,12 +119,11 @@ internal fun SettingsDetailPane(
             } else {
                 null
             },
-            essentialMode = isEssentialMode,
             onNavigateToCatalogOrder = onNavigateToCatalogOrder.takeIf { !isAddonManagementReadOnly },
             onNavigateToCollections = onNavigateToCollections
         )
         SettingsCategory.NOTIFICATIONS -> NotificationsSettingsContent(if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.NOTIFICATIONS] else null)
-        SettingsCategory.PLAYBACK -> if (isEssentialMode) {
+        SettingsCategory.PLAYBACK -> if (!depth.shows(AdvancedArea.PLAYBACK)) {
             EssentialPlaybackSettingsContent(
                 initialFocusRequester = if (allowDetailAutofocus) {
                     contentFocusRequesters[SettingsCategory.PLAYBACK]
@@ -159,7 +161,7 @@ internal fun SettingsDetailPane(
                 null
             }
         )
-        SettingsCategory.ADVANCED -> if (isEssentialMode) {
+        SettingsCategory.ADVANCED -> if (!depth.all) {
             EssentialAdvancedSettingsContent(
                 experienceModeViewModel = experienceModeViewModel,
                 initialFocusRequester = if (allowDetailAutofocus) {
@@ -212,7 +214,7 @@ internal fun SettingsDetailPane(
         SettingsCategory.CONTENT_DISCOVERY -> ContentDiscoverySettingsContent(
             onNavigateToAddons = onNavigateToAddons,
             onNavigateToPlugins = onNavigateToPlugins,
-            showPlugins = AppFeaturePolicy.pluginsEnabled && !isEssentialMode,
+            showPlugins = AppFeaturePolicy.pluginsEnabled && depth.all,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
             } else {
@@ -242,8 +244,7 @@ internal fun SettingsDetailPane(
                 contentFocusRequesters[SettingsCategory.SIDE_MENU]
             } else {
                 null
-            },
-            essentialMode = isEssentialMode
+            }
         )
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
@@ -277,26 +278,28 @@ private fun EssentialAdvancedSettingsContent(
     initialFocusRequester: FocusRequester?
 ) {
     var showConfirmation by remember { mutableStateOf(false) }
+    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice() // No launcher role, and its menu has no such look
 
     Column(
-        modifier = Modifier.fillMaxSize(),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         SettingsDetailHeader(
             title = stringResource(R.string.settings_advanced),
-            subtitle = stringResource(R.string.experience_mode_switch_to_advanced_header_subtitle)
+            subtitle = stringResource(R.string.advanced_areas_page_sub)
         )
-        SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
+        val areas = AdvancedArea.entries.filter { !phone || it != AdvancedArea.LAUNCHER && it != AdvancedArea.SIDE_MENU }
+        SettingsGroupCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.advanced_areas_title)) {
+            areas.forEachIndexed { i, area ->
+                AdvancedAreaRow(area, if (i == 0 && initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier)
+            }
+        }
+        SettingsGroupCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.advanced_everything_title)) {
             SettingsActionRow(
                 title = stringResource(R.string.experience_mode_switch_to_advanced),
                 subtitle = stringResource(R.string.experience_mode_switch_to_advanced_subtitle),
                 value = stringResource(R.string.experience_mode_essential),
-                onClick = { showConfirmation = true },
-                modifier = if (initialFocusRequester != null) {
-                    Modifier.focusRequester(initialFocusRequester)
-                } else {
-                    Modifier
-                }
+                onClick = { showConfirmation = true }
             )
         }
     }

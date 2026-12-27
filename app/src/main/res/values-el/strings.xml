@@ -447,10 +447,6 @@
   <string name="settings_advanced_subtitle">Εκτέλεση διαγνωστικών ταχύτητας δικτύου</string>
   <string name="experience_mode_essential">Βασική</string>
   <string name="experience_mode_advanced">Προχωρημένη</string>
-  <string name="experience_mode_choose_title">Επιλέξτε την εμπειρία Nuvio σας</string>
-  <string name="experience_mode_choose_subtitle">Ξεκινήστε απλά ή ξεκλειδώστε κάθε προσαρμογή. Μπορείτε να αλλάξετε ανά πάσα στιγμή.</string>
-  <string name="experience_mode_essential_card_subtitle">Εστιασμένη ρύθμιση, πρόσθετα, βασικά αναπαραγωγής, Trakt και ρυθμίσεις λογαριασμού.</string>
-  <string name="experience_mode_advanced_card_subtitle">Πλήρεις ρυθμίσεις, έλεγχοι διάταξης, σειρά καταλόγων, συλλογές, plug-ins και διαγνωστικά.</string>
   <string name="experience_mode_group_title">Λειτουργία εμπειρίας</string>
   <string name="essential_addon_continue_for_now">Συνέχεια προς το παρόν</string>
   <string name="essential_playback_basics">Βασικά αναπαραγωγής</string>
@@ -503,7 +499,6 @@
   <string name="experience_mode_switch_to_essential">Μετάβαση σε Βασική</string>
   <string name="experience_mode_switch_to_essential_subtitle">Απόκρυψη προχωρημένων επιλογών ρύθμισης χωρίς αλλαγή των αποθηκευμένων τιμών σας.</string>
   <string name="experience_mode_switch_to_advanced">Μετάβαση σε Προχωρημένη</string>
-  <string name="experience_mode_switch_to_advanced_header_subtitle">Μεταβείτε στην Προχωρημένη για πλήρεις ρυθμίσεις.</string>
   <string name="experience_mode_switch_to_advanced_subtitle">Εμφάνιση πλήρων ρυθμίσεων για διάταξη, πρόσθετα, ενσωματώσεις, καταλόγους, συλλογές και βελτιστοποίηση.</string>
   <string name="experience_mode_confirm_essential_title">Μετάβαση σε Βασική;</string>
   <string name="experience_mode_confirm_advanced_title">Μετάβαση σε Προχωρημένη;</string>
