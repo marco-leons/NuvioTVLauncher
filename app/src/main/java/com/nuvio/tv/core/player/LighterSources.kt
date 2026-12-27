@@ -3,6 +3,7 @@ package com.nuvio.tv.core.player
 import android.content.Context
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
+import com.nuvio.tv.core.ownfiles.isOwnFile
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.launcher.ExperimentalSwitch
 import kotlinx.coroutines.flow.StateFlow
@@ -13,7 +14,7 @@ val LIGHTER_SOURCES = ExperimentalSwitch("lighter_sources", R.string.lighter_sou
 /**
  * Which links are too heavy for this connection: the file's size over its length, against what its source really
  * delivered on this TV ([StreamThroughputStore]), or the last speed test when nothing from it has been played.
- * A link that doesn't say how big it is counts as fine.
+ * A link that doesn't say how big it is counts as fine, and so does your own file: it doesn't come over the internet.
  */
 object LighterSources {
     /** A video isn't equally heavy all the way through: its average has to stay this far under the speed. */
@@ -32,6 +33,7 @@ object LighterSources {
 
     /** [minutes] is how long the video is, when that is known. */
     fun isTooHeavy(stream: Stream, minutes: Int? = null): Boolean {
+        if (stream.isOwnFile) return false
         val bytes = DirectDebridStreamFilter.streamSize(stream) ?: return false
         val speed = StreamThroughputStore.mbpsFor(stream.addonName) ?: StreamThroughputStore.baselineMbps() ?: return false
         return tooHeavy(bytes, minutes?.takeIf { it > 0 } ?: usualMinutes(stream), speed)

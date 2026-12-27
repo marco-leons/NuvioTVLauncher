@@ -88,7 +88,7 @@ class CastRelay internal constructor(
         val request = Request.Builder().url(subtitle.url).apply { subtitle.headers.forEach { (name, value) -> header(name, value) } }.build()
         val bytes = http.newCall(request).execute().use { answer ->
             if (!answer.isSuccessful) return refuse(Response.Status.NOT_FOUND)
-            CastSubtitles.toWebVtt(answer.body.bytes(), subtitle.delayMs).toByteArray()
+            CastSubtitles.toWebVtt(checkNotNull(answer.body).bytes(), subtitle.delayMs).toByteArray()
         }
         return newFixedLengthResponse(Response.Status.OK, CastSubtitles.TYPE, ByteArrayInputStream(bytes), bytes.size.toLong()).open()
     }
@@ -112,7 +112,7 @@ class CastRelay internal constructor(
         val answer = http.newCall(request).execute()
         var handedOver = false
         try {
-            val body = answer.body
+            val body = checkNotNull(answer.body)
             if (!answer.isSuccessful) return refuse(Response.Status.lookup(answer.code) ?: Response.Status.NOT_FOUND)
             val from = answer.request.url.toString() // After redirects: what a playlist's own addresses count from
             val type = answer.header("Content-Type")?.substringBefore(';')?.trim().orEmpty()

@@ -74,4 +74,13 @@ class NewEpisodeDownloadsTest {
         NewEpisodeShows.set(context, 1, "tt1", false)
         assertEquals(emptyMap<String, LocalDate>(), NewEpisodeShows.picked(context, 1).value)
     }
+
+    @Test
+    fun `a removed profile takes its shows with it`() {
+        NewEpisodeShows.set(context, 3, "tt1", true, today)
+        NewEpisodeShows.markDone(context, 3, "tt1:2:3", emptySet())
+        NewEpisodeShows.forget(context, 3)
+        assertEquals(emptyMap<String, LocalDate>(), NewEpisodeShows.picked(context, 3).value)
+        assertEquals(emptySet<String>(), NewEpisodeShows.done(context, 3))
+    }
 }

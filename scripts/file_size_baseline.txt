@@ -16,3 +16,5 @@
 1845 music-tv/kotlin/com/music/bitchord/data/innertube/InnertubeParser.kt
 1807 app/src/main/java/com/nuvio/tv/livetv/mui/MuiLiveTv.kt
 1601 app/src/main/java/com/nuvio/tv/ui/screens/player/PlayerSubtitleRtlFix.kt
+3027 moonlight/src/main/java/com/limelight/binding/input/ControllerHandler.java
+1882 moonlight/src/main/java/com/limelight/binding/video/MediaCodecDecoderRenderer.java

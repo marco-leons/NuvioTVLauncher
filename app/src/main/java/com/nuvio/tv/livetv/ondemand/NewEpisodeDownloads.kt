@@ -73,6 +73,12 @@ object NewEpisodeShows {
         prefs(context, profile).edit().apply { if (on) putString(show, today.toString()) else remove(show) }.apply()
     }
 
+    /** The profile was removed: the next one with its number starts without its shows. */
+    fun forget(context: Context, profile: Int) {
+        prefs(context, profile).edit().clear().apply()
+        flow(context, profile).value = emptyMap()
+    }
+
     /** Episodes that were handed to the downloads: not again, also when they were watched and thrown away. */
     internal fun done(context: Context, profile: Int): Set<String> = prefs(context, profile).getStringSet(DONE, null).orEmpty()
 

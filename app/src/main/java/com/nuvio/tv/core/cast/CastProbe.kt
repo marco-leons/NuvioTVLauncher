@@ -51,7 +51,7 @@ object CastProbe {
         try {
             CastRelay.http().newCall(request).execute().use { answer ->
                 if (!answer.isSuccessful) return@use null
-                val source = answer.body.source()
+                val source = checkNotNull(answer.body).source()
                 source.request(PEEK_BYTES)
                 CastTypes.of(source.buffer.snapshot().toByteArray().let { it.copyOf(minOf(it.size, PEEK_BYTES.toInt())) }, answer.header("Content-Type"))
             }

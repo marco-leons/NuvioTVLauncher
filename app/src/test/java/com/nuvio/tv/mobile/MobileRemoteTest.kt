@@ -23,6 +23,8 @@ import com.nuvio.tv.core.phonelink.PhonePairingPrompt
 import com.nuvio.tv.core.phonelink.TvLink
 import com.nuvio.tv.core.phonelink.TvLinkState
 import com.nuvio.tv.core.phonelink.TvPairing
+import com.nuvio.tv.core.phonesound.ListenState
+import com.nuvio.tv.core.phonesound.PhoneSoundPlayer
 import com.nuvio.tv.core.tvremote.EverywhereState
 import com.nuvio.tv.core.tvremote.RemoteState
 import com.nuvio.tv.core.tvremote.RemoteTextBox
@@ -74,9 +76,15 @@ class RemoteTestApp : Application(), GeneratedComponentManager<Any> {
         every { enabled } returns MutableStateFlow(true)
         every { phones } returns MutableStateFlow(listOf(PairedPhone("p", "Pixel 9", true)))
     }
+    val sound = mockk<PhoneSoundPlayer>(relaxed = true) {
+        every { state } returns MutableStateFlow(ListenState.OFF)
+        every { laterMs } returns MutableStateFlow(0)
+        coEvery { offered() } returns false
+    }
     private val component = mockk<GeneratedComponent>(moreInterfaces = arrayOf(TvRemoteEntryPoint::class, PhoneLinkEntryPoint::class)) {
         every { (this@mockk as TvRemoteEntryPoint).tvLink() } returns link
         every { (this@mockk as TvRemoteEntryPoint).tvRemote() } returns remote
+        every { (this@mockk as TvRemoteEntryPoint).phoneSound() } returns sound
         every { (this@mockk as PhoneLinkEntryPoint).phoneLinkHost() } returns host
     }
 

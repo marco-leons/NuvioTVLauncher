@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter.StreamFacts
+import com.nuvio.tv.core.ownfiles.isOwnFile
 import com.nuvio.tv.domain.model.DebridStreamAudioTag
 import com.nuvio.tv.domain.model.DebridStreamEncode
 import com.nuvio.tv.domain.model.DebridStreamQuality
@@ -61,7 +62,8 @@ internal object DeviceMatchScore {
         // Throughput: how fast this source has actually delivered data on this TV (learned while playing).
         // A film needing more than that source gives is penalised; one with headroom gets a small bonus.
         // A source not played yet uses the line speed from the last speed test, while that's recent.
-        val measured = StreamThroughputStore.mbpsFor(stream.addonName) ?: StreamThroughputStore.baselineMbps()
+        // Your own file doesn't come over that line.
+        val measured = if (stream.isOwnFile) null else StreamThroughputStore.mbpsFor(stream.addonName) ?: StreamThroughputStore.baselineMbps()
         if (measured != null && mbps != null) {
             score += when {
                 mbps > measured -> -15.0

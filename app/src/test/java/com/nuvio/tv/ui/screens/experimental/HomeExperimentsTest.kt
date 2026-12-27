@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.experimental
 
 import android.content.Context
 import androidx.activity.ComponentActivity
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasScrollAction
@@ -42,7 +43,7 @@ class HomeExperimentsTest {
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
-        repeat(10) { Thread.sleep(5); compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
+        repeat(10) { Thread.sleep(5); Snapshot.sendApplyNotifications(); compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
     @Test

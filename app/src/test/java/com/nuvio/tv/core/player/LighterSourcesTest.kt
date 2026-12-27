@@ -2,6 +2,7 @@ package com.nuvio.tv.core.player
 
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.core.ownfiles.isOwnFile
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import org.junit.After
@@ -45,6 +46,14 @@ class LighterSourcesTest {
         assertEquals(remux, StreamQualityRank.rank(listOf(remux, web, unknown)).last())
         LIGHTER_SOURCES.set(context, false)
         assertEquals(listOf(remux, web, unknown), listOf(remux, web, unknown).lighterFirst())
+    }
+
+    @Test
+    fun `your own file stays first, however big it is`() {
+        val mine = remux.copy(behaviorHints = remux.behaviorHints?.copy(bingeGroup = "nuvio-own-files"), addonName = "My Files")
+        assertTrue(mine.isOwnFile)
+        assertEquals(listOf(mine, web, remux), listOf(mine, remux, web).lighterFirst())
+        assertEquals(mine, StreamQualityRank.rank(listOf(remux, mine)).first())
     }
 
     @Test

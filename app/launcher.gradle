@@ -87,10 +87,11 @@ dependencies.add("testImplementation", "net.sf.kxml:kxml2:2.3.0")
 
 // Nuvio One's SMB library (jcifs-ng) pulls org.bouncycastle:bcprov-jdk18on:1.76, the same classes as the
 // bcprov-jdk15to18:1.78 above. Two copies fail the duplicate-class check, so the full flavor keeps the newer one.
-// (The playstore flavor has no launcher libraries and keeps jcifs-ng's own copy.)
+// (The playstore flavor has no launcher libraries and keeps jcifs-ng's own copy; pairing with phones compiles against it.)
 configurations.matching { it.name.startsWith("full") }.configureEach {
     exclude(group: "org.bouncycastle", module: "bcprov-jdk18on")
 }
+dependencies.add("playstoreImplementation", "org.bouncycastle:bcprov-jdk18on")
 
 // Our manifest entries (HOME / ALL_APPS filters, services, boot receiver, app queries) live in
 // src/launcher/AndroidManifest.xml. It is merged for every build type, because a source set takes one manifest.
