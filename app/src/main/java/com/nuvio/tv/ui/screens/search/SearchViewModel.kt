@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.data.local.SearchHiddenDataStore
 import com.nuvio.tv.data.local.SearchHistoryDataStore
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.domain.model.Addon
@@ -38,6 +39,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.joinAll
@@ -51,6 +53,7 @@ class SearchViewModel @Inject constructor(
     private val metaRepository: com.nuvio.tv.domain.repository.MetaRepository,
     private val layoutPreferenceDataStore: LayoutPreferenceDataStore,
     private val searchHistoryDataStore: SearchHistoryDataStore,
+    private val searchHiddenDataStore: SearchHiddenDataStore,
     private val watchProgressRepository: com.nuvio.tv.domain.repository.WatchProgressRepository,
     private val watchedSeriesStateHolder: com.nuvio.tv.data.local.WatchedSeriesStateHolder,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
@@ -111,6 +114,7 @@ class SearchViewModel @Inject constructor(
 
     init {
         posterOptions.bind(viewModelScope)
+        observeHiddenSources()
         viewModelScope.launch {
             watchProgressRepository.observeWatchedMovieIds()
                 .collect { ids -> _watchedMovieIds.value = ids }
@@ -156,6 +160,18 @@ class SearchViewModel @Inject constructor(
         viewModelScope.launch {
             searchHistoryDataStore.recentSearches.collectLatest { recent ->
                 _uiState.update { it.copy(recentSearches = recent.take(MAX_RECENT_SEARCHES)) }
+            }
+        }
+    }
+
+    /** Hiding an addon (or showing it again) with results on screen searches again. */
+    private fun observeHiddenSources() {
+        viewModelScope.launch {
+            searchHiddenDataStore.hidden.drop(1).collect {
+                val submitted = _uiState.value.submittedQuery
+                if (submitted.isBlank()) return@collect
+                cancelSearchRun()
+                performSearch(submitted, keepSuggestions = true)
             }
         }
     }
@@ -362,7 +378,7 @@ class SearchViewModel @Inject constructor(
                 return@launch
             }
 
-            val allTargets = buildSearchTargets(addons)
+            val allTargets = visibleSearchTargets(addons, searchHiddenDataStore.hidden.first())
             val firstAddonId = allTargets.firstOrNull()?.first?.id
             val searchTargets = if (firstAddonId != null) allTargets.filter { it.first.id == firstAddonId } else emptyList()
             if (searchTargets.isEmpty()) {
@@ -573,9 +589,10 @@ class SearchViewModel @Inject constructor(
                 return@launch
             }
 
+            val hidden = searchHiddenDataStore.hidden.first()
             if (generation != searchGeneration || activeSearchQuery != query) return@launch
 
-            val searchTargets = buildSearchTargets(addons)
+            val searchTargets = visibleSearchTargets(addons, hidden)
 
             // Same query against the same catalogs, and that run either finished or is still
             // arriving, so there is nothing new to fetch. Without this, pressing Done after live
@@ -612,7 +629,10 @@ class SearchViewModel @Inject constructor(
                 _uiState.update {
                     it.copy(
                         isSearching = false,
-                        error = context.getString(R.string.search_error_no_catalogs),
+                        error = context.getString(
+                            if (searchSources(addons).isEmpty()) R.string.search_error_no_catalogs
+                            else R.string.search_sources_all_hidden
+                        ),
                         catalogRows = emptyList()
                     )
                 }
@@ -895,27 +915,6 @@ class SearchViewModel @Inject constructor(
 
     private suspend fun searchAddons(): List<Addon> =
         addonRepository.getInstalledAddons().first().enabledAddons() + serverCatalog.searchAddons.first()
-
-    private fun buildSearchTargets(addons: List<Addon>): List<Pair<Addon, CatalogDescriptor>> {
-        val allSearchTargets = addons.flatMap { addon ->
-            addon.catalogs
-                .filter { catalog -> catalog.isSearchable() }
-                .map { catalog -> addon to catalog }
-        }
-
-        return allSearchTargets
-    }
-
-    /**
-     * A catalog is only searchable if a search is all it needs. One that also requires something we
-     * cannot supply, a mandatory genre for instance, answers with an error or nothing at all, so
-     * querying it just costs a request per keystroke and leaves a row that never fills in.
-     */
-    private fun CatalogDescriptor.isSearchable(): Boolean =
-        supportsExtra("search") &&
-            extra.none { property ->
-                property.isRequired && !property.name.equals("search", ignoreCase = true)
-            }
 
     private fun catalogKey(addonId: String, addonBaseUrl: String, type: String, catalogId: String): String {
         return catalogRowStableKey(addonId, addonBaseUrl, type, catalogId)

@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 354 in 210 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 356 in 211 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -236,6 +236,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `KidsTimeDialogs.kt` ×3
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×2
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -345,7 +347,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 270 in 69 files.
+`NuvioMenuRow`. 274 in 70 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -356,7 +358,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
-  - `MuiSearch.kt` ×3
+  - `MuiSearch.kt` ×4
 - `livetv/ondemand/`
   - `NewEpisodeShowsRow.kt`
   - `PlaylistDownloadsScreen.kt` ×4
@@ -412,6 +414,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AgeLimitsDialog.kt` ×2
   - `KidsTimeDialogs.kt` ×9
   - `ProfileSelectionScreen.kt` ×8
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×3
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`

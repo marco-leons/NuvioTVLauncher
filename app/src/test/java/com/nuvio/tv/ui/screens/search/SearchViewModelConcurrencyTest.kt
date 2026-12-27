@@ -109,10 +109,33 @@ class SearchViewModelConcurrencyTest {
         coVerify(exactly = 1) { history.saveRecentSearch("Deep Cover", 8) }
     }
 
+    @Test
+    fun `hiding an addon with its results on screen takes them away, and showing it brings them back`() = runTest {
+        val addon = searchableAddon()
+        val hidden = MutableStateFlow(emptySet<String>())
+        val catalogs = ImmediateCatalogRepository(addon)
+        val viewModel = newViewModel(GatedAddonRepository(addon, CompletableDeferred(Unit)), catalogs, hiddenSources = hidden)
+        viewModel.onEvent(SearchEvent.QueryChanged("Deep Cover"))
+        viewModel.onEvent(SearchEvent.SubmitSearch)
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.catalogRows.size)
+
+        hidden.value = searchSources(listOf(addon)).single().toggled(emptySet())
+        advanceUntilIdle()
+        assertTrue(viewModel.uiState.value.catalogRows.isEmpty())
+        assertFalse(viewModel.uiState.value.isSearching)
+        assertEquals(1, catalogs.queries.size)
+
+        hidden.value = emptySet()
+        advanceUntilIdle()
+        assertEquals(1, viewModel.uiState.value.catalogRows.size)
+    }
+
     private fun newViewModel(
         addonRepository: AddonRepository,
         catalogRepository: CatalogRepository,
-        history: SearchHistoryDataStore = mockk(relaxed = true)
+        history: SearchHistoryDataStore = mockk(relaxed = true),
+        hiddenSources: Flow<Set<String>> = flowOf(emptySet())
     ): SearchViewModel {
         val layoutPreferences = mockk<LayoutPreferenceDataStore>()
         every { layoutPreferences.discoverLocation } returns flowOf(com.nuvio.tv.domain.model.DiscoverLocation.OFF)
@@ -138,6 +161,7 @@ class SearchViewModelConcurrencyTest {
             metaRepository = mockk(relaxed = true),
             layoutPreferenceDataStore = layoutPreferences,
             searchHistoryDataStore = history,
+            searchHiddenDataStore = mockk { every { hidden } returns hiddenSources },
             watchProgressRepository = watchProgress,
             watchedSeriesStateHolder = watchedSeries,
             posterOptions = mockk<PosterOptionsController>(relaxed = true),
