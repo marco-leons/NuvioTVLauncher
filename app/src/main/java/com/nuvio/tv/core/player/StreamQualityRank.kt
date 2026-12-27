@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
+import com.nuvio.tv.core.ownfiles.isOwnFile
 import com.nuvio.tv.domain.model.DebridStreamEncode
 import com.nuvio.tv.domain.model.DebridStreamPreferences
 import com.nuvio.tv.domain.model.DebridStreamResolution
@@ -11,7 +12,7 @@ import com.nuvio.tv.domain.model.Stream
  * Best-first order of links from every source, by the Quality rules. Idea from Nuvio Arc (GPL-3).
  *
  * Kept: links that pass the "Never" rules and the "Only" rules; if none do, those that pass "Never";
- * if none do, all of them (a pick is always possible). Then, best first:
+ * if none do, all of them (a pick is always possible). Your own files are always kept and come first. Then, best first:
  * playable on this box → not a low-quality group (when set to push down) → how well it suits this box and
  * connection ([DeviceMatchScore]: picture size it decodes, HDR it shows, bitrate its line keeps up with) →
  * resolution → source (Remux, BluRay, WEB…) → trusted release group → HDR / Dolby Vision → audio →
@@ -49,6 +50,7 @@ object StreamQualityRank {
         }
         val passOnly = passNever.filter { DirectDebridStreamFilter.passesRequirementFilters(facts[it], effective) }
         val kept = passOnly.ifEmpty { passNever }.ifEmpty { streams.indices.toList() }.toHashSet()
+        kept += streams.indices.filter { streams[it].isOwnFile }
         val sinks = IntArray(streams.size) { i ->
             var s = 0
             if (!playableHere(facts[i])) s += 2
@@ -61,7 +63,8 @@ object StreamQualityRank {
         val scores = DoubleArray(streams.size) { DeviceMatchScore.score(streams[it], facts[it]) }
         val mkv = IntArray(streams.size) { if (isMkv(streams[it])) 1 else 0 }
         val sorted = streams.indices.sortedWith(
-            compareBy<Int> { sinks[it] }
+            compareByDescending<Int> { streams[it].isOwnFile }
+                .thenBy { sinks[it] }
                 .thenByDescending { scores[it] }
                 .thenBy { facts[it].resolutionRank }
                 .thenBy { facts[it].qualityRank }

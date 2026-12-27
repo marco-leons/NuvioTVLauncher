@@ -3,6 +3,8 @@ package com.nuvio.tv.core.player
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.core.ownfiles.isOwnFile
+import com.nuvio.tv.domain.model.DebridStreamPreferences
+import com.nuvio.tv.domain.model.DebridStreamResolution
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.StreamBehaviorHints
 import org.junit.After
@@ -54,6 +56,18 @@ class LighterSourcesTest {
         assertTrue(mine.isOwnFile)
         assertEquals(listOf(mine, web, remux), listOf(mine, remux, web).lighterFirst())
         assertEquals(mine, StreamQualityRank.rank(listOf(remux, mine)).first())
+    }
+
+    @Test
+    fun `your own file is first with Best Quality, whatever the rules and the other links are`() {
+        LIGHTER_SOURCES.set(context, false)
+        val mine = stream("Movie.2024.480p.DVDRip.XviD.avi", 0.7).let { it.copy(behaviorHints = it.behaviorHints?.copy(bingeGroup = "nuvio-own-files")) }
+        val no480 = DebridStreamPreferences(excludedResolutions = listOf(DebridStreamResolution.P480))
+        for (rules in listOf(null, no480)) {
+            assertEquals(mine, StreamQualityRank.rank(listOf(web, mine, unknown), rules).first())
+            assertEquals(mine, StreamListOrder.of(listOf(web, mine, unknown), rules, LowQualityGroups.PUSH_DOWN) { it.url.orEmpty() }.apply(listOf(web, mine, unknown)).first())
+        }
+        assertEquals(3, StreamQualityRank.rank(listOf(web, mine, unknown), no480).size)
     }
 
     @Test
