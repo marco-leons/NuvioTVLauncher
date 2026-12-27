@@ -44,13 +44,13 @@ class PointerFrameTest {
     }
 
     @Before fun show() {
-        // Frames come with the time, otherwise a held arrow never lets the looper go idle.
-        ShadowChoreographer.setPaused(true)
-        ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
         val activity = Robolectric.buildActivity(Activity::class.java).setup().visible().get()
         frame = PointerFrame(activity, page(activity) { x, y -> taps += x to y }, { menus++ }, { plays++ })
         activity.setContentView(frame)
         ShadowLooper.idleMainLooper()
+        // Frames come with the time, otherwise a held arrow never lets the looper go idle.
+        ShadowChoreographer.setPaused(true)
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(FRAME_MS))
     }
 
     private fun key(action: Int, code: Int, repeat: Int = 0): Boolean {
@@ -61,7 +61,7 @@ class PointerFrameTest {
 
     private fun hold(code: Int, ms: Long) {
         key(KeyEvent.ACTION_DOWN, code)
-        ShadowLooper.idleMainLooper(ms, TimeUnit.MILLISECONDS)
+        repeat((ms / FRAME_MS).toInt()) { ShadowLooper.idleMainLooper(FRAME_MS, TimeUnit.MILLISECONDS) }
         key(KeyEvent.ACTION_UP, code)
         ShadowLooper.idleMainLooper()
     }
@@ -121,4 +121,6 @@ class PointerFrameTest {
         frame.pointer = false
         assertFalse(key(KeyEvent.ACTION_DOWN, KeyEvent.KEYCODE_DPAD_DOWN))
     }
+
+    private companion object { const val FRAME_MS = 16L }
 }

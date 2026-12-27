@@ -1997,7 +1997,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/web
 
 - `PointerFrameTest.kt`: PointerFrameTest
-- `WebPageTest.kt`: WebPageTest
+- `WebPageTest.kt`: FocusableWebView, WebPageTest
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 

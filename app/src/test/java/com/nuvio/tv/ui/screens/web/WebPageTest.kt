@@ -1,8 +1,10 @@
 package com.nuvio.tv.ui.screens.web
 
+import android.graphics.Rect
 import android.net.Uri
 import android.os.SystemClock
 import android.view.KeyEvent
+import android.view.View
 import android.webkit.PermissionRequest
 import android.webkit.WebResourceRequest
 import android.webkit.WebView
@@ -48,11 +50,40 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.annotation.Implementation
+import org.robolectric.annotation.Implements
+import org.robolectric.annotation.RealObject
+import org.robolectric.shadow.api.Shadow
 import org.robolectric.shadows.ShadowLooper
+import org.robolectric.shadows.ShadowWebView
+import org.robolectric.util.ReflectionHelpers.ClassParameter
+
+/** Takes its size and the focus as the real web view does: Robolectric's leaves those to a browser it doesn't have. */
+@Implements(WebView::class)
+class FocusableWebView : ShadowWebView() {
+    @RealObject private lateinit var view: WebView
+
+    private fun <R> plain(name: String, vararg with: Pair<Class<*>, Any?>): R =
+        Shadow.directlyOn(view, View::class.java, name, *with.map { ClassParameter(it.first, it.second) }.toTypedArray())
+
+    @Implementation
+    protected fun requestFocus(direction: Int, from: Rect?): Boolean = plain("requestFocus", INT to direction, Rect::class.java to from)
+
+    @Implementation
+    protected fun findFocus(): View? = plain("findFocus")
+
+    @Implementation
+    protected fun onMeasure(width: Int, height: Int) { plain<Any?>("onMeasure", INT to width, INT to height) }
+
+    @Implementation
+    protected fun setFrame(left: Int, top: Int, right: Int, bottom: Int): Boolean = plain("setFrame", INT to left, INT to top, INT to right, INT to bottom)
+
+    private companion object { val INT: Class<*> = Int::class.javaPrimitiveType!! }
+}
 
 /** The Web page and an open website, as far as they go without a real web view. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class, shadows = [FocusableWebView::class])
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class WebPageTest {
     @get:Rule val compose = createAndroidComposeRule<ComponentActivity>()
