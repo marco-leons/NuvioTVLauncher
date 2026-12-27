@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Ειδοποιήσεις</string>
+    <string name="phone_alerts_starts">Ξεκινά στις %1$s</string>
+    <string name="phone_alerts_starts_on">Ξεκινά στις %1$s στο %2$s</string>
+    <string name="phone_alerts_allow">Να επιτρέπονται ειδοποιήσεις</string>
+    <string name="phone_alerts_allow_sub">Το Android τις αποκλείει για αυτήν την εφαρμογή. Πατήστε για να ανοίξετε τις ρυθμίσεις της.</string>
+    <string name="phone_alerts_shows">Εκπομπές</string>
+    <string name="phone_alerts_shows_sub">5 λεπτά πριν από εκπομπή με υπενθύμιση ή νέο επεισόδιο σειράς με ενεργό κουδούνι.</string>
+    <string name="phone_alerts_games">Αγώνες</string>
+    <string name="phone_alerts_games_sub">Πριν παίξουν οι ομάδες σας ή πριν από αγώνα με υπενθύμιση. Το πόσο νωρίς ορίζεται στις ρυθμίσεις Αθλητικών.</string>
+    <string name="phone_alerts_twitch_sub">Όταν ένα κανάλι που ακολουθείτε βγαίνει ζωντανά. Μπορεί να αργήσει έως 15 λεπτά ή περισσότερο όσο το τηλέφωνο είναι σε αναμονή.</string>
+    <string name="phone_alerts_twitch_signed_out">Συνδεθείτε στο Twitch στο nuTube σε αυτό το τηλέφωνο για να μαθαίνετε πότε ένα κανάλι που ακολουθείτε βγαίνει ζωντανά.</string>
+    <string name="phone_alerts_live">Ο χρήστης %1$s είναι ζωντανά</string>
+    <string name="phone_alerts_connect_tv">Σύνδεση της τηλεόρασης</string>
+    <string name="phone_alerts_connect_tv_sub">Τότε μετρούν και οι υπενθυμίσεις και οι ομάδες της τηλεόρασης, και το πάτημα μιας ειδοποίησης την ανοίγει εκεί.</string>
+    <string name="phone_alerts_open_tv">Άνοιγμα στην τηλεόραση</string>
+    <string name="phone_alerts_watch_here">Παρακολούθηση εδώ</string>
+    <string name="phone_alerts_opening">Ανοίγει στην τηλεόρασή σας</string>
+    <string name="phone_alerts_no_tv">Η τηλεόραση δεν απάντησε, γι\' αυτό ανοίγει εδώ</string>
+</resources>

@@ -10,12 +10,16 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Casino
+import androidx.compose.material.icons.filled.FormatListNumbered
 import androidx.compose.material.icons.filled.GetApp
 import androidx.compose.material.icons.filled.MoreHoriz
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material.icons.rounded.Star
@@ -39,6 +43,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.core.tracking.TrackingRatingState
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.MDBListRatings
@@ -47,7 +52,9 @@ import com.nuvio.tv.livetv.calendar.CalendarNextLine
 import com.nuvio.tv.livetv.calendar.rememberCalendarBell
 import com.nuvio.tv.ui.components.MDBListRatingsRow
 import com.nuvio.tv.ui.components.SynopsisDescription
+import com.nuvio.tv.ui.components.rememberQueueAction
 import com.nuvio.tv.ui.discover.DiscoverRateRow
+import com.nuvio.tv.ui.screens.detail.PlaybackOrders
 import com.nuvio.tv.ui.screens.detail.SourceLine
 import com.nuvio.tv.ui.screens.detail.SourceLineRow
 import com.nuvio.tv.ui.screens.detail.formatRating
@@ -140,6 +147,7 @@ internal fun mobileActions(
     canWatch: Boolean, watched: Boolean, watchedPending: Boolean, onWatched: () -> Unit,
     tracker: TrackingRatingState, onRate: () -> Unit,
     onTrailer: (() -> Unit)?, onDownload: (() -> Unit)?, onShuffle: (() -> Unit)?, shuffling: Boolean,
+    orders: PlaybackOrders = PlaybackOrders(), onSources: (() -> Unit)? = null,
 ): List<MobileAction> = buildList {
     add(
         MobileAction(
@@ -148,6 +156,7 @@ internal fun mobileActions(
             on = inLibrary, onLongPress = onLibraryLongPress, onClick = onLibrary
         )
     )
+    onSources?.let { add(MobileAction(icon(Icons.AutoMirrored.Filled.List), stringResource(R.string.cd_sources), onClick = it)) }
     if (canWatch) add(
         MobileAction(
             icon(if (watched) Icons.Default.Visibility else Icons.Default.VisibilityOff), stringResource(if (watched) R.string.hero_mark_unwatched else R.string.hero_mark_watched),
@@ -160,9 +169,16 @@ internal fun mobileActions(
     }
     onTrailer?.let { add(MobileAction(rememberRawSvgPainter(R.raw.trailer_play_button), stringResource(R.string.hero_play_trailer), stringResource(R.string.detail_tab_trailer), onClick = it)) }
     onDownload?.let { add(MobileAction(icon(Icons.Default.GetApp), stringResource(R.string.home_action_download_movie), stringResource(R.string.iptv_od_download), onClick = it)) }
-    onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }
+    if (rememberTvNearby()) add(MobileAction(icon(Icons.Default.Tv), stringResource(R.string.tv_link_play_on_tv), on = rememberTvConnected(), onClick = PhoneTvPages::open))
+    if (onShuffle != null && orders.orders.isNotEmpty()) add(
+        MobileAction(icon(Icons.Default.FormatListNumbered), stringResource(R.string.playback_order_title), stringResource(R.string.playback_order_short), on = shuffling || orders.chosenId != null, onClick = onShuffle)
+    ) else onShuffle?.let { add(MobileAction(icon(Icons.Default.Casino), stringResource(if (shuffling) R.string.shuffle_stop else R.string.random_episode_title), on = shuffling, onClick = it)) }
     rememberCalendarBell(meta)?.let { bell ->
         add(MobileAction(icon(if (bell.on) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone), stringResource(if (bell.on) R.string.iptv_calendar_menu_bell_off else R.string.detail_ring_bell_long), on = bell.on, onClick = bell.toggle))
+    }
+    remember(meta) { QueuedTitle.of(meta) }?.let { title ->
+        val (label, act) = rememberQueueAction(title)
+        add(MobileAction(icon(Icons.AutoMirrored.Filled.PlaylistAdd), label, onClick = act))
     }
     rememberDetailRate(DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster), openedWithId)?.let { rate ->
         // Always in the menu, where its three choices have room.

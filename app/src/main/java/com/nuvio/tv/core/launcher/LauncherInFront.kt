@@ -32,6 +32,8 @@ object LauncherInFront {
 
     /** Whether Nuvio itself is on screen, false behind another app. */
     val nuvioIsOn: StateFlow<Boolean> = activityStarted
+    /** [onScreen] right now. */
+    val isOnScreen: Boolean get() = activityStarted.value && screenOn.value
 
     /** Waits while another app is in front of the launcher (and the screen is on). */
     suspend fun await() {

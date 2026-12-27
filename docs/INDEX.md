@@ -23,7 +23,7 @@ Read these before grepping; grep only inside the package they point to.
 | Settings → Launcher page | `ui/screens/settings/DefaultLauncherSettingsContent.kt` |
 | Side menu (entries, pinned apps, long-press) | `launcher/LauncherMenu.kt`, `launcher/LauncherSidebarAppMenu.kt`; `MainSidebarLegacy.kt` (`LegacySidebarButton`), `MainSidebarModern.kt`, `MainSidebarParts.kt`, `ModernSidebarBlurPanel.kt` |
 | Guest Mode (friends add songs and videos from a web page) | `music-tv/.../music/MusicPartyServer.kt`, `MusicPartyScreen.kt`, `GuestVideos.kt`, page `music-tv/assets/party/index.html`; tile in `ui/screens/home/HomeQuickSettings.kt` |
-| Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
+| Update banner / release notes | `src/full/.../updater/ui/LauncherUpdateBanner.kt`, "Updated to" `UpdatedBanner.kt`; `UpdateDialogs.kt`, `UpdateViewModel.kt` |
 | Home rows, layouts, Home landing | Upright phone hero `ui/screens/home/PhoneHero.kt` + `mobile/MobileHomeHero.kt`; `ui/screens/home/HomeScreen.kt`, `ModernHomeContent.kt` / `ClassicHomeContent.kt` / `GridHomeContent.kt`, `HomeViewModel*.kt`; Continue Watching and Next Up: `HomeViewModelContinueWatching.kt`, `HomeViewModelCw*.kt` (Pipeline, Enrichment, Meta), `HomeViewModelNextUp*.kt` |
 | Discover (picks, Channels (mixes in the code), Ask) | picks `core/discover/DiscoverEngine.kt`, `DiscoverPicksLogic.kt`, Home rows `DiscoverCatalogProvider.kt` (via `core/catalog/BuiltInCatalogs.kt`); Ask `core/discover/ask/*`; stored choices `data/local/DiscoverStore.kt`, `DiscoverMixStore.kt`; pages `ui/screens/discover/*`, rating `ui/discover/*`, settings `ui/screens/settings/DiscoverSettingsContent.kt`, routes `ui/navigation/DiscoverNavGraph.kt` |
 | Live TV on Home | `livetv/home/*`; the row above Continue Watching: `LiveTvHomeDrawer.kt` (open/closed and every key in or out), `LiveTvHomeRow.kt` (its cards) |
@@ -39,6 +39,7 @@ Read these before grepping; grep only inside the package they point to.
 | Casting from the phone (Google Cast, Send to TV and back) | `core/cast/`: `CastController.kt` (what is cast where), `GoogleCastRoute.kt` + `CastRelay.kt` (the phone fetches the stream for the device), `NuvioTvRoute.kt` (phone) and `PlayOnTvFeature.kt` (TV); buttons, list and controls `mobile/MobileCast*.kt`; what each area sends: `PlayerRuntimeControllerCast.kt`, `LiveTvCast.kt`, `NuTubeCast.kt`, `MusicCast.kt`; opening it again `ui/navigation/CastNavigation.kt` |
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
 | Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
+| Playback Order (a show's other episode orders, from TMDB) | the choice `data/local/EpisodeOrderStore.kt`, read everywhere through `EpisodeOrders` in `domain/model/EpisodeOrder.kt` (`listSeason`/`listEpisode`: the numbers to show; `season`/`episode` stay the episode's own for progress, trackers and sources); `core/tmdb/EpisodeOrderService.kt`, `EpisodeOrderBuilder.kt`; button menu and page `ui/screens/detail/PlaybackOrder.kt`; Next Up `ui/screens/home/HomeViewModelNextUp.kt` |
 | What changed since the last beta (one plain line per change, for the "everything new" page) | `docs/CHANGELOG.md` |
 | Built-in Usenet: how it works, trying the next source when one fails, sorting | `docs/BUILT_IN_USENET.md`, `docs/STREAM_FALLBACK.md`, `docs/USENET_SORTING.md` |
 | What every remote button does (update it when you change a key) | `guide/controls.md`; the other user guides are in `guide/` |
@@ -49,6 +50,8 @@ Read these before grepping; grep only inside the package they point to.
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
 | Phone layout (portrait phone only; the TV never sees it) | `mobile/` (`MobileMode.scaffoldShown`, its `README.md` lists the hooks); touch-worded hints `mobile/MobileTouchHints.kt`; phone guide `livetv/ui/LiveTvGuidePhone.kt` |
+| Play on TV from the phone, the phone as a remote | The TV: `core/tvlink/` (`TvLinkHost.kt`; messages `TvLinkMessages.kt`), its question and what it opens `launcher/TvLinkEffect.kt`; the phone: `mobile/PhoneTvLink.kt`, `PlayOnTv.kt`, `MobileTvRemote.kt`. Nuvio must be in front on the TV for the arrows; no Chromecast |
+| Queue for films and shows (Add to Queue, plays next when something ends) | `core/player/WatchQueue.kt`; its menu line `ui/components/WatchQueueLine.kt`, Home row `ui/screens/home/HomeWatchQueueRow.kt`, the next card `ui/screens/player/PlayerRuntimeControllerMix.kt`, playing it `ui/navigation/WatchQueueNav.kt` |
 | Redesigned pages (Live TV, Sports, On Demand, Recordings, Downloads, Calendar) | `livetv/mui/Mui*.kt`, `livetv/record/MuiRecordings.kt`, `livetv/ondemand/Mui*.kt`, `livetv/calendar/MuiCalendar.kt`; shared pieces `MuiKit.kt`, `MuiTheme.kt`; every menu and pop-up on them `MuiNuvioMenus.kt` |
 | Themes (Classic, Glass): what one changes, adding one | `docs/THEMES.md`; `ui/theme/NuvioSkin.kt`, `ui/components/SkinSurfaces.kt`; every themed place `docs/THEME_SURFACES.md` (generated) |
 | UI rules: theme, menus, dialogs, focus | `docs/THEME.md`; menus `ui/components/NuvioMenu.kt` (`NuvioMenuDialog`, `NuvioMenuRow`), drop-downs `ui/components/NuvioDropDown.kt` and `MenuButton.kt`, dialogs `ui/components/NuvioDialog.kt` |
@@ -133,6 +136,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `MainActivity.kt`, `NuvioApplication.kt`, `MainSidebar*.kt`, `ModernSidebarBlurPanel.kt` | Activity, app init, side menu |
 | `launcher/` **(L)** | Sidebar app menu, menu names, sherpa download, app icon aliases |
 | `core/launcher/` **(L)** | Home key (accessibility service), Button Mapper, phone/self-ADB setup, boot receiver, idle compile, volume keys, `LauncherHost` (all MainActivity hooks) |
+| `core/tvlink/` **(L)** | The Wi-Fi link between a phone and the TV: keys, messages, the TV's server, button presses (adapted from Nuvio ReSeq's Connect) |
 | `core/apps/` **(L)** | Installed apps, tile shape/size/art, backdrops, icon packs, hidden apps |
 | `core/notification/` **(L)** | Notification listener for the bell |
 | `core/player/` | Playback plumbing: DV/HDR, AFR, external players, autoplay selection, trailers |
@@ -149,6 +153,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `data/mediaserver/` | Plex, Jellyfin, Emby, Silo |
 | `domain/` | Models and repository interfaces |
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
+| `alerts/` | Phone and tablet notifications (Settings › Notifications): `PhoneAlerts` (start here), `AlertSources` what to tell, `AlertPlan` when, `AlertScores`, `AlertWakeups` the alarm and the regular check |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
 | `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's pages drawn as Nuvio's, plus our Emby, Spotify and Gemini (`docs/MUSIC.md`); `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
 | `youtube/` | nuTube: screen, player, captions, chat; colours `NuTubeColors` |

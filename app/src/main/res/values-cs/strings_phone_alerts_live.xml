@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phone_alerts_title">Oznámení</string>
+    <string name="phone_alerts_starts">Začíná v %1$s</string>
+    <string name="phone_alerts_starts_on">Začíná v %1$s na %2$s</string>
+    <string name="phone_alerts_allow">Povolit oznámení</string>
+    <string name="phone_alerts_allow_sub">Android je pro tuto aplikaci blokuje. Klepnutím otevřete její nastavení.</string>
+    <string name="phone_alerts_shows">Pořady</string>
+    <string name="phone_alerts_shows_sub">5 minut před pořadem s připomenutím nebo novou epizodou seriálu se zapnutým zvonkem.</string>
+    <string name="phone_alerts_games">Zápasy</string>
+    <string name="phone_alerts_games_sub">Před zápasy vašich týmů nebo zápasem s připomenutím. Jak brzy, se volí v nastavení Sportu.</string>
+    <string name="phone_alerts_twitch_sub">Když kanál, který sledujete, začne vysílat živě. Může se zpozdit až o 15 minut, při spícím telefonu i déle.</string>
+    <string name="phone_alerts_twitch_signed_out">Přihlaste se v nuTube na tomto telefonu k Twitchi a dozvíte se, kdy sledovaný kanál vysílá živě.</string>
+    <string name="phone_alerts_live">%1$s vysílá živě</string>
+    <string name="phone_alerts_connect_tv">Připojit televizi</string>
+    <string name="phone_alerts_connect_tv_sub">Pak se počítají i připomenutí a týmy z televize a klepnutí na oznámení ho otevře tam.</string>
+    <string name="phone_alerts_open_tv">Otevřít na televizi</string>
+    <string name="phone_alerts_watch_here">Sledovat zde</string>
+    <string name="phone_alerts_opening">Otevírá se na televizi</string>
+    <string name="phone_alerts_no_tv">Televize neodpověděla, proto se otevírá zde</string>
+</resources>

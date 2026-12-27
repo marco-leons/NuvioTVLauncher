@@ -364,6 +364,7 @@ internal fun MuiLiveTvScreen(
     }
 
     fun enterFullscreen() {
+        if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return
         vm.markFullscreenOpened()
         full = true
     }
@@ -408,6 +409,8 @@ internal fun MuiLiveTvScreen(
     val pageSidebarOpen = com.nuvio.tv.LocalSidebarExpanded.current
     BackHandler(enabled = !full && !pageSidebarOpen && settings.showInSidebar) { openSidebar() }
 
+    // A phone turned upright: out of full screen, and the upright page has the channel over its list (PhoneTurn.kt).
+    com.nuvio.tv.mobile.PhoneHeldEffect(full && settings.showPreview && playing != null && vm.catchup.collectAsStateWithLifecycle().value?.recordingId == null && !com.nuvio.tv.livetv.sports.SportsLaunch.isWatchingFromSports) { if (!it) exitFull(true) }
     // Use the fullscreen exit path when Android delivers Back through the dispatcher instead of the player.
     BackHandler(enabled = full) { exitFull(true) }
 
@@ -679,8 +682,12 @@ internal fun MuiLiveTvScreen(
                     .clip(RoundedCornerShape(14.dp))
                 else -> Modifier.size(1.dp)
             }
+            // Not made before it has a place: opened straight into full screen, the video layer could stay as small as
+            // the 1 dp it was made at (black picture, sound fine). Once made it is kept.
+            val placed = remember { mutableStateOf(false) }
+            if (full || r != null) placed.value = true
             // A recording/replay in full screen: a fresh surface (see archiveSurface).
-            androidx.compose.runtime.key(full && archiveSurface) { LivePlayerSurface(
+            if (placed.value) androidx.compose.runtime.key(full && archiveSurface) { LivePlayerSurface(
                 player = vm.playback.player,
                 subtitleAppearance = settings.subtitleAppearance,
                 useSurfaceView = true,
