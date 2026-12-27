@@ -97,7 +97,10 @@ class GamingPageTest {
     private fun pcPage(has: Boolean, tv: Boolean = true, list: List<ShownPc> = pcs) = page(GamingTab.PC, tv) { focus ->
         PcGamesContent(
             true, has, list, listOf(GamingPc("4", "Kitchen", "192.168.1.23", 47989)), 126.dp, focus,
-            PcActions({ done += "set up" }, { done += "add" }, { done += "nearby ${it.name}" }, { done += "pc ${it.pc.id}" }, { pc, game -> done += "play ${pc.pc.id} ${game.id}" }, { done += "$it" }, { _, _ -> null })
+            PcActions(
+                onSetUp = { done += "set up" }, onAdd = { done += "add" }, onNearby = { done += "nearby ${it.name}" }, onPc = { done += "pc ${it.pc.id}" },
+                onGame = { pc, game -> done += "play ${pc.pc.id} ${game.id}" }, onApp = { done += "$it" }, cover = { _, _ -> null }
+            )
         )
     }
 
@@ -136,7 +139,7 @@ class GamingPageTest {
             popup = content
             settle()
             compose.picture("gaming-$name")
-            fits()
+            if (name != "stream-waiting") fits() // Nothing to select on it
             popup = {}
             settle()
         }
@@ -208,14 +211,14 @@ class GamingPageTest {
     @OptIn(ExperimentalTestApi::class)
     @Test fun `a chess puzzle with the remote`() {
         puzzlePage()
-        fun keys(vararg keys: Key) = keys.forEach { key -> compose.onNode(hasContentDescription("Chess board", substring = true)).performKeyInput { pressKey(key) }; settle() }
+        fun keys(keys: List<Key>) = keys.forEach { key -> compose.onNode(hasContentDescription("Chess board", substring = true)).performKeyInput { pressKey(key) }; settle() }
         press("Next Puzzle")
         compose.onNode(hasContentDescription("Chess board", substring = true)).performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
         // From e2 to the queen on h5, then to f7
-        keys(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight, Key.DirectionUp, Key.DirectionUp, Key.DirectionUp, Key.DirectionCenter)
+        keys(listOf(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight, Key.DirectionUp, Key.DirectionUp, Key.DirectionUp, Key.DirectionCenter))
         compose.picture("gaming-chess")
-        keys(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionUp, Key.DirectionUp, Key.DirectionCenter)
+        keys(listOf(Key.DirectionLeft, Key.DirectionLeft, Key.DirectionUp, Key.DirectionUp, Key.DirectionCenter))
         assertEquals(PuzzleStage.SOLVED, chess.puzzle?.stage)
         assertTrue(shows("Solved"))
         compose.picture("gaming-chess-solved")

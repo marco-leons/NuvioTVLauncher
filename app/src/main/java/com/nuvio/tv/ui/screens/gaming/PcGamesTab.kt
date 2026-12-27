@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.gaming
 
 import android.widget.Toast
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -36,6 +37,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -54,6 +56,7 @@ import com.nuvio.tv.core.gaming.moonlight.PairResult
 import com.nuvio.tv.core.gaming.moonlight.PcGame
 import com.nuvio.tv.core.gaming.moonlight.StreamActivity
 import com.nuvio.tv.launcher.launcherApps
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -70,7 +73,10 @@ import java.io.File
 import kotlinx.coroutines.launch
 
 /** The apps that play PC games outside the launcher. */
-internal enum class GameApp(val packageName: String) { STEAM_LINK("com.valvesoftware.steamlink"), GEFORCE_NOW("com.nvidia.geforcenow") }
+internal enum class GameApp(val packageName: String, val icon: ImageVector, @param:StringRes val title: Int, @param:StringRes val about: Int) {
+    STEAM_LINK("com.valvesoftware.steamlink", Icons.Filled.SportsEsports, R.string.gaming_steam_link, R.string.gaming_steam_link_sub),
+    GEFORCE_NOW("com.nvidia.geforcenow", Icons.Filled.Cloud, R.string.gaming_geforce_now, R.string.gaming_geforce_now_sub)
+}
 
 /** What the tab's buttons do. */
 internal class PcActions(
@@ -173,15 +179,14 @@ internal fun PcGamesContent(
     }
     item { NuvioGroupHeading(stringResource(R.string.gaming_other_ways), Modifier.padding(top = NuvioTheme.spacing.md)) }
     item {
-        Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-            GamingEntry(
-                Icons.Filled.SportsEsports, stringResource(R.string.gaming_steam_link), stringResource(R.string.gaming_steam_link_sub), { actions.onApp(GameApp.STEAM_LINK) },
-                Modifier.weight(1f).fillMaxHeight().then(if (supported) Modifier else Modifier.focusRequester(focus))
-            )
-            GamingEntry(
-                Icons.Filled.Cloud, stringResource(R.string.gaming_geforce_now), stringResource(R.string.gaming_geforce_now_sub), { actions.onApp(GameApp.GEFORCE_NOW) },
-                Modifier.weight(1f).fillMaxHeight()
-            )
+        val apps: @Composable (GameApp, Modifier) -> Unit = { app, modifier -> GamingEntry(app.icon, stringResource(app.title), stringResource(app.about), { actions.onApp(app) }, modifier) }
+        val steam = if (supported) Modifier else Modifier.focusRequester(focus)
+        if (rememberIsMobileView()) Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            apps(GameApp.STEAM_LINK, whole.then(steam))
+            apps(GameApp.GEFORCE_NOW, whole)
+        } else Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+            apps(GameApp.STEAM_LINK, Modifier.weight(1f).fillMaxHeight().then(steam))
+            apps(GameApp.GEFORCE_NOW, Modifier.weight(1f).fillMaxHeight())
         }
     }
 }

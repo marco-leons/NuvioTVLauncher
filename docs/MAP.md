@@ -226,6 +226,33 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverRatingSyncLogic.kt`: TrackerTitle, TrackerRating, TrackerRatingWrite, trackerValue(), discoverRatingFromTracker(), sameTrackerValue(), trackerTitle(), discoverContentId(), byKey(), find(), +5
 - `TrackerRatingClients.kt`: TrackerRatingClient, TrackerRateLimitedException, TrackerRejectedException, isoMs(), isoOf(), TraktRatingClient, SimklRatingClient, MdbListRatingClient, idsJson(), ratingsBody(), +2
 
+## tv/core/gaming
+
+- `GameActivity.kt`: GameActivity
+- `GamingChoices.kt`: PcPicture, RetroPicture, PuzzleLevel, GamingChoices
+- `GamingParts.kt`: RetroCore, GamingParts
+
+## tv/core/gaming/chess
+
+- `Chess.kt`: ChessMove, ChessBoard
+- `Lichess.kt`: ChessPuzzle, LichessPerson, LichessGame, LichessGameState, LichessPlayedGame, LichessTvScene, LichessTvPlayer, Lichess
+- `LichessAccount.kt`: LichessAccount, LichessAccountModule, LichessSignIn, LichessReturn
+
+## tv/core/gaming/moonlight
+
+- `MoonlightBook.kt`: GamingPc, MoonlightBook, MoonlightIdentity
+- `MoonlightPcs.kt`: PcGame, PcState, PairResult, MoonlightPcs
+- `StreamActivity.kt`: StreamActivity
+- `StreamDisplay.kt`: ScreenMode, StreamDisplay
+- `StreamInput.kt`: StreamInput
+
+## tv/core/gaming/retro
+
+- `RetroActivity.kt`: RetroActivity
+- `RetroControls.kt`: RetroControls, RetroPlayers
+- `RetroLibrary.kt`: RetroGame, RetroLibrary, RetroSaves
+- `RetroSystem.kt`: RetroSystem
+
 ## tv/core/homerows
 
 - `CollectionPack.kt`: CollectionPack, SharedPack, parseSharedPack(), PackCatalogs, readyForHome()
@@ -521,6 +548,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveMenuNames.kt`: LiveMenuNames, liveMenuNames()
 - `NowPlayingControls.kt`: NowPlayingControl, NowPlayingControls
 - `NuTubeAutoSignIn.kt`: NuTubeAutoSignIn(), NuTubeAutoSignInState
+- `PinnedDownload.kt`: PinnedDownload
 - `PipWindow.kt`: PipSpot, PipSize, PipControl, PipWindow
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
@@ -1013,6 +1041,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/experimental
 
 - `ExperimentalSettingsScreen.kt`: ExperimentalSection, EXPERIMENTAL_SECTIONS, ExperimentalSettingsScreen(), ExperimentalChoiceRow()
+- `GamingExperimentalSettings.kt`: GAMING_EXPERIMENTS
 - `HomeExperimentalSettings.kt`: HOME_EXPERIMENTS, APPS_EXPERIMENTS, NOTIFICATION_EXPERIMENTS, AccessibilityServiceRow()
 - `MusicExperimentalSettings.kt`: MUSIC_EXPERIMENTS
 - `PlayerExperimentalSettings.kt`: PLAYER_EXPERIMENTS
@@ -1021,6 +1050,18 @@ shared helpers: `docs/HELPERS.md`.
 - `SmartHomeExperimentalSettings.kt`: SMART_HOME_EXPERIMENTS
 - `TodayExperimentalSettings.kt`: TODAY_EXPERIMENTS
 - `VideoExperimentalSettings.kt`: VIDEO_EXPERIMENTS
+
+## tv/ui/screens/gaming
+
+- `ChessBoardView.kt`: PlayableBoard(), ChessBoardView()
+- `ChessTab.kt`: ChessPart, ChessTab(), ChessStart, PuzzlePage(), WatchPage(), clock(), PlayPage(), OwnGamePage(), status(), SignInContent()
+- `ChessViewModel.kt`: PuzzleStage, PuzzlePlay, OwnGame, ChessState, ChessViewModel
+- `GamingPieces.kt`: GamingEntry(), megabytes(), DownloadDialog(), DownloadContent(), GameProblemDialog(), StreamWaiting(), GameNotice(), StreamMenu(), RetroMenu(), GamingMenu()
+- `GamingScreen.kt`: GamingTab, GamingScreen(), GamingPage(), WhileOnPage()
+- `PcGamesTab.kt`: GameApp, PcActions, PcGamesTab(), PcGamesContent(), PcMenu(), PairDialog(), PairContent()
+- `PcGamesViewModel.kt`: ShownPc, PcGamesViewModel
+- `RetroTab.kt`: RetroActions, RetroTab(), GameMenu(), RetroContent()
+- `RetroViewModel.kt`: RetroShelf, RetroViewModel
 
 ## tv/ui/screens/home
 
@@ -1343,8 +1384,8 @@ shared helpers: `docs/HELPERS.md`.
 - `TodayListsTab.kt`: ListsTab(), AddForm(), listName()
 - `TodayNewsTab.kt`: NewsTab(), HeadlineRow(), HeadlineDialog()
 - `TodayParts.kt`: TodayPanel(), Line(), SmallLine(), Credit(), LookedPage(), clock(), hourName(), dayName()
-- `TodayScreen.kt`: TodayTab, has(), TodayActions, TodayScreen(), TodayContent()
-- `TodaySetup.kt`: TodaySetup, TodaySetupEntryPoint, rememberTodaySetup(), todaySetupValues(), TodaySetupDialog(), partName(), PartsDialog(), StopsDialog(), PlacesDialog(), SitesDialog(), +4
+- `TodayScreen.kt`: TodayTab, has(), TodayActions, TodayScreen(), WhileSeen(), TodayContent()
+- `TodaySetup.kt`: TodaySetup, TodaySetupEntryPoint, rememberTodaySetup(), todaySetupValues(), TodaySetupDialog(), partName(), PartsDialog(), StopsDialog(), PlacesDialog(), SitesDialog(), +5
 - `TodayTravelTab.kt`: TravelTab(), DepartureRow(), DriveRow()
 - `TodayViewModel.kt`: Looked, TodayState, TodayViewModel
 - `TodayWeatherTab.kt`: WeatherTab(), WeatherNow(), PollenLine(), skyName(), airName()
@@ -1564,6 +1605,11 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/discover/sync
 
 - `DiscoverRatingSyncLogicTest.kt`: DiscoverRatingSyncLogicTest
+
+## app/src/test/java/com/nuvio/tv/core/gaming
+
+- `ChessTest.kt`: ChessTest
+- `GamingTest.kt`: GamingTest
 
 ## app/src/test/java/com/nuvio/tv/core/homerows
 
@@ -1905,6 +1951,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileExperimentsTest.kt`: ProfileExperimentsTest
 - `VideoExperimentsTest.kt`: VideoExperimentsTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/gaming
+
+- `GamingPageTest.kt`: GamingPageTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
@@ -2035,6 +2085,31 @@ shared helpers: `docs/HELPERS.md`.
 
 - `TwitchAuthTest.kt`: TwitchAuthTest
 - `TwitchRepositoryTest.kt`: TwitchRepositoryTest
+
+## libretrodroid
+
+- `build.gradle.kts`
+
+## libretrodroid/src/main/java/com/swordfish/libretrodroid
+
+- `Controller.kt`: Controller
+- `DetachedVirtualFile.kt`: DetachedVirtualFile
+- `GLRetroShader.kt`: GLRetroShader
+- `GLRetroView.kt`: GLRetroView
+- `GLRetroViewData.kt`: GLRetroViewData, ViewportAlignment
+- `ImmersiveMode.kt`: ImmersiveMode
+- `KtUtils.kt`: KtUtils
+- `LibretroDroid.java`: LibretroDroid
+- `LibretroNative.java`
+- `RetroException.kt`: RetroException
+- `RumbleEvent.kt`: RumbleEvent
+- `ShaderConfig.kt`: ShaderConfig
+- `Variable.kt`: Variable
+- `VirtualFile.kt`: VirtualFile
+
+## libretrodroid/src/main/java/com/swordfish/libretrodroid/gamepad
+
+- `GamepadsManager.kt`: GamepadsManager
 
 ## mediaservicecore/j2v8
 
@@ -2190,6 +2265,85 @@ shared helpers: `docs/HELPERS.md`.
 ## mediaservicecore/youtubeapi/ours/com/liskovsoft/youtubeapi/videoinfo/models
 
 - `VideoInfo.java`: VideoInfo
+
+## moonlight
+
+- `build.gradle.kts`
+
+## moonlight/src/main/java/com/limelight
+
+- `LimeLog.java`: LimeLog
+
+## moonlight/src/main/java/com/limelight/binding/audio
+
+- `AndroidAudioRenderer.java`: AndroidAudioRenderer
+
+## moonlight/src/main/java/com/limelight/binding/input
+
+- `ControllerHandler.java`: InputDeviceListener
+- `KeyboardTranslator.java`: InputDeviceListener
+
+## moonlight/src/main/java/com/limelight/binding/video
+
+- `CrashListener.java`: CrashListener
+- `MediaCodecDecoderRenderer.java`: FrameCallback
+- `MediaCodecHelper.java`: MediaCodecHelper
+- `VideoStats.java`: VideoStats, VideoStatsFps
+
+## moonlight/src/main/java/com/limelight/nvstream
+
+- `ConnectionContext.java`: ConnectionContext
+- `NvConnection.java`: NvConnection
+- `NvConnectionListener.java`: NvConnectionListener
+- `StreamConfiguration.java`: StreamConfiguration
+
+## moonlight/src/main/java/com/limelight/nvstream/av
+
+- `ByteBufferDescriptor.java`: ByteBufferDescriptor
+
+## moonlight/src/main/java/com/limelight/nvstream/av/audio
+
+- `AudioRenderer.java`: AudioRenderer
+
+## moonlight/src/main/java/com/limelight/nvstream/av/video
+
+- `VideoDecoderRenderer.java`: VideoDecoderRenderer
+
+## moonlight/src/main/java/com/limelight/nvstream/http
+
+- `ComputerDetails.java`: ComputerDetails
+- `HostHttpResponseException.java`: HostHttpResponseException
+- `LimelightCryptoProvider.java`: LimelightCryptoProvider
+- `NvApp.java`: NvApp
+- `NvHTTP.java`: NvHTTP
+- `PairingManager.java`: PairingManager
+
+## moonlight/src/main/java/com/limelight/nvstream/input
+
+- `ControllerPacket.java`: ControllerPacket
+- `KeyboardPacket.java`: KeyboardPacket
+- `MouseButtonPacket.java`: MouseButtonPacket
+
+## moonlight/src/main/java/com/limelight/nvstream/jni
+
+- `MoonBridge.java`: MoonBridge
+- `MoonlightNative.java`
+
+## moonlight/src/main/java/com/limelight/nvstream/wol
+
+- `WakeOnLanSender.java`: WakeOnLanSender
+
+## moonlight/src/main/java/com/limelight/preferences
+
+- `PreferenceConfiguration.java`: PreferenceConfiguration
+
+## moonlight/src/main/java/com/limelight/ui
+
+- `GameGestures.java`: GameGestures
+
+## moonlight/src/main/java/com/limelight/utils
+
+- `Vector2d.java`: Vector2d
 
 ## music-tv/kotlin/com/nuvio/tv/music
 

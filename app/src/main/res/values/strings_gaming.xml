@@ -109,7 +109,7 @@
     <string name="gaming_chess_solved">Solved</string>
     <string name="gaming_chess_shown">This was the solution</string>
     <string name="gaming_chess_rating">Puzzle rating %1$d</string>
-    <string name="gaming_chess_count">Solved now: %1$d</string>
+    <string name="gaming_chess_count">Solved so far: %1$d</string>
     <string name="gaming_chess_next">Next Puzzle</string>
     <string name="gaming_chess_solution">Show Solution</string>
     <string name="gaming_chess_level">Difficulty: %1$s</string>

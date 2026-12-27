@@ -30,12 +30,14 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.gaming.GamingParts
 import com.nuvio.tv.core.gaming.retro.RetroActivity
@@ -52,7 +54,6 @@ import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.ui.components.TabLine
 import com.nuvio.tv.ui.screens.settings.DriveFolderDialog
 import com.nuvio.tv.ui.screens.settings.SettingsLockGate
-import com.nuvio.tv.ui.screens.today.Line
 import com.nuvio.tv.ui.screens.today.SmallLine
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
@@ -166,7 +167,7 @@ internal fun RetroContent(ready: Boolean, shelf: RetroShelf, focus: FocusRequest
                 NuvioTile({ actions.onGame(game) }, if (game == games.first()) Modifier.focusRequester(focus) else Modifier, onLongClick = { actions.onMenu(game) }) {
                     Column(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
                         // Two lines for every name, so the cards of a row are as high.
-                        Line(game.name, style = MaterialTheme.typography.titleSmall.copy(lineHeight = MaterialTheme.typography.titleMedium.lineHeight), lines = 2)
+                        Text(game.name, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, minLines = 2, maxLines = 2, overflow = TextOverflow.Ellipsis)
                         SmallLine(game.system.title)
                     }
                 }

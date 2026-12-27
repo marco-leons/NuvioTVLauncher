@@ -99,7 +99,6 @@ internal fun ChessBoardView(
     }
     val name = stringResource(R.string.gaming_chess_board, ChessMove.square(square(cursor % 8, cursor / 8)))
     val ring = NuvioTheme.colors.FocusRing
-    val mark = NuvioTheme.colors.Secondary
     val alarm = NuvioTheme.colors.Error
     val inCheck = remember(board) { if (board.inCheck) board.king(board.whiteToMove) else null }
     val play = if (onSquare == null) Modifier else Modifier.onFocusChanged { focused = it.isFocused }.onKeyEvent { event ->
@@ -126,17 +125,19 @@ internal fun ChessBoardView(
                 val at = square(x, y)
                 val corner = Offset(x * side, y * side)
                 drawRect(if ((x + y) % 2 == 0) LIGHT else DARK, corner, whole)
-                if (last != null && (at == last.from || at == last.to)) drawRect(mark.copy(alpha = MARKED), corner, whole)
-                if (at == picked) drawRect(mark.copy(alpha = PICKED), corner, whole)
+                if (last != null && (at == last.from || at == last.to)) drawRect(MARK.copy(alpha = MARKED), corner, whole)
+                if (at == picked) drawRect(MARK.copy(alpha = PICKED), corner, whole)
                 if (at == inCheck) drawRect(alarm.copy(alpha = PICKED), corner, whole)
                 painters[board[at]]?.let { piece -> translate(corner.x, corner.y) { with(piece) { draw(whole) } } }
                 if (at in targets) {
                     val middle = corner + Offset(side / 2, side / 2)
-                    if (board[at] == ChessBoard.EMPTY) drawCircle(mark, side * DOT, middle) else drawCircle(mark, side * RING, middle, style = Stroke(side * LINE))
+                    if (board[at] == ChessBoard.EMPTY) drawCircle(MARK, side * DOT, middle) else drawCircle(MARK, side * RING, middle, style = Stroke(side * LINE))
                 }
             }
             if (focused) {
                 val line = side * LINE
+                // Dark around it: the squares can be as light as the highlight.
+                drawRect(EDGE, Offset(cursor % 8 * side + line, cursor / 8 * side + line), Size(side - line * 2, side - line * 2), style = Stroke(line * 2))
                 drawRect(ring, Offset(cursor % 8 * side + line / 2, cursor / 8 * side + line / 2), Size(side - line, side - line), style = Stroke(line))
             }
         }
@@ -149,6 +150,8 @@ private fun piece(@DrawableRes id: Int) = ImageVector.vectorResource(id)
 // The wood of a chess board: the pieces are black and white, so its squares can't follow the theme.
 private val LIGHT = Color(0xFFF0D9B5) // theme-check: ok, a chess board
 private val DARK = Color(0xFFB58863) // theme-check: ok, a chess board
+private val MARK = Color(0xFF4F7F2A) // theme-check: ok, a chess board
+private val EDGE = Color(0xFF202020) // theme-check: ok, a chess board
 private const val MARKED = 0.35f
 private const val PICKED = 0.6f
 private const val DOT = 0.15f
