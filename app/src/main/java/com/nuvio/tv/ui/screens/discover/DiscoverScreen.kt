@@ -32,6 +32,7 @@ import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Schedule
+import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -159,6 +160,8 @@ fun DiscoverScreen(
     onOpenPerson: (id: Int, name: String, crew: Boolean) -> Unit,
     onOpenSlice: (sliceId: String) -> Unit,
     onAsk: (() -> Unit)?,
+    /** Null while Trailers in a Row is off. */
+    onTrailers: (() -> Unit)? = null,
     startOnTaste: Boolean = false,
     startOnMixes: Boolean = false,
     onPlayMix: (id: String) -> Unit = {},
@@ -333,6 +336,7 @@ fun DiscoverScreen(
         val tabs = remember(builtTabs) { builtTabs }
         Column(Modifier.fillMaxSize()) {
             DiscoverTopRow(
+                onTrailers = onTrailers,
                 modifier = Modifier.besideMenuPill(top, gap = NuvioTheme.spacing.none), // The tabs keep room of their own
                 answers = state.answers,
                 family = state.answers.family || state.kids,
@@ -662,7 +666,8 @@ internal fun DiscoverTopRow(
     regional: Boolean,
     countryOn: Boolean,
     onCountry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onTrailers: (() -> Unit)? = null
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     // The tabs begin where the row of moods below them does.
@@ -682,6 +687,7 @@ internal fun DiscoverTopRow(
     }
     val icons: @Composable () -> Unit = {
         Row(Modifier.padding(end = DiscoverEndRoom), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            if (onTrailers != null) NuvioRoundButton(Icons.Default.Subscriptions, stringResource(R.string.video_trailers), onTrailers, focus("trailers"))
             if (onAsk != null) {
                 NuvioRoundButton(Icons.Default.Mic, stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), selected = asking)
             }

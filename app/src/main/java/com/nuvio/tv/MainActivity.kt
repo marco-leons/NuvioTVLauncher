@@ -1183,7 +1183,7 @@ open class MainActivity : ComponentActivity() {
                     // series are imported.
                     val onDemandHasContent = remember { onDemandRepository.get().also { it.start() }.hasContent }
                         .collectAsState().value
-                    val onDemandInSidebar = onDemandHasContent && liveTvSettingsNow.onDemandEnabled && liveTvSettingsNow.onDemandInSidebar
+                    val onDemandInSidebar = (onDemandHasContent || com.nuvio.tv.livetv.publictv.rememberPublicTvOn()) && liveTvSettingsNow.onDemandEnabled && liveTvSettingsNow.onDemandInSidebar
                     // Recordings, in the menu once anything is recorded or set to record
                     // (switched off in Settings → Sidebar it only leaves the menu: recording
                     // still works, and it's always in Live TV by the guide's ⚙).

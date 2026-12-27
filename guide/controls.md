@@ -196,6 +196,8 @@ With the **Modern Interface**, the Backups list (**▶** twice in full screen, o
 
 With the Modern Interface and Tidy View on, the page has the new look: the playlist button, **Movies** / **Series** / **Downloads**, the Tidy View switch, search and **On Demand settings** across the top, then the Trending, Popular and Top Rated rows of the kind picked, the Genres tiles (with how many titles; **Adult** shows a lock and asks for the PIN) and the Directors (Movies only). **OK** on a title opens it, everything above works the same, and a genre or director's own page keeps the usual layout. With Tidy View off, On Demand is unchanged.
 
+**Public TV** (Experimental › Settings › Video) is a button in On Demand's top bar, and the whole page when you have no playlist. **◀ / ▶** on the countries picks one, **OK** on a channel or a program plays it, **Back** returns to On Demand.
+
 ### Downloads
 | Button | Action |
 |---|---|
@@ -415,6 +417,12 @@ With **Keep Lists Open When Changing Channel** on, **OK** on a channel or game p
 | **Next / Previous** | Next / previous video |
 | **Captions** | Live: chat on/off. Videos: the captions list |
 | **Back** in a pop-up | Closes it; the remote goes back to the player |
+
+### NuTube: Other Sites
+Dailymotion, Kick and the Internet Archive (Experimental › Settings › Video) are tabs in nuTube, and the search box searches the site whose tab you are on. Dailymotion and Kick play in the site's own player: **OK** opens Play, Mute and a pointer beside the video, and **◀ / ▶** go back and on in a Dailymotion video. **Hold OK** on a Kick channel to remove it.
+
+### Trailers in a Row
+The button in Discover's top bar (Experimental › Settings › Video). **Down** plays the next trailer, **Up** the one before, **OK** opens the title and **Back** returns to Discover. On a phone, swipe and tap.
 
 ### NuTube Shorts
 Shorts (the Shorts tab, Shorts shelves, and any card YouTube marks as a Short) open in their own screen: the Short in a portrait frame with its title, channel and buttons beside it. Each Short loops.

@@ -12,6 +12,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.youtube.sites.site
+import com.nuvio.tv.youtube.sites.siteFeed
 import com.nuvio.tv.youtube.twitch.refreshTwitch
 import com.nuvio.tv.youtube.twitch.twitchFeed
 import com.nuvio.tv.youtube.YouTubeViewModel.ChannelPreview
@@ -62,6 +64,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, remember: Boolean = true) {
         _state.update { it.copy(signedIn = signed) }
         if (tab.needsSignIn && !signed) return@load Feed.Nothing
         if (tab == YtTab.TWITCH) return@load twitchFeed()
+        tab.site?.let { return@load siteFeed(it) }
         withRetry {
         when (tab) {
             YtTab.HOME -> rows(content.homeObserve.blockingFirst())
@@ -74,7 +77,7 @@ fun YouTubeViewModel.selectTab(tab: YtTab, remember: Boolean = true) {
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
             YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtTab.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
-            YtTab.TWITCH -> Feed.Nothing // its own answer, above
+            YtTab.TWITCH, YtTab.KICK, YtTab.DAILYMOTION, YtTab.ARCHIVE -> Feed.Nothing // their own answers, above
         }
         }
     }

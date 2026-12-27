@@ -114,17 +114,8 @@ internal class TwitchPlayer(context: Context, login: String) {
         if (!pausedByUser) run("player.play()")
     }
 
-    /** Presses at [x], [y] (pixels in [view]), as a finger would: how a remote reaches Twitch's own buttons. */
-    fun tap(x: Float, y: Float) {
-        val view = view ?: return
-        val now = SystemClock.uptimeMillis()
-        for ((action, at) in listOf(MotionEvent.ACTION_DOWN to now, MotionEvent.ACTION_UP to now + TAP_MS)) {
-            val event = MotionEvent.obtain(now, at, action, x, y, 0)
-            event.source = InputDevice.SOURCE_TOUCHSCREEN
-            view.dispatchTouchEvent(event)
-            event.recycle()
-        }
-    }
+    /** Presses at [x], [y] (pixels in [view]): how a remote reaches Twitch's own buttons. */
+    fun tap(x: Float, y: Float) { view?.press(x, y) }
 
     fun release() {
         if (released) return
@@ -198,7 +189,19 @@ internal class TwitchPlayer(context: Context, login: String) {
 
     private companion object {
         const val START_TIMEOUT_MS = 25_000L
-        const val TAP_MS = 60L
+    }
+}
+
+private const val TAP_MS = 60L
+
+/** Presses at [x], [y] (pixels in the page), as a finger would. */
+internal fun WebView.press(x: Float, y: Float) {
+    val now = SystemClock.uptimeMillis()
+    for ((action, at) in listOf(MotionEvent.ACTION_DOWN to now, MotionEvent.ACTION_UP to now + TAP_MS)) {
+        val event = MotionEvent.obtain(now, at, action, x, y, 0)
+        event.source = InputDevice.SOURCE_TOUCHSCREEN
+        dispatchTouchEvent(event)
+        event.recycle()
     }
 }
 

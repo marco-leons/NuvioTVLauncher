@@ -183,6 +183,10 @@ internal fun Content(
             onAction = onSignIn
         )
 
+        // Kick gives out no lists, so its tab is empty until you've opened a channel.
+        state.isEmpty && state.tab == YtTab.KICK && state.subTitle == null ->
+            Message(stringResource(R.string.video_kick_empty), stringResource(R.string.video_kick_empty_sub), action = null) {}
+
         state.isEmpty -> Message(
             stringResource(R.string.nutube_nothing_here),
             stringResource(R.string.nutube_nothing_here_sub),
