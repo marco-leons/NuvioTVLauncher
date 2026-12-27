@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -90,6 +91,9 @@ private val RowShape: RoundedCornerShape @Composable get() = RoundedCornerShape(
 @Composable private fun focusBorder(focused: Boolean): BorderStroke =
     if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent)
 
+/** The side panel with a video's playlists or its description. */
+internal val PANEL_WIDTH = 520.dp
+
 /** One row in the panel's lists. */
 private class PanelEntry(
     val title: String,
@@ -155,8 +159,8 @@ fun BoxScope.YouTubePlayerPanel(
             viewModel.loadRelated()
         }
     }
-    // An upright phone: the comments rise from the bottom, as in the YouTube app.
-    if (startInComments && com.nuvio.tv.mobile.rememberIsMobileView()) {
+    // By touch: the comments rise from the bottom, as in the YouTube app, or stand beside a sideways video.
+    if (startInComments && rememberIsPhoneDevice()) {
         NuTubeCommentsSheet(viewModel, state, onClose, onSeekTo)
         return
     }
@@ -188,7 +192,7 @@ fun BoxScope.YouTubePlayerPanel(
         Modifier
             .align(Alignment.CenterEnd)
             .fillMaxHeight()
-            .width(if (inComments) 440.dp else 520.dp)
+            .width(if (inComments) 440.dp else PANEL_WIDTH)
     }
     Box(
         panelLayout
@@ -370,8 +374,8 @@ fun BoxScope.YouTubePlayerPanel(
                         PanelMode.REPLIES -> stringResource(R.string.nutube_no_replies)
                     },
                     style = MaterialTheme.typography.bodyMedium, color = TextMuted,
-                    // In the replies the comment itself has the top.
-                    modifier = Modifier.align(if (mode == PanelMode.REPLIES) Alignment.Center else Alignment.TopStart)
+                    // In the replies the comment itself has the top, in the comments the sort bar.
+                    modifier = Modifier.align(if (inComments) Alignment.Center else Alignment.TopStart)
                 )
             }
 
@@ -473,7 +477,8 @@ private fun RecommendationsContent(
                     Text(stringResource(R.string.nutube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
                 item(key = "chapters") {
-                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val chapterRow = rememberLazyListState()
+                    LazyRow(modifier = Modifier.rowEdgeFade(chapterRow), state = chapterRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(chapters.size) { index ->
                             val (chapterTitle, startMs) = chapters[index]
                             RecommendationCard(
@@ -494,7 +499,8 @@ private fun RecommendationsContent(
             if (queued.isNotEmpty()) {
                 item(key = "queueTitle") { Text(stringResource(R.string.iptv_od_queue), style = MaterialTheme.typography.titleSmall, color = TextMain) }
                 item(key = "queue") {
-                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val queueRow = rememberLazyListState()
+                    LazyRow(modifier = Modifier.rowEdgeFade(queueRow), state = queueRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(queued.size, key = { queued[it].videoId.orEmpty() }) { index ->
                             val item = queued[index]
                             RecommendationCard(
@@ -514,7 +520,8 @@ private fun RecommendationsContent(
                 item { Text(stringResource(R.string.nutube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
                 item(key = "related") {
-                    LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    val relatedRow = rememberLazyListState()
+                    LazyRow(modifier = Modifier.rowEdgeFade(relatedRow), state = relatedRow, contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(related.size) { index ->
                             val item = related[index]
                             val focusRequester = if (chapters.isEmpty() && index == 0) firstItemFocusRequester else null

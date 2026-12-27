@@ -8,6 +8,8 @@ import com.nuvio.tv.data.repository.segmentCategory
 import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.domain.model.Stream
+import com.nuvio.tv.domain.model.listEpisode
+import com.nuvio.tv.domain.model.listSeason
 import com.nuvio.tv.domain.model.resolveContentLanguage
 import com.nuvio.tv.domain.model.normalizeLanguageCode
 import com.nuvio.tv.data.local.AudioLanguageOption
@@ -225,6 +227,7 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
         recomputeMixNextEpisode(resetVisibility)
         return
     }
+    if (!resetVisibility && _uiState.value.run { nextEpisode?.mixName != null && postPlayMode != null }) return // The queue's card is up
     val normalizedType = contentType?.lowercase()
     if (normalizedType !in listOf("series", "tv", "other", "cloud")) {
         nextEpisodeVideo = null
@@ -294,7 +297,9 @@ internal fun PlayerRuntimeController.recomputeNextEpisode(resetVisibility: Boole
             null
         } else {
             context.getString(com.nuvio.tv.R.string.next_episode_not_aired_yet)
-        }
+        },
+        listSeason = resolvedNext.listSeason ?: return,
+        listEpisode = resolvedNext.listEpisode ?: return
     )
     applyRecomputedNextEpisode(nextInfo, resetVisibility)
 }
@@ -405,10 +410,7 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
     if (!_uiState.value.error.isNullOrBlank()) return
     // The end of a disc extra is not the episode's.
     if (isPlayingDiscExtra()) return
-    if (isInMix()) {
-        evaluateMixNextCard(positionMs, effectiveDurationEarly)
-        return
-    }
+    if (evaluateMixNextCard(positionMs, effectiveDurationEarly)) return
 
     val state = _uiState.value
     if (state.nextEpisode == null || nextEpisodeVideo == null) {
@@ -423,8 +425,7 @@ internal fun PlayerRuntimeController.evaluatePostPlayOverlayVisibility(positionM
 
     // Preload: start fetching sources for next episode before the button appears.
     if (preloadNextEpisodeSourcesSetting && !nextEpisodePreloadTriggered && state.nextEpisode != null) {
-        val preloadLeadMs = maxOf(streamAutoPlayTimeoutSecondsSetting.toLong() * 1_000L, 10_000L)
-            .coerceAtMost(30_000L)
+        val preloadLeadMs = NEXT_EPISODE_LEAD_MS
         val shouldPreloadByCard = PlayerNextEpisodeRules.shouldShowNextEpisodeCard(
             positionMs = positionMs + preloadLeadMs,
             durationMs = effectiveDuration,

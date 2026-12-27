@@ -92,6 +92,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.PhoneTvLink
 import com.nuvio.tv.core.util.KnownText
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.horizontalScroll
@@ -110,7 +111,7 @@ import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import com.nuvio.tv.LocalSidebarExpanded
-import com.nuvio.tv.youtube.tabStripEdgeFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.NuTubeSearchSuggestions
@@ -145,6 +146,8 @@ fun MusicScreen(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var showNowPlaying by remember { mutableStateOf(false) }
+    /** Something was started: its player opens, unless a TV this phone is connected to plays it. */
+    fun played() { if (!PhoneTvLink.state.value.connected) showNowPlaying = true }
     var showSettings by remember { mutableStateOf(false) }
     var showParty by remember { mutableStateOf(false) }
     var showWebDav by remember { mutableStateOf(false) }
@@ -236,7 +239,7 @@ fun MusicScreen(
     fun play(items: List<Song>, index: Int) {
         if (items.isEmpty()) return
         viewModel.play(items, index.coerceIn(0, items.lastIndex))
-        showNowPlaying = true
+        played()
     }
 
     fun openShelfItem(shelf: HomeShelf, index: Int) {
@@ -266,7 +269,7 @@ fun MusicScreen(
             )
         } else if (item.videoId != null) {
             viewModel.playShelfItem(shelf, index)
-            showNowPlaying = true
+            played()
         } else {
             item.browseId?.let { id ->
                 viewModel.openDetail(
@@ -414,7 +417,9 @@ fun MusicScreen(
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
         Column(Modifier.fillMaxSize()) {
-            MusicTopNavigation(
+            // Upright, these pages have only their own name and Back at the top.
+            val servicePage = showIntegrations || showSources || showWebDav || showNavidrome || showEmby
+            if (!(servicePage && rememberIsMobileView())) MusicTopNavigation(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
                 playback = playback,
@@ -466,7 +471,7 @@ fun MusicScreen(
                             showWebDav = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showNavidrome -> MusicNavidromeScreen(
@@ -478,7 +483,7 @@ fun MusicScreen(
                             showNavidrome = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showEmby -> MusicEmbyScreen(
@@ -490,7 +495,7 @@ fun MusicScreen(
                             showEmby = false
                             showIntegrations = false
                             MusicPlayer.playQueue(songs, index)
-                            showNowPlaying = true
+                            played()
                         }
                     )
                     showSources -> MusicSourcesScreen(
@@ -522,10 +527,10 @@ fun MusicScreen(
                         state = state.detail,
                         onBack = viewModel::closeDetail,
                         onPlay = { index ->
-                            viewModel.playDetail(index) { showNowPlaying = true }
+                            viewModel.playDetail(index) { played() }
                         },
                         onShuffle = {
-                            viewModel.shuffleDetail { showNowPlaying = true }
+                            viewModel.shuffleDetail { played() }
                         },
                         pageArt = pageArt,
                         onRetry = {
@@ -694,7 +699,7 @@ fun MusicScreen(
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
-                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { showNowPlaying = true })
+                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { played() })
                     !state.search.submitted -> MusicMoodBrowser(state.explore.sections, viewModel::openMood)
                     else -> MusicSearchScreen(
                         state = state.search,
@@ -718,7 +723,7 @@ fun MusicScreen(
                             )
                         },
                         onLoadMore = viewModel::loadMoreSearch,
-                        onStationPlayed = { showNowPlaying = true },
+                        onStationPlayed = { played() },
                         filterFocus = searchFilterFocus,
                         searchFocus = search.iconFocus,
                         onFiltersShown = { searchFiltersShown = it }
@@ -991,7 +996,7 @@ internal fun MusicTopNavigation(
                 modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
             ) else
             // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
-            NuvioTabRow(Modifier.weight(1f).tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
+            NuvioTabRow(Modifier.weight(1f).rowEdgeFade(tabScroll, NUVIO_TAB_LIFT_ROOM).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
                 MusicTopTabs.forEach { (tab, label) ->
                     NuvioTab(
                         stringResource(label),

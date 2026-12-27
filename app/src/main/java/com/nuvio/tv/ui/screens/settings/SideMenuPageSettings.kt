@@ -85,7 +85,7 @@ internal fun SideMenuPageSettings(page: String, first: FocusRequester, onOpen: (
 @Composable
 private fun DownloadsOnly(first: FocusRequester) {
     val state = rememberLazyListState()
-    LazyColumn(Modifier.fillMaxSize().settingsArrowRoom(state), state) {
+    LazyColumn(Modifier.fillMaxSize(), state) {
         item {
             Column(Modifier.focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                 DownloadsSettingsSection()

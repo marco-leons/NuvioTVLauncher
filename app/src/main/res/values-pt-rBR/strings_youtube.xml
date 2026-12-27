@@ -29,7 +29,6 @@
     <string name="nutube_size_medium">"Médio"</string>
     <string name="nutube_size_large">"Grande"</string>
     <string name="nutube_colour_white">"Branco"</string>
-    <string name="nutube_done">"Concluído"</string>
     <string name="nutube_settings_cancel">"Cancelar"</string>
     <string name="nutube_settings_signed_in">"Conta"</string>
     <string name="nutube_settings_sign_out">"Sair da conta"</string>
@@ -310,6 +309,16 @@
     <string name="nutube_comment_copy">Copiar texto</string>
     <string name="nutube_comment_posted">Comentário postado.</string>
     <string name="nutube_comment_post_failed">O YouTube não confirmou seu comentário. Tente de novo.</string>
+    <string name="nutube_chat_write">Escrever uma mensagem</string>
+    <string name="nutube_chat_send_failed">O YouTube não confirmou sua mensagem. Este chat pode limitar quem pode escrever ou com que frequência.</string>
     <string name="nutube_tab_posts">Posts</string>
     <string name="nutube_channel_verified">Verificado</string>
+    <string name="nutube_settings_audio_preference">Preferência de Áudio</string>
+    <string name="nutube_audio_pref_51">Priorizar 5.1</string>
+    <string name="nutube_audio_pref_ddp">Dolby Digital Plus (DDP)</string>
+    <string name="nutube_audio_pref_dd">Dolby Digital (DD)</string>
+    <string name="nutube_audio_pref_auto_sub">Automático deixa o player escolher a faixa de áudio padrão.</string>
+    <string name="nutube_audio_pref_51_sub">Prioriza faixas 5.1 compatíveis (DDP, DD e depois AAC 5.1) quando disponíveis. Volta para estéreo automaticamente.</string>
+    <string name="nutube_audio_pref_ddp_sub">Prioriza faixas Dolby Digital Plus (E-AC-3) compatíveis, com fallback para Dolby Digital ou estéreo.</string>
+    <string name="nutube_audio_pref_dd_sub">Prioriza faixas Dolby Digital (AC-3) compatíveis, com fallback para Dolby Digital Plus ou estéreo.</string>
 </resources>

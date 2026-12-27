@@ -15,6 +15,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
 | `MobileSheet.kt` | A menu that slides up from the bottom (`MobileSheet`, `MobileSheetRow`): the look for a phone's menus |
 | `MobileDetailHero.kt` | What stands under a title's logo on a phone, kept short: facts, Play, four named buttons, three ratings, three lines of the story; the rest behind More (`mobileActions`) |
+| `PhoneTvLink.kt`, `PlayOnTv.kt`, `MobileTvRemote.kt` | Playing on a TV on the same Wi-Fi: finding and connecting to it; sending what would play here there (`playsOnTv` at the top of the source and player pages, `takesChannel` for Live TV); the TV button, the bar above the bottom bar and the remote. The TV's side is `core/tvlink/` |
 | `MobileRowDrag.kt` | `mobileRowDrag` and `rowDragHandle`: dragging a row of a `TvReorderList` by the lines at its end |
 | `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrub` (sliders), `mobileReorderDrag` (moving a picked-up row), `mobileScrollX`, `mobileRowScroll`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
 | `MobileSemanticTap.kt` | Tap and press-and-hold for every TV button, either way up (`mobileSemanticTap`, `MobileTouch`) |
@@ -33,6 +34,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows, and in nuTube's own top line (`beside = true`), where the video and Shorts have it too. Upright, Discover has none (`routesWithoutBackRow`) |
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
+| `MobileSynopsisPage.kt` | The whole of a description, over the full screen: the picture at its top, then the text (`SynopsisOverlay` calls it) |
 | `MobileDetailPicture.kt` | The title page's picture upright, across the top and framed on its subject, and its shading, also while it loads (`mobileDetailPictureHeight`) |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
 | `PhonePicture.kt` | Picture settings a TV needs and a phone doesn't, left out on phones; Live TV over other apps |

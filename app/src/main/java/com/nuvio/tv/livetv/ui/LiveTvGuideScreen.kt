@@ -278,7 +278,7 @@ private fun LiveTvGuideScreenBody(
     // Back did nothing until pressed several times).
     var fullscreenComing by remember { mutableStateOf(false) }
     fun goFullscreen() {
-        fullscreenShown = true
+        fullscreenShown = !com.nuvio.tv.mobile.PlayOnTv.hasChannel
     }
     fun openMultiview(channelKey: String?) {
         com.nuvio.tv.livetv.multiview.MultiviewQueue.preparePrimary(
@@ -1231,10 +1231,8 @@ private fun LiveTvGuideScreenBody(
             LiveTvSearchBridge.origin.value = LiveTvSearchBridge.GUIDE
             onOpenNuvioSearch()
         } else {
-            if (g.id != ui.selectedGroupId) {
-                viewModel.selectGroup(g.id)
-                row = 0
-            }
+            viewModel.selectGroup(g.id) // Also the group on the screen: another may be on its way
+            if (g.id != ui.selectedGroupId) row = 0
             resetToNow()
             groupsOpen = false
             nameFocus = settings.browseByChannelName
@@ -2004,7 +2002,7 @@ private fun LiveTvGuideScreenBody(
                                     else -> false
                                 }
                             }
-                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable()
+                            .spokenGuideCursor(focusedChannel?.takeIf { gridFocused }?.let(::guideChannelName), focusedBlock, settings.use24HourClock, hidden = if (visibilityMode) focusedChannel?.key in pendingHidden else null, picked = copyPickMode && focusedChannel?.key in copyPicked, moving = reorderKey != null && reorderKey == focusedChannel?.key).focusable().then(if (phoneList) Modifier.guidePhoneGroupSwipe(ui.groups, ui.selectedGroupId, pickGroup) else Modifier)
                     ) {
                         when {
                             !ui.hasSources -> EmptyGuideMessage(
@@ -2185,7 +2183,7 @@ private fun LiveTvGuideScreenBody(
         // shape on most TVs, so its four corners are painted over in exactly what's behind
         // them (the background), which looks the same.
         if (!fullscreen && pb != null && rb != null && pb.width > 1f && !phoneDrag.moving) {
-            val backdropResolved = resolveBackdrop(settings.guideBackdrop)
+            val backdropResolved = if (ModernLook.on) null else resolveBackdrop(settings.guideBackdrop) // As guideBackdrop paints the page
             val above = com.nuvio.tv.mobile.LocalStatusBarRoom.current().toFloat()
             val gc = guideInfoGlass(settings.guideInfoBackground)
             val corner = with(density) { liveCorner().toPx() }
@@ -2199,10 +2197,11 @@ private fun LiveTvGuideScreenBody(
                         .size(pb.width.toDp(), pb.height.toDp())
                         .graphicsLayer { compositingStrategy = androidx.compose.ui.graphics.CompositingStrategy.Offscreen }
                 ) {
-                    // Exactly what's behind the window: the guide's freeform backdrop.
+                    // Exactly what's behind the window: the page's own background.
                     translate(-left, -top) {
                         translate(0f, -above) { // It starts up behind a phone's status bar (pageBackground).
-                            drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
+                            if (backdropResolved == null) drawRect(ModernLook.Background, size = androidx.compose.ui.geometry.Size(rootW, rb.height + above))
+                            else drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
                         }
                         // The preview sits on the header's glass panel; paint that too.
                         val gb = headerGlassBounds
@@ -3107,6 +3106,7 @@ object LiveTvFullscreen {
     val requests = kotlinx.coroutines.flow.MutableStateFlow(0)
     var pending by mutableStateOf(false)
     fun request() {
+        if (com.nuvio.tv.mobile.PlayOnTv.hasChannel) return
         pending = true
         requests.value++
     }

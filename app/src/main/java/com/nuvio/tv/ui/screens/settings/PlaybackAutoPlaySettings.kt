@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -379,6 +381,13 @@ internal fun PlaybackUpNextSection(
             onValueChange = { percent -> onUpdate { setPostPlayMovieThresholdPercent(percent) } }
         )
     }
+
+    SettingsToggleRow(
+        title = stringResource(R.string.playback_order_title),
+        subtitle = stringResource(R.string.playback_order_setting_sub),
+        checked = settings.playbackOrders,
+        onToggle = { onUpdate { setPlaybackOrders(!settings.playbackOrders) } }
+    )
 }
 
 @Composable
@@ -816,8 +825,10 @@ private fun StreamRegexDialog(
                 )
 
                 val firstPresetFocusRequester = remember { FocusRequester() }
+                val presetRow = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier.settingsOptionRow(firstPresetFocusRequester),
+                    modifier = Modifier.rowEdgeFade(presetRow).settingsOptionRow(firstPresetFocusRequester),
+                    state = presetRow,
                     contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {

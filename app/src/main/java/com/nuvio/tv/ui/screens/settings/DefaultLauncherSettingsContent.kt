@@ -150,7 +150,7 @@ internal fun DefaultLauncherSettingsContent(
         val scroll = rememberScrollState()
         Box(Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
+            modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
         @Composable

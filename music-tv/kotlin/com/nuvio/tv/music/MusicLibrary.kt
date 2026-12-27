@@ -99,6 +99,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     @Synchronized
     fun init(context: Context) {
         if (prefs != null) return
+        MusicSaver.finish() // Of this profile's last time open.
         val store = library.musicSecurePreferences.open(context, PREFS_NAME)
         prefs = store
         _liked.value = decode(store.getString(KEY_LIKED, null), emptyList<StoredSong>())
@@ -132,6 +133,30 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         _liked.value = next
         persist(KEY_LIKED, next)
         return existing == null
+    }
+
+    /** Changes Liked Songs in one go, for a sync. */
+    fun changeLiked(change: (List<StoredSong>) -> List<StoredSong>) {
+        val next = change(_liked.value)
+        if (next == _liked.value) return
+        _liked.value = next
+        persist(KEY_LIKED, next)
+    }
+
+    /** Puts [song] wherever a Spotify song stands under [pendingId]: its YouTube Music song was found. */
+    internal fun replace(pendingId: String, song: Song) {
+        val stored = song.toStored()
+        fun List<StoredSong>.changed() = when {
+            none { it.videoId == pendingId } -> this
+            any { it.videoId == stored.videoId } -> filterNot { it.videoId == pendingId }
+            else -> map { if (it.videoId == pendingId) stored else it }
+        }
+        changeLiked { it.changed() }
+        val lists = _playlists.value.map { list -> list.copy(songs = list.songs.changed()) }
+        if (lists != _playlists.value) {
+            _playlists.value = lists
+            persist(KEY_PLAYLISTS, lists)
+        }
     }
 
     /** Moves [song] to the front of Recently Played, keeping one entry per video. */
@@ -204,7 +229,10 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     }
 
     private inline fun <reified T> persist(key: String, value: T) {
-        prefs?.edit()?.putString(key, json.encodeToString(value))?.apply()
+        val prefs = prefs ?: return
+        MusicSaver.save("${library.name(PREFS_NAME)}/$key") {
+            if (!library.removed) prefs.edit().putString(key, json.encodeToString(value)).apply()
+        }
     }
 
     private inline fun <reified T> decode(raw: String?, fallback: T): T {

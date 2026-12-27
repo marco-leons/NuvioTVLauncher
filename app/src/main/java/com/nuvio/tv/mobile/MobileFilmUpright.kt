@@ -38,6 +38,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.screens.player.PlayerControlsProgressBarHost
 import com.nuvio.tv.ui.screens.player.PlayerControlsTimeTextHost
@@ -45,6 +46,7 @@ import com.nuvio.tv.ui.screens.player.PlayerEvent
 import com.nuvio.tv.ui.screens.player.PlayerUiState
 import com.nuvio.tv.ui.screens.player.PlayerViewModel
 import com.nuvio.tv.ui.screens.player.PostPlayMode
+import com.nuvio.tv.ui.screens.player.shownEpisode
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeUpright
 
@@ -97,10 +99,11 @@ internal fun MobileFilmPage(player: PlayerViewModel) {
         Column(Modifier.padding(horizontal = edge), Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             val series = state.currentSeason != null && state.currentEpisode != null
             Text(if (series) state.contentName ?: state.title else state.title, style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
-            val line = if (series) listOfNotNull("S${state.currentSeason} E${state.currentEpisode}", state.currentEpisodeTitle) else listOfNotNull(state.releaseYear) // theme-check: ok: a number
+            val line = if (series) listOfNotNull(state.shownEpisode.let { (season, episode) -> "S$season E$episode" }, state.currentEpisodeTitle) else listOfNotNull(state.releaseYear) // theme-check: ok: a number
             if (line.isNotEmpty()) Text(line.joinToString("  ·  "), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
         }
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = edge), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        val buttons = rememberScrollState()
+        Row(Modifier.rowEdgeFade(buttons, edge).horizontalScroll(buttons).padding(horizontal = edge), Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             NuvioActionButton(stringResource(R.string.pip_title), { PhoneFilmWindow.shrink(context, player) })
             if (state.currentSeason != null) NuvioActionButton(stringResource(R.string.cd_episodes), { player.onEvent(PlayerEvent.OnShowEpisodesPanel) })
             NuvioActionButton(stringResource(R.string.cd_sources), { player.onEvent(PlayerEvent.OnShowSourcesPanel) })

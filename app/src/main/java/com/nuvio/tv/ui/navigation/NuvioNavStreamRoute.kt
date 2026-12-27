@@ -200,6 +200,7 @@ internal fun NavGraphBuilder.streamDestination(navController: NavHostController)
             }
         )
     ) { backStackEntry ->
+        if (com.nuvio.tv.mobile.playsOnTv(navController, backStackEntry)) return@composable
         val streamArgs = backStackEntry.arguments
         val streamSavedState = backStackEntry.savedStateHandle
         val restoreSourceSelection by streamSavedState.getStateFlow(

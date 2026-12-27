@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.addon
 
 import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
@@ -66,7 +67,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
@@ -211,7 +211,7 @@ fun CatalogOrderScreen(
                     onMoveBy = viewModel::moveDuringDrag,
                     onConfirmMove = { viewModel.confirmMove() },
                     onCancelMove = { viewModel.cancelMove() },
-                    modifier = Modifier.fillMaxSize().settingsArrowRoom(reorderScrollState),
+                    modifier = Modifier.fillMaxSize(),
                     scrollState = reorderScrollState,
                     contentPadding = PaddingValues(
                         start = side,
@@ -355,6 +355,21 @@ private fun CatalogOrderCard(
         null
     }
 
+    // A Live TV or Sports row's options. On an upright phone it goes under the text: beside it, the text was squeezed.
+    val upright = rememberIsMobileView()
+    val editButton: @Composable () -> Unit = {
+        if (onEdit != null) {
+            NuvioRowButton(
+                onClick = onEdit,
+                enabled = actionsEnabled && !isMoving
+            ) {
+                Icon(imageVector = Icons.Default.Edit, contentDescription = null)
+                Spacer(modifier = Modifier.width(NuvioTheme.spacing.xs))
+                Text(text = stringResource(R.string.home_rows_edit))
+            }
+        }
+    }
+
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = cardColor),
@@ -443,6 +458,10 @@ private fun CatalogOrderCard(
                             color = NuvioTheme.colors.TextTertiary
                         )
                     }
+                    if (upright && onEdit != null) {
+                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+                        editButton()
+                    }
                 }
             }
 
@@ -450,17 +469,7 @@ private fun CatalogOrderCard(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                // A Live TV or Sports row's options.
-                if (onEdit != null) {
-                    NuvioRowButton(
-                        onClick = onEdit,
-                        enabled = actionsEnabled && !isMoving
-                    ) {
-                        Icon(imageVector = Icons.Default.Edit, contentDescription = null)
-                        Spacer(modifier = Modifier.width(NuvioTheme.spacing.xs))
-                        Text(text = stringResource(R.string.home_rows_edit))
-                    }
-                }
+                if (!upright) editButton()
                 val toggleLabel = stringResource(
                     if (item.isDisabled) R.string.catalog_order_enable else R.string.catalog_order_disable
                 )
