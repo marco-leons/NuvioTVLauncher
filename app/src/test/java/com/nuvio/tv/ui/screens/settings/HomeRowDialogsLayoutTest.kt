@@ -121,6 +121,8 @@ class HomeRowDialogsLayoutTest {
         }
         val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) {
             every { pictures } returns MutableStateFlow(listOf("1", "3").associateWith { List(5) { "file:///none$it.jpg" } })
+            every { lists } returns MutableStateFlow(emptyMap())
+            every { again } returns MutableStateFlow(0)
         }
         val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }

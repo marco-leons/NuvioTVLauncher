@@ -42,6 +42,7 @@ ON_PURPOSE = {
     "mobile/MobileTouchDialog.kt": "Only adds touch to a dialog; the screens that use it draw the themed body.",
     "music/MusicScreen.kt": "Whole pages of Music (Now Playing, Party, a video), painted like the page itself.",
     "ui/components/Synopsis.kt": "A full page of text over the title's own artwork.",
+    "ui/screens/addrow/AddLetterboxd.kt": "The page with the code to scan, full screen and painted like a page.",
     "ui/screens/detail/EpisodeOptionsOverlay.kt": "A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme.",
     "ui/screens/detail/SharedTrailerOverlay.kt": "A full-screen video.",
     "ui/screens/profile/ProfileSelectionPin.kt": "A full page in the profile's own colours.",

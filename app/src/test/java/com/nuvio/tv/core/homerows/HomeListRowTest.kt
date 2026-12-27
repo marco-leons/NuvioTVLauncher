@@ -53,6 +53,44 @@ class HomeListRowTest {
     }
 
     @Test
+    fun `several genres and services, a country and votes`() {
+        val filter = HomeRowFilter(region = "NL", country = "KR", minVotes = 500).withGenres(listOf("genre_35", "genre_878")).withServices(listOf(8, 9))
+        val row = own(filter)
+        assertEquals(row, decodeHomeListRow(encodeHomeListRow(row)))
+        val (films, series) = filter.sources("x")
+        assertEquals("35|878", films.filters.withGenres)
+        assertEquals("35|10765", series.filters.withGenres)
+        assertEquals("35,878", filter.copy(allGenres = true).sources("x").first().filters.withGenres)
+        assertEquals("8|9", films.filters.withWatchProviders)
+        assertEquals("KR", films.filters.withOriginCountry)
+        assertEquals(500, series.filters.voteCountGte)
+        assertEquals(filter.copy(allGenres = true).withGenres(listOf("genre_35")).allGenres, false)
+        assertNull(decodeHomeListRow(encodeHomeListRow(own(filter.copy(country = "nope")))))
+        assertNull(decodeHomeListRow(encodeHomeListRow(own(filter.copy(minVotes = 0)))))
+    }
+
+    @Test
+    fun `with several genres series are left out only when none has any`() {
+        val any = HomeRowFilter().withGenres(listOf("genre_27", "genre_35"))
+        assertEquals(2, any.sources("x").size)
+        assertEquals(listOf(TmdbCollectionMediaType.MOVIE), any.copy(allGenres = true).sources("x").map { it.mediaType })
+    }
+
+    @Test
+    fun `rows of anime, a diary and films`() {
+        fun kept(row: HomeListRow) = decodeHomeListRow(encodeHomeListRow(row))
+        val anime = HomeListRow(name = "x", kind = HomeListKind.ANIME, owner = "TRENDING")
+        val diary = HomeListRow(name = "x", kind = HomeListKind.LETTERBOXD, owner = "Some_One")
+        val films = HomeListRow(name = "x", kind = HomeListKind.FILMS, films = listOf(1, 2))
+        listOf(anime, diary, films).forEach { assertEquals(it, kept(it)) }
+        assertEquals(diary.sourceKey, diary.copy(owner = "some_one").sourceKey)
+        assertTrue(films.sourceKey != films.copy(films = listOf(2, 1)).sourceKey)
+        assertNull(kept(anime.copy(owner = "GONE")))
+        assertNull(kept(diary.copy(owner = "../x")))
+        assertNull(kept(films.copy(films = emptyList())))
+    }
+
+    @Test
     fun `pasted addresses`() {
         val mdb = parsePublicListLink("https://mdblist.com/lists/garycrawfordgc/horror?sort=x")!!
         assertEquals("garycrawfordgc" to "horror", mdb.owner to mdb.slug)

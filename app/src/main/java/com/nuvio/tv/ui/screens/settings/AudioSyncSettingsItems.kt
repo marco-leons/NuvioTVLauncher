@@ -32,23 +32,8 @@ internal fun audioSyncSettingsItems(enabled: Boolean) {
         expandSubtitleOnFocus = true,
     )
     if (autoSyncOn && fallbackOn) {
-        val model by SubtitleSyncStatus.speechModel.collectAsStateWithLifecycle()
         val sampling by AudioSyncSettings.samplingMode.collectAsStateWithLifecycle()
-        SettingsActionRow(
-            title = stringResource(R.string.audio_sync_model_title, model.sizeMb),
-            subtitle = when {
-                model.downloading -> stringResource(R.string.audio_sync_model_downloading, (model.progress * 100).toInt())
-                model.downloaded -> stringResource(R.string.audio_sync_model_ready)
-                model.error != null -> stringResource(R.string.audio_sync_model_failed)
-                else -> stringResource(R.string.audio_sync_model_description)
-            },
-            value = stringResource(if (model.downloaded) R.string.audio_sync_model_delete else R.string.audio_sync_model_download),
-            enabled = enabled && model.supported && !model.downloading,
-            onClick = {
-                if (model.downloaded) SubtitleSyncStatus.modelActions?.delete()
-                else SubtitleSyncStatus.modelActions?.download()
-            },
-        )
+        SpeechModelRow(enabled)
         var showSamplingDialog by remember { mutableStateOf(false) }
         SettingsActionRow(
             title = stringResource(R.string.audio_sync_sampling_title),
@@ -75,6 +60,27 @@ internal fun audioSyncSettingsItems(enabled: Boolean) {
             )
         }
     }
+}
+
+/** Downloads the English speech model, or takes it off the TV again. */
+@Composable
+internal fun SpeechModelRow(enabled: Boolean = true) {
+    val model by SubtitleSyncStatus.speechModel.collectAsStateWithLifecycle()
+    SettingsActionRow(
+        title = stringResource(R.string.audio_sync_model_title, model.sizeMb),
+        subtitle = when {
+            model.downloading -> stringResource(R.string.audio_sync_model_downloading, (model.progress * 100).toInt())
+            model.downloaded -> stringResource(R.string.audio_sync_model_ready)
+            model.error != null -> stringResource(R.string.audio_sync_model_failed)
+            else -> stringResource(R.string.audio_sync_model_description)
+        },
+        value = stringResource(if (model.downloaded) R.string.audio_sync_model_delete else R.string.audio_sync_model_download),
+        enabled = enabled && model.supported && !model.downloading,
+        onClick = {
+            if (model.downloaded) SubtitleSyncStatus.modelActions?.delete()
+            else SubtitleSyncStatus.modelActions?.download()
+        },
+    )
 }
 
 @Composable

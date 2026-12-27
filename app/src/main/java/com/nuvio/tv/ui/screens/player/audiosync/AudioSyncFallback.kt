@@ -39,6 +39,7 @@ import com.nuvio.tv.ui.screens.player.playingSubtitleEpisode
 import com.nuvio.tv.ui.screens.player.rememberAddonSubtitleSelection
 import com.nuvio.tv.ui.screens.player.setSubtitleDelayMs
 import com.nuvio.tv.ui.screens.player.audiosync.asr.AsrModel
+import com.nuvio.tv.ui.screens.player.audiosync.asr.SoundListener
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -652,6 +653,10 @@ internal object AudioSyncTaps {
     @Volatile
     private var active: AudioSubtitleSyncController? = null
 
+    /** Writes down what is said, while those subtitles are on. */
+    @Volatile
+    private var listener: SoundListener? = null
+
     fun attach(controller: AudioSubtitleSyncController) {
         active = controller
     }
@@ -660,29 +665,42 @@ internal object AudioSyncTaps {
         if (active === controller) active = null
     }
 
+    fun hear(listener: SoundListener) {
+        this.listener = listener
+    }
+
+    fun stopHearing(listener: SoundListener) {
+        if (this.listener === listener) this.listener = null
+    }
+
     /** Copies the audio of [sourceKey]'s stream while it is demuxed (look-ahead). */
     fun wrapExtractors(factory: ExtractorsFactory, sourceKey: String): ExtractorsFactory =
         AudioSyncExtractorsFactory(factory, object : AudioSampleSink {
             private fun current() = active?.takeIf { it.currentSourceKey == sourceKey }
+            private fun hearing() = listener?.takeIf { it.sourceKey == sourceKey }
 
-            override fun wantsSamples(format: Format): Boolean = current()?.wantsSamples(format) == true
+            override fun wantsSamples(format: Format): Boolean = current()?.wantsSamples(format) == true || hearing()?.wantsSamples(format) == true
 
             override fun onSample(format: Format, timeUs: Long, data: ByteArray, offset: Int, size: Int) {
-                current()?.onSample(format, timeUs, data, offset, size)
+                current()?.takeIf { it.wantsSamples(format) }?.onSample(format, timeUs, data, offset, size)
+                hearing()?.takeIf { it.wantsSamples(format) }?.onSample(format, timeUs, data, offset, size)
             }
 
             override fun onDiscontinuity() {
                 current()?.onDiscontinuity()
+                hearing()?.onDiscontinuity()
             }
         })
 
     /** Hears the player's own decoded audio where the look-ahead copy can't be decoded. */
     fun wrapAudioSink(sink: AudioSink): AudioSink = PlaybackAudioTap(sink, object : PlaybackPcmListener {
         override fun wantsPlaybackPcm(mediaTimeUs: Long, durationUs: Long): Boolean =
-            active?.wantsPlaybackPcm(mediaTimeUs, durationUs) == true
+            active?.wantsPlaybackPcm(mediaTimeUs, durationUs) == true || listener?.wantsPlaybackPcm(mediaTimeUs, durationUs) == true
 
         override fun onPlaybackPcm(mono: FloatArray, frames: Int, sampleRate: Int, mediaTimeUs: Long) {
-            active?.onPlaybackPcm(mono, frames, sampleRate, mediaTimeUs)
+            val durationUs = frames * 1_000_000L / sampleRate
+            active?.takeIf { it.wantsPlaybackPcm(mediaTimeUs, durationUs) }?.onPlaybackPcm(mono, frames, sampleRate, mediaTimeUs)
+            listener?.takeIf { it.wantsPlaybackPcm(mediaTimeUs, durationUs) }?.onPlaybackPcm(mono, frames, sampleRate, mediaTimeUs)
         }
     })
 }

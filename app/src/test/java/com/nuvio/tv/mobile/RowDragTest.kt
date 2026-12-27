@@ -108,7 +108,7 @@ class RowDragTest {
     }
 
     private fun page() {
-        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) { every { pictures } returns MutableStateFlow(emptyMap()) }
+        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) { every { pictures } returns MutableStateFlow(emptyMap()); every { lists } returns MutableStateFlow(emptyMap()); every { again } returns MutableStateFlow(0) }
         val rows = mockk<HomeRowsSetupViewModel>(relaxed = true) {
             every { this@mockk.rows } returns MutableStateFlow(emptyList())
             every { emptyRowIds } returns MutableStateFlow(emptySet())

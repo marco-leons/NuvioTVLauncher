@@ -26,6 +26,9 @@ internal class PlayerWatchingAids {
     var aiReady: Boolean? = null
     var aiCheck: Job? = null
     var translating: Job? = null
+    /** Writes down what is said, and the lines of it for a stream by its address. */
+    var listening: Job? = null
+    var fromSound: Pair<String, List<SubtitleSyncCue>>? = null
     /** The stream whose own subtitles are being waited for, to translate from. */
     var waitingFor: String? = null
     /** Lines already translated, by what was said, for [translatedFor]. */
@@ -49,7 +52,7 @@ private val PICTURE_SUBTITLES = setOf("sup", "sub", "idx")
 /** [subtitles] that hold readable text, the easiest to follow the story with first: [languages] in their order, then the rest. */
 internal fun readableSubtitles(subtitles: List<Subtitle>, languages: List<String>): List<Subtitle> =
     subtitles
-        .filterNot { it.isTranslated || addonSubtitleIsForced(it) || it.url.substringBefore('?').substringAfterLast('.').lowercase() in PICTURE_SUBTITLES }
+        .filterNot { it.isMadeHere || addonSubtitleIsForced(it) || it.url.substringBefore('?').substringAfterLast('.').lowercase() in PICTURE_SUBTITLES }
         .sortedBy { subtitle -> languages.indexOfFirst { PlayerSubtitleUtils.matchesLanguageCode(subtitle.lang, it) }.let { if (it < 0) languages.size else it } }
 
 /** The add-ons' subtitles to read the spoken lines from: in the language being spoken first, then English. */

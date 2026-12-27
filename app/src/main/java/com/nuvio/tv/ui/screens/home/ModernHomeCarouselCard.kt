@@ -87,6 +87,7 @@ import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.MonochromePosterPlaceholder
 import com.nuvio.tv.ui.components.TrailerPlayer
 import com.nuvio.tv.ui.components.LibraryMarker
+import com.nuvio.tv.ui.components.PosterRating
 import com.nuvio.tv.ui.components.WatchedMarker
 import com.nuvio.tv.ui.components.placeholderCardShimmer
 import com.nuvio.tv.ui.components.nuvioCardDepth
@@ -584,6 +585,7 @@ internal fun ModernCarouselCard(
                 )
             }
 
+            PosterRating(item.metaPreview)
             if (isWatched) {
                 WatchedShade(focused = shadeLifted?.value == true)
                 WatchedMarker(

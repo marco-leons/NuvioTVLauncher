@@ -7,6 +7,13 @@
 
     <string name="translated_subtitles">Translated Subtitles</string>
     <string name="translated_subtitles_sub">When there are no subtitles in your language, AI translates the ones there are while you watch. The lines and the title go to the AI you set up in Discover, with your own key, which can cost money.</string>
+    <string name="sound_subtitles">Subtitles From Sound</string>
+    <string name="sound_subtitles_sub">When an English video has no English subtitles, the TV can write down what is said while you watch. It is in the list of subtitles, needs the speech model, and is too much for a slow TV. Nothing is sent anywhere.</string>
+    <string name="sound_subtitles_name">From the Sound</string>
+    <string name="sound_subtitles_start">Listening. The first lines can come a little late.</string>
+    <string name="sound_subtitles_too_slow">This TV can\'t write as fast as they talk, so these subtitles stop here.</string>
+    <string name="sound_subtitles_failed">The subtitles from the sound stopped working.</string>
+    <string name="sound_subtitles_not_english">Subtitles from the sound only work for English.</string>
     <string name="translated_subtitles_name">Translated by AI</string>
     <string name="translated_subtitles_stopped">Translating the subtitles stopped. %1$s</string>
     <string name="translated_subtitles_nothing">The subtitles to translate from could not be read.</string>

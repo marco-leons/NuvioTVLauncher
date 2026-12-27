@@ -33,6 +33,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -42,6 +43,7 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.core.discover.DiscoverSliceGroup
 import com.nuvio.tv.core.discover.DiscoverSlices
+import com.nuvio.tv.core.discover.discoverRegionName
 import com.nuvio.tv.core.homerows.HomeRowFilter
 import com.nuvio.tv.core.homerows.HomeRowShow
 import com.nuvio.tv.core.homerows.HomeRowSort
@@ -82,6 +84,8 @@ internal fun AddOwnFilters(viewModel: AddRowViewModel) {
     val state by viewModel.preview.collectAsState()
     val added by viewModel.added.collectAsState()
     val filter = state.filter
+    val context = LocalContext.current
+    val more by remember { MORE_ROW_FILTERS.on(context) }.collectAsState()
     val names = filterNames(filter)
     val name = names.title
     val onHome = AddRowViewModel.filterRow(filter, name).sourceKey in added
@@ -99,11 +103,13 @@ internal fun AddOwnFilters(viewModel: AddRowViewModel) {
             FilterButton(stringResource(R.string.add_row_filter_show), HomeRowShow.entries.map { it to showName(it) }, filter.show) {
                 viewModel.setFilter(filter.copy(show = it))
             }
-            FilterButton(stringResource(R.string.discover_group_genre), listOf<Pair<String?, String>>(null to any) + names.genres, filter.genre) {
-                viewModel.setFilter(filter.copy(genre = it))
-            }
-            FilterButton(stringResource(R.string.add_row_filter_service), listOf<Pair<Int?, String>>(null to any) + names.services, filter.service) {
-                viewModel.setFilter(filter.copy(service = it))
+            if (more) MoreFilters(filter, names.genres, names.services, viewModel::setFilter) else {
+                FilterButton(stringResource(R.string.discover_group_genre), listOf<Pair<String?, String>>(null to any) + names.genres, filter.genre) {
+                    viewModel.setFilter(filter.copy(genre = it))
+                }
+                FilterButton(stringResource(R.string.add_row_filter_service), listOf<Pair<Int?, String>>(null to any) + names.services, filter.service) {
+                    viewModel.setFilter(filter.copy(service = it))
+                }
             }
             FilterButton(stringResource(R.string.add_row_filter_years), listOf<Pair<Pair<Int, Int>?, String>>(null to any) + names.years, filter.years) {
                 viewModel.setFilter(filter.copy(yearFrom = it?.first, yearTo = it?.second))
@@ -155,7 +161,7 @@ private fun Preview(state: AddRowPreview) = Box(Modifier.fillMaxWidth().height(P
 
 /** A filter with what it is set to; it opens the list to pick from. */
 @Composable
-private fun <T> FilterButton(label: String, choices: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
+internal fun <T> FilterButton(label: String, choices: List<Pair<T, String>>, selected: T, onPick: (T) -> Unit) {
     var open by remember { mutableStateOf(false) }
     val value = choices.firstOrNull { it.first == selected }?.second.orEmpty()
     MenuButton({ open = true }) { place, press -> NuvioActionButton("$label: $value", press, place, compact = true) }
@@ -188,6 +194,9 @@ private fun sortName(sort: HomeRowSort) = stringResource(
     }
 )
 
+/** What was picked of these, in their order; null for nothing. */
+private fun <T> List<Pair<T, String>>.namesOf(picked: List<T>): String? = filter { it.first in picked }.joinToString(", ") { it.second }.ifEmpty { null }
+
 private class FilterNames(
     val genres: List<Pair<String, String>>,
     val services: List<Pair<Int, String>>,
@@ -210,8 +219,9 @@ private fun filterNames(filter: HomeRowFilter): FilterNames {
         DiscoverSlices.inGroup(DiscoverSliceGroup.LANGUAGE).mapNotNull { it.titleArg }.map { code -> code to Locale(code).displayLanguage.replaceFirstChar(Char::titlecase) }.sortedBy { it.second }
     }
     val parts = listOfNotNull(
-        genres.firstOrNull { it.first == filter.genre }?.second,
-        services.firstOrNull { it.first == filter.service }?.second,
+        genres.namesOf(filter.genres),
+        services.namesOf(filter.services),
+        filter.country?.let { discoverRegionName(it, Locale.getDefault()) },
         years.firstOrNull { it.first == filter.years }?.second,
         languages.firstOrNull { it.first == filter.language }?.second,
         showName(filter.show).takeIf { filter.show != HomeRowShow.ALL },

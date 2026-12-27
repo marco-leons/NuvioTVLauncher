@@ -617,6 +617,7 @@ fun ContentCard(
                     )
                 }
 
+                PosterRating(item)
                 if (isWatched) {
                     WatchedShade(focused = isFocused)
                     WatchedMarker(

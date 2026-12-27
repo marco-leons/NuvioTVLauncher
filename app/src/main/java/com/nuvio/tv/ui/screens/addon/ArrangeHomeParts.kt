@@ -44,9 +44,14 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.core.homerows.HomeListRow
+import com.nuvio.tv.core.homerows.HomeRowShuffle
+import com.nuvio.tv.core.homerows.combinedWith
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rowDragHandle
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -85,8 +90,16 @@ internal fun NoRowMenu() = NuvioRowButton(onClick = {}, modifier = Modifier.alph
 }
 
 /** What can be done with a row besides moving it and turning it off; null for a row with nothing more. */
-internal class RowActions(val options: (() -> Unit)?, val rename: (() -> Unit)?, val sortApps: (() -> Unit)?, val remove: (() -> Unit)?) {
-    val any: Boolean get() = listOf(options, rename, sortApps, remove).any { it != null }
+internal class RowActions(
+    val options: (() -> Unit)?,
+    val rename: (() -> Unit)?,
+    val sortApps: (() -> Unit)?,
+    val shuffle: (() -> Unit)?,
+    val combine: (() -> Unit)?,
+    val takeApart: (() -> Unit)?,
+    val remove: (() -> Unit)?
+) {
+    val any: Boolean get() = listOf(options, rename, sortApps, shuffle, combine, takeApart, remove).any { it != null }
 }
 
 @Composable
@@ -96,6 +109,9 @@ internal fun RowMenu(item: CatalogOrderItem, actions: RowActions, onDismiss: () 
         R.string.home_rows_edit to actions.options,
         R.string.arrange_home_sort_apps to actions.sortApps,
         R.string.arrange_home_rename to actions.rename,
+        R.string.arrange_home_shuffle to actions.shuffle,
+        R.string.arrange_home_combine to actions.combine,
+        R.string.arrange_home_take_apart to actions.takeApart,
         R.string.add_row_remove to actions.remove
     ).filter { it.second != null }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
@@ -107,6 +123,38 @@ internal fun RowMenu(item: CatalogOrderItem, actions: RowActions, onDismiss: () 
                 modifier = if (index == 0) Modifier.focusRequester(first) else Modifier
             )
         }
+    }
+}
+
+/** How often [row] gets another order, or never. */
+@Composable
+internal fun ShuffleRowMenu(row: HomeListRow, onPick: (HomeRowShuffle?) -> Unit, onDismiss: () -> Unit) = NuvioChoiceMenu(
+    title = stringResource(R.string.arrange_home_shuffle),
+    choices = listOf(
+        NuvioChoice<HomeRowShuffle?>(null, stringResource(R.string.launcher_settings_off)),
+        NuvioChoice(HomeRowShuffle.DAILY, stringResource(R.string.arrange_home_shuffle_daily)),
+        NuvioChoice(HomeRowShuffle.WEEKLY, stringResource(R.string.arrange_home_shuffle_weekly))
+    ),
+    selected = row.shuffle,
+    onPick = { onPick(it); onDismiss() },
+    onDismiss = onDismiss
+)
+
+/** The other rows from lists and filters that fit in [row]; the one picked goes into it. */
+@Composable
+internal fun CombineRowMenu(row: HomeListRow, rows: List<HomeListRow>, onPick: (HomeListRow) -> Unit, onDismiss: () -> Unit) {
+    val first = remember { FocusRequester() }
+    val others = remember(row, rows) { rows.filter { it.id != row.id && row.combinedWith(it) != null } }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+    NuvioMenuDialog(
+        title = row.name,
+        subtitle = stringResource(if (others.isEmpty()) R.string.arrange_home_combine_none else R.string.arrange_home_combine_sub),
+        onDismiss = onDismiss
+    ) {
+        others.forEachIndexed { index, other ->
+            NuvioMenuRow(other.name, onClick = { onPick(other); onDismiss() }, modifier = if (index == 0) Modifier.focusRequester(first) else Modifier)
+        }
+        if (others.isEmpty()) NuvioMenuRow(stringResource(R.string.action_close), onClick = onDismiss, modifier = Modifier.focusRequester(first))
     }
 }
 

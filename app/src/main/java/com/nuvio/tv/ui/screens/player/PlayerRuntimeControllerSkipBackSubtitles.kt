@@ -80,7 +80,7 @@ private fun PlayerRuntimeController.subtitleForSkipBack(): Pair<TrackInfo?, Subt
     for (target in targets) {
         val index = findBestInternalSubtitleTrackIndex(state.subtitleTracks, listOf(target), normalOnly = true, selectedAudioTrack = audio)
         state.subtitleTracks.getOrNull(index)?.let { return it to null }
-        state.addonSubtitles.firstOrNull { !it.isTranslated && !addonSubtitleIsForced(it) && PlayerSubtitleUtils.matchesLanguageCode(it.lang, target) }
+        state.addonSubtitles.firstOrNull { !it.isMadeHere && !addonSubtitleIsForced(it) && PlayerSubtitleUtils.matchesLanguageCode(it.lang, target) }
             ?.let { return null to it }
     }
     return null

@@ -139,7 +139,7 @@ class AddRowViewModel @Inject constructor(
     fun setFilter(filter: HomeRowFilter) {
         previewJob?.cancel()
         // The service's titles differ from country to country, so the row remembers which one it was made for.
-        val wanted = filter.copy(region = if (filter.service == null) null else filter.region ?: discoverRegion().takeIf { it.length == 2 })
+        val wanted = filter.copy(region = if (filter.services.isEmpty()) null else filter.region ?: discoverRegion().takeIf { it.length == 2 })
         _preview.update { it.copy(filter = wanted, loading = true, failed = false) }
         previewJob = viewModelScope.launch {
             delay(FILTER_MS)
