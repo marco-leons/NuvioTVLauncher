@@ -103,9 +103,9 @@ internal class VodNetworkStorage(context: Context, private val id: String) {
     fun open(uri: Uri): Reader = Reader(folder().openForRead(path(uri)))
 
     /** A remote file stays open during a transfer, seek, or metadata read. */
-    internal class Reader(private val file: File) : AutoCloseable {
+    internal class Reader(private val file: File) : ServedFile {
         private val closed = AtomicBoolean()
-        val size = try { file.length } catch (e: Exception) {
+        override val size = try { file.length } catch (e: Exception) {
             runCatching { file.close() }
             throw e
         }
@@ -121,7 +121,7 @@ internal class VodNetworkStorage(context: Context, private val id: String) {
             override fun close() = this@Reader.close()
         }
 
-        fun stream(start: Long, length: Long): InputStream = BufferedInputStream(object : InputStream() {
+        override fun stream(start: Long, length: Long): InputStream = BufferedInputStream(object : InputStream() {
             private var position = start
             private var remaining = length
 

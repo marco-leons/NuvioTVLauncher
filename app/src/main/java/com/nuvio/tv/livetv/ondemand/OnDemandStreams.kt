@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.ondemand
 
 import android.content.Context
 import com.nuvio.tv.core.network.NetworkResult
+import com.nuvio.tv.core.ownfiles.OwnFileStreams
 import com.nuvio.tv.core.tmdb.TmdbService
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.AddonStreams
@@ -107,9 +108,11 @@ object OnDemandStreams {
         title: String,
         year: String?
     ): Flow<NetworkResult<List<AddonStreams>>> {
+        // With your own copy first, if you have the title.
+        val streams = OwnFileStreams.withOwnFiles(context, source, type, videoId, season, episode)
         val entry = runCatching {
             EntryPointAccessors.fromApplication(context.applicationContext, OnDemandEntryPoint::class.java)
-        }.getOrNull() ?: return source
+        }.getOrNull() ?: return streams
         // Your provider's copies, and where they go in the list (their tab, left to right): set
         // in Live TV settings, last by default. The picker shows the translated group name;
         // the stable key stays GROUP_NAME for the comparisons.
@@ -123,7 +126,7 @@ object OnDemandStreams {
             if (found.isNotEmpty()) emit(found to position)
         }
         val label = SourceLookupReport.label(type, season, episode)
-        return combineResults(source, onDemand, displayName) { reason ->
+        return combineResults(streams, onDemand, displayName) { reason ->
             SourceLookupReport.record(label, "On Demand only: $reason")
         }
     }

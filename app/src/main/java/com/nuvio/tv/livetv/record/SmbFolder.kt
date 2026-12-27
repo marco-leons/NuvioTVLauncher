@@ -272,6 +272,16 @@ class SmbFolder(val config: NetworkFolderConfig) : Closeable {
             .map { it.fileName }
     }
 
+    /** One file or folder in a folder. */
+    class Entry(val name: String, val isFolder: Boolean, val size: Long)
+
+    /** Everything in the folder [rel]. Throws when it isn't there. */
+    fun list(rel: String): List<Entry> = call { d ->
+        d.list(p(rel)).filter { it.fileName != "." && it.fileName != ".." }.map {
+            Entry(it.fileName, (it.fileAttributes and FileAttributes.FILE_ATTRIBUTE_DIRECTORY.value) != 0L, it.endOfFile)
+        }
+    }
+
     /** The folder [rel], only if it's empty (a show's folder once its last episode is deleted). */
     fun deleteFolderIfEmpty(rel: String) = call { d ->
         if (folderThere(d, p(rel)) && d.list(p(rel)).none { it.fileName != "." && it.fileName != ".." }) d.rmdir(p(rel), false)
@@ -457,8 +467,8 @@ class SmbFolder(val config: NetworkFolderConfig) : Closeable {
             return h to null
         }
 
-        /** A problem with the network folder, in plain words for the screen, in the user's language. */
-        fun describe(context: Context, e: Throwable, config: NetworkFolderConfig): String {
+        /** A problem with the network folder, in plain words for the screen, in the user's language. [reading]: nothing is saved in it. */
+        fun describe(context: Context, e: Throwable, config: NetworkFolderConfig, reading: Boolean = false): String {
             val host = config.activeHost
             var t: Throwable? = e
             while (t != null) {
@@ -470,8 +480,8 @@ class SmbFolder(val config: NetworkFolderConfig) : Closeable {
                         NtStatus.STATUS_ACCOUNT_DISABLED -> context.getString(R.string.iptv_network_account_disabled, host)
                         NtStatus.STATUS_PASSWORD_EXPIRED -> context.getString(R.string.iptv_network_password_expired, host)
                         NtStatus.STATUS_BAD_NETWORK_NAME -> context.getString(R.string.iptv_network_no_share, config.share, host)
-                        NtStatus.STATUS_ACCESS_DENIED -> context.getString(R.string.iptv_network_access_denied)
-                        NtStatus.STATUS_OBJECT_PATH_NOT_FOUND, NtStatus.STATUS_OBJECT_NAME_NOT_FOUND -> context.getString(R.string.iptv_network_folder_not_found)
+                        NtStatus.STATUS_ACCESS_DENIED -> context.getString(if (reading) R.string.own_files_denied else R.string.iptv_network_access_denied)
+                        NtStatus.STATUS_OBJECT_PATH_NOT_FOUND, NtStatus.STATUS_OBJECT_NAME_NOT_FOUND -> context.getString(if (reading) R.string.own_files_missing else R.string.iptv_network_folder_not_found)
                         NtStatus.STATUS_DISK_FULL -> context.getString(R.string.iptv_network_disk_full)
                         NtStatus.STATUS_NOT_SUPPORTED -> context.getString(R.string.iptv_network_smb_unsupported, host)
                         else -> context.getString(R.string.iptv_network_said_no, host, t.status.toString())

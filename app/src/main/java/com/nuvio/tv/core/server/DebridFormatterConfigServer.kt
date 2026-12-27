@@ -133,7 +133,9 @@ class DebridFormatterConfigServer(
             context: Context? = null,
             logoProvider: (() -> ByteArray?)? = null,
             startPort: Int = 8090,
-            maxAttempts: Int = 10
+            maxAttempts: Int = 10,
+            /** False: another server answers for it, so it takes no port of its own. */
+            listen: Boolean = true
         ): DebridFormatterConfigServer? {
             for (port in startPort until startPort + maxAttempts) {
                 try {
@@ -144,7 +146,7 @@ class DebridFormatterConfigServer(
                         logoProvider = logoProvider,
                         port = port
                     )
-                    server.start(SOCKET_READ_TIMEOUT, false)
+                    if (listen) server.start(SOCKET_READ_TIMEOUT, false)
                     return server
                 } catch (e: Exception) {
                 }

@@ -31,6 +31,20 @@ class StreamAutoPlaySelectorTest {
     }
 
     @Test
+    fun `your own files come before the watched addon, and play when only installed addons may`() {
+        val mine = addonStreams("My Files", stream("My Files", url = "http://localhost/up.mkv", bingeGroup = "nuvio-own-files"))
+        val addonA = addonStreams("AddonA", stream("AddonA", url = "http://a/up.mkv"))
+        val ordered = StreamAutoPlaySelector.orderAddonStreams(listOf(addonA, mine), installedOrder = listOf("AddonA"), firstAddonName = "AddonA")
+        assertEquals(listOf(mine, addonA), ordered)
+        val picked = StreamAutoPlaySelector.selectAutoPlayStream(
+            streams = ordered.flatMap { it.streams }, mode = StreamAutoPlayMode.FIRST_STREAM, regexPattern = "",
+            source = StreamAutoPlaySource.INSTALLED_ADDONS_ONLY, installedAddonNames = setOf("AddonA"),
+            selectedAddons = setOf("AddonA"), selectedPlugins = emptySet()
+        )
+        assertEquals("http://localhost/up.mkv", picked?.url)
+    }
+
+    @Test
     fun `orderAddonStreams puts the watched addon before installed order and servers`() {
         val server = addonStreams("Server")
         val addonA = addonStreams("AddonA")

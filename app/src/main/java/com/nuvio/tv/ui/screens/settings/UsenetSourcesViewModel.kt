@@ -228,19 +228,27 @@ class UsenetSourcesViewModel @Inject constructor(
         closeTune()
     }
 
+    private fun newServer(profileId: Int, listen: Boolean = true): UsenetSourcesConfigServer? {
+        val localized = UsenetSourcesWebPage.localized(context)
+        val logo by lazy { context.readAppLogoBytes() }
+        return UsenetSourcesConfigServer.startOnAvailablePort(
+            setup = PhoneSetup(profileId),
+            page = { UsenetSourcesWebPage.html(localized) },
+            text = localized::getString,
+            logo = { logo },
+            listen = listen
+        )
+    }
+
+    /** The phone page for Settings on Your Computer, or null while the sources can't be read. */
+    fun computerPage(): UsenetSourcesConfigServer? = state.value.takeIf { it.loaded }?.let { newServer(it.profileId, listen = false) }
+
     fun startPhoneSetup(add: String? = null) {
         val current = state.value
         if (!current.loaded) return
         val ip = DeviceIpAddress.get(context) ?: return toast(R.string.error_network_required)
         stopPhoneSetup()
-        val localized = UsenetSourcesWebPage.localized(context)
-        val logo by lazy { context.readAppLogoBytes() }
-        val server = UsenetSourcesConfigServer.startOnAvailablePort(
-            setup = PhoneSetup(current.profileId),
-            page = { UsenetSourcesWebPage.html(localized) },
-            text = localized::getString,
-            logo = { logo }
-        ) ?: return toast(R.string.error_server_ports_unavailable)
+        val server = newServer(current.profileId) ?: return toast(R.string.error_server_ports_unavailable)
         phoneServer = server
         val url = "http://$ip:${server.listeningPort}/?t=${server.token}" +
             (add?.let { "&${UsenetSourcesConfigServer.ADD_PARAM}=$it" } ?: "")

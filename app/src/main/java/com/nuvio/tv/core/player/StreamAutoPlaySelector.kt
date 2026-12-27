@@ -1,6 +1,7 @@
 package com.nuvio.tv.core.player
 
 import com.nuvio.tv.core.build.AppFeaturePolicy
+import com.nuvio.tv.core.ownfiles.isOwnFile
 import com.nuvio.tv.core.usenet.BuiltInUsenetService
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.data.local.StreamAutoPlaySource
@@ -18,6 +19,9 @@ object StreamAutoPlaySelector {
         firstAddonName: String? = null
     ): List<AddonStreams> {
         if (streams.isEmpty()) return streams
+        // Your own files come before everything else.
+        val (own, others) = streams.partition { group -> group.streams.any { it.isOwnFile } }
+        if (own.isNotEmpty()) return own + orderAddonStreams(others, installedOrder, preferredNames, firstAddonName)
         // The On Demand tab goes where it's set in Live TV settings (first, after
         // the first addon, or last), not wherever sorting by installed addons would put it.
         val onDemand = streams.firstOrNull { it.addonName == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME }
@@ -146,7 +150,7 @@ object StreamAutoPlaySelector {
             sourceName(stream) in installedAddonNames || sourceName(stream) == BuiltInUsenetService.GROUP_NAME
         val sourceScopedStreams = when (effectiveSource) {
             StreamAutoPlaySource.ALL_SOURCES -> streams
-            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || isAddonStream(it) }
+            StreamAutoPlaySource.INSTALLED_ADDONS_ONLY -> streams.filter { it.serverTarget != null || it.isOwnFile || isAddonStream(it) }
             StreamAutoPlaySource.ENABLED_PLUGINS_ONLY -> streams.filter { !isAddonStream(it) }
         }.filterNot { com.nuvio.tv.data.local.BadStreamLinks.isBad(it) }.filterNot {
             // Provider copies (📡 On Demand) aren't picked automatically, except to
@@ -157,7 +161,7 @@ object StreamAutoPlaySelector {
                 preferredBingeGroup?.trim() != com.nuvio.tv.livetv.ondemand.OnDemandStreams.BINGE_GROUP
         }
         val candidateStreams = sourceScopedStreams.filter { stream ->
-            if (stream.serverTarget != null) {
+            if (stream.serverTarget != null || stream.isOwnFile) {
                 true
             } else if (isAddonStream(stream)) {
                 selectedAddons.isEmpty() || sourceName(stream) in selectedAddons
