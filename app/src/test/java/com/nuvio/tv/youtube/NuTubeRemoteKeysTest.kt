@@ -44,6 +44,7 @@ import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.sites.site
 import dagger.hilt.android.EntryPointAccessors
 import io.mockk.every
 import io.mockk.mockk
@@ -229,15 +230,16 @@ class NuTubeRemoteKeysTest {
         assertEquals("Search", focused())
         press(Key.DirectionRight)
         assertEquals("Home", focused())
+        val tabs = YtTab.entries.count { it.site == null } // The other sites are off until switched on
         val names = mutableListOf<String>()
-        repeat(YtTab.entries.size + 1) { // And Multiview, after the tabs
+        repeat(tabs + 1) { // And Multiview, after the tabs
             press(Key.DirectionRight)
             names += focused()
         }
         assertEquals("every tab, Multiview, then the profile: $names", profile, focusedBounds())
-        assertEquals(YtTab.entries.size + 1, names.distinct().size)
+        assertEquals(tabs + 1, names.distinct().size)
         // And back, through the tabs that had scrolled out of sight.
-        press(Key.DirectionLeft, times = YtTab.entries.size + 2)
+        press(Key.DirectionLeft, times = tabs + 2)
         assertEquals("Search", focused())
     }
 

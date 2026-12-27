@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -54,6 +55,12 @@ import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.mobileSp
+import com.nuvio.tv.podcast.PODCAST_SEARCH_SHOWN
+import com.nuvio.tv.podcast.PODCAST_SEARCH_SHOWN_ALL
+import com.nuvio.tv.podcast.PodcastRow
+import com.nuvio.tv.podcast.PodcastShow
+import com.nuvio.tv.podcast.rememberPodcastSearch
+import com.nuvio.tv.podcast.rememberPodcastsOn
 import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN
 import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN_ALL
 import com.nuvio.tv.radio.RadioStationRow
@@ -70,6 +77,7 @@ internal fun MusicSearchScreen(
     onLoadMore: () -> Unit,
     /** A radio station was started: show Now Playing. */
     onStationPlayed: () -> Unit,
+    onOpenPodcast: (PodcastShow) -> Unit,
     modifier: Modifier = Modifier,
     /** The picked filter, and the magnifier Up goes to from the filters. */
     filterFocus: FocusRequester = remember { FocusRequester() },
@@ -84,9 +92,17 @@ internal fun MusicSearchScreen(
 
     // Radio Stations is a filter of its own: Music's others are YouTube Music's.
     var stationsOnly by remember { mutableStateOf(false) }
+    var podcastsOnly by remember { mutableStateOf(false) }
     val stations = rememberRadioSearch(
-        state.query, active = (stationsOnly || state.filter == SearchFilter.ALL),
+        state.query, active = stationsOnly || (!podcastsOnly && state.filter == SearchFilter.ALL),
         limit = if (stationsOnly) RADIO_SEARCH_SHOWN_ALL else RADIO_SEARCH_SHOWN
+    )
+    // So is Podcasts, when they are turned on.
+    val podcastsOn = rememberPodcastsOn()
+    val ownFilter = stationsOnly || podcastsOnly
+    val podcasts = rememberPodcastSearch(
+        state.query, active = podcastsOn && (podcastsOnly || (!stationsOnly && state.filter == SearchFilter.ALL)),
+        limit = if (podcastsOnly) PODCAST_SEARCH_SHOWN_ALL else PODCAST_SEARCH_SHOWN
     )
 
     val listState = rememberLazyListState()
@@ -110,13 +126,15 @@ internal fun MusicSearchScreen(
             SearchFilter.entries.forEach { filter ->
                 MusicSubTab(
                     label = stringResource(filter.nameRes),
-                    selected = !stationsOnly && state.filter == filter,
-                    onClick = { stationsOnly = false; onFilterChange(filter) },
-                    modifier = if (!stationsOnly && state.filter == filter) Modifier.focusRequester(filterFocus) else Modifier
+                    selected = !ownFilter && state.filter == filter,
+                    onClick = { stationsOnly = false; podcastsOnly = false; onFilterChange(filter) },
+                    modifier = if (!ownFilter && state.filter == filter) Modifier.focusRequester(filterFocus) else Modifier
                 )
             }
-            MusicSubTab(stringResource(R.string.radio_stations), selected = stationsOnly, onClick = { stationsOnly = true },
+            MusicSubTab(stringResource(R.string.radio_stations), selected = stationsOnly, onClick = { stationsOnly = true; podcastsOnly = false },
                 modifier = if (stationsOnly) Modifier.focusRequester(filterFocus) else Modifier)
+            if (podcastsOn) MusicSubTab(stringResource(R.string.podcasts), selected = podcastsOnly, onClick = { podcastsOnly = true; stationsOnly = false },
+                modifier = if (podcastsOnly) Modifier.focusRequester(filterFocus) else Modifier)
         }
 
         Spacer(Modifier.height(14.dp))
@@ -124,14 +142,21 @@ internal fun MusicSearchScreen(
         when {
             // Addon answers can arrive before YouTube's; show them instead of hiding the list.
             // Stations come from Radio's own search, so they show whatever YouTube Music says.
-            stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
+            podcasts.isNotEmpty() && podcastsOnly -> LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                items(podcasts, key = { "p:${it.id}" }) { PodcastRow(it, onOpenPodcast) }
+            }
+            stations.isNotEmpty() && !podcastsOnly && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ -> RadioStationRow(stations, index, onStationPlayed) }
             }
-            stationsOnly -> MusicEmptyState(
+            ownFilter -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_no_results),
                 message = stringResource(R.string.music_search_no_match, state.query),
                 modifier = Modifier.weight(1f)
@@ -291,6 +316,12 @@ internal fun MusicSearchScreen(
                                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ ->
                                     RadioStationRow(stations, index, onStationPlayed)
                                 }
+                            }
+                            if (podcasts.isNotEmpty()) {
+                                item(key = "search-podcasts-header") {
+                                    SearchGroupHeader(stringResource(R.string.podcasts)) { podcastsOnly = true }
+                                }
+                                items(podcasts, key = { "p:${it.id}" }) { PodcastRow(it, onOpenPodcast) }
                             }
                         } else {
                             itemsIndexed(

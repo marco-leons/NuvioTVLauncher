@@ -141,6 +141,11 @@ Everything since 1.3.0-beta.1.
 - Age Limits (Experimental > Settings): a profile with a limit no longer sees titles above it, or titles without a US rating, on Home, Search, Library, Calendar, Discover and On Demand, and can't open or play them from a link. Leaving that profile asks for the Parental Controls PIN.
 - Experimental: everyone in a Watch Party can pick a title and vote, and the host plays the winner. Off by default.
 - Experimental: Badges for shows and film series you have finished. Off by default.
+- Experimental: Trailers in a Row, a button in Discover that plays trailers of popular films and series one after another. Down is the next one, Up the one before, OK opens the title. Off by default.
+- Experimental: nuTube can have tabs for Dailymotion, Kick and the Internet Archive, each with its own search. Kick shows the channels you opened before. Old films, series and cartoons from the Internet Archive play in Nuvio's own player. Off by default.
+- Experimental: Public TV in On Demand, also without a playlist: live channels of public broadcasters from 17 countries and world news, and newest programs from Germany, Austria and Switzerland. Only channels that play where you are are shown. Off by default.
+- Experimental: a Free Channels tab on the Public TV page, with channels like Red Bull TV and Bloomberg TV. Off by default.
+- Experimental: a Results tab on the page of a past Formula 1 race, with the order, tyres, fastest laps and pit stops. Off by default.
 
 ## 1.3.0-beta.1
 

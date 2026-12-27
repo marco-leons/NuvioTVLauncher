@@ -97,6 +97,18 @@ fun OnDemandHomeScreen(
     trailers: OnDemandTrailers? = null,
     viewModel: OnDemandViewModel = hiltViewModel()
 ) {
+    // Public TV (Experimental): a page of its own, and all there is to show without a playlist's films and series.
+    val publicTv = com.nuvio.tv.livetv.publictv.rememberPublicTvOn()
+    val hasOwn by viewModel.repository.hasContent.collectAsStateWithLifecycle()
+    var publicTvOpen by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    if (publicTv && (publicTvOpen || !hasOwn)) {
+        com.nuvio.tv.livetv.publictv.PublicTvScreen(
+            onPlay = { onPlay(it.address, it.title, it.type, null, it.id, it.title, null, null, null) },
+            onBack = if (hasOwn) ({ publicTvOpen = false }) else null
+        )
+        return
+    }
+    val openPublicTv: (() -> Unit)? = if (publicTv) ({ publicTvOpen = true }) else null
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val state by viewModel.home.collectAsStateWithLifecycle()
@@ -484,6 +496,7 @@ fun OnDemandHomeScreen(
                         onMovies = { switchTo(VodKind.MOVIE) },
                         onSeries = { switchTo(VodKind.SERIES) },
                         onDownloads = openDownloads,
+                        onPublicTv = openPublicTv,
                         downloadsFocus = downloadsFocus,
                         tidyOn = tidyOn,
                         onTidy = { viewModel.setTidy(!tidyOn) },
@@ -697,6 +710,7 @@ fun OnDemandHomeScreen(
                 Spacer(Modifier.size(6.dp))
             }
             KindTab(stringResource(R.string.iptv_od_downloads), selected = false, modifier = Modifier.focusRequester(downloadsFocus), onClick = openDownloads)
+            if (openPublicTv != null) KindTab(stringResource(R.string.video_public_tv), selected = false, onClick = openPublicTv)
             TopButton(Icons.Default.Search, stringResource(R.string.nav_search), Modifier.focusRequester(searchFocus), onClick = openSearch)
             TopButton(Icons.Default.Settings, stringResource(R.string.mui_od_settings), gear.modifier, onClick = gear.onClick)
         }

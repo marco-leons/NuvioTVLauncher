@@ -57,7 +57,7 @@ sealed interface PlayTarget {
         override fun at(positionMs: Long) = copy(positionMs = positionMs)
     }
 
-    /** One song of [Music]. */
+    /** One song of [Music]. [uri]: where it plays from, for a podcast's episode. */
     @Serializable
-    data class Track(val id: String, val title: String, val artist: String = "", val art: String? = null, val duration: String? = null)
+    data class Track(val id: String, val title: String, val artist: String = "", val art: String? = null, val duration: String? = null, val uri: String? = null)
 }

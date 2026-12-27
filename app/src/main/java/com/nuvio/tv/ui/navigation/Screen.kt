@@ -96,6 +96,11 @@ sealed class Screen(val route: String) {
         fun createRoute(login: String, name: String): String =
             "player/twitch/$login/live?name=" + URLEncoder.encode(name, "UTF-8").replace("+", "%20")
     }
+    /** Another site's video in that site's own web player (youtube/sites). Four parts, as [TwitchPlayer]. */
+    data object SitePlayer : Screen("player/site/{site}/{id}?name={name}") {
+        fun createRoute(site: String, id: String, name: String): String =
+            "player/site/$site/${URLEncoder.encode(id, "UTF-8")}?name=" + URLEncoder.encode(name, "UTF-8").replace("+", "%20")
+    }
     data object Player : Screen("player/{streamUrl}/{title}?streamName={streamName}&year={year}&headers={headers}&contentId={contentId}&contentType={contentType}&contentName={contentName}&poster={poster}&backdrop={backdrop}&logo={logo}&videoId={videoId}&season={season}&episode={episode}&episodeTitle={episodeTitle}&bingeGroup={bingeGroup}&autoPlayNav={autoPlayNav}&returnToDetailOnBack={returnToDetailOnBack}&returnToHomeOnBack={returnToHomeOnBack}&filename={filename}&videoHash={videoHash}&videoSize={videoSize}&startFromBeginning={startFromBeginning}&addonName={addonName}&addonLogo={addonLogo}&streamDescription={streamDescription}&infoHash={infoHash}&fileIdx={fileIdx}&sources={sources}&contentLanguage={contentLanguage}&cloudSessionToken={cloudSessionToken}&launchStartedAtMs={launchStartedAtMs}&profileId={profileId}&audioDelayMs={audioDelayMs}&audioDelayLanguage={audioDelayLanguage}&youtubeLive={youtubeLive}&fromLinkCache={fromLinkCache}&streamType={streamType}&clearKeys={clearKeys}") {
         private fun encode(value: String): String =
             URLEncoder.encode(value, "UTF-8").replace("+", "%20")
@@ -266,6 +271,7 @@ sealed class Screen(val route: String) {
     data object DiscoverPicker : Screen("discover_picker")
     data object DiscoverTaste : Screen("discover_taste")
     data object DiscoverQuickStart : Screen("discover_quick_start")
+    data object DiscoverTrailers : Screen("discover_trailers")
     data object DiscoverWords : Screen("discover_words")
     data object DiscoverMix : Screen("discover_mix/{mixId}?play={play}") {
         fun createRoute(mixId: String, play: Boolean = false): String =

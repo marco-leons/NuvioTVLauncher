@@ -9,6 +9,8 @@ import com.nuvio.tv.music.spotifyweb.SPOTIFY_LIKED
 import com.nuvio.tv.music.spotifyweb.SpotifyLibrary
 import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import com.nuvio.tv.music.spotifyweb.SpotifyToken
+import com.nuvio.tv.songfilter.SongFilters
+import com.nuvio.tv.songfilter.SongFinder
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -99,12 +101,16 @@ class MusicSpotifyStore internal constructor(private val library: MusicRuntime) 
         file(context).delete()
     }
 
-    /** Opens the page of [browseId] ([SPOTIFY_PAGE_PREFIX] and an id). Its caller closes it. */
+    /** Opens the page of [browseId]: [SPOTIFY_PAGE_PREFIX] and an id, or the songs of Discover's filters ([SongFilters.pageId]). Its caller closes it. */
     internal fun open(context: Context, browseId: String): MusicSpotifyPage {
         val app = context.applicationContext
-        val spotify = spotify(app)
-        return MusicSpotifyPage(scope, matcher(app), PlayerQueue(app)) { onPage -> spotify.tracks(browseId.removePrefix(SPOTIFY_PAGE_PREFIX), onPage) }
-            .also { it.load() }
+        val page = if (browseId.startsWith(SongFilters.PAGE_PREFIX)) {
+            MusicSpotifyPage(scope, matcher(app), PlayerQueue(app)) { onPage -> SongFinder.find(SongFilters.ofPage(browseId)).also { onPage(it) } }
+        } else {
+            val spotify = spotify(app)
+            MusicSpotifyPage(scope, matcher(app), PlayerQueue(app)) { onPage -> spotify.tracks(browseId.removePrefix(SPOTIFY_PAGE_PREFIX), onPage) }
+        }
+        return page.also { it.load() }
     }
 
     private inner class PlayerQueue(private val app: Context) : MusicSpotifyPage.Queue {

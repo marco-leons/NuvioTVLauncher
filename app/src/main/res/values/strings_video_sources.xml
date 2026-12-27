@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Experimental's Video section: more sites in nuTube, Public TV in On Demand, Formula 1 results, trailers in a row -->
+<resources>
+    <string name="experimental_section_video">Video</string>
+    <string name="video_trailers">Trailers in a Row</string>
+    <string name="video_trailers_sub">A button in Discover that plays trailers of popular films and series one after another.</string>
+    <string name="video_trailers_hint">Down for the next one, Up for the one before, OK to open it</string>
+    <string name="video_trailers_hint_touch">Swipe up for the next one, down for the one before, tap to open it</string>
+    <string name="video_trailers_over">No more trailers</string>
+    <string name="video_trailers_over_sub">Nothing more was found. Check your connection if none played.</string>
+    <string name="video_dailymotion" translatable="false">Dailymotion</string>
+    <string name="video_dailymotion_sub">A tab in nuTube with popular Dailymotion videos. Search there to search Dailymotion.</string>
+    <string name="video_kick" translatable="false">Kick</string>
+    <string name="video_kick_sub">A tab in nuTube for Kick channels. Search a channel\'s name to open it, and it stays on the tab.</string>
+    <string name="video_kick_channels">My Channels</string>
+    <string name="video_kick_empty">No Kick channels yet</string>
+    <string name="video_kick_empty_sub">Search a channel\'s name to open it. It stays here for next time.</string>
+    <string name="video_kick_remove">Remove from My Channels</string>
+    <string name="video_archive" translatable="false">Internet Archive</string>
+    <string name="video_archive_sub">A tab in nuTube with old films, series and cartoons that are free to watch.</string>
+    <string name="video_archive_films">Feature Films</string>
+    <string name="video_archive_tv">Classic TV</string>
+    <string name="video_archive_cartoons">Classic Cartoons</string>
+    <string name="video_archive_silent">Silent Films</string>
+    <string name="video_archive_prelinger">Films from the Prelinger Archives</string>
+    <string name="video_trending">Popular Now</string>
+    <string name="video_short_films">Short Films</string>
+    <string name="video_tv">TV</string>
+    <string name="video_technology">Technology</string>
+    <string name="video_travel">Travel</string>
+    <string name="video_views">%1$s views</string>
+    <string name="video_nothing_plays">There is no video in this one that can be played.</string>
+    <string name="video_pointer_sub">For the site\'s own buttons, like a question about cookies.</string>
+    <string name="video_public_tv">Public TV</string>
+    <string name="video_public_tv_sub">Live channels of public broadcasters by country, in On Demand. Works without a playlist.</string>
+    <string name="video_free_channels">Free Channels</string>
+    <string name="video_free_channels_sub">Other channels that are free to watch, on a tab of the Public TV page.</string>
+    <string name="public_tv_news">World News</string>
+    <string name="public_tv_free">Free Channels</string>
+    <string name="public_tv_live">Live Now</string>
+    <string name="public_tv_programs">Newest Programs</string>
+    <string name="public_tv_found">Programs Found</string>
+    <string name="public_tv_search">Search programs</string>
+    <string name="public_tv_credit">List of programs: MediathekViewWeb. The videos come from the broadcasters.</string>
+    <string name="public_tv_nothing">Nothing plays here right now</string>
+    <string name="public_tv_nothing_sub">These channels are off the air, or only for people in their own country.</string>
+    <string name="public_tv_nothing_found">Nothing found</string>
+    <string name="public_tv_nothing_found_sub">Try other words.</string>
+    <string name="video_f1">Formula 1 Results</string>
+    <string name="video_f1_sub">A Results tab on the page of a past race: who finished where, tyres, fastest laps and pit stops.</string>
+    <string name="f1_results">Results</string>
+    <string name="f1_driver">Driver</string>
+    <string name="f1_time">Time</string>
+    <string name="f1_grid">Start</string>
+    <string name="f1_stops">Stops</string>
+    <string name="f1_tyres">Tyres</string>
+    <string name="f1_fastest_laps">Fastest Laps</string>
+    <string name="f1_fastest_stops">Fastest Pit Stops</string>
+    <string name="f1_lap">Lap %1$d</string>
+    <string name="f1_seconds">%1$s s</string>
+</resources>

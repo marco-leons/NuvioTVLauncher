@@ -22,6 +22,8 @@ import com.nuvio.tv.livetv.multiview.MultiviewQueue
 import com.nuvio.tv.livetv.multiview.NuTubePanes
 import com.nuvio.tv.mobile.rememberMultiviewOffered
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.sites.KickChannels
+import com.nuvio.tv.youtube.sites.SiteCardMenu
 import com.nuvio.tv.youtube.twitch.TwitchCardMenu
 
 /** What opens over the nuTube page: a card's menu, its download sheet, and the Shorts player. */
@@ -34,7 +36,15 @@ internal fun YouTubePageOverlays(viewModel: YouTubeViewModel, onPlay: (YtItem) -
     cardMenu?.takeIf { it.item.twitchId != null }?.let { open ->
         TwitchCardMenu(open.item, onOpen = { viewModel.openCard(open.item, emptyList(), onPlay) }, onClose = { viewModel.closeMenu() })
     }
-    cardMenu?.takeIf { it.item.twitchId == null }?.let { open ->
+    cardMenu?.item?.let { item ->
+        item.site?.let { ref ->
+            SiteCardMenu(
+                item, ref, onOpen = { viewModel.openCard(item, emptyList(), onPlay) },
+                onForget = { KickChannels.remove(context, ref.id); viewModel.refreshNow() }, onClose = { viewModel.closeMenu() }
+            )
+        }
+    }
+    cardMenu?.takeIf { it.item.twitchId == null && it.item.site == null }?.let { open ->
         YouTubeItemMenuDialog(
             menu = open,
             onClose = { viewModel.closeMenu() },

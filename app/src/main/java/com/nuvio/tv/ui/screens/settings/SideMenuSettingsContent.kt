@@ -181,7 +181,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         if (SideMenuPages.MUSIC !in hidden) add("MUSIC" to musicLabel)
         if (s.showInSidebar) add("LIVE_TV" to stringResource(R.string.iptv_settings_live_tv))
         if (sportsSettings.showInSidebar) add("SPORTS" to stringResource(R.string.iptv_settings_sports))
-        if (s.onDemandEnabled && s.onDemandInSidebar && onDemandHas) add("ON_DEMAND" to stringResource(R.string.iptv_settings_on_demand))
+        if (s.onDemandEnabled && s.onDemandInSidebar && (onDemandHas || com.nuvio.tv.livetv.publictv.rememberPublicTvOn())) add("ON_DEMAND" to stringResource(R.string.iptv_settings_on_demand))
         if (SideMenuPages.CALENDAR !in hidden) add("CALENDAR" to stringResource(R.string.calendar_title))
         if (SideMenuPages.LIBRARY !in hidden) add("LIBRARY" to stringResource(R.string.nav_library))
         if (SideMenuPages.SEARCH !in hidden) add("SEARCH" to stringResource(R.string.nav_search))
