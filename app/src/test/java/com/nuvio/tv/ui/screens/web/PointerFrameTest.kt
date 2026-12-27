@@ -5,6 +5,7 @@ import android.os.SystemClock
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import java.time.Duration
 import java.util.concurrent.TimeUnit
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -15,6 +16,7 @@ import org.junit.runner.RunWith
 import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.shadows.ShadowChoreographer
 import org.robolectric.shadows.ShadowLooper
 
 /** The remote on a website: the arrows move a pointer and scroll, OK presses, holding it opens the menu. */
@@ -42,6 +44,9 @@ class PointerFrameTest {
     }
 
     @Before fun show() {
+        // Frames come with the time, otherwise a held arrow never lets the looper go idle.
+        ShadowChoreographer.setPaused(true)
+        ShadowChoreographer.setFrameDelay(Duration.ofMillis(16))
         val activity = Robolectric.buildActivity(Activity::class.java).setup().visible().get()
         frame = PointerFrame(activity, page(activity) { x, y -> taps += x to y }, { menus++ }, { plays++ })
         activity.setContentView(frame)

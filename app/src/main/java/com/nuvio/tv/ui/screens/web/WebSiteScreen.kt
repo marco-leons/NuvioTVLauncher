@@ -103,7 +103,8 @@ internal fun WebSiteScreen(address: String, onClose: () -> Unit) {
 
     BackHandler { if (!page.back()) onClose() }
     LaunchedEffect(page.fullScreen) { frame?.over = page.fullScreen }
-    LaunchedEffect(page.failed) { if (!page.failed) page.view?.requestFocus() }
+    val focus = remember { FocusRequester() }
+    LaunchedEffect(page.failed) { if (!page.failed) requestFocusWhenReady(focus) }
 
     Column(Modifier.fillMaxSize().background(NuvioTheme.colors.Background).imePadding()) {
         if (phone && page.fullScreen == null) Row(
@@ -116,7 +117,7 @@ internal fun WebSiteScreen(address: String, onClose: () -> Unit) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             when {
                 page.failed || frame == null -> Failed(page, onClose)
-                else -> AndroidView(factory = { frame }, modifier = Modifier.fillMaxSize())
+                else -> AndroidView(factory = { frame }, modifier = Modifier.fillMaxSize().focusRequester(focus))
             }
             if (page.loading && !page.failed) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
             if (!phone) Hint(Modifier.align(Alignment.BottomCenter))

@@ -1,8 +1,11 @@
 package com.nuvio.tv.ui.screens.web
 
 import android.net.Uri
+import android.os.SystemClock
+import android.view.KeyEvent
 import android.webkit.PermissionRequest
 import android.webkit.WebResourceRequest
+import android.webkit.WebView
 import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -69,6 +72,7 @@ class WebPageTest {
     }
 
     private fun press(text: String, hold: Boolean = false) {
+        compose.mainClock.autoAdvance = true // Scrolling waits for the clock
         compose.onNode(hasScrollToNodeAction()).performScrollToNode(hasText(text, substring = true))
         settle()
         compose.onAllNodes(hasText(text, substring = true) and hasClickAction()).onFirst().performSemanticsAction(if (hold) SemanticsActions.OnLongClick else SemanticsActions.OnClick)
@@ -115,6 +119,23 @@ class WebPageTest {
         compose.picture("web-site")
         compose.onNode(hasText("Hold OK", substring = true)).assertIsDisplayed()
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        settle()
+        assertEquals(listOf("closed"), done)
+    }
+
+    @Test fun `the remote reaches the website, and holding OK opens its menu`() {
+        draw { WebSiteScreen("https://example.com/") { done += "closed" } }
+        val focused = compose.activity.window.decorView.findFocus()
+        assertTrue("$focused", focused is WebView)
+        val down = SystemClock.uptimeMillis()
+        fun ok(action: Int, after: Long, repeat: Int) = compose.runOnUiThread {
+            compose.activity.dispatchKeyEvent(KeyEvent(down, down + after, action, KeyEvent.KEYCODE_DPAD_CENTER, repeat))
+        }
+        ok(KeyEvent.ACTION_DOWN, 0, 0)
+        ok(KeyEvent.ACTION_DOWN, 500, 1)
+        settle()
+        compose.picture("web-site-menu")
+        compose.onNode(hasText("Close This Website")).performSemanticsAction(SemanticsActions.OnClick)
         settle()
         assertEquals(listOf("closed"), done)
     }
