@@ -92,7 +92,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 357 in 212 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 364 in 215 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -211,6 +211,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/experimental/`
   - `HomeExperimentalSettings.kt`
   - `ProfilesExperimentalSettings.kt`
+- `ui/screens/gaming/`
+  - `ChessTab.kt` ×2
+  - `GamingPieces.kt` ×3
+  - `PcGamesTab.kt` ×2
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×2
@@ -351,7 +355,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 279 in 72 files.
+`NuvioMenuRow`. 299 in 78 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -401,8 +405,15 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverScreenDialogs.kt`
   - `PhoneMixOwn.kt`
 - `ui/screens/experimental/`
+  - `GamingExperimentalSettings.kt` ×2
   - `HomeExperimentalSettings.kt`
   - `ProfilesExperimentalSettings.kt` ×2
+- `ui/screens/gaming/`
+  - `ChessBoardView.kt`
+  - `ChessTab.kt` ×3
+  - `GamingPieces.kt` ×8
+  - `PcGamesTab.kt`
+  - `RetroTab.kt` ×5
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×5
@@ -459,7 +470,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 32 in 20 files.
+`NuvioTab`, `NuvioTabSurface`. 33 in 21 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -478,6 +489,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverPageParts.kt`
   - `DiscoverStatsPage.kt` ×2
   - `DiscoverTasteScreen.kt` ×3
+- `ui/screens/gaming/`
+  - `GamingScreen.kt`
 - `ui/screens/library/`
   - `LibraryScreen.kt`
   - `LibrarySelectors.kt` ×2
@@ -583,7 +596,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 121 in 64 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 122 in 65 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -642,6 +655,8 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `DiscoverStatsPage.kt` ×3
   - `DiscoverTasteScreen.kt` ×2
   - `PhoneMixOwn.kt`
+- `ui/screens/gaming/`
+  - `GamingPieces.kt`
 - `ui/screens/party/`
   - `PartyUi.kt`
 - `ui/screens/player/`
@@ -756,7 +771,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 188 in 89 files.
+Other values of the theme (`NuvioTheme.skin`). 191 in 92 files.
 
 - `./`
   - `MainActivity.kt`
@@ -808,6 +823,10 @@ Other values of the theme (`NuvioTheme.skin`). 188 in 89 files.
   - `HeroSection.kt` ×5
   - `MetaDetailsScreen.kt`
   - `RatingActionButton.kt`
+- `ui/screens/gaming/`
+  - `ChessBoardView.kt`
+  - `ChessTab.kt`
+  - `GamingPieces.kt`
 - `ui/screens/home/`
   - `GearNowPlayingTile.kt` ×4
   - `HeroLandingActions.kt`

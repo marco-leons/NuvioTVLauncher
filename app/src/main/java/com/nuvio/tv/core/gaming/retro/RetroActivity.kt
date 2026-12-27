@@ -79,7 +79,7 @@ class RetroActivity : GameActivity() {
         kept = saves.kept.exists
         lifecycleScope.launch { start(goOn = savedInstanceState != null || intent.getBooleanExtra(GO_ON, true)) }
         show {
-            Box(Modifier.fillMaxSize().background(Color.Black), Alignment.Center) {
+            Box(Modifier.fillMaxSize().background(Color.Black), Alignment.Center) { // theme-check: ok, black around a picture
                 view?.let { retro -> AndroidView({ retro }, Modifier.fillMaxSize()) }
                 if (!started && !failed) LoadingIndicator()
             }

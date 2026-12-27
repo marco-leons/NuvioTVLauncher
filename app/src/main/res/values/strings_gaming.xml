@@ -72,7 +72,7 @@
     <string name="gaming_retro_allow">Open Android\'s Settings</string>
     <string name="gaming_retro_recent">Recent</string>
     <string name="gaming_retro_none">No Games Found</string>
-    <string name="gaming_retro_none_sub">There are no games in this folder that Nuvio can play. Zipped files have to be unpacked first.</string>
+    <string name="gaming_retro_none_sub">This folder has no games that Nuvio can play. PlayStation games in a zip have to be unpacked first.</string>
     <string name="gaming_retro_missing">Folder Not Found</string>
     <string name="gaming_retro_missing_sub">Check that the drive is plugged in and that Nuvio may read files.</string>
     <string name="gaming_retro_forget">Delete Saves</string>

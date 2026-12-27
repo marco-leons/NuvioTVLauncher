@@ -95,7 +95,7 @@ class StreamActivity : GameActivity(), SurfaceHolder.Callback, NvConnectionListe
         if (!ready) problem = R.string.gaming_stream_failed to null
         window.decorView.pointerIcon = PointerIcon.getSystemIcon(this, PointerIcon.TYPE_NULL)
         show {
-            Box(Modifier.fillMaxSize().background(Color.Black), Alignment.Center) {
+            Box(Modifier.fillMaxSize().background(Color.Black), Alignment.Center) { // theme-check: ok, black around a picture
                 if (ready) AndroidView({ SurfaceView(it).also { view -> picture = view; view.holder.addCallback(this@StreamActivity) } }, Modifier.aspectRatio(prefs.width.toFloat() / prefs.height))
                 if (!connected && problem == null) StreamWaiting(game.name, pc.name)
                 val short = notice
