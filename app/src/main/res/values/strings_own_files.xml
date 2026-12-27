@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- My Files: your own films and shows in Library (core/ownfiles, ui/screens/library/LibraryFiles*). -->
+    <string name="experimental_section_library">Library</string>
+    <string name="own_files">My Files</string>
+    <string name="own_files_sub">Your own movies and shows from a USB drive or a computer at home, with posters. They get a tab in Library, and come first when you play a title you have.</string>
+    <string name="own_files_folders">Movie Folders</string>
+    <string name="own_files_folders_sub">Where your movies and shows are. Folders and passwords stay on this TV.</string>
+    <string name="own_files_folders_none">None</string>
+    <string name="own_files_add_network">Add a Network Folder</string>
+    <string name="own_files_add_network_sub">A shared folder on a computer or NAS</string>
+    <string name="own_files_add_drive">Add a Folder on a Drive</string>
+    <string name="own_files_add_drive_sub">USB, or this device\'s own storage</string>
+    <string name="own_files_remove">Remove Folder</string>
+    <string name="own_files_remove_sub">Your files stay where they are.</string>
+    <string name="own_files_no_access">Switch on file access for Nuvio in the TV\'s settings, then try again.</string>
+    <string name="own_files_no_access_page">This device has no page to give apps file access. Use a network folder instead.</string>
+    <string name="own_files_not_saved">Couldn\'t save it on this device. Try again.</string>
+
+    <string name="own_files_network_title">Network Folder</string>
+    <string name="own_files_network_subtitle">A shared folder on a computer or NAS on your home network with your movies or shows. Nothing in it is changed.</string>
+    <string name="own_files_pick_computer">Pick the computer or NAS your movies are on.</string>
+    <string name="own_files_pick_folder">Pick the folder your movies or shows are in. Open a folder to go inside it.</string>
+    <string name="own_files_network_tips">Use the computer\'s IP address (names often aren\'t found). On Windows, share the folder for that user and set the network to Private.</string>
+    <string name="own_files_pick_drive">Pick the drive your movies are on.</string>
+    <string name="own_files_denied">This user isn\'t allowed to open that folder</string>
+    <string name="own_files_missing">That folder isn\'t there</string>
+    <string name="own_files_no_drive">The drive isn\'t plugged in, or Nuvio isn\'t allowed to read it</string>
+
+    <string name="own_files_reading">Reading your folders…</string>
+    <string name="own_files_looking">Finding posters…</string>
+    <string name="own_files_no_folders_title">No folders yet</string>
+    <string name="own_files_no_folders_text">Add a folder with your movies or shows.</string>
+    <string name="own_files_empty_title">Nothing found</string>
+    <string name="own_files_empty_text">There are no movies or shows in your folders that this profile can watch.</string>
+    <string name="own_files_unreachable">Can\'t get to this file now. Check that the computer is on, or the drive is plugged in.</string>
+    <string name="own_files_play">Play</string>
+    <string name="own_files_fix_note">Applies to every file of this title</string>
+    <string name="own_files_episode">Season %1$d, Episode %2$d</string>
+    <plurals name="own_files_count">
+        <item quantity="one">%1$d file</item>
+        <item quantity="other">%1$d files</item>
+    </plurals>
+</resources>

@@ -62,6 +62,7 @@ import com.nuvio.tv.core.cloud.CloudLibraryItem
 import com.nuvio.tv.core.cloud.CloudLibraryPlaybackInfo
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.domain.model.PosterShape
+import com.nuvio.tv.livetv.ondemand.VodDownloadPlay
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.ui.components.EmptyScreenState
 import com.nuvio.tv.ui.components.GridContentCard
@@ -102,7 +103,8 @@ internal suspend fun requestLibraryFocus(
 internal enum class LibraryViewMode {
     Saved,
     Cloud,
-    Servers
+    Servers,
+    Files
 }
 
 @Composable
@@ -116,11 +118,13 @@ internal fun localizedTypeLabel(key: String): String = when (key.lowercase()) {
 fun LibraryScreen(
     viewModel: LibraryViewModel = hiltViewModel(),
     serversViewModel: LibraryServersViewModel = hiltViewModel(),
+    filesViewModel: LibraryFilesViewModel = hiltViewModel(),
     showBuiltInHeader: Boolean = true,
     onOpenDownloads: () -> Unit,
     onNavigateToDetail: (String, String, String?) -> Unit,
     onNavigateToCatalogSeeAll: (String, String, String) -> Unit = { _, _, _ -> },
-    onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {}
+    onCloudPlaybackResolved: (CloudLibraryPlaybackInfo) -> Unit = {},
+    onPlayFile: (VodDownloadPlay) -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val watchedMovieIds by viewModel.watchedMovieIds.collectAsState()
@@ -133,8 +137,11 @@ fun LibraryScreen(
     val servers by serversViewModel.servers.collectAsState()
     val serverShelves by serversViewModel.shelves.collectAsState()
     val hasServers = servers.enabledConnections.isNotEmpty()
-    val viewModes = remember(hasServers) {
-        LibraryViewMode.entries.filter { it != LibraryViewMode.Servers || hasServers }
+    val showFiles by filesViewModel.on.collectAsState()
+    val ownFiles by filesViewModel.items.collectAsState()
+    val filesStatus by filesViewModel.status.collectAsState()
+    val viewModes = remember(hasServers, showFiles) {
+        LibraryViewMode.entries.filter { (it != LibraryViewMode.Servers || hasServers) && (it != LibraryViewMode.Files || showFiles) }
     }
     val viewMode = selectedViewMode.takeIf { it in viewModes } ?: LibraryViewMode.Saved
     var activeCloudItem by remember { mutableStateOf<CloudLibraryItem?>(null) }
@@ -203,6 +210,10 @@ fun LibraryScreen(
 
     LaunchedEffect(viewMode, servers.revision) {
         if (viewMode == LibraryViewMode.Servers) serversViewModel.load()
+    }
+
+    LaunchedEffect(viewMode) {
+        if (viewMode == LibraryViewMode.Files) filesViewModel.refresh(now = false)
     }
 
     LaunchedEffect(uiState.isLoading) {
@@ -331,6 +342,8 @@ fun LibraryScreen(
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     if (viewMode == LibraryViewMode.Cloud) {
                         CloudRefreshButton(uiState.cloudLibrary.isRefreshing, viewModel::refreshCloudLibrary)
+                    } else if (viewMode == LibraryViewMode.Files) {
+                        LibraryFilesButtons(filesStatus.busy, onFolders = filesViewModel::showFolders, onRefresh = { filesViewModel.refresh(now = true) })
                     }
                     NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
                     }
@@ -472,6 +485,15 @@ fun LibraryScreen(
                 onSeeAll = { row -> onNavigateToCatalogSeeAll(row.catalogId, row.addonId, row.apiType) },
                 onItemLongPress = { item, addonBaseUrl -> viewModel.posterOptions.show(item, addonBaseUrl) },
                 onRetry = serversViewModel::retry
+            )
+        } else if (viewMode == LibraryViewMode.Files) {
+            libraryFilesContent(
+                items = ownFiles,
+                status = filesStatus,
+                posterCardStyle = gridCardStyle,
+                isWatched = { item -> item.title?.id.let { it in if (item.series) watchedSeriesIds else watchedMovieIds } },
+                onOpen = { item -> item.title?.let { onNavigateToDetail(it.id, it.type, null) } ?: filesViewModel.open(item, onPlayFile) },
+                onMenu = filesViewModel::showMenu
             )
         } else {
             item(span = { GridItemSpan(maxLineSpan) }) {
@@ -650,7 +672,10 @@ fun LibraryScreen(
         )
     }
 
-    val transientMessage = uiState.transientMessage
+    LibraryFilesDialogs(filesViewModel, onOpenDetails = { onNavigateToDetail(it.id, it.type, null) }, onPlay = onPlayFile)
+
+    val filesMessage by filesViewModel.message.collectAsState()
+    val transientMessage = uiState.transientMessage ?: filesMessage?.let { stringResource(it) }
     if (!transientMessage.isNullOrBlank()) {
         Box(
             modifier = Modifier

@@ -40,6 +40,8 @@ import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class PlaybackAvailabilityViewModelTest {
+    private val noOwnFiles = mockk<com.nuvio.tv.core.ownfiles.OwnFiles> { every { shown } returns flowOf(null) }
+
     @Test
     fun `source changes update availability without fetching metadata or executing sources`() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
@@ -71,7 +73,8 @@ class PlaybackAvailabilityViewModelTest {
                 metaRepository,
                 usenetSettings,
                 serverRepository,
-                serverStreams
+                serverStreams,
+                noOwnFiles
             )
             viewModelStore.put("availability", viewModel)
             viewModelJob = viewModel.viewModelScope.coroutineContext.job
@@ -145,7 +148,7 @@ class PlaybackAvailabilityViewModelTest {
                 every { canServe("movie", "server-item") } returns true
             }
             val viewModel = PlaybackAvailabilityViewModel(
-                addonRepository, pluginDataStore, metaRepository, usenetSettings, serverRepository, serverStreams
+                addonRepository, pluginDataStore, metaRepository, usenetSettings, serverRepository, serverStreams, noOwnFiles
             )
             viewModelStore.put("availability", viewModel)
             viewModelJob = viewModel.viewModelScope.coroutineContext.job

@@ -410,17 +410,7 @@ class AddonManagerViewModel @Inject constructor(
         stopServerInternal()
         startLiveChoices()
 
-        server = AddonConfigServer.startOnAvailablePort(
-            context = context,
-            webConfigMode = webConfigMode,
-            currentPageStateProvider = { buildPageState() },
-            onChangeProposed = { change -> handleChangeProposed(change) },
-            tmdbMetadataProvider = { request -> fetchTmdbSourceMetadata(request) },
-            tmdbSearchProvider = { request -> searchTmdbSources(request) },
-            traktMetadataProvider = { request -> fetchTraktSourceMetadata(request) },
-            traktSearchProvider = { request -> searchTraktSources(request) },
-            logoProvider = { logoBytes }
-        )
+        server = newServer(webConfigMode)
 
         val activeServer = server
         if (activeServer == null) {
@@ -439,6 +429,31 @@ class AddonManagerViewModel @Inject constructor(
                 error = null
             )
         }
+    }
+
+    private fun newServer(webConfigMode: AddonWebConfigMode, listen: Boolean = true): AddonConfigServer? = AddonConfigServer.startOnAvailablePort(
+        context = context,
+        webConfigMode = webConfigMode,
+        currentPageStateProvider = { buildPageState() },
+        onChangeProposed = { change -> handleChangeProposed(change) },
+        tmdbMetadataProvider = { request -> fetchTmdbSourceMetadata(request) },
+        tmdbSearchProvider = { request -> searchTmdbSources(request) },
+        traktMetadataProvider = { request -> fetchTraktSourceMetadata(request) },
+        traktSearchProvider = { request -> searchTraktSources(request) },
+        logoProvider = { logoBytes },
+        listen = listen
+    )
+
+    /** The page of Settings on Your Computer is open, which has asked for its code: a change is made at once. */
+    private var byComputer = false
+
+    /** This page for Settings on Your Computer, which shows it itself. */
+    fun computerPage(): AddonConfigServer? {
+        stopServerInternal()
+        startLiveChoices()
+        byComputer = true
+        server = newServer(webConfigMode, listen = false)
+        return server
     }
 
     /** What the phone page shows: add-ons, Home's rows in order (with the Live TV ones), collections. */
@@ -811,6 +826,7 @@ class AddonManagerViewModel @Inject constructor(
                 }
             }
         }
+        if (byComputer) confirmPendingChange()
     }
 
     private suspend fun fetchAddedAddons(urls: List<String>): Map<String, Addon?> =
@@ -868,6 +884,8 @@ class AddonManagerViewModel @Inject constructor(
                 }
                 if (!isCurrentPendingChange(pending.changeId)) return@launch
                 if (trackingNames.isNotEmpty()) {
+                    // The computer's page asks for this itself: a change that comes without it isn't made.
+                    if (byComputer) return@launch rejectPendingChange()
                     _uiState.update { state ->
                         state.copy(
                             pendingChange = state.pendingChange?.copy(
@@ -916,6 +934,7 @@ class AddonManagerViewModel @Inject constructor(
             server?.confirmChange(pending.changeId)
 
             _uiState.update { it.copy(pendingChange = null) }
+            if (byComputer) return@launch
 
             delay(2500)
 

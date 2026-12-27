@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
+import android.content.Context
+import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -47,11 +49,32 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
+/** What a network folder is set up for: where it's kept, what the pop-up says and how it's tried. */
+internal class NetworkFolderUse(
+    val saved: (Context) -> NetworkFolderConfig?,
+    /** Saves it, or with null forgets it. */
+    val save: (Context, NetworkFolderConfig?) -> Boolean,
+    @param:StringRes val title: Int,
+    @param:StringRes val subtitle: Int,
+    @param:StringRes val pickComputer: Int,
+    @param:StringRes val pickFolder: Int,
+    @param:StringRes val tips: Int,
+    /** Only files that are there already are read: nothing is written to try it, and no folder is made. */
+    val onlyReads: Boolean
+) {
+    companion object {
+        val RECORDINGS = NetworkFolderUse(
+            NetworkFolderStore::config, NetworkFolderStore::save, R.string.iptv_network_title, R.string.iptv_network_subtitle,
+            R.string.iptv_network_find_pick, R.string.iptv_network_find_folders_subtitle, R.string.iptv_network_tips, onlyReads = false
+        )
+    }
+}
+
 /** The parts of the set-up, in order (Find on Network goes through all of them). */
 private enum class FolderStep { FORM, SEARCH, LOGIN, SHARES, FOLDERS }
 
 /**
- * Sets up the network folder for recordings: address, username, password. "Test and Save"
+ * Sets up a network folder, the one for recordings unless [use] is another: address, username, password. "Test and Save"
  * connects, makes the folder and writes a small test file before saving; if that fails it says
  * why in plain words, and "Save Anyway" keeps it (a computer that's asleep right now).
  *
@@ -65,9 +88,10 @@ internal fun NetworkFolderDialog(
     onSaved: () -> Unit,
     /** The set-up was removed. */
     onRemoved: () -> Unit,
+    use: NetworkFolderUse = NetworkFolderUse.RECORDINGS,
 ) {
     val context = LocalContext.current
-    val existing = remember { NetworkFolderStore.config(context) }
+    val existing = remember { use.saved(context) }
     var address by remember { mutableStateOf(existing?.address.orEmpty()) }
     var awayHost by remember { mutableStateOf(existing?.awayHost.orEmpty()) }
     var username by remember { mutableStateOf(existing?.username.orEmpty()) }
@@ -110,7 +134,7 @@ internal fun NetworkFolderDialog(
     }
 
     fun save(config: NetworkFolderConfig) {
-        if (NetworkFolderStore.save(context, config)) onSaved()
+        if (use.save(context, config)) onSaved()
         else { failed = true; status = context.getString(R.string.iptv_network_save_failed) }
     }
 
@@ -141,7 +165,7 @@ internal fun NetworkFolderDialog(
         scope.launch {
             val result = withContext(Dispatchers.IO) {
                 letPastVpn(config.activeHost)
-                runCatching { SmbFolder(config).use { it.test() } }
+                runCatching { SmbFolder(config).use { if (use.onlyReads) { it.list(""); null } else it.test() } }
             }
             // The VPN in Full app mode can be why: say so (and what to do).
             val vpnTip = if (result.isFailure) withContext(Dispatchers.IO) {
@@ -149,13 +173,13 @@ internal fun NetworkFolderDialog(
             } else null
             checking = false
             result.onSuccess { space ->
-                NetworkFolderStore.rememberSpace(context, space)
+                if (!use.onlyReads) NetworkFolderStore.rememberSpace(context, space)
                 status = if (space != null) context.getString(R.string.iptv_network_works, RecordingStorage.sizeLabel(space.first))
                     else context.getString(R.string.iptv_network_works_no_size)
                 save(config)
             }.onFailure { e ->
                 failed = true
-                status = SmbFolder.describe(context, e, config) + (vpnTip?.let { "\n$it" } ?: "")
+                status = SmbFolder.describe(context, e, config, use.onlyReads) + (vpnTip?.let { "\n$it" } ?: "")
             }
         }
     }
@@ -215,7 +239,7 @@ internal fun NetworkFolderDialog(
         result.onSuccess { folders = it }.onFailure { e ->
             folders = emptyList()
             failed = true
-            status = SmbFolder.describe(context, e, config)
+            status = SmbFolder.describe(context, e, config, use.onlyReads)
         }
     }
 
@@ -242,13 +266,13 @@ internal fun NetworkFolderDialog(
     val computerLabel = computer?.let { c -> c.name?.let { "$it (${c.host})" } ?: c.host }.orEmpty()
     NuvioDialog(
         onDismiss = { back() },
-        title = context.getString(R.string.iptv_network_title),
+        title = context.getString(use.title),
         subtitle = when (step) {
-            FolderStep.FORM -> context.getString(R.string.iptv_network_subtitle)
+            FolderStep.FORM -> context.getString(use.subtitle)
             FolderStep.SEARCH -> context.getString(R.string.iptv_network_find_subtitle)
             FolderStep.LOGIN -> context.getString(R.string.iptv_network_find_login_subtitle, computerLabel)
             FolderStep.SHARES -> context.getString(R.string.iptv_network_find_shares_subtitle, computerLabel)
-            FolderStep.FOLDERS -> context.getString(R.string.iptv_network_find_folders_subtitle)
+            FolderStep.FOLDERS -> context.getString(use.pickFolder)
         },
         width = 620.dp
     ) {
@@ -278,7 +302,7 @@ internal fun NetworkFolderDialog(
                             placeholder = context.getString(R.string.iptv_network_address_hint)
                         )
                     }
-                    Field(context.getString(R.string.iptv_network_away_address)) {
+                    if (!use.onlyReads) Field(context.getString(R.string.iptv_network_away_address)) {
                         NuvioTextField(
                             value = awayHost,
                             onValueChange = { awayHost = it; clearStatus() },
@@ -303,7 +327,7 @@ internal fun NetworkFolderDialog(
                         )
                     }
                     Text(
-                        text = context.getString(R.string.iptv_network_tips),
+                        text = context.getString(use.tips),
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
                     )
@@ -322,7 +346,7 @@ internal fun NetworkFolderDialog(
                             search.noNetwork -> context.getString(R.string.iptv_network_find_no_network)
                             search.searching -> context.getString(R.string.iptv_network_find_searching)
                             search.found.isEmpty() -> context.getString(R.string.iptv_network_find_none)
-                            else -> context.getString(R.string.iptv_network_find_pick)
+                            else -> context.getString(use.pickComputer)
                         },
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary
@@ -439,7 +463,7 @@ internal fun NetworkFolderDialog(
                             },
                             modifier = Modifier.focusRequester(firstItem)
                         )
-                        SettingsActionRow(
+                        if (!use.onlyReads) SettingsActionRow(
                             title = context.getString(R.string.iptv_network_find_new_folder),
                             subtitle = null,
                             leadingIcon = Icons.Default.Add,
@@ -472,7 +496,7 @@ internal fun NetworkFolderDialog(
                     SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onDismiss, enabled = !checking)
                     if (existing != null) SettingsDialogActionButton(
                         text = context.getString(R.string.iptv_network_remove),
-                        onClick = { if (NetworkFolderStore.save(context, null)) onRemoved() },
+                        onClick = { if (use.save(context, null)) onRemoved() },
                         enabled = !checking
                     )
                     if (failed) SettingsDialogActionButton(
@@ -536,7 +560,7 @@ internal fun NetworkFolderDialog(
                                     openFolder(if (browsePath.isEmpty()) name else "$browsePath/$name")
                                 }.onFailure { e ->
                                     failed = true
-                                    status = SmbFolder.describe(context, e, config)
+                                    status = SmbFolder.describe(context, e, config, use.onlyReads)
                                 }
                             }
                         }

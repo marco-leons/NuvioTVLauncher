@@ -269,6 +269,33 @@ class PluginViewModel @Inject constructor(
         return url.trim().trimEnd('/').lowercase()
     }
 
+    private fun newRepoServer(listen: Boolean = true): RepositoryConfigServer? = RepositoryConfigServer.startOnAvailablePort(
+        context = context,
+        currentRepositoriesProvider = {
+            _uiState.value.repositories.map { repo ->
+                RepositoryConfigServer.RepositoryInfo(
+                    url = repo.url,
+                    name = repo.name.ifBlank { repo.url },
+                    description = repo.description
+                )
+            }
+        },
+        onChangeProposed = { change -> handleRepoChangeProposed(change) },
+        logoProvider = { logoBytes },
+        listen = listen
+    )
+
+    /** The page of Settings on Your Computer is open, which has asked for its code: a change is made at once. */
+    private var byComputer = false
+
+    /** This page for Settings on Your Computer, which shows it itself. */
+    fun computerPage(): RepositoryConfigServer? {
+        stopRepoServerInternal()
+        byComputer = true
+        repoServer = newRepoServer(listen = false)
+        return repoServer
+    }
+
     private fun startQrMode() {
         val ip = DeviceIpAddress.get(context)
         if (ip == null) {
@@ -278,20 +305,7 @@ class PluginViewModel @Inject constructor(
 
         stopRepoServerInternal()
 
-        repoServer = RepositoryConfigServer.startOnAvailablePort(
-            context = context,
-            currentRepositoriesProvider = {
-                _uiState.value.repositories.map { repo ->
-                    RepositoryConfigServer.RepositoryInfo(
-                        url = repo.url,
-                        name = repo.name.ifBlank { repo.url },
-                        description = repo.description
-                    )
-                }
-            },
-            onChangeProposed = { change -> handleRepoChangeProposed(change) },
-            logoProvider = { logoBytes }
-        )
+        repoServer = newRepoServer()
 
         val activeServer = repoServer
         if (activeServer == null) {
@@ -348,6 +362,7 @@ class PluginViewModel @Inject constructor(
                 )
             )
         }
+        if (byComputer) confirmPendingRepoChange()
     }
 
     private fun confirmPendingRepoChange() {
@@ -371,6 +386,7 @@ class PluginViewModel @Inject constructor(
             repoServer?.confirmChange(pending.changeId)
 
             _uiState.update { it.copy(pendingRepoChange = null) }
+            if (byComputer) return@launch
 
             delay(2500)
 

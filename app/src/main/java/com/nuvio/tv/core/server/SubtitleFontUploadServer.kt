@@ -61,11 +61,13 @@ class SubtitleFontUploadServer(
             onFontUploaded: (fileName: String, bytes: ByteArray) -> Boolean,
             logoProvider: () -> ByteArray?,
             startPort: Int = 8094,
-            maxAttempts: Int = 10
+            maxAttempts: Int = 10,
+            /** False: another server answers for it, so it takes no port of its own. */
+            listen: Boolean = true
         ): SubtitleFontUploadServer? {
             for (port in startPort until startPort + maxAttempts) {
                 val server = SubtitleFontUploadServer(context, onFontUploaded, logoProvider, port)
-                if (runCatching { server.start(SOCKET_READ_TIMEOUT, false) }.isSuccess) return server
+                if (!listen || runCatching { server.start(SOCKET_READ_TIMEOUT, false) }.isSuccess) return server
             }
             return null
         }
