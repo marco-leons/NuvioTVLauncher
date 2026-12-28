@@ -126,6 +126,11 @@ class LauncherSettingsSyncTest {
         "launcher_sleep_timer", "launcher_volume_keys", "livetv_audio_sync", "livetv_start_guard", "livetv_start_page",
         "nutube_quality", "nuvio_audio_sync", "nuvio_seven_band_equalizer", "performance_mode", "phone_alerts", "phone_own_menu", "phone_tv_link",
         "launcher_turn_on", "phone_alerts_live", "phone_alerts_twitch", "phone_link", "phone_link_phone", "phone_link_tv", "tv_remote", "twitch_player",
+        // Experimental's own pages and services: not carried by Setup Sync so far
+        "app_store", "app_store_github", "badges_earned", "color_help", "gaming_moonlight", "gaming_retro", "launcher_app_use",
+        "launcher_data_used", "launcher_experimental", "launcher_home_alerts", "launcher_night", "launcher_player_buttons", "launcher_today",
+        "launcher_web_profiles", "launcher_web_sites", "lists", "new_episode_shows", "nuvio_podcasts", "nutube_kick_channels", "phone_sound",
+        "today_lists",
         "server_configuration", "settings_sharing", "startup_splash", "tv_setup", "wake_home_recovery", "watch_queue",
         // Logins and keys kept out of every copy, and sync's own state
         "launcher_cameras", "local_playback_webhook", "nuvio_simkl_auth", "seekr", "simkl_auth_v2", "youtube_account_scopes_v3",

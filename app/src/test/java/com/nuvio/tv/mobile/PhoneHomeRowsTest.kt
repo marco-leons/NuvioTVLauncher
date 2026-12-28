@@ -75,7 +75,11 @@ class PhoneHomeRowsTest {
                 )
             }))
         }
-        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) { every { pictures } returns MutableStateFlow(emptyMap()) }
+        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) {
+            every { pictures } returns MutableStateFlow(emptyMap())
+            every { lists } returns MutableStateFlow(emptyMap())
+            every { again } returns MutableStateFlow(0)
+        }
         val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
         check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}, arrange = arrange) } }

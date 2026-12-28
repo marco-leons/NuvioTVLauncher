@@ -24,6 +24,8 @@ import com.nuvio.tv.music.MusicDetailState
 import com.nuvio.tv.music.MusicDiscoverScreen
 import com.nuvio.tv.music.MusicLibrary
 import com.nuvio.tv.music.MusicRuntime
+import com.nuvio.tv.music.MusicSpotify
+import com.nuvio.tv.music.MusicSpotifyStore
 import com.nuvio.tv.music.MusicTextTheme
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.asTelevision
@@ -32,6 +34,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.launch
 import org.json.JSONObject
 import org.junit.After
@@ -173,11 +176,14 @@ class SongFilterTest {
 
     @Test
     fun `the songs are saved as a playlist`() {
-        val songs = (1..5).map { Song("v$it", "Song $it", "Artist $it", null) } + Song("sp-miss:x", "Not There", "Artist", null)
+        val songs = (1..5).map { Song("v$it", "Song $it", "Artist $it", null) } + Song("sp:x", "Not Looked For Yet", "Artist", null) + Song("sp:y", "Not There", "Artist", null)
+        val missing = MusicSpotifyStore::class.java.getDeclaredField("_missing").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        (missing.get(MusicSpotify) as MutableStateFlow<Set<String>>).value = setOf("y")
         show { MusicDetailScreen(MusicDetailState(open = true, browseId = SongFilters(genre = SongGenre.ROCK).pageId(), title = "Rock", type = BrowseType.PLAYLIST, songs = songs), {}, {}, {}, {}, { _, _ -> }, {}) }
         compose.assertNothingCutOff { settle() }
         compose.onNode(androidx.compose.ui.test.hasContentDescription("Save as Playlist") or hasText("Save as Playlist")).performSemanticsAction(SemanticsActions.OnClick)
         settle()
-        assertEquals(5, MusicLibrary.playlists.value.single { it.name == "Rock" }.songs.size)
+        assertEquals(songs.dropLast(1).map { it.videoId }, MusicLibrary.playlists.value.single { it.name == "Rock" }.songs.map { it.videoId })
     }
 }

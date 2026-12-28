@@ -129,13 +129,13 @@ class MusicNowPlayingWideTest {
     private fun place(name: String) = compose.onNodeWithText(name).getUnclippedBoundsInRoot()
     private fun light(name: String) { compose.onNodeWithContentDescription(name).performSemanticsAction(SemanticsActions.RequestFocus); settle() }
 
-    /** Presses the remote's [way] and checks that [name] is highlighted then. */
-    private fun go(way: Key, name: String) {
+    /** Presses the remote's [way] and checks that [name], or [other], is highlighted then. */
+    private fun go(way: Key, name: String, other: String = name) {
         compose.onNode(isFocused()).performKeyInput { pressKey(way) }
         settle()
         val lit = compose.onNode(isFocused()).fetchSemanticsNode().config
         val names = lit.getOrElseNullable(SemanticsProperties.ContentDescription) { null }.orEmpty() + lit.getOrElseNullable(SemanticsProperties.Text) { null }.orEmpty().map { it.text }
-        assertTrue("$way should reach $name, not $names", name in names)
+        assertTrue("$way should reach $name, not $names", name in names || other in names)
     }
 
     @Test fun `on a TV`() {
@@ -198,7 +198,9 @@ class MusicNowPlayingWideTest {
         go(Key.DirectionDown, "Pause")
         listOf("Previous", "Next", "Shuffle", "Repeat").forEach { go(Key.DirectionRight, it) }
         light("Like")
-        go(Key.DirectionUp, "Info")
+        go(Key.DirectionUp, "Info", "Artist Picture") // Like is under both
+        compose.onNodeWithText("Artist Picture").performSemanticsAction(SemanticsActions.RequestFocus)
+        go(Key.DirectionLeft, "Info")
         go(Key.DirectionLeft, "Up Next")
         go(Key.DirectionLeft, "Lyrics")
         go(Key.DirectionDown, "Like")
