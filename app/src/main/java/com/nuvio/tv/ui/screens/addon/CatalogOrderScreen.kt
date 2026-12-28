@@ -6,7 +6,6 @@ import com.nuvio.tv.core.homerows.COMBINED_ROWS
 import com.nuvio.tv.core.homerows.HomeListKind
 import com.nuvio.tv.core.homerows.SHUFFLED_ROWS
 import com.nuvio.tv.mobile.rememberIsCompact
-import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
@@ -366,21 +365,6 @@ private fun CatalogOrderCard(
         null
     }
 
-    // A Live TV or Sports row's options. On an upright phone it goes under the text: beside it, the text was squeezed.
-    val upright = rememberIsMobileView()
-    val editButton: @Composable () -> Unit = {
-        if (onEdit != null) {
-            NuvioRowButton(
-                onClick = onEdit,
-                enabled = actionsEnabled && !isMoving
-            ) {
-                Icon(imageVector = Icons.Default.Edit, contentDescription = null)
-                Spacer(modifier = Modifier.width(NuvioTheme.spacing.xs))
-                Text(text = stringResource(R.string.home_rows_edit))
-            }
-        }
-    }
-
     Card(
         modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(containerColor = cardColor),
@@ -469,10 +453,6 @@ private fun CatalogOrderCard(
                             color = NuvioTheme.colors.TextTertiary
                         )
                     }
-                    if (upright && onEdit != null) {
-                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-                        editButton()
-                    }
                 }
             }
 
@@ -489,7 +469,6 @@ private fun CatalogOrderCard(
                         Icon(imageVector = Icons.Default.MoreVert, contentDescription = stringResource(R.string.arrange_home_row_menu))
                     }
                 } else if (pictures.isNotEmpty() && !rememberIsCompact()) NoRowMenu()
-                if (!upright) editButton()
                 val toggleLabel = stringResource(
                     if (item.isDisabled) R.string.catalog_order_enable else R.string.catalog_order_disable
                 )

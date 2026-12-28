@@ -21,7 +21,6 @@
     <string name="song_filter_none">No songs match all of these filters. Leave one out and try again.</string>
     <string name="song_filter_unknown_artist">No artist by that name was found.</string>
     <string name="song_filter_save">Save as Playlist</string>
-    <string name="song_filter_saving">Saving…</string>
     <string name="song_filter_saved">Saved to Playlists</string>
 
     <string name="song_mood_happy">Happy</string>

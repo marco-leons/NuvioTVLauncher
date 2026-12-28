@@ -67,7 +67,8 @@ internal class MusicSpotifyLikes(
     suspend fun changed(song: Song, liked: Boolean) {
         val (before, others) = record.waiting.partition { it.song.videoId == song.videoId }
         val undone = before.firstOrNull { liked && !it.liked } // Spotify never heard of the unlike.
-        val tracks = if (liked) listOfNotNull(song.pendingSpotifyId) else tracksOf(song.videoId)
+        // A song of the song filters is pending too, but by MusicBrainz's id: [send] looks that one up.
+        val tracks = if (liked) listOfNotNull(song.pendingSpotifyId?.takeIf { ':' !in it }) else tracksOf(song.videoId)
         val change = SpotifyLikesRecord.Change(song.toStored(), liked, tracks).takeIf { undone == null && (liked || tracks.isNotEmpty()) }
         record = record.copy(
             links = record.links - tracks.toSet() + undone?.tracks.orEmpty().associateWith { song.videoId },

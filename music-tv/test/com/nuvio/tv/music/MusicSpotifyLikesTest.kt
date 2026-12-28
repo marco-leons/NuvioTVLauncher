@@ -4,6 +4,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.music.spotifyweb.SpotifyTrack
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -99,6 +100,14 @@ class MusicSpotifyLikesTest {
         runBlocking { likes.changed(song("sp:t8"), false); likes.send() }
         assertEquals(listOf("t7"), onSpotify)
         assertEquals(listOf("v7"), ids)
+    }
+
+    @Test
+    fun `a liked song of the song filters is looked up, as its id isn't Spotify's`() {
+        sync()
+        like("sp:lb:abc")
+        runBlocking { likes.changed(song("sp:lb:abc"), true); likes.send() }
+        assertFalse(onSpotify.any { ':' in it })
     }
 
     @Test

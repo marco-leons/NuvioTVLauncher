@@ -6,11 +6,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import com.nuvio.tv.livetv.home.AddHomeRowDialog
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.livetv.home.HomeRowOptionsDialog
 import com.nuvio.tv.livetv.home.HomeRowsSetupViewModel
 import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.ui.screens.addon.ArrangeHomeViewModel
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
 import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderUiState
@@ -30,7 +30,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
-/** Home's rows on an upright phone: the list of them, and the pop-ups that add and change one. */
+/** Home's rows on an upright phone: the list of them, and the pop-up that changes one. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-port-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -63,8 +63,6 @@ class PhoneHomeRowsTest {
         compose.assertTapsFit()
     }
 
-    @Test fun `adding a row`() = check { AddHomeRowDialog(rows) {} }
-
     @Test fun `a Sports row's options`() = check { HomeRowOptionsDialog(sports, rows) {} }
 
     @Test
@@ -77,8 +75,9 @@ class PhoneHomeRowsTest {
                 )
             }))
         }
+        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) { every { pictures } returns MutableStateFlow(emptyMap()) }
         val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
         val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
-        check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}) } }
+        check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}, arrange = arrange) } }
     }
 }
