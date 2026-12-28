@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A page's settings beside it (hold OK on it in the side menu): short names, and a few words on what each does. -->
+<resources>
+    <string name="panel_hide">Hide</string>
+    <!-- Home -->
+    <string name="panel_home_layout">Layout</string>
+    <string name="panel_home_rows">Rows</string>
+    <string name="panel_note_home_rows">Order them or hide some</string>
+    <string name="panel_note_collections">Catalogs grouped in folders</string>
+    <string name="panel_home_backdrop">Fullscreen Backdrop</string>
+    <string name="panel_note_home_backdrop">Artwork fills the screen</string>
+    <string name="panel_home_hero">Big Banner</string>
+    <string name="panel_note_home_hero">Featured titles on top</string>
+    <string name="panel_home_labels">Poster Names</string>
+    <string name="panel_note_home_labels">Titles under posters</string>
+    <string name="panel_home_ratings">Ratings</string>
+    <string name="panel_note_home_ratings">The score on each title</string>
+    <string name="panel_home_unreleased">Hide Unreleased</string>
+    <string name="panel_note_home_unreleased">Only what is out already</string>
+    <!-- Discover -->
+    <string name="panel_note_taste">See and adjust it</string>
+    <string name="panel_note_pick_five">Quickly teach it your taste</string>
+    <string name="panel_discover_country">My Country</string>
+    <string name="panel_note_country">Its top 10 and more</string>
+    <string name="panel_note_picked">A row on Home</string>
+    <string name="panel_discover_because">Because You Watched</string>
+    <string name="panel_note_ratings">Thumbs up or down</string>
+    <!-- Apps -->
+    <string name="panel_apps_page_style">Tiles on This Page</string>
+    <string name="panel_apps_on_home">Show on Home</string>
+    <string name="panel_note_apps_on_home">A row of your apps</string>
+    <string name="panel_apps_home_style">Tiles on Home</string>
+    <string name="panel_apps_size">Size on Home</string>
+    <string name="panel_apps_background">Background</string>
+    <!-- Live TV -->
+    <string name="panel_live_opens_on">Opens On</string>
+    <string name="panel_live_size">Interface Size</string>
+    <string name="panel_live_info">Info Panel</string>
+    <string name="panel_note_live_info">About the chosen show</string>
+    <string name="panel_live_preview">Preview Window</string>
+    <string name="panel_note_live_preview">Small video in the guide</string>
+    <string name="panel_live_last">Play Last Channel</string>
+    <string name="panel_note_live_last">When you open Live TV</string>
+    <string name="panel_live_on_home">Keep Playing on Home</string>
+    <string name="panel_note_live_on_home">In a small window</string>
+    <!-- Sports -->
+    <string name="panel_note_hide_scores">No spoilers</string>
+    <string name="panel_note_best_channel">Highest resolution on top</string>
+    <string name="panel_note_sports_video">Watch while you browse</string>
+    <!-- nuTube -->
+    <string name="panel_note_nutube_sign_in">See your own videos</string>
+    <string name="panel_note_nutube_keep_playing">Plays the next video</string>
+    <string name="panel_note_nutube_skip">Jumps over sponsors</string>
+    <!-- Recordings, Calendar, On Demand -->
+    <string name="panel_note_auto_skip">No button to press</string>
+    <string name="panel_note_unwatched">Hides what you\'ve seen</string>
+    <string name="panel_note_merge">One tile per title</string>
+    <string name="panel_note_play_direct">Skips the stream list</string>
+    <!-- Settings: a link to the page with these settings open -->
+    <string name="panel_link_sub">Opens the page with its settings beside it</string>
+    <string name="panel_link_home">Home Page Settings</string>
+    <string name="panel_link_discover">Discover Page Settings</string>
+    <string name="panel_link_apps">Apps Page Settings</string>
+    <string name="panel_link_calendar">Calendar Page Settings</string>
+    <string name="panel_link_live_tv">Live TV Page Settings</string>
+    <string name="panel_link_recordings">Recordings Page Settings</string>
+    <string name="panel_link_sports">Sports Page Settings</string>
+    <string name="panel_link_on_demand">On Demand Page Settings</string>
+    <string name="panel_link_nutube">nuTube Page Settings</string>
+    <string name="panel_link_music">Music Page Settings</string>
+    <string name="panel_link_radio">Radio Page Settings</string>
+    <string name="panel_link_downloads">Downloads Page Settings</string>
+</resources>

@@ -29,12 +29,14 @@ internal fun DownloadsSettingsSection() {
     val row: DownloadRow = { title, hint, value, modifier, onClick ->
         SettingsActionRow(title = title, subtitle = hint, value = value, modifier = modifier, onClick = onClick)
     }
-    if (profile != null) {
-        SettingsSectionLabel(stringResource(R.string.dls_where))
-        DownloadPlaces(profile, remember { FocusRequester() }, row)
-    }
-    SettingsSectionLabel(stringResource(R.string.dls_quality))
-    DownloadQualities(null, row)
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+        if (profile != null) {
+            SettingsSectionLabel(stringResource(R.string.dls_where))
+            DownloadPlaces(profile, remember { FocusRequester() }, row)
+        }
+        SettingsSectionLabel(stringResource(R.string.dls_quality))
+        DownloadQualities(null, row)
+    } else PagePanelLink(PAGE_PANELS.first { it.page == com.nuvio.tv.livetv.calendar.SideMenuPages.DOWNLOADS })
     if (access != null) {
         SettingsSectionLabel(stringResource(R.string.dls_backup))
         SettingsActionRow(

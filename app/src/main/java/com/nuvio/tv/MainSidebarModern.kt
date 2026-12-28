@@ -71,6 +71,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
+import com.nuvio.tv.launcher.SidebarPanelPush
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -481,7 +482,7 @@ internal fun ModernSidebarScaffold(
                     .padding(start = SidebarPanelStart, top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.md, end = SidebarPanelEnd)
                     .graphicsLayer {
                         val progress = sidebarExpandProgressState.value
-                        alpha = sidebarSurfaceAlphaState.value
+                        alpha = sidebarSurfaceAlphaState.value * (1f - SidebarPanelPush.share)
                         val s = 0.92f + 0.08f * progress
                         scaleX = s
                         scaleY = s
@@ -624,7 +625,7 @@ internal fun ModernSidebarScaffold(
                         .graphicsLayer {
                             val progress = sidebarExpandProgressState.value
                             val presence = sidebarPresenceState.value
-                            alpha = (1f - progress) * presence
+                            alpha = (1f - progress) * presence * (1f - SidebarPanelPush.share)
                             translationX = -(1f - presence) * 80.dp.toPx()
                             val s = 0.9f + (0.1f * (1f - progress))
                             scaleX = s

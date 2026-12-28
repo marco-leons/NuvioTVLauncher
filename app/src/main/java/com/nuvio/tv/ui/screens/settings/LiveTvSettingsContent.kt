@@ -229,6 +229,7 @@ internal fun LiveTvSettingsContent(
             title = context.getString(page.title),
             subtitle = if (status.loading && !flat) (status.message ?: context.getString(R.string.iptv_settings_updating)) else context.getString(page.subtitle)
         )
+        PagePanelLinks()
         // Live TV switched off (Settings → Sidebar): say so, with a way to turn it back on.
         if (!s.showInSidebar) {
             SettingsGroupCard {

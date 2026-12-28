@@ -656,6 +656,7 @@ internal fun SettingsToggleRow(
     titleTrailingIconTint: Color = NuvioTheme.colors.TextPrimary,
     expandSubtitleOnFocus: Boolean = false
 ) {
+    if (rowOnPage(title)) return
     val contentAlpha = if (enabled) 1f else 0.4f
     var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
@@ -759,6 +760,7 @@ internal fun SettingsActionRow(
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
     valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
+    if (rowOnPage(title)) return
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
     val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE

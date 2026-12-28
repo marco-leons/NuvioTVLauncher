@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import androidx.navigation.compose.currentBackStackEntryAsState
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.DiscoverLocation
@@ -26,7 +27,11 @@ import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.PAGES_WITH_SETTINGS
+import com.nuvio.tv.ui.screens.settings.PlaybackSection
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
+import com.nuvio.tv.ui.screens.settings.settingsCategoryOf
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -34,7 +39,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Holding OK on a page in the side menu (Home, Search, Live TV, ...) goes to that page and opens its settings beside it
- * ([SidebarSettingsPanel]), with Move and Hide From Menu, the same as Settings › Sidebar › Pages. A page without settings
+ * ([SidebarSettingsPanel]), with Move and Hide, the same as Settings › Sidebar › Pages. A page without settings
  * of its own (Search, Library), and every page on a phone, gets a small menu with just those two. Move works as on the Apps row: it picks the page
  * up, Up and Down carry it, and OK or Back puts it down. Pinned apps keep their own menu
  * ([LauncherSidebarAppMenu]), whose Move does the same here. Settings and the Live TV list's pages have
@@ -100,6 +105,9 @@ object SidebarPageMenuRequest {
     }
 
     fun close() { _page.value = null }
+
+    /** Goes to the page and opens its settings, as holding OK on it does (Settings links to them: PagePanelLinks.kt). */
+    fun open(id: String) { _page.value = id }
 
     /** What holding OK on [item] does, or null when it has no menu. */
     fun longClickFor(item: DrawerItem?): (() -> Unit)? {
@@ -219,10 +227,14 @@ fun SidebarPageMenu(navController: NavHostController) {
             // On the page already: it stays as it is (picking Home again would scroll it to the top).
             if (current != there || route != there) navigateToDrawerRoute(navController, current, route)
         }
+        // The page itself, once it's there: some rows make it load again.
+        val entry by navController.currentBackStackEntryAsState()
+        val allSettings = LocalAllSettings.current
         SidebarSettingsPanel(
             page = id,
             name = name,
-            canMove = shown.size > 1,
+            canMove = shown.size > 1 && id in shown, // Settings opens it for a page that is off the menu too
+            pageOwner = entry?.takeIf { it.destination.route == route },
             onMove = { SidebarPageMenuRequest.pickUp(id, context) },
             onHide = {
                 SidebarPageMenuRequest.close()
@@ -230,7 +242,16 @@ fun SidebarPageMenu(navController: NavHostController) {
             },
             onOpen = { target ->
                 SidebarPageMenuRequest.close()
-                if (target != null) navController.navigate(target) { launchSingleTop = true }
+                navController.navigate(target) { launchSingleTop = true }
+            },
+            onAppearance = {
+                SidebarPageMenuRequest.close()
+                allSettings(SettingsCategory.APPEARANCE)
+            },
+            onAll = {
+                SidebarPageMenuRequest.close()
+                if (id == SideMenuPages.DOWNLOADS) SettingsCategoryLaunch.pendingSection = PlaybackSection.DOWNLOADS
+                allSettings(settingsCategoryOf(id))
             },
             onClose = { SidebarPageMenuRequest.close() }
         )

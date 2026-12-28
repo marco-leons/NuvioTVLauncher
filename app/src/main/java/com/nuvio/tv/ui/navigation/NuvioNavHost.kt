@@ -75,7 +75,9 @@ import com.nuvio.tv.ui.screens.home.contentId
 import com.nuvio.tv.ui.screens.home.contentType
 import com.nuvio.tv.ui.screens.account.AuthQrSignInScreen
 import androidx.compose.ui.input.key.type
+import com.nuvio.tv.classicSidebarRoom
 import com.nuvio.tv.launcher.PipWindowHost
+import com.nuvio.tv.launcher.besidePanel
 import com.nuvio.tv.ui.screens.cast.CastDetailScreen
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionMode
 import com.nuvio.tv.ui.screens.profile.ProfileSelectionScreen
@@ -137,11 +139,14 @@ fun NuvioNavHost(
             LocalAllSettings provides { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, it) }, // The pages' settings panels
         ) {
             Box(modifier = Modifier.fillMaxSize()) {
-                LocalBackgroundTrailerController.current?.let { controller ->
-                    BackgroundTrailerLayer(controller = controller)
-                }
-                com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
-                PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
+                // A side-menu page's settings (SidebarPageMenu) push the page over to make room.
+                Box(Modifier.fillMaxSize().besidePanel(classicSidebarRoom())) {
+                    LocalBackgroundTrailerController.current?.let { controller ->
+                        BackgroundTrailerLayer(controller = controller)
+                    }
+                    com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
+                        PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
+                    }
                 }
                 DiscoverAskOverlay(navController)
                 com.nuvio.tv.launcher.SidebarPageMenu(navController) // Hold OK on a side-menu page: its settings, move, hide

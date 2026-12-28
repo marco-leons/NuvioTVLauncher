@@ -412,7 +412,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
-- `SidebarSettingsPanel.kt`: SidebarSettingsPanel(), SidebarPanel()
+- `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), SidebarPanel()
 - `TvLinkEffect.kt`: TvLinkEffect(), TvLinkQuestion()
 
 ## tv/livetv/calendar
@@ -715,7 +715,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, LocalGlassButtons, GLASS_BUTTON_ALPHA, GLASS_SELECTED_ALPHA, buttonRest(), nuvioButtonColors(), +1
 - `NuvioDropDown.kt`: NuvioChoice, NuvioChoiceMenu(), LONG_MENU, NuvioLongMenu(), DropDownFrom(), DropDownRows(), DropDownPanel(), DropDownPlace, StillWindow()
-- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
+- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
@@ -1057,7 +1057,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
-- `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
+- `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), TILE_STYLES, label(), PageRow(), PageChoice()
 - `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverThumbsPage()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
@@ -1076,19 +1076,19 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings()
-- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
+- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +9
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDepth.kt`: SettingsDepth, LocalSettingsDepth, rememberSettingsDepth(), ADVANCED_AREAS_KEY, AdvancedAreaRows(), AdvancedAreaRow(), title, summary, rememberUnlockingOpener()
-- `SettingsDetailHeader.kt`: LocalSettingsHeaderShown, SettingsDetailHeader()
+- `SettingsDetailHeader.kt`: SettingsDetailHeader()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, SideMenuPageSettings()
+- `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, settingsCategoryOf(), SideMenuPageSettings(), HomeRows()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()

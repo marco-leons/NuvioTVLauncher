@@ -33,15 +33,12 @@ internal enum class LayoutSection(
     STREAMS(R.string.layout_section_streams, R.string.layout_section_streams_desc, Icons.AutoMirrored.Filled.ViewList, AdvancedArea.TITLE_PAGES)
 }
 
-/** [homeOnly]: without the sections about other pages (a title's own page, its streams). */
 internal fun visibleLayoutSections(
     depth: SettingsDepth,
-    focusedPosterHasOptions: Boolean,
-    homeOnly: Boolean = false
+    focusedPosterHasOptions: Boolean
 ): List<LayoutSection> = LayoutSection.entries.filter { section ->
     (section.area == null || depth.shows(section.area)) &&
-        (section != LayoutSection.FOCUSED_POSTER || focusedPosterHasOptions) &&
-        !(homeOnly && section.area == AdvancedArea.TITLE_PAGES)
+        (section != LayoutSection.FOCUSED_POSTER || focusedPosterHasOptions)
 }
 
 internal object LayoutSettingsTestTags {

@@ -104,6 +104,7 @@ internal fun YouTubeSettingsContent(
             title = stringResource(R.string.nutube_settings_nutube),
             subtitle = stringResource(R.string.nutube_settings_sign_in_to_see_your_subscriptions_and_watch)
         )
+        PagePanelLinks()
 
         // The header and the signed-in account row can't take focus, so a move onto any row of the first card scrolls
         // back to the top to show them (the card fits the screen).

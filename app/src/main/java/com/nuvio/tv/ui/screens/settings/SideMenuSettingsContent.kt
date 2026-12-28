@@ -398,6 +398,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
             title = stringResource(R.string.iptv_settings_sync_calendar),
             subtitle = stringResource(R.string.iptv_side_menu_when_your_shows_new_episodes_and_your_movies)
         )
+        PagePanelLinks()
         val list = rememberSettingsSearchListState()
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(

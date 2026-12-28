@@ -64,12 +64,15 @@ internal fun SettingsDetailPane(
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalSettingsDepth provides depth) {
+    val onPages = rowsOnPages(selectedCategory, contentFocusRequesters[selectedCategory].takeIf { allowDetailAutofocus })
+    // The link to the page comes first, so it gets the highlight instead of the first row.
+    val rowFocusRequesters = if (onPages != null) contentFocusRequesters - selectedCategory else contentFocusRequesters
+    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalSettingsDepth provides depth, LocalRowsOnPages provides onPages) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
         SettingsCategory.VPN -> VpnSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.VPN]
+                rowFocusRequesters[SettingsCategory.VPN]
             } else {
                 null
             }
@@ -77,7 +80,7 @@ internal fun SettingsDetailPane(
         SettingsCategory.EXPERIENCE -> EssentialAdvancedSettingsContent(
             experienceModeViewModel = experienceModeViewModel,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.EXPERIENCE]
+                rowFocusRequesters[SettingsCategory.EXPERIENCE]
             } else {
                 null
             }
@@ -94,39 +97,39 @@ internal fun SettingsDetailPane(
                 } else {
                     null
                 },
-                initialFocusRequester = contentFocusRequesters[SettingsCategory.SHARING],
+                initialFocusRequester = rowFocusRequesters[SettingsCategory.SHARING],
                 allowDetailAutofocus = allowDetailAutofocus
             )
         }
         SettingsCategory.WATCH_PARTY -> PartySettingsContent(
             onOpen = onNavigateToWatchParty,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.WATCH_PARTY]
+                rowFocusRequesters[SettingsCategory.WATCH_PARTY]
             } else {
                 null
             }
         )
         SettingsCategory.APPEARANCE -> ThemeSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.APPEARANCE]
+                rowFocusRequesters[SettingsCategory.APPEARANCE]
             } else {
                 null
             }
         )
         SettingsCategory.LAYOUT -> LayoutSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LAYOUT]
+                rowFocusRequesters[SettingsCategory.LAYOUT]
             } else {
                 null
             },
             onNavigateToCatalogOrder = onNavigateToCatalogOrder.takeIf { !isAddonManagementReadOnly },
             onNavigateToCollections = onNavigateToCollections
         )
-        SettingsCategory.NOTIFICATIONS -> NotificationsSettingsContent(if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.NOTIFICATIONS] else null)
+        SettingsCategory.NOTIFICATIONS -> NotificationsSettingsContent(if (allowDetailAutofocus) rowFocusRequesters[SettingsCategory.NOTIFICATIONS] else null)
         SettingsCategory.PLAYBACK -> if (!depth.shows(AdvancedArea.PLAYBACK)) {
             EssentialPlaybackSettingsContent(
                 initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.PLAYBACK]
+                    rowFocusRequesters[SettingsCategory.PLAYBACK]
                 } else {
                     null
                 }
@@ -134,7 +137,7 @@ internal fun SettingsDetailPane(
         } else {
             PlaybackSettingsContent(
                 initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.PLAYBACK]
+                    rowFocusRequesters[SettingsCategory.PLAYBACK]
                 } else {
                     null
                 }
@@ -142,21 +145,21 @@ internal fun SettingsDetailPane(
         }
         SettingsCategory.YOUTUBE -> YouTubeSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.YOUTUBE]
+                rowFocusRequesters[SettingsCategory.YOUTUBE]
             } else {
                 null
             }
         )
         SettingsCategory.LAUNCHER_BUTTONS -> ButtonMapperSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LAUNCHER_BUTTONS]
+                rowFocusRequesters[SettingsCategory.LAUNCHER_BUTTONS]
             } else {
                 null
             }
         )
         SettingsCategory.DEFAULT_LAUNCHER -> DefaultLauncherSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.DEFAULT_LAUNCHER]
+                rowFocusRequesters[SettingsCategory.DEFAULT_LAUNCHER]
             } else {
                 null
             }
@@ -165,7 +168,7 @@ internal fun SettingsDetailPane(
             EssentialAdvancedSettingsContent(
                 experienceModeViewModel = experienceModeViewModel,
                 initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.ADVANCED]
+                    rowFocusRequesters[SettingsCategory.ADVANCED]
                 } else {
                     null
                 }
@@ -173,7 +176,7 @@ internal fun SettingsDetailPane(
         } else {
             AdvancedSettingsContent(
                 initialFocusRequester = if (allowDetailAutofocus) {
-                    contentFocusRequesters[SettingsCategory.ADVANCED]
+                    rowFocusRequesters[SettingsCategory.ADVANCED]
                 } else {
                     null
                 },
@@ -181,7 +184,7 @@ internal fun SettingsDetailPane(
             )
         }
         SettingsCategory.DISCOVER -> DiscoverSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.DISCOVER] else null,
+            initialFocusRequester = if (allowDetailAutofocus) rowFocusRequesters[SettingsCategory.DISCOVER] else null,
             onOpenTaste = onNavigateToDiscoverTaste,
             onOpenRoute = onNavigateToDiscoverRoute
         )
@@ -190,7 +193,7 @@ internal fun SettingsDetailPane(
             onSelectSection = onSelectIntegrationSection,
             hubReturnSection = integrationHubReturnSection,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.INTEGRATION]
+                rowFocusRequesters[SettingsCategory.INTEGRATION]
             } else {
                 null
             },
@@ -206,7 +209,7 @@ internal fun SettingsDetailPane(
             onNavigateToSupportersContributors = onNavigateToSupportersContributors,
             onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.ABOUT]
+                rowFocusRequesters[SettingsCategory.ABOUT]
             } else {
                 null
             }
@@ -216,7 +219,7 @@ internal fun SettingsDetailPane(
             onNavigateToPlugins = onNavigateToPlugins,
             showPlugins = AppFeaturePolicy.pluginsEnabled && depth.all,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
+                rowFocusRequesters[SettingsCategory.CONTENT_DISCOVERY]
             } else {
                 null
             }
@@ -226,7 +229,7 @@ internal fun SettingsDetailPane(
             page = LiveTvPage.HUB,
             onOpenSharing = { com.nuvio.tv.settings.sharing.SharingLaunch.pending.value = com.nuvio.tv.settings.sharing.SharingLaunch.Mode.SYNC },
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.LIVE_TV]
+                rowFocusRequesters[SettingsCategory.LIVE_TV]
             } else {
                 null
             }
@@ -234,28 +237,28 @@ internal fun SettingsDetailPane(
         SettingsCategory.ON_DEMAND -> LiveTvSettingsContent(
             page = LiveTvPage.ON_DEMAND,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.ON_DEMAND]
+                rowFocusRequesters[SettingsCategory.ON_DEMAND]
             } else {
                 null
             }
         )
         SettingsCategory.SIDE_MENU -> SideMenuSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.SIDE_MENU]
+                rowFocusRequesters[SettingsCategory.SIDE_MENU]
             } else {
                 null
             }
         )
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.CALENDAR]
+                rowFocusRequesters[SettingsCategory.CALENDAR]
             } else {
                 null
             }
         )
         SettingsCategory.MUSIC -> com.nuvio.tv.mediaextras.MusicSettingsCategoryContent(
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.MUSIC]
+                rowFocusRequesters[SettingsCategory.MUSIC]
             } else {
                 null
             }
@@ -263,7 +266,7 @@ internal fun SettingsDetailPane(
         SettingsCategory.SPORTS -> SportsSettingsContent(
             onOpenTeams = onNavigateToSportsTeams,
             initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.SPORTS]
+                rowFocusRequesters[SettingsCategory.SPORTS]
             } else {
                 null
             }

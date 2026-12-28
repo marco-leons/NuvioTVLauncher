@@ -84,11 +84,7 @@ import kotlinx.coroutines.launch
  * sounds, going back to the profile picker and the Home-button tools, with the phone page's, LauncherDeviceTools). Settings → Appearance and Sidebar no longer carry launcher cards.
  */
 @Composable
-internal fun DefaultLauncherSettingsContent(
-    initialFocusRequester: FocusRequester? = null,
-    /** Just this section, open ("apps": the Apps page's panel in the side menu). */
-    only: String? = null
-) {
+internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val advanced = LocalSettingsDepth.current.shows(AdvancedArea.LAUNCHER)
     val setup = rememberLauncherSetupState()
     val context = LocalContext.current
@@ -100,7 +96,7 @@ internal fun DefaultLauncherSettingsContent(
     var smoothVolume by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherVolumeKeys.isEnabled(context)) }
     var leaveKeysToTv by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherKeyFilter.leavesKeysToTv(context)) }
     // Folding sections, as in Layout: all closed when the page opens. A list so it survives a dialog or rotation.
-    var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOfNotNull(only)) }
+    var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
 
     var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
     val tileShape = rememberAppTileShape()
@@ -146,6 +142,7 @@ internal fun DefaultLauncherSettingsContent(
             title = stringResource(R.string.settings_default_launcher),
             subtitle = stringResource(R.string.launcher_settings_subtitle)
         )
+        PagePanelLinks()
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
         val scroll = rememberScrollState()
         Box(Modifier.fillMaxSize()) {
@@ -155,36 +152,32 @@ internal fun DefaultLauncherSettingsContent(
         ) {
         @Composable
         fun Section(key: String, title: Int, description: Int, icon: ImageVector, content: @Composable () -> Unit) {
-            if (only != null && only != key) return
             val expanded = key in openSections
             SettingsCollapsibleSection(
                 title = stringResource(title),
                 description = stringResource(description),
                 icon = icon,
                 expanded = expanded,
-                onToggle = { openSections = if (expanded) openSections - key else openSections + key },
-                focusRequester = initialFocusRequester.takeIf { only == key }
+                onToggle = { openSections = if (expanded) openSections - key else openSections + key }
             ) { content() }
         }
 
-        if (only == null) {
-            // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
-            PageRow(
-                label = stringResource(R.string.launcher_settings_home_button),
-                icon = Icons.Default.Home,
-                value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
-                description = stringResource(
-                    when {
-                        homeWorks -> R.string.launcher_settings_home_desc_works
-                        else -> R.string.launcher_settings_home_desc_setup
-                    }
-                ),
-                chevron = true,
-                // The whole first-run setup again, from its first screen.
-                onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
-                modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
-            )
-        }
+        // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
+        PageRow(
+            label = stringResource(R.string.launcher_settings_home_button),
+            icon = Icons.Default.Home,
+            value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
+            description = stringResource(
+                when {
+                    homeWorks -> R.string.launcher_settings_home_desc_works
+                    else -> R.string.launcher_settings_home_desc_setup
+                }
+            ),
+            chevron = true,
+            // The whole first-run setup again, from its first screen.
+            onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
+            modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+        )
 
         Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
         // Per profile, unlike hiding the row in Layout → Home Content (shared by profiles that use the main add-ons).
@@ -427,7 +420,7 @@ internal fun DefaultLauncherSettingsContent(
                 )
             }
         }
-        if (only == null) AdvancedAreaRows(AdvancedArea.LAUNCHER)
+        AdvancedAreaRows(AdvancedArea.LAUNCHER)
         }
         SettingsVerticalScrollIndicators(state = scroll)
         }
@@ -473,7 +466,7 @@ internal fun DefaultLauncherSettingsContent(
 }
 
 /** The order the Tile style row steps through. */
-private val TILE_STYLES = listOf(
+internal val TILE_STYLES = listOf(
     AppTileShape.BANNER,
     AppTileShape.PILL,
     AppTileShape.CIRCLE,
@@ -482,7 +475,7 @@ private val TILE_STYLES = listOf(
 )
 
 @Composable
-private fun AppTileShape.label(): String = stringResource(
+internal fun AppTileShape.label(): String = stringResource(
     when (this) {
         AppTileShape.BANNER -> R.string.appearance_app_tile_shape_banner
         AppTileShape.PILL -> R.string.launcher_settings_tile_pill
@@ -493,7 +486,7 @@ private fun AppTileShape.label(): String = stringResource(
 )
 
 @Composable
-private fun AppNameMode.label(): String = stringResource(
+internal fun AppNameMode.label(): String = stringResource(
     when (this) {
         AppNameMode.FOCUSED -> R.string.launcher_settings_names_focused
         AppNameMode.ALWAYS -> R.string.launcher_settings_names_always
@@ -502,7 +495,7 @@ private fun AppNameMode.label(): String = stringResource(
 )
 
 @Composable
-private fun AppsBackdropMode.label(): String = stringResource(
+internal fun AppsBackdropMode.label(): String = stringResource(
     when (this) {
         AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow
         AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork
@@ -512,7 +505,7 @@ private fun AppsBackdropMode.label(): String = stringResource(
 )
 
 @Composable
-private fun AppsRowSize.label(): String = stringResource(
+internal fun AppsRowSize.label(): String = stringResource(
     when (this) {
         AppsRowSize.SMALL -> R.string.launcher_settings_size_small
         AppsRowSize.COMPACT -> R.string.layout_preset_compact

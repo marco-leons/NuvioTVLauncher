@@ -315,13 +315,14 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 209 in 56 files.
+`NuvioMenuRow`. 206 in 57 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
   - `CamerasPanel.kt` ×17
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
+  - `SidebarSettingsPanel.kt` ×3
 - `livetv/calendar/`
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
@@ -374,7 +375,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
   - `MyThemesDialog.kt` ×4
-  - `PageSettingsPanels.kt` ×11
+  - `PageSettingsPanels.kt` ×5
   - `PerformanceModeRow.kt` ×3
   - `RecordingPlaceDialogs.kt` ×3
   - `ThemeSamplePage.kt` ×3

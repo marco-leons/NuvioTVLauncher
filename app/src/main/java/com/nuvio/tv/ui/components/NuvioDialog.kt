@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -142,7 +143,7 @@ fun NuvioDialog(
                     )
                 }
 
-                content()
+                CompositionLocalProvider(LocalNarrowMenu provides false) { content() } // Opened from the narrow panel: ordinary rows
             }
         }
     }

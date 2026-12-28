@@ -75,13 +75,6 @@ class SettingsStructureTest {
     }
 
     @Test
-    fun `Home's own panel leaves out the sections about a title's page`() {
-        val sections = visibleLayoutSections(SettingsDepth(), focusedPosterHasOptions = true, homeOnly = true)
-        assertTrue(LayoutSection.POSTER_CARD in sections)
-        assertFalse(LayoutSection.DETAIL_PAGE in sections || LayoutSection.STREAMS in sections)
-    }
-
-    @Test
     fun `focused poster section is hidden when it has nothing to show`() {
         assertFalse(
             LayoutSection.FOCUSED_POSTER in visibleLayoutSections(SettingsDepth(), focusedPosterHasOptions = false)

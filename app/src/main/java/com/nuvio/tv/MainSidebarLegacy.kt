@@ -50,6 +50,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -73,10 +74,12 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.DrawerValue
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
+import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.ModalNavigationDrawer
 import androidx.tv.material3.rememberDrawerState
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.NuvioNavHost
+import com.nuvio.tv.launcher.SidebarPanelPush
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.navigation.PAGE_START_MARGIN
@@ -246,8 +249,11 @@ internal fun LegacySidebarScaffold(
         sidebarHasFocus = drawerHasFocus
     )
 
+    val pageSettings by com.nuvio.tv.launcher.SidebarPageMenuRequest.page.collectAsState()
     ModalNavigationDrawer(
         drawerState = drawerState,
+        // Not over a page whose settings are open beside it
+        scrimBrush = SolidColor(if (pageSettings == null) MaterialTheme.colorScheme.scrim.copy(alpha = 0.5f) else Color.Transparent),
         drawerContent = { drawerValue ->
             if (showSidebar || legacySidebarPresence > 0.01f) {
                 val drawerWidth = if (drawerValue == DrawerValue.Open) openDrawerWidth else closedDrawerWidth
@@ -256,7 +262,7 @@ internal fun LegacySidebarScaffold(
                         .fillMaxHeight()
                         .width(drawerWidth)
                         .graphicsLayer {
-                            alpha = legacySidebarPresence
+                            alpha = legacySidebarPresence * (1f - SidebarPanelPush.share)
                             translationX = -(1f - legacySidebarPresence) * 80.dp.toPx()
                         }
                         .then(

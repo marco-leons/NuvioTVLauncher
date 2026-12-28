@@ -2,36 +2,39 @@ package com.nuvio.tv.launcher
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import io.mockk.every
-import io.mockk.mockk
-import kotlinx.coroutines.flow.MutableStateFlow
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
-import com.nuvio.tv.ui.testing.assertNothingCutOff
+import androidx.compose.ui.unit.dp
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
-import com.nuvio.tv.ui.screens.settings.CustomPosterQrState
-import com.nuvio.tv.ui.screens.settings.LayoutSettingsContent
+import com.nuvio.tv.ui.components.LocalNarrowMenu
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.screens.settings.HomeRows
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsUiState
-import com.nuvio.tv.ui.screens.settings.LayoutSettingsViewModel
-import com.nuvio.tv.ui.screens.settings.LocalSettingsDepth
-import com.nuvio.tv.ui.screens.settings.LocalSettingsHeaderShown
 import com.nuvio.tv.ui.screens.settings.PAGES_WITH_SETTINGS
-import com.nuvio.tv.ui.screens.settings.SettingsActionRow
-import com.nuvio.tv.ui.screens.settings.SettingsDepth
-import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
-import com.nuvio.tv.ui.screens.settings.StreamBadgeSettingsUiState
+import com.nuvio.tv.ui.screens.settings.PanelRow
+import com.nuvio.tv.ui.screens.settings.PanelSwitch
+import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
@@ -49,23 +52,31 @@ import org.robolectric.annotation.GraphicsMode
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SidebarSettingsPanelTest {
     @get:Rule val compose = createComposeRule()
-    private var done = ""
+    private var done by mutableStateOf("")
 
-    private fun show() {
+    /** The panel over a page that is pushed over by it. */
+    private fun show(name: String = "Live TV", rows: @Composable (FocusRequester) -> Unit) {
         compose.setContent {
             NuvioTheme {
-                Box(Modifier.fillMaxSize())
-                SidebarPanel("Live TV", canMove = true, onMove = { done = "move" }, onHide = { done = "hide" }, onClose = { done = "close" }) { first ->
+                Box(Modifier.fillMaxSize().besidePanel(0.dp).testTag("page"))
+                if (done != "all") SidebarPanel(
+                    name, canMove = true,
+                    onMove = { done = "move" }, onHide = { done = "hide" }, onAppearance = { done = "look" }, onAll = { done = "all" }, onClose = { done = "close" }
+                ) { first, _ ->
                     LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
-                    androidx.compose.foundation.layout.Column {
-                        SettingsActionRow("Default Sort Order", "How each group is sorted unless you pick another", "A to Z", {}, Modifier.focusRequester(first))
-                        SettingsToggleRow("Show Description", "The text about the show", true, {})
-                    }
+                    rows(first)
                 }
             }
         }
         settle()
     }
+
+    private fun showSimple() = show { first ->
+        PanelRow("Opens On", Modifier.focusRequester(first), "Guide") {}
+        PanelSwitch("Info Panel", true, note = R.string.panel_note_live_info) {}
+    }
+
+    private fun pageLeft() = compose.onNodeWithTag("page").getUnclippedBoundsInRoot().left
 
     private fun settle() {
         compose.mainClock.advanceTimeBy(1_000)
@@ -77,43 +88,61 @@ class SidebarSettingsPanelTest {
         settle()
     }
 
-    @Test fun `it opens on the first setting, with Move and Hide above it`() {
-        show()
-        compose.onNode(isFocused()).assert(hasText("Default Sort Order"))
-        press(Key.DirectionUp)
+    @Test fun `it opens on the first setting, with Appearance, All Settings, Move and Hide at the bottom`() {
+        showSimple()
+        compose.onNode(isFocused()).assert(hasText("Opens On"))
+        repeat(2) { press(Key.DirectionDown) }
+        compose.onNode(isFocused()).assert(hasText("Appearance"))
+        press(Key.DirectionDown)
+        compose.onNode(isFocused()).assert(hasText("All Settings"))
+        press(Key.DirectionDown)
+        press(Key.DirectionLeft)
         press(Key.DirectionCenter)
-        assertTrue(done, done == "move" || done == "hide")
-        val first = done
-        press(if (first == "move") Key.DirectionRight else Key.DirectionLeft)
-        press(Key.DirectionCenter)
-        assertEquals(setOf("move", "hide"), setOf(first, done))
+        assertEquals("move", done)
     }
 
-    @Test fun `nothing on it is cut off`() {
-        show()
-        compose.assertNothingCutOff { settle() }
+    @Test fun `it takes a quarter of the screen and pushes the page over by as much`() {
+        showSimple()
+        assertEquals(240f, pageLeft().value, 0.5f)
     }
 
-    @Test fun `Home's settings fit in it`() {
-        val model = mockk<LayoutSettingsViewModel>(relaxed = true) {
-            every { uiState } returns MutableStateFlow(LayoutSettingsUiState())
-            every { streamBadgeUiState } returns MutableStateFlow(StreamBadgeSettingsUiState())
-            every { customPosterQrState } returns MutableStateFlow(CustomPosterQrState())
-        }
-        compose.setContent {
-            NuvioTheme {
-                Box(Modifier.fillMaxSize())
-                SidebarPanel("Home", canMove = true, onMove = {}, onHide = {}, onClose = {}) { first ->
-                    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
-                    CompositionLocalProvider(LocalSettingsDepth provides SettingsDepth(all = false), LocalSettingsHeaderShown provides false) {
-                        LayoutSettingsContent(model, first, homeOnly = true, onNavigateToCatalogOrder = {}, onNavigateToCollections = {})
-                    }
-                }
-            }
-        }
+    @Test fun `closing it slides the page back first`() {
+        showSimple()
+        repeat(3) { press(Key.DirectionDown) }
+        compose.mainClock.autoAdvance = false
+        compose.onNode(isDialog()).performKeyInput { pressKey(Key.DirectionCenter) } // All Settings
+        val steps = (1..12).map { compose.mainClock.advanceTimeBy(32); SidebarPanelPush.share to done }
+        assertTrue("$steps", steps.any { (share, closed) -> share > 0f && share < 1f && closed == "" })
+        compose.mainClock.autoAdvance = true
         settle()
-        compose.onNode(isFocused()).assert(hasText("Home Layout", substring = true))
+        assertEquals("all", done)
+        assertEquals(0f, pageLeft().value, 0.5f)
+    }
+
+    @Test fun `Home's rows fit in it`() {
+        show("Home") { first -> HomeRows(LayoutSettingsUiState(), first, canReorder = true, onOpen = {}, onEvent = {}) }
+        compose.onNode(isFocused()).assert(hasText("Layout"))
         compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `the rows with the longest names fit in it`() {
+        show("Sports") { first ->
+            PanelSwitch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), true, Modifier.focusRequester(first)) {}
+            PanelSwitch(stringResource(R.string.iptv_settings_skip_commercials), false) {}
+            PanelSwitch(stringResource(R.string.iptv_dvr_auto_skip), false, note = R.string.panel_note_auto_skip) {}
+            PanelSwitch(stringResource(R.string.iptv_settings_play_straight_from_my_provider), false, note = R.string.panel_note_play_direct) {}
+            PanelSwitch(stringResource(R.string.sportsui_sx_t_scoring_alerts_for_my_teams), true) {}
+        }
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `a menu opened from it has ordinary rows`() {
+        var narrow = true
+        show { first ->
+            PanelRow("Opens On", Modifier.focusRequester(first), "Guide") {}
+            NuvioMenuDialog("Pick One", onDismiss = {}) { narrow = LocalNarrowMenu.current }
+        }
+        assertEquals(false, narrow)
     }
 
     @Test fun `every page of the menu has a route, and only Search and Library have no settings`() {

@@ -17,7 +17,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.screens.settings.AdvancedAreaRows
+import com.nuvio.tv.ui.screens.settings.LocalRowsOnPages
 import com.nuvio.tv.ui.screens.settings.LocalSettingsDepth
+import com.nuvio.tv.ui.screens.settings.PagePanelLinks
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
@@ -36,6 +38,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
             title = stringResource(R.string.media_music_enabled),
             subtitle = stringResource(R.string.media_music_hint)
         )
+        PagePanelLinks()
         val access = LocalMediaAccess.current
         // The first row takes the highlight; Integrations is there once the profile's session has arrived.
         val session = access?.music
@@ -63,7 +66,8 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                     profile = session.profile,
                     runtime = online,
                     quick = !LocalSettingsDepth.current.shows(AdvancedArea.MUSIC),
-                    radio = true,
+                    radio = LocalRowsOnPages.current == null,
+                    onPage = LocalRowsOnPages.current != null,
                     choice = { title, detail, options, selected, onSelect ->
                         SettingsActionRow(
                             title = title,

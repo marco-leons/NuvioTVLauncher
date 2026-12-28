@@ -10,6 +10,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onSizeChanged
@@ -17,6 +18,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -113,6 +115,9 @@ internal fun menuRowLift(width: Dp): Float = if (width <= 0.dp) 1f else 1f + MEN
 /** How far a highlighted row may reach over each of its ends. */
 private val MENU_ROW_ROOM = 14.dp
 
+/** On where menu rows stand in the narrow panel beside a page (SidebarSettingsPanel.kt): less room in them, and less growth. */
+internal val LocalNarrowMenu = staticCompositionLocalOf { false }
+
 /**
  * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
  * [leading] is a channel's logo or a flag in front of it (never an icon).
@@ -132,6 +137,7 @@ fun NuvioMenuRow(
 ) {
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
+    val narrow = LocalNarrowMenu.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -142,7 +148,8 @@ fun NuvioMenuRow(
             .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
         shape = ButtonDefaults.shape(skinControlShape()),
-        scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
+        scale = ButtonDefaults.scale(focusedScale = minOf(if (narrow) 1.04f else focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
+        contentPadding = if (narrow) PaddingValues(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm - NuvioTheme.spacing.xxs) else ButtonDefaults.ContentPadding,
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,

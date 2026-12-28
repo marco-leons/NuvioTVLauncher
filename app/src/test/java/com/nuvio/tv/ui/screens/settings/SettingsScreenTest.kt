@@ -133,14 +133,20 @@ class SettingsScreenTest {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
-        compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+        compose.onNode(isFocused()).assert(hasText("Downloads Page Settings"))
+    }
+
+    @Test fun `Home's settings open on the link to Home, which has the ones left out here`() {
+        open(SettingsCategory.LAYOUT)
+        compose.onNode(isFocused()).assert(hasText("Home Page Settings"))
+        compose.onNode(hasText("Show Poster Labels")).assertDoesNotExist()
     }
 
     @Test fun `Essential mode has Downloads in Playback too`() {
         open(SettingsCategory.PLAYBACK, SettingsScreenHarness(mode = ExperienceMode.ESSENTIAL), PlaybackSection.DOWNLOADS)
         compose.onNode(isFocused()).assert(hasText("Downloads"))
         press(Key.DirectionDown)
-        compose.onNode(isFocused()).assert(hasText("Movies & TV"))
+        compose.onNode(isFocused()).assert(hasText("Downloads Page Settings"))
     }
 
     @Test fun `Essential turns on advanced Playback settings by themselves, and off again`() {

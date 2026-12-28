@@ -306,7 +306,11 @@ fun SettingsScreen(
     var settingsQuery by rememberSaveable { mutableStateOf("") }
     var searchJump by remember { mutableStateOf<SettingsSearchJump?>(null) }
     var returnToSearch by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val openSearchResult = rememberUnlockingOpener(depth) { result ->
+        val page = if (onPhone) null else panelOf(result, context::getString)
+        if (page != null) return@rememberUnlockingOpener com.nuvio.tv.launcher.SidebarPageMenuRequest.open(page)
         searchJump = result.destination?.let { SettingsSearchJump(it, result.title) }
         returnToSearch = true
         allowDetailAutofocus = true
@@ -319,8 +323,6 @@ fun SettingsScreen(
         pendingContentFocusRequestId += 1L
     }
     val searchCategories = visibleSections.filter { it.category != SettingsCategory.SEARCH }.associate { it.category to it.title }
-    val context = LocalContext.current
-    val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val searchCatalogue = remember(context, searchCategories, depth, onPhone) {
         lazy { settingsSearchCatalogue(searchCategories, depth, onPhone, context::getString) }
     }

@@ -57,8 +57,6 @@ fun LayoutSettingsScreen(
 fun LayoutSettingsContent(
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    /** Only what changes Home, for Home's panel in the side menu. */
-    homeOnly: Boolean = false,
     onNavigateToCatalogOrder: (() -> Unit)? = null,
     onNavigateToCollections: (() -> Unit)? = null
 ) {
@@ -69,8 +67,7 @@ fun LayoutSettingsContent(
     val depth = LocalSettingsDepth.current
     val sections = visibleLayoutSections(
         depth = depth,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice(), // Nothing is highlighted on a touch screen
-        homeOnly = homeOnly
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nothing is highlighted on a touch screen
     )
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(depth.all, jump?.destination?.section) {
@@ -114,6 +111,7 @@ fun LayoutSettingsContent(
             title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
             subtitle = stringResource(R.string.layout_subtitle)
         )
+        PagePanelLinks()
 
         Box(
             modifier = Modifier
@@ -158,7 +156,7 @@ fun LayoutSettingsContent(
                             }
                         }
                         if (!depth.all) item(key = ADVANCED_AREAS_KEY) {
-                            AdvancedAreaRows(*if (homeOnly) arrayOf(AdvancedArea.POSTERS) else arrayOf(AdvancedArea.POSTERS, AdvancedArea.TITLE_PAGES))
+                            AdvancedAreaRows(AdvancedArea.POSTERS, AdvancedArea.TITLE_PAGES)
                         }
                     }
                     SettingsVerticalScrollIndicators(state = listState)

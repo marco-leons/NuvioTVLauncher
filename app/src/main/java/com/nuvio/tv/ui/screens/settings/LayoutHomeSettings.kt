@@ -58,7 +58,7 @@ internal fun LayoutHomeLayoutSection(
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
     val firstHomeLayoutFocusRequester = remember { FocusRequester() }
-    Row(
+    if (LocalRowsOnPages.current == null) Row( // Home's own panel has the layouts
         modifier = Modifier
             .fillMaxWidth()
             .settingsOptionRow(firstHomeLayoutFocusRequester),
