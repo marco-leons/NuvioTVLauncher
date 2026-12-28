@@ -120,6 +120,7 @@ internal fun SettingsNote(
     modifier: Modifier = Modifier,
     tone: SettingsNoteTone = SettingsNoteTone.Info
 ) {
+    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) return // No room for sentences there
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall,
@@ -168,6 +169,7 @@ internal fun SettingsResetButton(
     modifier: Modifier = Modifier,
     onFocused: () -> Unit = {}
 ) {
+    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) return NarrowSettingsRow(text, onClick, modifier)
     val flat = settingsRowsAreSoft()
     val shape = if (flat) settingsRowShape() else RoundedCornerShape(SettingsPillRadius)
     Button( // theme-check: ok: a Settings row, drawn in the chosen Settings style

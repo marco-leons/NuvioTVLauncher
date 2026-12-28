@@ -94,10 +94,14 @@ object SportsLaunch {
     @Volatile private var openPicker = false
     @Volatile private var openEvent: String? = null
 
-    fun openPicker() { openPicker = true }
+    /** Goes up with each ask, for a Sports page that is there already (its settings open beside it). */
+    var asks by androidx.compose.runtime.mutableIntStateOf(0)
+        private set
+
+    fun openPicker() { openPicker = true; asks++ }
     @Volatile private var openArrange = false
     /** Open Follow Teams & Leagues straight on Arrange My Sports (from Sports settings). */
-    fun openArrange() { openArrange = true; openPicker = true }
+    fun openArrange() { openArrange = true; openPicker() }
     fun takeOpenArrange(): Boolean = openArrange.also { openArrange = false }
     fun takeOpenPicker(): Boolean = openPicker.also { openPicker = false }
     /** Where a game was opened from (a page's route and its name), for Back on the game page. */

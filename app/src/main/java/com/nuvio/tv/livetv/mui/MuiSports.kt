@@ -247,7 +247,7 @@ internal fun MuiSportsScreen(
     var arrangeOpen by remember { mutableStateOf(false) }
     // From Sports settings: "Arrange My Sports" opens its list, "Teams & leagues you follow" the follow page. The
     // first visit (nothing followed, never set up) opens the follow page by itself, as the classic page did.
-    LaunchedEffect(Unit) {
+    LaunchedEffect(SportsLaunch.asks) {
         val arrange = SportsLaunch.takeOpenArrange()
         val pick = SportsLaunch.takeOpenPicker()
         if (arrange) arrangeOpen = true

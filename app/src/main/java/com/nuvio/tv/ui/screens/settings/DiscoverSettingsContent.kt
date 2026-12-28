@@ -69,42 +69,10 @@ internal fun DiscoverSettingsContent(
     val ready = loadedProfile != null && askKeyKnown != null
     val trackerSignedIn by viewModel.trackerSignedIn.collectAsStateWithLifecycle()
     val settings = profile.settings
+    val movedToPage = movedToPage()
     var showThumbs by rememberSaveable { mutableStateOf(false) }
-    var showLeaveOut by remember { mutableStateOf(false) }
-    var showLeaveOutLanguages by remember { mutableStateOf(false) }
-    var genres by remember { mutableStateOf<Map<Int, String>>(emptyMap()) }
-    LaunchedEffect(Unit) { genres = viewModel.genres() }
 
     BackHandler(enabled = showThumbs) { showThumbs = false }
-
-    if (showLeaveOut) {
-        DiscoverLeaveOutDialog(
-            title = stringResource(R.string.discover_leave_out),
-            choices = genres.entries.sortedBy { it.value }.map { it.key.toString() to it.value },
-            selected = settings.leaveOutGenres.map(Int::toString).toSet(),
-            onToggle = { key ->
-                val id = key.toInt()
-                viewModel.updateSettings {
-                    it.copy(leaveOutGenres = if (id in it.leaveOutGenres) it.leaveOutGenres - id else it.leaveOutGenres + id)
-                }
-            },
-            onDismiss = { showLeaveOut = false }
-        )
-    }
-    val languageNames = discoverLeaveOutLanguageNames()
-    if (showLeaveOutLanguages) {
-        DiscoverLeaveOutDialog(
-            title = stringResource(R.string.discover_leave_out_languages),
-            choices = languageNames,
-            selected = settings.leaveOutLanguages,
-            onToggle = { id ->
-                viewModel.updateSettings {
-                    it.copy(leaveOutLanguages = if (id in it.leaveOutLanguages) it.leaveOutLanguages - id else it.leaveOutLanguages + id)
-                }
-            },
-            onDismiss = { showLeaveOutLanguages = false }
-        )
-    }
 
     // Kept above the Thumbs page so Back returns to the same place with focus on the row it came from.
     val listState = rememberSettingsSearchListState()
@@ -181,65 +149,8 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "home") {
-            SettingsGroupCard(title = stringResource(R.string.discover_settings_on_home)) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_row_picked),
-                    subtitle = stringResource(R.string.discover_row_picked_sub),
-                    checked = settings.pickedRow,
-                    onToggle = { viewModel.updateSettings { it.copy(pickedRow = !it.pickedRow) } }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_row_genre),
-                    subtitle = stringResource(R.string.discover_row_genre_sub),
-                    checked = settings.genreRows,
-                    onToggle = { viewModel.updateSettings { it.copy(genreRows = !it.genreRows) } }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_row_because),
-                    subtitle = stringResource(R.string.discover_row_because_sub),
-                    checked = settings.becauseRow,
-                    onToggle = { viewModel.updateSettings { it.copy(becauseRow = !it.becauseRow) } }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_row_gems),
-                    subtitle = stringResource(R.string.discover_row_gems_sub),
-                    checked = settings.gemsRow,
-                    onToggle = { viewModel.updateSettings { it.copy(gemsRow = !it.gemsRow) } }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_row_tiles),
-                    subtitle = stringResource(R.string.discover_row_tiles_sub),
-                    checked = settings.tilesRow,
-                    onToggle = { viewModel.updateSettings { it.copy(tilesRow = !it.tilesRow) } }
-                )
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_row_mixes),
-                    subtitle = stringResource(R.string.discover_row_mixes_sub),
-                    checked = settings.mixesRow,
-                    onToggle = { viewModel.updateSettings { it.copy(mixesRow = !it.mixesRow) } }
-                )
-            }
-        }
-        item(key = "tune") {
-            SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
-                SettingsActionRow(
-                    title = stringResource(R.string.discover_leave_out),
-                    subtitle = stringResource(R.string.discover_leave_out_sub),
-                    value = settings.leaveOutGenres.mapNotNull(genres::get).sorted().joinToString(", ")
-                        .ifBlank { stringResource(R.string.discover_leave_out_none) },
-                    onClick = { showLeaveOut = true },
-                    enabled = genres.isNotEmpty()
-                )
-                SettingsActionRow(
-                    title = stringResource(R.string.discover_leave_out_languages),
-                    subtitle = stringResource(R.string.discover_leave_out_languages_sub),
-                    value = languageNames.filter { it.first in settings.leaveOutLanguages }.joinToString(", ") { it.second }
-                        .ifBlank { stringResource(R.string.discover_leave_out_none) },
-                    onClick = { showLeaveOutLanguages = true }
-                )
-            }
-        }
+        if (!movedToPage) item(key = "home") { DiscoverHomeGroup(settings, viewModel) }
+        if (!movedToPage) item(key = "tune") { DiscoverTuneGroup(settings, viewModel) }
         item(key = "question") {
             SettingsGroupCard(title = stringResource(R.string.discover_question_title)) {
                 SettingsActionRow(
@@ -260,27 +171,7 @@ internal fun DiscoverSettingsContent(
                     onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } }
                 )
                 if (settings.ratingsEnabled) {
-                    SettingsToggleRow(
-                        title = stringResource(R.string.discover_ask_enabled),
-                        subtitle = stringResource(R.string.discover_ask_enabled_sub),
-                        checked = settings.askAfterFilm,
-                        onToggle = { viewModel.updateSettings { it.copy(askAfterFilm = !it.askAfterFilm) } }
-                    )
-                    SettingsToggleRow(
-                        title = stringResource(R.string.discover_send_ratings),
-                        subtitle = stringResource(R.string.discover_send_ratings_sub),
-                        checked = settings.sendToTrackers,
-                        onToggle = { viewModel.updateSettings { it.copy(sendToTrackers = !it.sendToTrackers) } }
-                    )
-                    if (settings.sendToTrackers && !trackerSignedIn) {
-                        SettingsNote(text = stringResource(R.string.discover_send_ratings_none))
-                    }
-                    SettingsToggleRow(
-                        title = stringResource(R.string.discover_use_ratings),
-                        subtitle = stringResource(R.string.discover_use_ratings_sub),
-                        checked = settings.useTrackerRatings,
-                        onToggle = { viewModel.updateSettings { it.copy(useTrackerRatings = !it.useTrackerRatings) } }
-                    )
+                    DiscoverRatingRows(settings, trackerSignedIn, viewModel)
                     SettingsActionRow(
                         title = stringResource(R.string.discover_your_thumbs),
                         subtitle = pluralStringResource(R.plurals.discover_your_thumbs_sub, profile.ratings.size, profile.ratings.size),
@@ -294,6 +185,129 @@ internal fun DiscoverSettingsContent(
             }
         }
     }
+}
+
+/** Discover's rows on Home. */
+@Composable
+internal fun DiscoverHomeGroup(settings: com.nuvio.tv.domain.model.DiscoverSettings, viewModel: DiscoverRatingViewModel) {
+    SettingsGroupCard(title = stringResource(R.string.discover_settings_on_home)) {
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_row_picked),
+            subtitle = stringResource(R.string.discover_row_picked_sub),
+            checked = settings.pickedRow,
+            onToggle = { viewModel.updateSettings { it.copy(pickedRow = !it.pickedRow) } }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_row_genre),
+            subtitle = stringResource(R.string.discover_row_genre_sub),
+            checked = settings.genreRows,
+            onToggle = { viewModel.updateSettings { it.copy(genreRows = !it.genreRows) } }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_row_because),
+            subtitle = stringResource(R.string.discover_row_because_sub),
+            checked = settings.becauseRow,
+            onToggle = { viewModel.updateSettings { it.copy(becauseRow = !it.becauseRow) } }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_row_gems),
+            subtitle = stringResource(R.string.discover_row_gems_sub),
+            checked = settings.gemsRow,
+            onToggle = { viewModel.updateSettings { it.copy(gemsRow = !it.gemsRow) } }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_row_tiles),
+            subtitle = stringResource(R.string.discover_row_tiles_sub),
+            checked = settings.tilesRow,
+            onToggle = { viewModel.updateSettings { it.copy(tilesRow = !it.tilesRow) } }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_row_mixes),
+            subtitle = stringResource(R.string.discover_row_mixes_sub),
+            checked = settings.mixesRow,
+            onToggle = { viewModel.updateSettings { it.copy(mixesRow = !it.mixesRow) } }
+        )
+    }
+}
+
+/** What Discover never suggests. */
+@Composable
+internal fun DiscoverTuneGroup(settings: com.nuvio.tv.domain.model.DiscoverSettings, viewModel: DiscoverRatingViewModel) {
+    var showLeaveOut by remember { mutableStateOf(false) }
+    var showLeaveOutLanguages by remember { mutableStateOf(false) }
+    var genres by remember { mutableStateOf<Map<Int, String>>(emptyMap()) }
+    LaunchedEffect(Unit) { genres = viewModel.genres() }
+    if (showLeaveOut) {
+        DiscoverLeaveOutDialog(
+            title = stringResource(R.string.discover_leave_out),
+            choices = genres.entries.sortedBy { it.value }.map { it.key.toString() to it.value },
+            selected = settings.leaveOutGenres.map(Int::toString).toSet(),
+            onToggle = { key ->
+                val id = key.toInt()
+                viewModel.updateSettings {
+                    it.copy(leaveOutGenres = if (id in it.leaveOutGenres) it.leaveOutGenres - id else it.leaveOutGenres + id)
+                }
+            },
+            onDismiss = { showLeaveOut = false }
+        )
+    }
+    val languageNames = discoverLeaveOutLanguageNames()
+    if (showLeaveOutLanguages) {
+        DiscoverLeaveOutDialog(
+            title = stringResource(R.string.discover_leave_out_languages),
+            choices = languageNames,
+            selected = settings.leaveOutLanguages,
+            onToggle = { id ->
+                viewModel.updateSettings {
+                    it.copy(leaveOutLanguages = if (id in it.leaveOutLanguages) it.leaveOutLanguages - id else it.leaveOutLanguages + id)
+                }
+            },
+            onDismiss = { showLeaveOutLanguages = false }
+        )
+    }
+    SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
+        SettingsActionRow(
+            title = stringResource(R.string.discover_leave_out),
+            subtitle = stringResource(R.string.discover_leave_out_sub),
+            value = settings.leaveOutGenres.mapNotNull(genres::get).sorted().joinToString(", ")
+                .ifBlank { stringResource(R.string.discover_leave_out_none) },
+            onClick = { showLeaveOut = true },
+            enabled = genres.isNotEmpty()
+        )
+        SettingsActionRow(
+            title = stringResource(R.string.discover_leave_out_languages),
+            subtitle = stringResource(R.string.discover_leave_out_languages_sub),
+            value = languageNames.filter { it.first in settings.leaveOutLanguages }.joinToString(", ") { it.second }
+                .ifBlank { stringResource(R.string.discover_leave_out_none) },
+            onClick = { showLeaveOutLanguages = true }
+        )
+    }
+}
+
+/** What a thumb up or down does besides your taste. */
+@Composable
+internal fun DiscoverRatingRows(settings: com.nuvio.tv.domain.model.DiscoverSettings, trackerSignedIn: Boolean, viewModel: DiscoverRatingViewModel) {
+    SettingsToggleRow(
+        title = stringResource(R.string.discover_ask_enabled),
+        subtitle = stringResource(R.string.discover_ask_enabled_sub),
+        checked = settings.askAfterFilm,
+        onToggle = { viewModel.updateSettings { it.copy(askAfterFilm = !it.askAfterFilm) } }
+    )
+    SettingsToggleRow(
+        title = stringResource(R.string.discover_send_ratings),
+        subtitle = stringResource(R.string.discover_send_ratings_sub),
+        checked = settings.sendToTrackers,
+        onToggle = { viewModel.updateSettings { it.copy(sendToTrackers = !it.sendToTrackers) } }
+    )
+    if (settings.sendToTrackers && !trackerSignedIn) {
+        SettingsNote(text = stringResource(R.string.discover_send_ratings_none))
+    }
+    SettingsToggleRow(
+        title = stringResource(R.string.discover_use_ratings),
+        subtitle = stringResource(R.string.discover_use_ratings_sub),
+        checked = settings.useTrackerRatings,
+        onToggle = { viewModel.updateSettings { it.copy(useTrackerRatings = !it.useTrackerRatings) } }
+    )
 }
 
 /** Indian languages first, then the others by their name in the app's language. */

@@ -49,6 +49,7 @@ import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.ui.components.ClassicLayoutPreview
 import com.nuvio.tv.ui.components.GridLayoutPreview
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.ModernLayoutPreview
 import com.nuvio.tv.ui.components.NuvioRowCard
 
@@ -120,7 +121,8 @@ internal fun LayoutHomeLayoutSection(
             checked = uiState.heroSectionEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetHeroSectionEnabled(!uiState.heroSectionEnabled)) }
         )
-        if (uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
+        if (uiState.heroSectionEnabled && LocalNarrowMenu.current) HeroCatalogsRow(uiState, onEvent)
+        else if (uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
             Text(
                 text = stringResource(R.string.layout_hero_catalogs),
                 style = MaterialTheme.typography.labelLarge,
@@ -157,6 +159,31 @@ internal fun LayoutHomeLayoutSection(
             }
         }
     }
+}
+
+/** Which catalogs the banner shows, picked from a list. */
+@Composable
+private fun HeroCatalogsRow(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    if (uiState.availableCatalogs.isEmpty()) return
+    var open by remember { mutableStateOf(false) }
+    val chosen = uiState.availableCatalogs.map { it.key }.filter { it in uiState.heroCatalogKeys }
+    SettingsActionRow(
+        title = stringResource(R.string.layout_hero_catalogs),
+        subtitle = stringResource(R.string.layout_hero_catalogs_sub),
+        value = chosen.size.takeIf { it > 0 }?.toString(),
+        onClick = { open = true }
+    )
+    if (open) SettingsMultiChoiceDialog(
+        title = stringResource(R.string.layout_hero_catalogs),
+        subtitle = stringResource(R.string.layout_hero_catalogs_sub),
+        options = uiState.availableCatalogs.map { SettingsPickerOption(it.key, it.name) },
+        selectedValues = chosen,
+        onValuesSelected = { keys ->
+            (chosen - keys.toSet() + (keys - chosen.toSet())).forEach { onEvent(LayoutSettingsEvent.ToggleHeroCatalog(it)) }
+            open = false
+        },
+        onDismiss = { open = false }
+    )
 }
 
 /** Whether catalog rows' names also say the add-on and the type. Also on Reorder Home Catalogs. */

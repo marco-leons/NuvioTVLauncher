@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.CardPage
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -95,17 +97,16 @@ internal fun LayoutContinueWatchingSection(
 
     if (uiState.continueWatchingEnabled) {
         val firstStyleFocusRequester = remember { FocusRequester() }
-        Row(
+        val styles = listOf(ContinueWatchingCardStyle.CARD, ContinueWatchingCardStyle.WIDE, ContinueWatchingCardStyle.POSTER)
+        if (LocalNarrowMenu.current) NarrowSettingsChoice(
+            stringResource(R.string.panel_home_cw_style), styles, uiState.continueWatchingCardStyle, { it.localizedName() }
+        ) { onEvent(LayoutSettingsEvent.SetContinueWatchingCardStyle(it)) } else Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .settingsOptionRow(firstStyleFocusRequester),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            listOf(
-                ContinueWatchingCardStyle.CARD,
-                ContinueWatchingCardStyle.WIDE,
-                ContinueWatchingCardStyle.POSTER
-            ).forEachIndexed { index, style ->
+            styles.forEachIndexed { index, style ->
                 CwStyleCard(
                     style = style,
                     isSelected = uiState.continueWatchingCardStyle == style,
@@ -293,26 +294,35 @@ internal fun LayoutFocusedPosterSection(
     }
 }
 
+/** Home's card widths by name. */
+@Composable
+internal fun cardWidthOptions(): List<PresetOption> = listOf(
+    PresetOption(stringResource(R.string.layout_preset_compact), 104),
+    PresetOption(stringResource(R.string.layout_preset_dense), 112),
+    PresetOption(stringResource(R.string.layout_preset_standard), 120),
+    PresetOption(stringResource(R.string.layout_preset_balanced), 126),
+    PresetOption(stringResource(R.string.layout_preset_comfort), 134),
+    PresetOption(stringResource(R.string.layout_preset_large), 140)
+)
+
+/** Home's card corners by name. */
+@Composable
+internal fun cardRadiusOptions(): List<PresetOption> = listOf(
+    PresetOption(stringResource(R.string.layout_preset_sharp), 0),
+    PresetOption(stringResource(R.string.layout_preset_subtle), 4),
+    PresetOption(stringResource(R.string.layout_preset_classic), 8),
+    PresetOption(stringResource(R.string.layout_preset_rounded), 12),
+    PresetOption(stringResource(R.string.layout_preset_pill), 16)
+)
+
 @Composable
 internal fun LayoutPosterCardSection(
     uiState: LayoutSettingsUiState,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    val widthOptions = listOf(
-        PresetOption(stringResource(R.string.layout_preset_compact), 104),
-        PresetOption(stringResource(R.string.layout_preset_dense), 112),
-        PresetOption(stringResource(R.string.layout_preset_standard), 120),
-        PresetOption(stringResource(R.string.layout_preset_balanced), 126),
-        PresetOption(stringResource(R.string.layout_preset_comfort), 134),
-        PresetOption(stringResource(R.string.layout_preset_large), 140)
-    )
-    val radiusOptions = listOf(
-        PresetOption(stringResource(R.string.layout_preset_sharp), 0),
-        PresetOption(stringResource(R.string.layout_preset_subtle), 4),
-        PresetOption(stringResource(R.string.layout_preset_classic), 8),
-        PresetOption(stringResource(R.string.layout_preset_rounded), 12),
-        PresetOption(stringResource(R.string.layout_preset_pill), 16)
-    )
+    val widthOptions = cardWidthOptions()
+    val radiusOptions = cardRadiusOptions()
+    if (movedToPage()) return PageCardSettings(widthOptions, radiusOptions, listOf(CardPage.SEARCH, CardPage.LIBRARY))
 
     OptionRow(
         title = stringResource(R.string.layout_card_width),
@@ -326,7 +336,7 @@ internal fun LayoutPosterCardSection(
         options = radiusOptions,
         onSelected = { radius -> onEvent(LayoutSettingsEvent.SetPosterCardCornerRadius(radius)) }
     )
-    PageCardSettings(widthOptions, radiusOptions)
+    if (!LocalNarrowMenu.current) PageCardSettings(widthOptions, radiusOptions, CardPage.entries)
     SettingsToggleRow(
         title = stringResource(R.string.layout_landscape_posters),
         subtitle = stringResource(R.string.layout_landscape_posters_sub),
@@ -508,11 +518,7 @@ private fun CwStyleCard(
                     )
                 }
                 Text(
-                    text = when (style) {
-                        ContinueWatchingCardStyle.CARD -> stringResource(R.string.layout_cw_card_style_card)
-                        ContinueWatchingCardStyle.WIDE -> stringResource(R.string.layout_cw_card_style_wide)
-                        ContinueWatchingCardStyle.POSTER -> stringResource(R.string.layout_cw_card_style_poster)
-                    },
+                    text = style.localizedName(),
                     style = MaterialTheme.typography.labelLarge,
                     color = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
                 )
@@ -594,6 +600,17 @@ private fun ModernTrailerPlaybackTargetRow(
     selectedTarget: FocusedPosterTrailerPlaybackTarget,
     onTargetSelected: (FocusedPosterTrailerPlaybackTarget) -> Unit
 ) {
+    if (LocalNarrowMenu.current) {
+        val names = mapOf(
+            FocusedPosterTrailerPlaybackTarget.EXPANDED_CARD to stringResource(R.string.layout_trailer_expanded_card),
+            FocusedPosterTrailerPlaybackTarget.HERO_MEDIA to stringResource(R.string.layout_trailer_hero_media),
+            FocusedPosterTrailerPlaybackTarget.HERO_MEDIA_NO_EXPAND to stringResource(R.string.layout_trailer_hero_media_no_expand)
+        )
+        NarrowSettingsChoice(
+            stringResource(R.string.layout_trailer_location), names.keys.toList(), selectedTarget, { names.getValue(it) }, onSelect = onTargetSelected
+        )
+        return
+    }
     Text(
         text = stringResource(R.string.layout_trailer_location),
         style = MaterialTheme.typography.labelLarge,
@@ -866,6 +883,10 @@ internal fun OptionRow(
     onSelected: (Int) -> Unit
 ) {
     val selectedLabel = options.firstOrNull { it.value == selectedValue }?.label ?: stringResource(R.string.layout_custom)
+    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, selectedLabel) { by, wrap ->
+        val at = options.indexOfFirst { it.value == selectedValue }
+        (options.getOrNull(at + by) ?: if (wrap) options.first() else null)?.let { onSelected(it.value) }
+    }
 
     Text(
         text = "$title ($selectedLabel)",
@@ -917,4 +938,13 @@ private fun ValueChip(
 internal data class PresetOption(
     val label: String,
     val value: Int
+)
+
+@Composable
+private fun ContinueWatchingCardStyle.localizedName(): String = stringResource(
+    when (this) {
+        ContinueWatchingCardStyle.CARD -> R.string.layout_cw_card_style_card
+        ContinueWatchingCardStyle.WIDE -> R.string.layout_cw_card_style_wide
+        ContinueWatchingCardStyle.POSTER -> R.string.layout_cw_card_style_poster
+    }
 )

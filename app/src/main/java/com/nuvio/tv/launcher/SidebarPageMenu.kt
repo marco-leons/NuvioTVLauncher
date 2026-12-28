@@ -244,14 +244,10 @@ fun SidebarPageMenu(navController: NavHostController) {
                 SidebarPageMenuRequest.close()
                 navController.navigate(target) { launchSingleTop = true }
             },
-            onAppearance = {
+            onAll = { look ->
                 SidebarPageMenuRequest.close()
-                allSettings(SettingsCategory.APPEARANCE)
-            },
-            onAll = {
-                SidebarPageMenuRequest.close()
-                if (id == SideMenuPages.DOWNLOADS) SettingsCategoryLaunch.pendingSection = PlaybackSection.DOWNLOADS
-                allSettings(settingsCategoryOf(id))
+                if (id == SideMenuPages.DOWNLOADS && !look) SettingsCategoryLaunch.pendingSection = PlaybackSection.DOWNLOADS
+                allSettings(if (look) SettingsCategory.APPEARANCE else settingsCategoryOf(id))
             },
             onClose = { SidebarPageMenuRequest.close() }
         )

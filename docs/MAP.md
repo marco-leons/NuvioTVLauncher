@@ -727,7 +727,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
-- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), clearOfFades(), distanceToStart(), distanceToEnd()
+- `ScrollEdgeFade.kt`: ROW_FADE, LIST_TOP_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), clearOfFades(), distanceToStart(), +1
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
@@ -1058,7 +1058,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), TILE_STYLES, label(), PageRow(), PageChoice()
-- `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverThumbsPage()
+- `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverHomeGroup(), DiscoverTuneGroup(), DiscoverRatingRows(), DiscoverThumbsPage()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
@@ -1075,7 +1075,8 @@ shared helpers: `docs/HELPERS.md`.
 - `NotificationsSettingsContent.kt`: NotificationsSettingsContent()
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OrderEditor.kt`
-- `PageCardSettings.kt`: PageCardSettings()
+- `PageCardSettings.kt`: PageCardSettings(), OwnCardRows()
+- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, PanelWords, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage(), +2
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +9
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
@@ -1088,8 +1089,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, settingsCategoryOf(), SideMenuPageSettings(), HomeRows()
-- `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
+- `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, settingsCategoryOf(), SideMenuPageSettings(), HomeRows(), HomeMoreRows()
+- `ThemePickerSettings.kt`: SkinPickerRow(), localizedName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
@@ -1653,6 +1654,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeRowDialogsLayoutTest.kt`: HomeRowDialogsLayoutTest
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
+- `PagePanelLinksTest.kt`: PagePanelLinksTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `SetupSyncRowsTest.kt`: SetupSyncRowsTest
@@ -3986,7 +3988,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
-- `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
+- `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), cardWidthOptions(), cardRadiusOptions(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
 - `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutRowNamesSection(), LayoutHomeContentSection(), LayoutSidebarSection()
 - `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
@@ -4049,7 +4051,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SupportersContributorsScreen.kt`: SupportersContributorsScreen()
 - `SupportersContributorsViewModel.kt`: SupportersContributorsTab, SupportersContributorsUiState, SupportersContributorsViewModel
 - `ThemeColorPicker.kt`: ThemeColorPicker()
-- `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent()
+- `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent(), localizedName()
 - `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel
 - `TmdbSettingsScreen.kt`: TmdbSettingsScreen(), TmdbSettingsContent()
 - `TmdbSettingsViewModel.kt`: TmdbSettingsViewModel, TmdbSettingsUiState, TmdbSettingsEvent

@@ -134,8 +134,6 @@ internal fun MusicSettingsBody(
     /** Only what people change most, for the panel on the Music page. */
     quick: Boolean = false,
     radio: Boolean = !quick,
-    /** The [quick] ones are on the Music page's own panel, so only the rest is here. */
-    onPage: Boolean = false,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit) -> Unit,
     action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
@@ -159,8 +157,8 @@ internal fun MusicSettingsBody(
     val equalizerAvailable = runtime?.musicEqualizer?.available?.collectAsState()?.value == true
 
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        if (!onPage || !quick) group(stringResource(R.string.music_mx_h_playback)) {
-            if (!onPage) choice(
+        group(stringResource(R.string.music_mx_h_playback)) {
+            choice(
                 stringResource(R.string.music_settings_audio_quality), stringResource(audioQuality.detailRes),
                 MusicAudioQuality.entries.map { stringResource(it.labelRes) }, MusicAudioQuality.entries.indexOf(audioQuality),
                 {
@@ -168,12 +166,12 @@ internal fun MusicSettingsBody(
                     player()?.setAudioQuality(value) ?: settings.setAudioQuality(value)
                 }
             )
-            if (!onPage) choice(
+            choice(
                 stringResource(R.string.music_settings_autoplay), stringResource(R.string.music_settings_detail_radio),
                 listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (autoplay) 1 else 0,
                 { player()?.setAutoplay(it == 1) ?: settings.setAutoplay(it == 1) }
             )
-            if (!onPage) choice(
+            choice(
                 stringResource(R.string.music_settings_track_transition), stringResource(R.string.music_settings_detail_gapless),
                 listOf(stringResource(R.string.music_mx_gapless), stringResource(R.string.music_mx_fade, 2), stringResource(R.string.music_mx_fade, 4)),
                 when (fadeSeconds) {
@@ -194,13 +192,13 @@ internal fun MusicSettingsBody(
         }
 
         val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
-        if (!quick || equalizerAvailable && !onPage) group(stringResource(R.string.music_mx_h_sound)) {
+        if (!quick || equalizerAvailable) group(stringResource(R.string.music_mx_h_sound)) {
             if (!quick) choice(
                 stringResource(R.string.music_settings_playback_speed), stringResource(R.string.music_settings_detail_lyrics_speed),
                 speeds.map(::speedLabel), speeds.indexOf(playbackSpeed).coerceAtLeast(0),
                 { player()?.setPlaybackSpeed(speeds[it]) ?: settings.setPlaybackSpeed(speeds[it]) }
             )
-            if (!onPage) choice(
+            choice(
                 stringResource(R.string.music_settings_equalizer),
                 if (equalizerAvailable) stringResource(R.string.music_settings_applied) else stringResource(R.string.music_settings_unsupported),
                 MusicEqualizerPreset.entries.map { if (it == MusicEqualizerPreset.OFF) stringResource(R.string.music_mx_off) else it.label }, MusicEqualizerPreset.entries.indexOf(equalizerPreset),
@@ -221,7 +219,7 @@ internal fun MusicSettingsBody(
         val timer = SleepTimer.running(context).collectAsState().value
         val timerLeft = rememberSleepTimerMinutesLeft()
         val timerOptions = listOf<Int?>(null) + SleepTimer.OPTIONS
-        if (!onPage) group(stringResource(R.string.music_mx_h_timer)) {
+        group(stringResource(R.string.music_mx_h_timer)) {
             choice(
                 stringResource(R.string.music_settings_sleep_timer),
                 if (timerLeft != null) stringResource(R.string.sleep_timer_left, timerLeft) else stringResource(R.string.sleep_timer_desc),

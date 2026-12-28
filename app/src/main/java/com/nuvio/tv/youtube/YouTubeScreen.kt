@@ -215,7 +215,7 @@ fun YouTubeScreen(
 
     // The tabs you've left on in Settings. Read each time you come to the page.
     val appContext = androidx.compose.ui.platform.LocalContext.current
-    var tabs by remember { mutableStateOf(YouTubeSettings.visibleTabs(appContext)) }
+    var tabs by remember(YouTubeSettings.pageLook) { mutableStateOf(YouTubeSettings.visibleTabs(appContext)) }
     // Holding a tab hides it (YouTubeTabHide.kt); the highlight then goes to the tab you're on.
     var tabHidden by remember { mutableIntStateOf(0) }
     // Hold OK on a tab: its menu (Move, Hide), and the tab being moved (YouTubeTabMenu.kt).

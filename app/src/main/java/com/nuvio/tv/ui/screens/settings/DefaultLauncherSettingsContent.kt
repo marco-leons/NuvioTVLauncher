@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -15,7 +14,6 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Image
 import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
@@ -23,7 +21,6 @@ import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
@@ -36,7 +33,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -51,8 +47,6 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.setup.LauncherSetupWizardPrefs
 import com.nuvio.tv.R
@@ -75,7 +69,6 @@ import com.nuvio.tv.launcher.NowPlayingControl
 import com.nuvio.tv.launcher.NowPlayingControls
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.launch
 
 /**
  * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
@@ -88,7 +81,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val advanced = LocalSettingsDepth.current.shows(AdvancedArea.LAUNCHER)
     val setup = rememberLauncherSetupState()
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     // Null on flavors without the on-device setup.
     val selfSetup = remember { LocalAdbSetupFactory.create(context) }
     val secureGranted = remember { AccessibilityWatchdog.canWriteSecureSettings(context) }
@@ -109,15 +101,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var pickingStyleFor by remember { mutableStateOf<Boolean?>(null) }
     AppsRowBackdropStore.ensureLoaded(context)
     val background by AppsRowBackdropStore.mode.collectAsState()
-    val wallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
-    var showWallpaperPicker by remember { mutableStateOf(false) }
-
-    val iconPacks: IconPackSettingsViewModel = hiltViewModel()
-    val iconPackState by iconPacks.uiState.collectAsStateWithLifecycle()
-    var showIconPackDialog by remember { mutableStateOf(false) }
-    val packName = iconPackState.selectedIconPackPackage?.let { selected ->
-        iconPackState.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
-    }
 
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
@@ -179,7 +162,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
 
-        Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
+        if (!movedToPage()) Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
         // Per profile, unlike hiding the row in Layout → Home Content (shared by profiles that use the main add-ons).
         PageToggle(
             label = stringResource(R.string.launcher_settings_apps_row_shown),
@@ -259,27 +242,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             // Only the choice changes here; the picture is picked from its own row below, when asked.
             onSelect = { AppsRowBackdropStore.setMode(context, it) }
         )
-        if (background == AppsBackdropMode.CUSTOM) {
-            PageRow(
-                label = stringResource(R.string.launcher_settings_wallpaper),
-                icon = Icons.Default.Image,
-                description = stringResource(R.string.launcher_settings_wallpaper_desc),
-                value = stringResource(if (wallpaper != null) R.string.launcher_settings_change else R.string.launcher_settings_choose),
-                chevron = true,
-                onClick = { showWallpaperPicker = true }
-            )
-        }
-        PageRow(
-            label = stringResource(R.string.appearance_icon_pack_row_title),
-            icon = Icons.Default.Palette,
-            description = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.launcher_settings_icon_pack_desc)),
-            value = packName ?: stringResource(R.string.launcher_settings_none),
-            chevron = true,
-            onClick = {
-                iconPacks.refresh()
-                showIconPackDialog = true
-            }
-        )
+        AppsWallpaperAndIconRows()
         }
 
         Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
@@ -427,20 +390,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         }
     }
 
-    if (showWallpaperPicker) {
-        PictureBrowserDialog(
-            title = stringResource(R.string.apps_row_wallpaper_title),
-            onDismiss = { showWallpaperPicker = false },
-            onPicked = { uri ->
-                showWallpaperPicker = false
-                scope.launch {
-                    if (!AppsRowBackdropStore.setWallpaper(context, uri)) {
-                        Toast.makeText(context, R.string.apps_row_wallpaper_failed, Toast.LENGTH_LONG).show()
-                    }
-                }
-            }
-        )
-    }
     pickingStyleFor?.let { menu ->
         AppTileStyleDialog(
             title = stringResource(if (menu) R.string.launcher_settings_menu_tile_style else R.string.launcher_settings_tile_style),
@@ -449,18 +398,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             label = { it.label() },
             onSelect = { AppTileShapeStore.set(context, it, menu); pickingStyleFor = null },
             onDismiss = { pickingStyleFor = null }
-        )
-    }
-    if (showIconPackDialog) {
-        IconPackPickerDialog(
-            installedPacks = iconPackState.installedIconPacks,
-            selectedPackage = iconPackState.selectedIconPackPackage,
-            isLoading = iconPackState.isLoadingIconPacks,
-            onSelect = { pkg ->
-                iconPacks.select(pkg)
-                showIconPackDialog = false
-            },
-            onDismiss = { showIconPackDialog = false }
         )
     }
 }

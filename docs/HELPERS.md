@@ -309,6 +309,7 @@ to change a line, change the KDoc.
   - `RewatchPromptOverlay()`: The rewatch question, drawn above whatever is on screen.
 - `ScrollEdgeFade.kt`
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
+  - `LIST_TOP_FADE`
   - `rowEdgeFade()`: The same for a row that is not lazy: put it before the row's `horizontalScroll`.
   - `pageRowFade()`: [rowEdgeFade] for a page's cards, which run to the edge of the screen: none on an upright phone, whose rows run off it, as phone apps' do.
   - `textEndFade()`: A single line of text that runs past its room fades out at its end, while [runsOn].

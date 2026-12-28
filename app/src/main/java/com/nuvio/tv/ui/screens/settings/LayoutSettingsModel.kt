@@ -20,12 +20,14 @@ internal enum class LayoutSection(
     @param:StringRes val description: Int,
     val icon: ImageVector,
     /** Essential shows the section once this area is on; null: always. */
-    val area: AdvancedArea? = null
+    val area: AdvancedArea? = null,
+    /** A TV has it on Home's own panel. */
+    val onHome: Boolean = false
 ) {
-    HOME_LAYOUT(R.string.layout_section_home, R.string.layout_section_home_desc, Icons.Default.Dashboard),
-    HOME_CONTENT(R.string.layout_section_content, R.string.layout_section_content_desc, Icons.Default.ViewAgenda),
-    CONTINUE_WATCHING(R.string.layout_section_continue_watching, R.string.layout_section_continue_watching_desc, Icons.Default.History),
-    FOCUSED_POSTER(R.string.layout_section_focused, R.string.layout_section_focused_desc, Icons.Default.CenterFocusStrong, AdvancedArea.POSTERS),
+    HOME_LAYOUT(R.string.layout_section_home, R.string.layout_section_home_desc, Icons.Default.Dashboard, onHome = true),
+    HOME_CONTENT(R.string.layout_section_content, R.string.layout_section_content_desc, Icons.Default.ViewAgenda, onHome = true),
+    CONTINUE_WATCHING(R.string.layout_section_continue_watching, R.string.layout_section_continue_watching_desc, Icons.Default.History, onHome = true),
+    FOCUSED_POSTER(R.string.layout_section_focused, R.string.layout_section_focused_desc, Icons.Default.CenterFocusStrong, AdvancedArea.POSTERS, onHome = true),
     POSTER_CARD(R.string.layout_section_card_style, R.string.layout_section_card_style_desc, Icons.Default.RoundedCorner, AdvancedArea.POSTERS),
     CARD_DEPTH(R.string.settings_card_depth_title, R.string.layout_section_card_depth_desc, Icons.Default.ViewInAr, AdvancedArea.POSTERS),
     CUSTOM_POSTERS(R.string.layout_custom_poster_title, R.string.layout_section_custom_poster_desc, Icons.Default.PhotoLibrary, AdvancedArea.POSTERS),
@@ -35,8 +37,10 @@ internal enum class LayoutSection(
 
 internal fun visibleLayoutSections(
     depth: SettingsDepth,
-    focusedPosterHasOptions: Boolean
+    focusedPosterHasOptions: Boolean,
+    movedToPage: Boolean = false
 ): List<LayoutSection> = LayoutSection.entries.filter { section ->
+    !(movedToPage && section.onHome) &&
     (section.area == null || depth.shows(section.area)) &&
         (section != LayoutSection.FOCUSED_POSTER || focusedPosterHasOptions)
 }

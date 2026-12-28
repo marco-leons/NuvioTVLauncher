@@ -17,7 +17,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.screens.settings.AdvancedAreaRows
-import com.nuvio.tv.ui.screens.settings.LocalRowsOnPages
+import com.nuvio.tv.ui.screens.settings.movedToPage
 import com.nuvio.tv.ui.screens.settings.LocalSettingsDepth
 import com.nuvio.tv.ui.screens.settings.PagePanelLinks
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
@@ -58,7 +58,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
             }
         }
         // Opening Settings must not start the Music account, player or library.
-        if (session != null) {
+        if (session != null && !movedToPage()) {
             val open by MusicRuntime.open.collectAsStateWithLifecycle()
             val online = open?.takeIf { it.profile == session.profile }
             key(session) {
@@ -66,8 +66,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                     profile = session.profile,
                     runtime = online,
                     quick = !LocalSettingsDepth.current.shows(AdvancedArea.MUSIC),
-                    radio = LocalRowsOnPages.current == null,
-                    onPage = LocalRowsOnPages.current != null,
+                    radio = true,
                     choice = { title, detail, options, selected, onSelect ->
                         SettingsActionRow(
                             title = title,

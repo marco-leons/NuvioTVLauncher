@@ -1,5 +1,8 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.setValue
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import android.content.Context
@@ -72,7 +75,14 @@ object YouTubeSettings {
 
     /** The poster width (dp) nuTube's cards are sized from, or 0 to follow Home's Continue Watching row. */
     fun cardSizeDp(context: Context): Int = prefs(context).getInt(KEY_CARD_SIZE, 0)
-    fun setCardSizeDp(context: Context, widthDp: Int) = prefs(context).edit().putInt(KEY_CARD_SIZE, widthDp).apply()
+    fun setCardSizeDp(context: Context, widthDp: Int) {
+        prefs(context).edit().putInt(KEY_CARD_SIZE, widthDp).apply()
+        pageLook++
+    }
+
+    /** Goes up with the card size and the tabs, so the page draws them anew while its settings are open beside it. */
+    var pageLook by mutableIntStateOf(0)
+        private set
     /** Off by default: a highlighted card's preview plays muted until sound is turned on. */
     fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, false)
 
@@ -173,6 +183,7 @@ object YouTubeSettings {
     fun setTabVisible(context: Context, tab: YtTab, visible: Boolean) {
         val next = hiddenTabs(context).toMutableSet().apply { if (visible) remove(tab.name) else add(tab.name); add(CHANNELS_TAB) }
         prefs(context).edit().putStringSet(KEY_HIDDEN_TABS, next).apply()
+        pageLook++
     }
 
     /** Every tab in the order you've set. A tab added in a later version comes after the one it follows by default. */
@@ -195,8 +206,10 @@ object YouTubeSettings {
         else -> YtTab.entries.firstOrNull { it.name == name }
     }
 
-    fun setTabOrder(context: Context, order: List<YtTab>) =
+    fun setTabOrder(context: Context, order: List<YtTab>) {
         prefs(context).edit().putString(KEY_TAB_ORDER, order.joinToString(",") { it.name }).apply()
+        pageLook++
+    }
 
     /** The tabs to show, in your order. There is always at least one. */
     fun visibleTabs(context: Context): List<YtTab> {

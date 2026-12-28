@@ -169,6 +169,8 @@ fun NuvioMenuRow(
                         description,
                         style = MaterialTheme.typography.bodySmall,
                         color = LocalContentColor.current.copy(alpha = 0.7f),
+                        maxLines = if (narrow) 2 else Int.MAX_VALUE, // A long list of names
+                        overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(top = 2.dp)
                     )
                 }

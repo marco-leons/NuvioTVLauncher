@@ -3,7 +3,6 @@ package com.nuvio.tv.ui.screens.settings
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.requestFocus
 import androidx.compose.ui.test.performKeyInput
@@ -50,7 +49,7 @@ class PagePanelLinksTest {
         }
         compose.onNodeWithText(string(R.string.layout_poster_labels)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.layout_overall_ratings)).assertDoesNotExist()
-        compose.onNodeWithText(string(R.string.layout_catalog_type)).assertIsDisplayed()
+        compose.onNodeWithText(string(R.string.layout_catalog_type)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.panel_link_home)).requestFocus()
         compose.onNodeWithText(string(R.string.panel_link_home)).performKeyInput { pressKey(Key.DirectionCenter) }
         assertEquals(SideMenuPages.HOME, SidebarPageMenuRequest.page.value)
@@ -64,6 +63,8 @@ class PagePanelLinksTest {
         assertEquals(SideMenuPages.RECORDINGS, page(R.string.iptv_dvr_auto_skip))
         assertEquals(SideMenuPages.SPORTS, page(R.string.sportsui_sx_t_hide_scores))
         assertEquals(SideMenuPages.DOWNLOADS, page(R.string.dls_video_quality))
-        assertNull(page(R.string.launcher_settings_wallpaper))
+        assertEquals(SideMenuPages.APPS, page(R.string.launcher_settings_wallpaper))
+        assertEquals(SideMenuPages.LIVE_TV, page(R.string.iptv_settings_show_channel_logos))
+        assertNull(page(R.string.iptv_settings_quick_channels))
     }
 }

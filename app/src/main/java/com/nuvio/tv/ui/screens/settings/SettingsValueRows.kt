@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
@@ -72,6 +73,10 @@ internal fun SliderSettingsItem(
     modifier: Modifier = Modifier,
     showStepper: Boolean = true
 ) {
+    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, valueText, modifier) { by, wrap ->
+        val next = value + by * step
+        onValueChange(if (next in minValue..maxValue) next else if (wrap) minValue else value)
+    }
     val span = (maxValue - minValue).toFloat()
     val progress = if (span > 0f) (value - minValue).toFloat() / span else 0f
 
@@ -118,6 +123,9 @@ internal fun SliderSettingsItem(
 
     val index = values.indexOf(selected).coerceAtLeast(0)
     val lastIndex = values.lastIndex
+    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, valueText, modifier) { by, wrap ->
+        onValueChange(values.getOrNull(index + by) ?: if (wrap) values.first() else selected)
+    }
     val progress = if (lastIndex > 0) index.toFloat() / lastIndex.toFloat() else 0f
 
     SliderSettingsItemLayout(

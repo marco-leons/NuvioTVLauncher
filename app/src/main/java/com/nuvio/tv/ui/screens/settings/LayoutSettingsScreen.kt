@@ -67,7 +67,8 @@ fun LayoutSettingsContent(
     val depth = LocalSettingsDepth.current
     val sections = visibleLayoutSections(
         depth = depth,
-        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // Nothing is highlighted on a touch screen
+        focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice(), // Nothing is highlighted on a touch screen
+        movedToPage = movedToPage()
     )
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(depth.all, jump?.destination?.section) {

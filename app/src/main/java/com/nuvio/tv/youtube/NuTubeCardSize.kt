@@ -41,7 +41,7 @@ private fun rememberNuTubeThumbWidth(): Dp {
     }
     val homePoster by layout.posterCardWidthDp.collectAsState(initial = 126)
     val cwStyle by layout.continueWatchingCardStyle.collectAsState(initial = ContinueWatchingCardStyle.CARD)
-    val chosen = remember(context) { YouTubeSettings.cardSizeDp(context) }
+    val chosen = remember(context, YouTubeSettings.pageLook) { YouTubeSettings.cardSizeDp(context) }
     val poster = (if (chosen > 0) chosen else homePoster).dp
     // The factors are Home's (ModernHomeContent): the Wide style is 2.1 posters across, the others 1.24 x 1.34.
     return if (cwStyle == ContinueWatchingCardStyle.WIDE) poster * 2.1f else poster * 1.24f * 1.34f

@@ -21,21 +21,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 
-/** Settings › Layout › Poster Card: a page picked here can have its own card width and corners instead of Home's. */
+/** Settings › Layout › Poster Card: one of [pages] picked here can have its own card width and corners instead of Home's. */
 @Composable
-internal fun PageCardSettings(widths: List<PresetOption>, radii: List<PresetOption>) {
-    val context = LocalContext.current
-    val layout = remember(context) {
-        EntryPointAccessors.fromApplication(context.applicationContext, HomeCardSizeEntryPoint::class.java).layoutPreferences()
-    }
-    val saved by layout.pageCards.collectAsStateWithLifecycle(initialValue = null)
-    val scope = rememberCoroutineScope()
-    var picked by rememberSaveable { mutableStateOf(CardPage.DISCOVER.name) }
+internal fun PageCardSettings(widths: List<PresetOption>, radii: List<PresetOption>, pages: List<CardPage>) {
+    var picked by rememberSaveable { mutableStateOf(pages.first().name) }
     val page = CardPage.valueOf(picked)
-    val own = remember(saved, page) { PageCardChoices.decode(saved)[page] ?: OwnCards() }
-    fun save(next: OwnCards) { scope.launch { layout.editPageCards { PageCardChoices.with(it, page, next) } } }
-    val sameAsHome = PresetOption(stringResource(R.string.page_cards_same), SAME_AS_HOME)
-
     Text(
         text = stringResource(R.string.page_cards_desc),
         style = MaterialTheme.typography.bodySmall,
@@ -44,9 +34,24 @@ internal fun PageCardSettings(widths: List<PresetOption>, radii: List<PresetOpti
     OptionRow(
         title = stringResource(R.string.page_cards_page),
         selectedValue = page.ordinal,
-        options = CardPage.entries.map { PresetOption(pageName(it), it.ordinal) },
+        options = pages.map { PresetOption(pageName(it), it.ordinal) },
         onSelected = { picked = CardPage.entries[it].name }
     )
+    OwnCardRows(page, widths, radii)
+}
+
+/** The card width and corners of one [page]: its own, or the same as Home's. */
+@Composable
+internal fun OwnCardRows(page: CardPage, widths: List<PresetOption> = cardWidthOptions(), radii: List<PresetOption> = cardRadiusOptions()) {
+    val context = LocalContext.current
+    val layout = remember(context) {
+        EntryPointAccessors.fromApplication(context.applicationContext, HomeCardSizeEntryPoint::class.java).layoutPreferences()
+    }
+    val saved by layout.pageCards.collectAsStateWithLifecycle(initialValue = null)
+    val scope = rememberCoroutineScope()
+    val own = remember(saved, page) { PageCardChoices.decode(saved)[page] ?: OwnCards() }
+    fun save(next: OwnCards) { scope.launch { layout.editPageCards { PageCardChoices.with(it, page, next) } } }
+    val sameAsHome = PresetOption(stringResource(R.string.page_cards_same), SAME_AS_HOME)
     if (page.sized) OptionRow(
         title = stringResource(R.string.layout_card_width),
         selectedValue = own.width ?: SAME_AS_HOME,

@@ -82,10 +82,10 @@ internal fun settingsPanel(page: SettingsPanelPage, category: SettingsCategory, 
     }
 }
 
-/** The last row of every page's panel. */
+/** Every page's panel has it: the way to all of the page's settings. */
 @Composable
-internal fun AllSettingsRow(onClick: () -> Unit) =
-    NuvioMenuRow(stringResource(R.string.quick_settings_all_settings), onClick = onClick)
+internal fun AllSettingsRow(modifier: Modifier = Modifier, onClick: () -> Unit) =
+    NuvioMenuRow(stringResource(R.string.quick_settings_all_settings), onClick = onClick, modifier = modifier)
 
 @Composable
 internal fun PageSettingsPanel(title: String, onClose: () -> Unit, onAll: () -> Unit, rows: @Composable (FocusRequester) -> Unit) {
@@ -93,7 +93,7 @@ internal fun PageSettingsPanel(title: String, onClose: () -> Unit, onAll: () -> 
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     NuvioSettingsDropDown(title = title, onDismiss = onClose) {
         rows(first)
-        AllSettingsRow(onAll)
+        AllSettingsRow(onClick = onAll)
     }
 }
 
@@ -165,7 +165,7 @@ internal fun NuTubePanel(
     ) {
         LaunchedEffect(Unit) { delay(80); first.tryRequestFocus() }
         NuTubeRows(accounts, page, first, onAll)
-        AllSettingsRow(onAll)
+        AllSettingsRow(onClick = onAll)
     }
 }
 
@@ -178,11 +178,17 @@ internal fun NuTubeRows(accounts: YouTubeAccountViewModel, page: YouTubeViewMode
     var preview by remember { mutableStateOf(YouTubeSettings.previewMode(context)) }
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
     var skip by remember { mutableStateOf(YouTubeSettings.sponsorBlockEnabled(context)) }
+    val narrow = LocalNarrowMenu.current
     var hideShorts by remember { mutableStateOf(YouTubeSettings.hideShorts(context)) }
     var hideWatched by remember { mutableStateOf(YouTubeSettings.hideWatched(context)) }
-    val before = remember { hideShorts to hideWatched }
     // What's left out of the page changed: load its videos again once the panel is gone.
-    DisposableEffect(page) { onDispose { if (before != hideShorts to hideWatched) page.refreshNow() } }
+    fun shown() = with(YouTubeSettings) {
+        listOf(hideShorts(context), hideWatched(context), hideUpcoming(context), deArrowTitles(context), deArrowThumbnails(context), contentRegion(context))
+    }
+    DisposableEffect(page) {
+        val before = shown()
+        onDispose { if (before != shown()) page.refreshNow() }
+    }
     if (account.signedIn) PanelRow(
         stringResource(R.string.nutube_settings_account), Modifier.focusRequester(first), account.accountName,
     ) { accountMenu = true } else PanelRow(
@@ -194,7 +200,8 @@ internal fun NuTubeRows(accounts: YouTubeAccountViewModel, page: YouTubeViewMode
     PanelSwitch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay, note = R.string.panel_note_nutube_keep_playing) {
         autoplay = !autoplay; YouTubeSettings.setAutoplayNext(context, autoplay)
     }
-    PanelSwitch(stringResource(R.string.nutube_settings_skip_marked_segments), skip, note = R.string.panel_note_nutube_skip) {
+    // The narrow panel has it with the rest of SponsorBlock (NuTubeSettingsGroups).
+    if (!narrow) PanelSwitch(stringResource(R.string.nutube_settings_skip_marked_segments), skip) {
         skip = !skip; YouTubeSettings.setSponsorBlockEnabled(context, skip)
     }
     PanelSwitch(stringResource(R.string.nutube_settings_hide_shorts), hideShorts) {

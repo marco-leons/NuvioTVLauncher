@@ -12,6 +12,24 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.nuvio.tv.core.profile.ProfileManager
+import com.nuvio.tv.core.apps.InstalledAppsViewModel
+import com.nuvio.tv.data.local.LayoutPreferenceDataStore
+import com.nuvio.tv.domain.model.DiscoverProfile
+import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
+import com.nuvio.tv.livetv.calendar.CalendarRepository
+import com.nuvio.tv.livetv.calendar.CalendarState
+import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.sports.SportsFollows
+import com.nuvio.tv.livetv.sports.SportsSettings
+import com.nuvio.tv.livetv.sports.SportsViewModel
+import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
+import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
+import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
+import com.nuvio.tv.livetv.calendar.CalendarViewModel
+import com.nuvio.tv.youtube.YouTubeAccountState
+import com.nuvio.tv.youtube.YouTubeAccountViewModel
+import com.nuvio.tv.youtube.YouTubeViewModel
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.mediaextras.MediaAccess
 import com.nuvio.tv.mediaextras.MusicSession
@@ -26,6 +44,7 @@ import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.launcher.AppIconSettingsState
+import com.nuvio.tv.livetv.ondemand.OnDemandStatus
 import com.nuvio.tv.livetv.ondemand.VodDownloadFolder
 import com.nuvio.tv.livetv.ondemand.VodDownloads
 import com.nuvio.tv.livetv.ondemand.VodDownloadsEntryPoint
@@ -50,9 +69,22 @@ class SettingsTestApp : Application(), GeneratedComponentManager<Any> {
         every { videoFolder(any()) } returns MutableStateFlow(null)
         every { songFolder(any()) } returns MutableStateFlow(null)
     }
+    private val layout = mockk<LayoutPreferenceDataStore>(relaxed = true) { every { pageCards } returns flowOf(null) }
+    private val liveTv = mockk<LiveTvPreferences>(relaxed = true) { every { settings } returns MutableStateFlow(LiveTvSettings()) }
+    private val calendar = mockk<CalendarRepository>(relaxed = true) {
+        every { follows } returns MutableStateFlow(emptyList())
+        every { hiddenShows } returns MutableStateFlow(emptyList())
+        every { state } returns MutableStateFlow(CalendarState())
+    }
     private val component = mockk<GeneratedComponent>(
-        moreInterfaces = arrayOf(LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class)
+        moreInterfaces = arrayOf(
+            LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, HomeCardSizeEntryPoint::class, CalendarEntryPoint::class
+        )
     ) {
+        every { (this@mockk as HomeCardSizeEntryPoint).layoutPreferences() } returns layout
+        every { (this@mockk as CalendarEntryPoint).layoutPreferences() } returns layout
+        every { (this@mockk as CalendarEntryPoint).liveTvPreferences() } returns liveTv
+        every { (this@mockk as CalendarEntryPoint).liveCalendarRepository() } returns calendar
         every { (this@mockk as LiveTvStartupEntryPoint).profileManager() } returns profiles
         every { (this@mockk as VodDownloadsEntryPoint).vodDownloads() } returns downloads
     }
@@ -68,7 +100,7 @@ internal class SettingsScreenHarness(
 ) {
     val areas = MutableStateFlow(emptySet<AdvancedArea>())
     private val store = ViewModelStore()
-    private val owner = object : ViewModelStoreOwner {
+    val owner = object : ViewModelStoreOwner {
         override val viewModelStore = store
     }
 
@@ -122,11 +154,30 @@ internal class SettingsScreenHarness(
             every { uiState } returns MutableStateFlow(TrackingSettingsUiState())
             every { rewatchUpgradeRequested } returns MutableStateFlow(false)
         })
+        // The rest is only on the panels beside the side menu's pages
+        put(mockk<LiveTvSettingsViewModel>(relaxed = true) {
+            every { settings } returns MutableStateFlow(LiveTvSettings())
+            every { onDemand.status } returns MutableStateFlow(OnDemandStatus())
+        })
+        put(mockk<SportsViewModel>(relaxed = true) {
+            every { settings } returns MutableStateFlow(SportsSettings())
+            every { follows } returns MutableStateFlow(SportsFollows())
+            every { repo.settings } returns MutableStateFlow(SportsSettings())
+        })
+        put(mockk<CalendarViewModel>(relaxed = true) { every { settings } returns MutableStateFlow(LiveTvSettings()) })
+        put(mockk<DiscoverRatingViewModel>(relaxed = true) {
+            every { loadedProfile } returns MutableStateFlow(DiscoverProfile())
+            every { trackerSignedIn } returns MutableStateFlow(true)
+        })
+        put(mockk<InstalledAppsViewModel>(relaxed = true) { every { apps } returns MutableStateFlow(emptyList()) })
+        put(mockk<IconPackSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(IconPackSettingsUiState()) })
+        put(mockk<YouTubeViewModel>(relaxed = true))
+        put(mockk<YouTubeAccountViewModel>(relaxed = true) { every { state } returns MutableStateFlow(YouTubeAccountState()) })
     }
 
     @OptIn(ExperimentalFoundationApi::class) // LocalBringIntoViewSpec
     @Composable
-    fun Content() {
+    fun Content(content: @Composable () -> Unit = { SettingsScreen(showBuiltInHeader = true) }) {
         val context = LocalContext.current
         val access = remember { MediaAccess(1, MusicSession(context, 1), openVideos = {}) }
         NuvioTheme(appTheme = AppTheme.OCEAN, settingsUiStyle = style, launcherSkin = skin) {
@@ -134,7 +185,7 @@ internal class SettingsScreenHarness(
                 LocalViewModelStoreOwner provides owner,
                 LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec, // As MainActivity does
                 LocalMediaAccess provides access,
-            ) { SettingsScreen(showBuiltInHeader = true) }
+                content = content)
         }
     }
 }

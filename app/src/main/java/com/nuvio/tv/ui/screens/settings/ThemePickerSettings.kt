@@ -74,7 +74,7 @@ internal fun SkinPickerRow(title: String, selected: ThemeChoice, mine: List<MyTh
 }
 
 @Composable
-private fun AppSkin.localizedName(): String = when (this) {
+internal fun AppSkin.localizedName(): String = when (this) {
     AppSkin.CLASSIC -> stringResource(R.string.theme_classic)
     AppSkin.GLASS -> stringResource(R.string.theme_glass)
     AppSkin.MATERIAL -> stringResource(R.string.theme_material)

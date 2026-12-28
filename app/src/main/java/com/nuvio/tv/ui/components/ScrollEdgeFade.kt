@@ -28,7 +28,7 @@ internal val ROW_FADE = 48.dp
 
 /** How much of a card is past the edge by the time the fade is whole. */
 private val ROW_FADE_IN = 4.dp
-private val LIST_TOP_FADE = 28.dp
+internal val LIST_TOP_FADE = 28.dp
 
 /** As tall as a line of large text, so none is seen half. */
 private val LIST_FOOT_FADE = 48.dp

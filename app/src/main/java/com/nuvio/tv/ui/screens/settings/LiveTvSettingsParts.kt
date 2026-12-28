@@ -256,7 +256,9 @@ internal fun LiveSection(
 }
 
 @Composable
-internal fun SubHeading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg))
+internal fun SubHeading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(
+    text, Modifier.padding(start = if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) NuvioTheme.spacing.none else NuvioTheme.spacing.lg)
+)
 
 internal fun streamsPositionLabel(context: Context, v: String): String = when (v) {
     "FIRST" -> context.getString(R.string.iptv_settings_first)

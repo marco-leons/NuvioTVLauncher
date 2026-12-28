@@ -4,10 +4,6 @@ package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-import android.app.Activity
-import android.content.Context
-import android.content.ContextWrapper
-import android.os.Process
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Row
@@ -45,7 +41,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -53,25 +48,19 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.unit.dp
-import android.widget.Toast
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import com.nuvio.tv.LocaleCache
 import com.nuvio.tv.R
-import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.accentBrush
-import com.nuvio.tv.ui.theme.getFontFamily
-import kotlinx.coroutines.delay
-import java.util.Locale
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinFocusFill
 
@@ -97,46 +86,9 @@ fun ThemeSettingsContent(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val appIconState by viewModel.appIconState.collectAsStateWithLifecycle()
-    var showFontDialog by remember { mutableStateOf(false) }
-    var showMyThemes by remember { mutableStateOf(false) }
-    var showLanguageDialog by remember { mutableStateOf(false) }
-    var showAppIconDialog by remember { mutableStateOf(false) }
     var showCustomThemeDialog by remember(uiState.customThemeGradientEnabled) { mutableStateOf(false) }
+    var dialog by remember { mutableStateOf<AppearanceDialog?>(null) }
     var restoreCustomThemeFocus by remember { mutableStateOf(false) }
-    var appIconConfirmation by remember { mutableStateOf<AppIconOption?>(null) }
-    var pendingLanguageRestart by remember { mutableStateOf(false) }
-    val context = LocalContext.current
-
-    val strLanguageSystem = stringResource(R.string.appearance_language_system)
-    val supportedLocales = remember(strLanguageSystem) {
-        val tags = listOf(
-            "en", "ru", "ar", "bg", "bs", "da", "de", "el", "es", "es-419", "hu", "fr", "in", "it",
-            "no", "pl", "pt-PT", "pt-BR", "tr", "uk", "cs", "sk", "sl", "sq", "sr-Latn", "sv", "ta", "ro", "ja",
-            "nl", "vi", "hi", "lt", "he", "zh-CN", "zh-TW", "bn", "hr"
-        )
-        listOf(null to strLanguageSystem) + tags.map { tag ->
-            val locale = Locale.forLanguageTag(tag)
-            tag to locale.getDisplayName(locale).replaceFirstChar { it.uppercase() }
-        }.sortedBy { it.second }
-    }
-    var selectedTag by remember {
-        mutableStateOf(
-            context.getSharedPreferences("app_locale", android.content.Context.MODE_PRIVATE)
-                .getString("locale_tag", null)?.takeIf { it.isNotEmpty() }
-        )
-    }
-    val currentLocaleName = supportedLocales.firstOrNull { it.first == selectedTag }?.second ?: stringResource(R.string.appearance_language_system)
-    val strRestartHint = stringResource(R.string.appearance_language_restart_hint)
-
-    LaunchedEffect(pendingLanguageRestart, showLanguageDialog) {
-        if (pendingLanguageRestart && !showLanguageDialog) {
-            // Let the dialog window detach before recreating the Activity to avoid focus/window ANRs.
-            delay(150)
-            context.findActivity()?.recreate()
-                ?: Toast.makeText(context, strRestartHint, Toast.LENGTH_LONG).show()
-            pendingLanguageRestart = false
-        }
-    }
 
     val styleFocusRequesters = remember { SettingsUiStyle.entries.associateWith { FocusRequester() } }
     val firstThemeFocusRequester = remember { FocusRequester() }
@@ -273,7 +225,7 @@ fun ThemeSettingsContent(
                     title = stringResource(R.string.my_themes),
                     subtitle = stringResource(R.string.my_themes_about),
                     value = uiState.myThemes.size.takeIf { it > 0 }?.toString(),
-                    onClick = { showMyThemes = true }
+                    onClick = { dialog = AppearanceDialog.MY_THEMES }
                 )
             }
 
@@ -333,7 +285,7 @@ fun ThemeSettingsContent(
                     enabled = appIconState.pending == null,
                     onClick = {
                         viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
-                        showAppIconDialog = true
+                        dialog = AppearanceDialog.APP_ICON
                     }
                 )
             }
@@ -349,108 +301,21 @@ fun ThemeSettingsContent(
                     title = stringResource(R.string.appearance_font),
                     subtitle = stringResource(R.string.appearance_font_subtitle),
                     value = uiState.selectedFont.displayName,
-                    onClick = { showFontDialog = true }
+                    onClick = { dialog = AppearanceDialog.FONT }
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.appearance_language),
                     subtitle = stringResource(R.string.appearance_language_subtitle),
-                    value = currentLocaleName,
-                    onClick = { showLanguageDialog = true }
+                    value = appLanguageName(),
+                    onClick = { dialog = AppearanceDialog.LANGUAGE }
                 )
             }
         }
         SettingsVerticalScrollIndicators(state = themeScrollState)
     }
 
-    if (showCustomThemeDialog && AppTheme.CUSTOM in uiState.availableThemes) {
-        CustomThemeDialog(
-            initialColors = uiState.customThemeColors,
-            allowGradient = uiState.customThemeGradientEnabled,
-            onSave = { colors ->
-                viewModel.onEvent(ThemeSettingsEvent.SaveCustomTheme(colors))
-                showCustomThemeDialog = false
-            },
-            onDismiss = { showCustomThemeDialog = false }
-        )
-    }
-
-    if (showMyThemes) MyThemesDialog(onDismiss = { showMyThemes = false })
-    if (showFontDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.appearance_font_dialog_title),
-            options = uiState.availableFonts.map { font ->
-                SettingsPickerOption(font, font.displayName, titleFontFamily = getFontFamily(font))
-            },
-            selectedValue = uiState.selectedFont,
-            onOptionSelected = { font ->
-                viewModel.onEvent(ThemeSettingsEvent.SelectFont(font))
-                showFontDialog = false
-            },
-            onDismiss = { showFontDialog = false },
-            maxHeight = 280.dp
-        )
-    }
-
-    if (showLanguageDialog) {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.appearance_language_dialog_title),
-            options = supportedLocales.map { (tag, name) ->
-                SettingsPickerOption(tag, name)
-            },
-            selectedValue = selectedTag,
-            onOptionSelected = { tag ->
-                val previousTag = selectedTag
-                val newTag = tag ?: ""
-                context.getSharedPreferences("app_locale", android.content.Context.MODE_PRIVATE)
-                    .edit().putString("locale_tag", newTag).apply()
-                LocaleCache.localeTag = newTag
-                selectedTag = tag
-                showLanguageDialog = false
-                if (previousTag != tag) {
-                    pendingLanguageRestart = true
-                }
-            },
-            onDismiss = { showLanguageDialog = false },
-            maxHeight = 280.dp
-        )
-    }
-
-    if (showAppIconDialog && appIconConfirmation == null) {
-        AppIconPickerDialog(
-            state = appIconState,
-            onSelected = { option ->
-                viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
-                if (option != appIconState.selected) {
-                    appIconConfirmation = option
-                }
-            },
-            onDismiss = {
-                viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
-                showAppIconDialog = false
-            },
-            onToggleLauncherColour = { viewModel.setLauncherFollowsColour(it) }
-        )
-    }
-
-    appIconConfirmation?.let { option ->
-        AppIconChangeConfirmationDialog(
-            option = option,
-            onConfirm = {
-                appIconConfirmation = null
-                if (viewModel.selectAppIcon(option)) {
-                    context.findActivity()?.finishAffinity()
-                    Process.killProcess(Process.myPid())
-                }
-            },
-            onDismiss = { appIconConfirmation = null }
-        )
-    }
-}
-
-private tailrec fun Context.findActivity(): Activity? = when (this) {
-    is Activity -> this
-    is ContextWrapper -> baseContext.findActivity()
-    else -> null
+    if (showCustomThemeDialog) CustomColorsDialog(viewModel) { showCustomThemeDialog = false }
+    AppearanceDialogs(dialog, viewModel) { dialog = null }
 }
 
 @Composable
@@ -520,7 +385,7 @@ private fun ThemeSwatchChip(
 }
 
 @Composable
-private fun SettingsUiStyle.localizedName(): String = when (this) {
+internal fun SettingsUiStyle.localizedName(): String = when (this) {
     SettingsUiStyle.CLASSIC -> stringResource(R.string.settings_style_classic)
     SettingsUiStyle.ZEN -> stringResource(R.string.settings_style_zen)
     SettingsUiStyle.HORIZON -> stringResource(R.string.settings_style_horizon)
@@ -534,7 +399,7 @@ private fun SettingsUiStyle.localizedDescription(): String = when (this) {
 }
 
 @Composable
-private fun AppTheme.localizedName(): String = when (this) {
+internal fun AppTheme.localizedName(): String = when (this) {
     AppTheme.CUSTOM -> stringResource(R.string.theme_color_custom)
     AppTheme.GOLD -> stringResource(R.string.theme_color_gold)
     AppTheme.JADE -> stringResource(R.string.theme_color_jade)

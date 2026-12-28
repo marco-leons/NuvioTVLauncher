@@ -61,8 +61,8 @@ class SidebarSettingsPanelTest {
                 Box(Modifier.fillMaxSize().besidePanel(0.dp).testTag("page"))
                 if (done != "all") SidebarPanel(
                     name, canMove = true,
-                    onMove = { done = "move" }, onHide = { done = "hide" }, onAppearance = { done = "look" }, onAll = { done = "all" }, onClose = { done = "close" }
-                ) { first, _ ->
+                    onMove = { done = "move" }, onHide = { done = "hide" }, onAll = { done = "all" }, onClose = { done = "close" }
+                ) { _, first, _, _ ->
                     LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
                     rows(first)
                 }
@@ -88,15 +88,14 @@ class SidebarSettingsPanelTest {
         settle()
     }
 
-    @Test fun `it opens on the first setting, with Appearance, All Settings, Move and Hide at the bottom`() {
+    @Test fun `it opens on the first setting, with Appearance, All Settings, Move and Hide right above`() {
         showSimple()
         compose.onNode(isFocused()).assert(hasText("Opens On"))
-        repeat(2) { press(Key.DirectionDown) }
+        press(Key.DirectionUp)
         compose.onNode(isFocused()).assert(hasText("Appearance"))
-        press(Key.DirectionDown)
+        press(Key.DirectionUp)
         compose.onNode(isFocused()).assert(hasText("All Settings"))
-        press(Key.DirectionDown)
-        press(Key.DirectionLeft)
+        press(Key.DirectionRight)
         press(Key.DirectionCenter)
         assertEquals("move", done)
     }
@@ -108,7 +107,7 @@ class SidebarSettingsPanelTest {
 
     @Test fun `closing it slides the page back first`() {
         showSimple()
-        repeat(3) { press(Key.DirectionDown) }
+        repeat(2) { press(Key.DirectionUp) }
         compose.mainClock.autoAdvance = false
         compose.onNode(isDialog()).performKeyInput { pressKey(Key.DirectionCenter) } // All Settings
         val steps = (1..12).map { compose.mainClock.advanceTimeBy(32); SidebarPanelPush.share to done }
