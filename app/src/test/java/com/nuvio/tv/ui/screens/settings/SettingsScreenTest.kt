@@ -22,9 +22,16 @@ import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import androidx.test.core.app.ApplicationProvider
+import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
+import com.nuvio.tv.launcher.SidebarPageMenuRequest
+import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import org.junit.Assert.assertTrue
+import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.performScrollToIndex
 import org.junit.After
 import org.junit.Rule
 import org.junit.Test
@@ -44,6 +51,8 @@ class SettingsScreenTest {
     @After fun reset() {
         SettingsCategoryLaunch.pending.value = null
         SettingsCategoryLaunch.pendingSection = null
+        SidebarPageMenuRequest.close()
+        SidebarPageMenuRequest.publish(emptyList())
     }
 
     private fun open(at: SettingsCategory, harness: SettingsScreenHarness = SettingsScreenHarness(), section: PlaybackSection? = null) {
@@ -71,6 +80,8 @@ class SettingsScreenTest {
         press(Key.DirectionUp) // any key: the page Settings was opened at no longer holds focus
         repeat(pressesToRail) { press(Key.DirectionLeft) } // past the swatches into the rail, which lands on the open section
         compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onAllNodes(hasScrollToIndexAction())[0].performScrollToIndex(0) // The search box is at the top of the list
         compose.waitForIdle()
         compose.onNode(box).performSemanticsAction(SemanticsActions.RequestFocus)
         compose.mainClock.advanceTimeBy(1_000)
@@ -180,7 +191,7 @@ class SettingsScreenTest {
     private fun nothingCutOff() {
         val sections = setOf(
             "Search Settings", "Account & Profiles", "Watch Party", "Appearance", "Layout", "Sidebar", "Launcher", "Content & Addons",
-            "Integrations", "Playback", "Discover", "Live TV", "Sports", "nuTube", "Music", "On Demand", "Calendar",
+            "Integrations", "Playback", "Home", "Apps", "Recordings", "Downloads", "Radio", "Discover", "Live TV", "Sports", "nuTube", "Music", "On Demand", "Calendar",
             "Remotes & Buttons", "VPN", "Advanced", "About", "Debug"
         )
         compose.assertNothingCutOff(skip = { it in sections }) {
@@ -214,5 +225,32 @@ class SettingsScreenTest {
         compose.onNode(hasText("Cancel") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNode(hasText("Seekr API Key") and hasClickAction()).assert(hasText("Not set"))
+    }
+
+    /** Settings as the side menu has [menu] on it. */
+    private fun withMenu(vararg menu: String) {
+        SidebarPageMenuRequest.publish(menu.map { DrawerItem(route = checkNotNull(SidebarPageMenuRequest.routeOf(it)), label = it) })
+        SettingsCategoryLaunch.pending.value = null
+        compose.setContent { SettingsScreenHarness().Content() }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    @Test fun `Settings' own menu has the pages in the side menu's order, and OK on one opens its settings`() {
+        withMenu(SideMenuPages.RECORDINGS, SideMenuPages.HOME, SideMenuPages.DOWNLOADS)
+        fun top(name: String) = compose.onNode(hasContentDescription(name)).getUnclippedBoundsInRoot().top
+        assertTrue(top("Search Settings") < top("Recordings"))
+        assertTrue(top("Recordings") < top("Home"))
+        assertTrue(top("Home") < top("Downloads"))
+        compose.onNode(hasContentDescription("Home")).performSemanticsAction(SemanticsActions.OnClick)
+        assertEquals(SideMenuPages.HOME, SidebarPageMenuRequest.page.value)
+    }
+
+    @Test fun `nothing in Settings' own menu is cut off`() {
+        withMenu(*SideMenuPages.DEFAULT_ORDER.toTypedArray())
+        compose.assertNothingCutOff(skip = { it !in setOf("Home", "Apps", "Radio", "Recordings", "Downloads") }) {
+            compose.mainClock.advanceTimeBy(1_000)
+            compose.waitForIdle()
+        }
     }
 }

@@ -176,7 +176,9 @@ private fun NavGraphBuilder.rootComposable(
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        PageBesideMenu(insetForMargin(LocalRootContentInset.current, margin)) {
+        // Settings has its own side menu at the edge (SettingsMenu.kt)
+        val ownMenu = route == Screen.Settings.route && com.nuvio.tv.ui.screens.settings.settingsHaveOwnMenu()
+        PageBesideMenu(if (ownMenu) 0.dp else insetForMargin(LocalRootContentInset.current, margin)) {
             com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             WithPageCards(route) { content(backStackEntry) }
         }

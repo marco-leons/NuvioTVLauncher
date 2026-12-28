@@ -70,6 +70,8 @@ internal fun SettingsDetailPane(
     CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalSettingsDepth provides depth, LocalRowsOnPages provides onPages) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
+        SettingsCategory.HOME_PAGE, SettingsCategory.APPS_PAGE, SettingsCategory.RECORDINGS_PAGE, SettingsCategory.DOWNLOADS_PAGE,
+        SettingsCategory.RADIO_PAGE -> PageLinkSettingsContent(selectedCategory, if (allowDetailAutofocus) rowFocusRequesters[selectedCategory] else null)
         SettingsCategory.VPN -> VpnSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 rowFocusRequesters[SettingsCategory.VPN]

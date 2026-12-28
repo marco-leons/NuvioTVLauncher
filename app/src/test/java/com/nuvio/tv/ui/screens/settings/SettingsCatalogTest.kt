@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.livetv.calendar.SideMenuPages
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -25,6 +26,11 @@ class SettingsCatalogTest {
                 SettingsCategory.CONTENT_DISCOVERY,
                 SettingsCategory.INTEGRATION,
                 SettingsCategory.PLAYBACK,
+                SettingsCategory.HOME_PAGE,
+                SettingsCategory.APPS_PAGE,
+                SettingsCategory.RECORDINGS_PAGE,
+                SettingsCategory.DOWNLOADS_PAGE,
+                SettingsCategory.RADIO_PAGE,
                 SettingsCategory.DISCOVER,
                 SettingsCategory.LIVE_TV,
                 SettingsCategory.SPORTS,
@@ -85,7 +91,7 @@ class SettingsCatalogTest {
         assertEquals(
             listOf(
                 SettingsCategory.CONTENT_DISCOVERY,
-                SettingsCategory.DISCOVER,
+                SettingsCategory.HOME_PAGE,
                 SettingsCategory.LAUNCHER_BUTTONS
             ),
             dividerBefore
@@ -128,4 +134,19 @@ class SettingsCatalogTest {
                 }
             }
         }
+
+    @Test
+    fun `the pages follow the side menu, then the ones off it, then the rest`() {
+        val order = visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false)
+            .inMenuOrder(listOf(SideMenuPages.MUSIC, SideMenuPages.HOME, SideMenuPages.SEARCH, SideMenuPages.LIVE_TV))
+        assertEquals(listOf(SettingsCategory.SEARCH, SettingsCategory.MUSIC, SettingsCategory.HOME_PAGE, SettingsCategory.LIVE_TV), order.take(4))
+        assertTrue(SettingsCategory.SPORTS in order && SettingsCategory.RADIO_PAGE !in order) // Radio's settings are linked from Music's
+        assertTrue(order.indexOf(SettingsCategory.SPORTS) < order.indexOf(SettingsCategory.SHARING))
+        assertEquals(1, order.indices.count { order.startsNewGroup(it) && order[it].group == SettingsRailGroup.PERSONAL })
+    }
+
+    @Test
+    fun `a phone's list has no entries that only lead to a page`() {
+        assertTrue(visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false, isPhone = true).none { it.linkOnly })
+    }
 }

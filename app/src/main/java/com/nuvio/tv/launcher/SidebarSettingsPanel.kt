@@ -231,8 +231,9 @@ internal fun SidebarPanel(
     }
 }
 
+/** The name at the top of a side panel. */
 @Composable
-private fun PanelTitle(name: String) = Text(
+internal fun PanelTitle(name: String) = Text(
     sidebarLabelText(name),
     Modifier.padding(horizontal = NuvioTheme.spacing.lg).spokenHeading(),
     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),

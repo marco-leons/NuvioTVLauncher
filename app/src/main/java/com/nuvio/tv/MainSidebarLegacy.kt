@@ -141,7 +141,9 @@ internal fun LegacySidebarScaffold(
     }
 
     val sidebarTokens = NuvioComponents.tokens.sidebar
-    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else classicSidebarWidth()
+    // Settings has its own side menu there (SettingsMenu.kt); this one opens over it.
+    val settingsMenu = currentRoute == Screen.Settings.route && com.nuvio.tv.ui.screens.settings.settingsHaveOwnMenu()
+    val closedDrawerWidth = if (sidebarCollapsed || settingsMenu) NuvioTheme.spacing.none else classicSidebarWidth()
     val pill = NuvioTheme.skin.sideMenuPill
     // Against the edge, the closed menu is only as wide as its entries and an even margin, so the icons stand in its middle.
     val itemInset = if (pill) SIDE_PILL_INSET else SIDE_BAR_INSET

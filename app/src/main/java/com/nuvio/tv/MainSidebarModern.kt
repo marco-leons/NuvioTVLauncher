@@ -130,7 +130,9 @@ internal fun ModernSidebarScaffold(
         !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
     val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the pill follows "Hide floating pill" elsewhere
     val sidebarTokens = NuvioComponents.tokens.sidebar
-    val collapsedSidebarWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
+    // Settings has its own side menu there (SettingsMenu.kt); this one opens over it.
+    val menuAway = sidebarCollapsed || currentRoute == Screen.Settings.route && com.nuvio.tv.ui.screens.settings.settingsHaveOwnMenu()
+    val collapsedSidebarWidth = if (menuAway) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
     val openSidebarWidth = modernSidebarOpenWidth(drawerItems.map { it.label })
 
     val focusManager = LocalFocusManager.current
@@ -232,7 +234,7 @@ internal fun ModernSidebarScaffold(
         onCollapse = { isFloatingPillIconOnly = true }
     )
 
-    val sidebarVisible = showSidebar && (isSidebarExpanded || !sidebarCollapsed)
+    val sidebarVisible = showSidebar && (isSidebarExpanded || !menuAway)
     val sidebarHazeState = remember { HazeState() }
     // Panel is always laid out at full expanded width; open/close is
     // purely a graphicsLayer transform (scale + alpha) so Compose never
@@ -599,7 +601,7 @@ internal fun ModernSidebarScaffold(
             }
 
             if (
-                !sidebarCollapsed &&
+                !menuAway &&
                 sidebarShowCollapsedPill &&
                 (selectedDrawerRoute != Screen.Search.route || com.nuvio.tv.mobile.rememberMenuPillAlways())
             ) {

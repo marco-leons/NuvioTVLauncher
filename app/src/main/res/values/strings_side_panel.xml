@@ -231,6 +231,7 @@
     <string name="panel_group_cards">Cards on This Page</string>
     <string name="panel_home_cw_style">Card Style</string>
     <!-- Settings: a link to the page with these settings open -->
+    <string name="settings_menu_page_sub">All of its settings are on the page itself.</string>
     <string name="panel_link_sub">Opens the page with its settings beside it</string>
     <string name="panel_link_home">Home Page Settings</string>
     <string name="panel_link_discover">Discover Page Settings</string>

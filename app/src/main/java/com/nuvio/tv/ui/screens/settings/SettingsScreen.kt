@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.screens.party.PartyViewModel
@@ -163,6 +164,8 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView)
     SettingsCategory.NOTIFICATIONS -> SettingsSectionSpec(category, stringResource(R.string.notifications_title), Icons.Default.Notifications)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore)
+    SettingsCategory.HOME_PAGE, SettingsCategory.APPS_PAGE, SettingsCategory.RECORDINGS_PAGE, SettingsCategory.DOWNLOADS_PAGE,
+    SettingsCategory.RADIO_PAGE -> pageSectionSpec(category)
     SettingsCategory.DISCOVER -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
     SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow)
     SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integrations_section), Icons.Default.Link)
@@ -228,16 +231,20 @@ fun SettingsScreen(
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()
     val phoneDevice = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice) {
+    val onTv = !mobileSettingsView && !phoneDevice
+    val ownMenu = settingsHaveOwnMenu()
+    val menuPages by com.nuvio.tv.launcher.SidebarPageMenuRequest.shown.collectAsStateWithLifecycle()
+    val visibleCategories = remember(isEssentialMode, isWatchPartyAvailable, mobileSettingsView, phoneDevice, menuPages) {
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
             // On a TV it is in the gear panel, which the phone view does not have.
             isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView,
             isPhone = phoneDevice
-        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS } // A phone has no launcher role or remote buttons
+        ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && !it.linkOnly } // A phone has no launcher role or remote buttons
+            .let { if (onTv) it.inMenuOrder(menuPages) else it }
     }
-    val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }
+    val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category).let { if (onTv) it.withMenuIcon() else it } }
 
     val isRtl = isRtlLayout()
     val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
@@ -286,7 +293,7 @@ fun SettingsScreen(
             SettingsCategory.DEFAULT_LAUNCHER to FocusRequester(),
             SettingsCategory.ADVANCED to FocusRequester(),
             SettingsCategory.ABOUT to FocusRequester()
-        )
+        ) + SettingsCategory.entries.filter { it.linkOnly }.associateWith { FocusRequester() }
     }
     val railContainerFocusRequester = remember { FocusRequester() }
     val integrationHubFocusRequester = remember { FocusRequester() }
@@ -310,6 +317,7 @@ fun SettingsScreen(
     val onPhone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val openSearchResult = rememberUnlockingOpener(depth) { result ->
         val page = if (onPhone) null else panelOf(result, context::getString)
+            ?: result.category.opensPage(menuPages).takeIf { result.destination == null }
         if (page != null) return@rememberUnlockingOpener com.nuvio.tv.launcher.SidebarPageMenuRequest.open(page)
         searchJump = result.destination?.let { SettingsSearchJump(it, result.title) }
         returnToSearch = true
@@ -611,16 +619,17 @@ fun SettingsScreen(
             .fillMaxSize()
             .onPreviewKeyEvent { if (it.type == KeyEventType.KeyDown) { launchHold = null; keyPresses[0]++ }; false }
             .pageBackground()
-            .padding(
+            .then(if (ownMenu) Modifier else Modifier.padding( // Its own side menu stands at the edge
                 start = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) SKIN_PAGE_START else NuvioTheme.spacing.xxl, 0.dp), // Full width on the phone
                 end = com.nuvio.tv.mobile.mobileDp(if (NuvioTheme.skin.sideMenuPill) NuvioTheme.spacing.md else NuvioTheme.spacing.xxl, 0.dp),
                 top = com.nuvio.tv.mobile.mobileDp(if (showBuiltInHeader) NuvioTheme.spacing.xl else 68.dp, 0.dp),
                 bottom = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)
-            )
+            ))
     ) {
         SettingsWorkspaceSurface(
             modifier = Modifier
-                .fillMaxSize()
+                .fillMaxSize(),
+            ownMenu = ownMenu
         ) {
 
             val onSectionClick: (SettingsSectionSpec) -> Unit = { section ->
@@ -635,6 +644,12 @@ fun SettingsScreen(
                 selectedCategory = section.category
                 pendingContentFocusCategory = section.category
                 pendingContentFocusRequestId += 1L
+            }
+
+            // Picked in the list, a page that has all of its settings beside it opens with them; Right goes to its link.
+            val openSection: (SettingsSectionSpec) -> Unit = { section ->
+                val page = if (onTv) section.category.opensPage(menuPages) else null
+                if (page != null) com.nuvio.tv.launcher.SidebarPageMenuRequest.open(page) else onSectionClick(section)
             }
 
             var focusedTabCategory by remember { mutableStateOf<SettingsCategory?>(null) }
@@ -812,7 +827,7 @@ fun SettingsScreen(
                                             rawIconRes = section.rawIconRes,
                                             isSelected = selectedCategory == section.category,
                                             focusRequester = railFocusRequesters[section.category],
-                                            onClick = { onSectionClick(section) },
+                                            onClick = { openSection(section) },
                                             onFocused = { onRailItemFocused(section.category) },
                                             onFocusedTabPositioned = { tabCoordinates ->
                                                 topBarCoordinates?.let { container ->
@@ -917,11 +932,7 @@ fun SettingsScreen(
                 modifier = Modifier.fillMaxSize(),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
             ) {
-                Box(
-                    modifier = Modifier
-                        .width(220.dp)
-                        .fillMaxHeight()
-                ) {
+                SettingsMenuPanel(ownMenu) {
                     LazyColumn(
                         state = railListState,
                         modifier = Modifier
@@ -935,7 +946,8 @@ fun SettingsScreen(
                             .focusRestorer()
                             // Fork: the launcher's longer rail scrolls and runs the full height, as the settings beside
                             // it do; a cut-off button at an edge shows there is more (no arrows over the buttons).
-                            .fillMaxSize()
+                            .fillMaxWidth().weight(1f)
+                            .then(if (ownMenu) Modifier.listTopFade(railListState) else Modifier)
                             .onFocusChanged { state ->
                                 val justGainedFocus = !railHadFocus && state.hasFocus
                                 railHadFocus = state.hasFocus
@@ -982,7 +994,8 @@ fun SettingsScreen(
                                     false
                                 }
                             },
-                        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
+                        contentPadding = if (!ownMenu) PaddingValues() else PaddingValues(start = NuvioTheme.spacing.md, end = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.lg),
+                        verticalArrangement = if (ownMenu) Arrangement.spacedBy(NuvioTheme.spacing.xs) else Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
                     ) {
                         itemsIndexed(
                             items = visibleSections,
@@ -1004,13 +1017,14 @@ fun SettingsScreen(
                                     )
                                 } else {
                                     SettingsRailButton(
+                                        minHeight = if (ownMenu) SettingsMenuItemHeight else SettingsRailItemHeight,
                                         onFocused = { onRailItemFocused(section.category) },
                                         title = section.title,
                                         icon = section.icon,
                                         rawIconRes = section.rawIconRes,
                                         isSelected = selectedCategory == section.category,
                                         focusRequester = railFocusRequesters[section.category],
-                                        onClick = { onSectionClick(section) },
+                                        onClick = { openSection(section) },
                                         suppressSelectedVisual = railHadFocus
                                             && focusedTabCategory != null
                                             && focusedTabCategory != section.category
@@ -1025,6 +1039,7 @@ fun SettingsScreen(
                     modifier = Modifier
                         .weight(1f)
                         .fillMaxHeight()
+                        .then(if (ownMenu) Modifier.padding(top = NuvioTheme.spacing.xl, end = NuvioTheme.spacing.xxl, bottom = NuvioTheme.spacing.xl) else Modifier)
                         .onKeyEvent { event ->
                             val toRailKey = if (isRtl) Key.DirectionRight else Key.DirectionLeft
                             if (event.type == KeyEventType.KeyDown && event.key == toRailKey) {

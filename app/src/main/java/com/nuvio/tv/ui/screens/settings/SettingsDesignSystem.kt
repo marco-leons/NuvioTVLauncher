@@ -283,8 +283,11 @@ internal fun SettingsStandaloneScaffold(
 internal fun SettingsWorkspaceSurface(
     modifier: Modifier = Modifier,
     classicContainer: Boolean = true,
+    /** Settings has a side menu of its own (SettingsMenu.kt), which stands at the edge: no frame round it all, and no margin. */
+    ownMenu: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
+    if (ownMenu) return Box(modifier, content = content)
     if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // No framed container on the phone
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
@@ -310,7 +313,8 @@ internal fun SettingsRailButton(
     onFocused: () -> Unit = {},
     icon: ImageVector? = null,
     rawIconRes: Int? = null,
-    suppressSelectedVisual: Boolean = false
+    suppressSelectedVisual: Boolean = false,
+    minHeight: Dp = SettingsRailItemHeight
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val zen = isFlatSettingsStyle()
@@ -352,7 +356,7 @@ internal fun SettingsRailButton(
         modifier = appliedModifier.mobileTap(onClick = onClick)
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
-            .heightIn(min = SettingsRailItemHeight)
+            .heightIn(min = minHeight)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -376,7 +380,7 @@ internal fun SettingsRailButton(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = SettingsRailItemHeight),
+                .heightIn(min = minHeight),
             contentAlignment = Alignment.CenterStart
         ) {
             if (!soft) {
