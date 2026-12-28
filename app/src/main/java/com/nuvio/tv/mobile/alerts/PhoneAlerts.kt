@@ -4,6 +4,7 @@ import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
+import android.content.SharedPreferences
 import android.os.Build
 import androidx.core.app.NotificationManagerCompat
 import com.nuvio.tv.livetv.data.BackgroundWork
@@ -19,7 +20,11 @@ import org.json.JSONObject
  * the plan up to date, and [PhoneAlertsLink] the TV's.
  */
 internal object PhoneAlerts {
-    private const val PREFS = "phone_alerts"
+    private const val PREFS = "phone_alerts_live"
+
+    /** Where the switches were before; com.nuvio.tv.alerts keeps its own plan there now. */
+    private const val OLD_FILE = "phone_alerts"
+    private const val KEY_MOVED = "moved"
     private const val KEY_SHOWN = "shown"
     private const val KEY_ASKED = "asked"
     private const val KEY_TV = "tv"
@@ -34,7 +39,16 @@ internal object PhoneAlerts {
 
     private val AlertSource.kind: Kind get() = if (this == AlertSource.GAME) Kind.GAMES else Kind.SHOWS
 
-    private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+    private fun prefs(context: Context): SharedPreferences {
+        val prefs = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (!prefs.contains(KEY_MOVED)) {
+            val old = context.applicationContext.getSharedPreferences(OLD_FILE, Context.MODE_PRIVATE)
+            val edit = prefs.edit().putBoolean(KEY_MOVED, true)
+            (Kind.entries.map { it.key } + KEY_ASKED).filter { it in old }.forEach { edit.putBoolean(it, old.getBoolean(it, true)) }
+            edit.apply()
+        }
+        return prefs
+    }
 
     fun isOn(context: Context, kind: Kind): Boolean = prefs(context).getBoolean(kind.key, true)
 

@@ -754,7 +754,12 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         }
         resolutionJob?.cancel()
         prefetchJob?.cancel()
-        remote?.let { return showRemote(it, song) }
+        remote?.let { to ->
+            if (!picked.isUnmatchedSpotify) return showRemote(to, picked)
+            // The other screen needs the YouTube Music song.
+            resolutionJob = scope.launch { spotifySong(picked, p, paused)?.let { if (remote === to) showRemote(to, it) } }
+            return
+        }
         // Stop the previous track straight away; otherwise it keeps playing while the new
         // stream is looked up, which reads as the wrong song being selected.
         runCatching { p.stop() }
