@@ -83,7 +83,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdropStore.kt`: AppsBackdropMode, AppsRowBackdropStore
 - `AppsRowOrientation.kt`: AppsRowOrientation, rememberAppsRowLandscape()
 - `AppsRowVisibility.kt`: AppsRowVisibility
-- `IconPackManager.kt`: IconPackInfo, IconPackEntry, IconPackData, IconPackManager
+- `IconPackManager.kt`: IconPackInfo, IconPackEntry, IconPackData, PackPicture, IconPackManager
 - `InstalledApps.kt`: MenuApp, InstalledApp, AppTileImages, InstalledAppsRepository, IconChoice, AppOrder, AppHidden, AppLabels
 - `InstalledAppsCatalog.kt`: INSTALLED_APPS_CATALOG_KEY
 - `InstalledAppsRefresh.kt`: INSTALLED_APPS_REFRESH_WINDOW_MS, refreshSafely()
@@ -699,7 +699,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/components
 
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
-- `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
+- `AppIconChoiceDialog.kt`: AppIconChoiceDialog(), ownPackDownloadText()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
 - `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
@@ -1093,6 +1093,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
+- `SettingsMenu.kt`: settingsHaveOwnMenu(), inMenuOrder(), opensPage(), withMenuIcon(), pageSectionSpec(), PageLinkSettingsContent(), SettingsMenuPanel(), SettingsMenuItemHeight
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, settingsCategoryOf(), SideMenuPageSettings(), HomeRows(), HomeMoreRows()
@@ -2123,6 +2124,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
+
+## tv/core/apps
+
+- `OwnPackDownload.kt`: OwnPackDownload
 
 ## tv/core/auth
 

@@ -30,9 +30,6 @@ internal fun AppsWallpaperAndIconRows(iconPacks: IconPackSettingsViewModel = hil
     var pickingWallpaper by remember { mutableStateOf(false) }
     val packs by iconPacks.uiState.collectAsStateWithLifecycle()
     var pickingPack by remember { mutableStateOf(false) }
-    val packName = packs.selectedIconPackPackage?.let { selected ->
-        packs.installedIconPacks.firstOrNull { it.packageName == selected }?.name ?: selected
-    }
     if (background == AppsBackdropMode.CUSTOM) PageRow(
         label = stringResource(R.string.launcher_settings_wallpaper),
         icon = Icons.Default.Image,
@@ -44,7 +41,7 @@ internal fun AppsWallpaperAndIconRows(iconPacks: IconPackSettingsViewModel = hil
         label = stringResource(R.string.appearance_icon_pack_row_title),
         icon = Icons.Default.Palette,
         description = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.launcher_settings_icon_pack_desc)),
-        value = packName ?: stringResource(R.string.launcher_settings_none),
+        value = packs.selectedIconPackName ?: stringResource(R.string.launcher_settings_none),
         onClick = {
             iconPacks.refresh()
             pickingPack = true
@@ -66,6 +63,9 @@ internal fun AppsWallpaperAndIconRows(iconPacks: IconPackSettingsViewModel = hil
         installedPacks = packs.installedIconPacks,
         selectedPackage = packs.selectedIconPackPackage,
         isLoading = packs.isLoadingIconPacks,
+        ownPackInstalled = iconPacks.ownPackInstalled.collectAsState().value,
+        ownPackStatus = iconPacks.ownPackStatus?.collectAsState()?.value,
+        onDownloadOwnPack = iconPacks::downloadOwnPack,
         onSelect = { pkg ->
             iconPacks.select(pkg)
             pickingPack = false
