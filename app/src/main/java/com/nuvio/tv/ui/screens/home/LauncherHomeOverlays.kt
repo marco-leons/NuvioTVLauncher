@@ -24,7 +24,7 @@ fun BoxScope.LauncherHomeOverlays(
     onNavigateToSettings: () -> Unit,
     onOpenMusic: () -> Unit = {},
     onOpenLibrary: () -> Unit = {},
-    onOpenWatchParty: () -> Unit = {},
+    onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {},
 ) {
     var showSettingsDrawer by rememberSaveable { mutableStateOf(false) }
     var showNotificationsDrawer by rememberSaveable { mutableStateOf(false) }

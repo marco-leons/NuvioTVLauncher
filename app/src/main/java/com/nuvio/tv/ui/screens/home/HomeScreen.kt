@@ -93,7 +93,7 @@ fun HomeScreen(
     onNavigateToSettings: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
     onOpenLibrary: () -> Unit = {}, // The gear panel's Library button
-    onOpenWatchParty: () -> Unit = {} // The gear panel's Watch Party button
+    onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {} // Watch with the party, from the gear panel
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 

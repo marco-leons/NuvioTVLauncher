@@ -18,6 +18,7 @@ import androidx.navigation.NavHostController
 import com.nuvio.tv.core.launcher.LauncherHost
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.openParty
 import com.nuvio.tv.ui.screens.home.HomeViewModel
 
 /**
@@ -163,6 +164,13 @@ fun LauncherNavigationEffects(
             }
         }
     }
+    val pendingParty by host.pendingParty.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingParty, layoutChosen) {
+        val party = pendingParty ?: return@LaunchedEffect
+        if (layoutChosen != true) return@LaunchedEffect
+        host.pendingParty.value = null
+        navController.openParty(party)
+    }
     LaunchedEffect(pendingHomeScrollReset, actualRoute) {
         if (!pendingHomeScrollReset || actualRoute != Screen.Home.route) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
@@ -205,7 +213,7 @@ private fun LauncherGearPanel(
                 restoreState = true
             }
         },
-        onOpenWatchParty = { navController.navigate(Screen.WatchParty.createRoute()) }
+        onOpenWatchParty = navController::openParty
     )
 }
 
