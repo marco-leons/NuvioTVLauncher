@@ -20,6 +20,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
+import com.nuvio.tv.launcher.radioInMenu
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
@@ -172,6 +173,7 @@ private fun DiscoverGroups(first: Modifier, onOpen: (String) -> Unit, viewModel:
 private fun MusicRows(first: FocusRequester, radio: Boolean) {
     val session = LocalMediaAccess.current?.music ?: return
     val open by MusicRuntime.open.collectAsStateWithLifecycle()
+    val menu by SidebarPageMenuRequest.menu.collectAsStateWithLifecycle()
     val offAndOn = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on))
     val movesRow = stringResource(R.string.music_settings_home_rows_detail) // Left and Right move that row
     Column(Modifier.focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(settingsGroupGap())) {
@@ -180,7 +182,7 @@ private fun MusicRows(first: FocusRequester, radio: Boolean) {
                 profile = session.profile,
                 runtime = open?.takeIf { it.profile == session.profile },
                 quick = radio, // A station has no need for what is about songs
-                radio = radio,
+                radio = radio || !radioInMenu(menu), // Without a page of its own, Radio is a tab of Music
                 choice = { title, about, options, selected, onSelect ->
                     if (options == offAndOn) NarrowSettingsRow(title, { onSelect(1 - selected) }, on = selected == 1, about = about)
                     else NarrowSettingsChoice(title, options.indices.toList(), selected, { options.getOrElse(it) { "" } }, about = about, onSelect = onSelect)

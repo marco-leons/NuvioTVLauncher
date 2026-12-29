@@ -1,5 +1,9 @@
 package com.nuvio.tv.launcher
 
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.Icons
+import com.nuvio.tv.RADIO_MENU_ROUTE
+import com.nuvio.tv.DrawerItem
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -151,10 +155,18 @@ class SidebarSettingsPanelTest {
         assertTrue(entries.single { it.app != null }.id, !entries.single { it.app != null }.added)
         val left = visible.filter { c -> entries.none { it.id == popOutEntryOf(c) } }
         assertEquals("every part of Settings has an icon", listOf(SettingsCategory.SEARCH), left)
-        assertEquals("every page has one", SideMenuPages.DEFAULT_ORDER.toSet(), entries.mapNotNull { it.page }.toSet())
+        assertEquals("every page has one, but Radio is with Music", SideMenuPages.DEFAULT_ORDER.toSet() - SideMenuPages.RADIO, entries.mapNotNull { it.page }.toSet())
         SideMenuPages.DEFAULT_ORDER.forEach { assertTrue(it, SidebarPageMenuRequest.routeOf(it) != null) }
         show()
         compose.onAllNodesWithContentDescriptionSpotify().assertCountEquals(0)
+    }
+
+    @Test fun `Radio has its own settings while it is in the menu, and is with Music when it isn't`() {
+        val with = testMenu() + DrawerItem(route = RADIO_MENU_ROUTE, label = "Radio", icon = Icons.Default.Home)
+        assertEquals(1, popOutEntries(with, visible).count { it.id == SideMenuPages.RADIO })
+        assertEquals(SideMenuPages.RADIO, popOutEntryAt(SideMenuPages.RADIO, with))
+        assertEquals(0, popOutEntries(testMenu(), visible).count { it.id == SideMenuPages.RADIO })
+        assertEquals(SideMenuPages.MUSIC, popOutEntryAt(SideMenuPages.RADIO, testMenu()))
     }
 
     private fun androidx.compose.ui.test.SemanticsNodeInteractionsProvider.onAllNodesWithContentDescriptionSpotify() = onAllNodes(hasContentDescription("Spotify"))

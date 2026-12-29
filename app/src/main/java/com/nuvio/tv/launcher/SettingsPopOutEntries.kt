@@ -76,7 +76,7 @@ internal fun popOutEntryOf(category: SettingsCategory): String =
 
 /**
  * The icons from top to bottom, with a thin line between them: the first of the settings without a page, the pages as they
- * are in the side [menu] with the ones taken off it, then the rest of the settings ([visible]: what Settings shows on this TV). Search has the gear's place.
+ * are in the side [menu] with the ones taken off it (not Radio, see [radioInMenu]), then the rest of the settings ([visible]: what Settings shows on this TV). Search has the gear's place.
  */
 internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategory>): List<PopOutEntry> {
     fun page(id: String, item: DrawerItem?) = PopOutEntry(
@@ -87,7 +87,7 @@ internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategor
         if (item.appPackage != null) PopOutEntry(id, added = false, line = item.sectionStart, app = item) else page(id, item)
     }
     val off = SideMenuPages.DEFAULT_ORDER.filter { id ->
-        inMenu.none { it.id == id } && (id != SideMenuPages.DISCOVER || SettingsCategory.DISCOVER in visible)
+        id != SideMenuPages.RADIO && inMenu.none { it.id == id } && (id != SideMenuPages.DISCOVER || SettingsCategory.DISCOVER in visible)
     }
     val others = visible - FIRST_CATEGORIES.toSet() - PAGE_CATEGORIES.values.toSet() - SettingsCategory.SEARCH
     val rest = LAST_CATEGORIES.filter { it in others } + (others - LAST_CATEGORIES.toSet() - VERY_LAST_CATEGORIES.toSet()) + VERY_LAST_CATEGORIES.filter { it in others }
@@ -95,6 +95,13 @@ internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategor
     return firsts.map { PopOutEntry(it.name, category = it, lineBelow = it == firsts.last()) } + inMenu + off.map { page(it, null) } +
         rest.map { PopOutEntry(it.name, category = it, line = it == rest.first()) }
 }
+
+/** Whether Radio is a page of its own in the side [menu]. If not it is a tab of Music, and its settings are with Music's. */
+internal fun radioInMenu(menu: List<DrawerItem>): Boolean = menu.any { SidebarPageMenuRequest.idOf(it) == SideMenuPages.RADIO }
+
+/** The icon that has the settings of [id]: Music for Radio, unless that is in the side [menu]. */
+internal fun popOutEntryAt(id: String, menu: List<DrawerItem>): String =
+    if (id == SideMenuPages.RADIO && !radioInMenu(menu)) SideMenuPages.MUSIC else id
 
 /** The gear, which stays at the bottom: it finds a setting. */
 internal val POP_OUT_GEAR = PopOutEntry(SettingsCategory.SEARCH.name, category = SettingsCategory.SEARCH, added = false)
