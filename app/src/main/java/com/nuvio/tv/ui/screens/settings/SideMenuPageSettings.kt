@@ -5,39 +5,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
-import com.nuvio.tv.core.apps.AppNameMode
-import com.nuvio.tv.core.apps.AppNameModeStore
-import com.nuvio.tv.core.apps.AppTileShape
-import com.nuvio.tv.core.apps.AppTileShapeStore
-import com.nuvio.tv.core.apps.AppsBackdropMode
-import com.nuvio.tv.core.apps.AppsRowBackdropStore
-import com.nuvio.tv.core.apps.AppsRowOrientation
-import com.nuvio.tv.core.apps.AppsRowSize
-import com.nuvio.tv.core.apps.AppsRowVisibility
-import com.nuvio.tv.core.apps.rememberAppNameMode
-import com.nuvio.tv.core.apps.rememberAppTileShape
-import com.nuvio.tv.core.apps.rememberAppsRowSize
-import com.nuvio.tv.domain.model.HomeImdbRatingsVisibility
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.livetv.calendar.SideMenuPages
-import com.nuvio.tv.livetv.modern.modernNext
-import com.nuvio.tv.livetv.modern.modernOptionLabel
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.SportsViewModel
@@ -47,15 +28,14 @@ import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
 import com.nuvio.tv.ui.navigation.Screen
-import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.YouTubeViewModel
 
 /**
- * The settings of one page of the side menu ([page], a [SideMenuPages] id), as short rows for the panel beside it: first
- * what people change most, which pages with a settings button have there too (PageSettingsPanels.kt), then the rest,
- * which are Settings' own rows drawn small (NarrowSettingsRows.kt). [pageOwner]: the page itself, once it's there, for
- * the rows that make it load again. [onAccount]: to nuTube's sign-in, under these rows. [onOpen]: a row leads to a screen of its own (a route). [onLeave] closes the panel
- * and then goes on.
+ * The settings of one page of the side menu ([page], a [SideMenuPages] id) for the panel beside it: Settings' own rows,
+ * drawn small (NarrowSettingsRows.kt), each once, in groups from what people change most to least (docs/SETTINGS.md).
+ * [pageOwner]: the page itself, once it's there, for the rows that make it load again. [onAccount]: to nuTube's
+ * sign-in, under these rows. [onOpen]: a row leads to a screen of its own (a route). [onLeave] closes the panel and
+ * then goes on.
  */
 @Composable
 internal fun SideMenuPageSettings(
@@ -65,39 +45,33 @@ internal fun SideMenuPageSettings(
     onOpen: (String) -> Unit,
     onAccount: () -> Unit,
     onLeave: (then: () -> Unit) -> Unit
-) = CompositionLocalProvider(LocalRowsOnPages provides rowsOnPanel(page)) {
+) = CompositionLocalProvider(LocalRowsOnPages provides rowsOnPanel()) {
+    val firstRow = Modifier.focusRequester(first)
     when (page) {
         SideMenuPages.HOME -> {
             val layout: LayoutSettingsViewModel = hiltViewModel()
             val state by layout.uiState.collectAsStateWithLifecycle()
             val profile: ProfileSettingsViewModel = hiltViewModel()
             val readOnly by profile.isAddonManagementReadOnly.collectAsStateWithLifecycle()
-            HomeRows(state, first, !readOnly, onOpen, layout::onEvent)
-            HomeMoreRows(state, layout::onEvent)
+            HomeSettingsGroups(state, firstRow, !readOnly, onOpen, layout::onEvent)
         }
-        SideMenuPages.DISCOVER -> DiscoverRows(first, onOpen)
-        SideMenuPages.APPS -> {
-            AppsRows(first)
-            AppsWallpaperAndIconRows()
-            HiddenAppsSettingsRow()
+        SideMenuPages.DISCOVER -> DiscoverGroups(firstRow, onOpen)
+        SideMenuPages.APPS -> AppsSettingsRows(firstRow)
+        SideMenuPages.CALENDAR -> CalendarSettingsGroups(firstRow)
+        SideMenuPages.LIVE_TV -> {
+            val live: LiveTvSettingsViewModel = hiltViewModel()
+            val settings by live.settings.collectAsStateWithLifecycle()
+            LiveTvGuideLayoutRows(settings, live::update, firstRow)
+            LiveTvWatchingRows(settings, live::update)
         }
-        SideMenuPages.CALENDAR -> {
-            val calendar: com.nuvio.tv.livetv.calendar.CalendarViewModel = hiltViewModel(pageOwner ?: checkNotNull(LocalViewModelStoreOwner.current))
-            val settings by calendar.settings.collectAsStateWithLifecycle()
-            CalendarRows(calendar, settings, first)
-            CalendarSettingsGroups()
-        }
-        SideMenuPages.LIVE_TV -> LiveTvRows(first)
         SideMenuPages.RECORDINGS -> {
             val recordings: LiveTvSettingsViewModel = hiltViewModel()
             val settings by recordings.settings.collectAsStateWithLifecycle()
-            RecordingsRows(first)
-            LiveTvRecordingRows(settings, recordings::update)
+            LiveTvRecordingRows(settings, recordings::update, firstRow)
         }
         SideMenuPages.SPORTS -> {
             val sports: SportsViewModel = hiltViewModel()
-            SportsRows(first)
-            SportsTeamsGroup(sports, onTeams = { arrange -> onLeave { if (arrange) SportsLaunch.openArrange() else SportsLaunch.openPicker() } })
+            SportsTeamsGroup(sports, onTeams = { arrange -> onLeave { if (arrange) SportsLaunch.openArrange() else SportsLaunch.openPicker() } }, first = firstRow)
             SportsWatchingGroup(sports)
             SportsRemindersGroup(sports)
             SportsChannelsGroup(sports)
@@ -106,19 +80,21 @@ internal fun SideMenuPageSettings(
         SideMenuPages.ON_DEMAND -> {
             val titles: LiveTvSettingsViewModel = hiltViewModel()
             val settings by titles.settings.collectAsStateWithLifecycle()
-            OnDemandRows(first)
-            LiveTvBrowsingRows(settings, titles::update)
             val status by titles.onDemand.status.collectAsStateWithLifecycle()
-            SettingsActionRow(
-                stringResource(R.string.iptv_settings_update_movies_series_now), null,
-                value = if (status.loading) status.message ?: stringResource(R.string.iptv_settings_importing_movies_and_series) else null,
-                onClick = { titles.onDemand.refreshNow() }
-            )
+            LiveTvBrowsingRows(settings, titles::update, firstRow) {
+                SettingsActionRow(
+                    stringResource(R.string.iptv_settings_update_movies_series_now), null,
+                    value = if (status.loading) status.message ?: stringResource(R.string.iptv_settings_importing_movies_and_series) else null,
+                    onClick = { titles.onDemand.refreshNow() },
+                    end = RowEnd.NOTHING
+                )
+            }
         }
-        SideMenuPages.DOWNLOADS -> DownloadsRows(first)
+        SideMenuPages.DOWNLOADS -> NarrowSettingsGroup(null) { DownloadsRows(first) }
         SideMenuPages.YOUTUBE -> {
             val videos: YouTubeViewModel = hiltViewModel(pageOwner ?: checkNotNull(LocalViewModelStoreOwner.current))
-            NuTubeRows(hiltViewModel(), videos, first, onAccount)
+            ReloadNuTubePage(videos)
+            NarrowSettingsGroup(null) { NuTubeAccountRow(hiltViewModel(), firstRow, onAccount) }
             NuTubeSettingsGroups(advanced = true)
         }
         SideMenuPages.MUSIC, SideMenuPages.RADIO -> MusicRows(first, radio = page == SideMenuPages.RADIO)
@@ -128,51 +104,40 @@ internal fun SideMenuPageSettings(
     }
 }
 
+/** Home's settings: what it is made of, how it looks, then its rows and posters. */
 @Composable
-internal fun HomeRows(
+internal fun HomeSettingsGroups(
     s: LayoutSettingsUiState,
-    first: FocusRequester,
+    first: Modifier,
     canReorder: Boolean,
     onOpen: (String) -> Unit,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    PanelRow(
-        stringResource(R.string.panel_home_layout), Modifier.focusRequester(first),
-        stringResource(
-            when (s.selectedLayout) {
-                HomeLayout.CLASSIC -> R.string.layout_classic
-                HomeLayout.GRID -> R.string.layout_grid
-                HomeLayout.MODERN -> R.string.layout_modern
-            }
-        ),
-    ) { onEvent(LayoutSettingsEvent.SelectLayout(HomeLayout.entries.after(s.selectedLayout))) }
-    if (canReorder) PanelRow(stringResource(R.string.panel_home_rows), note = R.string.panel_note_home_rows) { onOpen(Screen.CatalogOrder.route) }
-    PanelRow(stringResource(R.string.collections_card_title), note = R.string.panel_note_collections) { onOpen(Screen.Collections.route) }
-    val modern = s.selectedLayout == HomeLayout.MODERN
-    if (modern) {
-        val on = s.modernHeroFullScreenBackdropEnabled
-        PanelSwitch(stringResource(R.string.panel_home_backdrop), on, note = R.string.panel_note_home_backdrop) {
-            onEvent(LayoutSettingsEvent.SetModernHeroFullScreenBackdropEnabled(!on))
-        }
-    } else PanelSwitch(stringResource(R.string.panel_home_hero), s.heroSectionEnabled, note = R.string.panel_note_home_hero) {
-        onEvent(LayoutSettingsEvent.SetHeroSectionEnabled(!s.heroSectionEnabled))
+    NarrowSettingsGroup(null) {
+        NarrowSettingsChoice(
+            stringResource(R.string.panel_home_layout), listOf(HomeLayout.MODERN, HomeLayout.GRID, HomeLayout.CLASSIC), s.selectedLayout,
+            {
+                stringResource(
+                    when (it) {
+                        HomeLayout.CLASSIC -> R.string.layout_classic
+                        HomeLayout.GRID -> R.string.layout_grid
+                        HomeLayout.MODERN -> R.string.layout_modern
+                    }
+                )
+            },
+            modifier = first
+        ) { onEvent(LayoutSettingsEvent.SelectLayout(it)) }
+        if (canReorder) SettingsActionRow(
+            title = stringResource(R.string.panel_home_rows),
+            subtitle = stringResource(R.string.edit_home_settings_sub),
+            onClick = { onOpen(Screen.CatalogOrder.route) }
+        )
+        SettingsActionRow(
+            title = stringResource(R.string.collections_card_title),
+            subtitle = stringResource(R.string.collections_card_subtitle),
+            onClick = { onOpen(Screen.Collections.route) }
+        )
     }
-    val labels = if (modern) s.modernPosterLabelsEnabled else s.posterLabelsEnabled
-    PanelSwitch(stringResource(R.string.panel_home_labels), labels, note = R.string.panel_note_home_labels) {
-        onEvent(if (modern) LayoutSettingsEvent.SetModernPosterLabelsEnabled(!labels) else LayoutSettingsEvent.SetPosterLabelsEnabled(!labels))
-    }
-    val ratings = s.homeImdbRatingsVisibility.showRatings
-    PanelSwitch(stringResource(R.string.panel_home_ratings), ratings, note = R.string.panel_note_home_ratings) {
-        onEvent(LayoutSettingsEvent.SetHomeImdbRatingsVisibility(if (ratings) HomeImdbRatingsVisibility.HIDE_ALL else HomeImdbRatingsVisibility.SHOW_ALL))
-    }
-    PanelSwitch(stringResource(R.string.panel_home_unreleased), s.hideUnreleasedContent, note = R.string.panel_note_home_unreleased) {
-        onEvent(LayoutSettingsEvent.SetHideUnreleasedContent(!s.hideUnreleasedContent))
-    }
-}
-
-/** The rest of Home, in the groups it has in Settings on a phone (LayoutSettingsScreen.kt). */
-@Composable
-internal fun HomeMoreRows(s: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
     NarrowSettingsGroup(stringResource(R.string.panel_group_size)) { LayoutHomeLayoutSection(s, onEvent) }
     NarrowSettingsGroup(stringResource(R.string.panel_group_rows)) { LayoutHomeContentSection(s, onEvent) }
     NarrowSettingsGroup(stringResource(LayoutSection.CONTINUE_WATCHING.title)) { LayoutContinueWatchingSection(s, onEvent) }
@@ -181,122 +146,50 @@ internal fun HomeMoreRows(s: LayoutSettingsUiState, onEvent: (LayoutSettingsEven
 }
 
 @Composable
-private fun DiscoverRows(first: FocusRequester, onOpen: (String) -> Unit, viewModel: DiscoverRatingViewModel = hiltViewModel()) {
+private fun DiscoverGroups(first: Modifier, onOpen: (String) -> Unit, viewModel: DiscoverRatingViewModel = hiltViewModel()) {
     val profile by viewModel.loadedProfile.collectAsStateWithLifecycle()
-    PanelRow(stringResource(R.string.discover_your_taste), Modifier.focusRequester(first), note = R.string.panel_note_taste) {
-        onOpen(Screen.DiscoverTaste.route)
-    }
-    PanelRow(stringResource(R.string.discover_picks_quick_title), note = R.string.panel_note_pick_five) { onOpen(Screen.DiscoverQuickStart.route) }
-    val s = profile?.settings ?: return
-    PanelSwitch(stringResource(R.string.panel_discover_country), s.countryShelf, note = R.string.panel_note_country) {
-        viewModel.updateSettings { it.copy(countryShelf = !it.countryShelf) }
-    }
-    PanelSwitch(stringResource(R.string.discover_row_picked), s.pickedRow, note = R.string.panel_note_picked) {
-        viewModel.updateSettings { it.copy(pickedRow = !it.pickedRow) }
-    }
-    PanelSwitch(stringResource(R.string.panel_discover_because), s.becauseRow, note = R.string.panel_note_picked) {
-        viewModel.updateSettings { it.copy(becauseRow = !it.becauseRow) }
-    }
-    PanelSwitch(stringResource(R.string.discover_ratings_enabled), s.ratingsEnabled, note = R.string.panel_note_ratings) {
-        viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) }
-    }
-    val trackers by viewModel.trackerSignedIn.collectAsStateWithLifecycle()
-    if (s.ratingsEnabled) DiscoverRatingRows(s, trackers, viewModel)
-    DiscoverHomeGroup(s, viewModel)
-    DiscoverTuneGroup(s, viewModel)
-}
-
-@Composable
-private fun AppsRows(first: FocusRequester) {
-    val context = LocalContext.current
-    val tileShape = rememberAppTileShape()
-    val menuShape = rememberAppTileShape(menu = true)
-    val nameMode = rememberAppNameMode()
-    val size = rememberAppsRowSize()
-    var onHome by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
-    remember(context) { AppsRowOrientation.ensureLoaded(context); AppsRowBackdropStore.ensureLoaded(context) }
-    val orientation by AppsRowOrientation.value.collectAsState()
-    val background by AppsRowBackdropStore.mode.collectAsState()
-    var pickingStyleFor by remember { mutableStateOf<Boolean?>(null) } // As in Settings: true this page, false Home's row
-    PanelRow(stringResource(R.string.panel_apps_page_style), Modifier.focusRequester(first), menuShape.label()) { pickingStyleFor = true }
-    PanelSwitch(stringResource(R.string.panel_apps_on_home), onHome, note = R.string.panel_note_apps_on_home) {
-        onHome = !onHome
-        AppsRowVisibility.set(context, onHome)
-    }
-    if (onHome) {
-        PanelRow(stringResource(R.string.panel_apps_home_style), value = tileShape.label()) { pickingStyleFor = false }
-        if (tileShape.usesIcon && tileShape != AppTileShape.PILL) PanelRow(
-            stringResource(R.string.launcher_settings_app_names), value = nameMode.label(),
-        ) { AppNameModeStore.set(context, AppNameMode.entries.after(nameMode)) }
-        PanelRow(stringResource(R.string.panel_apps_size), value = size.label()) { AppsRowSize.set(context, AppsRowSize.entries.after(size)) }
-        PanelRow(
-            stringResource(R.string.launcher_settings_row_orientation),
-            value = stringResource(
-                if (orientation.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
-            ),
-        ) { AppsRowOrientation.set(context, AppsRowOrientation.entries.after(orientation)) }
-    }
-    PanelRow(stringResource(R.string.panel_apps_background), value = background.label()) {
-        AppsRowBackdropStore.setMode(context, AppsBackdropMode.entries.after(background))
-    }
-    pickingStyleFor?.let { menu ->
-        AppTileStyleDialog(
-            title = stringResource(if (menu) R.string.launcher_settings_menu_tile_style else R.string.launcher_settings_tile_style),
-            options = TILE_STYLES,
-            selected = if (menu) menuShape else tileShape,
-            label = { it.label() },
-            onSelect = { AppTileShapeStore.set(context, it, menu); pickingStyleFor = null },
-            onDismiss = { pickingStyleFor = null }
+    NarrowSettingsGroup(null) {
+        SettingsActionRow(
+            title = stringResource(R.string.discover_your_taste),
+            subtitle = stringResource(R.string.discover_your_taste_sub),
+            onClick = { onOpen(Screen.DiscoverTaste.route) },
+            modifier = first
+        )
+        SettingsActionRow(
+            title = stringResource(R.string.discover_picks_quick_title),
+            subtitle = stringResource(R.string.discover_picks_quick_row_sub),
+            onClick = { onOpen(Screen.DiscoverQuickStart.route) }
         )
     }
-}
-
-@Composable
-private fun LiveTvRows(first: FocusRequester, viewModel: LiveTvSettingsViewModel = hiltViewModel()) {
-    val context = LocalContext.current
-    val s by viewModel.settings.collectAsStateWithLifecycle()
-    PanelRow(
-        stringResource(R.string.panel_live_opens_on), Modifier.focusRequester(first),
-        stringResource(when (s.openLiveTvTab) { "channels" -> R.string.mui_channels; "last" -> R.string.mui_set_open_tab_last; else -> R.string.mui_guide }),
-    ) { viewModel.update { it.copy(openLiveTvTab = modernNext(it.openLiveTvTab, listOf("guide", "channels", "last"))) } }
-    PanelRow(stringResource(R.string.panel_live_size), value = modernOptionLabel(context, s.modernSize)) {
-        viewModel.update { it.copy(modernSize = modernNext(it.modernSize, listOf("compact", "default", "large", "xlarge"))) }
-    }
-    PanelSwitch(stringResource(R.string.panel_live_info), s.showProgramDetails, note = R.string.panel_note_live_info) {
-        viewModel.update { it.copy(showProgramDetails = !it.showProgramDetails) }
-    }
-    PanelSwitch(stringResource(R.string.panel_live_preview), s.showPreview, note = R.string.panel_note_live_preview) {
-        viewModel.update { it.copy(showPreview = !it.showPreview) }
-    }
-    PanelSwitch(stringResource(R.string.panel_live_last), s.resumeLastInPreview, note = R.string.panel_note_live_last) {
-        viewModel.update { it.copy(resumeLastInPreview = !it.resumeLastInPreview) }
-    }
-    PanelSwitch(stringResource(R.string.panel_live_on_home), s.keepLiveOnHome, note = R.string.panel_note_live_on_home) {
-        viewModel.update { it.copy(keepLiveOnHome = !it.keepLiveOnHome) }
-    }
-    LiveTvGuideLayoutRows(s, viewModel::update)
-    LiveTvWatchingRows(s, viewModel::update)
+    val s = profile?.settings ?: return
+    val trackers by viewModel.trackerSignedIn.collectAsStateWithLifecycle()
+    DiscoverTuneGroup(s, viewModel)
+    DiscoverHomeGroup(s, viewModel)
+    DiscoverRatingGroup(s, trackers, viewModel)
 }
 
 @Composable
 private fun MusicRows(first: FocusRequester, radio: Boolean) {
     val session = LocalMediaAccess.current?.music ?: return
     val open by MusicRuntime.open.collectAsStateWithLifecycle()
-    Column(Modifier.focusRequester(first).focusGroup()) {
+    val offAndOn = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on))
+    val movesRow = stringResource(R.string.music_settings_home_rows_detail) // Left and Right move that row
+    Column(Modifier.focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(settingsGroupGap())) {
         key(session) {
             com.nuvio.tv.music.MusicSettingsBody(
                 profile = session.profile,
                 runtime = open?.takeIf { it.profile == session.profile },
                 quick = radio, // A station has no need for what is about songs
                 radio = radio,
-                choice = { title, _, options, selected, onSelect ->
-                    PanelRow(title, value = options.getOrElse(selected) { "" }) { if (options.isNotEmpty()) onSelect((selected + 1) % options.size) }
+                choice = { title, about, options, selected, onSelect ->
+                    if (options == offAndOn) NarrowSettingsRow(title, { onSelect(1 - selected) }, on = selected == 1, about = about)
+                    else NarrowSettingsChoice(title, options.indices.toList(), selected, { options.getOrElse(it) { "" } }, about = about, onSelect = onSelect)
                 },
-                action = { title, _, value, modifier, onClick -> PanelRow(title, modifier, value, onClick = onClick) },
+                action = { title, about, value, modifier, onClick ->
+                    NarrowSettingsRow(title, onClick, modifier, value = value, about = about, end = if (about == movesRow) RowEnd.STEPS else RowEnd.OPENS)
+                },
                 group = { title, content -> NarrowSettingsGroup(title.takeUnless { radio }, content) },
             )
         }
     }
 }
-
-private fun <T> List<T>.after(current: T): T = this[(indexOf(current) + 1) % size]

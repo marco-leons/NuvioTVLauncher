@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
@@ -56,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
@@ -143,6 +145,7 @@ internal fun ItemCard(
     val thumbShape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.lg)
     Column(
         modifier
+            .settingSpot(SettingSpot.NUTUBE_VIDEOS)
             .zIndex(if (focused) 1f else 0f)
             .mobileHold(onLongClick)
             .focusRequester(focusRequester)

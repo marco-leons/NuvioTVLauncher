@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Otvaranje Live TV pokreće kanal koji si zadnje gledao u prozoru pregleda"</string>
     <string name="iptv_settings_start_in_full_screen">"Pokreni preko cijelog zaslona"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Prvi put kad otvoriš Live TV nakon pokretanja aplikacije, zadnji kanal reproducira se preko cijelog zaslona"</string>
-    <string name="iptv_settings_moving_around">"Kretanje"</string>
     <string name="iptv_settings_simple_live_tv">"Jednostavan Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Dok gledaš Live TV, OK otvara Nedavne kanale. Pritisni OK ponovno za TV vodič."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK otvara preko cijelog zaslona"</string>

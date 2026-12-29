@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"A Live TV megnyitása elindítja az utoljára nézett csatornát az előnézeti ablakban"</string>
     <string name="iptv_settings_start_in_full_screen">"Indítás teljes képernyőn"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Amikor az app indítása után először nyitod meg a Live TV-t, az utolsó csatornád teljes képernyőn játszik"</string>
-    <string name="iptv_settings_moving_around">"Mozgás"</string>
     <string name="iptv_settings_simple_live_tv">"Egyszerű Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Élő TV nézése közben az OK megnyitja a Legutóbbi csatornákat. Nyomd meg újra az OK-t a műsorújsághoz."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK teljes képernyőt nyit"</string>

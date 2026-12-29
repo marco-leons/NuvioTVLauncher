@@ -134,7 +134,7 @@ internal fun MDBListSettingsBody(
     onOpenApiKeyDialog: () -> Unit
 ) {
     val ratingItems = remember(uiState) {
-        uiState.ratingOrder.map { provider ->
+        if (!uiState.enabled) emptyList() else uiState.ratingOrder.map { provider ->
             RatingOrderItem(
                 provider = provider,
                 checked = isRatingProviderEnabled(uiState, provider),
@@ -202,51 +202,51 @@ internal fun MDBListSettingsBody(
                                 }
                             )
 
-                            SettingsActionRow(
-                                title = stringResource(R.string.mdblist_api_key_title),
-                                subtitle = stringResource(R.string.mdblist_ratings_credentials_subtitle),
-                                value = maskApiKey(
-                                    uiState.apiKey,
-                                    stringResource(
-                                        if (uiState.isConnected) R.string.mdblist_ratings_connected_account
-                                        else R.string.mdblist_not_set
-                                    )
-                                ),
-                                onClick = {
-                                    if (uiState.movingRatingKey == null) {
-                                        onOpenApiKeyDialog()
+                            SettingsUnder(stringResource(R.string.mdblist_enable_title), shown = uiState.enabled) {
+                                SettingsActionRow(
+                                    title = stringResource(R.string.mdblist_api_key_title),
+                                    subtitle = stringResource(R.string.mdblist_ratings_credentials_subtitle),
+                                    value = maskApiKey(
+                                        uiState.apiKey,
+                                        stringResource(
+                                            if (uiState.isConnected) R.string.mdblist_ratings_connected_account
+                                            else R.string.mdblist_not_set
+                                        )
+                                    ),
+                                    onClick = {
+                                        if (uiState.movingRatingKey == null) {
+                                            onOpenApiKeyDialog()
+                                        }
                                     }
-                                },
-                                enabled = uiState.enabled
-                            )
-
-                            SettingsToggleRow(
-                                title = stringResource(R.string.mdblist_show_on_hero_title),
-                                subtitle = stringResource(R.string.mdblist_show_on_hero_subtitle),
-                                checked = uiState.showOnHero,
-                                enabled = uiState.enabled,
-                                onToggle = {
-                                    if (uiState.movingRatingKey == null) {
-                                        onEvent(MDBListSettingsEvent.ToggleShowOnHero(!uiState.showOnHero))
-                                    }
-                                },
-                                modifier = Modifier.focusProperties {
-                                    val firstMoveRequester = ratingItems.firstOrNull()
-                                        ?.takeIf { it.enabled }
-                                        ?.let { moveButtonFocusRequesters[it.provider] }
-                                    if (firstMoveRequester != null) down = firstMoveRequester
-                                }
-                            )
-
-                            Text(
-                                text = stringResource(R.string.mdblist_rating_order_subtitle),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = NuvioTheme.colors.TextSecondary,
-                                modifier = Modifier.padding(
-                                    top = NuvioTheme.spacing.sm,
-                                    bottom = NuvioTheme.spacing.md
                                 )
-                            )
+
+                                SettingsToggleRow(
+                                    title = stringResource(R.string.mdblist_show_on_hero_title),
+                                    subtitle = stringResource(R.string.mdblist_show_on_hero_subtitle),
+                                    checked = uiState.showOnHero,
+                                    onToggle = {
+                                        if (uiState.movingRatingKey == null) {
+                                            onEvent(MDBListSettingsEvent.ToggleShowOnHero(!uiState.showOnHero))
+                                        }
+                                    },
+                                    modifier = Modifier.focusProperties {
+                                        val firstMoveRequester = ratingItems.firstOrNull()
+                                            ?.takeIf { it.enabled }
+                                            ?.let { moveButtonFocusRequesters[it.provider] }
+                                        if (firstMoveRequester != null) down = firstMoveRequester
+                                    }
+                                )
+
+                                Text(
+                                    text = stringResource(R.string.mdblist_rating_order_subtitle),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = NuvioTheme.colors.TextSecondary,
+                                    modifier = Modifier.padding(
+                                        top = NuvioTheme.spacing.sm,
+                                        bottom = NuvioTheme.spacing.md
+                                    )
+                                )
+                            }
                         }
                     }
                 ) { item, isMoving, onItemStartMove, onItemConfirmMove ->

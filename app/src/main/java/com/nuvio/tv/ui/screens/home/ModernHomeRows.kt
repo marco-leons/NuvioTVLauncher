@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.SettingSpot
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.util.SafePinning
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
@@ -249,7 +251,7 @@ internal fun ModernRowSection(
                 color = textColor,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f, fill = com.nuvio.tv.mobile.rememberIsMobileView()).spokenHeading() // The phone's ">" stands at the edge
+                modifier = Modifier.weight(1f, fill = com.nuvio.tv.mobile.rememberIsMobileView()).settingSpot(SettingSpot.HOME_ROW_NAMES).spokenHeading() // The phone's ">" stands at the edge
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.

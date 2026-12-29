@@ -2491,9 +2491,6 @@
     <string name="about_update_channel_subtitle">"Vælg, hvilken type appopdateringer du vil modtage"</string>
     <string name="update_channel_stable">"Stabil"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Vælg, hvilken type opdateringer du vil modtage"</string>
-    <string name="update_channel_stable_description">"Beregnet til daglig brug."</string>
-    <string name="update_channel_beta_description">"Tidlige opdateringer, der kan indeholde fejl, ødelægge funktioner eller opføre sig uventet."</string>
     <string name="support_nuvio_name">"Støt Nuvio"</string>
     <string name="licenses_attributions_section_ui">"UI-BIBLIOTEKER"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>

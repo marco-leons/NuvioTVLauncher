@@ -298,7 +298,7 @@ fun CatalogRowSection(
                         color = if (catalogTitle.isBlank()) Color.Transparent else NuvioTheme.colors.TextPrimary,
                         maxLines = 3,
                         overflow = TextOverflow.Clip,
-                        modifier = Modifier.spokenHeading()
+                        modifier = Modifier.settingSpot(SettingSpot.HOME_ROW_NAMES).spokenHeading()
                     )
                     // "Live TV ▲" hint when this is the top row.
                     com.nuvio.tv.livetv.home.LiveTvHomeHint()

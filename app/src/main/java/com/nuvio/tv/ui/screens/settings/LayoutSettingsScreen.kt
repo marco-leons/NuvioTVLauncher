@@ -120,10 +120,10 @@ fun LayoutSettingsContent(
         ) {
             SettingsGroupCard(modifier = Modifier.fillMaxSize()) {
                 val listState = rememberSettingsSearchListState()
-                Box(modifier = Modifier.fillMaxSize()) {
+                Box(modifier = Modifier.fillSettingsPage()) {
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.fillMaxSize(),
+                        modifier = Modifier.fillSettingsPage(),
                         contentPadding = PaddingValues(bottom = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {

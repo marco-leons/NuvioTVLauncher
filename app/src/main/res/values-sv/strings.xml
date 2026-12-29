@@ -215,9 +215,6 @@
     <string name="about_check_updates_subtitle">Ladda ner senaste versionen</string>
     <string name="update_channel_stable">Stabil</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Välj vilken typ av uppdateringar du vill få</string>
-    <string name="update_channel_stable_description">Avsedd för daglig användning.</string>
-    <string name="update_channel_beta_description">Tidiga versioner som kan innehålla fel, göra att funktioner slutar fungera eller bete sig oväntat.</string>
     <string name="about_privacy_policy">Integritetspolicy</string>
     <string name="about_privacy_policy_subtitle">Visa vår integritetspolicy</string>
     <string name="support_nuvio_name">Stöd Nuvio</string>

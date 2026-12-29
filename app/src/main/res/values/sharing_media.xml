@@ -1,15 +1,15 @@
 <resources>
     <string name="sharing_media_audio_and_playback">Audio and playback</string>
-    <string name="sharing_music_audio_quality">Audio quality</string>
+    <string name="sharing_music_audio_quality">Audio Quality</string>
     <string name="sharing_music_autoplay">Autoplay</string>
-    <string name="sharing_music_skip_silence">Skip silence</string>
-    <string name="sharing_music_playback_speed">Playback speed</string>
-    <string name="sharing_music_fade_seconds">Track transition</string>
+    <string name="sharing_music_skip_silence">Skip Silence</string>
+    <string name="sharing_music_playback_speed">Playback Speed</string>
+    <string name="sharing_music_fade_seconds">Track Transition</string>
     <string name="sharing_music_equalizer_preset">Equalizer</string>
-    <string name="sharing_music_prefer_addon_sources">Prefer add-on sources</string>
+    <string name="sharing_music_prefer_addon_sources">Prefer Add-on Sources</string>
     <string name="sharing_media_downloads">Downloads</string>
-    <string name="sharing_music_download_quality">Download quality</string>
-    <string name="sharing_music_wifi_only_downloads">Wi-Fi only</string>
+    <string name="sharing_music_download_quality">Download Quality</string>
+    <string name="sharing_music_wifi_only_downloads">Wi-Fi Only</string>
     <string name="sharing_media_video_playback">Video playback</string>
     <string name="sharing_nutube_preferred_height">Preferred quality</string>
     <string name="sharing_nutube_autoplay_next">Autoplay next video</string>

@@ -143,7 +143,7 @@ fun NuvioDialog(
                     )
                 }
 
-                CompositionLocalProvider(LocalNarrowMenu provides false) { content() } // Opened from the narrow panel: ordinary rows
+                CompositionLocalProvider(LocalNarrowMenu provides false, LocalRowsInCard provides false) { content() } // Opened from the narrow panel: ordinary rows
             }
         }
     }

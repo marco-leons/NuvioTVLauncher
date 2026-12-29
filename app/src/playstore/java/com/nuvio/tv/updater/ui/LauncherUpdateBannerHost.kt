@@ -16,7 +16,6 @@ fun LauncherUpdateBannerHost(
     onDismissOptimizedInstallNotice: () -> Unit,
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
-    onFeedbackShown: () -> Unit,
     overlaysAllowed: Boolean,
     content: @Composable () -> Unit
 ) {

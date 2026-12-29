@@ -140,7 +140,7 @@ private fun LicensesAttributionsBrandPanel(
     ) {
         Text(
             text = stringResource(R.string.licenses_attributions_title),
-            style = MaterialTheme.typography.headlineLarge,
+            style = settingsTitleStyle(),
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,

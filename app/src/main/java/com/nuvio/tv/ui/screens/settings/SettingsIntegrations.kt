@@ -78,7 +78,7 @@ internal fun IntegrationSettingsContent(
             openAtIntegrations = hubReturnSection != IntegrationSettingsSection.Hub,
             integrationItems = {
             item(key = "integrations") {
-                SettingsGroupCard(title = stringResource(R.string.settings_integrations_section)) {
+                SettingsGroupCard(title = stringResource(R.string.settings_group_services)) {
                     SettingsActionRow(
                         title = stringResource(R.string.debrid_title),
                         subtitle = stringResource(R.string.settings_debrid_subtitle),

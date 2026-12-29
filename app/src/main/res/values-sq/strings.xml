@@ -2634,9 +2634,6 @@
     <string name="about_update_channel_subtitle">"Zgjidh llojin e përditësimeve që do të marrësh"</string>
     <string name="update_channel_stable">"E qëndrueshme"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Zgjidh llojin e përditësimeve që dëshiron"</string>
-    <string name="update_channel_stable_description">"Për përdorim të përditshëm."</string>
-    <string name="update_channel_beta_description">"Përditësime të hershme që mund të kenë gabime, të prishin funksione ose të sillen papritur."</string>
     <string name="licenses_attributions_section_ui">"BIBLIOTEKAT E NDËRFAQES"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>
     <string name="licenses_attributions_haze_body">"Përdoret për efektet e turbullimit të sfondit. Krijuar nga Chris Banes. Licencuar sipas Apache License, versioni 2.0."</string>

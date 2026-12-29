@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Otevření Live TV spustí naposledy sledovaný kanál v náhledovém okně"</string>
     <string name="iptv_settings_start_in_full_screen">"Spustit na celou obrazovku"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Při prvním otevření Live TV po spuštění aplikace se poslední kanál přehraje na celou obrazovku"</string>
-    <string name="iptv_settings_moving_around">"Pohyb"</string>
     <string name="iptv_settings_simple_live_tv">"Jednoduchá Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Při sledování živého vysílání otevře OK nedávné kanály. Dalším stiskem OK otevřete TV program."</string>
     <string name="iptv_simple_live_tv_guide">"TV program"</string>

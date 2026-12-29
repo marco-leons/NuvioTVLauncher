@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -26,6 +27,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.torrent.TorrentCacheClearResult
 import com.nuvio.tv.core.torrent.TorrentSettingsData
 import com.nuvio.tv.core.torrent.TorrentState
+import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -92,7 +94,9 @@ fun PlaybackSettingsContent(
         showMemoryUsage = false
     }
 
-    Column(
+    // What is greyed out on these pages is so because another app plays the videos.
+    val need = stringResource(R.string.setting_need_own_player).takeIf { playerSettings.playerPreference == PlayerPreference.EXTERNAL }
+    CompositionLocalProvider(LocalSettingNeed provides need) { Column(
         modifier = Modifier.fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
@@ -140,7 +144,7 @@ fun PlaybackSettingsContent(
         ) {
             PlaybackMemoryUsageCard(settings = playerSettings)
         }
-    }
+    } }
 
     PlaybackSettingsDialogs(
         dialog = openDialog,

@@ -734,7 +734,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, LocalGlassButtons, GLASS_BUTTON_ALPHA, GLASS_SELECTED_ALPHA, buttonRest(), nuvioButtonColors(), +1
 - `NuvioDropDown.kt`: NuvioChoice, NuvioChoiceMenu(), LONG_MENU, NuvioLongMenu(), DropDownFrom(), DropDownRows(), DropDownPanel(), DropDownPlace, StillWindow()
-- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, LocalNarrowHint, NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
+- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, LocalRowsInCard, narrowRowCorner(), LocalNarrowHint, NuvioMenuRow(), MenuBar, +1
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
@@ -752,6 +752,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
+- `UntestedMark.kt`: UntestedMark()
 - `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
 ## tv/ui/components/posteroptions
@@ -1091,7 +1092,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
 - `AppearancePageRows.kt`: AppearanceDialog, AppearanceRows(), CustomColorsDialog(), appLanguageName(), AppearanceDialogs()
-- `AppsPageRows.kt`: AppsWallpaperAndIconRows()
+- `AppsPageRows.kt`: AppsSettingsRows()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
 - `ButtonMapperPageOptions.kt`: mappablePageName(), extraButtonActionLabel(), pageActionOptions(), gearMenuActionOptions(), recentAppsActionOption(), nowPlayingActionOptions()
@@ -1102,7 +1103,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), TILE_STYLES, label(), PageRow(), PageChoice()
-- `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverHomeGroup(), DiscoverTuneGroup(), DiscoverRatingRows(), DiscoverThumbsPage()
+- `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverHomeGroup(), DiscoverTuneGroup(), DiscoverRatingGroup(), DiscoverThumbsPage()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
@@ -1117,14 +1118,14 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
 - `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
-- `NarrowSettingsRows.kt`: NarrowSettingsGroup(), settingsGroupGap(), NarrowSettingsRow(), NarrowSettingsSteps(), NarrowSettingsChoice()
+- `NarrowSettingsRows.kt`: NarrowSettingsGroup(), SettingsPart(), fillSettingsPage(), settingsGroupGap(), RowEnd, NarrowSettingsRow(), EndIcon(), ColorDot(), NarrowSettingsSteps(), NarrowSettingsChoice(), +1
 - `NotificationsSettingsContent.kt`: NotificationsSettingsContent()
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `NuTubePageRows.kt`: NuTubeSettingsGroups()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings(), OwnCardRows()
-- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, PanelWords, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage()
-- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +9
+- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage()
+- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +11
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
@@ -1132,13 +1133,13 @@ shared helpers: `docs/HELPERS.md`.
 - `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDepth.kt`: SettingsDepth, LocalSettingsDepth, rememberSettingsDepth(), ADVANCED_AREAS_KEY, AdvancedAreaRows(), AdvancedAreaRow(), title, summary, rememberUnlockingOpener()
-- `SettingsDetailHeader.kt`: SettingsDetailHeader()
+- `SettingsDetailHeader.kt`: settingsTitleStyle(), SettingsDetailHeader()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `SideMenuPageSettings.kt`: SideMenuPageSettings(), HomeRows(), HomeMoreRows()
+- `SideMenuPageSettings.kt`: SideMenuPageSettings(), HomeSettingsGroups()
 - `SportsPageRows.kt`: SportsTeamsGroup(), SportsWatchingGroup(), SportsRemindersGroup(), SportsChannelsGroup(), SportsReplaysGroup()
 - `ThemePickerSettings.kt`: SkinPickerRow(), localizedName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
@@ -3587,6 +3588,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RefreshFilterChip.kt`: RefreshFilterChip()
 - `RewatchMarker.kt`: RewatchMarker()
 - `RewatchPromptOverlay.kt`: RewatchPromptOverlay()
+- `SettingSpotlight.kt`: SettingSpot, SettingSpotlight, SettingSpotlightEffect(), settingSpot()
 - `Shimmer.kt`: shimmer()
 - `Skeletons.kt`: StreamsSkeletonList(), StreamCardSkeleton(), MetaDetailsSkeleton(), SkeletonBar(), SkeletonShimmer, rememberSkeletonShimmer(), shimmerBackground(), rememberShimmerBrush()
 - `SourceStatusFilterChip.kt`: SourceChipStatus, SourceChipItem, SourceStatusFilterChip()
@@ -3598,7 +3600,6 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingAddonConsentDialog.kt`: TrackingAddonConsentDialog()
 - `TrailerPlayer.kt`: TrailerPlayer()
 - `TvReorderList.kt`: TvReorderList(), TvReorderRowCache, shouldSuppressSameRowBringIntoView(), computeAnchoredHeaderScrollPx(), computeCancelScrollTargetPx(), computeSlotTops(), visibleSlotRangeFromTops(), tvReorderDisabledFocusBorder()
-- `UntestedMark.kt`: UntestedMark()
 - `WatchedMarker.kt`: WatchedMarker()
 
 ## tv/ui/components/posteroptions
@@ -4067,7 +4068,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), cardWidthOptions(), cardRadiusOptions(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()
-- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), LayoutRowNamesSection(), LayoutHomeContentSection(), LayoutSidebarSection()
+- `LayoutHomeSettings.kt`: LayoutHomeLayoutSection(), HeroCatalogsRow(), LayoutRowNamesSection(), LayoutHomeContentSection(), LayoutSidebarSection()
 - `LayoutSettingsModel.kt`: LayoutSection, visibleLayoutSections(), LayoutSettingsTestTags
 - `LayoutSettingsScreen.kt`: LayoutSettingsScreen(), LayoutSettingsContent()
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
@@ -4106,13 +4107,15 @@ shared helpers: `docs/HELPERS.md`.
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
+- `SettingAbout.kt`: SettingParent, LocalSettingParent, SettingsUnder(), LocalSettingNeed, onOrOff(), settingAbout(), rememberSettingAbout()
+- `SettingSpots.kt`: BySettingName, SETTING_SPOTS
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
 - `SettingsScreen.kt`: SettingsSectionSpec, settingsSectionSpec(), SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
-- `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), sectionState(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
+- `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), sectionState(), foldIcon(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
 - `SettingsValueRows.kt`: SliderSettingsItem(), ColorSettingsItem()
 - `SharingSettingsContent.kt`: SharingSections, SharingSettingsContent()
 - `SideMenuSettingsContent.kt`: SideMenuSettingsContent(), ArrowButton(), SettingsRoundButton(), CalendarSettingsContent()
@@ -4137,7 +4140,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingSettingsViewModel.kt`: TrackingSettingsUiState, SimklTrackingPreferences, trackingSettingsUiState(), TrackingSettingsViewModel
 - `TraktViewModel.kt`: TraktConnectionMode, TraktUiState, TraktViewModel
 - `TvSetupSection.kt`: PlaybackTvSetupSection(), TvSetupViewModel
-- `UpdateChannelSettings.kt`: UpdateChannelSettings(), UpdateChannelPicker()
+- `UpdateChannelSettings.kt`: UpdateSettings(), UpdateRows()
 - `UsenetDiagnosticsCard.kt`: usenetDiagnosticsCardItems(), UsenetDiagnosticsCard()
 - `UsenetFilterDialogs.kt`: UsenetFiltersDialog(), UsenetSortPriorityDialog()
 - `UsenetProviderTuneDialog.kt`: ProviderTuneDialog()

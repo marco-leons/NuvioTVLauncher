@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.SettingSpot
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.livetv.ui.posterFor
 import com.nuvio.tv.livetv.ui.toggleReminder
@@ -854,7 +856,7 @@ internal fun MuiGuide(
             // mark, it reaches into the empty space at the right of the channel column instead of being cut at the
             // edge. Times whose mark has gone past the edge are hidden, so nothing piles up over the channel column.
             Box(
-                Modifier.weight(1f).fillMaxHeight().drawWithContent {
+                Modifier.weight(1f).fillMaxHeight().settingSpot(SettingSpot.GUIDE_TIMES).drawWithContent {
                     clipRect(left = -RULER_SPILL.toPx()) { this@drawWithContent.drawContent() }
                 }
             ) {
@@ -1078,7 +1080,7 @@ internal fun MuiGuide(
                     size = 17, color = Mui.Dim, maxLines = 6, modifier = Modifier.padding(24.dp))
             }
             GuideRowScroll {
-            LazyColumn(state = listState, modifier = Modifier.fillMaxSize()) {
+            LazyColumn(state = listState, modifier = Modifier.fillMaxSize().settingSpot(SettingSpot.GUIDE_CHANNELS)) {
                 items(channels, key = { it.key }) { ch ->
                     val list = (overrideOf(ch) ?: programs[ch.key]).orEmpty()
                     val rowSel by remember(ch.key) {
@@ -1742,7 +1744,7 @@ private fun GuideInfoPanel(
     val hid = remember(settings.guideInfoHidden) { BarPart.parse(settings.guideInfoHidden) }
     // The board's open look: no card behind the info panel (the classic look's Guide darkness doesn't apply here).
     Row(
-        Modifier.fillMaxWidth().height(if (small) 104.dp else 156.dp),
+        Modifier.fillMaxWidth().height(if (small) 104.dp else 156.dp).settingSpot(SettingSpot.GUIDE_INFO),
         horizontalArrangement = Arrangement.spacedBy(if (small) 14.dp else 20.dp),
     ) {
         val ch = selected?.first
@@ -1853,8 +1855,7 @@ private fun GuideInfoPanel(
                 if ((p != null || com.nuvio.tv.livetv.data.LiveTvPosterResolver.is247(ch)) && GuideInfoPart.DESCRIPTION !in hid) info.description?.let { d ->
                     androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
                         val textSize = if (small) 13 else 14
-                        // The classic guide's slow reading scroll: a line is 1.3 times the text size, and the text
-                        // fills the room, then slowly scrolls through the rest.
+                        // The classic guide's slow reading scroll: the text fills the room, then scrolls through the rest.
                         val lineH = with(LocalDensity.current) { (textSize * 1.3f).sp.toDp() }
                         val lines = (maxHeight / lineH).toInt()
                         if (lines >= 1) com.nuvio.tv.livetv.ui.ScrollingDescription(d, color = Mui.Dim, size = textSize.sp, maxLines = lines)
@@ -1864,10 +1865,9 @@ private fun GuideInfoPanel(
         } else Spacer(Modifier.weight(1f))
         // ---- the video box (16:9): the screen draws the playing channel's picture here
         if (preview) Box(
-            // Use the space reserved at the end of the toolbar above. Keep the bottom
-            // on the info panel baseline so the timeline never loses a channel row.
+            // Grows up into the room the toolbar leaves; its bottom stays on the panel's, so no channel row is lost.
             Modifier.width(previewWidth).fillMaxHeight().wrapContentHeight(Alignment.Bottom, unbounded = true)
-                .aspectRatio(16f / 9f).clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Color.Black)
+                .aspectRatio(16f / 9f).settingSpot(SettingSpot.GUIDE_PREVIEW).clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Color.Black)
                 .onGloballyPositioned { onPreviewRect(it.boundsInWindow()) }
         ) {
             if (playing != null && !small) {
@@ -1918,7 +1918,7 @@ private fun GuideGroupColumn(
     val towardList = if (androidx.compose.ui.platform.LocalLayoutDirection.current == androidx.compose.ui.unit.LayoutDirection.Rtl) Key.DirectionLeft else Key.DirectionRight
     val towardEdge = if (towardList == Key.DirectionRight) Key.DirectionLeft else Key.DirectionRight
     Column(
-        Modifier.width(width).fillMaxHeight().padding(end = guideGroupsGap).guidePanel()
+        Modifier.width(width).fillMaxHeight().padding(end = guideGroupsGap).settingSpot(SettingSpot.GUIDE_GROUPS).guidePanel()
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent e.key == towardList
                 when {

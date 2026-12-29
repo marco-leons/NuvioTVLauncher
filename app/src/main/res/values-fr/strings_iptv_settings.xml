@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"L’ouverture de la TV en direct lance la dernière chaîne regardée dans la fenêtre d’aperçu"</string>
     <string name="iptv_settings_start_in_full_screen">"Démarrer en plein écran"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"La première fois que vous ouvrez la TV en direct après le lancement de l’app, votre dernière chaîne s’affiche en plein écran"</string>
-    <string name="iptv_settings_moving_around">"Navigation"</string>
     <string name="iptv_settings_simple_live_tv">"TV en direct simplifiée"</string>
     <string name="iptv_settings_simple_live_tv_description">"En regardant la TV en direct, OK ouvre les chaînes récentes. Appuyez de nouveau sur OK pour ouvrir le guide TV."</string>
     <string name="iptv_simple_live_tv_guide">"Guide TV"</string>

@@ -120,6 +120,16 @@ internal fun DiscoverSettingsContent(
             }
             return@LazyColumn
         }
+        val thumbs: @Composable () -> Unit = {
+            SettingsActionRow(
+                title = stringResource(R.string.discover_your_thumbs),
+                subtitle = if (profile.ratings.isEmpty()) stringResource(R.string.discover_your_thumbs_none)
+                    else pluralStringResource(R.plurals.discover_your_thumbs_sub, profile.ratings.size, profile.ratings.size),
+                onClick = { showThumbs = true },
+                enabled = profile.ratings.isNotEmpty(),
+                modifier = Modifier.focusRequester(thumbsRow)
+            )
+        }
         item(key = "start") {
             SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                 SettingsActionRow(
@@ -140,12 +150,7 @@ internal fun DiscoverSettingsContent(
                         onClick = { onOpenRoute(com.nuvio.tv.ui.navigation.Screen.DiscoverWords.route) }
                     )
                 }
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_country_setting),
-                    subtitle = stringResource(R.string.discover_country_setting_sub),
-                    checked = settings.countryShelf,
-                    onToggle = { viewModel.updateSettings { it.copy(countryShelf = !it.countryShelf) } }
-                )
+                if (movedToPage && settings.ratingsEnabled) thumbs() // The rest of Ratings is on the page
             }
         }
         if (!movedToPage) item(key = "home") { DiscoverHomeGroup(settings, viewModel) }
@@ -161,28 +166,7 @@ internal fun DiscoverSettingsContent(
                 if (askHasKey) DiscoverAiLimitRow(askAccess.spend)
             }
         }
-        item(key = "ratings") {
-            SettingsGroupCard(title = stringResource(R.string.discover_settings_ratings)) {
-                SettingsToggleRow(
-                    title = stringResource(R.string.discover_ratings_enabled),
-                    subtitle = stringResource(R.string.discover_ratings_enabled_sub),
-                    checked = settings.ratingsEnabled,
-                    onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } }
-                )
-                if (settings.ratingsEnabled) {
-                    DiscoverRatingRows(settings, trackerSignedIn, viewModel)
-                    SettingsActionRow(
-                        title = stringResource(R.string.discover_your_thumbs),
-                        subtitle = pluralStringResource(R.plurals.discover_your_thumbs_sub, profile.ratings.size, profile.ratings.size),
-                        onClick = { showThumbs = true },
-                        enabled = profile.ratings.isNotEmpty(),
-                        modifier = Modifier.focusRequester(thumbsRow)
-                    )
-                } else {
-                    SettingsNote(text = stringResource(R.string.discover_ratings_off_note))
-                }
-            }
-        }
+        if (!movedToPage) item(key = "ratings") { DiscoverRatingGroup(settings, trackerSignedIn, viewModel) { thumbs() } }
     }
 }
 
@@ -265,9 +249,15 @@ internal fun DiscoverTuneGroup(settings: com.nuvio.tv.domain.model.DiscoverSetti
         )
     }
     SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_country_setting),
+            subtitle = stringResource(R.string.discover_country_setting_sub),
+            checked = settings.countryShelf,
+            onToggle = { viewModel.updateSettings { it.copy(countryShelf = !it.countryShelf) } }
+        )
         SettingsActionRow(
             title = stringResource(R.string.discover_leave_out),
-            subtitle = stringResource(R.string.discover_leave_out_sub),
+            subtitle = stringResource(if (genres.isEmpty()) R.string.setting_need_genres else R.string.discover_leave_out_sub),
             value = settings.leaveOutGenres.mapNotNull(genres::get).sorted().joinToString(", ")
                 .ifBlank { stringResource(R.string.discover_leave_out_none) },
             onClick = { showLeaveOut = true },
@@ -283,30 +273,42 @@ internal fun DiscoverTuneGroup(settings: com.nuvio.tv.domain.model.DiscoverSetti
     }
 }
 
-/** What a thumb up or down does besides your taste. */
+/** Thumbs up and down, and what they do besides your taste. [more]: under them while they are on. */
 @Composable
-internal fun DiscoverRatingRows(settings: com.nuvio.tv.domain.model.DiscoverSettings, trackerSignedIn: Boolean, viewModel: DiscoverRatingViewModel) {
-    SettingsToggleRow(
-        title = stringResource(R.string.discover_ask_enabled),
-        subtitle = stringResource(R.string.discover_ask_enabled_sub),
-        checked = settings.askAfterFilm,
-        onToggle = { viewModel.updateSettings { it.copy(askAfterFilm = !it.askAfterFilm) } }
-    )
-    SettingsToggleRow(
-        title = stringResource(R.string.discover_send_ratings),
-        subtitle = stringResource(R.string.discover_send_ratings_sub),
-        checked = settings.sendToTrackers,
-        onToggle = { viewModel.updateSettings { it.copy(sendToTrackers = !it.sendToTrackers) } }
-    )
-    if (settings.sendToTrackers && !trackerSignedIn) {
-        SettingsNote(text = stringResource(R.string.discover_send_ratings_none))
+internal fun DiscoverRatingGroup(
+    settings: com.nuvio.tv.domain.model.DiscoverSettings, trackerSignedIn: Boolean, viewModel: DiscoverRatingViewModel, more: @Composable () -> Unit = {}
+) {
+    SettingsGroupCard(title = stringResource(R.string.discover_settings_ratings)) {
+        SettingsToggleRow(
+            title = stringResource(R.string.discover_ratings_enabled),
+            subtitle = stringResource(R.string.discover_ratings_enabled_sub),
+            checked = settings.ratingsEnabled,
+            onToggle = { viewModel.updateSettings { it.copy(ratingsEnabled = !it.ratingsEnabled) } }
+        )
+        SettingsUnder(stringResource(R.string.discover_ratings_enabled), shown = settings.ratingsEnabled) {
+            SettingsToggleRow(
+                title = stringResource(R.string.discover_ask_enabled),
+                subtitle = stringResource(R.string.discover_ask_enabled_sub),
+                checked = settings.askAfterFilm,
+                onToggle = { viewModel.updateSettings { it.copy(askAfterFilm = !it.askAfterFilm) } }
+            )
+            SettingsToggleRow(
+                title = stringResource(R.string.discover_send_ratings),
+                subtitle = stringResource(R.string.discover_send_ratings_sub),
+                checked = settings.sendToTrackers,
+                onToggle = { viewModel.updateSettings { it.copy(sendToTrackers = !it.sendToTrackers) } }
+            )
+            if (settings.sendToTrackers && !trackerSignedIn) SettingsNote(text = stringResource(R.string.discover_send_ratings_none))
+            SettingsToggleRow(
+                title = stringResource(R.string.discover_use_ratings),
+                subtitle = stringResource(R.string.discover_use_ratings_sub),
+                checked = settings.useTrackerRatings,
+                onToggle = { viewModel.updateSettings { it.copy(useTrackerRatings = !it.useTrackerRatings) } }
+            )
+            more()
+        }
+        if (!settings.ratingsEnabled) SettingsNote(text = stringResource(R.string.discover_ratings_off_note))
     }
-    SettingsToggleRow(
-        title = stringResource(R.string.discover_use_ratings),
-        subtitle = stringResource(R.string.discover_use_ratings_sub),
-        checked = settings.useTrackerRatings,
-        onToggle = { viewModel.updateSettings { it.copy(useTrackerRatings = !it.useTrackerRatings) } }
-    )
 }
 
 /** Indian languages first, then the others by their name in the app's language. */

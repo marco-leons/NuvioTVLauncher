@@ -106,10 +106,10 @@ fun DebridSettingsContent(
         ) {
             SettingsGroupCard(modifier = Modifier.fillMaxSize()) {
                 val state = rememberLazyListState()
-                Box(modifier = Modifier.fillMaxSize()) {
+                Box(modifier = Modifier.fillSettingsPage()) {
                     LazyColumn(
                         state = state,
-                        modifier = Modifier.fillMaxSize().scrollToTopOnUp(state),
+                        modifier = Modifier.fillSettingsPage().scrollToTopOnUp(state),
                         contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -139,7 +139,7 @@ fun DebridSettingsContent(
                         item(key = "debrid_enabled") {
                             SettingsToggleRow(
                                 title = stringResource(R.string.debrid_enable_title),
-                                subtitle = stringResource(R.string.debrid_enable_subtitle),
+                                subtitle = stringResource(if (uiState.hasResolverProvider) R.string.debrid_enable_subtitle else R.string.setting_need_debrid),
                                 checked = uiState.canResolvePlayableLinks,
                                 onToggle = { viewModel.onEvent(DebridSettingsEvent.ToggleEnabled(!uiState.enabled)) },
                                 modifier = if (initialFocusRequester != null && entryOnDebridToggle) {

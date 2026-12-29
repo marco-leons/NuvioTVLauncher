@@ -13,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.foundation.layout.Arrangement
@@ -121,12 +122,20 @@ private val MENU_ROW_ROOM = 14.dp
 /** On where menu rows stand in the narrow panel beside a page (SidebarSettingsPanel.kt): less room in them, and no growth, which their edges would cut off. */
 internal val LocalNarrowMenu = staticCompositionLocalOf { false }
 
+/** On inside a card that holds a group of rows there: the card has their colour, so they have none of their own. */
+internal val LocalRowsInCard = staticCompositionLocalOf { false }
+
+/** How round a row is in that panel: fully round ends would cut into the words of one with several lines. */
+@Composable
+internal fun narrowRowCorner(): Dp = minOf(NuvioTheme.skin.parts.controlCorner, NuvioTheme.radii.xxl)
+
 /** Where that panel says what its highlighted row does (NuvioMenuRow's hint), once for all of them so the rows stay short. */
 internal val LocalNarrowHint = staticCompositionLocalOf<MutableState<String?>?> { null }
 
 /**
  * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
  * [leading] is a channel's logo or a flag in front of it (never an icon, but in the side menu's settings: rowIcon). [hint]: what it does, for [LocalNarrowHint].
+ * [end] stands at its end (a switch, an arrow), and [beside] in the place of [description] in the narrow panel.
  */
 @Composable
 fun NuvioMenuRow(
@@ -140,12 +149,15 @@ fun NuvioMenuRow(
     leading: (@Composable () -> Unit)? = null,
     /** How much it grows with the highlight: less for a row that fills a panel, which would cut off its sides. */
     focusedScale: Float = 1.1f,
-    hint: String? = null
+    hint: String? = null,
+    end: (@Composable () -> Unit)? = null,
+    beside: (@Composable () -> Unit)? = null
 ) {
     val hints = LocalNarrowHint.current
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
     val narrow = LocalNarrowMenu.current
+    val inCard = LocalRowsInCard.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -156,16 +168,15 @@ fun NuvioMenuRow(
             .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (hints == null) Modifier else Modifier.onFocusChanged { if (it.isFocused) hints.value = hint })
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
-        // Rows of several lines stand in the narrow panel, where fully round ends would cut into the words.
-        shape = ButtonDefaults.shape(if (narrow) skinShape(minOf(NuvioTheme.skin.parts.controlCorner, NuvioTheme.radii.xxl)) else skinControlShape()),
+        shape = ButtonDefaults.shape(if (narrow) skinShape(narrowRowCorner()) else skinControlShape()),
         scale = ButtonDefaults.scale(focusedScale = if (narrow) 1f else minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
         contentPadding = if (narrow) PaddingValues(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm) else ButtonDefaults.ContentPadding,
         colors = ButtonDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
+            containerColor = if (inCard) Color.Transparent else NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContainerColor = NuvioButtonColors.focusedContainer,
             focusedContentColor = NuvioButtonColors.focusedContent,
-            disabledContainerColor = NuvioTheme.colors.DisabledContainer
+            disabledContainerColor = if (inCard) Color.Transparent else NuvioTheme.colors.DisabledContainer
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -175,8 +186,8 @@ fun NuvioMenuRow(
             // Beside the name if there is room, else under it.
             if (narrow) FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.SpaceBetween, itemVerticalAlignment = Alignment.CenterVertically) {
                 Text(label, Modifier.padding(end = NuvioTheme.spacing.sm), maxLines = 4, overflow = TextOverflow.Ellipsis)
-                if (description != null) Text(
-                    description, style = MaterialTheme.typography.bodySmall, color = LocalContentColor.current.copy(alpha = 0.6f), maxLines = 2, overflow = TextOverflow.Ellipsis
+                if (beside != null) beside() else if (description != null) Text(
+                    description, style = MaterialTheme.typography.bodySmall, color = LocalContentColor.current.copy(alpha = 0.6f), maxLines = if (enabled) 2 else 4, overflow = TextOverflow.Ellipsis
                 )
             } else Column(Modifier.weight(1f)) {
                 Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
@@ -198,6 +209,7 @@ fun NuvioMenuRow(
                     modifier = Modifier.padding(start = NuvioTheme.spacing.md)
                 )
             }
+            if (end != null) Box(Modifier.padding(start = NuvioTheme.spacing.sm)) { end() }
         }
     }
 }

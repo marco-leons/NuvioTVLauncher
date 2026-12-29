@@ -79,8 +79,8 @@ private const val OFF_PART = 0.35f
 fun NuvioGroupHeading(text: String, modifier: Modifier = Modifier, hint: String? = null) {
     Text(
         text = if (hint == null) text else "$text · $hint",
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
+        style = if (LocalNarrowMenu.current) MaterialTheme.typography.titleSmall else MaterialTheme.typography.labelMedium,
+        color = if (LocalNarrowMenu.current) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.TextTertiary,
         modifier = Modifier.spokenHeading().then(modifier).padding(start = if (LocalNarrowMenu.current) NuvioTheme.spacing.md else NuvioTheme.spacing.none, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
     )
 }

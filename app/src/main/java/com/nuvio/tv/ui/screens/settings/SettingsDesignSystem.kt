@@ -51,6 +51,8 @@ import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
+import androidx.tv.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -659,18 +661,21 @@ internal fun SettingsToggleRow(
     expandSubtitleOnFocus: Boolean = false
 ) {
     if (rowOnPage(title)) return
-    if (LocalNarrowMenu.current) return NarrowSettingsRow(title, onToggle, modifier, enabled, on = checked)
+    if (LocalNarrowMenu.current) return NarrowSettingsRow(title, onToggle, modifier, enabled, on = checked, about = subtitle)
+    @Suppress("NAME_SHADOWING") val subtitle = LocalSettingNeed.current.takeUnless { enabled } ?: subtitle
     val contentAlpha = if (enabled) 1f else 0.4f
     var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
+    val explain = rememberSettingAbout(title, subtitle ?: settingAbout(title), value = onOrOff(checked))
 
     Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = {
             if (enabled) onToggle()
         },
+        onLongClick = explain,
         modifier = modifier
             .settingsSearchTarget(title, enabled)
-            .mobileTap(onClick = { if (enabled) onToggle() })
+            .mobileTap(onClick = { if (enabled) onToggle() }, onLongPress = explain)
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }
             .semantics {
@@ -761,21 +766,31 @@ internal fun SettingsActionRow(
     leadingIcon: ImageVector? = null,
     @RawRes leadingRawIconRes: Int? = null,
     leadingArtworkSize: Dp = NuvioTheme.spacing.xl,
-    valueColor: Color = NuvioTheme.colors.TextSecondary
+    valueColor: Color = NuvioTheme.colors.TextSecondary,
+    /** What OK does there; the narrow panel shows it at the row's end. */
+    end: RowEnd = RowEnd.OPENS,
+    /** Stands at the end instead of the icon. */
+    mark: (@Composable () -> Unit)? = null
 ) {
     if (rowOnPage(title)) return
-    if (LocalNarrowMenu.current) return NarrowSettingsRow(title, onClick, modifier, enabled, value, icon = leadingIcon)
+    if (LocalNarrowMenu.current) return NarrowSettingsRow(
+        title, onClick, modifier, enabled, value, icon = leadingIcon, about = subtitle,
+        end = end, mark = mark ?: trailingIcon.takeIf { it != Icons.AutoMirrored.Filled.KeyboardArrowRight }?.let { { EndIcon(it) } }
+    )
+    @Suppress("NAME_SHADOWING") val subtitle = LocalSettingNeed.current.takeUnless { enabled } ?: subtitle
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
     val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE
     var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
+    val explain = rememberSettingAbout(title, subtitle ?: settingAbout(title), value)
 
     Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { if (enabled) onClick() },
+        onLongClick = explain,
         modifier = modifier
             .settingsSearchTarget(title, enabled)
-            .mobileTap(onClick = { if (enabled) onClick() })
+            .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = explain)
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
             .focusProperties { canFocus = enabled }
@@ -870,8 +885,13 @@ internal fun SettingsActionRow(
             }
 
             Spacer(modifier = Modifier.width(10.dp))
-            Icon(
-                imageVector = trailingIcon,
+            val icon = when {
+                trailingIcon != Icons.AutoMirrored.Filled.KeyboardArrowRight || end == RowEnd.OPENS -> trailingIcon
+                else -> null
+            }
+            if (mark != null) CompositionLocalProvider(LocalContentColor provides NuvioTheme.colors.TextPrimary) { mark() }
+            else if (icon != null) Icon(
+                imageVector = icon,
                 contentDescription = null,
                 tint = NuvioTheme.colors.TextTertiary.copy(alpha = contentAlpha),
                 modifier = trailingModifier.size(18.dp)

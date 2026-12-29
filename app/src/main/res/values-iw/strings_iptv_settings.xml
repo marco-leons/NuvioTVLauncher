@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"פתיחת Live TV מנגנת את הערוץ האחרון שצפית בו בחלון התצוגה המקדימה"</string>
     <string name="iptv_settings_start_in_full_screen">"התחלה במסך מלא"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"בפעם הראשונה שפותחים את Live TV אחרי הפעלת האפליקציה, הערוץ האחרון מתנגן במסך מלא"</string>
-    <string name="iptv_settings_moving_around">"תנועה"</string>
     <string name="iptv_settings_simple_live_tv">"טלוויזיה חיה במצב פשוט"</string>
     <string name="iptv_settings_simple_live_tv_description">"במהלך צפייה בשידור חי, לחיצה על OK פותחת את הערוצים האחרונים. לחיצה נוספת על OK פותחת את מדריך הטלוויזיה."</string>
     <string name="iptv_simple_live_tv_guide">"מדריך הטלוויזיה"</string>

@@ -64,7 +64,7 @@ internal fun LayoutDetailPageSection(
                 onEvent(LayoutSettingsEvent.SetDetailPageTrailerAutoplayEnabled(!uiState.detailPageTrailerAutoplayEnabled))
             }
         )
-        if (uiState.detailPageTrailerAutoplayEnabled) {
+        SettingsUnder(stringResource(R.string.audio_autoplay_trailers), shown = uiState.detailPageTrailerAutoplayEnabled) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_trailer_play_in_background),
                 subtitle = stringResource(R.string.layout_trailer_play_in_background_sub),
@@ -73,7 +73,7 @@ internal fun LayoutDetailPageSection(
                     onEvent(LayoutSettingsEvent.SetDetailPageTrailerPlayInBackground(!uiState.detailPageTrailerPlayInBackground))
                 }
             )
-            if (uiState.detailPageTrailerPlayInBackground) {
+            SettingsUnder(stringResource(R.string.layout_trailer_play_in_background), shown = uiState.detailPageTrailerPlayInBackground) {
                 SettingsToggleRow(
                     title = stringResource(R.string.layout_trailer_pause_on_scroll),
                     subtitle = stringResource(R.string.layout_trailer_pause_on_scroll_sub),
@@ -192,12 +192,12 @@ internal fun LayoutStreamsSection(
     )
     SettingsToggleRow(
         title = stringResource(R.string.settings_stream_badges_in_player_title),
-        subtitle = stringResource(R.string.settings_stream_badges_in_player_description),
+        subtitle = stringResource(if (streamBadgeUiState.rules.hasImport) R.string.settings_stream_badges_in_player_description else R.string.setting_need_badges),
         checked = streamBadgeUiState.showInPlayer,
         enabled = streamBadgeUiState.rules.hasImport,
         onToggle = { onShowInPlayerChange(!streamBadgeUiState.showInPlayer) }
     )
-    if (streamBadgeUiState.showInPlayer && streamBadgeUiState.rules.hasImport) {
+    SettingsUnder(stringResource(R.string.settings_stream_badges_in_player_title), shown = streamBadgeUiState.showInPlayer && streamBadgeUiState.rules.hasImport) {
         SettingsActionRow(
             title = stringResource(R.string.settings_stream_player_badges_title),
             subtitle = playerBadgesLabel(streamBadgeUiState),

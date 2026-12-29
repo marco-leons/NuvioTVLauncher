@@ -11,9 +11,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ExpandLess
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -247,7 +244,7 @@ internal fun LiveSection(
             title = title,
             subtitle = summary,
             leadingIcon = icon,
-            trailingIcon = if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
+            trailingIcon = foldIcon(open),
             onClick = onToggle,
             modifier = modifier
         )

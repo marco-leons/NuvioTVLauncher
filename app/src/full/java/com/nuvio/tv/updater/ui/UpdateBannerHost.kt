@@ -1,6 +1,5 @@
 package com.nuvio.tv.updater.ui
 
-import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
@@ -20,7 +19,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -37,21 +35,13 @@ fun UpdateBannerHost(
     onDismissOptimizedInstallNotice: () -> Unit,
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
-    onFeedbackShown: () -> Unit,
     content: @Composable () -> Unit
 ) {
-    val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
     var showReleaseNotes by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.update?.tag) {
         showReleaseNotes = false
-    }
-
-    LaunchedEffect(state.feedbackMessage) {
-        val message = state.feedbackMessage ?: return@LaunchedEffect
-        Toast.makeText(context, message, Toast.LENGTH_SHORT).show()
-        onFeedbackShown()
     }
 
     DisposableEffect(lifecycleOwner, state.showUnknownSourcesDialog) {

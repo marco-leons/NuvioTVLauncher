@@ -22,6 +22,7 @@
     <string name="side_menu_apps_sub">Every app on this device</string>
     <string name="side_menu_nutube_sub">YouTube: home, subscriptions, playlists and search</string>
     <string name="side_menu_music_sub">YouTube Music: songs, lyrics, downloads and your library</string>
+    <string name="side_menu_app_folder">App Folder</string>
     <string name="side_menu_pinned_sub">Pinned app. The pencil renames it in the menu.</string>
     <string name="touch_thumbs_sub">Tap a title to change or clear its rating</string>
     <string name="touch_spoiler">Tap to show the spoiler.</string>

@@ -414,9 +414,6 @@
     <string name="about_check_updates_subtitle">Descarcă cea mai recentă versiune</string>
     <string name="update_channel_stable">Stabil</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Alege tipul de actualizări pe care vrei să le primești</string>
-    <string name="update_channel_stable_description">Destinat utilizării zilnice.</string>
-    <string name="update_channel_beta_description">Actualizări timpurii care pot conține erori, pot strica funcții sau se pot comporta neașteptat.</string>
     <string name="about_privacy_policy">Politica de confidențialitate</string>
     <string name="about_privacy_policy_subtitle">Vezi politica noastră de confidențialitate</string>
     <string name="support_nuvio_name">Susține Nuvio</string>

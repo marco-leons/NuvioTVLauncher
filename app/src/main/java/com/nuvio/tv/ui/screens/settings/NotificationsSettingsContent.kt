@@ -89,7 +89,7 @@ internal fun NotificationsSettingsContent(initialFocusRequester: FocusRequester?
                     checked = kind in settings.kinds && !hidden, enabled = !hidden,
                     onToggle = { change { it.copy(kinds = if (kind in it.kinds) it.kinds - kind else it.kinds + kind) } }
                 )
-                if (kind == AlertKind.VIDEOS && kind in settings.kinds) {
+                if (kind == AlertKind.VIDEOS) SettingsUnder(stringResource(kind.title), shown = kind in settings.kinds) {
                     SettingsActionRow(
                         title = stringResource(R.string.alerts_channels), subtitle = stringResource(R.string.alerts_channels_sub),
                         value = if (settings.channels.isEmpty()) stringResource(R.string.iptv_settings_all_channels) else settings.channels.size.toString(),
@@ -103,7 +103,7 @@ internal fun NotificationsSettingsContent(initialFocusRequester: FocusRequester?
                 title = stringResource(R.string.alerts_quiet), subtitle = stringResource(R.string.alerts_quiet_sub), checked = settings.quiet,
                 onToggle = { change { it.copy(quiet = !it.quiet) } }
             )
-            if (settings.quiet) {
+            SettingsUnder(stringResource(R.string.alerts_quiet), shown = settings.quiet) {
                 SettingsActionRow(stringResource(R.string.alerts_quiet_from), null, hourText(context, settings.quietFrom), onClick = { dialog = NotificationsDialog.FROM })
                 SettingsActionRow(stringResource(R.string.alerts_quiet_to), null, hourText(context, settings.quietTo), onClick = { dialog = NotificationsDialog.TO })
             }

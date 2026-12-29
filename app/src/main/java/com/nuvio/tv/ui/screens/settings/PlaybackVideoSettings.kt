@@ -121,20 +121,22 @@ internal fun PlaybackVideoSection(
             enabled = enabled,
             onClick = { onOpenDialog(PlaybackDialog.DV7_HANDLING_MODE) }
         )
-        SettingsToggleRow(
-            title = stringResource(R.string.audio_dv7_preserve_mapping_title),
-            subtitle = stringResource(R.string.audio_dv7_preserve_mapping_sub),
-            checked = settings.dv7ToDv81PreserveMappingEnabled && dv81Conversion,
-            onToggle = { onUpdate { setDv7ToDv81PreserveMappingEnabled(!settings.dv7ToDv81PreserveMappingEnabled) } },
-            enabled = enabled && dv81Conversion
-        )
-        SettingsToggleRow(
-            title = stringResource(R.string.audio_dv5_to_dv81_title),
-            subtitle = stringResource(R.string.audio_dv5_to_dv81_sub),
-            checked = settings.dv5ToDv81Enabled && dv81Conversion,
-            onToggle = { onUpdate { setDv5ToDv81Enabled(!settings.dv5ToDv81Enabled) } },
-            enabled = enabled && dv81Conversion
-        )
+        SettingsUnder(stringResource(R.string.dv7_handling_title), shown = dv81Conversion, whileOn = null) {
+            SettingsToggleRow(
+                title = stringResource(R.string.audio_dv7_preserve_mapping_title),
+                subtitle = stringResource(R.string.audio_dv7_preserve_mapping_sub),
+                checked = settings.dv7ToDv81PreserveMappingEnabled,
+                onToggle = { onUpdate { setDv7ToDv81PreserveMappingEnabled(!settings.dv7ToDv81PreserveMappingEnabled) } },
+                enabled = enabled
+            )
+            SettingsToggleRow(
+                title = stringResource(R.string.audio_dv5_to_dv81_title),
+                subtitle = stringResource(R.string.audio_dv5_to_dv81_sub),
+                checked = settings.dv5ToDv81Enabled,
+                onToggle = { onUpdate { setDv5ToDv81Enabled(!settings.dv5ToDv81Enabled) } },
+                enabled = enabled
+            )
+        }
         SettingsToggleRow(
             title = stringResource(R.string.audio_zero_dovi_l5_title),
             subtitle = stringResource(R.string.audio_zero_dovi_l5_sub),

@@ -2601,9 +2601,6 @@
     <string name="about_update_channel_subtitle">"Vyberte typ aktualizací aplikace, které chcete dostávat"</string>
     <string name="update_channel_stable">"Stabilní"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Vyberte typ aktualizací, které chcete dostávat"</string>
-    <string name="update_channel_stable_description">"Určeno pro každodenní použití."</string>
-    <string name="update_channel_beta_description">"Brzké aktualizace, které mohou obsahovat chyby, rozbít funkce nebo se chovat nečekaně."</string>
     <string name="support_nuvio_name">"Podpořte Nuvio"</string>
     <string name="licenses_attributions_section_ui">"KNIHOVNY UI"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>

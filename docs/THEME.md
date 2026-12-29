@@ -76,15 +76,12 @@ Menu rules:
   over (`launcher/SidebarSettingsPanel.kt`, `SettingsPopOut.kt`). The menu's icons stay in place at full size, pinned apps
   make room for the settings without a page, and the highlighted icon's settings stand beside it. Holding OK on a page
   opens it there, Settings opens it at the page you're on. A page has Move and Hide over its settings, which scroll.
-  First come the rows of the page's settings button
-  (`ui/screens/settings/SideMenuPageSettings.kt`, `PageSettingsPanels.kt`; `PanelSwitch` and `PanelRow` take a `note` of a
-  few words, which only shows there), then Settings' own groups, which draw themselves small there
-  (`NarrowSettingsRows.kt`; the groups are in the `...PageRows.kt` files). A long row there keeps corners
-  that don't cut into its words, and doesn't grow with the highlight. What the highlighted one does (`hint`) is said
-  once, at the panel's bottom. Each has an icon there (`RowIcons.kt`, by the row's title): give a new setting one.
+  All of it is Settings' own rows, which draw themselves small there (`NarrowSettingsRows.kt`), each setting once
+  (`SideMenuPageSettings.kt`; the groups are in the `...PageRows.kt` files). `docs/SETTINGS.md` says how they are
+  ordered, grouped and marked, and what a new setting needs. A long row there keeps corners that don't cut into its
+  words, and doesn't grow with the highlight. Each has an icon there (`RowIcons.kt`, by the row's title).
   On a TV what's on that panel is only there: Settings' own groups leave it out (`movedToPage`,
-  `PagePanelLinks.kt`). Add a row to the panel and its name goes in `PAGE_PANELS`; a shorter name or a note goes in
-  `PANEL_WORDS`.
+  `PagePanelLinks.kt`). Add a row to the panel and its name goes in `PAGE_PANELS`; a shorter name goes in `PANEL_NAMES`.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).

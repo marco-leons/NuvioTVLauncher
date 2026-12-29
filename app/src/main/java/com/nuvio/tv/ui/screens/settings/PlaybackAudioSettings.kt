@@ -76,35 +76,37 @@ internal fun PlaybackAudioSection(
         enabled = enabled,
         onClick = { onOpenDialog(PlaybackDialog.DECODER_PRIORITY) }
     )
-    SettingsToggleRow(
-        title = stringResource(R.string.audio_enable_downmix_title),
-        subtitle = stringResource(R.string.audio_enable_downmix_subtitle),
-        checked = settings.effectiveDownmixEnabled,
-        onToggle = { onUpdate { setDownmixEnabled(!settings.effectiveDownmixEnabled) } },
-        enabled = enabled && settings.isPreferAppDecoder
-    )
-    if (settings.effectiveDownmixEnabled) {
-        SettingsActionRow(
-            title = stringResource(R.string.audio_number_of_channels),
-            subtitle = null,
-            value = settings.audioOutputChannels.displayLabel,
-            enabled = enabled,
-            onClick = { onOpenDialog(PlaybackDialog.AUDIO_OUTPUT_CHANNELS) }
-        )
+    SettingsUnder(stringResource(R.string.audio_decoder_priority), shown = settings.isPreferAppDecoder, whileOn = null) {
         SettingsToggleRow(
-            title = stringResource(R.string.audio_maintain_original_audio_on_downmix_title),
-            subtitle = stringResource(R.string.audio_maintain_original_audio_on_downmix_subtitle),
-            checked = settings.maintainOriginalAudioOnDownmix,
-            onToggle = { onUpdate { setMaintainOriginalAudioOnDownmix(!settings.maintainOriginalAudioOnDownmix) } },
+            title = stringResource(R.string.audio_enable_downmix_title),
+            subtitle = stringResource(R.string.audio_enable_downmix_subtitle),
+            checked = settings.effectiveDownmixEnabled,
+            onToggle = { onUpdate { setDownmixEnabled(!settings.effectiveDownmixEnabled) } },
             enabled = enabled
         )
-        SettingsActionRow(
-            title = stringResource(R.string.audio_downmix_lfe_level),
-            subtitle = stringResource(R.string.audio_downmix_lfe_level_sub),
-            value = downmixLfeLevelLabel(settings.downmixLfeLevel),
-            enabled = enabled && !settings.audioOutputChannels.hasLfe,
-            onClick = { onOpenDialog(PlaybackDialog.DOWNMIX_LFE_LEVEL) }
-        )
+        SettingsUnder(stringResource(R.string.audio_enable_downmix_title), shown = settings.effectiveDownmixEnabled) {
+            SettingsActionRow(
+                title = stringResource(R.string.audio_number_of_channels),
+                subtitle = null,
+                value = settings.audioOutputChannels.displayLabel,
+                enabled = enabled,
+                onClick = { onOpenDialog(PlaybackDialog.AUDIO_OUTPUT_CHANNELS) }
+            )
+            SettingsToggleRow(
+                title = stringResource(R.string.audio_maintain_original_audio_on_downmix_title),
+                subtitle = stringResource(R.string.audio_maintain_original_audio_on_downmix_subtitle),
+                checked = settings.maintainOriginalAudioOnDownmix,
+                onToggle = { onUpdate { setMaintainOriginalAudioOnDownmix(!settings.maintainOriginalAudioOnDownmix) } },
+                enabled = enabled
+            )
+            SettingsActionRow(
+                title = stringResource(R.string.audio_downmix_lfe_level),
+                subtitle = stringResource(R.string.audio_downmix_lfe_level_sub),
+                value = downmixLfeLevelLabel(settings.downmixLfeLevel),
+                enabled = enabled && !settings.audioOutputChannels.hasLfe,
+                onClick = { onOpenDialog(PlaybackDialog.DOWNMIX_LFE_LEVEL) }
+            )
+        }
     }
     if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) SettingsToggleRow(
         title = stringResource(R.string.audio_tunneled),

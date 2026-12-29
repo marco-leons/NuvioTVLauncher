@@ -675,6 +675,7 @@ fun ContinueWatchingCard(
             }
         },
         modifier = modifier
+            .settingSpot(SettingSpot.HOME_CONTINUE_WATCHING)
             .width(cardWidth)
             .mobileHold(onLongPress)
             .recompositionHighlighter()

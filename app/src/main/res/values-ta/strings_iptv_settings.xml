@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Live TV ஐத் திறப்பது நீங்கள் கடைசியாகப் பார்த்த சேனலை முன்னோட்ட சாளரத்தில் தொடங்குகிறது"</string>
     <string name="iptv_settings_start_in_full_screen">"முழுத் திரையில் தொடங்கவும்"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"ஆப்பைத் தொடங்கிய பிறகு முதல் முறை Live TV ஐத் திறக்கும் போது, உங்கள் கடைசி சேனல் முழுத் திரையில் இயங்கும்"</string>
-    <string name="iptv_settings_moving_around">"நகர்தல்"</string>
     <string name="iptv_settings_simple_live_tv">"எளிய Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"நேரடி டிவியைப் பார்க்கும் போது, OK சமீபத்திய சேனல்களைத் திறக்கிறது. டிவி வழிகாட்டிக்கு மீண்டும் OK அழுத்தவும்."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK முழுத் திரையைத் திறக்கிறது"</string>

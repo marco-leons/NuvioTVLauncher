@@ -2153,9 +2153,6 @@
     <string name="about_update_channel_subtitle">"Wähle, welche App-Updates du erhältst"</string>
     <string name="update_channel_stable">"Stabil"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Wähle, welche Updates du erhalten möchtest"</string>
-    <string name="update_channel_stable_description">"Für den Alltag gedacht."</string>
-    <string name="update_channel_beta_description">"Frühe Updates, die Fehler enthalten, Funktionen stören oder sich unerwartet verhalten können."</string>
     <string name="support_nuvio_name">"Nuvio unterstützen"</string>
     <string name="licenses_attributions_section_ui">"UI-BIBLIOTHEKEN"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>

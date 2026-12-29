@@ -120,7 +120,7 @@ internal fun UpdateBar(fraction: () -> Float) {
 
 /**
  * Nuvio One's [UpdateBannerHost], unchanged, with the banner above in place of its popup card. The host
- * still handles everything else (unknown-sources prompt, messages); it's only told there is no card to show. Kept
+ * still handles everything else (unknown-sources prompt); it's only told there is no card to show. Kept
  * as a wrapper so Nuvio One's own update files merge in without conflicts. MainActivity calls this instead.
  */
 @Composable
@@ -134,7 +134,6 @@ fun LauncherUpdateBannerHost(
     onDismissOptimizedInstallNotice: () -> Unit,
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
-    onFeedbackShown: () -> Unit,
     /** False over the player, Multiview and the first-run setup. */
     overlaysAllowed: Boolean,
     content: @Composable () -> Unit
@@ -153,8 +152,7 @@ fun LauncherUpdateBannerHost(
         onUseSystemInstaller = onUseSystemInstaller,
         onDismissOptimizedInstallNotice = onDismissOptimizedInstallNotice,
         onDismissUnknownSources = onDismissUnknownSources,
-        onOpenUnknownSources = onOpenUnknownSources,
-        onFeedbackShown = onFeedbackShown
+        onOpenUnknownSources = onOpenUnknownSources
     ) {
         Box(Modifier.fillMaxSize()) {
             content()

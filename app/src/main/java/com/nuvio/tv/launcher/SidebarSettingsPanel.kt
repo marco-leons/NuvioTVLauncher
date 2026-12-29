@@ -20,6 +20,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -39,8 +42,6 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -50,26 +51,31 @@ import androidx.lifecycle.HasDefaultViewModelProviderFactory
 import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
+import androidx.navigation.NavHostController
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import androidx.navigation.NavHostController
 import com.nuvio.tv.DrawerItem
+import com.nuvio.tv.NUTUBE_LABEL
 import com.nuvio.tv.R
 import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
+import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.LIST_TOP_FADE
 import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.components.SettingSpotlightEffect
 import com.nuvio.tv.ui.components.StillWindow
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.screens.settings.LocalRowIcons
 import com.nuvio.tv.ui.screens.settings.PopOutPicture
 import com.nuvio.tv.ui.screens.settings.PopOutSettings
-import com.nuvio.tv.ui.screens.settings.rememberRowIcons
 import com.nuvio.tv.ui.screens.settings.PopOutState
 import com.nuvio.tv.ui.screens.settings.SettingsLockGate
 import com.nuvio.tv.ui.screens.settings.rememberPopOutSettings
+import com.nuvio.tv.ui.screens.settings.rememberRowIcons
+import com.nuvio.tv.ui.screens.settings.rowIcon
+import com.nuvio.tv.ui.screens.settings.settingsTitleStyle
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.SettingsTheme
@@ -158,8 +164,8 @@ internal fun PopOutPane(
     val page = entry.page
     if (page != null && !entry.added) Box(Modifier.padding(horizontal = NuvioTheme.spacing.sm).padding(top = NuvioTheme.spacing.sm)) {
         ButtonPair(
-            { NuvioMenuRow(stringResource(R.string.app_action_move), { onMove(page) }, it, enabled = canMove(page)) },
-            { NuvioMenuRow(stringResource(R.string.panel_hide), { onHide(page) }, it) }
+            { NuvioMenuRow(stringResource(R.string.app_action_move), { onMove(page) }, it, enabled = canMove(page), leading = rowIcon("", Icons.Default.SwapVert)) },
+            { NuvioMenuRow(stringResource(R.string.panel_hide), { onHide(page) }, it, leading = rowIcon("", Icons.Default.VisibilityOff)) }
         )
     }
     Box(Modifier.weight(1f)) { PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave) }
@@ -211,21 +217,21 @@ internal fun PopOutFrame(onClose: () -> Unit, content: @Composable (leave: (then
                     true
                 }
         ) {
-            CompositionLocalProvider(LocalNarrowMenu provides true, LocalRowIcons provides rememberRowIcons()) { content(leave) }
+            CompositionLocalProvider(LocalNarrowMenu provides true, LocalRowIcons provides rememberRowIcons()) {
+                SettingSpotlightEffect()
+                content(leave)
+            }
         }
     }
 }
 
+/** A page's name over its settings: a long one is a little smaller, so it's never cut off. */
 @Composable
-internal fun PanelTitle(name: String) = Text(
-    sidebarLabelText(name),
-    Modifier.padding(start = NuvioTheme.spacing.md + NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm).spokenHeading(),
-    inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
-    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold),
-    color = NuvioTheme.colors.TextPrimary,
-    maxLines = 1,
-    overflow = TextOverflow.Ellipsis
-)
+internal fun PanelTitle(name: String) {
+    val room = Modifier.padding(start = NuvioTheme.spacing.md + NuvioTheme.spacing.sm, end = NuvioTheme.spacing.sm).spokenHeading()
+    if (NUTUBE_LABEL !in name) return AutoResizeText(name, NuvioTheme.colors.TextPrimary, room, settingsTitleStyle())
+    Text(sidebarLabelText(name), room, inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary), style = settingsTitleStyle(), color = NuvioTheme.colors.TextPrimary, maxLines = 1)
+}
 
 /** Two buttons beside each other. */
 @Composable

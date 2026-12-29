@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.apps
 
+import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.foundation.layout.Arrangement
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -167,7 +169,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName })) viewModel.launch(app) },
                         onLongClick = { actionsFor = app },
                         moving = move.carrying == app.packageName,
-                        modifier = Modifier.focusRequester(requesterFor(app.packageName)),
+                        modifier = Modifier.focusRequester(requesterFor(app.packageName)).settingSpot(SettingSpot.APPS),
                         // Hidden from the Home row: still here so it can be shown again.
                         dimmed = app.hidden,
                         width = if (pills) pillWidth else tileWidth * (cellWidth / gridCellWidth),

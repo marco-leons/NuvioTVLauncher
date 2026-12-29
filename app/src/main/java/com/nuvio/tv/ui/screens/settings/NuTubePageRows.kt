@@ -49,210 +49,31 @@ internal fun NuTubeSettingsGroups(advanced: Boolean) {
     var cardSize by remember { mutableStateOf(YouTubeSettings.cardSizeDp(context)) }
     var pickingCardSize by remember { mutableStateOf(false) }
 
-    SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
+    SettingsGroupCard(title = stringResource(R.string.settings_group_page)) {
         if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // Nothing is highlighted on a touch screen
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_thumbnail_previews),
-                subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
-                value = stringResource(preview.labelRes),
-                onClick = {
-                    preview = preview.next()
-                    YouTubeSettings.setPreviewMode(context, preview)
+            PageChoice(
+                label = stringResource(R.string.nutube_settings_thumbnail_previews),
+                description = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
+                options = YouTubeSettings.PreviewMode.entries,
+                selected = preview,
+                optionLabel = { stringResource(it.labelRes) },
+                onSelect = { v ->
+                    preview = v
+                    YouTubeSettings.setPreviewMode(context, v)
                 }
             )
         } else com.nuvio.tv.mobile.NuTubePhonePreviewsRow()
-        SettingsToggleRow(
-            title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
-            subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),
-            checked = autoSubtitles,
-            onToggle = {
-                autoSubtitles = !autoSubtitles
-                YouTubeSettings.setAutoSubtitles(context, autoSubtitles)
-            }
-        )
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_settings_content_region),
-            subtitle = stringResource(R.string.nutube_settings_the_country_whose_videos_show_in_news_and),
-            value = contentRegionLabel(contentRegion),
-            onClick = { showContentRegion = true }
-        )
-        SettingsToggleRow(
-            title = stringResource(R.string.nutube_settings_autoplay_next_video),
-            subtitle = stringResource(R.string.nutube_settings_when_a_video_ends_play_a_related_video),
-            checked = autoplay,
-            onToggle = {
-                autoplay = !autoplay
-                YouTubeSettings.setAutoplayNext(context, autoplay)
-            }
-        )
-        SettingsToggleRow(
-            title = stringResource(R.string.media_keep_video_playing),
-            subtitle = stringResource(R.string.media_keep_video_playing_hint),
-            checked = keepPlaying,
-            onToggle = {
-                keepPlaying = !keepPlaying
-                YouTubeSettings.setKeepPlayingOnBack(context, keepPlaying)
-            }
-        )
-        com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
-        com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
-        com.nuvio.tv.launcher.PipSizeSettingRow()
-        if (advanced) {
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_device_compatibility),
-                subtitle = YouTubeSettings.compatibilityDescription(context, compatibility),
-                value = YouTubeSettings.compatibilityLabel(context, compatibility),
-                onClick = {
-                    val next = when (compatibility) {
-                        "auto" -> "on"
-                        "on" -> "off"
-                        else -> "auto"
-                    }
-                    YouTubeSettings.setCompatibilityMode(context, next)
-                    compatibility = next
-                }
-            )
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_video_format),
-                subtitle = if (YouTubeSettings.compatibilityActive(context))
-                    stringResource(R.string.nutube_codec_sub_compat)
-                else stringResource(R.string.nutube_codec_sub),
-                value = YouTubeSettings.codecLabel(context, codec),
-                onClick = {
-                    val before = compatibility
-                    val choices = YouTubeSettings.codecChoices
-                    codec = choices[(choices.indexOf(codec).coerceAtLeast(0) + 1) % choices.size]
-                    YouTubeSettings.setCodecPreference(context, codec)
-                    YouTubeSettings.onUserSelectedCodec(context, codec)
-                    compatibility = YouTubeSettings.compatibilityMode(context)
-                    if (before != "off" && compatibility == "off") {
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.nutube_compat_off_codec),
-                            Toast.LENGTH_SHORT,
-                        ).show()
-                    }
-                }
-            )
-        }
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_settings_audio_preference),
-            subtitle = YouTubeSettings.audioPreferenceDescription(context, audioPreference),
-            value = YouTubeSettings.audioPreferenceLabel(context, audioPreference),
-            onClick = {
-                val choices = YouTubeSettings.audioPreferenceChoices
-                audioPreference = choices[(choices.indexOf(audioPreference).coerceAtLeast(0) + 1) % choices.size]
-                YouTubeSettings.setAudioPreference(context, audioPreference)
-            }
-        )
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_settings_default_quality),
-            subtitle = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
-                stringResource(R.string.nutube_quality_sub_auto, YouTubeSettings.compatibilityMaxHeight(context))
-            else stringResource(R.string.nutube_quality_sub),
-            value = YouTubeSettings.qualityLabel(context, quality),
-            onClick = {
-                val before = compatibility
-                val choices = YouTubeSettings.qualityCycle(context)
-                quality = choices[(choices.indexOf(quality).coerceAtLeast(0) + 1) % choices.size]
-                YouTubeSettings.setPreferredHeight(context, quality)
-                YouTubeSettings.onUserSelectedQuality(context, quality)
-                compatibility = YouTubeSettings.compatibilityMode(context)
-                when {
-                    before != "off" && compatibility == "off" ->
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.nutube_compat_off_quality),
-                            Toast.LENGTH_SHORT,
-                        ).show()
-                    before == "off" && compatibility == "auto" && quality <= 0 ->
-                        Toast.makeText(
-                            context,
-                            context.getString(R.string.nutube_compat_back_auto),
-                            Toast.LENGTH_SHORT,
-                        ).show()
-                }
-            }
-        )
-        if (advanced) {
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_volume_offset),
-                subtitle = stringResource(R.string.nutube_settings_makes_nutube_quieter_or_louder_than_the_other),
-                value = YouTubeSettings.volumeOffsetLabel(volumeOffset),
-                onClick = {
-                    val choices = YouTubeSettings.volumeOffsetChoices
-                    volumeOffset = choices[(choices.indexOf(volumeOffset).coerceAtLeast(0) + 1) % choices.size]
-                    YouTubeSettings.setVolumeOffsetDb(context, volumeOffset)
-                }
-            )
-        }
-    }
-
-    SettingsGroupCard(
-        title = stringResource(R.string.nutube_settings_sponsorblock),
-        subtitle = stringResource(R.string.nutube_settings_skips_parts_of_videos_that_viewers_have_marked)
-    ) {
-        SettingsToggleRow(
-            title = stringResource(R.string.nutube_settings_skip_marked_segments),
-            subtitle = stringResource(R.string.nutube_settings_jumps_past_them_and_shows_what_was_skipped),
-            checked = sponsorOn,
-            onToggle = {
-                sponsorOn = !sponsorOn
-                YouTubeSettings.setSponsorBlockEnabled(context, sponsorOn)
-            }
-        )
-        if (sponsorOn) {
-            com.nuvio.tv.youtube.NuTubeSponsorChoiceRows() // Per kind: ask or skip; and the Highlight
-            SettingsToggleRow(
-                title = stringResource(R.string.nutube_settings_show_a_notice_when_skipping),
-                subtitle = stringResource(R.string.nutube_skip_notice_sub),
-                checked = sponsorNotice,
-                onToggle = {
-                    sponsorNotice = !sponsorNotice
-                    YouTubeSettings.setSponsorNotice(context, sponsorNotice)
-                }
-            )
-        }
-        if (sponsorOn) {
-            SettingsActionRow(
-                title = stringResource(R.string.nutube_settings_what_to_skip),
-                subtitle = stringResource(R.string.nutube_settings_pick_which_kinds_of_marked_segments_are_skipped),
-                value = stringResource(R.string.nutube_x_of_y, YouTubeSettings.sponsorCategories.count { it.first in categories }, YouTubeSettings.sponsorCategories.size),
-                onClick = { pickingSkips = true }
-            )
-        }
-    }
-
-    SettingsGroupCard(title = stringResource(R.string.nutube_settings_header)) {
-        SettingsToggleRow(
-            title = stringResource(R.string.youtube_settings_continue_watching_on_home),
-            subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
-            checked = continueWatchingHome,
-            onToggle = {
-                continueWatchingHome = !continueWatchingHome
-                YouTubeSettings.setContinueWatchingOnHome(context, continueWatchingHome)
-            }
-        )
         SettingsActionRow(
             title = stringResource(R.string.nutube_card_size),
             subtitle = stringResource(R.string.nutube_card_size_desc),
             value = cardSizeChoices().first { it.value == cardSize }.title,
             onClick = { pickingCardSize = true }
         )
-    }
-
-    SettingsGroupCard(
-        title = stringResource(R.string.nutube_settings_tabs),
-        subtitle = stringResource(R.string.nutube_settings_choose_which_tabs_show_along_the_top_of)
-    ) {
-        SettingsToggleRow(
-            title = stringResource(R.string.nutube_settings_open_on_the_last_tab_used),
-            subtitle = stringResource(R.string.nutube_settings_off_the_page_always_opens_on_the_first),
-            checked = rememberTab,
-            onToggle = {
-                rememberTab = !rememberTab
-                YouTubeSettings.setRememberLastTab(context, rememberTab)
-            }
+        SettingsActionRow(
+            title = stringResource(R.string.nutube_settings_shown_tabs),
+            subtitle = stringResource(R.string.nutube_settings_pick_which_tabs_show_along_the_top),
+            value = stringResource(R.string.nutube_x_of_y, tabOrder.count { it.name !in hiddenTabs }, tabOrder.size),
+            onClick = { pickingTabs = true }
         )
         SettingsActionRow(
             title = stringResource(R.string.nutube_settings_change_the_order),
@@ -274,11 +95,23 @@ internal fun NuTubeSettingsGroups(advanced: Boolean) {
                 onDone = { reordering = false }
             )
         }
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_settings_shown_tabs),
-            subtitle = stringResource(R.string.nutube_settings_pick_which_tabs_show_along_the_top),
-            value = stringResource(R.string.nutube_x_of_y, tabOrder.count { it.name !in hiddenTabs }, tabOrder.size),
-            onClick = { pickingTabs = true }
+        SettingsToggleRow(
+            title = stringResource(R.string.nutube_settings_open_on_the_last_tab_used),
+            subtitle = stringResource(R.string.nutube_settings_off_the_page_always_opens_on_the_first),
+            checked = rememberTab,
+            onToggle = {
+                rememberTab = !rememberTab
+                YouTubeSettings.setRememberLastTab(context, rememberTab)
+            }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.youtube_settings_continue_watching_on_home),
+            subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
+            checked = continueWatchingHome,
+            onToggle = {
+                continueWatchingHome = !continueWatchingHome
+                YouTubeSettings.setContinueWatchingOnHome(context, continueWatchingHome)
+            }
         )
     }
 
@@ -286,7 +119,6 @@ internal fun NuTubeSettingsGroups(advanced: Boolean) {
         title = stringResource(R.string.nutube_settings_feeds),
         subtitle = stringResource(R.string.nutube_settings_leave_things_out_of_the_nutube_page_history)
     ) {
-        com.nuvio.tv.youtube.NuTubeHiddenRowsSettingRow() // Home rows hidden from a card's menu
         SettingsToggleRow(
             title = stringResource(R.string.nutube_settings_hide_shorts),
             subtitle = stringResource(R.string.nutube_settings_short_vertical_videos),
@@ -314,6 +146,167 @@ internal fun NuTubeSettingsGroups(advanced: Boolean) {
                 YouTubeSettings.setHideUpcoming(context, hideUpcoming)
             }
         )
+        com.nuvio.tv.youtube.NuTubeHiddenRowsSettingRow() // Home rows hidden from a card's menu
+        SettingsActionRow(
+            title = stringResource(R.string.nutube_settings_content_region),
+            subtitle = stringResource(R.string.nutube_settings_the_country_whose_videos_show_in_news_and),
+            value = contentRegionLabel(contentRegion),
+            onClick = { showContentRegion = true }
+        )
+    }
+
+    SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
+        SettingsToggleRow(
+            title = stringResource(R.string.nutube_settings_autoplay_next_video),
+            subtitle = stringResource(R.string.nutube_settings_when_a_video_ends_play_a_related_video),
+            checked = autoplay,
+            onToggle = {
+                autoplay = !autoplay
+                YouTubeSettings.setAutoplayNext(context, autoplay)
+            }
+        )
+        PageChoice(
+            label = stringResource(R.string.nutube_settings_default_quality),
+            description = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
+                stringResource(R.string.nutube_quality_sub_auto, YouTubeSettings.compatibilityMaxHeight(context))
+            else stringResource(R.string.nutube_quality_sub),
+            options = YouTubeSettings.qualityCycle(context),
+            selected = quality,
+            optionLabel = { YouTubeSettings.qualityLabel(context, it) },
+            onSelect = { v ->
+                val before = compatibility
+                quality = v
+                YouTubeSettings.setPreferredHeight(context, quality)
+                YouTubeSettings.onUserSelectedQuality(context, quality)
+                compatibility = YouTubeSettings.compatibilityMode(context)
+                when {
+                    before != "off" && compatibility == "off" ->
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.nutube_compat_off_quality),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    before == "off" && compatibility == "auto" && quality <= 0 ->
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.nutube_compat_back_auto),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                }
+            }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.nutube_settings_automatically_select_subtitles),
+            subtitle = stringResource(R.string.nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when),
+            checked = autoSubtitles,
+            onToggle = {
+                autoSubtitles = !autoSubtitles
+                YouTubeSettings.setAutoSubtitles(context, autoSubtitles)
+            }
+        )
+        PageChoice(
+            label = stringResource(R.string.nutube_settings_audio_preference),
+            description = YouTubeSettings.audioPreferenceDescription(context, audioPreference),
+            options = YouTubeSettings.audioPreferenceChoices,
+            selected = audioPreference,
+            optionLabel = { YouTubeSettings.audioPreferenceLabel(context, it) },
+            onSelect = { v ->
+                audioPreference = v
+                YouTubeSettings.setAudioPreference(context, audioPreference)
+            }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.media_keep_video_playing),
+            subtitle = stringResource(R.string.media_keep_video_playing_hint),
+            checked = keepPlaying,
+            onToggle = {
+                keepPlaying = !keepPlaying
+                YouTubeSettings.setKeepPlayingOnBack(context, keepPlaying)
+            }
+        )
+        com.nuvio.tv.launcher.PipSizeSettingRow()
+        com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"
+        com.nuvio.tv.youtube.NuTubeUprightSettingRow() // Phone only: play upright, like the YouTube app
+        if (advanced) {
+            PageChoice(
+                label = stringResource(R.string.nutube_settings_volume_offset),
+                description = stringResource(R.string.nutube_settings_makes_nutube_quieter_or_louder_than_the_other),
+                options = YouTubeSettings.volumeOffsetChoices.sorted(),
+                selected = volumeOffset,
+                optionLabel = { YouTubeSettings.volumeOffsetLabel(it) },
+                onSelect = { v ->
+                    volumeOffset = v
+                    YouTubeSettings.setVolumeOffsetDb(context, volumeOffset)
+                }
+            )
+            PageChoice(
+                label = stringResource(R.string.nutube_settings_video_format),
+                description = if (YouTubeSettings.compatibilityActive(context))
+                    stringResource(R.string.nutube_codec_sub_compat)
+                else stringResource(R.string.nutube_codec_sub),
+                options = YouTubeSettings.codecChoices,
+                selected = codec,
+                optionLabel = { YouTubeSettings.codecLabel(context, it) },
+                onSelect = { v ->
+                    val before = compatibility
+                    codec = v
+                    YouTubeSettings.setCodecPreference(context, codec)
+                    YouTubeSettings.onUserSelectedCodec(context, codec)
+                    compatibility = YouTubeSettings.compatibilityMode(context)
+                    if (before != "off" && compatibility == "off") {
+                        Toast.makeText(
+                            context,
+                            context.getString(R.string.nutube_compat_off_codec),
+                            Toast.LENGTH_SHORT,
+                        ).show()
+                    }
+                }
+            )
+            PageChoice(
+                label = stringResource(R.string.nutube_settings_device_compatibility),
+                description = YouTubeSettings.compatibilityDescription(context, compatibility),
+                options = listOf("auto", "on", "off"),
+                selected = compatibility,
+                optionLabel = { YouTubeSettings.compatibilityLabel(context, it) },
+                onSelect = { v ->
+                    YouTubeSettings.setCompatibilityMode(context, v)
+                    compatibility = v
+                }
+            )
+        }
+    }
+
+    SettingsGroupCard(
+        title = stringResource(R.string.nutube_settings_sponsorblock),
+        subtitle = stringResource(R.string.nutube_settings_skips_parts_of_videos_that_viewers_have_marked)
+    ) {
+        SettingsToggleRow(
+            title = stringResource(R.string.nutube_settings_skip_marked_segments),
+            subtitle = stringResource(R.string.nutube_settings_jumps_past_them_and_shows_what_was_skipped),
+            checked = sponsorOn,
+            onToggle = {
+                sponsorOn = !sponsorOn
+                YouTubeSettings.setSponsorBlockEnabled(context, sponsorOn)
+            }
+        )
+        SettingsUnder(stringResource(R.string.nutube_settings_skip_marked_segments), shown = sponsorOn) {
+            SettingsActionRow(
+                title = stringResource(R.string.nutube_settings_what_to_skip),
+                subtitle = stringResource(R.string.nutube_settings_pick_which_kinds_of_marked_segments_are_skipped),
+                value = stringResource(R.string.nutube_x_of_y, YouTubeSettings.sponsorCategories.count { it.first in categories }, YouTubeSettings.sponsorCategories.size),
+                onClick = { pickingSkips = true }
+            )
+            com.nuvio.tv.youtube.NuTubeSponsorChoiceRows() // Per kind: ask or skip; and the Highlight
+            SettingsToggleRow(
+                title = stringResource(R.string.nutube_settings_show_a_notice_when_skipping),
+                subtitle = stringResource(R.string.nutube_skip_notice_sub),
+                checked = sponsorNotice,
+                onToggle = {
+                    sponsorNotice = !sponsorNotice
+                    YouTubeSettings.setSponsorNotice(context, sponsorNotice)
+                }
+            )
+        }
     }
 
     if (advanced) SettingsGroupCard(

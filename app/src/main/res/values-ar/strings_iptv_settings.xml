@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"فتح Live TV يشغّل آخر قناة شاهدتها في نافذة المعاينة"</string>
     <string name="iptv_settings_start_in_full_screen">"البدء بملء الشاشة"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"أول مرة تفتح فيها Live TV بعد تشغيل التطبيق، تُعرض آخر قناة بملء الشاشة"</string>
-    <string name="iptv_settings_moving_around">"التنقل"</string>
     <string name="iptv_settings_simple_live_tv">"البث المباشر المبسّط"</string>
     <string name="iptv_settings_simple_live_tv_description">"أثناء مشاهدة البث المباشر، يفتح زر OK القنوات التي شوهدت مؤخرًا. اضغط عليه مجددًا لفتح دليل التلفزيون."</string>
     <string name="iptv_simple_live_tv_guide">"دليل التلفزيون"</string>

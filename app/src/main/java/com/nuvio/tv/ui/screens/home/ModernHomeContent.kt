@@ -6,6 +6,8 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.SettingSpot
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.components.underSideMenu
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.input.key.Key
@@ -1165,7 +1167,7 @@ fun ModernHomeContent(
                     isFullScreen = isFullScreenLambda,
                     heroMediaWidthPx = heroMediaWidthPx,
                     heroMediaHeightPx = heroMediaHeightPx,
-                    modifier = Modifier.fillMaxSize().hiddenUnderAppsRowBackdrop(),
+                    modifier = Modifier.fillMaxSize().hiddenUnderAppsRowBackdrop().settingSpot(SettingSpot.HOME_BANNER),
                     onTrailerEnded = onTrailerEndedLambda,
                     onFirstFrameRendered = onFirstFrameRenderedLambda
                 )

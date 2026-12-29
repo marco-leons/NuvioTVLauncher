@@ -29,6 +29,7 @@ import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.ui.theme.MyTheme
+import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.getFontFamily
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -52,36 +53,42 @@ internal fun AppearanceRows(first: FocusRequester, viewModel: ThemeSettingsViewM
     @Composable
     fun skinName(skin: ThemeChoice) = if (skin is MyTheme) skin.theme.name else (skin as AppSkin).localizedName()
 
-    Box(Modifier.focusRequester(first).focusGroup()) {
+    NarrowSettingsGroup(null) {
         NarrowSettingsChoice(
-            stringResource(R.string.panel_look_theme), skins, skins.firstOrNull { it.key == s.launcherSkin.key } ?: AppSkin.CLASSIC, { skinName(it) }
+            stringResource(R.string.panel_look_theme), skins, skins.firstOrNull { it.key == s.launcherSkin.key } ?: AppSkin.CLASSIC, { skinName(it) },
+            modifier = Modifier.focusRequester(first)
         ) { send(ThemeSettingsEvent.SelectLauncherSkin(it)) }
+        NarrowSettingsChoice(
+            stringResource(R.string.panel_look_color), s.availableThemes - AppTheme.CUSTOM, s.selectedTheme, { it.localizedName() },
+            sample = { ColorDot(ThemeColors.getColorPalette(it, s.customThemeColors).secondary) }
+        ) { send(ThemeSettingsEvent.SelectTheme(it)) }
+        if (AppTheme.CUSTOM in s.availableThemes) SettingsActionRow(
+            title = stringResource(R.string.panel_look_custom_color), subtitle = null, onClick = { customColors = true }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.panel_look_black), subtitle = stringResource(R.string.appearance_amoled_mode_subtitle),
+            checked = s.amoledMode, onToggle = { send(ThemeSettingsEvent.ToggleAmoledMode(!s.amoledMode)) }
+        )
+        SettingsUnder(stringResource(R.string.panel_look_black), shown = s.amoledMode) {
+            SettingsToggleRow(
+                title = stringResource(R.string.panel_look_black_cards), subtitle = stringResource(R.string.appearance_amoled_surfaces_mode_subtitle),
+                checked = s.amoledSurfacesMode, onToggle = { send(ThemeSettingsEvent.ToggleAmoledSurfacesMode(!s.amoledSurfacesMode)) }
+            )
+        }
+        NarrowSettingsRow(stringResource(R.string.appearance_font), { dialog = AppearanceDialog.FONT }, value = s.selectedFont.displayName)
+        SettingsActionRow(title = stringResource(R.string.my_themes), subtitle = null, onClick = { dialog = AppearanceDialog.MY_THEMES })
     }
-    NarrowSettingsChoice(
-        stringResource(R.string.panel_look_color), s.availableThemes - AppTheme.CUSTOM, s.selectedTheme, { it.localizedName() }
-    ) { send(ThemeSettingsEvent.SelectTheme(it)) }
-    if (AppTheme.CUSTOM in s.availableThemes) PanelRow(
-        stringResource(R.string.panel_look_custom_color), note = R.string.panel_note_custom_color
-    ) { customColors = true }
-    PanelSwitch(stringResource(R.string.panel_look_black), s.amoledMode, note = R.string.panel_note_black) {
-        send(ThemeSettingsEvent.ToggleAmoledMode(!s.amoledMode))
-    }
-    if (s.amoledMode) PanelSwitch(stringResource(R.string.panel_look_black_cards), s.amoledSurfacesMode, note = R.string.panel_note_black_cards) {
-        send(ThemeSettingsEvent.ToggleAmoledSurfacesMode(!s.amoledSurfacesMode))
-    }
-    PanelRow(stringResource(R.string.my_themes), note = R.string.panel_note_my_themes) { dialog = AppearanceDialog.MY_THEMES }
-    PanelRow(stringResource(R.string.appearance_font), value = s.selectedFont.displayName) { dialog = AppearanceDialog.FONT }
-    PanelRow(stringResource(R.string.appearance_language), value = appLanguageName()) { dialog = AppearanceDialog.LANGUAGE }
-    PanelRow(stringResource(R.string.panel_look_icon), value = appIcon.selected.localizedName()) {
-        viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
-        dialog = AppearanceDialog.APP_ICON
-    }
-    NarrowSettingsGroup(stringResource(R.string.panel_look_settings)) {
+    AmbientModeSettingsCard()
+    NarrowSettingsGroup(stringResource(R.string.panel_look_app)) {
+        NarrowSettingsRow(stringResource(R.string.appearance_language), { dialog = AppearanceDialog.LANGUAGE }, value = appLanguageName())
+        NarrowSettingsRow(stringResource(R.string.panel_look_icon), {
+            viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
+            dialog = AppearanceDialog.APP_ICON
+        }, value = appIcon.selected.localizedName())
         NarrowSettingsChoice(
             stringResource(R.string.panel_look_settings_theme), skins, skins.firstOrNull { it.key == s.settingsSkin.key } ?: AppSkin.CLASSIC, { skinName(it) }
         ) { send(ThemeSettingsEvent.SelectSettingsSkin(it)) }
     }
-    AmbientModeSettingsCard()
 
     if (customColors) CustomColorsDialog(viewModel) { customColors = false }
     AppearanceDialogs(dialog, viewModel) { dialog = null }

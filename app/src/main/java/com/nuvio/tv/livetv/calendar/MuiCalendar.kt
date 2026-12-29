@@ -3,7 +3,9 @@
 package com.nuvio.tv.livetv.calendar
 
 import com.nuvio.tv.ui.components.MenuButton
+import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.util.dateRange
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.unit.LayoutDirection
@@ -232,7 +234,7 @@ internal fun muiRow(e: CalendarEntry, st: CalendarLiveStatus, use24h: Boolean, o
 @Composable
 private fun MuiCalRowView(row: MuiCalRow, modifier: Modifier) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(14.dp)
-    MuiFocusBox(modifier.fillMaxWidth(), shape = shape, row = true, onClick = row.onOpen, onLong = row.onLong) { focused ->
+    MuiFocusBox(modifier.fillMaxWidth().settingSpot(SettingSpot.CALENDAR_DAYS), shape = shape, row = true, onClick = row.onOpen, onLong = row.onLong) { focused ->
         Row(
             Modifier.fillMaxWidth().height(72.dp).skinCard(shape, if (focused) Color.Transparent else Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -442,7 +444,7 @@ internal fun MuiCalCard(
 ) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     MuiFocusBox(
-        modifier, shape = shape, scale = 1f, card = true,
+        modifier.settingSpot(SettingSpot.CALENDAR_DAYS), shape = shape, scale = 1f, card = true,
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,
     ) { focused ->
         Column(

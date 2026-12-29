@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Abrir o Live TV inicia o canal que viu por último na janela de pré-visualização"</string>
     <string name="iptv_settings_start_in_full_screen">"Iniciar em ecrã inteiro"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Na primeira vez que abre o Live TV depois de iniciar a aplicação, o seu último canal é reproduzido em ecrã inteiro"</string>
-    <string name="iptv_settings_moving_around">"Deslocação"</string>
     <string name="iptv_settings_simple_live_tv">"Live TV simples"</string>
     <string name="iptv_settings_simple_live_tv_description">"Enquanto vê TV em direto, OK abre Canais recentes. Prima OK novamente para o guia de TV."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK abre em ecrã inteiro"</string>

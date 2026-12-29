@@ -433,9 +433,6 @@
     <string name="about_check_updates_subtitle">最新リリースをダウンロード</string>
     <string name="update_channel_stable">安定版</string>
     <string name="update_channel_beta">ベータ版</string>
-    <string name="update_channel_dialog_subtitle">受け取りたいアップデートの種類を選択</string>
-    <string name="update_channel_stable_description">日常使用向け。</string>
-    <string name="update_channel_beta_description">早期アップデート。バグ、機能の破損、予期しない動作が含まれる可能性があります。</string>
     <string name="about_privacy_policy">プライバシーポリシー</string>
     <string name="about_privacy_policy_subtitle">プライバシーポリシーを表示</string>
     <string name="support_nuvio_name">Nuvioを支援</string>

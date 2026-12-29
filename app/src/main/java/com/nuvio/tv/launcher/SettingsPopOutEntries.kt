@@ -36,15 +36,25 @@ internal data class PopOutEntry(
     val category: SettingsCategory? = null,
     /** Comes in with the settings: the side menu itself has no such icon. */
     val added: Boolean = true,
-    /** The menu has a thin line above it. */
+    /** There is a thin line above it, as in the menu, or a new group of settings starts with it. */
     val line: Boolean = false,
+    /** There is one under it: the menu's own icons come next. */
+    val lineBelow: Boolean = false,
     /** An app pinned to the menu: it goes away as the settings come in. */
     val app: DrawerItem? = null
 )
 
-/** What people look for most, above the pages. */
-private val FIRST_CATEGORIES =
-    listOf(SettingsCategory.SHARING, SettingsCategory.APPEARANCE, SettingsCategory.PLAYBACK, SettingsCategory.CONTENT_DISCOVERY)
+/** What a new TV needs first and people look for most, above the pages: who you are, how it looks, how it plays, what it plays. */
+private val FIRST_CATEGORIES = listOf(
+    SettingsCategory.SHARING, SettingsCategory.APPEARANCE, SettingsCategory.PLAYBACK, SettingsCategory.CONTENT_DISCOVERY, SettingsCategory.INTEGRATION
+)
+
+/** Under the pages, from what more people change to what hardly anyone does. What isn't here comes before the last two. */
+private val LAST_CATEGORIES = listOf(
+    SettingsCategory.LAYOUT, SettingsCategory.SIDE_MENU, SettingsCategory.DEFAULT_LAUNCHER, SettingsCategory.LAUNCHER_BUTTONS,
+    SettingsCategory.VPN, SettingsCategory.WATCH_PARTY
+)
+private val VERY_LAST_CATEGORIES = listOf(SettingsCategory.ADVANCED, SettingsCategory.ABOUT)
 
 /** The part of Settings each page brings with it. */
 private val PAGE_CATEGORIES = mapOf(
@@ -65,8 +75,8 @@ internal fun popOutEntryOf(category: SettingsCategory): String =
     PAGE_CATEGORIES.entries.firstOrNull { it.value == category }?.key ?: category.name
 
 /**
- * The icons from top to bottom: the first of the settings without a page, the pages as they are in the side [menu], the
- * ones taken off it, then the rest of the settings ([visible]: what Settings shows on this TV). Search has the gear's place.
+ * The icons from top to bottom, with a thin line between them: the first of the settings without a page, the pages as they
+ * are in the side [menu] with the ones taken off it, then the rest of the settings ([visible]: what Settings shows on this TV). Search has the gear's place.
  */
 internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategory>): List<PopOutEntry> {
     fun page(id: String, item: DrawerItem?) = PopOutEntry(
@@ -79,9 +89,11 @@ internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategor
     val off = SideMenuPages.DEFAULT_ORDER.filter { id ->
         inMenu.none { it.id == id } && (id != SideMenuPages.DISCOVER || SettingsCategory.DISCOVER in visible)
     }
-    val rest = visible - FIRST_CATEGORIES.toSet() - PAGE_CATEGORIES.values.toSet() - SettingsCategory.SEARCH
-    fun setting(category: SettingsCategory) = PopOutEntry(category.name, category = category)
-    return FIRST_CATEGORIES.filter { it in visible }.map(::setting) + inMenu + off.map { page(it, null) } + rest.map(::setting)
+    val others = visible - FIRST_CATEGORIES.toSet() - PAGE_CATEGORIES.values.toSet() - SettingsCategory.SEARCH
+    val rest = LAST_CATEGORIES.filter { it in others } + (others - LAST_CATEGORIES.toSet() - VERY_LAST_CATEGORIES.toSet()) + VERY_LAST_CATEGORIES.filter { it in others }
+    val firsts = FIRST_CATEGORIES.filter { it in visible }
+    return firsts.map { PopOutEntry(it.name, category = it, lineBelow = it == firsts.last()) } + inMenu + off.map { page(it, null) } +
+        rest.map { PopOutEntry(it.name, category = it, line = it == rest.first()) }
 }
 
 /** The gear, which stays at the bottom: it finds a setting. */

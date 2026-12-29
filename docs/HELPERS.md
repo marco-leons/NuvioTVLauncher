@@ -195,6 +195,8 @@ to change a line, change the KDoc.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `LocalNarrowMenu`: On where menu rows stand in the narrow panel beside a page (SidebarSettingsPanel.kt): less room in them, and no growth, which their edges would cut off.
+  - `LocalRowsInCard`: On inside a card that holds a group of rows there: the card has their colour, so they have none of their own.
+  - `narrowRowCorner()`: How round a row is in that panel: fully round ends would cut into the words of one with several lines.
   - `LocalNarrowHint`: Where that panel says what its highlighted row does (NuvioMenuRow's hint), once for all of them so the rows stay short.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
@@ -325,6 +327,11 @@ to change a line, change the KDoc.
   - `LocalSelectedTab`: The tab of the [TabLine] around it that is selected attaches itself here (every shared tab does, by [selectedTabFocus]).
   - `TabLine()`: A page's line of tabs, with its round buttons if they stand on the same line.
   - `selectedTabFocus()`: On a shared tab: the selected one is where its [TabLine] sends the highlight.
+- `SettingSpotlight.kt`
+  - `SettingSpot`: A part of a page that settings change.
+  - `SettingSpotlight`: The part that is lit now, if any, and how brightly: read while drawing only.
+  - `SettingSpotlightEffect()`: Lights up what is [SettingSpotlight.lit]: it glows twice, then keeps a quiet line, so the change itself stays easy to see.
+  - `settingSpot()`: Marks this as the part of the page called [spot], which lights up while a setting that changes it is highlighted.
 - `Shimmer.kt`
   - `shimmer()`
 - `SidebarAppIcon.kt`

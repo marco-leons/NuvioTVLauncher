@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Mở Live TV sẽ phát kênh bạn xem gần nhất trong cửa sổ xem trước"</string>
     <string name="iptv_settings_start_in_full_screen">"Bắt đầu toàn màn hình"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Lần đầu mở Live TV sau khi khởi động ứng dụng, kênh gần nhất phát toàn màn hình"</string>
-    <string name="iptv_settings_moving_around">"Di chuyển"</string>
     <string name="iptv_settings_simple_live_tv">"Live TV đơn giản"</string>
     <string name="iptv_settings_simple_live_tv_description">"Khi xem truyền hình trực tiếp, OK sẽ mở các kênh đã xem gần đây. Nhấn OK lần nữa để mở hướng dẫn TV."</string>
     <string name="iptv_simple_live_tv_guide">"Hướng dẫn TV"</string>

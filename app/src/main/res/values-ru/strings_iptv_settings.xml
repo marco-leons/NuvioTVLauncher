@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"При открытии прямого эфира последний канал запускается в окне предпросмотра"</string>
     <string name="iptv_settings_start_in_full_screen">"Запускать на весь экран"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"При первом открытии прямого эфира после запуска приложения последний канал воспроизводится на весь экран"</string>
-    <string name="iptv_settings_moving_around">"Навигация"</string>
     <string name="iptv_settings_simple_live_tv">"Простой режим прямого эфира"</string>
     <string name="iptv_settings_simple_live_tv_description">"Во время прямого эфира кнопка OK открывает недавние каналы. Нажмите OK ещё раз, чтобы открыть телегид."</string>
     <string name="iptv_simple_live_tv_guide">"Телегид"</string>

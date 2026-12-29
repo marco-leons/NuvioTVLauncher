@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"開啟 Live TV 時在預覽視窗中播放你上次觀看的頻道"</string>
     <string name="iptv_settings_start_in_full_screen">"以全屏啟動"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"啟動應用後第一次開啟 Live TV 時，全屏播放上次的頻道"</string>
-    <string name="iptv_settings_moving_around">"移動"</string>
     <string name="iptv_settings_simple_live_tv">"簡易 Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"觀看直播時，按 OK 開啟最近觀看的頻道。再按一次 OK 開啟節目指南。"</string>
     <string name="iptv_simple_live_tv_guide">"節目指南"</string>

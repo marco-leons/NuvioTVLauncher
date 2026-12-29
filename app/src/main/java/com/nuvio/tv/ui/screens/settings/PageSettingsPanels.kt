@@ -13,7 +13,6 @@ import com.nuvio.tv.ui.components.NuvioSettingsDropDown
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.runtime.Composable
-import androidx.annotation.StringRes
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -97,25 +96,15 @@ internal fun PageSettingsPanel(title: String, onClose: () -> Unit, onAll: () -> 
     }
 }
 
-/** An on/off row of a page's panel. [note]: what it does, in a few words, for the narrow panel beside the page only ([LocalNarrowMenu]). A drop-down has no notes. */
+/** An on/off row of a page's own drop-down. */
 @Composable
-internal fun PanelSwitch(label: String, on: Boolean, modifier: Modifier = Modifier, @StringRes note: Int? = null, onClick: () -> Unit) = NuvioMenuRow(
-    label, onClick = onClick, modifier = modifier,
-    value = stringResource(if (on) R.string.launcher_settings_on else R.string.launcher_settings_off),
-    hint = note?.let { stringResource(it) }, leading = rowIcon(label),
-)
+internal fun PanelSwitch(label: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    NuvioMenuRow(label, onClick = onClick, modifier = modifier, value = onOrOff(on))
 
-/** A row of a page's panel with a [value] to choose (under its name in the narrow one), or one that opens something ([note]: see [PanelSwitch]). */
+/** A row of a page's own drop-down with a [value] to choose, or one that opens something. */
 @Composable
-internal fun PanelRow(label: String, modifier: Modifier = Modifier, value: String? = null, @StringRes note: Int? = null, onClick: () -> Unit) {
-    val narrow = LocalNarrowMenu.current
-    NuvioMenuRow(
-        label, onClick = onClick, modifier = modifier,
-        value = value.takeUnless { narrow },
-        description = value.takeIf { narrow },
-        hint = note?.let { stringResource(it) }, leading = rowIcon(label),
-    )
-}
+internal fun PanelRow(label: String, modifier: Modifier = Modifier, value: String? = null, onClick: () -> Unit) =
+    NuvioMenuRow(label, onClick = onClick, modifier = modifier, value = value)
 
 @Composable
 private fun SportsPanel(onClose: () -> Unit, onAll: () -> Unit) =
@@ -125,16 +114,16 @@ private fun SportsPanel(onClose: () -> Unit, onAll: () -> Unit) =
 internal fun SportsRows(first: FocusRequester, viewModel: SportsViewModel = hiltViewModel()) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
     fun update(t: (SportsSettings) -> SportsSettings) = viewModel.repo.updateSettings(t)
-    PanelSwitch(stringResource(R.string.sportsui_sx_t_hide_scores), s.hideScores, Modifier.focusRequester(first), note = R.string.panel_note_hide_scores) {
+    PanelSwitch(stringResource(R.string.sportsui_sx_t_hide_scores), s.hideScores, Modifier.focusRequester(first)) {
         update { it.copy(hideScores = !it.hideScores) }
     }
     PanelSwitch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), s.onlyOnMyChannels) {
         update { it.copy(onlyOnMyChannels = !it.onlyOnMyChannels) }
     }
-    PanelSwitch(stringResource(R.string.iptv_sports_best_channel_first), s.bestChannelFirst, note = R.string.panel_note_best_channel) {
+    PanelSwitch(stringResource(R.string.iptv_sports_best_channel_first), s.bestChannelFirst) {
         update { it.copy(bestChannelFirst = !it.bestChannelFirst) }
     }
-    PanelSwitch(stringResource(R.string.sportsui_sx_t_video_window_in_sports), s.videoWindow, note = R.string.panel_note_sports_video) {
+    PanelSwitch(stringResource(R.string.sportsui_sx_t_video_window_in_sports), s.videoWindow) {
         update { it.copy(videoWindow = !it.videoWindow) }
     }
     PanelSwitch(stringResource(R.string.sportsui_sx_t_remind_me_about_my_teams), s.remindMyTeams) {
@@ -173,36 +162,20 @@ internal fun NuTubePanel(
 @Composable
 internal fun NuTubeRows(accounts: YouTubeAccountViewModel, page: YouTubeViewModel, first: FocusRequester, onAll: () -> Unit) {
     val context = LocalContext.current
-    // Signing in (the code to type on another device) is in Settings.
-    val account by accounts.state.collectAsState()
-    var accountMenu by remember { mutableStateOf(false) }
     var preview by remember { mutableStateOf(YouTubeSettings.previewMode(context)) }
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
     var skip by remember { mutableStateOf(YouTubeSettings.sponsorBlockEnabled(context)) }
-    val narrow = LocalNarrowMenu.current
     var hideShorts by remember { mutableStateOf(YouTubeSettings.hideShorts(context)) }
     var hideWatched by remember { mutableStateOf(YouTubeSettings.hideWatched(context)) }
-    // What's left out of the page changed: load its videos again once the panel is gone.
-    fun shown() = with(YouTubeSettings) {
-        listOf(hideShorts(context), hideWatched(context), hideUpcoming(context), deArrowTitles(context), deArrowThumbnails(context), contentRegion(context))
-    }
-    DisposableEffect(page) {
-        val before = shown()
-        onDispose { if (before != shown()) page.refreshNow() }
-    }
-    if (account.signedIn) PanelRow(
-        stringResource(R.string.nutube_settings_account), Modifier.focusRequester(first), account.accountName,
-    ) { accountMenu = true } else PanelRow(
-        stringResource(R.string.nutube_settings_sign_in), Modifier.focusRequester(first), note = R.string.panel_note_nutube_sign_in, onClick = onAll,
-    )
+    ReloadNuTubePage(page)
+    NuTubeAccountRow(accounts, Modifier.focusRequester(first), onAll)
     if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) PanelRow(
         stringResource(R.string.nutube_settings_thumbnail_previews), value = stringResource(preview.labelRes),
     ) { preview = preview.next(); YouTubeSettings.setPreviewMode(context, preview) } else com.nuvio.tv.mobile.NuTubePhonePreviewsSwitch()
-    PanelSwitch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay, note = R.string.panel_note_nutube_keep_playing) {
+    PanelSwitch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay) {
         autoplay = !autoplay; YouTubeSettings.setAutoplayNext(context, autoplay)
     }
-    // The narrow panel has it with the rest of SponsorBlock (NuTubeSettingsGroups).
-    if (!narrow) PanelSwitch(stringResource(R.string.nutube_settings_skip_marked_segments), skip) {
+    PanelSwitch(stringResource(R.string.nutube_settings_skip_marked_segments), skip) {
         skip = !skip; YouTubeSettings.setSponsorBlockEnabled(context, skip)
     }
     PanelSwitch(stringResource(R.string.nutube_settings_hide_shorts), hideShorts) {
@@ -211,7 +184,31 @@ internal fun NuTubeRows(accounts: YouTubeAccountViewModel, page: YouTubeViewMode
     PanelSwitch(stringResource(R.string.nutube_settings_hide_watched_videos), hideWatched) {
         hideWatched = !hideWatched; YouTubeSettings.setHideWatched(context, hideWatched)
     }
-    if (accountMenu) NuTubeAccountMenu(account, accounts, onAdd = onAll) { accountMenu = false }
+}
+
+/** Once the panel is gone: loads [page]'s videos again if what is left out of it changed. */
+@Composable
+internal fun ReloadNuTubePage(page: YouTubeViewModel) {
+    val context = LocalContext.current
+    fun shown() = with(YouTubeSettings) {
+        listOf(hideShorts(context), hideWatched(context), hideUpcoming(context), deArrowTitles(context), deArrowThumbnails(context), contentRegion(context))
+    }
+    DisposableEffect(page) {
+        val before = shown()
+        onDispose { if (before != shown()) page.refreshNow() }
+    }
+}
+
+/** nuTube's account, or signing in: the code to type on another device is in Settings ([onSignIn]). */
+@Composable
+internal fun NuTubeAccountRow(accounts: YouTubeAccountViewModel, modifier: Modifier, onSignIn: () -> Unit) {
+    val account by accounts.state.collectAsState()
+    var menu by remember { mutableStateOf(false) }
+    val title = stringResource(if (account.signedIn) R.string.nutube_settings_account else R.string.nutube_settings_sign_in)
+    val open = { if (account.signedIn) menu = true else onSignIn() }
+    if (LocalNarrowMenu.current) NarrowSettingsRow(title, open, modifier, value = account.accountName, about = stringResource(R.string.iptv_gp_nutube_get_code).takeUnless { account.signedIn })
+    else PanelRow(title, modifier, account.accountName, open)
+    if (menu) NuTubeAccountMenu(account, accounts, onAdd = onSignIn) { menu = false }
 }
 
 @Composable
@@ -233,7 +230,7 @@ internal fun RecordingsRows(first: FocusRequester, viewModel: LiveTvSettingsView
         update { it.copy(showCommercialSkip = !it.showCommercialSkip) }
     }
     // As in Settings: skipping by itself needs the breaks found first.
-    PanelSwitch(stringResource(R.string.iptv_dvr_auto_skip), s.autoSkipCommercials, note = R.string.panel_note_auto_skip) {
+    PanelSwitch(stringResource(R.string.iptv_dvr_auto_skip), s.autoSkipCommercials) {
         update {
             it.copy(autoSkipCommercials = !it.autoSkipCommercials, detectCommercials = it.detectCommercials || !it.autoSkipCommercials)
         }
@@ -276,7 +273,9 @@ private fun DownloadsPanel(onClose: () -> Unit, onAll: () -> Unit) =
 internal fun DownloadsRows(first: FocusRequester) {
     val profile = com.nuvio.tv.livetv.ondemand.activeDownloadProfile()
     // The folder or quality goes under the name: beside it, a phone has no room for both.
-    val row: DownloadRow = { title, _, value, modifier, onClick -> NuvioMenuRow(title, onClick = onClick, modifier = modifier, description = value) }
+    val row: DownloadRow = { title, hint, value, modifier, onClick ->
+        if (LocalNarrowMenu.current) NarrowSettingsRow(title, onClick, modifier, value = value, about = hint) else NuvioMenuRow(title, onClick = onClick, modifier = modifier, description = value)
+    }
     if (profile != null) DownloadPlaces(profile, first, row)
     DownloadQualities(first.takeIf { profile == null }, row)
 }
@@ -297,7 +296,7 @@ internal fun CalendarRows(viewModel: com.nuvio.tv.livetv.calendar.CalendarViewMo
         stringResource(R.string.iptv_settings_opens_in), Modifier.focusRequester(first),
         stringResource(if (page) R.string.iptv_calendar_show_page else R.string.iptv_settings_live_tv_options),
     ) { viewModel.setOkAction(if (page) "LIVE" else "PAGE") }
-    PanelSwitch(stringResource(R.string.iptv_calendar_unwatched_only), s.calendarHideWatched, note = R.string.panel_note_unwatched) { viewModel.setHideWatched(!s.calendarHideWatched) }
+    PanelSwitch(stringResource(R.string.iptv_calendar_unwatched_only), s.calendarHideWatched) { viewModel.setHideWatched(!s.calendarHideWatched) }
     PanelSwitch(stringResource(R.string.iptv_calendar_news_talk_shows), !s.calendarSkipNewsTalk) { viewModel.setSkipNewsTalk(!s.calendarSkipNewsTalk) }
 }
 
@@ -321,13 +320,13 @@ internal fun OnDemandRows(first: FocusRequester? = null, viewModel: LiveTvSettin
         stringResource(R.string.iptv_settings_default_sort_order),
         if (first != null) Modifier.focusRequester(first) else Modifier, stringResource(vodSortLabelResource(sort)),
     ) { sorting = true }
-    PanelSwitch(stringResource(R.string.iptv_settings_merge_duplicates), s.vodMergeDuplicates, note = R.string.panel_note_merge) {
+    PanelSwitch(stringResource(R.string.iptv_settings_merge_duplicates), s.vodMergeDuplicates) {
         viewModel.update { it.copy(vodMergeDuplicates = !it.vodMergeDuplicates) }
     }
     PanelSwitch(stringResource(R.string.iptv_settings_hide_non_english_titles), s.vodHideNonEnglish) {
         viewModel.update { it.copy(vodHideNonEnglish = !it.vodHideNonEnglish) }
     }
-    PanelSwitch(stringResource(R.string.iptv_settings_play_straight_from_my_provider), s.onDemandPlayDirect, note = R.string.panel_note_play_direct) {
+    PanelSwitch(stringResource(R.string.iptv_settings_play_straight_from_my_provider), s.onDemandPlayDirect) {
         viewModel.update { it.copy(onDemandPlayDirect = !it.onDemandPlayDirect) }
     }
     if (sorting) VodSortPicker(

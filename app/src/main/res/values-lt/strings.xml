@@ -1002,9 +1002,6 @@
     <string name="about_update_channel_subtitle">Pasirinkite gaunamų programos atnaujinimų tipą</string>
     <string name="update_channel_stable">Stabilus</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Pasirinkite gaunamų atnaujinimų tipą</string>
-    <string name="update_channel_stable_description">Skirtas kasdieniam naudojimui.</string>
-    <string name="update_channel_beta_description">Ankstyvi atnaujinimai, kuriuose gali būti klaidų, neveikti funkcijos arba pasitaikyti netikėto veikimo.</string>
     <string name="support_nuvio_name">Paremti „Nuvio“</string>
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>

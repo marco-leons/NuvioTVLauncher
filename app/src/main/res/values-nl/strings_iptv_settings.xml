@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Live tv openen start de laatst bekeken zender in het voorbeeldvenster"</string>
     <string name="iptv_settings_start_in_full_screen">"Starten in volledig scherm"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"De eerste keer dat je live tv opent na het starten van de app, speelt je laatste zender in volledig scherm"</string>
-    <string name="iptv_settings_moving_around">"Navigeren"</string>
     <string name="iptv_settings_simple_live_tv">"Eenvoudige live-tv"</string>
     <string name="iptv_settings_simple_live_tv_description">"Tijdens het live tv-kijken opent OK de recente zenders. Druk nogmaals op OK om de tv-gids te openen."</string>
     <string name="iptv_simple_live_tv_guide">"Tv-gids"</string>

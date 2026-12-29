@@ -40,7 +40,7 @@ internal fun HiddenAppsSettingsRow(viewModel: InstalledAppsViewModel = hiltViewM
     PageRow(
         label = stringResource(R.string.hidden_apps_title),
         icon = Icons.Default.VisibilityOff,
-        description = stringResource(R.string.hidden_apps_desc),
+        description = stringResource(if (hidden.isEmpty()) R.string.setting_need_hidden_apps else R.string.hidden_apps_desc),
         value = if (hidden.isEmpty()) stringResource(R.string.hidden_apps_none) else hidden.size.toString(),
         enabled = hidden.isNotEmpty() || open,
         onClick = { open = true }

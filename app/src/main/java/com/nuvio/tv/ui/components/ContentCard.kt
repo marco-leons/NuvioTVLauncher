@@ -227,6 +227,7 @@ fun ContentCard(
     Column(
         horizontalAlignment = Alignment.Start,
         modifier = modifier
+            .settingSpot(SettingSpot.HOME_POSTERS)
             .width(animatedCardWidth)
             .recompositionHighlighter()
     ) {

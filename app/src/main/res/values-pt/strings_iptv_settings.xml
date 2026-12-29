@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Abrir a TV ao vivo inicia na janela de prévia o último canal que você assistiu"</string>
     <string name="iptv_settings_start_in_full_screen">"Iniciar em tela cheia"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Na primeira vez que você abre a TV ao vivo depois de iniciar o app, o seu último canal toca em tela cheia"</string>
-    <string name="iptv_settings_moving_around">"Navegação"</string>
     <string name="iptv_settings_simple_live_tv">"TV ao vivo simplificada"</string>
     <string name="iptv_settings_simple_live_tv_description">"Ao assistir à TV ao vivo, OK abre os canais recentes. Pressione OK novamente para abrir o guia de TV."</string>
     <string name="iptv_simple_live_tv_guide">"Guia de TV"</string>

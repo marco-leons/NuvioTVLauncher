@@ -219,7 +219,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                             // There, and on an upright phone, is no room for the arrows beside the name: they stand under it.
                             else if (upright || narrow) Column {
                                 page(start.fillMaxWidth())
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (narrow) NuvioTheme.spacing.xs else NuvioTheme.spacing.sm, Alignment.End)) { arrows() }
                             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 page(start.weight(1f))
                                 arrows()
@@ -366,11 +366,19 @@ internal fun ArrowButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
     )
 }
 
+/** Smaller than the row it belongs to; a finger needs the usual size. */
+@Composable
+private fun settingsRoundSize() = when {
+    com.nuvio.tv.ui.components.LocalNarrowMenu.current -> NuvioTheme.spacing.xl + NuvioTheme.spacing.xs
+    com.nuvio.tv.mobile.rememberIsMobileView() -> com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
+    else -> NuvioTheme.spacing.xxl
+}
+
 /** The round button beside a row on a settings card. At rest it is lighter than the card, which has a button's usual colour. */
 @Composable
 internal fun SettingsRoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit, enabled: Boolean = true) =
     androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) {
-        NuvioRoundButton(icon, label, onClick, enabled = enabled)
+        NuvioRoundButton(icon, label, onClick, enabled = enabled, size = settingsRoundSize())
     }
 
 /** Settings → Calendar. */

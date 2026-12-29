@@ -51,7 +51,7 @@ internal fun AmbientModeSettingsCard(
             checked = settings.enabled,
             onToggle = { viewModel.setEnabled(!settings.enabled) }
         )
-        if (settings.enabled) {
+        SettingsUnder(stringResource(R.string.ambient_mode_title), shown = settings.enabled) {
             SettingsToggleRow(
                 title = stringResource(R.string.ambient_mode_music_title),
                 subtitle = stringResource(R.string.ambient_mode_music_subtitle),
@@ -75,7 +75,7 @@ internal fun AmbientModeSettingsCard(
             if (!settings.usePhotos) {
                 SettingsActionRow(
                     title = stringResource(R.string.ambient_mode_catalogs),
-                    subtitle = stringResource(R.string.ambient_mode_catalogs_subtitle),
+                    subtitle = stringResource(if (uiState.catalogs.isEmpty()) R.string.setting_need_catalogs else R.string.ambient_mode_catalogs_subtitle),
                     value = if (selectedCatalogs.isEmpty()) {
                         stringResource(R.string.ambient_mode_catalogs_default)
                     } else {

@@ -2210,9 +2210,6 @@
     <string name="about_update_channel_subtitle">Pilih jenis pembaruan aplikasi yang diterima</string>
     <string name="update_channel_stable">Stabil</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Pilih jenis pembaruan yang ingin Anda terima</string>
-    <string name="update_channel_stable_description">Ditujukan untuk penggunaan sehari-hari.</string>
-    <string name="update_channel_beta_description">Pembaruan awal yang mungkin berisi bug, merusak fitur, atau berperilaku tak terduga.</string>
     <string name="support_nuvio_name">Dukung Nuvio</string>
     <string name="licenses_attributions_section_ui">PUSTAKA UI</string>
     <string name="licenses_attributions_haze_title">Haze 1.7.2</string>

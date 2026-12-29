@@ -108,7 +108,7 @@ internal fun PlaybackSubtitlesSection(
         onToggle = { onUpdate { setSubtitleHdrStyleEnabled(!style.hdrStyleEnabled) } },
         enabled = enabled
     )
-    if (style.hdrStyleEnabled) {
+    SettingsUnder(stringResource(R.string.sub_hdr_style), shown = style.hdrStyleEnabled) {
         ColorSettingsItem(
             title = stringResource(R.string.sub_hdr_text_color),
             currentColor = Color(style.hdrTextColor),
@@ -142,7 +142,7 @@ internal fun PlaybackSubtitlesSection(
         onToggle = { onUpdate { setUseLibass(!settings.useLibass) } },
         enabled = enabled
     )
-    if (settings.useLibass) {
+    SettingsUnder(stringResource(R.string.sub_libass), shown = settings.useLibass) {
         SettingsActionRow(
             title = stringResource(R.string.sub_libass_render_mode),
             subtitle = if (settings.effectiveTunnelingEnabled)

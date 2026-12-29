@@ -92,7 +92,7 @@ import com.nuvio.tv.mobile.mobilePipDrag
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.music.InAppMusic
-import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.PageChoice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.NuTubeWindowPicture
 import com.nuvio.tv.youtube.NuTubeBackground
@@ -383,15 +383,17 @@ private fun BoxScope.PipArrow(icon: ImageVector, dx: Int, dy: Int, edge: Alignme
     }
 }
 
-/** Settings → nuTube: how big the window is. Each press steps to the next size. */
+/** Settings → nuTube: how big the window is. */
 @Composable
 internal fun PipSizeSettingRow() {
     val context = LocalContext.current
     LaunchedEffect(Unit) { PipWindow.load(context) }
-    SettingsActionRow(
-        title = stringResource(R.string.pip_size_title),
-        subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.pip_size_sub, R.string.pip_size_sub_touch)),
-        value = stringResource(PipWindow.size.label),
-        onClick = { PipWindow.saveSize(context, PipSize.entries[(PipWindow.size.ordinal + 1) % PipSize.entries.size]) }
+    PageChoice(
+        label = stringResource(R.string.pip_size_title),
+        description = stringResource(com.nuvio.tv.mobile.touchHint(R.string.pip_size_sub, R.string.pip_size_sub_touch)),
+        options = PipSize.entries,
+        selected = PipWindow.size,
+        optionLabel = { stringResource(it.label) },
+        onSelect = { PipWindow.saveSize(context, it) }
     )
 }

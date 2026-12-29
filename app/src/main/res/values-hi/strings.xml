@@ -1064,9 +1064,6 @@
     <string name="about_update_channel_subtitle">"चुनें कि आपको किस तरह के ऐप अपडेट मिलें"</string>
     <string name="update_channel_stable">"स्थिर"</string>
     <string name="update_channel_beta">"बीटा"</string>
-    <string name="update_channel_dialog_subtitle">"चुनें कि आपको किस तरह के अपडेट चाहिए"</string>
-    <string name="update_channel_stable_description">"रोज़ाना इस्तेमाल के लिए।"</string>
-    <string name="update_channel_beta_description">"शुरुआती अपडेट जिनमें बग हो सकते हैं, सुविधाएँ टूट सकती हैं या अजीब बर्ताव हो सकता है।"</string>
     <string name="support_nuvio_name">"Nuvio का समर्थन करें"</string>
     <string name="about_licenses_attributions">"लाइसेंस और श्रेय"</string>
     <string name="licenses_attributions_title">"लाइसेंस और श्रेय"</string>

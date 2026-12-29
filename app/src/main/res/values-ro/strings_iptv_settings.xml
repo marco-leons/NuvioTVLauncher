@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Deschiderea Live TV pornește canalul vizionat ultima dată în fereastra de previzualizare"</string>
     <string name="iptv_settings_start_in_full_screen">"Pornește pe tot ecranul"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Prima dată când deschizi Live TV după pornirea aplicației, ultimul tău canal se redă pe tot ecranul"</string>
-    <string name="iptv_settings_moving_around">"Navigare"</string>
     <string name="iptv_settings_simple_live_tv">"Live TV simplu"</string>
     <string name="iptv_settings_simple_live_tv_description">"În timp ce vizionezi Live TV, OK deschide Canale recente. Apasă OK din nou pentru Ghidul TV."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK deschide pe tot ecranul"</string>

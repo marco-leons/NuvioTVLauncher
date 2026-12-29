@@ -77,9 +77,6 @@ internal fun LayoutHomeLayoutSection(
         }
     }
 
-    // The phone has its own layout, which isn't scaled.
-    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows()
-
     if (uiState.selectedLayout == HomeLayout.MODERN) {
         SettingsToggleRow(
             title = stringResource(R.string.layout_hero_landing),
@@ -87,12 +84,14 @@ internal fun LayoutHomeLayoutSection(
             checked = uiState.modernHeroLandingEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetModernHeroLandingEnabled(!uiState.modernHeroLandingEnabled)) }
         )
-        if (uiState.modernHeroLandingEnabled) SettingsToggleRow(
-            title = stringResource(R.string.layout_hero_landing_centred_row),
-            subtitle = stringResource(R.string.layout_hero_landing_centred_row_sub),
-            checked = uiState.heroLandingCentredRowEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetHeroLandingCentredRowEnabled(!uiState.heroLandingCentredRowEnabled)) }
-        )
+        SettingsUnder(stringResource(R.string.layout_hero_landing), shown = uiState.modernHeroLandingEnabled) {
+            SettingsToggleRow(
+                title = stringResource(R.string.layout_hero_landing_centred_row),
+                subtitle = stringResource(R.string.layout_hero_landing_centred_row_sub),
+                checked = uiState.heroLandingCentredRowEnabled,
+                onToggle = { onEvent(LayoutSettingsEvent.SetHeroLandingCentredRowEnabled(!uiState.heroLandingCentredRowEnabled)) }
+            )
+        }
         SettingsToggleRow(
             title = stringResource(R.string.layout_fullscreen_hero_backdrop),
             subtitle = stringResource(R.string.layout_fullscreen_hero_backdrop_sub),
@@ -121,8 +120,8 @@ internal fun LayoutHomeLayoutSection(
             checked = uiState.heroSectionEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetHeroSectionEnabled(!uiState.heroSectionEnabled)) }
         )
-        if (uiState.heroSectionEnabled && LocalNarrowMenu.current) HeroCatalogsRow(uiState, onEvent)
-        else if (uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
+        SettingsUnder(stringResource(R.string.layout_show_hero), shown = uiState.heroSectionEnabled && uiState.availableCatalogs.isNotEmpty()) {
+            if (LocalNarrowMenu.current) return@SettingsUnder HeroCatalogsRow(uiState, onEvent)
             Text(
                 text = stringResource(R.string.layout_hero_catalogs),
                 style = MaterialTheme.typography.labelLarge,
@@ -159,11 +158,14 @@ internal fun LayoutHomeLayoutSection(
             }
         }
     }
+
+    // The phone has its own layout, which isn't scaled.
+    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows()
 }
 
 /** Which catalogs the banner shows, picked from a list. */
 @Composable
-private fun HeroCatalogsRow(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+internal fun HeroCatalogsRow(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
     if (uiState.availableCatalogs.isEmpty()) return
     var open by remember { mutableStateOf(false) }
     val chosen = uiState.availableCatalogs.map { it.key }.filter { it in uiState.heroCatalogKeys }
@@ -304,8 +306,9 @@ internal fun LayoutSidebarSection(
         checked = uiState.modernSidebarEnabled,
         onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(!uiState.modernSidebarEnabled)) }
     )
-    if (uiState.modernSidebarEnabled || touch) {
-        if (!touch && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
+    val modern = stringResource(R.string.layout_modern_sidebar)
+    SettingsUnder(modern, shown = uiState.modernSidebarEnabled && !touch) {
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_modern_sidebar_blur),
                 subtitle = stringResource(R.string.layout_modern_sidebar_blur_sub),
@@ -313,13 +316,14 @@ internal fun LayoutSidebarSection(
                 onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarBlurEnabled(!uiState.modernSidebarBlurEnabled)) }
             )
         }
-        if (!touch) SettingsToggleRow(
+        SettingsToggleRow(
             title = stringResource(R.string.layout_hide_floating_pill),
             subtitle = stringResource(R.string.layout_hide_floating_pill_sub),
             checked = uiState.sidebarCollapsedByDefault,
             onToggle = { onEvent(LayoutSettingsEvent.SetSidebarCollapsed(!uiState.sidebarCollapsedByDefault)) }
         )
-    } else {
+    }
+    SettingsUnder(modern, shown = !uiState.modernSidebarEnabled && !touch, whileOn = false) {
         SettingsToggleRow(
             title = stringResource(R.string.layout_collapse_sidebar),
             subtitle = stringResource(R.string.layout_collapse_sidebar_sub),

@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Otvorenie Live TV spustí kanál, ktorý ste sledovali naposledy, v okne náhľadu"</string>
     <string name="iptv_settings_start_in_full_screen">"Začať na celú obrazovku"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Pri prvom otvorení Live TV po spustení aplikácie sa váš posledný kanál prehrá na celú obrazovku"</string>
-    <string name="iptv_settings_moving_around">"Pohyb"</string>
     <string name="iptv_settings_simple_live_tv">"Jednoduché Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Pri sledovaní Live TV otvorí OK nedávne kanály. Stlačte OK znova pre TV sprievodcu."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK otvorí celú obrazovku"</string>

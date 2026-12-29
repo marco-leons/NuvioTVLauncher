@@ -1,159 +1,98 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.activity.ComponentActivity
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.findActivity
 import com.nuvio.tv.updater.UpdateChannel
+import com.nuvio.tv.updater.UpdateUiState
 import com.nuvio.tv.updater.UpdateViewModel
 
+/** The app's own updates, on the About page. */
 @Composable
-internal fun UpdateChannelSettings(
-    initialFocusRequester: FocusRequester?,
-    modifier: Modifier = Modifier
-) {
-    val context = LocalContext.current
-    val viewModel: UpdateViewModel = hiltViewModel(context.findActivity() as ComponentActivity) // The side menu's settings are in a window of their own
+internal fun UpdateSettings(initialFocusRequester: FocusRequester?, modifier: Modifier = Modifier) {
+    val viewModel: UpdateViewModel = hiltViewModel(LocalContext.current.findActivity() as ComponentActivity) // The side menu's settings are in a window of their own
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    var showChannelDialog by rememberSaveable { mutableStateOf(false) }
-    val privateTester = BuildConfig.NUVIO_CHANNEL == "test"
-    val firstRow = if (initialFocusRequester != null) modifier.focusRequester(initialFocusRequester) else modifier
-    val channelName = when (state.updateChannel) {
-        UpdateChannel.STABLE -> stringResource(R.string.update_channel_stable)
-        UpdateChannel.BETA -> stringResource(R.string.update_channel_beta)
-    }
+    LaunchedEffect(Unit) { viewModel.consumeFeedbackMessage() } // What an earlier visit's check found
+    UpdateRows(
+        state,
+        first = if (initialFocusRequester != null) modifier.focusRequester(initialFocusRequester) else modifier,
+        onChannel = viewModel::setUpdateChannel,
+        onCheck = { viewModel.checkForUpdates(force = true, showNoUpdateFeedback = true) },
+        onAutoInstall = viewModel::setAutoInstallEnabled,
+        onNotice = viewModel::setAutoInstallNoticeEnabled,
+        onBanner = viewModel::setUpdateBannerEnabled,
+        onOptimize = viewModel::setOptimizeDuringInstall
+    )
+}
 
+/** Which updates, looking for one now, and how they get in. The check tells how it went in its own row. */
+@Composable
+internal fun UpdateRows(
+    state: UpdateUiState,
+    first: Modifier,
+    onChannel: (UpdateChannel) -> Unit,
+    onCheck: () -> Unit,
+    onAutoInstall: (Boolean) -> Unit,
+    onNotice: (Boolean) -> Unit,
+    onBanner: (Boolean) -> Unit,
+    onOptimize: (Boolean) -> Unit
+) {
+    val privateTester = BuildConfig.NUVIO_CHANNEL == "test"
     if (!privateTester) {
+        val beta = state.updateChannel == UpdateChannel.BETA
         SettingsActionRow(
             title = stringResource(R.string.about_update_channel_title),
-            subtitle = stringResource(R.string.about_update_channel_subtitle),
-            value = channelName,
-            onClick = { showChannelDialog = true },
-            modifier = firstRow
+            subtitle = stringResource(R.string.setting_about_channel),
+            onClick = { onChannel(if (beta) UpdateChannel.STABLE else UpdateChannel.BETA) },
+            modifier = first,
+            mark = { PairMark(stringResource(R.string.update_channel_stable), stringResource(R.string.update_channel_beta), beta) }
         )
     }
-
-    SettingsToggleRow(
-        title = stringResource(R.string.about_update_banner_title),
-        subtitle = stringResource(R.string.about_update_banner_subtitle),
-        checked = state.updateBannerEnabled,
-        modifier = if (privateTester) firstRow else Modifier,
-        onToggle = {
-            viewModel.setUpdateBannerEnabled(!state.updateBannerEnabled)
-        }
-    )
-
-    if (state.optimizeDuringInstallSupported) {
-        SettingsToggleRow(
-            title = stringResource(R.string.about_update_optimize_install_title),
-            subtitle = stringResource(R.string.about_update_optimize_install_subtitle),
-            checked = state.optimizeDuringInstall,
-            onToggle = {
-                viewModel.setOptimizeDuringInstall(!state.optimizeDuringInstall)
-            }
-        )
-    }
-
-    if (state.autoInstallSupported) {
-        SettingsToggleRow(
-            title = stringResource(R.string.about_update_auto_install_title),
-            subtitle = stringResource(R.string.about_update_auto_install_subtitle),
-            checked = state.autoInstallEnabled,
-            onToggle = {
-                viewModel.setAutoInstallEnabled(!state.autoInstallEnabled)
-            }
-        )
-        if (state.autoInstallEnabled) {
-            SettingsToggleRow(
-                title = stringResource(R.string.about_update_auto_install_notice_title),
-                subtitle = stringResource(R.string.about_update_auto_install_notice_subtitle),
-                checked = state.autoInstallNoticeEnabled,
-                onToggle = {
-                    viewModel.setAutoInstallNoticeEnabled(!state.autoInstallNoticeEnabled)
-                }
-            )
-        }
-    }
-
     SettingsActionRow(
         title = stringResource(R.string.about_check_updates),
         subtitle = stringResource(R.string.about_check_updates_subtitle),
-        trailingIcon = Icons.AutoMirrored.Filled.OpenInNew,
-        onClick = {
-            viewModel.checkForUpdates(force = true, showNoUpdateFeedback = true)
-        }
+        value = when {
+            state.isChecking -> stringResource(R.string.update_checking)
+            state.feedbackMessage != null -> state.feedbackMessage
+            state.isUpdateAvailable -> stringResource(R.string.update_found)
+            else -> null
+        },
+        end = RowEnd.NOTHING,
+        onClick = { if (!state.isChecking) onCheck() },
+        modifier = if (privateTester) first else Modifier
     )
 
-    if (showChannelDialog) {
-        UpdateChannelPicker(
-            selected = state.updateChannel,
-            onSelect = viewModel::setUpdateChannel,
-            onDismiss = { showChannelDialog = false }
-        )
+    val auto = stringResource(R.string.about_update_auto_install_title)
+    if (state.autoInstallSupported) {
+        SettingsToggleRow(auto, stringResource(R.string.about_update_auto_install_subtitle), state.autoInstallEnabled, { onAutoInstall(!state.autoInstallEnabled) })
+        SettingsUnder(auto, shown = state.autoInstallEnabled) {
+            SettingsToggleRow(
+                stringResource(R.string.about_update_auto_install_notice_title), stringResource(R.string.about_update_auto_install_notice_subtitle),
+                state.autoInstallNoticeEnabled, { onNotice(!state.autoInstallNoticeEnabled) }
+            )
+        }
     }
-}
+    // With them installed by themselves there is nothing to offer.
+    @Composable
+    fun Banner() = SettingsToggleRow(
+        stringResource(R.string.about_update_banner_title), stringResource(R.string.about_update_banner_subtitle),
+        state.updateBannerEnabled, { onBanner(!state.updateBannerEnabled) }
+    )
+    if (state.autoInstallSupported) SettingsUnder(auto, shown = !state.autoInstallEnabled, whileOn = false) { Banner() } else Banner()
 
-@Composable
-internal fun UpdateChannelPicker(
-    selected: UpdateChannel,
-    onSelect: (UpdateChannel) -> Unit,
-    onDismiss: () -> Unit
-) {
-    var confirmBeta by rememberSaveable { mutableStateOf(false) }
-    if (confirmBeta) {
-        ConfirmDeleteDialog(
-            title = stringResource(R.string.update_channel_confirm_title),
-            message = stringResource(R.string.update_channel_confirm_message),
-            confirmLabel = stringResource(R.string.update_channel_confirm_action),
-            onDismiss = onDismiss,
-            onConfirm = {
-                onSelect(UpdateChannel.BETA)
-                onDismiss()
-            }
-        )
-    } else {
-        SettingsSingleChoiceDialog(
-            title = stringResource(R.string.about_update_channel_title),
-            subtitle = stringResource(R.string.update_channel_dialog_subtitle),
-            options = listOf(
-                SettingsPickerOption(
-                    value = UpdateChannel.STABLE,
-                    title = stringResource(R.string.update_channel_stable),
-                    description = stringResource(R.string.update_channel_stable_description)
-                ),
-                SettingsPickerOption(
-                    value = UpdateChannel.BETA,
-                    title = stringResource(R.string.update_channel_beta),
-                    description = stringResource(R.string.update_channel_beta_description)
-                )
-            ),
-            selectedValue = selected,
-            onOptionSelected = { channel ->
-                if (channel == UpdateChannel.BETA && selected != channel) {
-                    confirmBeta = true
-                } else {
-                    onSelect(channel)
-                    onDismiss()
-                }
-            },
-            onDismiss = onDismiss,
-            width = 500.dp,
-            maxHeight = 320.dp
-        )
-    }
+    if (state.optimizeDuringInstallSupported) SettingsToggleRow(
+        stringResource(R.string.about_update_optimize_install_title), stringResource(R.string.about_update_optimize_install_subtitle),
+        state.optimizeDuringInstall, { onOptimize(!state.optimizeDuringInstall) }
+    )
 }

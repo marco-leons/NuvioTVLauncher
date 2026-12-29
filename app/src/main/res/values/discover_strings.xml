@@ -34,6 +34,7 @@
     <string name="discover_use_ratings_sub">Ratings you gave on your trackers become thumbs here: 9 or 10 is love, 6 to 8 like, 1 to 4 not for me. A thumb you press in Nuvio always wins.</string>
     <string name="discover_thumb_from">From %1$s</string>
     <string name="discover_your_thumbs">Your Thumbs</string>
+    <string name="discover_your_thumbs_none">Nothing rated yet. Give a title a thumb up or down first.</string>
     <plurals name="discover_your_thumbs_sub">
         <item quantity="one">%1$d title rated. Open to change or undo</item>
         <item quantity="other">%1$d titles rated. Open to change or undo</item>

@@ -259,7 +259,7 @@ fun rememberPinnedPages(): PinnedPages {
     val labels by repo.labels.collectAsState()
     val menuNames by remember { LauncherMenuNames.names(context) }.collectAsState()
     val names by produceState(initialValue = emptyMap<String, String>(), pinned, labels, menuNames) {
-        value = pinned.associateWith { pkg -> menuNames[pkg] ?: repo.menuApp(pkg)?.label ?: pkg }
+        value = pinned.associateWith { pkg -> menuNames[pkg] ?: repo.menuApp(pkg)?.label ?: if (':' in pkg) context.getString(R.string.side_menu_app_folder) else pkg } // No package name has a ':', an app folder's id does
     }
     return remember(pinned, names) { PinnedPages(pinned, names, repo, context.applicationContext) }
 }

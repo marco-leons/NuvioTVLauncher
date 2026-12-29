@@ -435,9 +435,6 @@
     <string name="about_check_updates_subtitle">הורדת הגרסה האחרונה</string>
     <string name="update_channel_stable">יציב</string>
     <string name="update_channel_beta">בטא</string>
-    <string name="update_channel_dialog_subtitle">בחירת סוג העדכונים הרצוי לקבלה</string>
-    <string name="update_channel_stable_description">מיועד לשימוש יומיומי.</string>
-    <string name="update_channel_beta_description">עדכונים מוקדמים שעלולים לכלול תקלות, לפגוע בתכונות או להתנהג בצורה לא צפויה.</string>
     <string name="about_privacy_policy">מדיניות פרטיות</string>
     <string name="about_privacy_policy_subtitle">צפייה במדיניות הפרטיות שלנו</string>
     <string name="support_nuvio_name">תמיכה ב-Nuvio</string>

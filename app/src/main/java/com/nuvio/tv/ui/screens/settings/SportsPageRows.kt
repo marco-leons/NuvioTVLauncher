@@ -15,6 +15,8 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Timer
 import androidx.compose.material.icons.filled.Tune
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -113,19 +115,42 @@ internal fun SportsTeamsGroup(viewModel: SportsViewModel, onTeams: (arrange: Boo
 
 /** Scores, the game cards and which channel plays. */
 @Composable
-internal fun SportsWatchingGroup(viewModel: SportsViewModel) {
+internal fun SportsWatchingGroup(viewModel: SportsViewModel) = Column(verticalArrangement = Arrangement.spacedBy(settingsGroupGap())) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
     fun update(t: (SportsSettings) -> SportsSettings) = viewModel.repo.updateSettings(t)
     var dialog by remember { mutableStateOf<String?>(null) }
     val close = { dialog = null }
-    SettingsGroupCard(title = stringResource(R.string.sportsui_settings_watching)) {
+    // What the Sports page itself shows and how it looks; then the scores; then what opens a game.
+    SettingsGroupCard(title = stringResource(R.string.settings_group_page)) {
+        SettingsToggleRow(
+            stringResource(R.string.sportsui_sx_t_video_window_in_sports),
+            stringResource(R.string.sportsui_sx_t_games_play_in_a_window_on_the_sports_page),
+            s.videoWindow,
+            { update { it.copy(videoWindow = !it.videoWindow) } }
+        )
+        PageChoice(
+            label = stringResource(R.string.mui_sports_card_design),
+            description = stringResource(R.string.mui_sports_card_design_hint),
+            options = listOf("gradient", "split"),
+            selected = s.cardDesign,
+            optionLabel = { stringResource(if (it == "split") R.string.mui_sports_card_split else R.string.mui_sports_card_gradient) },
+            onSelect = { v -> update { it.copy(cardDesign = v) } }
+        )
+        SettingsToggleRow(
+            stringResource(R.string.sportsui_sx_t_only_games_on_my_channels),
+            stringResource(R.string.sportsui_sx_t_leaves_out_games_none_of_your_channels_show_games),
+            s.onlyOnMyChannels,
+            { update { it.copy(onlyOnMyChannels = !it.onlyOnMyChannels) } }
+        )
+    }
+    SettingsGroupCard(title = stringResource(R.string.settings_group_scores)) {
         SettingsToggleRow(
             stringResource(R.string.sportsui_sx_t_hide_scores),
             stringResource(R.string.sportsui_sx_t_for_when_you_re_watching_on_catch_up_or),
             s.hideScores,
             { update { it.copy(hideScores = !it.hideScores) } }
         )
-        if (!s.hideScores) {
+        SettingsUnder(stringResource(R.string.sportsui_sx_t_hide_scores), shown = !s.hideScores, whileOn = false) {
             SettingsActionRow(
                 title = stringResource(R.string.iptv_sports_score_delay),
                 subtitle = stringResource(R.string.iptv_sports_score_delay_hint),
@@ -134,16 +159,11 @@ internal fun SportsWatchingGroup(viewModel: SportsViewModel) {
                 onClick = { dialog = "scoreDelay" }
             )
         }
-        val designs = listOf(
-            "gradient" to stringResource(R.string.mui_sports_card_gradient),
-            "split" to stringResource(R.string.mui_sports_card_split)
-        )
-        SettingsActionRow(
-            title = stringResource(R.string.mui_sports_card_design),
-            subtitle = stringResource(R.string.mui_sports_card_design_hint),
-            value = designs.firstOrNull { it.first == s.cardDesign }?.second ?: stringResource(R.string.mui_sports_card_gradient),
-            leadingIcon = Icons.Default.Tune,
-            onClick = { update { it.copy(cardDesign = designs[(designs.indexOfFirst { d -> d.first == it.cardDesign } + 1).mod(designs.size)].first) } }
+        SettingsToggleRow(
+            stringResource(R.string.sportsui_sx_t_score_pop_ups_while_watching),
+            stringResource(R.string.sportsui_sx_t_when_the_game_you_re_watching_full_screen_scores),
+            s.goalPopups,
+            { update { it.copy(goalPopups = !it.goalPopups) } }
         )
         SettingsToggleRow(
             stringResource(R.string.sportsui_sx_t_score_on_the_info_bar),
@@ -151,7 +171,7 @@ internal fun SportsWatchingGroup(viewModel: SportsViewModel) {
             s.scoreOnInfoBar,
             { update { it.copy(scoreOnInfoBar = !it.scoreOnInfoBar) } }
         )
-        if (s.scoreOnInfoBar) {
+        SettingsUnder(stringResource(R.string.sportsui_sx_t_score_on_the_info_bar), shown = s.scoreOnInfoBar) {
             SettingsToggleRow(
                 stringResource(R.string.sportsui_sx_t_game_card_on_the_info_panel),
                 stringResource(R.string.sportsui_sx_t_shows_the_game_s_card_in_the_top_right),
@@ -165,23 +185,13 @@ internal fun SportsWatchingGroup(viewModel: SportsViewModel) {
             s.pinnedScores,
             { update { it.copy(pinnedScores = !it.pinnedScores) } }
         )
+    }
+    SettingsGroupCard(title = stringResource(R.string.sportsui_settings_watching)) {
         SettingsToggleRow(
-            stringResource(R.string.sportsui_sx_t_score_pop_ups_while_watching),
-            stringResource(R.string.sportsui_sx_t_when_the_game_you_re_watching_full_screen_scores),
-            s.goalPopups,
-            { update { it.copy(goalPopups = !it.goalPopups) } }
-        )
-        SettingsToggleRow(
-            stringResource(R.string.sportsui_sx_t_video_window_in_sports),
-            stringResource(R.string.sportsui_sx_t_games_play_in_a_window_on_the_sports_page),
-            s.videoWindow,
-            { update { it.copy(videoWindow = !it.videoWindow) } }
-        )
-        SettingsToggleRow(
-            stringResource(R.string.sportsui_sx_t_only_games_on_my_channels),
-            stringResource(R.string.sportsui_sx_t_leaves_out_games_none_of_your_channels_show_games),
-            s.onlyOnMyChannels,
-            { update { it.copy(onlyOnMyChannels = !it.onlyOnMyChannels) } }
+            stringResource(R.string.iptv_sports_best_channel_first),
+            stringResource(R.string.iptv_sports_best_channel_first_hint),
+            s.bestChannelFirst,
+            { update { it.copy(bestChannelFirst = !it.bestChannelFirst) } }
         )
         SettingsToggleRow(
             stringResource(R.string.iptv_sports_include_hidden_groups),
@@ -189,19 +199,13 @@ internal fun SportsWatchingGroup(viewModel: SportsViewModel) {
             s.includeHiddenGroups,
             { update { it.copy(includeHiddenGroups = !it.includeHiddenGroups) } }
         )
-        SettingsToggleRow(
-            stringResource(R.string.iptv_sports_best_channel_first),
-            stringResource(R.string.iptv_sports_best_channel_first_hint),
-            s.bestChannelFirst,
-            { update { it.copy(bestChannelFirst = !it.bestChannelFirst) } }
-        )
         SettingsActionRow(
             title = stringResource(R.string.iptv_sports_autoplay),
             subtitle = stringResource(R.string.iptv_sports_autoplay_hint),
             value = stringResource(s.gameAutoplay.titleResource()),
             onClick = { dialog = "gameAutoplay" },
         )
-        if (s.gameAutoplay == SportsAutoplayMode.CHECK) {
+        SettingsUnder(stringResource(R.string.iptv_sports_autoplay), shown = s.gameAutoplay == SportsAutoplayMode.CHECK, whileOn = null) {
             SettingsActionRow(
                 title = stringResource(R.string.iptv_sports_autoplay_limit),
                 subtitle = stringResource(R.string.iptv_sports_autoplay_limit_hint),

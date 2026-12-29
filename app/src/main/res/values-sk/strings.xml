@@ -2810,9 +2810,6 @@
     <string name="about_update_channel_subtitle">Vyberte typ aktualizácií aplikácie, ktoré chcete prijímať</string>
     <string name="update_channel_stable">Stabilný</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Vyberte typ aktualizácií, ktoré chcete prijímať</string>
-    <string name="update_channel_stable_description">Určené na každodenné používanie.</string>
-    <string name="update_channel_beta_description">Skoršie aktualizácie, ktoré môžu obsahovať chyby, nefunkčné funkcie alebo sa správať neočakávane.</string>
     <string name="advanced_player_stats_hud_subtitle">Zobraziť tlačidlo v informáciách o streame na zapnutie/vypnutie živých údajov o CPU, pamäti, vyrovnávacej pamäti, dátovom toku a teplote počas prehrávania</string>
     <string name="profile_copy_settings_label">Kopírovať nastavenia</string>
     <string name="profile_copy_settings_setup_title">Nastavenia profilu</string>

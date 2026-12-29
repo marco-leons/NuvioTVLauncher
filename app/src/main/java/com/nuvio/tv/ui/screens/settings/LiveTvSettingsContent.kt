@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Backup
-import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Folder
 import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Home
@@ -587,25 +586,27 @@ internal fun LiveTvSettingsContent(
                         modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm)
                     )
                     if (onDemandStatus.loading) LoadingLine(onDemandStatus.message ?: context.getString(R.string.iptv_settings_importing_movies_and_series))
-                    SubHeading(context.getString(R.string.iptv_settings_providers))
-                    SettingsActionRow(
-                        context.getString(R.string.iptv_settings_update_movies_series_now),
-                        onDemandStatus.message ?: if (onDemandHas) context.getString(R.string.iptv_settings_imported_updates_once_a_day_by_itself) else context.getString(R.string.iptv_settings_nothing_imported_yet),
-                        onClick = { viewModel.onDemand.refreshNow() }
-                    )
-                    // One switch per Xtream login (logins added before On Demand start switched off).
-                    playlists.filter { it.hasVod }.forEach { pl ->
-                        SettingsToggleRow(
-                            context.getString(R.string.iptv_settings_movies_series_from_1_s, pl.name),
-                            if (pl.importVod) context.getString(R.string.iptv_settings_included) else context.getString(R.string.iptv_settings_not_included_switch_on_to_import_this_provider),
-                            pl.importVod,
-                            { viewModel.savePlaylist(pl.copy(importVod = !pl.importVod, vodSwitchSet = true)) }
+                    SettingsPart(R.string.iptv_settings_providers) {
+                        SettingsActionRow(
+                            context.getString(R.string.iptv_settings_update_movies_series_now),
+                            onDemandStatus.message ?: if (onDemandHas) context.getString(R.string.iptv_settings_imported_updates_once_a_day_by_itself) else context.getString(R.string.iptv_settings_nothing_imported_yet),
+                            onClick = { viewModel.onDemand.refreshNow() }
                         )
+                        // One switch per Xtream login (logins added before On Demand start switched off).
+                        playlists.filter { it.hasVod }.forEach { pl ->
+                            SettingsToggleRow(
+                                context.getString(R.string.iptv_settings_movies_series_from_1_s, pl.name),
+                                if (pl.importVod) context.getString(R.string.iptv_settings_included) else context.getString(R.string.iptv_settings_not_included_switch_on_to_import_this_provider),
+                                pl.importVod,
+                                { viewModel.savePlaylist(pl.copy(importVod = !pl.importVod, vodSwitchSet = true)) }
+                            )
+                        }
                     }
                     LiveTvBrowsingRows(s, ::update)
                     SettingsActionRow(
-                        context.getString(R.string.iptv_settings_show_hidden_categories), context.getString(R.string.iptv_settings_brings_back_every_on_demand_category_you_hid),
-                        "${user.vodHiddenCategories.size}", onClick = {
+                        context.getString(R.string.iptv_settings_show_hidden_categories),
+                        context.getString(if (user.vodHiddenCategories.isEmpty()) R.string.setting_need_hidden_category else R.string.iptv_settings_brings_back_every_on_demand_category_you_hid),
+                        "${user.vodHiddenCategories.size}", enabled = user.vodHiddenCategories.isNotEmpty(), onClick = {
                             confirm(context.getString(R.string.iptv_settings_show_hidden_categories_2), context.getString(R.string.iptv_settings_every_on_demand_category_you_hid_comes_back), context.getString(R.string.iptv_settings_show)) { viewModel.clearVodHidden() }
                         }
                     )
@@ -660,7 +661,7 @@ internal fun LiveTvSettingsContent(
                         value = clockModes(context).firstOrNull { it.first == s.clockMode }?.second ?: context.getString(R.string.iptv_settings_with_player_controls),
                         onClick = { dialog = LiveDialog.ClockMode }
                     )
-                    if (s.clockMode == "always") {
+                    SettingsUnder(context.getString(R.string.iptv_settings_show_clock), shown = s.clockMode == "always", whileOn = null) {
                         SettingsActionRow(
                             title = context.getString(R.string.iptv_settings_clock_position),
                             subtitle = context.getString(R.string.iptv_settings_which_corner_of_the_screen),
@@ -745,12 +746,14 @@ internal fun LiveTvSettingsContent(
                         value = frameRateModes(context).firstOrNull { it.first == s.frameRateMode }?.second ?: context.getString(R.string.playback_afr_off),
                         onClick = { dialog = LiveDialog.FrameRate }
                     )
-                    if (s.frameRateMode != "OFF" && !com.nuvio.tv.mobile.rememberIsPhoneDevice()) SettingsToggleRow(
-                        context.getString(R.string.playback_resolution_matching),
-                        context.getString(R.string.playback_resolution_matching_sub),
-                        s.matchResolution,
-                        { update { it.copy(matchResolution = !it.matchResolution) } }
-                    )
+                    SettingsUnder(context.getString(R.string.iptv_settings_match_frame_rate), shown = s.frameRateMode != "OFF" && !com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+                        SettingsToggleRow(
+                            context.getString(R.string.playback_resolution_matching),
+                            context.getString(R.string.playback_resolution_matching_sub),
+                            s.matchResolution,
+                            { update { it.copy(matchResolution = !it.matchResolution) } }
+                        )
+                    }
                     SubHeading(context.getString(R.string.iptv_settings_pause_catch_up))
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_pause_and_rewind_live_tv),
@@ -758,27 +761,24 @@ internal fun LiveTvSettingsContent(
                         s.timeshiftEnabled,
                         { update { it.copy(timeshiftEnabled = !it.timeshiftEnabled) } }
                     )
-                    if (s.timeshiftEnabled) SettingsToggleRow(
-                        context.getString(R.string.iptv_settings_rewind_anytime),
-                        context.getString(R.string.iptv_settings_full_screen_channels_keep_a_rolling_recording_so),
-                        s.rewindAlways,
-                        { update { it.copy(rewindAlways = !it.rewindAlways) } }
-                    )
-                    if (s.timeshiftEnabled) {
+                    SettingsUnder(context.getString(R.string.iptv_settings_pause_and_rewind_live_tv), shown = s.timeshiftEnabled) {
+                        SettingsToggleRow(
+                            context.getString(R.string.iptv_settings_rewind_anytime),
+                            context.getString(R.string.iptv_settings_full_screen_channels_keep_a_rolling_recording_so),
+                            s.rewindAlways,
+                            { update { it.copy(rewindAlways = !it.rewindAlways) } }
+                        )
                         // Longer buffers when recordings go to a USB drive (far more room).
                         val onDrive = s.recordingStorage.isNotEmpty()
                         // 10 minutes by default: Fire TV Sticks and similar have little free space.
                         val lengths = if (onDrive) listOf(10, 15, 30, 60, 120, 240) else listOf(10, 15, 30, 60, 120)
-                        SettingsActionRow(
-                            title = context.getString(R.string.iptv_settings_keep_up_to),
-                            subtitle = context.getString(R.string.iptv_settings_how_far_back_you_can_go_saved_to),
-                            value = context.getString(R.string.iptv_settings_buffer_estimate, context.resources.getQuantityString(R.plurals.iptv_settings_minutes_short, s.timeshiftMinutes, s.timeshiftMinutes), (s.timeshiftMinutes * 35).let { mb -> if (mb >= 1000) context.getString(R.string.iptv_settings_1f_gb, mb / 1024f) else context.getString(R.string.iptv_settings_1_s_mb, mb) }),
-                            onClick = {
-                                update { st ->
-                                    val i = lengths.indexOf(st.timeshiftMinutes)
-                                    st.copy(timeshiftMinutes = lengths[if (i < 0) 1 else (i + 1) % lengths.size])
-                                }
-                            }
+                        PageChoice(
+                            label = context.getString(R.string.iptv_settings_keep_up_to),
+                            description = context.getString(R.string.iptv_settings_how_far_back_you_can_go_saved_to),
+                            options = lengths,
+                            selected = s.timeshiftMinutes,
+                            optionLabel = { m -> context.getString(R.string.iptv_settings_buffer_estimate, context.resources.getQuantityString(R.plurals.iptv_settings_minutes_short, m, m), (m * 35).let { mb -> if (mb >= 1000) context.getString(R.string.iptv_settings_1f_gb, mb / 1024f) else context.getString(R.string.iptv_settings_1_s_mb, mb) }) },
+                            onSelect = { m -> update { it.copy(timeshiftMinutes = m) } }
                         )
                     }
                     SettingsToggleRow(
@@ -933,7 +933,7 @@ internal fun LiveTvSettingsContent(
                             }
                         }
                     )
-                    if (homeRowOn) {
+                    SettingsUnder(stringResource(R.string.iptv_settings_live_tv_row_on_the_home_screen), shown = homeRowOn) {
                         SettingsActionRow(
                             title = context.getString(R.string.iptv_settings_channels_in_the_row),
                             subtitle = context.getString(R.string.iptv_settings_which_channels_appear_favorites_recently_watched_or_one),
@@ -1054,7 +1054,7 @@ internal fun LiveTvSettingsContent(
                         if (hasPin) context.getString(R.string.iptv_settings_parental_controls_are_on) else context.getString(R.string.iptv_settings_turns_parental_controls_on),
                         onClick = { pinWrong = false; dialog = if (hasPin) LiveDialog.PinCheck else LiveDialog.PinNew }
                     )
-                    if (hasPin) {
+                    SettingsUnder(stringResource(R.string.iptv_settings_parental_controls), shown = hasPin) {
                         SettingsToggleRow(
                             context.getString(R.string.iptv_settings_lock_adult_content_automatically),
                             context.getString(R.string.iptv_settings_locks_groups_and_categories_with_names_like_adult),
@@ -1200,7 +1200,6 @@ internal fun LiveTvSettingsContent(
                                 title = context.getString(R.string.iptv_network_location),
                                 subtitle = context.getString(R.string.iptv_network_location_description),
                                 value = if (networkConfig.awaySelected) awayLabel else homeLabel,
-                                trailingIcon = Icons.Default.ExpandMore,
                                 onClick = { if (!switchingNetworkLocation) withLogins { pickingNetworkLocation = true } }
                             )
                         }

@@ -106,11 +106,11 @@ fun AboutSettingsContent(
                 .weight(1f),
             title = null
         ) {
-            Box(modifier = Modifier.fillMaxSize()) {
+            Box(modifier = Modifier.fillSettingsPage()) {
                 CompositionLocalProvider(LocalBringIntoViewSpec provides aboutBringIntoViewSpec) {
                     Column(
                         modifier = Modifier
-                            .fillMaxSize()
+                            .fillSettingsPage()
                             .verticalScroll(aboutScrollState),
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -137,7 +137,7 @@ fun AboutSettingsContent(
                             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xxs))
 
                             if (AppFeaturePolicy.inAppUpdatesEnabled) {
-                                UpdateChannelSettings(initialFocusRequester, modifier = firstRowModifier)
+                                UpdateSettings(initialFocusRequester, modifier = firstRowModifier)
                             }
 
                             SettingsActionRow(

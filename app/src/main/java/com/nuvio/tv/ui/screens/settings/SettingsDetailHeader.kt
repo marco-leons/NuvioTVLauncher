@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
@@ -16,6 +17,10 @@ import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
+
+/** The bold name over every page of Settings, in the side menu too. */
+@Composable
+internal fun settingsTitleStyle(): TextStyle = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.Bold)
 
 /** The title and line at the top of a Settings page. */
 @Composable
@@ -37,7 +42,7 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
                     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
-                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
+                    style = settingsTitleStyle(),
                     color = NuvioTheme.colors.TextPrimary,
                     modifier = Modifier.spokenHeading()
                 )
@@ -59,7 +64,7 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
                     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
-                    style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
+                    style = settingsTitleStyle(),
                     color = NuvioTheme.colors.TextPrimary,
                     modifier = Modifier.spokenHeading()
                 )
@@ -79,7 +84,7 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = sidebarLabelText(title), // the nuTube page's "nu" as in the side menu
                     inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = settingsTitleStyle(),
                     color = NuvioTheme.colors.TextPrimary,
                     modifier = Modifier.spokenHeading()
                 )

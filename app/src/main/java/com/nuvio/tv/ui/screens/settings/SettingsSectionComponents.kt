@@ -17,7 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.runtime.Composable
@@ -67,7 +67,7 @@ internal fun SettingsCollapsibleSection(
             value = sectionState(expanded),
             onClick = onToggle,
             leadingIcon = icon,
-            trailingIcon = if (expanded) Icons.Default.ExpandMore else Icons.AutoMirrored.Filled.KeyboardArrowRight,
+            trailingIcon = foldIcon(expanded),
             modifier = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier,
             onFocused = onFocused
         )
@@ -80,10 +80,13 @@ internal fun SettingsCollapsibleSection(
     }
 }
 
-/** Whether a section is open, as its row says it. The narrow panel says so for an open one only. */
+/** Whether a section is open, as its row says it. The narrow panel leaves that to [foldIcon]. */
 @Composable
 internal fun sectionState(open: Boolean): String? =
-    if (open) stringResource(R.string.layout_open) else stringResource(R.string.layout_closed).takeUnless { com.nuvio.tv.ui.components.LocalNarrowMenu.current }
+    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) null else stringResource(if (open) R.string.layout_open else R.string.layout_closed)
+
+/** The mark on a row that folds its settings out under it, and in again. A › opens a page of its own. */
+internal fun foldIcon(open: Boolean) = if (open) Icons.Default.ExpandLess else Icons.Default.ExpandMore
 
 @Composable
 internal fun SettingsSectionLabel(
@@ -175,7 +178,7 @@ internal fun SettingsResetButton(
     modifier: Modifier = Modifier,
     onFocused: () -> Unit = {}
 ) {
-    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) return NarrowSettingsRow(text, onClick, modifier)
+    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) return NarrowSettingsRow(text, onClick, modifier, end = RowEnd.NOTHING)
     val flat = settingsRowsAreSoft()
     val shape = if (flat) settingsRowShape() else RoundedCornerShape(SettingsPillRadius)
     Button( // theme-check: ok: a Settings row, drawn in the chosen Settings style

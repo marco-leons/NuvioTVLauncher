@@ -41,27 +41,29 @@ internal fun CalendarSettingsGroups(first: Modifier = Modifier) = Column(vertica
         "BE" to R.string.iptv_settings_country_be, "SE" to R.string.iptv_settings_country_se, "NO" to R.string.iptv_settings_country_no, "DK" to R.string.iptv_settings_country_dk, "FI" to R.string.iptv_settings_country_fi, "BR" to R.string.iptv_settings_country_br,
         "MX" to R.string.iptv_settings_country_mx, "AR" to R.string.iptv_settings_country_ar, "IN" to R.string.iptv_settings_india, "JP" to R.string.iptv_settings_country_jp, "KR" to R.string.iptv_settings_country_kr, "ZA" to R.string.iptv_settings_country_za
     )
-    SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_on_home)) {
-        SettingsToggleRow(
-            stringResource(R.string.iptv_settings_new_episode_cards),
-            stringResource(R.string.iptv_settings_new_episode_cards_subtitle),
-            s.calendarNewEpisodeCards,
-            { update { it.copy(calendarNewEpisodeCards = !it.calendarNewEpisodeCards) } },
+    SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_the_calendar)) {
+        PageChoice(
+            label = stringResource(R.string.iptv_side_menu_opens_in),
+            description = stringResource(R.string.iptv_side_menu_the_list_by_day_a_week_or_a),
+            options = listOf("LIST", "WEEK", "MONTH"),
+            selected = s.calendarView,
+            optionLabel = { stringResource(when (it) { "MONTH" -> R.string.calendar_view_month; "WEEK" -> R.string.iptv_calendar_view_week; else -> R.string.calendar_view_agenda }) },
+            onSelect = { v -> update { it.copy(calendarView = v) } },
             modifier = first
         )
-        SettingsToggleRow(
-            stringResource(R.string.iptv_settings_your_shows_in_upcoming_row),
-            stringResource(R.string.iptv_settings_your_shows_in_upcoming_row_subtitle),
-            s.calendarUpcomingRow,
-            { update { it.copy(calendarUpcomingRow = !it.calendarUpcomingRow) } }
+        PageChoice(
+            label = stringResource(R.string.iptv_side_menu_picking_an_episode_in_your_guide),
+            description = stringResource(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your),
+            options = listOf("LIVE", "PAGE"),
+            selected = if (s.calendarOkAction == "PAGE") "PAGE" else "LIVE",
+            optionLabel = { stringResource(if (it == "PAGE") R.string.iptv_calendar_show_page else R.string.iptv_calendar_live_tv_options) },
+            onSelect = { v -> update { it.copy(calendarOkAction = v) } }
         )
-    }
-    SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_the_calendar)) {
         SettingsToggleRow(
-            stringResource(R.string.iptv_settings_games_for_teams_you_follow),
-            stringResource(R.string.iptv_settings_games_for_teams_you_follow_subtitle),
-            s.calendarSports,
-            { update { it.copy(calendarSports = !it.calendarSports) } }
+            stringResource(R.string.iptv_calendar_unwatched_only),
+            stringResource(R.string.setting_about_unwatched),
+            s.calendarHideWatched,
+            { update { it.copy(calendarHideWatched = !it.calendarHideWatched) } }
         )
         SettingsToggleRow(
             stringResource(R.string.iptv_settings_hide_spoilers),
@@ -69,38 +71,11 @@ internal fun CalendarSettingsGroups(first: Modifier = Modifier) = Column(vertica
             s.calendarHideSpoilers,
             { update { it.copy(calendarHideSpoilers = !it.calendarHideSpoilers) } }
         )
-        SettingsActionRow(
-            title = stringResource(R.string.iptv_side_menu_opens_in),
-            subtitle = stringResource(R.string.iptv_side_menu_the_list_by_day_a_week_or_a),
-            value = when (s.calendarView) { "MONTH" -> stringResource(R.string.calendar_view_month); "WEEK" -> stringResource(R.string.iptv_calendar_view_week); else -> stringResource(R.string.calendar_view_agenda) },
-            onClick = {
-                update {
-                    it.copy(calendarView = when (it.calendarView) { "MONTH" -> "LIST"; "WEEK" -> "MONTH"; else -> "WEEK" })
-                }
-            }
-        )
-        SettingsActionRow(
-            title = stringResource(R.string.iptv_side_menu_picking_an_episode_in_your_guide),
-            subtitle = stringResource(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your),
-            value = if (s.calendarOkAction == "PAGE") stringResource(R.string.iptv_calendar_show_page) else stringResource(R.string.iptv_calendar_live_tv_options),
-            onClick = { update { it.copy(calendarOkAction = if (it.calendarOkAction == "PAGE") "LIVE" else "PAGE") } }
-        )
-        var savedOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-        SettingsActionRow(
-            title = stringResource(R.string.iptv_side_menu_saved_channels),
-            subtitle = stringResource(R.string.iptv_side_menu_channels_you_told_the_calendar_to_use_for),
-            value = stringResource(R.string.app_action_open),
-            onClick = { savedOpen = true }
-        )
-        if (savedOpen) com.nuvio.tv.livetv.calendar.CalendarSavedChannelsDialog(onDismiss = { savedOpen = false })
-        SettingsActionRow(
-            title = stringResource(R.string.iptv_settings_your_country),
-            subtitle = stringResource(R.string.iptv_settings_your_country_subtitle),
-            value = countries.firstOrNull { it.first == s.calendarCountry }?.let { stringResource(it.second) } ?: s.calendarCountry,
-            onClick = {
-                val i = countries.indexOfFirst { it.first == s.calendarCountry }
-                update { it.copy(calendarCountry = countries[(i + 1) % countries.size].first) }
-            }
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_games_for_teams_you_follow),
+            stringResource(R.string.iptv_settings_games_for_teams_you_follow_subtitle),
+            s.calendarSports,
+            { update { it.copy(calendarSports = !it.calendarSports) } }
         )
         SettingsToggleRow(
             stringResource(R.string.iptv_settings_airing_today_leave_out_news),
@@ -109,13 +84,49 @@ internal fun CalendarSettingsGroups(first: Modifier = Modifier) = Column(vertica
             { update { it.copy(calendarSkipNewsTalk = !it.calendarSkipNewsTalk) } }
         )
     }
-    SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_your_shows)) {
+    SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_on_home)) {
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_new_episode_cards),
+            stringResource(R.string.iptv_settings_new_episode_cards_subtitle),
+            s.calendarNewEpisodeCards,
+            { update { it.copy(calendarNewEpisodeCards = !it.calendarNewEpisodeCards) } }
+        )
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_your_shows_in_upcoming_row),
+            stringResource(R.string.iptv_settings_your_shows_in_upcoming_row_subtitle),
+            s.calendarUpcomingRow,
+            { update { it.copy(calendarUpcomingRow = !it.calendarUpcomingRow) } }
+        )
+    }
+    SettingsGroupCard(title = stringResource(R.string.settings_group_shows_channels)) {
+        var pickingCountry by remember { mutableStateOf(false) }
+        SettingsActionRow(
+            title = stringResource(R.string.iptv_settings_your_country),
+            subtitle = stringResource(R.string.iptv_settings_your_country_subtitle),
+            value = countries.firstOrNull { it.first == s.calendarCountry }?.let { stringResource(it.second) } ?: s.calendarCountry,
+            onClick = { pickingCountry = true }
+        )
+        if (pickingCountry) SettingsSingleChoiceDialog(
+            title = stringResource(R.string.iptv_settings_your_country),
+            options = countries.map { SettingsPickerOption(it.first, stringResource(it.second)) },
+            selectedValue = s.calendarCountry,
+            onOptionSelected = { v -> update { it.copy(calendarCountry = v) }; pickingCountry = false },
+            onDismiss = { pickingCountry = false }
+        )
+        var savedOpen by remember { mutableStateOf(false) }
+        SettingsActionRow(
+            title = stringResource(R.string.iptv_side_menu_saved_channels),
+            subtitle = stringResource(R.string.iptv_side_menu_channels_you_told_the_calendar_to_use_for),
+            onClick = { savedOpen = true }
+        )
+        if (savedOpen) com.nuvio.tv.livetv.calendar.CalendarSavedChannelsDialog(onDismiss = { savedOpen = false })
         SettingsActionRow(
             title = stringResource(R.string.iptv_settings_look_up_all_shows_again),
             subtitle = if (state.loading) stringResource(R.string.iptv_settings_looking_up) else
                 stringResource(R.string.iptv_settings_shows_on_your_calendar, state.showCount) + " · " +
                     stringResource(if (follows.size == 1) R.string.iptv_settings_bell_rung else R.string.iptv_settings_bells_rung, follows.size) +
                     if (hiddenShows.isNotEmpty()) " · " + stringResource(R.string.iptv_settings_hidden_count, hiddenShows.size) else "",
+            end = RowEnd.NOTHING,
             onClick = {
                 calendar.refresh(force = true)
                 LiveTvNotice.show(lookingUpAgainNotice)

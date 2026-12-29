@@ -433,9 +433,6 @@
     <string name="about_check_updates_subtitle">Baixar a versão mais recente</string>
     <string name="update_channel_stable">Estável</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Escolha o tipo de atualização que você quer receber</string>
-    <string name="update_channel_stable_description">Versão segura para usar no dia a dia.</string>
-    <string name="update_channel_beta_description">Versão antecipada que pode ter erros, falhas ou se comportar de forma inesperada.</string>
     <string name="about_privacy_policy">Política de Privacidade</string>
     <string name="about_privacy_policy_subtitle">Ler nossa política de privacidade</string>
     <string name="support_nuvio_name">Apoiar o Nuvio</string>

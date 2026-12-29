@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What a setting does, in full (SettingAbout.kt): shown when OK is held on it. -->
+<resources>
+    <string name="setting_about_now">Set to: %1$s</string>
+    <string name="setting_about_while_on">Only counts while %1$s is on.</string>
+    <string name="setting_about_while_off">Only counts while %1$s is off.</string>
+    <string name="setting_need_own_player">Only in Nuvio\'s own player</string>
+    <string name="setting_need_hidden_apps">Nothing is hidden. Hold OK on an app to hide it.</string>
+    <string name="setting_need_genres">Open Discover once to load the genres</string>
+    <string name="setting_need_debrid">Add a service\'s key first</string>
+    <string name="setting_need_badges">Import badges first</string>
+    <string name="setting_need_catalogs">Add an add-on with catalogs first</string>
+    <string name="setting_about_while_value">Depends on what %1$s is set to.</string>
+    <string name="setting_about_hold">Hold OK for more</string>
+    <!-- Appearance -->
+    <string name="setting_about_custom_color">Mix a color of your own for everything that lights up: the highlight, switches, buttons and progress bars.</string>
+    <string name="setting_about_black">Makes the background fully black. An OLED screen turns those pixels off, which saves power and looks deeper.</string>
+    <string name="setting_about_font">The font of all text in the app. The list shows each font as it looks.</string>
+    <string name="setting_about_language">The language of the app, whatever language this device is in. It changes after the app starts again.</string>
+    <string name="setting_about_icon">The app\'s icon and banner on your device\'s home screen. Changing it closes the app for a moment.</string>
+    <!-- Home -->
+    <string name="setting_about_home_layout">How Home is built. Modern has large artwork of the highlighted title above the rows, Classic has rows under a banner, and Grid shows posters in a grid.</string>
+    <string name="setting_about_backdrop">The artwork of the highlighted title fills the whole screen behind the rows, instead of only the top right.</string>
+    <string name="setting_about_banner">A large banner with featured titles at the top of Home. Pick which catalogs it takes them from with Banner Catalogs.</string>
+    <string name="setting_about_ratings">Shows the overall rating beside a title\'s year and length. Ratings from MDBList have their own settings under Integrations.</string>
+    <string name="setting_about_apps_background">What is behind Home while an app is highlighted: a glow in your theme\'s colors, the app\'s own artwork, your own picture, or nothing.</string>
+    <!-- Live TV -->
+    <string name="setting_about_live_info">The panel at the top of the guide that tells about the highlighted show: its title, times and description.</string>
+    <string name="setting_about_live_preview">A small video at the top of the guide with the channel you are on, so you keep watching while you look for something else.</string>
+    <string name="setting_about_live_last">When you open Live TV, the channel you watched last starts by itself in the preview window.</string>
+    <!-- Recordings -->
+    <string name="setting_about_record_early">Starts recording this long before the show does, for channels that run ahead of the guide.</string>
+    <string name="setting_about_record_late">Keeps recording this long after the show should end, so the last minutes aren\'t cut off when it runs late.</string>
+    <!-- Sports -->
+    <string name="setting_about_hide_scores">Leaves out every score, on the Sports page, in the guide and in reminders, so a game you still want to watch isn\'t spoiled.</string>
+    <string name="setting_about_only_my_channels">Only shows games that are on one of your own channels. Off: every game is there, also the ones you can\'t watch.</string>
+    <string name="setting_about_sports_video">Keeps what you were watching playing in a small window while you look through the games.</string>
+    <string name="setting_about_remind_teams">Reminds you before every game of a team you follow, without setting a reminder for each game.</string>
+    <string name="setting_about_scoring_alerts">Tells you when a team you follow scores, wherever you are in the app.</string>
+    <!-- On Demand -->
+    <string name="setting_about_sort">The order movies and series are in when you open a group. You can still sort a group differently on the page itself.</string>
+    <string name="setting_about_merge">A title your provider has more than once, in another quality or language, becomes one tile. You pick the version when you play it.</string>
+    <string name="setting_about_play_direct">OK on a title from your provider plays it at once, instead of showing the list with streams from your add-ons too.</string>
+    <!-- Calendar -->
+    <string name="setting_about_calendar_opens">What OK does on an episode that is also in your TV guide: go to the page of the show, or show the channels it is on.</string>
+    <string name="setting_about_unwatched">Leaves out episodes you have already seen, so only what is still to watch is on the calendar.</string>
+    <string name="setting_about_news">Daily news and talk shows, which would otherwise fill every day of the calendar.</string>
+    <!-- nuTube -->
+    <string name="setting_about_nutube_sign_in">Sign in for your own subscriptions, playlists and history. Without it nuTube still works, with general suggestions.</string>
+    <string name="setting_about_nutube_preview">Plays a video in its tile when you stay on it for a moment: with sound, without, or not at all.</string>
+    <string name="setting_about_nutube_next">When a video ends, the next one from your list or the suggestions starts by itself.</string>
+    <string name="setting_about_nutube_shorts">Leaves Shorts out of Home, your subscriptions and search.</string>
+    <string name="setting_about_nutube_seen">Leaves videos you have already watched out of the lists.</string>
+    <!-- Downloads -->
+    <string name="setting_about_dl_movies">The folder for movies and episodes, whether they come from On Demand, an add-on or a debrid service. A USB drive works too.</string>
+    <!-- About -->
+    <string name="setting_about_channel">Stable is meant for everyday use. Beta gives you new things early, sometimes several times a day, but those versions can crash or break something. When you go back to Stable you may have to wait for the next Stable version.</string>
+    <string name="setting_need_hidden_category">No category is hidden</string>
+</resources>

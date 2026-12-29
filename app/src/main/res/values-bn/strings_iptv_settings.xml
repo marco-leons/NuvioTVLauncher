@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Live TV খুললে প্রিভিউ উইন্ডোতে আপনার শেষ দেখা চ্যানেল চালু হয়"</string>
     <string name="iptv_settings_start_in_full_screen">"ফুলস্ক্রিনে শুরু করুন"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"অ্যাপ শুরু করার পর প্রথমবার Live TV খুললে আপনার শেষ চ্যানেল ফুলস্ক্রিনে প্লে হয়"</string>
-    <string name="iptv_settings_moving_around">"ঘোরাঘুরি"</string>
     <string name="iptv_settings_simple_live_tv">"সহজ Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Live TV দেখার সময় OK চাপলে সাম্প্রতিক চ্যানেল খোলে। TV গাইডের জন্য আবার OK চাপুন।"</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK ফুলস্ক্রিন খোলে"</string>

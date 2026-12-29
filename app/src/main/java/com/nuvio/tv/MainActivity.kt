@@ -151,7 +151,6 @@ import com.nuvio.tv.ui.util.LocalFastHorizontalNavigationEnabled
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
 import com.nuvio.tv.updater.UpdateViewModel
 import dagger.hilt.android.AndroidEntryPoint
-import java.util.Locale
 import javax.inject.Inject
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -1409,7 +1408,6 @@ open class MainActivity : ComponentActivity() {
                         onDismissOptimizedInstallNotice = updateViewModel::dismissOptimizedInstallNotice,
                         onDismissUnknownSources = updateViewModel::dismissUnknownSourcesDialog,
                         onOpenUnknownSources = updateViewModel::openUnknownSourcesSettings,
-                        onFeedbackShown = updateViewModel::consumeFeedbackMessage,
                         // No update banners over the player, Multiview or the first-run setup.
                         overlaysAllowed = currentRoute?.startsWith("player/") != true &&
                             currentRoute != Screen.LiveTvMultiview.route && currentRoute != Screen.SportsMultiview.route &&

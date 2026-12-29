@@ -14,7 +14,6 @@ import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Build
 import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
@@ -24,10 +23,7 @@ import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
-import androidx.compose.material.icons.filled.Title
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.ViewModule
-import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,22 +47,16 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.setup.LauncherSetupWizardPrefs
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppNameMode
-import com.nuvio.tv.core.apps.AppNameModeStore
 import com.nuvio.tv.core.apps.AppTileShape
-import com.nuvio.tv.core.apps.AppTileShapeStore
-import com.nuvio.tv.core.apps.AppsRowVisibility
 import com.nuvio.tv.core.apps.AppsBackdropMode
-import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.AppsRowSize
-import com.nuvio.tv.core.apps.rememberAppsRowSize
-import com.nuvio.tv.core.apps.rememberAppNameMode
-import com.nuvio.tv.core.apps.rememberAppTileShape
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
 import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
 import com.nuvio.tv.launcher.NowPlayingControl
 import com.nuvio.tv.launcher.NowPlayingControls
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -89,18 +79,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var leaveKeysToTv by remember { mutableStateOf(com.nuvio.tv.core.launcher.LauncherKeyFilter.leavesKeysToTv(context)) }
     // Folding sections, as in Layout: all closed when the page opens. A list so it survives a dialog or rotation.
     var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
-
-    var appsRowShown by remember { mutableStateOf(AppsRowVisibility.shown(context)) }
-    val tileShape = rememberAppTileShape()
-    val menuShape = rememberAppTileShape(menu = true)
-    val nameMode = rememberAppNameMode()
-    val rowSize = rememberAppsRowSize()
-    remember(context) { com.nuvio.tv.core.apps.AppsRowOrientation.ensureLoaded(context) }
-    val rowOrientation by com.nuvio.tv.core.apps.AppsRowOrientation.value.collectAsState()
-    // Which tile style is being picked: false the Home row, true the Apps page and panel; null none.
-    var pickingStyleFor by remember { mutableStateOf<Boolean?>(null) }
-    AppsRowBackdropStore.ensureLoaded(context)
-    val background by AppsRowBackdropStore.mode.collectAsState()
 
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
@@ -127,9 +105,9 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         )
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
         val scroll = rememberScrollState()
-        Box(Modifier.fillMaxSize()) {
+        Box(Modifier.fillSettingsPage()) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(scroll).padding(bottom = 24.dp),
+            modifier = Modifier.fillSettingsPage().verticalScroll(scroll).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
         @Composable
@@ -162,86 +140,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         )
 
         if (!movedToPage()) Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
-        // Per profile, unlike hiding the row in Layout → Home Content (shared by profiles that use the main add-ons).
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_apps_row_shown),
-            icon = Icons.Default.Apps,
-            description = stringResource(R.string.launcher_settings_apps_row_shown_desc),
-            checked = appsRowShown,
-            onToggle = {
-                appsRowShown = !appsRowShown
-                AppsRowVisibility.set(context, appsRowShown)
-            }
-        )
-        HiddenAppsSettingsRow() // Fork: apps hidden from Home, the Apps page or the gear panel
-        PageRow(
-            label = stringResource(R.string.launcher_settings_tile_style),
-            icon = Icons.Default.ViewModule,
-            description = stringResource(R.string.launcher_settings_tile_style_desc),
-            value = tileShape.label(),
-            chevron = true,
-            onClick = { pickingStyleFor = false }
-        )
-        PageRow(
-            label = stringResource(R.string.launcher_settings_menu_tile_style),
-            icon = Icons.Default.Apps,
-            description = stringResource(R.string.launcher_settings_menu_tile_style_desc),
-            value = menuShape.label(),
-            chevron = true,
-            onClick = { pickingStyleFor = true }
-        )
-        if (tileShape.usesIcon && tileShape != AppTileShape.PILL) {
-            PageChoice(
-                label = stringResource(R.string.launcher_settings_app_names),
-                icon = Icons.Default.Title,
-                description = stringResource(R.string.launcher_settings_app_names_desc),
-                options = AppNameMode.values().toList(),
-                selected = nameMode,
-                optionLabel = { it.label() },
-                onSelect = { AppNameModeStore.set(context, it) }
-            )
-        }
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_size),
-            icon = Icons.Default.PhotoSizeSelectLarge,
-            description = stringResource(R.string.launcher_settings_row_size_desc),
-            options = AppsRowSize.values().toList(),
-            selected = rowSize,
-            optionLabel = { it.label() },
-            onSelect = { AppsRowSize.set(context, it) }
-        )
-        // Landscape or portrait tiles, apart from the posters' landscape mode.
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_orientation),
-            icon = Icons.Default.ViewModule,
-            description = stringResource(R.string.launcher_settings_row_orientation_desc),
-            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
-            selected = rowOrientation,
-            optionLabel = {
-                stringResource(
-                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
-                )
-            },
-            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
-        )
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_app_background),
-            icon = Icons.Default.Wallpaper,
-            description = stringResource(
-                when (background) {
-                    AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
-                    AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
-                    AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
-                    AppsBackdropMode.NONE -> R.string.launcher_settings_background_none_desc
-                }
-            ),
-            options = AppsBackdropMode.values().toList(),
-            selected = background,
-            optionLabel = { it.label() },
-            // Only the choice changes here; the picture is picked from its own row below, when asked.
-            onSelect = { AppsRowBackdropStore.setMode(context, it) }
-        )
-        AppsWallpaperAndIconRows()
+            AppsSettingsRows()
         }
 
         Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
@@ -388,17 +287,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         }
         }
     }
-
-    pickingStyleFor?.let { menu ->
-        AppTileStyleDialog(
-            title = stringResource(if (menu) R.string.launcher_settings_menu_tile_style else R.string.launcher_settings_tile_style),
-            options = TILE_STYLES,
-            selected = if (menu) menuShape else tileShape,
-            label = { it.label() },
-            onSelect = { AppTileShapeStore.set(context, it, menu); pickingStyleFor = null },
-            onDismiss = { pickingStyleFor = null }
-        )
-    }
 }
 
 /** The order the Tile style row steps through. */
@@ -493,12 +381,15 @@ internal fun <T> PageChoice(
     optionLabel: @Composable (T) -> String,
     onSelect: (T) -> Unit,
     icon: ImageVector? = null,
-    description: String? = null
+    description: String? = null,
+    modifier: Modifier = Modifier
 ) {
+    if (rowOnPage(label)) return
     val index = options.indexOf(selected).coerceAtLeast(0)
     fun step(by: Int) {
         if (options.isNotEmpty()) onSelect(options[(index + by + options.size) % options.size])
     }
+    if (LocalNarrowMenu.current) return NarrowSettingsSteps(label, optionLabel(selected), modifier, about = description) { by, _ -> step(by) }
     SettingsActionRow(
         title = label,
         subtitle = description,
@@ -506,8 +397,8 @@ internal fun <T> PageChoice(
         onClick = { step(1) },
         leadingIcon = icon,
         // The ‹ › around the value are the arrows; the row's own › would be a third.
-        trailingIcon = NoArrow,
-        modifier = Modifier.onPreviewKeyEvent { event ->
+        end = RowEnd.NOTHING,
+        modifier = modifier.onPreviewKeyEvent { event ->
             if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
             when (event.key) {
                 Key.DirectionLeft -> { step(-1); true }
@@ -518,5 +409,3 @@ internal fun <T> PageChoice(
     )
 }
 
-/** Draws nothing: takes the place of the settings row's trailing arrow. */
-private val NoArrow = ImageVector.Builder("NoArrow", 1.dp, 1.dp, 1f, 1f).build()

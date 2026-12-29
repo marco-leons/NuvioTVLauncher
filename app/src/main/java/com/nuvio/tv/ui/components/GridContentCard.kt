@@ -109,6 +109,7 @@ fun GridContentCard(
 
     Column(
         modifier = modifier
+            .settingSpot(SettingSpot.HOME_POSTERS)
             .width(landscapeCardWidth)
             .recompositionHighlighter()
     ) {

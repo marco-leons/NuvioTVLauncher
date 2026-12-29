@@ -177,7 +177,7 @@ class UpdateViewModel @Inject constructor(
                                 if (error is NoEligibleUpdateException) {
                                     noUpdateFeedback(channel)
                                 } else {
-                                    error.message ?: context.getString(R.string.update_error_check_failed)
+                                    context.getString(R.string.update_error_check_failed)
                                 }
                             } else {
                                 null

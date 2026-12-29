@@ -2117,9 +2117,6 @@
     <string name="about_update_channel_subtitle">"எந்த வகைச் செயலிப் புதுப்பிப்புகளைப் பெற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="update_channel_stable">"நிலையானது"</string>
     <string name="update_channel_beta">"பீட்டா"</string>
-    <string name="update_channel_dialog_subtitle">"எந்த வகைப் புதுப்பிப்புகள் வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
-    <string name="update_channel_stable_description">"அன்றாடப் பயன்பாட்டிற்கானது."</string>
-    <string name="update_channel_beta_description">"பிழைகள் இருக்கக்கூடிய, அம்சங்கள் உடையக்கூடிய அல்லது எதிர்பாராமல் நடக்கக்கூடிய ஆரம்பகாலப் புதுப்பிப்புகள்."</string>
     <string name="support_nuvio_name">"Nuvio ஐ ஆதரிக்கவும்"</string>
     <string name="licenses_attributions_section_ui">"UI நூலகங்கள்"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>

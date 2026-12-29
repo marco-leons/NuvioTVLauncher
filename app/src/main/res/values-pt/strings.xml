@@ -342,7 +342,6 @@
     <string name="about_check_updates_subtitle">"Transferir a versão mais recente"</string>
     <string name="update_channel_stable">"Estável"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_stable_description">"Destinado ao uso diário."</string>
     <string name="about_privacy_policy">"Política de Privacidade"</string>
     <string name="about_privacy_policy_subtitle">"Ver a nossa política de privacidade"</string>
     <string name="support_nuvio_name">"Apoiar o Nuvio"</string>
@@ -2622,8 +2621,6 @@
     <string name="about_update_auto_install_subtitle">"Transferir novas versões em segundo plano e instalá-las enquanto o dispositivo está inativo"</string>
     <string name="about_update_auto_install_notice_subtitle">"Mostrar um aviso no arranque seguinte depois de a aplicação se atualizar"</string>
     <string name="about_update_optimize_install_subtitle">"Primeiro arranque mais rápido após uma atualização, mas a aplicação fecha durante cerca de um minuto enquanto instala. Desative para usar o ecrã de instalação do Android"</string>
-    <string name="update_channel_dialog_subtitle">"Escolha o tipo de atualizações que quer receber"</string>
-    <string name="update_channel_beta_description">"Atualizações antecipadas que podem conter erros, avariar funcionalidades ou comportar-se de forma inesperada."</string>
     <string name="about_supporters_contributors_subtitle">"Apoie o projeto e veja os créditos da comunidade"</string>
     <string name="about_licenses_attributions_subtitle">"Fontes de dados, agradecimentos e licenças Android"</string>
     <string name="licenses_attributions_subtitle">"Fornecedores de dados, créditos de serviços e licenças de reprodução Android usados pelo Nuvio Launcher."</string>

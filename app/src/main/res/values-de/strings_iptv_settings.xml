@@ -268,7 +268,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Beim Öffnen von Live-TV startet der zuletzt gesehene Sender im Vorschaufenster"</string>
     <string name="iptv_settings_start_in_full_screen">"Im Vollbild starten"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Wenn du Live-TV nach dem App-Start zum ersten Mal öffnest, läuft dein letzter Sender im Vollbild"</string>
-    <string name="iptv_settings_moving_around">"Navigation"</string>
     <string name="iptv_settings_simple_live_tv">"Einfaches Live-TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Beim Live-TV öffnet OK die zuletzt gesehenen Sender. Drücke erneut OK, um den TV-Programmführer zu öffnen."</string>
     <string name="iptv_simple_live_tv_guide">"TV-Programmführer"</string>

@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.SettingSpot
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.sports.nowAndNext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -79,7 +81,7 @@ internal fun MuiSportsSidePanel(
             val other = rememberWindowShow(vm, now)
             val channelName = match?.channel?.name ?: matches.values.asSequence().flatten().firstOrNull { it.channel.key == playingKey }?.channel?.name
                 ?: other?.channel?.name
-            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
+            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).settingSpot(SettingSpot.SPORTS_VIDEO)) {
                 MuiSportsVideo(vm, Modifier.fillMaxSize())
                 if (channelName != null) PlayingChip(channelName, Modifier.align(Alignment.TopStart).padding(10.dp))
             }

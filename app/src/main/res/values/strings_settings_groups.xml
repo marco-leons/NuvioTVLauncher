@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The names of the cards a page's settings are grouped in (docs/SETTINGS.md). -->
+    <string name="settings_group_page">The Page</string>
+    <string name="settings_group_scores">Scores</string>
+    <string name="settings_group_guide_shows">Shows in the Guide</string>
+    <string name="settings_group_in_guide">In the Guide</string>
+    <string name="settings_group_changing_channels">Changing Channels</string>
+    <string name="settings_group_lists_over">Lists Over the Video</string>
+    <string name="settings_group_info_bar">Info Bar</string>
+    <string name="settings_group_recording_times">Recording Times</string>
+    <string name="settings_group_commercials">Commercials</string>
+    <string name="settings_group_services">Services</string>
+    <string name="settings_group_storage">Storage</string>
+    <string name="settings_group_apps_page">App Tiles</string>
+    <string name="settings_group_apps_home">Apps on Home</string>
+    <string name="settings_group_shows_channels">Where Your Shows Air</string>
+    <string name="panel_look_app">The App</string>
+    <!-- Shorter names for the settings beside a page (PANEL_NAMES). -->
+    <string name="panel_name_ok_on_episode">OK on an Episode</string>
+    <string name="panel_name_leave_out_news">Leave Out News and Talk Shows</string>
+    <string name="panel_apps_orientation">Tile Shape</string>
+    <string name="panel_name_next_video">Play the Next Video</string>
+</resources>

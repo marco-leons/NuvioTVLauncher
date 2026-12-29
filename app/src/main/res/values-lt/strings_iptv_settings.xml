@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Atidarius Live TV, peržiūros lange paleidžiamas paskutinis jūsų žiūrėtas kanalas"</string>
     <string name="iptv_settings_start_in_full_screen">"Pradėti per visą ekraną"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Pirmą kartą atidarius Live TV po programos paleidimo, paskutinis jūsų kanalas leidžiamas per visą ekraną"</string>
-    <string name="iptv_settings_moving_around">"Judėjimas"</string>
     <string name="iptv_settings_simple_live_tv">"Paprastas Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Žiūrint tiesioginę TV, OK atidaro neseniai žiūrėtus kanalus. Dar kartą paspauskite OK, kad atidarytumėte TV gidą."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK atidaro visą ekraną"</string>

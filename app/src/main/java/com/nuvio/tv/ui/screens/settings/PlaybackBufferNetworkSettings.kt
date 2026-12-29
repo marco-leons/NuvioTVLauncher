@@ -105,7 +105,7 @@ internal fun PlaybackBufferNetworkSection(
         checked = settings.parallelNetworkEnabled,
         onToggle = { onUpdate { setParallelNetworkEnabled(!settings.parallelNetworkEnabled) } }
     )
-    if (settings.parallelNetworkEnabled) {
+    SettingsUnder(stringResource(R.string.playback_net_custom), shown = settings.parallelNetworkEnabled) {
         ParallelNetworkControls(settings = settings, updateMemory = updateMemory)
     }
 }
@@ -359,7 +359,7 @@ private fun ParallelNetworkControls(
         onToggle = { updateMemory { setUseParallelConnections(!settings.useParallelConnections) } }
     )
 
-    if (settings.useParallelConnections) {
+    SettingsUnder(stringResource(R.string.playback_net_parallel), shown = settings.useParallelConnections) {
         SliderSettingsItem(
             title = stringResource(R.string.playback_net_connection_count),
             subtitle = stringResource(R.string.playback_net_connection_count_sub),

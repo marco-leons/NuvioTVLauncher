@@ -419,9 +419,6 @@
     <string name="about_check_updates_subtitle">A legújabb verzió letöltése</string>
     <string name="update_channel_stable">Stabil</string>
     <string name="update_channel_beta">Béta</string>
-    <string name="update_channel_dialog_subtitle">Válaszd ki, milyen frissítéseket szeretnél kapni</string>
-    <string name="update_channel_stable_description">Mindennapi használatra javasolt.</string>
-    <string name="update_channel_beta_description">Korai frissítések, amelyek hibásak lehetnek, elronthatnak egyes funkciókat, vagy váratlanul viselkedhetnek.</string>
     <string name="about_privacy_policy">Adatvédelmi irányelvek</string>
     <string name="about_privacy_policy_subtitle">Adatvédelmi irányelvek megtekintése</string>
     <string name="support_nuvio_name">Nuvio támogatása</string>

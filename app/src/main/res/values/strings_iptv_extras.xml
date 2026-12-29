@@ -80,9 +80,9 @@
     <string name="iptv_calendar_recently_aired">Recently aired</string>
     <string name="iptv_calendar_airing_today">Airing today</string>
     <string name="iptv_calendar_view_week">Week</string>
-    <string name="iptv_calendar_unwatched_only">Unwatched only</string>
+    <string name="iptv_calendar_unwatched_only">Unwatched Only</string>
     <string name="iptv_calendar_prime_time">Prime time</string>
-    <string name="iptv_calendar_news_talk_shows">News &amp; talk shows</string>
+    <string name="iptv_calendar_news_talk_shows">News &amp; Talk Shows</string>
     <string name="iptv_calendar_check_connection">Check your connection and try again.</string>
     <string name="iptv_calendar_load_failed">Couldn\'t load the calendar</string>
     <string name="iptv_calendar_empty_nothing_yet">Nothing here yet. Shows you watch, your Library and shows you ring the bell on show up here with their new episodes.</string>

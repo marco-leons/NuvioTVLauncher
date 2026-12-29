@@ -2043,9 +2043,6 @@
     <string name="about_update_channel_subtitle">"Izberite vrsto posodobitev aplikacije"</string>
     <string name="update_channel_stable">"Stabilni"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Izberite vrsto posodobitev, ki jih želite prejemati"</string>
-    <string name="update_channel_stable_description">"Namenjeno vsakodnevni uporabi."</string>
-    <string name="update_channel_beta_description">"Zgodnje posodobitve, ki lahko vsebujejo napake, pokvarijo funkcije ali se obnašajo nepričakovano."</string>
     <string name="support_nuvio_name">"Podprite Nuvio"</string>
     <string name="licenses_attributions_section_ui">"KNJIŽNICE UI"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>

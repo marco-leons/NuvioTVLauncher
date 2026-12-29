@@ -398,9 +398,6 @@
     <string name="about_check_updates_subtitle">تحميل أحدث إصدار</string>
     <string name="update_channel_stable">مستقر</string>
     <string name="update_channel_beta">تجريبي</string>
-    <string name="update_channel_dialog_subtitle">اختر نوع التحديثات التي تريد تلقيها</string>
-    <string name="update_channel_stable_description">مخصص للاستخدام اليومي.</string>
-    <string name="update_channel_beta_description">تحديثات مبكرة قد تحتوي على أخطاء أو تعطّل بعض الميزات أو تعمل بشكل غير متوقع.</string>
     <string name="about_privacy_policy">سياسة الخصوصية</string>
     <string name="about_privacy_policy_subtitle">عرض سياسة الخصوصية</string>
     <string name="about_supporters_contributors_subtitle">ادعم المشروع واطّلع على إسناد المجتمع</string>

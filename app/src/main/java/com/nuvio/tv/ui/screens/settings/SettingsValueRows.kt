@@ -73,12 +73,12 @@ internal fun SliderSettingsItem(
     modifier: Modifier = Modifier,
     showStepper: Boolean = true
 ) {
-    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, valueText, modifier) { by, wrap ->
+    val span = (maxValue - minValue).toFloat()
+    val progress = if (span > 0f) (value - minValue).toFloat() / span else 0f
+    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, valueText, modifier, about = subtitle, share = progress, enabled = enabled) { by, wrap ->
         val next = value + by * step
         onValueChange(if (next in minValue..maxValue) next else if (wrap) minValue else value)
     }
-    val span = (maxValue - minValue).toFloat()
-    val progress = if (span > 0f) (value - minValue).toFloat() / span else 0f
 
     SliderSettingsItemLayout(
         title = title,
@@ -123,10 +123,10 @@ internal fun SliderSettingsItem(
 
     val index = values.indexOf(selected).coerceAtLeast(0)
     val lastIndex = values.lastIndex
-    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, valueText, modifier) { by, wrap ->
+    val progress = if (lastIndex > 0) index.toFloat() / lastIndex.toFloat() else 0f
+    if (LocalNarrowMenu.current) return NarrowSettingsSteps(title, valueText, modifier, about = subtitle, share = progress, enabled = enabled) { by, wrap ->
         onValueChange(values.getOrNull(index + by) ?: if (wrap) values.first() else selected)
     }
-    val progress = if (lastIndex > 0) index.toFloat() / lastIndex.toFloat() else 0f
 
     SliderSettingsItemLayout(
         title = title,
@@ -175,9 +175,11 @@ private fun SliderSettingsItemLayout(
     val contentAlpha = if (enabled) 1f else 0.4f
     val isRtl = isRtlLayout()
     val shape = settingsTallRowShape()
+    val explain = rememberSettingAbout(title, subtitle ?: settingAbout(title), valueText)
 
     Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { },
+        onLongClick = explain,
         modifier = modifier
             .fillMaxWidth()
             .onFocusChanged { state ->

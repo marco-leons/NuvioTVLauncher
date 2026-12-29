@@ -114,24 +114,26 @@ fun NuvioRoundButton(
     enabled: Boolean = true,
     named: Boolean = false,
     onLongClick: (() -> Unit)? = null,
+    size: Dp = NUVIO_TAB_ROUND,
     content: (@Composable () -> Unit)? = null
 ) {
+    val iconSize = if (size < NUVIO_TAB_ROUND) size / 2 else NUVIO_ROUND_ICON
     var focused by remember { mutableStateOf(false) }
     val wide = named && (focused || LocalShowsName.current)
     NuvioButtonSurface(
         onClick,
         modifier
             .onFocusChanged { focused = it.isFocused }
-            .then(if (wide) Modifier.height(NUVIO_TAB_ROUND) else Modifier.size(NUVIO_TAB_ROUND)),
+            .then(if (wide) Modifier.height(size) else Modifier.size(size)),
         selected, primary = false, enabled = enabled, lift = true, onLongClick = onLongClick,
         contentPadding = PaddingValues(horizontal = if (wide) NuvioTheme.spacing.lg else NuvioTheme.spacing.none)
     ) {
         if (wide) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(NUVIO_ROUND_ICON))
+            Icon(icon, contentDescription = null, modifier = Modifier.size(iconSize))
             Spacer(Modifier.width(NuvioTheme.spacing.sm))
             Text(label, maxLines = 1)
         } else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            if (content != null) content() else Icon(icon, contentDescription = label, modifier = Modifier.size(NUVIO_ROUND_ICON))
+            if (content != null) content() else Icon(icon, contentDescription = label, modifier = Modifier.size(iconSize))
         }
     }
 }

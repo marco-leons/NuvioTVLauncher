@@ -157,6 +157,7 @@ fun HeroCarousel(
 
     Box(
         modifier = modifier
+            .settingSpot(SettingSpot.HOME_BANNER)
             .mobileHeroSwipe { forward -> activeIndex = Math.floorMod(safeActiveIndex + if (forward) 1 else -1, items.size) }
             .then(
                 if (fullWidth != Dp.Unspecified)

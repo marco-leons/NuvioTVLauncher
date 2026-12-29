@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Når du åbner Live TV, starter den kanal, du så sidst, i forhåndsvisningsvinduet"</string>
     <string name="iptv_settings_start_in_full_screen">"Start i fuld skærm"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Første gang du åbner Live TV efter at have startet appen, afspilles din sidste kanal i fuld skærm"</string>
-    <string name="iptv_settings_moving_around">"Navigation"</string>
     <string name="iptv_settings_simple_live_tv">"Enkel Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Mens du ser Live TV, åbner OK Seneste kanaler. Tryk på OK igen for TV-guiden."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK åbner fuld skærm"</string>

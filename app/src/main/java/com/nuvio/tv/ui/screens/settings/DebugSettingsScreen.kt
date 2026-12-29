@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Switch
@@ -65,22 +66,24 @@ fun DebugSettingsContent(
     }
 
     Column(modifier = Modifier.fillMaxSize()) {
-        Text(
-            text = stringResource(R.string.debug_title),
-            style = MaterialTheme.typography.headlineMedium,
-            color = NuvioTheme.colors.Secondary,
-            modifier = Modifier.spokenHeading()
-        )
+        if (!LocalNarrowMenu.current) { // Its name stands over the panel already
+            Text(
+                text = stringResource(R.string.debug_title),
+                style = settingsTitleStyle(),
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
+            )
 
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
 
-        Text(
-            text = stringResource(R.string.debug_subtitle),
-            style = MaterialTheme.typography.bodyMedium,
-            color = NuvioTheme.colors.TextSecondary
-        )
+            Text(
+                text = stringResource(R.string.debug_subtitle),
+                style = MaterialTheme.typography.bodyMedium,
+                color = NuvioTheme.colors.TextSecondary
+            )
 
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
+        }
 
         Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(

@@ -31,7 +31,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NuvioMenuDialog
-import com.nuvio.tv.ui.screens.settings.HomeRows
+import com.nuvio.tv.ui.screens.settings.HomeSettingsGroups
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsUiState
 import com.nuvio.tv.ui.screens.settings.PanelRow
 import com.nuvio.tv.ui.screens.settings.PanelSwitch
@@ -63,7 +64,7 @@ class SidebarSettingsPanelTest {
     /** Over a page that is pushed over by it. */
     private fun show(asked: String = SideMenuPages.HOME, modern: Boolean = false, rows: @Composable (PopOutEntry, FocusRequester) -> Unit = { entry, first ->
         PanelRow("First of ${entry.id}", Modifier.focusRequester(first), "Guide") {}
-        PanelSwitch("Info Panel", true, note = R.string.panel_note_live_info) {}
+        PanelSwitch("Info Panel", true) {}
     }) {
         val entries = popOutEntries(testMenu(), visible)
         compose.setContent {
@@ -121,11 +122,11 @@ class SidebarSettingsPanelTest {
         icon("Discover")
         compose.onAllNodesWithText("First of discover").assertCountEquals(1)
         repeat(2) { press(Key.DirectionUp) }
-        icon("Content & Addons")
+        icon("Integrations")
         press(Key.DirectionCenter)
-        compose.onNode(isFocused()).assert(hasText("First of CONTENT_DISCOVERY"))
+        compose.onNode(isFocused()).assert(hasText("First of INTEGRATION"))
         press(Key.DirectionLeft)
-        icon("Content & Addons")
+        icon("Integrations")
     }
 
     @Test fun `it takes a third of the screen and pushes the page over by as much`() {
@@ -144,8 +145,8 @@ class SidebarSettingsPanelTest {
     @Test fun `the pages keep the menu's order, between what matters most and the rest, and apps go away`() {
         val entries = popOutEntries(testMenu(), visible)
         assertEquals(
-            listOf("SHARING", "APPEARANCE", "PLAYBACK", "CONTENT_DISCOVERY", "home", "discover", "search", "library", "apps", "calendar", "livetv", "sports", "youtube", "music"),
-            entries.filter { it.app == null }.map { it.id }.take(14)
+            listOf("SHARING", "APPEARANCE", "PLAYBACK", "CONTENT_DISCOVERY", "INTEGRATION", "home", "discover", "search", "library", "apps", "calendar", "livetv", "sports", "youtube", "music"),
+            entries.filter { it.app == null }.map { it.id }.take(15)
         )
         assertTrue(entries.single { it.app != null }.id, !entries.single { it.app != null }.added)
         val left = visible.filter { c -> entries.none { it.id == popOutEntryOf(c) } }
@@ -160,11 +161,11 @@ class SidebarSettingsPanelTest {
 
     @Test fun `the rows with the longest names fit in it`() {
         show { _, first ->
-            Column { HomeRows(LayoutSettingsUiState(), first, canReorder = true, onOpen = {}, onEvent = {}) }
-            PanelSwitch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), true) {}
-            PanelSwitch(stringResource(R.string.iptv_dvr_auto_skip), false, note = R.string.panel_note_auto_skip) {}
-            PanelSwitch(stringResource(R.string.iptv_settings_play_straight_from_my_provider), false, note = R.string.panel_note_play_direct) {}
-            PanelSwitch(stringResource(R.string.sportsui_sx_t_scoring_alerts_for_my_teams), true) {}
+            Column { HomeSettingsGroups(LayoutSettingsUiState(), Modifier.focusRequester(first), canReorder = true, onOpen = {}, onEvent = {}) }
+            listOf(
+                R.string.sportsui_sx_t_only_games_on_my_channels, R.string.iptv_dvr_auto_skip, R.string.iptv_settings_play_straight_from_my_provider,
+                R.string.sportsui_sx_t_scoring_alerts_for_my_teams
+            ).forEach { SettingsToggleRow(stringResource(it), null, true, {}) }
         }
         press(Key.DirectionRight)
         compose.assertNothingCutOff { settle() }

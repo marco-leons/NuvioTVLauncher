@@ -94,7 +94,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 317 in 189 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 318 in 190 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -272,6 +272,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `RecordingPlaceDialogs.kt` ×3
   - `SentrySettingsDialog.kt`
   - `ServerSignInDialog.kt`
+  - `SettingAbout.kt`
   - `SettingsDesignSystem.kt` ×2
   - `SettingsPickerDialogs.kt`
   - `SharingSettingsContent.kt` ×2
@@ -537,7 +538,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 120 in 62 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 121 in 63 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -608,6 +609,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
   - `ButtonCaptureDialog.kt` ×2
+  - `NarrowSettingsRows.kt`
   - `SettingsDesignSystem.kt`
   - `SettingsPickerDialogs.kt`
   - `SettingsValueRows.kt`

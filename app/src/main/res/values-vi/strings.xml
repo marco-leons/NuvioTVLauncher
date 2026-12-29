@@ -420,9 +420,6 @@
     <string name="about_check_updates_subtitle">Tải xuống phiên bản mới nhất</string>
     <string name="update_channel_stable">Ổn định</string>
     <string name="update_channel_beta">Thử nghiệm</string>
-    <string name="update_channel_dialog_subtitle">Chọn loại cập nhật bạn muốn nhận</string>
-    <string name="update_channel_stable_description">Dành cho sử dụng hàng ngày.</string>
-    <string name="update_channel_beta_description">Cập nhật sớm, có thể còn lỗi, làm hỏng tính năng hoặc hoạt động không như mong đợi.</string>
     <string name="about_privacy_policy">Chính sách quyền riêng tư</string>
     <string name="about_privacy_policy_subtitle">Xem chính sách quyền riêng tư của chúng tôi</string>
     <string name="support_nuvio_name">Tài trợ Nuvio</string>

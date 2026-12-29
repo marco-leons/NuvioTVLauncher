@@ -272,9 +272,6 @@
     <string name="about_check_updates_subtitle">Загрузить последний релиз</string>
     <string name="update_channel_stable">Стабильный</string>
     <string name="update_channel_beta">Бета</string>
-    <string name="update_channel_dialog_subtitle">Выберите тип обновлений, которые хотите получать</string>
-    <string name="update_channel_stable_description">Подходит для повседневного использования.</string>
-    <string name="update_channel_beta_description">Ранние обновления, которые могут содержать ошибки, нарушать работу функций или вести себя непредсказуемо.</string>
     <string name="about_privacy_policy">Политика конфиденциальности</string>
     <string name="about_privacy_policy_subtitle">Посмотреть политику конфиденциальности</string>
     <string name="support_nuvio_name">Поддержать Nuvio</string>

@@ -10,6 +10,7 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -47,14 +48,19 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.LegacySidebarButton
+import com.nuvio.tv.R
 import com.nuvio.tv.SIDE_BAR_INSET
 import com.nuvio.tv.SidebarNavigationItem
 import com.nuvio.tv.ui.components.LocalNarrowHint
+import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.listEdgeFade
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -129,6 +135,7 @@ internal fun PopOut(
         Column(
             Modifier.width(POP_OUT_ICONS).fillMaxHeight()
                 .graphicsLayer { alpha = appear() }
+                .settingSpot(SettingSpot.SIDE_MENU)
                 .padding(vertical = NuvioTheme.spacing.sm)
                 .focusProperties { onEnter = { requester(shown.id).requestFocus() } }
                 .focusGroup()
@@ -159,7 +166,7 @@ internal fun PopOut(
                                 visible = if (entry.app != null) !out else out || !entry.added,
                                 enter = expandVertically(tween(growing)) + fadeIn(tween(growing)),
                                 exit = shrinkVertically(tween(growing)) + fadeOut(tween(growing))
-                            ) { Column { if (entry.line) MenuLine(); Icon(entry) } }
+                            ) { Column { if (entry.line) MenuLine(); Icon(entry); if (entry.lineBelow) MenuLine() } }
                         }
                     }
                 }
@@ -186,14 +193,24 @@ internal fun PopOut(
                     Box(Modifier.weight(1f)) {
                         CompositionLocalProvider(LocalNarrowHint provides hint) { settings(shown, entered, first) { enter(it) } }
                     }
-                    Text(
-                        hint.value.takeIf { entered }.orEmpty(), Modifier.padding(horizontal = NuvioTheme.spacing.md + NuvioTheme.spacing.sm).padding(top = NuvioTheme.spacing.xs),
-                        style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, minLines = 2, maxLines = 2
-                    )
+                    PanelFoot(hint.value.takeIf { entered })
                 }
             }
         }
     }
+}
+
+/** What the highlighted setting does, under the settings and always as high, so they don't move. */
+@Composable
+private fun PanelFoot(text: String?) = Column(
+    Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.md + NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+) {
+    Box(Modifier.fillMaxWidth().height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.TextPrimary.copy(alpha = if (text == null) 0f else 0.14f)))
+    Text(text.orEmpty(), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    Text(
+        if (text == null) "" else stringResource(R.string.setting_about_hold), style = MaterialTheme.typography.labelSmall,
+        color = NuvioTheme.colors.TextTertiary, maxLines = 1
+    )
 }
 
 /** They are there almost at once: the side menu under them has the same icons in the same place. */

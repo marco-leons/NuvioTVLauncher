@@ -2,11 +2,13 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.nuvioTileRing
 import androidx.compose.animation.core.VectorConverter
 import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.ui.draw.drawBehind
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.animateDpAsState
@@ -368,7 +370,7 @@ internal fun ModernCarouselCard(
     val cardBaseModifier = (if (labelled) {
         Modifier.fillMaxWidth()
     } else {
-        modifier
+        modifier.settingSpot(SettingSpot.HOME_POSTERS)
             .animatedWidth(animatedCardWidthState)
             .recompositionHighlighter()
     })
@@ -601,7 +603,7 @@ internal fun ModernCarouselCard(
 
     if (labelled) {
         Column(
-            modifier = modifier
+            modifier = modifier.settingSpot(SettingSpot.HOME_POSTERS)
                 .animatedWidth(animatedCardWidthState)
                 .recompositionHighlighter()
         ) {

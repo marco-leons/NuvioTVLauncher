@@ -14,7 +14,6 @@ fun UpdateBannerHost(
     onDismissOptimizedInstallNotice: () -> Unit,
     onDismissUnknownSources: () -> Unit,
     onOpenUnknownSources: () -> Unit,
-    onFeedbackShown: () -> Unit,
     content: @Composable () -> Unit
 ) {
     content()

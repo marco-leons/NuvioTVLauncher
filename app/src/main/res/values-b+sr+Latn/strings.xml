@@ -436,9 +436,6 @@
     <string name="about_check_updates_subtitle">Preuzmi najnovije izdanje</string>
     <string name="update_channel_stable">Stabilno</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Izaberite vrstu ažuriranja koju želite da primate</string>
-    <string name="update_channel_stable_description">Namenjeno za svakodnevnu upotrebu.</string>
-    <string name="update_channel_beta_description">Rana ažuriranja koja mogu da sadrže greške, poremete funkcije ili se ponašaju neočekivano.</string>
     <string name="about_privacy_policy">Politika privatnosti</string>
     <string name="about_privacy_policy_subtitle">Pogledajte našu politiku privatnosti</string>
     <string name="support_nuvio_name">Podržite Nuvio</string>

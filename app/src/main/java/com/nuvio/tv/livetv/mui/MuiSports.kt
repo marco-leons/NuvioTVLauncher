@@ -3,8 +3,10 @@
 package com.nuvio.tv.livetv.mui
 
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
+import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.components.settingSpot
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
@@ -13,9 +15,7 @@ import com.nuvio.tv.livetv.sports.findChannelsNow
 import com.nuvio.tv.livetv.sports.focusLeague
 import com.nuvio.tv.livetv.sports.leagueSettled
 import com.nuvio.tv.livetv.sports.markSetUp
-import com.nuvio.tv.livetv.sports.mayHaveTable
 import com.nuvio.tv.livetv.sports.setViewing
-import com.nuvio.tv.livetv.sports.tableLeagues
 import com.nuvio.tv.livetv.sports.teamFor
 import com.nuvio.tv.livetv.sports.toggleLeague
 import com.nuvio.tv.livetv.sports.updateFollows
@@ -1771,7 +1771,7 @@ internal fun MuiMatchCard(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         // Measure the caption and badges first. Only the artwork gives up space.
         val artwork = if (fitPair) Modifier.weight(1f, fill = false) else Modifier
-        MuiFocusBox(artwork.fillMaxWidth().height(height), shape = gameCardShape, scale = 1f, card = true, requester = requester, onFocusChange = { if (it) MuiStage.teams(c1, c2) }, onLong = onLong, onClick = onClick) { focused ->
+        MuiFocusBox(artwork.fillMaxWidth().height(height).settingSpot(SettingSpot.SPORTS_SCORES), shape = gameCardShape, scale = 1f, card = true, requester = requester, onFocusChange = { if (it) MuiStage.teams(c1, c2) }, onLong = onLong, onClick = onClick) { focused ->
             // The glow margin retains a completely faded previous game. Keep its
             // real focus target, dimensions and text so Left still works immediately.
             if (!focused && faded?.value == true) return@MuiFocusBox

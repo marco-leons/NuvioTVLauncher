@@ -99,13 +99,15 @@ internal fun PlaybackStreamSelectionSection(
         expandSubtitleOnFocus = true
     )
     // Needs Best Match's pick to know what to load.
-    if (settings.bestMatch) SettingsToggleRow(
-        title = stringResource(R.string.load_before_play_title),
-        subtitle = stringResource(R.string.load_before_play_sub),
-        checked = settings.loadBeforePlay,
-        onToggle = { onUpdate { setLoadBeforePlay(!settings.loadBeforePlay) } },
-        expandSubtitleOnFocus = true
-    )
+    SettingsUnder(stringResource(R.string.best_match_title), shown = settings.bestMatch) {
+        SettingsToggleRow(
+            title = stringResource(R.string.load_before_play_title),
+            subtitle = stringResource(R.string.load_before_play_sub),
+            checked = settings.loadBeforePlay,
+            onToggle = { onUpdate { setLoadBeforePlay(!settings.loadBeforePlay) } },
+            expandSubtitleOnFocus = true
+        )
+    }
 
     SettingsActionRow(
         title = stringResource(R.string.autoplay_stream_selection),
@@ -139,7 +141,7 @@ internal fun PlaybackStreamSelectionSection(
         expandSubtitleOnFocus = true
     )
 
-    if (settings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL) {
+    SettingsUnder(stringResource(R.string.autoplay_stream_selection), shown = settings.streamAutoPlayMode != StreamAutoPlayMode.MANUAL, whileOn = null) {
         // Excludes the engine switch on error: both react to the same failure. Only the switch
         // that is off is locked, so both stay reachable if both ended up on.
         val blockedByEngineSwitch = settings.autoSwitchInternalPlayerOnError && !settings.streamAutoPlayFallbackOnFailure
@@ -157,7 +159,7 @@ internal fun PlaybackStreamSelectionSection(
             enabled = settings.playerPreference != PlayerPreference.EXTERNAL && !blockedByEngineSwitch
         )
 
-        if (settings.streamAutoPlayFallbackOnFailure && !blockedByEngineSwitch) {
+        SettingsUnder(stringResource(R.string.autoplay_fallback_next_source), shown = settings.streamAutoPlayFallbackOnFailure && !blockedByEngineSwitch) {
             SliderSettingsItem(
                 title = stringResource(R.string.autoplay_fallback_max_sources),
                 subtitle = stringResource(R.string.autoplay_fallback_max_sources_sub),
@@ -253,7 +255,7 @@ internal fun PlaybackStreamSelectionSection(
         onToggle = { onUpdate { setStreamReuseLastLinkEnabled(!settings.streamReuseLastLinkEnabled) } }
     )
 
-    if (settings.streamReuseLastLinkEnabled) {
+    SettingsUnder(stringResource(R.string.autoplay_reuse_last_link), shown = settings.streamReuseLastLinkEnabled) {
         SettingsActionRow(
             title = stringResource(R.string.autoplay_last_link_cache),
             subtitle = null,
@@ -276,15 +278,36 @@ internal fun PlaybackUpNextSection(
         onToggle = { onUpdate { setStreamAutoPlayNextEpisodeEnabled(!settings.streamAutoPlayNextEpisodeEnabled) } }
     )
 
-    if (settings.streamAutoPlayNextEpisodeEnabled && settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) {
+    SettingsUnder(stringResource(R.string.autoplay_next_episode), shown = settings.streamAutoPlayNextEpisodeEnabled) {
+        if (settings.streamAutoPlayMode == StreamAutoPlayMode.MANUAL) {
+            SettingsToggleRow(
+                title = stringResource(R.string.autoplay_next_episode_fallback),
+                subtitle = stringResource(R.string.autoplay_next_episode_fallback_sub),
+                checked = settings.streamAutoPlayNextEpisodeFallbackEnabled,
+                onToggle = {
+                    onUpdate { setStreamAutoPlayNextEpisodeFallbackEnabled(!settings.streamAutoPlayNextEpisodeFallbackEnabled) }
+                }
+            )
+        }
         SettingsToggleRow(
-            title = stringResource(R.string.autoplay_next_episode_fallback),
-            subtitle = stringResource(R.string.autoplay_next_episode_fallback_sub),
-            checked = settings.streamAutoPlayNextEpisodeFallbackEnabled,
-            onToggle = {
-                onUpdate { setStreamAutoPlayNextEpisodeFallbackEnabled(!settings.streamAutoPlayNextEpisodeFallbackEnabled) }
-            }
+            title = stringResource(R.string.still_watching_setting_title),
+            subtitle = stringResource(R.string.still_watching_setting_sub),
+            checked = settings.stillWatchingEnabled,
+            onToggle = { onUpdate { setStillWatchingEnabled(!settings.stillWatchingEnabled) } }
         )
+
+        SettingsUnder(stringResource(R.string.still_watching_setting_title), shown = settings.stillWatchingEnabled) {
+            SliderSettingsItem(
+                title = stringResource(R.string.still_watching_threshold_title),
+                subtitle = stringResource(R.string.still_watching_threshold_sub),
+                value = settings.stillWatchingEpisodeThreshold,
+                valueText = "${settings.stillWatchingEpisodeThreshold}",
+                minValue = 2,
+                maxValue = 6,
+                step = 1,
+                onValueChange = { threshold -> onUpdate { setStillWatchingEpisodeThreshold(threshold) } }
+            )
+        }
     }
 
     SettingsActionRow(
@@ -320,28 +343,6 @@ internal fun PlaybackUpNextSection(
         )
     }
 
-    if (settings.streamAutoPlayNextEpisodeEnabled) {
-        SettingsToggleRow(
-            title = stringResource(R.string.still_watching_setting_title),
-            subtitle = stringResource(R.string.still_watching_setting_sub),
-            checked = settings.stillWatchingEnabled,
-            onToggle = { onUpdate { setStillWatchingEnabled(!settings.stillWatchingEnabled) } }
-        )
-
-        if (settings.stillWatchingEnabled) {
-            SliderSettingsItem(
-                title = stringResource(R.string.still_watching_threshold_title),
-                subtitle = stringResource(R.string.still_watching_threshold_sub),
-                value = settings.stillWatchingEpisodeThreshold,
-                valueText = "${settings.stillWatchingEpisodeThreshold}",
-                minValue = 2,
-                maxValue = 6,
-                step = 1,
-                onValueChange = { threshold -> onUpdate { setStillWatchingEpisodeThreshold(threshold) } }
-            )
-        }
-    }
-
     SettingsToggleRow(
         title = stringResource(R.string.autoplay_prefer_binge_group),
         subtitle = stringResource(R.string.autoplay_prefer_binge_group_sub),
@@ -353,7 +354,7 @@ internal fun PlaybackUpNextSection(
         }
     )
 
-    if (settings.streamAutoPlayPreferBingeGroupForNextEpisode) {
+    SettingsUnder(stringResource(R.string.autoplay_prefer_binge_group), shown = settings.streamAutoPlayPreferBingeGroupForNextEpisode) {
         SettingsToggleRow(
             title = stringResource(R.string.autoplay_reuse_binge_group),
             subtitle = stringResource(R.string.autoplay_reuse_binge_group_sub),
@@ -369,7 +370,7 @@ internal fun PlaybackUpNextSection(
         onToggle = { onUpdate { setPostPlayRecommendationsEnabled(!settings.postPlayRecommendationsEnabled) } }
     )
 
-    if (settings.postPlayRecommendationsEnabled) {
+    SettingsUnder(stringResource(R.string.autoplay_post_play_recommendations), shown = settings.postPlayRecommendationsEnabled) {
         SliderSettingsItem(
             title = stringResource(R.string.autoplay_post_play_movie_threshold),
             subtitle = stringResource(R.string.autoplay_post_play_movie_threshold_sub),

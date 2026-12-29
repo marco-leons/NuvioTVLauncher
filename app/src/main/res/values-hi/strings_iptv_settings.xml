@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Live TV खोलने से प्रिव्यू विंडो में आख़िरी देखा चैनल शुरू होता है"</string>
     <string name="iptv_settings_start_in_full_screen">"फ़ुलस्क्रीन में शुरू करें"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"ऐप शुरू करने के बाद पहली बार Live TV खोलने पर, आपका आख़िरी चैनल फ़ुलस्क्रीन चलता है"</string>
-    <string name="iptv_settings_moving_around">"इधर-उधर जाना"</string>
     <string name="iptv_settings_simple_live_tv">"सरल Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"live TV देखते समय, OK हाल के चैनल खोलता है। टीवी गाइड के लिए फिर से OK दबाएँ।"</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK फ़ुलस्क्रीन खोलता है"</string>

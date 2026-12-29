@@ -401,9 +401,6 @@
     <string name="about_check_updates_subtitle">Изтегляне на най-новата версия</string>
     <string name="update_channel_stable">Стабилен</string>
     <string name="update_channel_beta">Бета</string>
-    <string name="update_channel_dialog_subtitle">Изберете типа актуализации, които искате да получавате</string>
-    <string name="update_channel_stable_description">Предназначено за ежедневна употреба.</string>
-    <string name="update_channel_beta_description">Ранни актуализации, които може да съдържат грешки, да нарушават функции или да се държат неочаквано.</string>
     <string name="about_privacy_policy">Политика за поверителност</string>
     <string name="about_privacy_policy_subtitle">Вижте нашата политика за поверителност</string>
     <string name="support_nuvio_name">Поддръжка на Nuvio</string>

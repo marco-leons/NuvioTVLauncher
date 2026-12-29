@@ -5,32 +5,19 @@
     <!-- Home -->
     <string name="panel_home_layout">Layout</string>
     <string name="panel_home_rows">Rows</string>
-    <string name="panel_note_home_rows">Move, add or remove them</string>
-    <string name="panel_note_collections">Catalogs grouped in folders</string>
     <string name="panel_home_backdrop">Fullscreen Backdrop</string>
-    <string name="panel_note_home_backdrop">Artwork fills the screen</string>
     <string name="panel_home_hero">Big Banner</string>
-    <string name="panel_note_home_hero">Featured titles on top</string>
     <string name="panel_home_labels">Poster Names</string>
-    <string name="panel_note_home_labels">Titles under posters</string>
     <string name="panel_home_ratings">Ratings</string>
-    <string name="panel_note_home_ratings">The score on each title</string>
     <string name="panel_home_unreleased">Hide Unreleased</string>
-    <string name="panel_note_home_unreleased">Only what is out already</string>
     <!-- Discover -->
-    <string name="panel_note_taste">See and adjust it</string>
-    <string name="panel_note_pick_five">Quickly teach it your taste</string>
     <string name="panel_discover_country">My Country</string>
-    <string name="panel_note_country">Its top 10 and more</string>
-    <string name="panel_note_picked">A row on Home</string>
     <string name="panel_discover_because">Because You Watched</string>
-    <string name="panel_note_ratings">Thumbs up or down</string>
     <!-- Apps -->
     <string name="panel_apps_page_style">Tiles on This Page</string>
     <string name="panel_apps_on_home">Show on Home</string>
-    <string name="panel_note_apps_on_home">A row of your apps</string>
     <string name="panel_apps_home_style">Tiles on Home</string>
-    <string name="panel_apps_size">Size on Home</string>
+    <string name="panel_apps_size">Tile Size</string>
     <string name="panel_apps_background">Background</string>
     <!-- Live TV -->
     <string name="panel_live_opens_on">Opens On</string>
@@ -38,88 +25,53 @@
     <string name="panel_live_info">Info Panel</string>
     <string name="panel_note_live_info">About the chosen show</string>
     <string name="panel_live_preview">Preview Window</string>
-    <string name="panel_note_live_preview">Small video in the guide</string>
     <string name="panel_live_last">Play Last Channel</string>
-    <string name="panel_note_live_last">When you open Live TV</string>
     <string name="panel_live_on_home">Keep Playing on Home</string>
-    <string name="panel_note_live_on_home">In a small window</string>
     <!-- Sports -->
-    <string name="panel_note_hide_scores">No spoilers</string>
-    <string name="panel_note_best_channel">Highest resolution on top</string>
-    <string name="panel_note_sports_video">Watch while you browse</string>
     <!-- nuTube -->
-    <string name="panel_note_nutube_sign_in">See your own videos</string>
-    <string name="panel_note_nutube_keep_playing">Plays the next video</string>
     <!-- Recordings, Calendar, On Demand -->
     <string name="panel_note_auto_skip">No button to press</string>
-    <string name="panel_note_unwatched">Hides what you\'ve seen</string>
-    <string name="panel_note_merge">One tile per title</string>
     <string name="panel_note_play_direct">Skips the stream list</string>
     <!-- Home: its own rows, in short -->
     <string name="panel_name_banner_fills_the_screen">Banner Fills the Screen</string>
-    <string name="panel_note_rows_start_below_it">Rows start below it</string>
     <string name="panel_name_center_the_first_row">Center the First Row</string>
     <string name="panel_name_glow_behind_posters">Glow Behind Posters</string>
     <string name="panel_name_add_on_names">Add-on Names</string>
-    <string name="panel_note_beside_each_row_s_name">Beside each row\'s name</string>
     <string name="panel_name_movies_or_shows_in_names">Movies or Shows in Names</string>
-    <string name="panel_note_like_popular_movies">Like Popular - Movies</string>
     <string name="panel_name_scroll_long_descriptions">Scroll Long Descriptions</string>
     <string name="panel_name_banner_catalogs">Banner Catalogs</string>
-    <string name="panel_note_all_of_them">All of them</string>
     <string name="panel_name_show_the_row">Show the Row</string>
     <string name="panel_name_episode_pictures">Episode Pictures</string>
-    <string name="panel_note_instead_of_the_show_s">Instead of the show\'s</string>
-    <string name="panel_note_in_the_calendar">In the Calendar</string>
     <string name="panel_name_blur_unwatched">Blur Unwatched</string>
-    <string name="panel_note_no_spoilers">No spoilers</string>
     <string name="panel_name_follow_the_last_episode">Follow the Last Episode</string>
-    <string name="panel_note_next_after_the_furthest">Next after the furthest</string>
     <string name="panel_name_show_unaired_episodes">Show Unaired Episodes</string>
     <string name="panel_name_show_premieres">Show Premieres</string>
-    <string name="panel_note_new_seasons_you_follow">New seasons you follow</string>
     <string name="panel_name_ok_opens">OK Opens</string>
     <string name="panel_name_expand_to_backdrop">Expand to Backdrop</string>
-    <string name="panel_note_when_you_pause_on_one">When you pause on one</string>
     <string name="panel_name_expand_after">Expand After</string>
     <string name="panel_name_autoplay_trailer">Autoplay Trailer</string>
-    <string name="panel_note_in_the_expanded_card">In the expanded card</string>
     <string name="panel_name_mute_trailers">Mute Trailers</string>
     <string name="panel_name_keep_trailer_playing">Keep Trailer Playing</string>
-    <string name="panel_note_when_you_open_the_title">When you open the title</string>
     <string name="panel_name_trailer_plays_in">Trailer Plays In</string>
     <string name="panel_name_wide_posters">Wide Posters</string>
     <string name="panel_name_logo_on_wide_posters">Logo on Wide Posters</string>
-    <string name="panel_note_backdrop_with_the_logo">Backdrop with the logo</string>
     <string name="panel_name_in_library_badge">In Library Badge</string>
-    <string name="panel_note_marks_what_you_saved">Marks what you saved</string>
     <string name="panel_name_reset_posters">Reset Posters</string>
-    <string name="panel_note_size_and_corners">Size and corners</string>
     <!-- Discover: its own rows, in short -->
-    <string name="panel_note_a_row_on_home">A row on Home</string>
     <string name="panel_name_leave_out_genres">Leave Out Genres</string>
     <string name="panel_name_ask_after_a_film">Ask After a Film</string>
-    <string name="panel_note_how_you_liked_it">How you liked it</string>
     <string name="panel_name_send_to_trackers">Send to Trackers</string>
-    <string name="panel_note_your_thumbs_too">Your thumbs too</string>
     <string name="panel_name_use_tracker_ratings">Use Tracker Ratings</string>
-    <string name="panel_note_to_learn_your_taste">To learn your taste</string>
     <!-- Calendar: its own rows, in short -->
-    <string name="panel_note_in_continue_watching">In Continue Watching</string>
     <string name="panel_name_upcoming_row">Upcoming Row</string>
-    <string name="panel_note_your_shows_this_week">Your shows this week</string>
     <string name="panel_name_your_teams_games">Your Teams\' Games</string>
-    <string name="panel_note_no_titles_or_pictures">No titles or pictures</string>
     <string name="panel_name_calendar_view">Calendar View</string>
     <string name="panel_name_look_up_shows_again">Look Up Shows Again</string>
     <!-- Live TV: its own rows, in short -->
     <string name="panel_name_full_screen_info_bar">Full Screen Info Bar</string>
     <string name="panel_name_country_flags">Country Flags</string>
-    <string name="panel_note_on_categories">On categories</string>
     <string name="panel_name_smaller_top">Smaller Top</string>
-    <string name="panel_note_more_room_for_channels">More room for channels</string>
     <string name="panel_name_posters">Posters</string>
-    <string name="panel_note_from_your_add_ons">From your add-ons</string>
     <string name="panel_name_playlist_name">Playlist Name</string>
     <string name="panel_name_channel_name_and_logo">Channel Name and Logo</string>
     <string name="panel_name_live_and_catch_up_tags">LIVE and Catch-up Tags</string>
@@ -130,102 +82,64 @@
     <string name="panel_name_progress_bar">Progress Bar</string>
     <string name="panel_name_description">Description</string>
     <string name="panel_name_channel_names">Channel Names</string>
-    <string name="panel_note_taller_with_more_info">Taller, with more info</string>
     <string name="panel_name_two_line_names">Two-Line Names</string>
     <string name="panel_name_channel_numbers">Channel Numbers</string>
     <string name="panel_name_channel_logos">Channel Logos</string>
     <string name="panel_name_outline_playing_channel">Outline Playing Channel</string>
     <string name="panel_name_show_times">Show Times</string>
-    <string name="panel_note_under_each_show">Under each show</string>
     <string name="panel_name_episode_numbers">Episode Numbers</string>
-    <string name="panel_note_like_s2_e5">Like S2 E5</string>
     <string name="panel_name_now_line">Now Line</string>
-    <string name="panel_note_marks_the_current_time">Marks the current time</string>
-    <string name="panel_note_4k_fhd_hd_or_sd">4K, FHD, HD or SD</string>
     <string name="panel_name_frame_rate">Frame Rate</string>
-    <string name="panel_note_on_the_info_bar">On the info bar</string>
     <string name="panel_name_background">Background</string>
     <string name="panel_name_opens_with">Opens With</string>
-    <string name="panel_note_first_time_after_startup">First time after startup</string>
     <string name="panel_name_preview_channels">Preview Channels</string>
     <string name="panel_name_mute_the_preview">Mute the Preview</string>
     <string name="panel_name_stop_the_preview_after">Stop the Preview After</string>
-    <string name="panel_note_fewer_buttons_and_lists">Fewer buttons and lists</string>
-    <string name="panel_note_skips_the_preview">Skips the preview</string>
     <string name="panel_name_start_on_channel_names">Start on Channel Names</string>
-    <string name="panel_note_like_a_cable_box">Like a cable box</string>
-    <string name="panel_note_not_on_a_short_press">Not on a short press</string>
-    <string name="panel_note_left_opens_a_channel_list">Left opens a channel list</string>
     <string name="panel_name_keep_lists_open">Keep Lists Open</string>
-    <string name="panel_note_when_you_change_channel">When you change channel</string>
     <string name="panel_name_schedule_beside_the_list">Schedule Beside the List</string>
     <string name="panel_name_channel_up_and_down_in">Channel Up and Down In</string>
     <string name="panel_name_channel_surfing">Channel Surfing</string>
-    <string name="panel_note_see_what_s_on_first">See what\'s on first</string>
     <string name="panel_name_reverse_up_and_down">Reverse Up and Down</string>
     <!-- Recordings: its own rows, in short -->
     <string name="panel_name_find_commercials">Find Commercials</string>
-    <string name="panel_note_on_this_device">On this device</string>
     <string name="panel_name_smaller_recordings">Smaller Recordings</string>
     <!-- Sports: its own rows, in short -->
     <string name="panel_name_teams_and_leagues">Teams and Leagues</string>
-    <string name="panel_note_the_order_of_your_rows">The order of your rows</string>
-    <string name="panel_note_keeps_goals_a_surprise">Keeps goals a surprise</string>
     <string name="panel_name_game_cards">Game Cards</string>
     <string name="panel_name_score_on_the_info_bar">Score on the Info Bar</string>
-    <string name="panel_note_while_watching_live_tv">While watching Live TV</string>
     <string name="panel_name_game_card_in_the_guide">Game Card in the Guide</string>
-    <string name="panel_note_up_to_3_live_games">Up to 3 live games</string>
     <string name="panel_name_score_pop_ups">Score Pop-ups</string>
-    <string name="panel_note_in_the_game_you_watch">In the game you watch</string>
-    <string name="panel_note_channels_you_hid_too">Channels you hid too</string>
     <string name="panel_name_remind_me">Remind Me</string>
     <string name="panel_name_switch_to_the_game">Switch to the Game</string>
-    <string name="panel_note_when_the_reminder_comes">When the reminder comes</string>
-    <string name="panel_note_for_today_s_games">For today\'s games</string>
     <string name="panel_name_preferred_groups">Preferred Groups</string>
     <string name="panel_name_forget_channel_fixes">Forget Channel Fixes</string>
     <string name="panel_name_highlights">Highlights</string>
-    <string name="panel_note_on_a_finished_game">On a finished game</string>
     <string name="panel_name_condensed_games">Condensed Games</string>
     <!-- On Demand: its own rows, in short -->
     <string name="panel_name_posters_from_add_ons">Posters From Add-ons</string>
     <string name="panel_name_update_now">Update Now</string>
-    <string name="panel_note_movies_and_series">Movies and series</string>
     <!-- nuTube: its own rows, in short -->
     <string name="panel_name_subtitles_on">Subtitles On</string>
     <string name="panel_name_keep_playing_on_back">Keep Playing on Back</string>
-    <string name="panel_note_in_a_small_window">In a small window</string>
     <string name="panel_name_still_watching">Still Watching?</string>
-    <string name="panel_note_jumps_over_sponsors">Jumps over sponsors</string>
     <string name="panel_name_ask_first">Ask First</string>
     <string name="panel_name_offer_the_highlight">Offer the Highlight</string>
-    <string name="panel_note_else_the_first_one">Else the first one</string>
     <string name="panel_name_hide_upcoming">Hide Upcoming</string>
-    <string name="panel_note_not_live_yet">Not live yet</string>
-    <string name="panel_note_written_by_viewers">Written by viewers</string>
-    <string name="panel_note_from_the_video_itself">From the video itself</string>
     <!-- Music: its own rows, in short -->
     <string name="panel_name_skip_silence">Skip Silence</string>
     <string name="panel_name_playback_speed">Playback Speed</string>
-    <string name="panel_note_on_the_music_page">On the Music page</string>
     <!-- Ambient Mode: its own rows, in short -->
-    <string name="panel_note_pictures_when_idle">Pictures when idle</string>
     <!-- Appearance -->
     <string name="panel_look_theme">Theme</string>
     <string name="panel_look_color">Color</string>
     <string name="panel_look_custom_color">Custom Color</string>
-    <string name="panel_note_custom_color">Mix your own</string>
     <string name="panel_look_black">Pure Black</string>
-    <string name="panel_note_black">For OLED screens</string>
     <string name="panel_look_black_cards">Black Cards Too</string>
-    <string name="panel_note_black_cards">Panels and menus</string>
-    <string name="panel_note_my_themes">Make one or add one</string>
     <string name="panel_look_icon">App Icon</string>
-    <string name="panel_look_settings">Settings Pages</string>
-    <string name="panel_look_settings_theme">Theme</string>
+    <string name="panel_look_settings_theme">Settings Theme</string>
     <!-- Groups -->
-    <string name="panel_group_size">Size and Banner</string>
+    <string name="panel_group_size">Look</string>
     <string name="panel_group_rows">Rows</string>
     <string name="panel_group_cards">Cards on This Page</string>
     <string name="panel_home_cw_style">Card Style</string>

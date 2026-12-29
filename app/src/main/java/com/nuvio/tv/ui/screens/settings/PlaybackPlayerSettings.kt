@@ -79,7 +79,6 @@ internal fun PlaybackSkipSegmentsSection(
     onUpdate: PlaybackSettingsUpdate
 ) {
     val internalPlayer = settings.playerPreference != PlayerPreference.EXTERNAL
-    val autoSkipEnabled = internalPlayer && settings.skipIntroEnabled
 
     SettingsToggleRow(
         title = stringResource(R.string.playback_skip_intro),
@@ -89,42 +88,40 @@ internal fun PlaybackSkipSegmentsSection(
         enabled = internalPlayer
     )
 
-    SettingsSectionLabel(
-        text = stringResource(R.string.playback_auto_skip_segments),
-        description = stringResource(R.string.playback_auto_skip_segments_sub)
-    )
-    AutoSkipToggle(
-        segment = AutoSkipSegmentType.INTRO,
-        title = stringResource(R.string.auto_skip_intro),
-        subtitle = stringResource(R.string.auto_skip_intro_sub),
-        settings = settings,
-        enabled = autoSkipEnabled,
-        onUpdate = onUpdate
-    )
-    AutoSkipToggle(
-        segment = AutoSkipSegmentType.RECAP,
-        title = stringResource(R.string.auto_skip_recap),
-        subtitle = stringResource(R.string.auto_skip_recap_sub),
-        settings = settings,
-        enabled = autoSkipEnabled,
-        onUpdate = onUpdate
-    )
-    AutoSkipToggle(
-        segment = AutoSkipSegmentType.OUTRO,
-        title = stringResource(R.string.auto_skip_outro),
-        subtitle = stringResource(R.string.auto_skip_outro_sub),
-        settings = settings,
-        enabled = autoSkipEnabled,
-        onUpdate = onUpdate
-    )
-    AutoSkipToggle(
-        segment = AutoSkipSegmentType.MOVIE_CREDITS,
-        title = stringResource(R.string.auto_skip_movie_credits),
-        subtitle = stringResource(R.string.auto_skip_movie_credits_sub),
-        settings = settings,
-        enabled = autoSkipEnabled,
-        onUpdate = onUpdate
-    )
+    SettingsUnder(stringResource(R.string.playback_skip_intro), shown = internalPlayer && settings.skipIntroEnabled) {
+        SettingsSectionLabel(
+            text = stringResource(R.string.playback_auto_skip_segments),
+            description = stringResource(R.string.playback_auto_skip_segments_sub)
+        )
+        AutoSkipToggle(
+            segment = AutoSkipSegmentType.INTRO,
+            title = stringResource(R.string.auto_skip_intro),
+            subtitle = stringResource(R.string.auto_skip_intro_sub),
+            settings = settings,
+            onUpdate = onUpdate
+        )
+        AutoSkipToggle(
+            segment = AutoSkipSegmentType.RECAP,
+            title = stringResource(R.string.auto_skip_recap),
+            subtitle = stringResource(R.string.auto_skip_recap_sub),
+            settings = settings,
+            onUpdate = onUpdate
+        )
+        AutoSkipToggle(
+            segment = AutoSkipSegmentType.OUTRO,
+            title = stringResource(R.string.auto_skip_outro),
+            subtitle = stringResource(R.string.auto_skip_outro_sub),
+            settings = settings,
+            onUpdate = onUpdate
+        )
+        AutoSkipToggle(
+            segment = AutoSkipSegmentType.MOVIE_CREDITS,
+            title = stringResource(R.string.auto_skip_movie_credits),
+            subtitle = stringResource(R.string.auto_skip_movie_credits_sub),
+            settings = settings,
+            onUpdate = onUpdate
+        )
+    }
 }
 
 @Composable
@@ -133,7 +130,6 @@ private fun AutoSkipToggle(
     title: String,
     subtitle: String,
     settings: PlayerSettings,
-    enabled: Boolean,
     onUpdate: PlaybackSettingsUpdate
 ) {
     val checked = segment in settings.autoSkipSegmentTypes
@@ -141,8 +137,7 @@ private fun AutoSkipToggle(
         title = title,
         subtitle = subtitle,
         checked = checked,
-        onToggle = { onUpdate { setAutoSkipSegmentTypeEnabled(segment, !checked) } },
-        enabled = enabled
+        onToggle = { onUpdate { setAutoSkipSegmentTypeEnabled(segment, !checked) } }
     )
 }
 
@@ -195,13 +190,15 @@ internal fun PlaybackPlayerInterfaceSection(
         onToggle = { onUpdate { setExoChaptersEnabled(!settings.exoChaptersEnabled) } },
         enabled = internalPlayer
     )
-    SettingsToggleRow(
-        title = stringResource(R.string.playback_chapter_title_title),
-        subtitle = stringResource(R.string.playback_chapter_title_sub),
-        checked = settings.chapterTitleEnabled,
-        onToggle = { onUpdate { setChapterTitleEnabled(!settings.chapterTitleEnabled) } },
-        enabled = internalPlayer && settings.exoChaptersEnabled
-    )
+    SettingsUnder(stringResource(R.string.playback_exo_chapters_title), shown = settings.exoChaptersEnabled) {
+        SettingsToggleRow(
+            title = stringResource(R.string.playback_chapter_title_title),
+            subtitle = stringResource(R.string.playback_chapter_title_sub),
+            checked = settings.chapterTitleEnabled,
+            onToggle = { onUpdate { setChapterTitleEnabled(!settings.chapterTitleEnabled) } },
+            enabled = internalPlayer
+        )
+    }
 }
 
 @Composable

@@ -1479,9 +1479,6 @@
     <string name="about_update_channel_subtitle">"Odaberi vrstu ažuriranja aplikacije koju želiš primati"</string>
     <string name="update_channel_stable">"Stabilno"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Odaberi vrstu ažuriranja koju želiš primati"</string>
-    <string name="update_channel_stable_description">"Namijenjeno svakodnevnoj upotrebi."</string>
-    <string name="update_channel_beta_description">"Rana ažuriranja koja mogu sadržavati greške, pokvariti funkcije ili se ponašati neočekivano."</string>
     <string name="support_nuvio_name">"Podrži Nuvio"</string>
     <string name="about_licenses_attributions">"Licence i zasluge"</string>
     <string name="licenses_attributions_title">"Licence i zasluge"</string>

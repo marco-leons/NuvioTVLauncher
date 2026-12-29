@@ -403,9 +403,6 @@
   <string name="about_update_channel_subtitle">Επιλέξτε τον τύπο ενημερώσεων εφαρμογής που θέλετε να λαμβάνετε</string>
   <string name="update_channel_stable">Σταθερό</string>
   <string name="update_channel_beta">Beta</string>
-  <string name="update_channel_dialog_subtitle">Επιλέξτε τον τύπο ενημερώσεων που θέλετε να λαμβάνετε</string>
-  <string name="update_channel_stable_description">Προορίζεται για καθημερινή χρήση.</string>
-  <string name="update_channel_beta_description">Πρώιμες ενημερώσεις που μπορεί να περιέχουν σφάλματα, να χαλάνε λειτουργίες ή να συμπεριφέρονται απροσδόκητα.</string>
   <string name="about_privacy_policy">Πολιτική απορρήτου</string>
   <string name="about_privacy_policy_subtitle">Δείτε την πολιτική απορρήτου μας</string>
   <string name="about_supporters_contributors_subtitle">Αναγνώριση και συντελεστές έργου</string>

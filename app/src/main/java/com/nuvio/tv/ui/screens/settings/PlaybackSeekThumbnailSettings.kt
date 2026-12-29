@@ -51,43 +51,35 @@ internal fun PlaybackSeekThumbnailSection() {
         onToggle = { update { it.copy(enabled = !it.enabled) } }
     )
     SettingsNote(context.getString(R.string.iptv_thumbs_works_on))
-    SeekrKeyRow(enabled = s.enabled)
-    if (lowMemoryBox) {
-        SettingsNote(
-            context.getString(R.string.iptv_thumbs_low_memory_note),
-            tone = SettingsNoteTone.Warning
+    SettingsUnder(stringResource(R.string.iptv_thumbs_title), shown = s.enabled) {
+        SeekrKeyRow(enabled = true)
+        if (lowMemoryBox) SettingsNote(context.getString(R.string.iptv_thumbs_low_memory_note), tone = SettingsNoteTone.Warning)
+        SettingsToggleRow(
+            title = context.getString(R.string.iptv_thumbs_include_4k),
+            subtitle = context.getString(R.string.iptv_thumbs_include_4k_desc),
+            checked = s.include4k,
+            onToggle = { update { it.copy(include4k = !it.include4k) } },
+            expandSubtitleOnFocus = true
+        )
+        PageChoice(
+            label = context.getString(R.string.iptv_thumbs_when_to_make),
+            description = context.getString(whenDetailRes(s.whenToMake)),
+            options = SeekThumbSettings.When.entries,
+            selected = s.whenToMake,
+            optionLabel = { context.getString(whenLabelRes(it)) },
+            onSelect = { v -> update { it.copy(whenToMake = v) } },
+            icon = Icons.Default.Schedule
+        )
+        PageChoice(
+            label = context.getString(R.string.iptv_thumbs_storage_limit),
+            description = context.getString(R.string.iptv_thumbs_storage_limit_desc),
+            options = SeekThumbSettings.STORAGE_CHOICES,
+            selected = s.storageMb,
+            optionLabel = { context.getString(R.string.iptv_thumbs_size_mb, it.toString()) },
+            onSelect = { v -> update { it.copy(storageMb = v) } },
+            icon = Icons.Default.SdStorage
         )
     }
-    SettingsToggleRow(
-        title = context.getString(R.string.iptv_thumbs_include_4k),
-        subtitle = context.getString(R.string.iptv_thumbs_include_4k_desc),
-        checked = s.include4k,
-        enabled = s.enabled,
-        onToggle = { update { it.copy(include4k = !it.include4k) } },
-        expandSubtitleOnFocus = true
-    )
-    SettingsActionRow(
-        title = context.getString(R.string.iptv_thumbs_when_to_make),
-        subtitle = context.getString(whenDetailRes(s.whenToMake)),
-        value = context.getString(whenLabelRes(s.whenToMake)),
-        enabled = s.enabled,
-        leadingIcon = Icons.Default.Schedule,
-        onClick = {
-            val all = SeekThumbSettings.When.entries
-            update { it.copy(whenToMake = all[(all.indexOf(it.whenToMake) + 1) % all.size]) }
-        }
-    )
-    SettingsActionRow(
-        title = context.getString(R.string.iptv_thumbs_storage_limit),
-        subtitle = context.getString(R.string.iptv_thumbs_storage_limit_desc),
-        value = context.getString(R.string.iptv_thumbs_size_mb, s.storageMb.toString()),
-        enabled = s.enabled,
-        leadingIcon = Icons.Default.SdStorage,
-        onClick = {
-            val all = SeekThumbSettings.STORAGE_CHOICES
-            update { it.copy(storageMb = all[(all.indexOf(it.storageMb) + 1) % all.size]) }
-        }
-    )
     SettingsActionRow(
         title = context.getString(R.string.iptv_thumbs_clear),
         subtitle = context.getString(R.string.iptv_thumbs_clear_desc),

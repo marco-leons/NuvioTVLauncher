@@ -420,9 +420,6 @@
     <string name="about_check_updates_subtitle">Download de nieuwste versie</string>
     <string name="update_channel_stable">Stabiel</string>
     <string name="update_channel_beta">Bèta</string>
-    <string name="update_channel_dialog_subtitle">Kies welk type updates je wilt ontvangen</string>
-    <string name="update_channel_stable_description">Bedoeld voor dagelijks gebruik.</string>
-    <string name="update_channel_beta_description">Vroege updates die fouten kunnen bevatten, functies kunnen breken of zich onverwacht kunnen gedragen.</string>
     <string name="about_privacy_policy">Privacybeleid</string>
     <string name="about_privacy_policy_subtitle">Bekijk ons privacybeleid</string>
     <string name="support_nuvio_name">Steun Nuvio</string>

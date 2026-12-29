@@ -296,7 +296,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Το άνοιγμα του Live TV ξεκινά το κανάλι που παρακολουθήσατε τελευταίο στο παράθυρο προεπισκόπησης"</string>
     <string name="iptv_settings_start_in_full_screen">"Έναρξη σε πλήρη οθόνη"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"Την πρώτη φορά που ανοίγετε το Live TV μετά την εκκίνηση της εφαρμογής, το τελευταίο σας κανάλι αναπαράγεται σε πλήρη οθόνη"</string>
-    <string name="iptv_settings_moving_around">"Μετακίνηση"</string>
     <string name="iptv_settings_simple_live_tv">"Απλό Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"Κατά την παρακολούθηση Live TV, το OK ανοίγει τα Πρόσφατα κανάλια. Πατήστε OK ξανά για τον Οδηγό TV."</string>
     <string name="iptv_settings_ok_opens_full_screen">"Το OK ανοίγει πλήρη οθόνη"</string>

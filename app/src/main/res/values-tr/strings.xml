@@ -419,9 +419,6 @@
     <string name="about_check_updates_subtitle">En son sürümü indir</string>
     <string name="update_channel_stable">Kararlı</string>
     <string name="update_channel_beta">Beta</string>
-    <string name="update_channel_dialog_subtitle">Almak istediğiniz güncelleme türünü seçin</string>
-    <string name="update_channel_stable_description">Günlük kullanım için önerilir.</string>
-    <string name="update_channel_beta_description">Hata içerebilen, özellikleri bozabilen veya beklenmedik şekilde davranabilen erken güncellemeler.</string>
     <string name="about_privacy_policy">Gizlilik Politikası</string>
     <string name="about_privacy_policy_subtitle">Gizlilik politikamızı görüntüleyin</string>
     <string name="support_nuvio_name">Nuvio\'yu Destekle</string>

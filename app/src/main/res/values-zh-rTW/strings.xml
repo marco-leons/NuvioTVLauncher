@@ -395,9 +395,6 @@
     <string name="about_check_updates_subtitle">下載最新版本</string>
     <string name="update_channel_stable">穩定版</string>
     <string name="update_channel_beta">測試版</string>
-    <string name="update_channel_dialog_subtitle">選擇您要接收的更新類型</string>
-    <string name="update_channel_stable_description">適合日常使用。</string>
-    <string name="update_channel_beta_description">早期更新，可能包含錯誤、破壞功能或出現異常行為。</string>
     <string name="about_privacy_policy">隱私權政策</string>
     <string name="about_privacy_policy_subtitle">檢視我們的隱私權政策</string>
     <string name="support_nuvio_name">支持 Nuvio</string>

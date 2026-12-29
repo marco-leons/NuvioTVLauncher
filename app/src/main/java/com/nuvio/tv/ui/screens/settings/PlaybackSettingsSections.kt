@@ -5,7 +5,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.runtime.Composable
@@ -46,10 +45,10 @@ internal fun PlaybackSettingsSections(
     // Its own switch (the last row) brought this page here in place of Essential's: start where the highlight is.
     val listState = rememberSettingsSearchListState(remember { if (depth.pressed.value == AdvancedArea.PLAYBACK) sections.size else 0 })
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    Box(modifier = Modifier.fillSettingsPage()) {
         LazyColumn(
             state = listState,
-            modifier = Modifier.fillMaxSize(),
+            modifier = Modifier.fillSettingsPage(),
             contentPadding = PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {

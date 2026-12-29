@@ -23,7 +23,7 @@
     <string name="nutube_sign_out_of">Sign out of %1$s</string>
     <string name="nutube_this_account">this account</string>
     <string name="nutube_sign_in_to_see">Sign in to see your %1$s</string>
-    <string name="nutube_add_account">Add another account</string>
+    <string name="nutube_add_account">Add Another Account</string>
     <string name="nutube_qr_sign_in">QR code to sign in</string>
 
     <string name="nutube_settings_account">Account</string>

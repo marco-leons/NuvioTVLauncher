@@ -3,7 +3,7 @@
     <string name="iptv_settings_support_poster_searching">Searching…</string>
     <string name="iptv_settings_support_poster_test_failed">Test failed: %1$s</string>
     <string name="iptv_settings_support_playlist_fallback">Playlist</string>
-    <string name="iptv_settings_support_remote_title">Remote button tester</string>
+    <string name="iptv_settings_support_remote_title">Remote Button Tester</string>
     <string name="iptv_settings_support_remote_instructions">Press any button. Newest at the top; lines in color are a different button within 250 ms of the one before (for example OK sent with Up/Down). Press Back 3 times in a row to close.</string>
     <string name="iptv_settings_support_remote_waiting">Waiting for a button…</string>
     <string name="iptv_settings_support_remote_action_down">DOWN</string>

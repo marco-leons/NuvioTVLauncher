@@ -2510,9 +2510,6 @@
     <string name="about_update_channel_subtitle">"Виберіть тип оновлень застосунку"</string>
     <string name="update_channel_stable">"Стабільний"</string>
     <string name="update_channel_beta">"Бета"</string>
-    <string name="update_channel_dialog_subtitle">"Виберіть тип оновлень, які хочете отримувати"</string>
-    <string name="update_channel_stable_description">"Для щоденного використання."</string>
-    <string name="update_channel_beta_description">"Ранні оновлення, які можуть містити помилки, ламати функції або поводитися непередбачувано."</string>
     <string name="support_nuvio_name">"Підтримати Nuvio"</string>
     <string name="licenses_attributions_section_ui">"БІБЛІОТЕКИ UI"</string>
     <string name="licenses_attributions_haze_title">"Haze 1.7.2"</string>

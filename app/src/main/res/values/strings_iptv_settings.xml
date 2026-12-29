@@ -270,7 +270,6 @@
     <string name="iptv_settings_opening_live_tv_starts_the_channel_you_watched">"Opening Live TV starts the channel you watched last in the preview window"</string>
     <string name="iptv_settings_start_in_full_screen">"Start in Full Screen"</string>
     <string name="iptv_settings_the_first_time_you_open_live_tv_after">"The first time you open Live TV after starting the app, your last channel plays full screen"</string>
-    <string name="iptv_settings_moving_around">"Moving Around"</string>
     <string name="iptv_settings_simple_live_tv">"Simple Live TV"</string>
     <string name="iptv_settings_simple_live_tv_description">"While watching live TV, OK opens Recent Channels. Press OK again for the TV Guide."</string>
     <string name="iptv_settings_ok_opens_full_screen">"OK Opens Full Screen"</string>
@@ -588,7 +587,7 @@
     <string name="iptv_settings_language">"Language"</string>
     <string name="iptv_settings_enter_the_full_http_or_https_portal_url">"Enter the full HTTP or HTTPS portal URL supplied by your provider."</string>
     <string name="iptv_settings_enter_the_mac_address_supplied_by_your_provider">"Enter the MAC address supplied by your provider."</string>
-    <string name="iptv_settings_advanced_provider_settings">"Advanced provider settings"</string>
+    <string name="iptv_settings_advanced_provider_settings">"Advanced Provider Settings"</string>
     <string name="iptv_settings_only_enter_values_supplied_by_your_provider">"Only enter values supplied by your provider"</string>
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Adds the provider\'s live channels to the TV guide"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Adds the provider\'s movies and series to On Demand and to Nuvio\'s stream list"</string>
@@ -639,7 +638,7 @@
     <string name="iptv_settings_backdrop_match_theme">"Match Theme"</string>
     <string name="iptv_settings_sync_logins">"Playlists and logins"</string>
     <string name="iptv_settings_sync_logins_description">"Your IPTV links, usernames and passwords."</string>
-    <string name="iptv_settings_sync_vpn">"VPN profiles and protection"</string>
+    <string name="iptv_settings_sync_vpn">"VPN Profiles and Protection"</string>
     <string name="iptv_settings_sync_vpn_description">"Share saved VPN profiles, logins, selection and protection mode. Turning this on sends the profiles on this device."</string>
     <string name="iptv_settings_sync_favorites">"Favorites and groups"</string>
     <string name="iptv_settings_sync_favorites_description">"Favorite channels, hidden channels and group order."</string>
@@ -690,12 +689,12 @@
     <string name="iptv_settings_adaptive_live_buffer_description">Builds toward 20 seconds of buffered video. Playback slows progressively below that target, down to 0.90× at 10 seconds or less. Voices keep their pitch. Enable backup channels to switch feeds if the buffer stays low.</string>
     <string name="iptv_settings_clean_vod_group_names">Clean On Demand group names</string>
     <string name="iptv_settings_clean_vod_group_names_description">Use the same cleanup words for movie and series groups. Your custom names stay as you set them.</string>
-    <string name="iptv_settings_skip_commercials">Show Skip commercials button (BETA)</string>
+    <string name="iptv_settings_skip_commercials">Show Skip Commercials Button</string>
     <string name="iptv_settings_skip_commercials_summary">Show a skip button during marked commercial breaks in finished recordings.</string>
     <string name="iptv_skip_commercials">Skip commercials</string>
-    <string name="iptv_dvr_detect">Detect commercials on this device (BETA)</string>
+    <string name="iptv_dvr_detect">Find Commercials on This Device</string>
     <string name="iptv_dvr_detect_summary">Check new recordings for commercial breaks when this device is idle.</string>
-    <string name="iptv_dvr_auto_skip">Auto-skip commercials (BETA)</string>
+    <string name="iptv_dvr_auto_skip">Skip Commercials Automatically</string>
     <string name="iptv_dvr_auto_skip_summary">Jump over marked breaks during recording playback. Rewind to watch a skipped break.</string>
     <string name="iptv_dvr_scanning">Checking recordings for commercials</string>
     <string name="iptv_dvr_scan_action">Detect commercial breaks</string>
@@ -832,12 +831,12 @@
     <string name="iptv_settings_modern_motion_off">"Off"</string>
     <string name="iptv_settings_modern_card_gradient">"Team color glow on game cards"</string>
     <string name="iptv_settings_modern_card_gradient_summary">"Each game card glows in the colors of its two teams. Turn off for flat cards."</string>
-    <string name="iptv_settings_modern_full_bar">"Full screen info bar"</string>
+    <string name="iptv_settings_modern_full_bar">Full Screen Info Bar</string>
     <string name="iptv_settings_modern_full_bar_summary">"Fade: fades in and out over the picture. Panel: a rounded panel. Full width: a bar across the whole screen."</string>
     <string name="iptv_settings_modern_bar_fade">"Fade"</string>
     <string name="iptv_settings_modern_bar_panel">"Panel"</string>
     <string name="iptv_settings_modern_bar_full">"Full width"</string>
-    <string name="iptv_settings_modern_flags">"Country flags on categories"</string>
+    <string name="iptv_settings_modern_flags">Country Flags on Categories</string>
     <string name="iptv_settings_modern_flags_summary">"Show a flag before each channel category that names a country."</string>
     <string name="iptv_settings_modern_interface_summary">"A flat charcoal look for the TV guide and the Sports hub: neutral grays, rounder cards and no colored backdrop. Your theme color still marks what's selected."</string>
     <string name="iptv_settings_how_many_channels_the_row_shows">"How many channels the row shows"</string>

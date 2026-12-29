@@ -14,16 +14,16 @@
     <string name="nutube_sb_skipped">Skipped: %1$s</string>
     <string name="nutube_sb_jump_prompt">Jump to the highlight?</string>
     <!-- SponsorBlock settings -->
-    <string name="nutube_sb_ask_title">Ask before skipping</string>
+    <string name="nutube_sb_ask_title">Ask Before Skipping</string>
     <string name="nutube_sb_ask_sub">These kinds show a card that skips when you press OK. The rest skip by themselves.</string>
     <string name="nutube_sb_ask_dialog_sub">Pick the kinds that ask first</string>
     <string name="nutube_sb_ask_none">Never</string>
     <string name="nutube_sb_ask_all">Always</string>
     <string name="nutube_sb_ask_some">%1$d of %2$d</string>
-    <string name="nutube_sb_highlight_title">Offer to jump to the highlight</string>
+    <string name="nutube_sb_highlight_title">Offer to Jump to the Highlight</string>
     <string name="nutube_sb_highlight_sub">When viewers have marked the best part of a video, the first seconds show a card that jumps to it</string>
     <!-- Are you still watching? -->
-    <string name="nutube_still_watching_setting">Ask if you\'re still watching</string>
+    <string name="nutube_still_watching_setting">Ask If You\'re Still Watching</string>
     <string name="nutube_still_watching_setting_sub">Before autoplay starts another video, when no button has been pressed for this long</string>
     <string name="nutube_still_watching_never">Off</string>
     <plurals name="nutube_still_watching_after">

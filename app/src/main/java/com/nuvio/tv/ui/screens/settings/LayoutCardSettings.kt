@@ -95,7 +95,7 @@ internal fun LayoutContinueWatchingSection(
         onToggle = { onEvent(LayoutSettingsEvent.SetContinueWatchingEnabled(!uiState.continueWatchingEnabled)) }
     )
 
-    if (uiState.continueWatchingEnabled) {
+    SettingsUnder(stringResource(R.string.layout_cw_enabled), shown = uiState.continueWatchingEnabled) {
         val firstStyleFocusRequester = remember { FocusRequester() }
         val styles = listOf(ContinueWatchingCardStyle.CARD, ContinueWatchingCardStyle.WIDE, ContinueWatchingCardStyle.POSTER)
         if (LocalNarrowMenu.current) NarrowSettingsChoice(
@@ -129,7 +129,10 @@ internal fun LayoutContinueWatchingSection(
             checked = uiState.useEpisodeThumbnailsInCw,
             onToggle = { onEvent(LayoutSettingsEvent.SetUseEpisodeThumbnailsInCw(!uiState.useEpisodeThumbnailsInCw)) }
         )
-        if (uiState.useEpisodeThumbnailsInCw) {
+        SettingsUnder(
+            stringResource(if (episodeThumbnailsApply) R.string.layout_use_episode_thumbnails_cw else R.string.layout_use_episode_thumbnails_calendar),
+            shown = uiState.useEpisodeThumbnailsInCw
+        ) {
             SettingsToggleRow(
                 title = stringResource(
                     if (episodeThumbnailsApply) R.string.layout_blur_cw_next_up else R.string.layout_blur_calendar
@@ -229,7 +232,7 @@ internal fun LayoutFocusedPosterSection(
                 onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropExpandEnabled(!uiState.focusedPosterBackdropExpandEnabled))
             }
         )
-        if (uiState.focusedPosterBackdropExpandEnabled) {
+        SettingsUnder(stringResource(R.string.layout_expand_poster), shown = uiState.focusedPosterBackdropExpandEnabled) {
             SliderSettingsItem(
                 title = stringResource(R.string.layout_expand_delay),
                 subtitle = stringResource(R.string.layout_expand_delay_sub),
@@ -263,7 +266,10 @@ internal fun LayoutFocusedPosterSection(
                 onEvent(LayoutSettingsEvent.SetFocusedPosterBackdropTrailerEnabled(!uiState.focusedPosterBackdropTrailerEnabled))
             }
         )
-        if (uiState.focusedPosterBackdropTrailerEnabled) {
+        SettingsUnder(
+            stringResource(if (isModern) R.string.layout_autoplay_trailer else R.string.layout_autoplay_trailer_expanded),
+            shown = uiState.focusedPosterBackdropTrailerEnabled
+        ) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_trailer_muted),
                 subtitle = stringResource(
@@ -705,7 +711,7 @@ private fun CardDepthStyleControls(
             onToggle = { onEnabledChange(!style.enabled) }
         )
 
-        if (style.enabled) {
+        SettingsUnder(stringResource(R.string.settings_card_depth_enabled), shown = style.enabled) {
             OptionRow(
                 title = stringResource(R.string.settings_card_depth_edge),
                 selectedValue = style.edgeStrength,

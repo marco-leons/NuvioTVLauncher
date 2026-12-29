@@ -1194,9 +1194,6 @@
     <string name="about_update_channel_subtitle">"Velg hvilken type appoppdateringer du vil få"</string>
     <string name="update_channel_stable">"Stabil"</string>
     <string name="update_channel_beta">"Beta"</string>
-    <string name="update_channel_dialog_subtitle">"Velg hvilken type oppdateringer du vil motta"</string>
-    <string name="update_channel_stable_description">"Beregnet for daglig bruk."</string>
-    <string name="update_channel_beta_description">"Tidlige oppdateringer som kan inneholde feil, ødelegge funksjoner eller oppføre seg uventet."</string>
     <string name="support_nuvio_name">"Støtt Nuvio"</string>
     <string name="about_licenses_attributions">"Lisenser og kreditering"</string>
     <string name="licenses_attributions_title">"Lisenser og kreditering"</string>
