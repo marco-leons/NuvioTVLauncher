@@ -2,9 +2,9 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
-## Next beta
+## 1.3.0-beta.3
 
-Everything since 1.3.0-beta.3.
+Everything since 1.3.0-beta.2.
 
 - Edit Home, in place of Reorder Home Catalogs: you change Home while looking at it. Hold OK on anything on Home and choose Edit Home, or open it in Settings. The highlighted row has its buttons on it: Move, Add Below, Remove and More.
 - Edit Home: a new row goes where you want it. Add Below opens a gap under the row, and there is a button to add one at the top and one at the end.
@@ -16,11 +16,6 @@ Everything since 1.3.0-beta.3.
 - Add a Row: collections other people share. Pick from Kaptain's Mega Collection, The Kollection and Nuvio Perfect Collections, one collection at a time or all at once, without setting up AIOMetadata. Signed in to Nuvio, you get their newest versions from nuvio.tv.
 - Edit Home on a phone or tablet: drag a row by the lines at its end, and its three dots have the rest.
 - A new profile picks how its Home looks: Film Lover, Match Day, Music and Apps, Family or Nuvio Standard, each shown before you choose. Or tick what you like, the genres and the streaming services, and Nuvio puts it together. You can also copy another profile's Home.
-
-## 1.3.0-beta.3
-
-Everything since 1.3.0-beta.2.
-
 - On a TV, Settings comes out of the side menu: the icons stay in place, and the settings of the highlighted one stand beside it, with the page still in view so a change shows at once. Your pages come in your own order. Account & Profiles, Appearance, Playback and Content & Addons are above them, and the rest is below.
 - Hold OK on a page in the side menu to open its settings there. Pinned apps make room while Settings is open, and the gear at the bottom finds a setting.
 - Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
