@@ -27,12 +27,13 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
 /** Where what's playing comes from: another app, or Nuvio's own Music, or a OneTube video carried on as audio. */
-enum class NowPlayingSource { EXTERNAL, MUSIC, ONETUBE }
+enum class NowPlayingSource { EXTERNAL, MUSIC, ONETUBE, RADIO }
 
 /** What is playing in the background (Spotify, Plexamp, YouTube Music… or Nuvio's own Music and OneTube). */
 @Immutable
@@ -51,7 +52,13 @@ data class NowPlayingInfo(
     val artUrl: String? = null,
     /** [NowPlayingSource.ONETUBE]: the video. */
     val videoId: String? = null
-)
+) {
+    /** Names this audio, whatever song it is at. */
+    internal val key: String get() = "$source/$packageName"
+
+    /** A OneTube video carried on as audio can't: it opens as a video again instead. */
+    val canPin: Boolean get() = source != NowPlayingSource.ONETUBE
+}
 
 /**
  * The stock Android TV home shows a "Now playing" card for media playing in another app. A Home app can
@@ -81,11 +88,24 @@ object NowPlaying {
     /** Nuvio's own audio started playing more recently than the other app's. */
     private var preferInApp = false
 
+    /** Pinned audio a video interrupted: it comes back on the card, and starts again by itself, after the video. */
+    private val tracker = EarlierMedia(clock = android.os.SystemClock::elapsedRealtime)
+    /** The interrupted audio's key while Nuvio is on screen; over another app, that app's own player counts. */
+    private val _earlier = MutableStateFlow<String?>(null)
+    private var settleJob: Job? = null
+    private var settling = EarlierMedia.Pending.NONE
+    /** What the pinned audio last showed, for when its app was closed meanwhile. */
+    private var pinnedInfo: NowPlayingInfo? = null
+    private var pinJob: Job? = null
+    private var watching = false
+    private var choosing = false
+
     /**
      * What to show, or null when nothing is playing or paused. Whatever is playing wins. When both or neither are,
-     * the one that started playing last stays, so pausing it keeps its card instead of switching to the other.
+     * the audio a video interrupted shows, else the one that started playing last, so pausing it keeps its card
+     * instead of switching to the other.
      */
-    val current: StateFlow<NowPlayingInfo?> = combine(_external, _inApp) { ext, app ->
+    val current: StateFlow<NowPlayingInfo?> = combine(_external, _inApp, _earlier) { ext, app, earlier ->
         val appPlaying = app?.isPlaying == true
         val extPlaying = ext?.isPlaying == true
         if (appPlaying && !appWasPlaying) preferInApp = true
@@ -95,6 +115,8 @@ object NowPlaying {
         when {
             appPlaying && !extPlaying -> app
             extPlaying && !appPlaying -> ext
+            !appPlaying && earlier != null && earlier == app?.key -> app
+            !appPlaying && earlier != null && earlier == ext?.key -> ext
             preferInApp -> app ?: ext
             else -> ext ?: app
         }
@@ -104,7 +126,8 @@ object NowPlaying {
      * What Home's Now playing card shows: background audio only. It comes in when audio starts playing in the
      * background (Nuvio's own, or another app's heard while Nuvio is on screen, not a video watched in that app),
      * stays while paused so it can be resumed, and goes after [PAUSED_KEEP_MS] paused, or at once when something
-     * else starts: a film, show, Live TV or OneTube video in Nuvio, or a video in another app.
+     * else starts: a film, show, Live TV or OneTube video in Nuvio, or a video in another app. Pinned audio
+     * is back after that video, and stays while paused for as long as it is pinned.
      */
     private val _card = MutableStateFlow<NowPlayingInfo?>(null)
     val card: StateFlow<NowPlayingInfo?> get() = _card
@@ -120,6 +143,7 @@ object NowPlaying {
     /** Nuvio came on screen or went off it (MainActivity's lifecycle). */
     fun onAppVisible(visible: Boolean) {
         appOnScreen = visible
+        refresh()
         updateCard()
     }
 
@@ -129,7 +153,79 @@ object NowPlaying {
         updateCard()
     }
 
-    private fun NowPlayingInfo.key() = "$source/$packageName"
+    /** The page on screen, for [EarlierMedia]: one where Nuvio plays video, or a title's pages before it. */
+    fun onPage(watching: Boolean, choosing: Boolean) {
+        this.watching = watching
+        this.choosing = choosing
+        refresh()
+    }
+
+    /** The TV went to standby: nothing may start playing by itself when it wakes. */
+    fun onScreenOff() {
+        tracker.dropResume()
+        track()
+    }
+
+    /** Everything is being stopped on purpose ([SleepTimer]): the audio before a video must not start by itself. */
+    fun dropResume() {
+        tracker.pausedByHand()
+        tracker.dropResume()
+        track()
+    }
+
+    /** The pin button: the audio on the card continues after a video, or no longer does. */
+    fun togglePin(info: NowPlayingInfo) {
+        val context = appContext ?: return
+        NowPlayingPin.set(context, info.key.takeIf { it != NowPlayingPin.current(context) })
+    }
+
+    /** Follows the pin: set, taken off, or its time up. */
+    private fun followPin(context: Context) {
+        if (pinJob != null) return
+        NowPlayingPin.current(context)
+        pinJob = mainScope.launch {
+            combine(NowPlayingPin.key, com.nuvio.tv.launcher.LauncherNowPlayingSettings.pinHours(context)) { key, _ -> key }
+                .collectLatest { key ->
+                    refresh()
+                    updateCard()
+                    if (key == null) return@collectLatest
+                    delay(NowPlayingPin.remainingMs(context) ?: return@collectLatest)
+                    refresh()
+                    updateCard()
+                }
+        }
+    }
+
+    /** Tells [tracker] what is going on, and does what it is waiting for once nothing has changed for a moment. */
+    private fun track() {
+        val playing = sessions.filter { it.playbackState?.state.isPlayingState() }.map { externalKey(it.packageName) }.toMutableSet()
+        _inApp.value?.takeIf { it.isPlaying }?.let { playing += it.key }
+        tracker.pinned = appContext?.let(NowPlayingPin::current)
+        tracker.update(EarlierMedia.Scene(playing, appOnScreen, watching, choosing))
+        _earlier.value = tracker.earlier?.takeIf { appOnScreen }
+        if (tracker.pending == settling) return
+        settling = tracker.pending
+        settleJob?.cancel()
+        settleJob = if (settling == EarlierMedia.Pending.NONE) null else mainScope.launch {
+            delay(settling.waitMs)
+            settling = EarlierMedia.Pending.NONE
+            tracker.settle()?.let(::resumeEarlier)
+            refresh()
+            updateCard()
+        }
+    }
+
+    private fun resumeEarlier(key: String) {
+        val context = appContext ?: return
+        if (!com.nuvio.tv.launcher.LauncherNowPlayingSettings.resumeAfterVideo(context).value) return
+        if (_inApp.value?.key == key) {
+            com.nuvio.tv.music.MusicPlayer.toggle()
+        } else {
+            sessions.firstOrNull { externalKey(it.packageName) == key }?.transportControls?.play()
+        }
+    }
+
+    private fun externalKey(packageName: String) = "${NowPlayingSource.EXTERNAL}/$packageName"
 
     private fun follow(key: String?) {
         if (followed == key) return
@@ -140,16 +236,24 @@ object NowPlaying {
 
     private fun updateCard() {
         val now = current.value
-        val key = now?.key()
+        val key = now?.key
         if (dismissed != null && (key != dismissed || now?.isPlaying != true)) dismissed = null
         when {
             now == null -> follow(null)
             key == dismissed -> follow(null)
+            // Back on Home with an earlier song waiting: the video app just left may still be stopping.
+            now.isPlaying && now.source == NowPlayingSource.EXTERNAL && appOnScreen &&
+                _earlier.value != null && key != _earlier.value -> follow(null)
             now.isPlaying -> {
                 // Background audio: Nuvio's own, or another app's while Nuvio is on screen. Anything else playing
                 // (a video in another app) ends the card it had.
                 if (now.source != NowPlayingSource.EXTERNAL || appOnScreen) follow(key) else if (followed != key) follow(null)
                 if (followed == key) { pausedExpiry?.cancel(); pausedExpiry = null }
+            }
+            key == tracker.pinned && appOnScreen && !ownPlayer -> {
+                follow(key)
+                pausedExpiry?.cancel()
+                pausedExpiry = null
             }
             followed != key -> Unit
             // Paused because a film, show, Live TV or OneTube video started: it goes at once.
@@ -183,16 +287,21 @@ object NowPlaying {
     fun attachInApp(context: Context) {
         if (inAppJob != null) return
         val app = context.applicationContext
+        appContext = app
+        followPin(app)
         val musicLabel = runCatching { app.getString(com.nuvio.tv.R.string.music_nav_label) }.getOrDefault("Music")
+        val radioLabel = runCatching { app.getString(com.nuvio.tv.R.string.radio_nav_label) }.getOrDefault("Radio")
         inAppJob = mainScope.launch {
+            launch { _inApp.collect { refresh() } }
             com.nuvio.tv.music.MusicPlayer.state.collect { s ->
                 val song = s.song
                 if (s.isPlaying || s.isBuffering) inAppHeard = true
                 _inApp.value = if (song == null || !inAppHeard) null else {
                     val oneTube = com.nuvio.tv.youtube.OneTubeBackground.owns(song)
+                    val radio = com.nuvio.tv.radio.RadioStation.isRadio(song)
                     NowPlayingInfo(
                         packageName = app.packageName,
-                        appLabel = if (oneTube) "OneTube" else musicLabel,
+                        appLabel = when { oneTube -> "nuTube"; radio -> radioLabel; else -> musicLabel },
                         title = song.title,
                         subtitle = song.artist,
                         art = null,
@@ -201,7 +310,7 @@ object NowPlaying {
                         // A carried-on video is one video, not a queue.
                         canSkipPrevious = !oneTube,
                         canSkipNext = !oneTube,
-                        source = if (oneTube) NowPlayingSource.ONETUBE else NowPlayingSource.MUSIC,
+                        source = when { oneTube -> NowPlayingSource.ONETUBE; radio -> NowPlayingSource.RADIO; else -> NowPlayingSource.MUSIC },
                         videoId = song.videoId
                     )
                 }
@@ -215,11 +324,26 @@ object NowPlaying {
         _inApp.value = null
     }
 
-    /** OK on the card for Nuvio's own audio: Music opens its page, a OneTube video opens again where it got to. */
+    /** Opens Music on its Radio tab (See all on a Home radio row). */
+    fun openRadio() {
+        com.nuvio.tv.music.MusicLaunchRequest.requestRadio()
+        _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
+    }
+
+    /** Opens Music (See all on a Home playlist row). */
+    fun openMusic() {
+        _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
+    }
+
+    /** OK on the card for Nuvio's own audio (Home and the gear panel): Music opens its page, a station opens Now Playing, a OneTube video opens again where it got to. */
     fun openInApp(info: NowPlayingInfo) {
         when (info.source) {
             NowPlayingSource.ONETUBE -> info.videoId?.let(com.nuvio.tv.youtube.OneTubeBackground::requestReopen)
-            NowPlayingSource.MUSIC -> _navRequests.tryEmit(com.nuvio.tv.ui.navigation.Screen.Music.route)
+            NowPlayingSource.MUSIC -> openMusic()
+            NowPlayingSource.RADIO -> {
+                com.nuvio.tv.music.MusicLaunchRequest.requestNowPlaying()
+                openMusic()
+            }
             NowPlayingSource.EXTERNAL -> Unit
         }
     }
@@ -246,6 +370,7 @@ object NowPlaying {
             runCatching {
                 msm.addOnActiveSessionsChangedListener(sessionsListener, listener, main)
                 appContext = ctx
+                followPin(ctx)
                 manager = msm
                 onSessionsChanged(msm.getActiveSessions(listener))
             }.onFailure { Log.w(TAG, "Media sessions not available", it) }
@@ -261,9 +386,22 @@ object NowPlaying {
     }
 
     fun playPause() {
+        if (current.value?.isPlaying == true) tracker.pausedByHand()
         if (inAppShown) { com.nuvio.tv.music.MusicPlayer.toggle(); return }
-        val c = shown ?: return
+        val c = shown
+        if (c == null) {
+            // The app was closed during the video, so nothing is left to tell to play: open it instead.
+            current.value?.let { launchApp(it.packageName) }
+            return
+        }
         if (c.playbackState?.state.isPlayingState()) c.transportControls.pause() else c.transportControls.play()
+    }
+
+    private fun launchApp(packageName: String) {
+        val context = appContext ?: return
+        val pm = context.packageManager
+        val intent = pm.getLeanbackLaunchIntentForPackage(packageName) ?: pm.getLaunchIntentForPackage(packageName) ?: return
+        runCatching { context.startActivity(intent.addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }
     }
 
     /**
@@ -273,7 +411,8 @@ object NowPlaying {
      */
     fun stopPlaying(context: Context) {
         val now = _card.value ?: return
-        dismissed = now.key()
+        dismissed = now.key
+        if (now.key == tracker.pinned) NowPlayingPin.set(context, null)
         if (now.source == NowPlayingSource.EXTERNAL) {
             val c = shown?.takeIf { it.packageName == now.packageName }
             val actions = c?.playbackState?.actions ?: 0L
@@ -282,6 +421,7 @@ object NowPlaying {
             com.nuvio.tv.youtube.OneTubeBackground.stop()
             com.nuvio.tv.music.MusicPlaybackService.stopAndClear(context)
         }
+        refresh()
         updateCard()
     }
 
@@ -311,7 +451,10 @@ object NowPlaying {
                     pending.send()
                 }
             }.isSuccess
-            if (sent) return true
+            if (sent) {
+                com.nuvio.tv.core.apps.RecentApps.note(context, packageName)
+                return true
+            }
         }
         return fallback()
     }
@@ -338,12 +481,23 @@ object NowPlaying {
     }
 
     private fun refresh() {
-        // Android lists sessions most important first. Something playing wins; else the first paused one, which the
-        // stock home also keeps showing so it can be resumed.
+        track()
+        // Android lists sessions most important first. Something playing wins; else the one a video interrupted, else
+        // the first paused one, which the stock home also keeps showing so it can be resumed.
         val live = sessions.filter { it.playbackState?.state.isShowableState() }
-        val pick = live.firstOrNull { it.playbackState?.state.isPlayingState() } ?: live.firstOrNull()
+        val playing = live.firstOrNull { it.playbackState?.state.isPlayingState() }
+        val earlier = _earlier.value?.takeIf { it == pinnedInfo?.key }
+        if (playing == null && earlier != null) {
+            shown = sessions.firstOrNull { externalKey(it.packageName) == earlier }
+            _external.value = shown?.let(::infoFor)
+                ?: pinnedInfo?.copy(isPlaying = false, canSkipPrevious = false, canSkipNext = false)
+            return
+        }
+        val pick = playing ?: live.firstOrNull()
         shown = pick
-        _external.value = pick?.let(::infoFor)
+        val info = pick?.let(::infoFor)
+        if (info != null && info.key == tracker.pinned) pinnedInfo = info
+        _external.value = info
     }
 
     private fun infoFor(c: MediaController): NowPlayingInfo? {

@@ -3,26 +3,14 @@ package com.nuvio.tv.ui.screens.settings
 import android.content.Context
 import android.content.res.Configuration
 import androidx.activity.ComponentActivity
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.width
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.performSemanticsAction
-import androidx.compose.ui.test.pressKey
-import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.LocaleCache
@@ -100,14 +88,14 @@ class IptvSettingsLocaleTest {
         val englishDevice = localized("en-US")
         LocaleCache.localeTag = "es"
         val spanish = englishDevice.withAppLocale()
-        assertEquals("TV en directo", spanish.getString(LiveTvPage.MAIN.title))
+        assertEquals("TV en directo", spanish.getString(R.string.iptv_settings_live_tv))
         assertEquals("Canales rápidos", spanish.getString(R.string.iptv_quick_channels_title))
         assertEquals("Guardar", spanish.getString(R.string.action_save))
 
         LocaleCache.localeTag = "en"
-        assertEquals("Live TV", englishDevice.withAppLocale().getString(LiveTvPage.MAIN.title))
+        assertEquals("Live TV", englishDevice.withAppLocale().getString(R.string.iptv_settings_live_tv))
         LocaleCache.localeTag = ""
-        assertEquals("Live TV", englishDevice.withAppLocale().getString(LiveTvPage.MAIN.title))
+        assertEquals("Live TV", englishDevice.withAppLocale().getString(R.string.iptv_settings_live_tv))
     }
 
     @Test
@@ -157,40 +145,6 @@ class IptvSettingsLocaleTest {
         }
         composeRule.onNodeWithText("Quick Channels").assertIsDisplayed()
         composeRule.onNodeWithText("Show Quick Channels").assertIsDisplayed()
-    }
-
-    @Test
-    fun translatedTabsStayReachableInANarrowPaneWithTheDpad() {
-        val spanish = localized("es")
-        val selected = mutableStateOf(LiveTvPage.MAIN)
-        composeRule.setContent {
-            CompositionLocalProvider(
-                LocalContext provides spanish,
-                LocalConfiguration provides Configuration(spanish.resources.configuration)
-            ) {
-                NuvioTheme {
-                    Column {
-                        Box(Modifier.width(250.dp)) {
-                            LiveTabRow(selected.value, first = null, onSelect = { selected.value = it })
-                        }
-                        SettingsDialogActionButton(text = "Content", onClick = {})
-                    }
-                }
-            }
-        }
-        val setup = spanish.getString(LiveTvPage.MAIN.tab)
-        val integration = spanish.getString(LiveTvPage.INTEGRATION.tab)
-        composeRule.onNodeWithText(setup).performSemanticsAction(SemanticsActions.RequestFocus) { it() }
-        repeat(4) {
-            composeRule.onRoot().performKeyInput { pressKey(Key.DirectionRight) }
-            composeRule.waitForIdle()
-        }
-        composeRule.onNodeWithText(integration).assertIsFocused().assertIsDisplayed()
-        composeRule.runOnIdle { assertEquals(LiveTvPage.INTEGRATION, selected.value) }
-        composeRule.onNodeWithText("Content").performSemanticsAction(SemanticsActions.RequestFocus) { it() }
-        composeRule.waitForIdle()
-        composeRule.onRoot().performKeyInput { pressKey(Key.DirectionUp) }
-        composeRule.onNodeWithText(integration).assertIsFocused().assertIsDisplayed()
     }
 
     @Test

@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">אפשר לנסות שוב בעוד רגע.</string>
     <string name="error_state_issue_no_metadata_any_addon">לא ניתן לטעון פרטים עבור פריט זה כי אף אחד מהתוספים המותקנים לא סיפק עליו מידע.</string>
     <string name="error_state_fix_no_metadata_any_addon">אפשר לנסות תוסף אחר, לבטל את \"העדפת מטא-דאטה מתוסף חיצוני\" בהגדרות התצוגה, או לבדוק שתוסף מותקן תומך במזהה זה.</string>
-    <string name="error_state_prefix_no_supported_metadata">אין תוסף מותקן שתומך במטא-דאטה עבור </string>
+    <string name="error_state_prefix_no_supported_metadata">"אין תוסף מותקן שתומך במטא-דאטה עבור "</string>
     <string name="error_state_prefix_no_addon_for_id">אף תוסף מותקן לא הצליח לספק מטא-דאטה עבור מזהה:</string>
     <string name="error_state_fix_no_supported_metadata">יש להתקין או לעדכן תוסף שתומך בסוג תוכן זה, ואז לנסות שוב.</string>
     <string name="error_state_prefix_tried_meta_addons">תוספי מטא-דאטה שנוסו:</string>
@@ -333,8 +333,6 @@
     <string name="appearance_font_subtitle">בחירת הגופן המועדף</string>
     <string name="appearance_font_dialog_title">בחירת גופן</string>
 
-    <string name="appearance_title">מראה</string>
-    <string name="appearance_subtitle">בחירת ערכת הצבעים, הגופן והשפה</string>
     <string name="appearance_color_theme">ערכת צבעים</string>
     <string name="appearance_color_theme_subtitle">בחירת צבע ההדגשה שישמש בכל האפליקציה</string>
     <string name="theme_color_gold">זהב</string>
@@ -378,8 +376,6 @@
     <string name="appearance_startup_splash_subtitle">הצגת לוגו וסמן טעינה אחרי בחירת פרופיל</string>
     <string name="appearance_settings_style">סגנון הגדרות</string>
     <string name="appearance_settings_style_subtitle">בחירת האופן שבו יוצגו מסכי ההגדרות</string>
-    <string name="appearance_launcher_artwork">עיצוב מסך הבית</string>
-    <string name="appearance_launcher_artwork_subtitle">בחירת האופן שבו Nuvio מופיע במסך הבית של הטלוויזיה</string>
     <string name="ambient_mode_title">מצב אווירה</string>
     <string name="ambient_mode_subtitle">הצגת תמונות מהקטלוגים שלך כשהטלוויזיה במצב סרק</string>
     <string name="ambient_mode_enabled_subtitle">מילוי המסך בתמונות רקע לאחר פרק זמן שלא היה קלט מהשלט</string>
@@ -414,8 +410,6 @@
     <string name="settings_style_zen_desc">פריסה פשוטה ושטוחה</string>
     <string name="settings_style_horizon">סרגל עליון</string>
     <string name="settings_style_horizon_desc">לשוניות ניווט בחלק העליון</string>
-    <string name="appearance_font_and_language">גופן ושפה</string>
-    <string name="appearance_font_and_language_subtitle">בחירת הגופן והשפה המשמשים בכל האפליקציה</string>
     <string name="cd_selected">נבחר</string>
 
     <string name="about_title">אודות</string>
@@ -477,15 +471,8 @@
     <string name="licenses_attributions_libmpv_body">משמש כמנוע הפעלה באנדרואיד. עטיפת libmpv-android מורשית תחת רישיון MIT; mpv/libmpv ורכיבים טבעיים מצורפים שומרים על תנאי הרישיון המקוריים שלהם.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">חווית שימוש</string>
-    <string name="settings_account">חשבון</string>
     <string name="settings_profiles">פרופילים</string>
-    <string name="settings_layout">תצוגה</string>
-    <string name="settings_content_discovery">תוכן וגילוי</string>
-    <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
-    <string name="settings_content_discovery_addons_subtitle">ניהול תוספים, סדר קטלוג ואוספים</string>
     <string name="settings_content_discovery_plugins_subtitle">ניהול מאגרים וספקי מקורות</string>
-    <string name="settings_integration">אינטגרציות</string>
     <string name="settings_playback">הפעלה</string>
     <string name="settings_tracking_title">מעקב</string>
     <string name="settings_tracking_description">יש לחבר ספקי מעקב ולבחור איזה מהם מפעיל את הספרייה והמשך הצפייה שלך.</string>
@@ -536,7 +523,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">מתקדם</string>
-    <string name="settings_advanced_subtitle">הפעלת אבחון מהירות רשת</string>
     <string name="experience_mode_essential">בסיסי</string>
     <string name="experience_mode_advanced">מתקדם</string>
     <string name="experience_mode_choose_title">בחירת חוויית ה-Nuvio</string>
@@ -596,7 +582,6 @@
     <string name="experience_mode_switch_to_essential">מעבר למצב בסיסי</string>
     <string name="experience_mode_switch_to_essential_subtitle">הסתרת משטחי הגדרה מתקדמים, מבלי לשנות את הערכים השמורים שלך.</string>
     <string name="experience_mode_switch_to_advanced">מעבר למצב מתקדם</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">יש לעבור למצב מתקדם כדי לקבל את משטח ההגדרות המלא.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">הצגת הגדרות תצוגה, פלאגינים, אינטגרציה, קטלוג, אוספים וכוונון מלאות.</string>
     <string name="experience_mode_confirm_essential_title">לעבור למצב בסיסי?</string>
     <string name="experience_mode_confirm_advanced_title">לעבור למצב מתקדם?</string>
@@ -615,7 +600,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">רשת קווית</string>
     <string name="network_connection_offline">אין חיבור</string>
-    <string name="advanced_section_performance">ביצועים וניווט</string>
     <string name="advanced_section_diagnostics">אבחון</string>
     <string name="advanced_sentry_reports">דוחות קריסה של Sentry</string>
     <string name="advanced_sentry_reports_subtitle">שליחת דוחות קריסה ו-ANR עם הקשר בטוח. מופעל כברירת מחדל.</string>
@@ -636,8 +620,6 @@
     <string name="sentry_keep_enabled">להשאיר מופעל</string>
     <string name="sentry_turn_off">כיבוי</string>
     <string name="sentry_turn_on">הפעלה</string>
-    <string name="advanced_section_cache">מטמון</string>
-    <string name="advanced_section_startup">הפעלה ויציאה</string>
     <string name="advanced_section_network_tests">בדיקות רשת</string>
     <string name="advanced_section_dv_diagnostics">אבחון DV</string>
     <string name="advanced_fast_horizontal_navigation">ניווט אופקי מהיר</string>
@@ -657,22 +639,15 @@
     <string name="advanced_remember_last_profile_subtitle">זכירת הפרופיל האחרון שנבחר</string>
     <string name="confirm_exit_toast">יש ללחוץ שוב על חזרה כדי לצאת</string>
     <string name="settings_debug">ניפוי שגיאות</string>
-    <string name="settings_account_section_subtitle">חשבון וסטטוס סנכרון</string>
     <string name="account_stat_addons">תוספים</string>
     <string name="account_stat_plugins">פלאגינים</string>
     <string name="account_stat_library">נשמרו בספרייה</string>
     <string name="account_stat_progress">התקדמות צפייה</string>
     <string name="account_stat_watched">נצפה</string>
-    <string name="settings_integrations_section">אינטגרציות</string>
-    <string name="settings_integrations_section_subtitle">ניהול אינטגרציות זמינות</string>
     <string name="settings_tmdb_subtitle">בקרות העשרת מטא-דאטה</string>
     <string name="settings_mdblist_subtitle">ספקי דירוג חיצוניים</string>
-    <string name="settings_animeskip_subtitle">חותמות זמן לדילוג על פתיחים וסיומים באנימה</string>
-    <string name="settings_debrid_subtitle">מקורות חשבון ענן ניסיוניים</string>
     <string name="settings_usenet_subtitle">ספקים, אינדקסרים, הפעלה ואבחון</string>
 
-    <string name="playback_title">הגדרות הפעלה</string>
-    <string name="playback_subtitle">הגדרת אפשרויות הפעלת וידאו וכתוביות</string>
     <string name="cd_decrease">הפחתה</string>
     <string name="cd_increase">הגדלה</string>
     <string name="action_cancel">ביטול</string>
@@ -730,7 +705,6 @@
     <string name="contributors_profile_unavailable">קישור לפרופיל GitHub אינו זמין.</string>
 
     <string name="playback_section_player_title">נגן</string>
-    <string name="playback_section_player_title_desc">נגן ברירת מחדל, מנוע פנימי וחלופה במקרה שגיאה.</string>
     <string name="playback_section_stream_selection">בחירת מקור</string>
     <string name="playback_section_stream_selection_desc">איך מקור נבחר בעת לחיצה על הפעלה.</string>
     <string name="playback_section_up_next">הבא בתור</string>
@@ -739,8 +713,6 @@
     <string name="playback_section_skip_desc">דילוג על פתיחים, תקצירים וקרדיטים.</string>
     <string name="playback_section_interface">ממשק הנגן</string>
     <string name="playback_section_interface_desc">שכבות-על, שעון ופרטים המוצגים במהלך ההפעלה.</string>
-    <string name="playback_section_audio_only_desc">שפות, פענוח ופלט שמע.</string>
-    <string name="playback_section_video_desc">התאמת קצב פריימים, Dolby Vision ו-HDR.</string>
     <string name="playback_default_player">נגן ברירת מחדל</string>
     <string name="playback_external_player_label">נגן חיצוני</string>
     <string name="playback_afr_mode">התאמת קצב פריימים</string>
@@ -798,7 +770,6 @@
     <string name="playback_external_send_skip_segments">שליחת חותמות זמן של פתיח וסיום</string>
     <string name="playback_external_send_skip_segments_sub">העברת חותמות זמן של דילוגים של פתיחה/סיום לנגן החיצוני לצורך דילוג אוטומטי. פעולה זו נתמכת רק בחלק מהנגנים; נגנים אחרים יתעלמו ממנה.</string>
     <string name="playback_section_subtitles">כתוביות</string>
-    <string name="playback_section_subtitles_desc">שפה, סגנון ואופן הצגה.</string>
     <string name="playback_afr_off">כבוי</string>
     <string name="playback_afr_off_sub">קצב רענון התצוגה לא ישתנה.</string>
     <string name="playback_afr_on_start">בהתחלה</string>
@@ -822,7 +793,6 @@
     <string name="playback_engine_exoplayer_desc">התאימות הטובה ביותר עם תכונות Nuvio הנוכחיות.</string>
     <string name="playback_engine_mvplayer_desc">משתמש ב-Libmpv עם פקדי המסך של Nuvio. ניסיוני.</string>
 
-    <string name="video_section">וידאו</string>
     <string name="playback_true_black_letterbox">פסים שחורים אמיתיים</string>
     <string name="playback_true_black_letterbox_sub">השארת הפסים סביב התמונה ללא צביעה, כדי ש-HDR יישאר שחור אמיתי. כדאי להשאיר זאת כבוי אם מופיע קו בהיר על הפסים.</string>
     <string name="playback_exo_chapters_title">הצגת מקטעים</string>
@@ -853,7 +823,6 @@
     <string name="audio_night_mode_strong_desc">עד &#x200E;+15 dB, לצפייה בשעות הלילה המאוחרות בעוצמת קול נמוכה</string>
     <string name="audio_remember_delay_per_device">זכירת עיכוב שמע לפי מכשיר</string>
     <string name="audio_remember_delay_per_device_sub">שמירה ושחזור של עיכוב השמע בנגן עבור נתיב פלט השמע הנוכחי</string>
-    <string name="audio_advanced_section">שמע מתקדם</string>
     <string name="audio_advanced_warning">הגדרות אלה עלולות לגרום לבעיות בחלק מהמכשירים. מומלץ לשנות רק אם יודעים בדיוק מה משנים.</string>
     <string name="audio_number_of_channels">מספר ערוצים</string>
     <string name="audio_number_of_channels_desc">קובע את פריסת הרמקולים המשמשת ל-downmix של FFmpeg.</string>
@@ -970,7 +939,6 @@
     <string name="sub_shadow_opacity">שקיפות הצל</string>
     <string name="sub_shadow_size">גודל הצל</string>
     <string name="sub_reset_appearance">איפוס מראה</string>
-    <string name="sub_advanced_section">הצגת כתוביות מתקדמת</string>
     <string name="sub_libass">שימוש ב-libass לכתוביות ASS/SSA</string>
     <string name="sub_libass_sub">ניסיוני: תמיכה בכתוביות עם עיצוב מיוחד, כמו אנימציות ומיקום משתנה על המסך</string>
     <string name="sub_libass_render_scale">רזולוציית עיבוד כתוביות</string>
@@ -1043,8 +1011,6 @@
     <string name="autoplay_regex_presets">הגדרות מוכנות</string>
     <string name="autoplay_invalid_regex">תבנית regex לא תקינה</string>
 
-    <string name="layout_title">הגדרות תצוגה</string>
-    <string name="layout_subtitle">הגדרת מבנה הבית ואפשרויות הפוסטרים</string>
     <string name="layout_classic">קלאסי</string>
     <string name="layout_grid">רשת</string>
     <string name="layout_modern">מודרני</string>
@@ -1052,15 +1018,10 @@
     <string name="layout_grid_desc">עיון בהכול ברשת אנכית עם באנר ראשי</string>
     <string name="layout_modern_desc">באנר ראשי קבוע עם שורה פעילה אחת לגלישה מהירה</string>
     <string name="layout_section_home">מסך הבית</string>
-    <string name="layout_section_home_desc">הגדרות מסך הבית הכללי.</string>
     <string name="layout_landscape_posters">פוסטרים לרוחב</string>
     <string name="layout_landscape_posters_sub">מעבר בין כרטיסים לאורך ולרוחב בתצוגה המודרנית.</string>
     <string name="layout_hero_catalogs">קטלוגי הבאנר הראשי</string>
     <string name="layout_hero_catalogs_sub">בחירת קטלוג אחד או יותר לתוכן הבאנר הראשי.</string>
-    <string name="layout_section_content">תוכן הבית</string>
-    <string name="layout_section_content_desc">שליטה במה שמופיע בבית ובחיפוש.</string>
-    <string name="layout_section_sidebar">סרגל צד וניווט</string>
-    <string name="layout_section_sidebar_desc">סגנון סרגל הצד והמיקום שבו מופיע גילוי.</string>
     <string name="layout_section_card_depth_desc">אור קצה וברק על כרטיסי תמונה.</string>
     <string name="layout_section_custom_poster_desc">שימוש בעיצוב גרפי משירות פוסטרים חיצוני.</string>
     <string name="layout_collapse_sidebar">כיווץ סרגל צד</string>
@@ -1094,8 +1055,6 @@
     <string name="layout_catalog_type_sub">הצגת סיומת סוג ליד שם הקטלוג (סרט/סדרה).</string>
     <string name="layout_hide_unreleased">הסתרת תוכן שלא יצא</string>
     <string name="layout_hide_unreleased_sub">הסתרת סרטים וסדרות שטרם יצאו.</string>
-    <string name="layout_section_detail">עמוד פרטים</string>
-    <string name="layout_section_detail_desc">הגדרות למסכי פרטים ופרקים.</string>
     <string name="layout_overall_ratings">דירוגים כלליים</string>
     <string name="layout_overall_ratings_sub_on">הדירוגים הרגילים ודירוגי TMDB מוצגים.</string>
     <string name="layout_overall_ratings_sub_off">הדירוגים הרגילים ודירוגי TMDB מוסתרים. הגדרות ספק MDBList מקבלות עדיפות בעמודי הפרטים.</string>
@@ -1104,10 +1063,7 @@
     <string name="layout_ratings_show">הצגה</string>
     <string name="layout_ratings_hide">הסתרה</string>
     <string name="layout_ratings_hide_unwatched">הסתרה רק על פרקים שלא נצפו</string>
-    <string name="layout_section_streams">מקורות</string>
-    <string name="layout_section_streams_desc">הגדרות תצוגה עבור תוצאות מקור ופאנלי מקור בנגן</string>
     <string name="layout_section_continue_watching">המשך צפייה</string>
-    <string name="layout_section_continue_watching_desc">הגדרות עבור אזור \"המשך צפייה\".</string>
     <string name="layout_cw_enabled">הצגת המשך צפייה</string>
     <string name="layout_cw_enabled_sub">הצגת שורת המשך הצפייה במסך הבית.</string>
     <string name="layout_use_episode_thumbnails_cw">שימוש ב-Thumbnail של הפרק ב\"המשך צפייה\"</string>
@@ -1326,7 +1282,6 @@
     <string name="tracking_mdblist_features_title">תכונות MDBList</string>
     <string name="tracking_mdblist_features_subtitle">הגדרות ייעודיות ל-MDBList</string>
 
-    <string name="debrid_title">שירותים מחוברים</string>
     <string name="debrid_subtitle">חיבור חשבונות לגישה לקישורים ולספרייה</string>
     <string name="debrid_experimental_notice">אינטגרציות אלו הן ניסיוניות וייתכן שיישארו, ישתנו או יוסרו בהמשך.</string>
     <string name="debrid_cloud_library">ספריית ענן</string>
@@ -1729,8 +1684,6 @@
     <string name="addon_confirm_total_catalogs">סה״כ קטלוגים: %1$d</string>
     <string name="addon_catalogs_types">קטלוגים: %1$d - סוגים: %2$s</string>
 
-    <string name="catalog_order_title">סידור מחדש של קטלוגי הבית</string>
-    <string name="catalog_order_subtitle">קובע את סדר שורות הקטלוג בבית (קלאסי + מודרני + רשת).</string>
     <string name="catalog_order_follow_addons">לפי סדר התוספים</string>
     <string name="catalog_order_follow_addons_desc">הקטלוגים מסודרים לפי סדר המניפסט של התוסף. עדיין אפשר להזיז אוספים בין תוספים.</string>
     <string name="catalog_order_empty">אין קטלוגי בית זמינים עדיין.</string>
@@ -2155,7 +2108,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">טוען…</string>
     <string name="account_sync_description">סנכרון הספרייה, התקדמות הצפייה, התוספים והפלאגינים שלך בין מכשירים.</string>
-    <string name="account_sync_restart_note">הסנכרון אינו בזמן אמת בין מכשירים פעילים. יש להפעיל מחדש את המכשיר הזה לאחר הכניסה כדי לקבל שינויים שנעשו במקום אחר.</string>
     <string name="account_signin_qr_title">התחברות עם קוד QR</string>
     <string name="account_signin_qr_subtitle">יש לסרוק קוד QR ולהשלים כניסה באמצעות אימייל וסיסמה בטלפון</string>
     <string name="account_signin_email_title">התחברות</string>
@@ -3360,8 +3312,6 @@
     <string name="autosync_status_failed">נכשל</string>
     <string name="stream_resume_from_time">המשך מ-%1$s</string>
     <string name="stream_resume_from_percent">המשך מ-%1$d%%</string>
-    <string name="settings_home_screen_rows">שורות במסך הבית</string>
-    <string name="settings_home_screen_rows_subtitle">בחרו את סדר השורות במסך הבית</string>
     <string name="player_disc_titles">כותרות הדיסק</string>
     <string name="player_disc_title_feature">סרט ראשי · %1$d דק׳</string>
     <string name="player_disc_title_extra">תוספת · %1$d דק׳</string>

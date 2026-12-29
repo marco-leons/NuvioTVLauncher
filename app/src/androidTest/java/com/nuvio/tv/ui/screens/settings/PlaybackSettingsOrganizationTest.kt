@@ -36,9 +36,9 @@ class PlaybackSettingsOrganizationTest {
 
     @Test
     fun sectionsAreListedInOrder() {
-        setSections()
+        setSections(PlaybackPage.PLAYER)
 
-        val tops = PlaybackSection.entries.map { section ->
+        val tops = visiblePlaybackSections(PlaybackPage.PLAYER, PlayerSettings()).map { section ->
             composeRule.onNodeWithTag(PlaybackSettingsTestTags.section(section))
                 .fetchSemanticsNode()
                 .boundsInRoot
@@ -48,49 +48,46 @@ class PlaybackSettingsOrganizationTest {
     }
 
     @Test
-    fun frameRateAndDolbyVisionLiveUnderVideo() {
-        setSections()
-
-        expand(PlaybackSection.AUDIO)
-        expand(PlaybackSection.VIDEO)
+    fun aPageWithOneSectionShowsItsRowsRightAway() {
+        setSections(PlaybackPage.PICTURE)
 
         assertRowCount(R.string.playback_afr_mode, PlaybackSection.VIDEO, 1)
         assertRowCount(R.string.dv7_handling_title, PlaybackSection.VIDEO, 1)
-        assertRowCount(R.string.playback_afr_mode, PlaybackSection.AUDIO, 0)
-        assertRowCount(R.string.dv7_handling_title, PlaybackSection.AUDIO, 0)
-        assertRowCount(R.string.audio_decoder_priority, PlaybackSection.AUDIO, 1)
     }
 
     @Test
-    fun nextEpisodeRowsLiveUnderUpNextNotStreamSelection() {
-        setSections(PlayerSettings(streamAutoPlayNextEpisodeEnabled = true))
+    fun decoderPriorityLivesUnderEngine() {
+        setSections(PlaybackPage.ADVANCED)
+        expand(PlaybackSection.ENGINE)
+        assertRowCount(R.string.audio_decoder_priority, PlaybackSection.ENGINE, 1)
+    }
 
-        expand(PlaybackSection.STREAM_SELECTION)
+    @Test
+    fun nextEpisodeRowsLiveUnderUpNext() {
+        setSections(PlaybackPage.SKIP_UP_NEXT, PlayerSettings(streamAutoPlayNextEpisodeEnabled = true))
+
         expand(PlaybackSection.UP_NEXT)
 
         assertRowCount(R.string.autoplay_next_episode, PlaybackSection.UP_NEXT, 1)
         assertRowCount(R.string.still_watching_setting_title, PlaybackSection.UP_NEXT, 1)
-        assertRowCount(R.string.autoplay_next_episode, PlaybackSection.STREAM_SELECTION, 0)
-        assertRowCount(R.string.autoplay_stream_selection, PlaybackSection.STREAM_SELECTION, 1)
     }
 
     @Test
     fun externalPlayerOptionsOnlyAppearForExternalPlayers() {
-        setSections(PlayerSettings(playerPreference = PlayerPreference.INTERNAL))
+        setSections(PlaybackPage.PLAYER, PlayerSettings(playerPreference = PlayerPreference.INTERNAL))
         expand(PlaybackSection.PLAYER)
         assertRowCount(R.string.playback_external_forward_subtitles, PlaybackSection.PLAYER, 0)
     }
 
     @Test
     fun skipSegmentsGroupsAutomaticSkipping() {
-        setSections()
+        setSections(PlaybackPage.SKIP_UP_NEXT)
 
         expand(PlaybackSection.SKIP_SEGMENTS)
 
         assertRowCount(R.string.playback_skip_intro, PlaybackSection.SKIP_SEGMENTS, 1)
         assertRowCount(R.string.auto_skip_recap, PlaybackSection.SKIP_SEGMENTS, 1)
         assertRowCount(R.string.auto_skip_movie_credits, PlaybackSection.SKIP_SEGMENTS, 1)
-        assertRowCount(R.string.playback_skip_intro, PlaybackSection.PLAYER_INTERFACE, 0)
     }
 
     @Test
@@ -99,9 +96,9 @@ class PlaybackSettingsOrganizationTest {
             playerPreference = PlayerPreference.ASK_EVERY_TIME,
             streamAutoPlayNextEpisodeEnabled = true
         )
-        setSections(settings)
+        setSections(PlaybackPage.SKIP_UP_NEXT, settings)
 
-        visiblePlaybackSections(settings).forEach { section ->
+        visiblePlaybackSections(PlaybackPage.SKIP_UP_NEXT, settings).forEach { section ->
             expand(section)
             composeRule.onAllNodes(
                 hasTestTag(SettingsTestTags.ROW_ICON) and
@@ -114,21 +111,22 @@ class PlaybackSettingsOrganizationTest {
 
     @Test
     fun bufferSectionIsHiddenForLibmpvOnly() {
-        setSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.MVP_PLAYER))
+        setSections(PlaybackPage.ADVANCED, PlayerSettings(internalPlayerEngine = InternalPlayerEngine.MVP_PLAYER))
 
         composeRule.onAllNodes(hasTestTag(PlaybackSettingsTestTags.section(PlaybackSection.BUFFER_NETWORK)))
             .assertCountEquals(0)
         assertTrue(
-            composeRule.onAllNodes(hasTestTag(PlaybackSettingsTestTags.section(PlaybackSection.VIDEO)))
+            composeRule.onAllNodes(hasTestTag(PlaybackSettingsTestTags.section(PlaybackSection.ENGINE)))
                 .fetchSemanticsNodes().size == 1
         )
     }
 
-    private fun setSections(settings: PlayerSettings = PlayerSettings()) {
+    private fun setSections(page: PlaybackPage, settings: PlayerSettings = PlayerSettings()) {
         composeRule.setContent {
             NuvioTheme {
                 Box(modifier = Modifier.requiredHeight(6000.dp)) {
                     PlaybackSettingsSections(
+                        page = page,
                         playerSettings = settings,
                         p2p = P2pSettingsUi(),
                         transparentLetterbox = false,

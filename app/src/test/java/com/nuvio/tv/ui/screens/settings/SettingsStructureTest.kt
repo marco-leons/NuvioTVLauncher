@@ -9,73 +9,65 @@ import org.junit.Test
 
 class SettingsStructureTest {
 
+    private val exo = PlayerSettings(internalPlayerEngine = InternalPlayerEngine.EXOPLAYER)
+
     @Test
-    fun `playback sections follow the documented order`() {
+    fun `playback pages follow the documented order`() {
+        fun sections(page: PlaybackPage) = visiblePlaybackSections(page, exo)
         assertEquals(
-            listOf(
-                PlaybackSection.TV_SETUP,
-                PlaybackSection.PLAYER,
-                PlaybackSection.STREAM_SELECTION,
-                PlaybackSection.UP_NEXT,
-                PlaybackSection.SKIP_SEGMENTS,
-                PlaybackSection.PLAYER_INTERFACE,
-                PlaybackSection.SEEK_THUMBNAILS,
-                PlaybackSection.AUDIO,
-                PlaybackSection.SUBTITLES,
-                PlaybackSection.VIDEO,
-                PlaybackSection.BUFFER_NETWORK,
-                PlaybackSection.P2P
-            ),
-            visiblePlaybackSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.EXOPLAYER))
+            listOf(PlaybackSection.TV_SETUP, PlaybackSection.PLAYER, PlaybackSection.PLAYER_INTERFACE, PlaybackSection.SEEK_THUMBNAILS),
+            sections(PlaybackPage.PLAYER)
+        )
+        assertEquals(listOf(PlaybackSection.STREAM_SELECTION), sections(PlaybackPage.STREAM_SELECTION))
+        assertEquals(listOf(PlaybackSection.SKIP_SEGMENTS, PlaybackSection.ANIME_SKIP, PlaybackSection.UP_NEXT), sections(PlaybackPage.SKIP_UP_NEXT))
+        assertEquals(
+            listOf(PlaybackSection.ENGINE, PlaybackSection.AUDIO_OUTPUT, PlaybackSection.SUBTITLE_RENDERING, PlaybackSection.BUFFER_NETWORK),
+            sections(PlaybackPage.ADVANCED)
         )
     }
 
     @Test
-    fun `buffer and network is only shown for exoplayer based engines`() {
-        assertTrue(PlaybackSection.BUFFER_NETWORK in visiblePlaybackSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.EXOPLAYER)))
-        assertTrue(PlaybackSection.BUFFER_NETWORK in visiblePlaybackSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.AUTO)))
-        assertFalse(PlaybackSection.BUFFER_NETWORK in visiblePlaybackSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.MVP_PLAYER)))
+    fun `buffer and audio output only show when ExoPlayer can play`() {
+        val exoOnly = listOf(PlaybackSection.BUFFER_NETWORK, PlaybackSection.AUDIO_OUTPUT)
+        fun advanced(engine: InternalPlayerEngine) =
+            visiblePlaybackSections(PlaybackPage.ADVANCED, PlayerSettings(internalPlayerEngine = engine))
+        assertTrue(advanced(InternalPlayerEngine.EXOPLAYER).containsAll(exoOnly))
+        assertTrue(advanced(InternalPlayerEngine.AUTO).containsAll(exoOnly))
+        assertTrue(advanced(InternalPlayerEngine.MVP_PLAYER).none { it in exoOnly })
     }
 
     @Test
-    fun `audio and video are separate sections`() {
-        val sections = visiblePlaybackSections(PlayerSettings())
-        assertTrue(PlaybackSection.AUDIO in sections)
-        assertTrue(PlaybackSection.VIDEO in sections)
+    fun `every playback section is on a page`() {
+        assertEquals(PlaybackSection.entries.toSet(), PlaybackPage.entries.flatMap { visiblePlaybackSections(it, exo) }.toSet())
     }
 
     @Test
-    fun `layout sections follow the documented order`() {
+    fun `each page's sections follow the documented order`() {
+        fun sections(page: LayoutPage) = visibleLayoutSections(page, focusedPosterHasOptions = true)
+        assertEquals(listOf(LayoutSection.HOME_LAYOUT, LayoutSection.HOME_SIZE, LayoutSection.CLOCK_WEATHER, LayoutSection.NOW_PLAYING), sections(LayoutPage.HEADER))
         assertEquals(
             listOf(
-                LayoutSection.HOME_LAYOUT,
-                LayoutSection.HOME_CONTENT,
-                LayoutSection.SIDEBAR,
-                LayoutSection.CONTINUE_WATCHING,
-                LayoutSection.FOCUSED_POSTER,
-                LayoutSection.POSTER_CARD,
-                LayoutSection.CARD_DEPTH,
-                LayoutSection.CUSTOM_POSTERS,
-                LayoutSection.DETAIL_PAGE,
-                LayoutSection.STREAMS
+                LayoutSection.POSTER_CARD, LayoutSection.POSTER_INFO, LayoutSection.FOCUSED_POSTER,
+                LayoutSection.CARD_DEPTH, LayoutSection.CUSTOM_POSTERS
             ),
-            visibleLayoutSections(essentialMode = false, focusedPosterHasOptions = true)
+            sections(LayoutPage.POSTERS)
         )
+        assertEquals(listOf(LayoutSection.CONTINUE_WATCHING), sections(LayoutPage.CONTINUE_WATCHING))
+        assertEquals(listOf(LayoutSection.DETAIL_PAGE), sections(LayoutPage.DETAIL))
+        assertEquals(listOf(LayoutSection.STREAMS), sections(LayoutPage.STREAMS))
     }
 
     @Test
-    fun `essential layout only offers the home layout`() {
+    fun `a phone's header page has only the home style`() {
         assertEquals(
             listOf(LayoutSection.HOME_LAYOUT),
-            visibleLayoutSections(essentialMode = true, focusedPosterHasOptions = true)
+            visibleLayoutSections(LayoutPage.HEADER, focusedPosterHasOptions = true, isMobileView = true)
         )
     }
 
     @Test
     fun `focused poster section is hidden when it has nothing to show`() {
-        assertFalse(
-            LayoutSection.FOCUSED_POSTER in visibleLayoutSections(essentialMode = false, focusedPosterHasOptions = false)
-        )
+        assertFalse(LayoutSection.FOCUSED_POSTER in visibleLayoutSections(LayoutPage.POSTERS, focusedPosterHasOptions = false))
     }
 
     @Test

@@ -3,6 +3,8 @@ package com.nuvio.tv.launcher
 import androidx.navigation.NavHostController
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
+import com.nuvio.tv.ui.screens.settings.SettingsSearchJump
+import com.nuvio.tv.ui.screens.settings.SettingsSearchResult
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
@@ -11,6 +13,18 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 internal object SettingsCategoryLaunch {
     val pending = MutableStateFlow<SettingsCategory?>(null)
+
+    /** The setting on the [pending] page to land on, when one was asked for. */
+    var pendingJump: SettingsSearchJump? = null
+        private set
+
+    /** Asks for the page [result] is on, and the setting itself when it isn't the whole page. */
+    fun request(result: SettingsSearchResult) {
+        pendingJump = result.destination?.let { SettingsSearchJump(it, result.title) }
+        pending.value = result.category
+    }
+
+    fun clear() { pendingJump = null; pending.value = null }
 
     private const val OPENED_OVER = "settings_opened_over_page"
 

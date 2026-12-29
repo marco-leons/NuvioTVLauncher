@@ -66,6 +66,14 @@ internal object SharingTransfer {
         val fields=SharingCatalog.fields.filter {it.key==name && (if(owner!=null) it.owner==owner else it.owner.startsWith("native:"))}
         return fields.takeIf {it.isNotEmpty()}?.let {Alias(it,profile)}
     }
+    /** The setting a saved setup's entry holds (the first one, for entries with several), or null when it isn't in the catalogue. */
+    fun fieldOf(key:String):SharingField? {
+        bridge(key)?.let {return it.first}
+        if(key=="tv_setting_v1_usenet_performance") return SharingCatalog.byOwner["shared:usenet_performance"]?.first()
+        alias(key)?.let {return it.fields.first()}
+        val base=key.removeSuffix("_all").replace(suffix,"")
+        return SharingCatalog.byOwner["live"].orEmpty().firstOrNull {it.key==base}
+    }
     /** Also used when a UUID-bound legacy entry is adopted after profiles finish loading. */
     fun nativeAlias(key:String,incoming:JsonElement?,previous:JsonElement?,strip:Boolean=false):JsonElement? {
         val entry=alias(key) ?: return incoming

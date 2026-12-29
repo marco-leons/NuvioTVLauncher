@@ -10,6 +10,7 @@ import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.domain.model.AuthState
 import com.nuvio.tv.domain.model.ServerConfiguration
 import com.nuvio.tv.livetv.data.LiveTvPreferences
+import com.nuvio.tv.settings.sharing.SyncGroup
 import dagger.hilt.android.qualifiers.ApplicationContext
 import io.github.jan.supabase.auth.Auth
 import kotlinx.coroutines.CoroutineScope
@@ -634,14 +635,12 @@ class LiveTvCloudSync @Inject constructor(
         apply(uid, parts.keep(parts.strip(incoming), current))
     }
 
-    /** The parts of the setup this TV syncs (for the settings screen). */
-    private val _enabledParts = MutableStateFlow(parts.enabled())
-    val enabledParts: StateFlow<Set<SyncPart>> = _enabledParts.asStateFlow()
+    /** Whether this TV syncs a topic (for the settings screen). */
+    internal fun syncs(group: SyncGroup): Boolean = parts.isOn(group)
 
-    /** Switches a part of the setup on or off on this TV and syncs soon, so the saved copy catches up. */
-    fun setPart(part: SyncPart, on: Boolean) {
-        parts.set(part, on)
-        _enabledParts.value = parts.enabled()
+    /** Switches a topic on or off on this TV and syncs soon, so the saved copy catches up. */
+    internal fun setGroup(group: SyncGroup, on: Boolean) {
+        parts.set(group, on)
         scope.launch { if (userId?.let { isEnabled(it) } == true) syncIfChanged() }
     }
 

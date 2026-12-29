@@ -624,9 +624,9 @@ private fun AlbumDetailContent(
         Spacer(Modifier.width(14.dp))
         MusicArtwork(
             url = detail.album.coverArt?.let { MusicNavidrome.coverUrl(MusicNavidrome.config.value, it) },
+            name = detail.album.name,
             modifier = Modifier.size(84.dp),
             cornerRadius = 12.dp,
-            iconSize = 28.dp,
             artworkPx = 480
         )
         Spacer(Modifier.width(14.dp))
@@ -691,9 +691,9 @@ private fun PlaylistDetailContent(
             url = detail.playlist.coverArt?.let {
                 MusicNavidrome.coverUrl(MusicNavidrome.config.value, it)
             },
+            name = detail.playlist.name,
             modifier = Modifier.size(84.dp),
             cornerRadius = 12.dp,
-            iconSize = 28.dp,
             artworkPx = 480
         )
         Spacer(Modifier.width(14.dp))
@@ -817,9 +817,9 @@ private fun NavidromeBrowseRow(
     ) {
         MusicArtwork(
             url = coverArt,
+            name = title,
             modifier = Modifier.size(48.dp),
             cornerRadius = 8.dp,
-            iconSize = 20.dp,
             artworkPx = 480
         )
         Column(Modifier.weight(1f)) {

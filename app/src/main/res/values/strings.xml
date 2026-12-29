@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">retry in a moment.</string>
     <string name="error_state_issue_no_metadata_any_addon">This id could not load details because none of the installed addons returned metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">try another addon, disable \"Prefer external meta addon\" in Layout settings, or confirm an installed addon supports this id.</string>
-    <string name="error_state_prefix_no_supported_metadata">No installed addon supports metadata for </string>
+    <string name="error_state_prefix_no_supported_metadata">"No installed addon supports metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">No installed addon could provide metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">install or update an addon that supports this content type, then retry.</string>
     <string name="error_state_prefix_tried_meta_addons">Tried meta addons:</string>
@@ -212,6 +212,7 @@
     <string name="detail_added_to_library">Added to library</string>
     <string name="cd_in_library">In library</string>
     <string name="detail_removed_from_library">Removed from library</string>
+    <string name="library_added_to_status">Added to %1$s</string>
     <string name="detail_episode_marked_watched">Episode marked as watched</string>
     <string name="detail_episode_marked_unwatched">Episode marked as unwatched</string>
     <string name="detail_episode_marked_rewatched">Episode marked as rewatched</string>
@@ -335,8 +336,6 @@
     <string name="appearance_font_subtitle">Choose your preferred font</string>
     <string name="appearance_font_dialog_title">Choose Font</string>
 
-    <string name="appearance_title">Appearance</string>
-    <string name="appearance_subtitle">Choose your color theme, font and language</string>
     <string name="appearance_color_theme">Color Theme</string>
     <string name="appearance_color_theme_subtitle">Pick the accent color used across the app</string>
     <string name="theme_color_gold">Gold</string>
@@ -380,10 +379,8 @@
     <string name="appearance_startup_splash_subtitle">Show logo and loading indicator after selecting a profile</string>
     <string name="appearance_settings_style">Settings Style</string>
     <string name="appearance_settings_style_subtitle">Choose how the settings screens are presented</string>
-    <string name="appearance_launcher_artwork">Launcher Artwork</string>
-    <string name="appearance_launcher_artwork_subtitle">Choose how Nuvio appears on your TV home screen</string>
     <string name="ambient_mode_title">Ambient Mode</string>
-    <string name="ambient_mode_subtitle">Show artwork from your catalogs while the TV sits idle</string>
+    <string name="ambient_mode_subtitle">Show artwork from your catalogs or your own photos while the TV sits idle</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Start After</string>
     <string name="ambient_mode_timeout_subtitle">How long to wait before Ambient Mode starts</string>
@@ -399,6 +396,9 @@
     <string name="appearance_app_icon_and_banner">App Icon &amp; Banner</string>
     <string name="appearance_app_icon_and_banner_subtitle">Change app icon and banner</string>
     <string name="appearance_app_icon_picker_title">Choose App Icon &amp; Banner</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" Follows Icon Color"</string>
+    <string name="appearance_app_icon_launcher_colour_on">On: the word LAUNCHER in the start-up animation takes the icon\'s colors</string>
+    <string name="appearance_app_icon_launcher_colour_off">Off: the word LAUNCHER in the start-up animation is white</string>
     <string name="appearance_app_icon_picker_subtitle">Each style includes a matching square icon and TV banner</string>
     <string name="appearance_app_icon_confirmation_title">Change App Icon?</string>
     <string name="appearance_app_icon_confirmation_message">Changing to %1$s will close Nuvio. The TV banner may require a device restart before it updates. Select OK to continue.</string>
@@ -415,8 +415,6 @@
     <string name="settings_style_zen_desc">Simple, flat layout</string>
     <string name="settings_style_horizon">Top Bar</string>
     <string name="settings_style_horizon_desc">Navigation tabs at the top</string>
-    <string name="appearance_font_and_language">Font and Language</string>
-    <string name="appearance_font_and_language_subtitle">Choose the typeface and locale used throughout the app</string>
     <string name="cd_selected">Selected</string>
 
     <string name="about_title">About</string>
@@ -478,20 +476,12 @@
     <string name="licenses_attributions_libmpv_body">Used as an Android playback engine. The libmpv-android wrapper is licensed under the MIT license; mpv/libmpv and bundled native components retain their upstream license terms.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Experience</string>
-    <string name="settings_account">Account</string>
     <string name="settings_profiles">Profiles</string>
-    <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Content &amp; Discovery</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plugins, catalogs, and discovery sources</string>
-    <string name="settings_home_screen_rows">Home Screen Rows</string>
-    <string name="settings_home_screen_rows_subtitle">Choose the order of rows on your home screen</string>
-    <string name="settings_content_discovery_addons_subtitle">Manage add-ons, catalog order, and collections</string>
+    <string name="settings_content_discovery_addons_list_subtitle">Install, remove, and order your add-ons</string>
     <string name="settings_content_discovery_plugins_subtitle">Manage repositories and stream providers</string>
-    <string name="settings_integration">Integrations</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_tracking_title">Tracking</string>
-    <string name="settings_tracking_description">Connect tracking providers and choose which one powers your Library and Continue Watching.</string>
+    <string name="settings_tracking_description">Connect trackers and choose which one runs Library and Continue Watching</string>
     <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Connect and manage tracking services</string>
     <string name="tracking_sources_title">Sources</string>
@@ -539,7 +529,6 @@
     <string name="trakt_name">Trakt</string>
     <string name="simkl_name">Simkl</string>
     <string name="settings_advanced">Advanced</string>
-    <string name="settings_advanced_subtitle">Performance, navigation, cache, and diagnostics</string>
     <string name="experience_mode_essential">Essential</string>
     <string name="experience_mode_advanced">Advanced</string>
     <string name="experience_mode_choose_title">Choose your Nuvio experience</string>
@@ -599,7 +588,6 @@
     <string name="experience_mode_switch_to_essential">Switch to Essential</string>
     <string name="experience_mode_switch_to_essential_subtitle">Hide advanced setup surfaces without changing your saved values.</string>
     <string name="experience_mode_switch_to_advanced">Switch to Advanced</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Switch to Advanced for the full settings surface.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Show full layout, plug-in, integration, catalog, collection, and tuning settings.</string>
     <string name="experience_mode_confirm_essential_title">Switch to Essential?</string>
     <string name="experience_mode_confirm_advanced_title">Switch to Advanced?</string>
@@ -618,7 +606,6 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Performance &amp; navigation</string>
     <string name="advanced_section_diagnostics">Diagnostics</string>
     <string name="advanced_sentry_reports">Sentry Crash Reports</string>
     <string name="advanced_sentry_reports_subtitle">Send crash and ANR reports with safe context. On by default.</string>
@@ -639,8 +626,6 @@
     <string name="sentry_keep_enabled">Keep on</string>
     <string name="sentry_turn_off">Turn off</string>
     <string name="sentry_turn_on">Turn on</string>
-    <string name="advanced_section_cache">Cache</string>
-    <string name="advanced_section_startup">Startup &amp; exit</string>
     <string name="advanced_section_network_tests">Network Tests</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Fast Horizontal Navigation</string>
@@ -660,22 +645,15 @@
     <string name="advanced_remember_last_profile_subtitle">Remember last selected profile at startup</string>
     <string name="confirm_exit_toast">Press back again to exit</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Account and sync status</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">library</string>
     <string name="account_stat_progress">progress</string>
     <string name="account_stat_watched">watched</string>
-    <string name="settings_integrations_section">Integrations</string>
-    <string name="settings_integrations_section_subtitle">Manage available integrations</string>
     <string name="settings_tmdb_subtitle">Metadata enrichment controls</string>
     <string name="settings_mdblist_subtitle">External ratings providers</string>
-    <string name="settings_animeskip_subtitle">Anime intro/outro skip timestamps</string>
-    <string name="settings_debrid_subtitle">Experimental cloud account sources</string>
     <string name="settings_usenet_subtitle">Providers, indexers, playback and diagnostics</string>
 
-    <string name="playback_title">Playback Settings</string>
-    <string name="playback_subtitle">Configure video playback and subtitle options</string>
     <string name="cd_decrease">Decrease</string>
     <string name="cd_increase">Increase</string>
     <string name="action_cancel">Cancel</string>
@@ -733,7 +711,6 @@
     <string name="contributors_profile_unavailable">GitHub profile link unavailable.</string>
 
     <string name="playback_section_player_title">Player</string>
-    <string name="playback_section_player_title_desc">Default player, internal engine and error fallback.</string>
     <string name="playback_section_stream_selection">Stream Selection</string>
     <string name="playback_section_stream_selection_desc">How a stream is picked when you press play.</string>
     <string name="playback_section_up_next">Up Next</string>
@@ -742,8 +719,6 @@
     <string name="playback_section_skip_desc">Skip intros, recaps and credits.</string>
     <string name="playback_section_interface">Player Interface</string>
     <string name="playback_section_interface_desc">Overlays, clock and details shown during playback.</string>
-    <string name="playback_section_audio_only_desc">Languages, decoding and audio output.</string>
-    <string name="playback_section_video_desc">Frame rate matching, Dolby Vision and HDR.</string>
     <string name="playback_default_player">Default Player</string>
     <string name="playback_external_player_label">External Player</string>
     <string name="playback_afr_mode">Frame Rate Matching</string>
@@ -801,7 +776,6 @@
     <string name="playback_external_send_skip_segments">Send Intro and Outro Timestamps</string>
     <string name="playback_external_send_skip_segments_sub">Pass resolved intro/outro skip timestamps to the external player for auto-skipping. Only works in players that support it; other players ignore it.</string>
     <string name="playback_section_subtitles">Subtitles</string>
-    <string name="playback_section_subtitles_desc">Language, style, and render mode.</string>
     <string name="playback_afr_off">Off</string>
     <string name="playback_afr_off_sub">Don\'t change display refresh rate.</string>
     <string name="playback_afr_on_start">On start</string>
@@ -825,7 +799,6 @@
     <string name="playback_engine_exoplayer_desc">Best compatibility with current Nuvio features.</string>
     <string name="playback_engine_mvplayer_desc">Uses libmpv with Nuvio OSD controls. Experimental.</string>
 
-    <string name="video_section">Video</string>
     <string name="playback_true_black_letterbox">True Black Bars</string>
     <string name="playback_true_black_letterbox_sub">Leave the bars around the picture unpainted so HDR stays true black. Keep this off if a bright line appears on the bars.</string>
     <string name="playback_exo_chapters_title">Show Chapters</string>
@@ -857,7 +830,6 @@
     <string name="audio_night_mode_strong_desc">Up to +15 dB, for late-night viewing at low volume</string>
     <string name="audio_remember_delay_per_device">Remember Audio Delay per Device</string>
     <string name="audio_remember_delay_per_device_sub">Save and restore the in-player audio delay for the current audio output route</string>
-    <string name="audio_advanced_section">Advanced Audio</string>
     <string name="audio_advanced_warning">These settings may cause issues on some devices. Change only if you know what you\'re doing.</string>
     <string name="audio_number_of_channels">Number of Channels</string>
     <string name="audio_number_of_channels_desc">Sets the speaker layout used for FFmpeg downmix.</string>
@@ -974,7 +946,6 @@
     <string name="sub_shadow_opacity">Shadow Opacity</string>
     <string name="sub_shadow_size">Shadow Size</string>
     <string name="sub_reset_appearance">Reset Appearance</string>
-    <string name="sub_advanced_section">Advanced Subtitle Rendering</string>
     <string name="sub_libass">Use libass for ASS/SSA Subtitles</string>
     <string name="sub_libass_sub">Advanced ASS/SSA rendering (styles, positioning, animations)</string>
     <string name="sub_libass_render_scale">Subtitle Render Resolution</string>
@@ -989,8 +960,6 @@
 
     <string name="autoplay_preload_next_episode">Preload Next Episode Sources</string>
     <string name="autoplay_preload_next_episode_sub">Start searching for sources in the background before the next episode button appears.</string>
-    <string name="autoplay_search_before_play">Search Sources Before Play</string>
-    <string name="autoplay_search_before_play_sub">Start searching for sources when a title\'s page opens, so they are ready when you press Play. Turn this off if an addon adds or grabs content when it is searched.</string>
 
     <string name="autoplay_reuse_last_link">Reuse Last Link</string>
     <string name="autoplay_reuse_last_link_sub">Auto-play your last working stream for this same movie/episode when cache is still valid</string>
@@ -1049,8 +1018,6 @@
     <string name="autoplay_regex_presets">Presets</string>
     <string name="autoplay_invalid_regex">Invalid regex pattern</string>
 
-    <string name="layout_title">Layout Settings</string>
-    <string name="layout_subtitle">Adjust home layout, content visibility, and poster behavior</string>
     <string name="layout_classic">Classic View</string>
     <string name="layout_grid">Grid View</string>
     <string name="layout_modern">Modern View</string>
@@ -1058,15 +1025,10 @@
     <string name="layout_grid_desc">Browse everything in a vertical grid with a hero section</string>
     <string name="layout_modern_desc">Fixed hero with a single active row for faster browsing</string>
     <string name="layout_section_home">Home Layout</string>
-    <string name="layout_section_home_desc">Choose structure and hero source.</string>
     <string name="layout_landscape_posters">Landscape Poster Mode</string>
     <string name="layout_landscape_posters_sub">Use landscape cards everywhere.</string>
     <string name="layout_hero_catalogs">Hero Catalogs</string>
     <string name="layout_hero_catalogs_sub">Select one or more catalogs for hero content.</string>
-    <string name="layout_section_content">Home Content</string>
-    <string name="layout_section_content_desc">Control what appears on home and search.</string>
-    <string name="layout_section_sidebar">Sidebar &amp; Navigation</string>
-    <string name="layout_section_sidebar_desc">Sidebar style and where Discover appears.</string>
     <string name="layout_section_card_depth_desc">Edge light and sheen on image cards.</string>
     <string name="layout_section_custom_poster_desc">Use artwork from an external poster service.</string>
     <string name="layout_collapse_sidebar">Collapse Sidebar</string>
@@ -1102,8 +1064,6 @@
     <string name="layout_catalog_type_sub">Show type suffix next to catalog name (Movie/Series).</string>
     <string name="layout_hide_unreleased">Hide Unreleased Content</string>
     <string name="layout_hide_unreleased_sub">Hide movies and shows that haven\'t been released yet.</string>
-    <string name="layout_section_detail">Detail Page</string>
-    <string name="layout_section_detail_desc">Settings for the detail and episode screens.</string>
     <string name="layout_overall_ratings">Overall Ratings</string>
     <string name="layout_overall_ratings_sub_on">Standard and TMDB ratings are shown.</string>
     <string name="layout_overall_ratings_sub_off">Standard and TMDB ratings are Hidden. MDBList provider settings take priority on detail pages.</string>
@@ -1112,10 +1072,7 @@
     <string name="layout_ratings_show">Show</string>
     <string name="layout_ratings_hide">Hide</string>
     <string name="layout_ratings_hide_unwatched">Hide Unwatched</string>
-    <string name="layout_section_streams">Streams</string>
-    <string name="layout_section_streams_desc">Display settings for stream results and player source panels.</string>
     <string name="layout_section_continue_watching">Continue Watching</string>
-    <string name="layout_section_continue_watching_desc">Settings for the Continue Watching section.</string>
     <string name="layout_cw_enabled">Show Continue Watching</string>
     <string name="layout_cw_enabled_sub">Show the Continue Watching row on the home screen.</string>
     <string name="layout_use_episode_thumbnails_cw">Use Episode Thumbnails in Continue Watching</string>
@@ -1341,7 +1298,6 @@
     <string name="tracking_mdblist_features_title">MDBList Features</string>
     <string name="tracking_mdblist_features_subtitle">MDBList-specific settings</string>
 
-    <string name="debrid_title">Connected Services</string>
     <string name="debrid_subtitle">Connect accounts for links and library access</string>
     <string name="debrid_experimental_notice">These integrations are experimental and may be kept, changed, or removed later.</string>
     <string name="debrid_cloud_library">Cloud Library</string>
@@ -1745,8 +1701,6 @@
     <string name="addon_confirm_total_catalogs">Total catalogs: %1$d</string>
     <string name="addon_catalogs_types">Catalogs: %1$d - Types: %2$s</string>
 
-    <string name="catalog_order_title">Reorder Home Catalogs</string>
-    <string name="catalog_order_subtitle">This controls catalog row order on Home (Classic + Modern + Grid).</string>
     <string name="catalog_order_follow_addons">Follow addons order</string>
     <string name="catalog_order_follow_addons_desc">Catalogs follow addon manifest order. Collections can still be moved between addons.</string>
     <string name="catalog_order_empty">No home catalogs available yet.</string>
@@ -2183,7 +2137,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Loading\u2026</string>
     <string name="account_sync_description">Sync your library, watch progress, addons, and plugins across devices.</string>
-    <string name="account_sync_restart_note">Sync is not real-time across active devices. Restart this device after signing in or to pick up changes made elsewhere.</string>
     <string name="account_signin_qr_title">Sign In with QR</string>
     <string name="account_signin_qr_subtitle">Scan a QR code and complete email login on your phone</string>
     <string name="account_signin_email_title">Sign In</string>
@@ -3384,11 +3337,33 @@
     <string name="autosync_label_synced">Auto synced</string>
     <string name="autosync_status_title">Auto Sync Status</string>
     <string name="autosync_status_synced">Synced</string>
+    <string name="autosync_status_partial">Partially synced</string>
     <string name="autosync_status_not_needed">Not needed</string>
     <string name="autosync_status_in_progress">In progress</string>
     <string name="autosync_status_no_fit">May not match</string>
     <string name="autosync_status_no_reference">No embedded subtitles</string>
     <string name="autosync_status_failed">Failed</string>
+    <string name="autosync_status_disabled">Turned off</string>
+    <string name="subtitle_sync_panel_title">Subtitle sync</string>
+    <string name="subtitle_sync_force_audio">Sync to audio</string>
+    <string name="subtitle_sync_force_audio_desc">Ignore the embedded subtitles and match this subtitle to the dialogue</string>
+    <string name="subtitle_sync_use_embedded">Sync to embedded subtitles</string>
+    <string name="subtitle_sync_use_embedded_desc">Go back to the timing matched with the subtitles in the video</string>
+    <string name="subtitle_sync_disable">Turn off auto sync</string>
+    <string name="subtitle_sync_disable_desc">Show this subtitle with its original timing</string>
+    <string name="subtitle_sync_enable">Turn on auto sync</string>
+    <string name="subtitle_sync_enable_desc">Sync this subtitle again</string>
+    <string name="subtitle_sync_stat_source">Synced to</string>
+    <string name="subtitle_sync_source_embedded">Embedded subtitles</string>
+    <string name="subtitle_sync_source_audio">Audio</string>
+    <string name="subtitle_sync_stat_offset">Current shift</string>
+    <string name="subtitle_sync_stat_offset_kept">Measured shift (not applied)</string>
+    <string name="subtitle_sync_stat_speed">Speed correction</string>
+    <string name="subtitle_sync_stat_segments">Parts with different shifts</string>
+    <string name="subtitle_sync_stat_coverage">Matched lines</string>
+    <string name="subtitle_sync_stat_user_delay">Your delay</string>
+    <string name="player_subtitles_turned_on">Subtitles on</string>
+    <string name="player_subtitles_turned_off">Subtitles off</string>
     <string name="stream_resume_from_time">Resume from %1$s</string>
     <string name="stream_resume_from_percent">Resume from %1$d%%</string>
     <string name="player_disc_titles">Disc titles</string>
@@ -3451,7 +3426,7 @@
     <string name="youtube_settings_continue_watching_on_home_desc">Show videos you started on the YouTube page in their own row on Nuvio\'s Home screen.</string>
     <string name="ambient_mode_music_subtitle">Let the screensaver start while music plays in the background</string>
     <string name="ambient_mode_music_title">Screensaver During Music</string>
-    <string name="youtube_continue_watching">Continue Watching - OneTube</string>
+    <string name="youtube_continue_watching">Continue Watching - nuTube</string>
     <string name="youtube_continue_watching_video">YouTube video</string>
     <!-- Used by settings_sharing.xml (NuvioPlusIPTV 1.2.0-beta.5.1's per-setting sharing names) -->
     <string name="sub_libass_mode">Libass Render Mode</string>
@@ -3463,7 +3438,7 @@
     <string name="player_mark_dead_message">This link will be marked as dead on this TV. It leaves the source list, and Best quality auto-play skips it from now on. This can\'t be undone on this TV.</string>
     <string name="player_mark_dead_confirm">Mark as Dead</string>
     <string name="dead_link_title">This Link Isn\'t Working</string>
-    <string name="dead_link_body">It stopped after a few minutes, so it looks like a placeholder. It won\'t be picked again.</string>
+    <string name="dead_link_body">This video is much shorter than the title should be, so it looks like a placeholder. It won\'t be picked again.</string>
     <string name="dead_link_play_next_best">Play Next Best Match</string>
     <string name="dead_link_keep_watching">Keep Watching</string>
 </resources>

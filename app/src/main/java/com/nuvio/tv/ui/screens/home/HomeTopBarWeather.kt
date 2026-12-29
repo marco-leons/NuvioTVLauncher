@@ -99,7 +99,7 @@ internal object HomeWeather {
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    /** "auto", "c" or "f" (Settings → Launcher → Weather Units). */
+    /** "auto", "c" or "f" (Settings → Home → Header → Weather Units). */
     fun units(context: Context): String = prefs(context).getString(KEY_UNITS, null) ?: "auto"
 
     fun setUnits(context: Context, units: String) {
@@ -149,9 +149,9 @@ internal object HomeWeather {
     private val FAHRENHEIT_COUNTRIES = setOf("US", "LR", "MM", "BS", "BZ", "KY", "PW", "FM", "MH")
 }
 
-/** The weather beside the clock: an icon and the temperature in medium weight, a touch greyer than the clock so the two read apart, shadowed like the clock so it reads on bright art. */
+/** Keeps [HomeWeather] fresh while Home's top bar is up. Composed only while a weather reading is switched on (Home's or Ambient Mode's), so with both off nothing is fetched. */
 @Composable
-internal fun HomeTopBarWeather() {
+internal fun HomeWeatherRefresher() {
     val context = LocalContext.current
     LaunchedEffect(Unit) {
         while (true) {
@@ -160,6 +160,11 @@ internal fun HomeTopBarWeather() {
             delay(5 * 60_000L)
         }
     }
+}
+
+/** The weather beside the clock: an icon and the temperature in medium weight, a touch greyer than the clock so the two read apart, shadowed like the clock so it reads on bright art. */
+@Composable
+internal fun HomeTopBarWeather() {
     val now by HomeWeather.now.collectAsState()
     val weather = now ?: return
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -185,9 +190,9 @@ private val WeatherGrey = Color(0xFFD3D6DB)
 @Composable
 internal fun HomeWeatherInline() {
     val weather = HomeWeather.now.collectAsState().value ?: return
-    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary // white like the time, apart from the grey date
+    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(weather.icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
-        Text("${weather.degrees}°", style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = color, maxLines = 1)
+        Text("${weather.degrees}°", style = androidx.tv.material3.MaterialTheme.typography.titleSmall, color = color, maxLines = 1)
     }
 }

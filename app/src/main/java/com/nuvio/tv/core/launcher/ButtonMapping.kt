@@ -200,6 +200,32 @@ sealed interface ButtonAction {
         override val category: ButtonActionCategory = ButtonActionCategory.ANDROID
     }
 
+    // Pages, the gear menu and background audio (ButtonMapperExtraActions.kt)
+    data class OpenPage(val page: MappablePage) : ButtonAction {
+        override val storageKey: String = ButtonMapperExtraActions.OPEN_PAGE_PREFIX + page.id
+        override val category: ButtonActionCategory = ButtonActionCategory.NUVIO_NAVIGATION
+    }
+
+    data object OpenQuickSettings : ButtonAction {
+        override val storageKey: String = "OPEN_QUICK_SETTINGS"
+        override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
+    }
+
+    data object OpenGoogleHome : ButtonAction {
+        override val storageKey: String = "OPEN_GOOGLE_HOME"
+        override val category: ButtonActionCategory = ButtonActionCategory.LAUNCHER
+    }
+
+    data object OpenNowPlaying : ButtonAction {
+        override val storageKey: String = "OPEN_NOW_PLAYING"
+        override val category: ButtonActionCategory = ButtonActionCategory.MEDIA
+    }
+
+    data object BackgroundAudioPlayPause : ButtonAction {
+        override val storageKey: String = "BACKGROUND_AUDIO_PLAY_PAUSE"
+        override val category: ButtonActionCategory = ButtonActionCategory.MEDIA
+    }
+
     companion object {
         private const val LAUNCH_APP_PREFIX = "LAUNCH_APP:"
 
@@ -213,6 +239,7 @@ sealed interface ButtonAction {
                 val label = if (sepIndex >= 0) payload.substring(sepIndex + 1).trim() else ""
                 return if (pkg.isNotEmpty()) LaunchApp(packageName = pkg, appLabel = label) else None
             }
+            ButtonMapperExtraActions.fromStorageKey(value)?.let { return it }
             return when (value) {
                 RestoreDefault.storageKey -> RestoreDefault
                 GoToTopOfHome.storageKey -> GoToTopOfHome
@@ -271,10 +298,13 @@ data class ButtonMapping(
     fun isHomeButton(): Boolean = keyCode == KeyEvent.KEYCODE_HOME
 
     fun matchesFactoryHomeDefaults(): Boolean =
+        hasFactoryHomeTaps() && longAction == ButtonAction.OpenQuickSettings
+
+    /** One and two presses of Home do what they do out of the box, whatever holding it does. */
+    fun hasFactoryHomeTaps(): Boolean =
         keyCode == KeyEvent.KEYCODE_HOME &&
             singleAction == ButtonAction.GoToTopOfHome &&
             doubleAction == ButtonAction.OpenProfileSwitcher &&
-            longAction == ButtonAction.None &&
             enabled
 
     companion object {
@@ -283,7 +313,7 @@ data class ButtonMapping(
             displayName = "Home",
             singleAction = ButtonAction.GoToTopOfHome,
             doubleAction = ButtonAction.OpenProfileSwitcher,
-            longAction = ButtonAction.None,
+            longAction = ButtonAction.OpenQuickSettings,
             enabled = true,
             scope = ButtonMappingScope.FOREGROUND_AND_GLOBAL
         )
@@ -293,7 +323,7 @@ data class ButtonMapping(
                 return when (pressType) {
                     ButtonPressType.SINGLE_PRESS -> ButtonAction.GoToTopOfHome
                     ButtonPressType.DOUBLE_PRESS -> ButtonAction.OpenProfileSwitcher
-                    ButtonPressType.LONG_PRESS -> ButtonAction.None
+                    ButtonPressType.LONG_PRESS -> ButtonAction.OpenQuickSettings
                 }
             }
             return ButtonAction.None

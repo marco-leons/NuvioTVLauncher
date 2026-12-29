@@ -57,7 +57,6 @@
     <string name="library_server_title_unsupported">Titlurile de pe serverul tău media nu pot fi adăugate în această bibliotecă. Activează „Folosește metadatele addon-urilor” pentru server ca să le salvezi aici.</string>
     <string name="library_source_servers">Servere</string>
     <string name="library_servers_empty_title">Nicio bibliotecă selectată</string>
-    <string name="library_servers_empty_message">Alege ce biblioteci să fie afișate în Setări, la Conținut și descoperire, apoi Servere media.</string>
     <string name="library_server_load_failed">Nu s-a putut încărca %1$s</string>
     <string name="plex_add_description">Conectează-te cu un cod pe plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Conectează acest TV la contul tău Plex. Parola ta Plex nu este introdusă niciodată aici.</string>

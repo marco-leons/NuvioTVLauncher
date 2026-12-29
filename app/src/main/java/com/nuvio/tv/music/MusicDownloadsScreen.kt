@@ -322,9 +322,9 @@ private fun DownloadRow(
     ) {
         MusicArtwork(
             url = item.song.thumbnailUrl,
+            name = item.song.title,
             modifier = Modifier.size(46.dp),
-            cornerRadius = 8.dp,
-            iconSize = 20.dp
+            cornerRadius = 8.dp
         )
         Column(Modifier.weight(1f)) {
             Text(

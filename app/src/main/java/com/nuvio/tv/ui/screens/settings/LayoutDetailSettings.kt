@@ -127,14 +127,6 @@ internal fun LayoutDetailPageSection(
 
     SettingsSectionLabel(text = stringResource(R.string.layout_detail_group_metadata))
     SettingsToggleRow(
-        title = stringResource(R.string.layout_prefer_external_meta),
-        subtitle = stringResource(R.string.layout_prefer_external_meta_sub),
-        checked = uiState.preferExternalMetaAddonDetail,
-        onToggle = {
-            onEvent(LayoutSettingsEvent.SetPreferExternalMetaAddonDetail(!uiState.preferExternalMetaAddonDetail))
-        }
-    )
-    SettingsToggleRow(
         title = stringResource(R.string.layout_show_full_release_date),
         subtitle = stringResource(R.string.layout_show_full_release_date_sub),
         checked = uiState.showFullReleaseDate,

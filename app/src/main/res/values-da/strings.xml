@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">prøv igen om et øjeblik.</string>
     <string name="error_state_issue_no_metadata_any_addon">Dette id kunne ikke indlæse detaljer, fordi ingen af de installerede addons returnerede metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">prøv en anden addon, deaktivér \"Foretræk ekstern meta-addon\" i layoutindstillinger, eller bekræft at en installeret addon understøtter dette id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ingen installeret addon understøtter metadata for </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ingen installeret addon understøtter metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">Ingen installeret addon kunne levere metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">installer eller opdater en addon der understøtter denne indholdstype, og prøv derefter igen.</string>
     <string name="error_state_prefix_tried_meta_addons">Afprøvede meta-addons:</string>
@@ -307,8 +307,6 @@
     <string name="appearance_font_subtitle">Vælg din foretrukne skrifttype</string>
     <string name="appearance_font_dialog_title">Vælg skrifttype</string>
 
-    <string name="appearance_title">Udseende</string>
-    <string name="appearance_subtitle">Vælg farvetema, skrifttype og sprog</string>
     <string name="appearance_color_theme">Farvetema</string>
     <string name="appearance_color_theme_subtitle">Vælg accentfarven der bruges i hele appen</string>
     <string name="theme_color_crimson">Crimson</string>
@@ -322,8 +320,6 @@
     <string name="appearance_amoled_mode_subtitle">Brug rent sort til app-baggrunde</string>
     <string name="appearance_amoled_surfaces_mode">Rent sorte overflader</string>
     <string name="appearance_amoled_surfaces_mode_subtitle">Gør også kort, paneler og containere rent sorte</string>
-    <string name="appearance_font_and_language">Skrifttype og sprog</string>
-    <string name="appearance_font_and_language_subtitle">Vælg skrifttype og lokalitet der bruges i hele appen</string>
     <string name="cd_selected">Valgt</string>
 
     <string name="about_title">Om</string>
@@ -364,18 +360,10 @@
     <string name="licenses_attributions_libmpv_body">Brugt som Android-afspilningsmotor. libmpv-android-wrapperen er licenseret under MIT-licensen; mpv/libmpv og medfølgende native-komponenter bevarer deres upstream-licensvilkår.</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_experience">Oplevelse</string>
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
-    <string name="settings_layout">Layout</string>
-    <string name="settings_content_discovery">Indhold &amp; Opdagelse</string>
-    <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
-    <string name="settings_content_discovery_addons_subtitle">Administrer add-ons, katalogrækkefølge og samlinger</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrer repositories og stream-udbydere</string>
-    <string name="settings_integration">Integrationer</string>
     <string name="settings_playback">Afspilning</string>
     <string name="settings_advanced">Avanceret</string>
-    <string name="settings_advanced_subtitle">Ydeevne, navigation, cache og diagnostik</string>
     <string name="experience_mode_essential">Grundlæggende</string>
     <string name="experience_mode_advanced">Avanceret</string>
     <string name="experience_mode_choose_title">Vælg din Nuvio-oplevelse</string>
@@ -435,7 +423,6 @@
     <string name="experience_mode_switch_to_essential">Skift til grundlæggende</string>
     <string name="experience_mode_switch_to_essential_subtitle">Skjul avancerede opsætningsflader uden at ændre dine gemte værdier.</string>
     <string name="experience_mode_switch_to_advanced">Skift til avanceret</string>
-    <string name="experience_mode_switch_to_advanced_header_subtitle">Skift til avanceret for den fulde indstillingsflade.</string>
     <string name="experience_mode_switch_to_advanced_subtitle">Vis fuldt layout, plug-in, integration, katalog, samling og justeringsindstillinger.</string>
     <string name="experience_mode_confirm_essential_title">Skift til grundlæggende?</string>
     <string name="experience_mode_confirm_advanced_title">Skift til avanceret?</string>
@@ -454,9 +441,7 @@
     <string name="network_connection_wifi">Wi-Fi</string>
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Offline</string>
-    <string name="advanced_section_performance">Ydeevne &amp; navigation</string>
     <string name="advanced_section_diagnostics">Diagnostik</string>
-    <string name="advanced_section_cache">Cache</string>
     <string name="advanced_section_dv_diagnostics" translatable="false">DV Diagnostics</string>
     <string name="advanced_fast_horizontal_navigation">Hurtig vandret navigation</string>
     <string name="advanced_fast_horizontal_navigation_subtitle">Øg D-pad-gentagnelseshastighed i rækker mens gentagelsesbegrænsning forbliver aktiv.</string>
@@ -470,21 +455,14 @@
     <string name="advanced_remember_last_profile">Husk seneste profil</string>
     <string name="advanced_remember_last_profile_subtitle">Husk senest valgte profil ved opstart</string>
     <string name="settings_debug">Debug</string>
-    <string name="settings_account_section_subtitle">Konto- og synkroniseringsstatus</string>
     <string name="account_stat_addons">addons</string>
     <string name="account_stat_plugins">plugins</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">fremskridt</string>
     <string name="account_stat_watched">set</string>
-    <string name="settings_integrations_section">Integrationer</string>
-    <string name="settings_integrations_section_subtitle">Administrer tilgængelige integrationer</string>
     <string name="settings_tmdb_subtitle">Kontrol af metadataberigelse</string>
     <string name="settings_mdblist_subtitle">Eksterne vurderingsudbydere</string>
-    <string name="settings_animeskip_subtitle">Anime intro/outro spring-over-tidsstempler</string>
-    <string name="settings_debrid_subtitle">Eksperimentelle cloud-kontokilder</string>
 
-    <string name="playback_title">Afspilningsindstillinger</string>
-    <string name="playback_subtitle">Konfigurer videoafspilning og undertekstindstillinger</string>
     <string name="cd_decrease">Mindsk</string>
     <string name="cd_increase">Øg</string>
     <string name="action_cancel">Annuller</string>
@@ -545,7 +523,6 @@
     <string name="playback_external_forward_subtitles">Videresend undertekster til ekstern afspiller</string>
     <string name="playback_external_forward_subtitles_sub">Hent undertekster på dit foretrukne sprog fra addons og send dem til den eksterne afspiller.</string>
     <string name="playback_section_subtitles">Undertekster</string>
-    <string name="playback_section_subtitles_desc">Sprog, stil og renderingstilstand.</string>
     <string name="playback_afr_off">Fra</string>
     <string name="playback_afr_off_sub">Skift ikke skærmens opdateringshastighed.</string>
     <string name="playback_afr_on_start">Ved start</string>
@@ -569,7 +546,6 @@
     <string name="playback_engine_exoplayer_desc">Bedst kompatibilitet med nuværende Nuvio-funktioner.</string>
     <string name="playback_engine_mvplayer_desc">Bruger libmpv med Nuvio OSD-kontrol. Eksperimentel.</string>
 
-    <string name="video_section">Video</string>
     <string name="audio_autoplay_trailers">Afspil Trailere Automatisk</string>
     <string name="audio_autoplay_trailers_sub">Afspil automatisk trailere på detaljesiden efter en periode uden aktivitet</string>
     <string name="audio_trailer_delay">Trailer-forsinkelse</string>
@@ -583,7 +559,6 @@
     <string name="audio_skip_silence_sub">Spring stille dele af lyden over under afspilning</string>
     <string name="audio_remember_delay_per_device">Husk lydforsinkelse pr. enhed</string>
     <string name="audio_remember_delay_per_device_sub">Gem og gendan lydforsinkelsen i afspilleren for den aktuelle lydudgangsrute</string>
-    <string name="audio_advanced_section">Avanceret Lyd</string>
     <string name="audio_advanced_warning">Disse indstillinger kan skabe problemer på nogle enheder. Ændr kun hvis du ved hvad du gør.</string>
     <string name="audio_number_of_channels">Antal kanaler</string>
     <string name="audio_number_of_channels_desc">Angiver højttalerlayoutet brugt til FFmpeg-downmix.</string>
@@ -663,7 +638,6 @@
     <string name="sub_outline">Kontur</string>
     <string name="sub_outline_sub">Tilføj kontur rundt om underteksttekst for bedre synlighed</string>
     <string name="sub_outline_color">Konturfarve</string>
-    <string name="sub_advanced_section">Avanceret undertekstgengivelse</string>
     <string name="sub_libass">Brug libass til ASS/SSA-undertekster</string>
     <string name="sub_libass_sub">Eksperimentel: avanceret ASS/SSA-gengivelse (stilarter, placering, animationer)</string>
 
@@ -718,8 +692,6 @@
     <string name="autoplay_regex_presets">Forudindstillinger</string>
     <string name="autoplay_invalid_regex">Ugyldigt regex-mønster</string>
 
-    <string name="layout_title">Layoutindstillinger</string>
-    <string name="layout_subtitle">Tilpas hjemmelayout, indholdssynlighed og posteradfærd</string>
     <string name="layout_classic">Klassisk visning</string>
     <string name="layout_grid">Gittervisning</string>
     <string name="layout_modern">Moderne visning</string>
@@ -727,13 +699,10 @@
     <string name="layout_grid_desc">Gennemse alt i et lodret gitter med en hero-sektion</string>
     <string name="layout_modern_desc">Fast hero med én aktiv række for hurtigere gennemsyn</string>
     <string name="layout_section_home">Hjemmelayout</string>
-    <string name="layout_section_home_desc">Vælg struktur og hero-kilde.</string>
     <string name="layout_landscape_posters">Landskabspostere</string>
     <string name="layout_landscape_posters_sub">Skift mellem stående og liggende kort i Moderne visning.</string>
     <string name="layout_hero_catalogs">Hero-kataloger</string>
     <string name="layout_hero_catalogs_sub">Vælg ét eller flere kataloger til hero-indhold.</string>
-    <string name="layout_section_content">Hjemmeindhold</string>
-    <string name="layout_section_content_desc">Styr hvad der vises på hjem og søgning.</string>
     <string name="layout_collapse_sidebar">Fold sidebjælken sammen</string>
     <string name="layout_collapse_sidebar_sub">Skjul sidebjælken som standard; vis den, når den er i fokus.</string>
     <string name="layout_modern_sidebar">Moderne sidebjælke</string>
@@ -762,12 +731,7 @@
     <string name="layout_catalog_type_sub">Vis typesuffiks ved siden af katalognavnet (film/serie).</string>
     <string name="layout_hide_unreleased">Skjul uudgivet indhold</string>
     <string name="layout_hide_unreleased_sub">Skjul film og serier, der endnu ikke er udgivet.</string>
-    <string name="layout_section_detail">Detaljeside</string>
-    <string name="layout_section_detail_desc">Indstillinger for detalje- og episodeskærme.</string>
-    <string name="layout_section_streams">Streams</string>
-    <string name="layout_section_streams_desc">Visningsindstillinger for streamresultater og afspillerens kildepaneler.</string>
     <string name="layout_section_continue_watching">Fortsæt med at se</string>
-    <string name="layout_section_continue_watching_desc">Indstillinger for sektionen Fortsæt med at se.</string>
     <string name="layout_use_episode_thumbnails_cw">Brug episodeminiaturer i fortsæt med at se</string>
     <string name="layout_use_episode_thumbnails_cw_sub">Brug episodeminiaturer som standardbillede. Når deaktiveret, bruges baggrundsbillede.</string>
     <string name="layout_blur_unwatched">Slør usete episoder</string>
@@ -837,7 +801,6 @@
     <string name="mdblist_not_set">Ikke angivet</string>
     <string name="mdblist_invalid_api_key">Ugyldig MDBList API-nøgle</string>
 
-    <string name="debrid_title">Tilknyttede tjenester</string>
     <string name="debrid_subtitle">Tilknyt konti for links og adgang til bibliotek</string>
     <string name="debrid_experimental_notice">Disse integrationer er eksperimentelle og kan blive bevaret, ændret eller fjernet senere.</string>
     <string name="debrid_cloud_library">Cloudbibliotek</string>
@@ -1180,8 +1143,6 @@
     <string name="addon_confirm_total_catalogs">Kataloger i alt: %1$d</string>
     <string name="addon_catalogs_types">Kataloger: %1$d – Typer: %2$s</string>
 
-    <string name="catalog_order_title">Omarranger hjem-kataloger</string>
-    <string name="catalog_order_subtitle">Dette styrer katalogrækkefølgen på Hjem (Klassisk + Moderne + Gitter).</string>
     <string name="catalog_order_follow_addons">Følg addon-rækkefølgen</string>
     <string name="catalog_order_follow_addons_desc">Kataloger følger addon-manifestets rækkefølge. Samlinger kan stadig flyttes mellem addons.</string>
     <string name="catalog_order_empty">Ingen hjem-kataloger tilgængelige endnu.</string>
@@ -1484,7 +1445,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Indlæser\u2026</string>
     <string name="account_sync_description">Synkroniser dit bibliotek, seerfremskridt, addons og plugins på tværs af enheder.</string>
-    <string name="account_sync_restart_note">Synkronisering sker ikke i realtid på tværs af aktive enheder. Genstart denne enhed efter login, eller for at hente ændringer foretaget andetsteds.</string>
     <string name="account_signin_qr_title">Log ind med QR</string>
     <string name="account_signin_qr_subtitle">Scan en QR-kode og gennemfør e-mail-login på din telefon</string>
     <string name="account_signed_in_label">Logget ind</string>
@@ -2456,6 +2416,4 @@
     <string name="profile_default_name">Profil %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDB Collection %1$d</string>
-    <string name="settings_home_screen_rows">Rækker på startskærmen</string>
-    <string name="settings_home_screen_rows_subtitle">Vælg rækkefølgen af rækker på din startskærm</string>
 </resources>

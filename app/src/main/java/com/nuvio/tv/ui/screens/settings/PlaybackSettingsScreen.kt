@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -31,22 +30,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @Composable
-fun PlaybackSettingsScreen(
-    viewModel: PlaybackSettingsViewModel = hiltViewModel(),
-    onBackPress: () -> Unit = {}
-) {
-    BackHandler { onBackPress() }
-
-    SettingsStandaloneScaffold(
-        title = stringResource(R.string.playback_title),
-        subtitle = stringResource(R.string.playback_subtitle)
-    ) {
-        PlaybackSettingsContent(viewModel = viewModel)
-    }
-}
-
-@Composable
-fun PlaybackSettingsContent(
+internal fun PlaybackSettingsContent(
+    page: PlaybackPage,
     viewModel: PlaybackSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null
 ) {
@@ -97,8 +82,8 @@ fun PlaybackSettingsContent(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.playback_title),
-            subtitle = stringResource(R.string.playback_subtitle)
+            title = stringResource(page.title),
+            subtitle = stringResource(page.description)
         )
 
         SettingsGroupCard(
@@ -107,6 +92,7 @@ fun PlaybackSettingsContent(
                 .weight(1f)
         ) {
             PlaybackSettingsSections(
+                page = page,
                 playerSettings = playerSettings,
                 p2p = p2p,
                 transparentLetterbox = transparentLetterbox,

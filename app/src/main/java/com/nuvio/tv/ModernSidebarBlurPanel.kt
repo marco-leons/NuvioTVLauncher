@@ -43,7 +43,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -55,7 +54,6 @@ import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import com.nuvio.tv.ui.components.AutoResizeText
-import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -172,24 +170,18 @@ internal fun ModernSidebarBlurPanel(
                     modifier = Modifier.fillMaxWidth(0.92f)
                 )
             }
-        } else {
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+        } else if (com.nuvio.tv.launcher.rememberMenuLogoShown().value) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
                     .offset(y = NuvioTheme.spacing.md),
                 contentAlignment = Alignment.Center
             ) {
-                BrandWordmark(
-                    contentDescription = stringResource(R.string.app_name),
-                    modifier = Modifier
-                        .fillMaxWidth(0.72f)
-                        .height(36.dp),
-                    alpha = sidebarLabelAlpha
-                )
+                com.nuvio.tv.launcher.MenuLogo(alpha = sidebarLabelAlpha)
             }
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg + NuvioTheme.spacing.sm))
         }
-
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
         // Every page in one menu. Slimmer items, a thin line between Nuvio's pages
         // and the Live TV pages, Settings kept at the bottom, and the list starts under the logo

@@ -221,7 +221,7 @@ object MusicLibrary {
         persist(KEY_PLAYLISTS, _playlists.value)
     }
 
-    private fun Song.toStored(): StoredSong = StoredSong(
+    internal fun Song.toStored(): StoredSong = StoredSong(
         videoId = videoId,
         title = title,
         artist = artist,
