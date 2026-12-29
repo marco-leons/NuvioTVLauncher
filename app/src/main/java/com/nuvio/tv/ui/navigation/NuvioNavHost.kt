@@ -16,6 +16,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
+import com.nuvio.tv.ui.components.UntestedMark
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.ui.screens.settings.SettingsPanelPage
@@ -1305,11 +1306,13 @@ private fun PlaybackNavHost(
         }
 
         settingsComposable(Screen.CatalogOrder.route) {
-            EditHomeScreen(
-                onBack = { navController.popBackStack() },
-                onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
-                startAt = androidx.compose.runtime.remember { EditHomeStart.take() }
-            )
+            UntestedMark {
+                EditHomeScreen(
+                    onBack = { navController.popBackStack() },
+                    onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
+                    startAt = androidx.compose.runtime.remember { EditHomeStart.take() }
+                )
+            }
         }
 
         settingsComposable(Screen.Collections.route) {

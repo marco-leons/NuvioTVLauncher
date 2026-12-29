@@ -365,6 +365,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +2
 - `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSecondSubtitleStyle(), updateSecondSubtitleStyle(), setSecondSubtitleAutoLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), +17
 - `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +19
+- `SearchHiddenDataStore.kt`: SearchHiddenDataStore
 - `SecondSubtitleStyle.kt`: SecondSubtitlePosition, SecondSubtitleStyle
 
 ## tv/data/mediaserver
@@ -425,6 +426,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
 - `RecommendedSetup.kt`: RecommendedSetup
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
+- `SettingsPopOut.kt`: PopOut(), POP_OUT_ICONS
+- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), POP_OUT_GEAR, PopOutLook, look()
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
 - `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), PopOutPane(), PopOutFrame(), PanelTitle(), ScrollingRows(), rememberScrollWithRoom()
@@ -1080,6 +1083,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
 - `SearchInputField.kt`: SearchInputField()
 - `SearchRecent.kt`: RecentSearchesSection()
+- `SearchSources.kt`: SearchSource, searchSources(), visibleSearchTargets()
+- `SearchSourcesDialog.kt`: SearchSourcesState, SearchSourcesViewModel, SearchSourcesDialog(), SearchSourcesMenu(), SearchSourceMenu()
 
 ## tv/ui/screens/settings
 
@@ -1122,7 +1127,9 @@ shared helpers: `docs/HELPERS.md`.
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +9
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
+- `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
+- `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDepth.kt`: SettingsDepth, LocalSettingsDepth, rememberSettingsDepth(), ADVANCED_AREAS_KEY, AdvancedAreaRows(), AdvancedAreaRow(), title, summary, rememberUnlockingOpener()
 - `SettingsDetailHeader.kt`: SettingsDetailHeader()
@@ -1480,6 +1487,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
+- `PopOutTestMenu.kt`: testMenu()
 - `SidebarSettingsPanelTest.kt`: SidebarSettingsPanelTest
 - `TvLinkQuestionTest.kt`: TvLinkQuestionTest
 
@@ -1712,6 +1720,11 @@ shared helpers: `docs/HELPERS.md`.
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/search
+
+- `SearchSourcesDialogTest.kt`: SearchSourcesDialogTest
+- `SearchSourcesTest.kt`: SearchSourcesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
@@ -2600,7 +2613,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileDataStore.kt`: profileDataStore, ProfileDataStore, ProfileJson
 - `ProfileDataStoreFactory.kt`: discoverLocationMigration, ProfileDataStoreFactory, syncShadowCopy(), ShadowCopyDataStore
 - `ProfileLockStateDataStore.kt`: ProfileLockStateDataStore
-- `SearchHiddenDataStore.kt`: SearchHiddenDataStore
 - `SearchHistoryDataStore.kt`: SearchHistoryDataStore
 - `SentrySettingsDataStore.kt`: sentrySettingsDataStore, SentrySettingsDataStore
 - `ServerConfigurationStore.kt`: ServerConfigurationStore
@@ -2975,8 +2987,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
-- `SettingsPopOut.kt`: PopOut(), POP_OUT_ICONS
-- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), POP_OUT_GEAR, PopOutLook, look()
 
 ## tv/livetv/branding
 
@@ -3588,6 +3598,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TrackingAddonConsentDialog.kt`: TrackingAddonConsentDialog()
 - `TrailerPlayer.kt`: TrailerPlayer()
 - `TvReorderList.kt`: TvReorderList(), TvReorderRowCache, shouldSuppressSameRowBringIntoView(), computeAnchoredHeaderScrollPx(), computeCancelScrollTargetPx(), computeSlotTops(), visibleSlotRangeFromTops(), tvReorderDisabledFocusBorder()
+- `UntestedMark.kt`: UntestedMark()
 - `WatchedMarker.kt`: WatchedMarker()
 
 ## tv/ui/components/posteroptions
@@ -4023,8 +4034,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SearchEvent.kt`: SearchEvent
 - `SearchScreen.kt`: SearchScreen()
-- `SearchSources.kt`: SearchSource, searchSources(), visibleSearchTargets()
-- `SearchSourcesDialog.kt`: SearchSourcesState, SearchSourcesViewModel, SearchSourcesDialog(), SearchSourcesMenu(), SearchSourceMenu()
 - `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), SearchUiState
 - `SearchViewModel.kt`: SearchViewModel
 
@@ -4091,11 +4100,9 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackWebhookSettings.kt`: PlaybackWebhookSettings()
 - `PlexSignInDialog.kt`: PlexSignInDialog()
 - `PlexSignInFlow.kt`: PlexSignInStep, PlexCodePhase, PlexSignInState, PlexSignInFlow
-- `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
 - `ProfileSettingsViewModel.kt`: ProfileSettingsViewModel
 - `QualityRulesSettings.kt`: QualityRulesRows()
 - `RecordingPlaceDialogs.kt`: SaveRecordingsToDialog(), DrivePlaceDialog(), NetworkPlaceDialog()
-- `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()

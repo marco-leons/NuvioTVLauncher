@@ -79,6 +79,7 @@ import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.UntestedMark
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
 import com.nuvio.tv.ui.screens.addon.CatalogOrderViewModel
@@ -113,7 +114,7 @@ fun HomeStartGate(profileId: Int): Boolean {
     val asking by ask.asking.collectAsState()
     if ("$profileId" !in asking.orEmpty()) return false
     val key = "home-start-$profileId" // Another profile starts from the beginning
-    HomeStartScreen(hiltViewModel(key = key), hiltViewModel(key = key), hiltViewModel(key = key))
+    UntestedMark { HomeStartScreen(hiltViewModel(key = key), hiltViewModel(key = key), hiltViewModel(key = key)) }
     return true
 }
 

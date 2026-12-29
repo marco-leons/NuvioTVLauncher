@@ -2,6 +2,7 @@
 <resources>
     <string name="edit_home_title">Edit Home</string>
     <string name="edit_home_settings_sub">Move, add and remove the rows of Home while you look at it</string>
+    <string name="untested_mark">Untested</string>
     <string name="edit_home_add">Add a Row</string>
     <string name="edit_home_add_end">Add a Row at the End</string>
     <string name="edit_home_add_here">Add Here</string>
