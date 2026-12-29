@@ -260,6 +260,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconSplash.kt`: AppIconSplash
 - `LauncherMenu.kt`: LauncherEntryPoint, launcherApps(), LauncherNowPlayingSettings, LauncherMenuOrder, LauncherMenu, rememberLauncherMenu(), LauncherMenuActions, PinnedPages, rememberPinnedPages()
+- `LauncherMenuLogo.kt`: LauncherMenuLogo, rememberMenuLogoShown(), MenuLogo()
 - `LauncherMenuNames.kt`: LauncherMenuNames, MenuNameButton()
 - `LauncherNavEffects.kt`: LauncherNavEffects()
 - `LauncherNuvioFixes.kt`: rememberMusicActive(), liveTvOnTopRow()

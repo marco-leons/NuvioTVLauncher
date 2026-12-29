@@ -47,7 +47,9 @@ import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.LauncherMenuLogo
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
+import com.nuvio.tv.launcher.rememberMenuLogoShown
 import com.nuvio.tv.livetv.calendar.refresh
 
 /** One page's row in Menu & Features: a switch, or a choice when [value] is set. */
@@ -82,6 +84,7 @@ internal fun SideMenuSettingsContent(
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = scope.launch { prefs.updateSettings(t) }
     var dialog by remember { mutableStateOf<String?>(null) }
     val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsStateWithLifecycle()
+    val menuLogoShown by rememberMenuLogoShown()
 
     val pinnedPages = com.nuvio.tv.launcher.rememberPinnedPages() // Pinned apps sit among the pages.
     val order = com.nuvio.tv.launcher.LauncherMenuOrder.orderWithApps(s.sideMenuOrder, pinnedPages.pinned)
@@ -282,6 +285,12 @@ internal fun SideMenuSettingsContent(
                         subtitle = stringResource(R.string.launcher_settings_playing_in_menu_desc),
                         checked = playingInMenu,
                         onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
+                    )
+                    SettingsToggleRow(
+                        title = stringResource(R.string.launcher_settings_menu_logo),
+                        subtitle = stringResource(R.string.launcher_settings_menu_logo_desc),
+                        checked = menuLogoShown,
+                        onToggle = { LauncherMenuLogo.setShown(context, !menuLogoShown) }
                     )
                             }
             }
