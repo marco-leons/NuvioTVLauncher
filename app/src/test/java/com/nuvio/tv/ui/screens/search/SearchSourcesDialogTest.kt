@@ -70,12 +70,11 @@ class SearchSourcesDialogTest {
     }
 
     @Test
-    fun `what search looks through, with no addons to pick when movies and series are off`() {
+    fun `what search looks through`() {
         val settings = LiveTvSettings(showInSidebar = true, onDemandEnabled = true, searchPlacesOff = "catalog,nutube")
         show { SearchPlacesMenu(settings, {}) {} }
         compose.onNode(hasText("Live TV") and hasText("On")).assertExists()
         compose.onNode(hasText("nuTube") and hasText("Off")).assertExists()
-        compose.onNodeWithText("Addons in Search").assertIsNotEnabled()
         compose.assertNothingCutOff { settle() }
     }
 

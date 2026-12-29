@@ -14,10 +14,11 @@ class MuiSearchTabsTest {
     private val everything = SearchScope(live = true, catalog = true, onDemand = true, nuTube = true, music = true)
 
     @Test
-    fun `music is searched when it is off the side menu`() {
+    fun `Music is left out when its page is off`() {
         val settings = LiveTvSettings(sideMenuHidden = SideMenuPages.MUSIC)
-        assertTrue(MuiSearchTab.MUSIC in tabsFor(settings))
-        assertEquals(everything, everything.onMenu(settings))
+        assertFalse(MuiSearchTab.MUSIC in tabsFor(settings))
+        assertEquals(everything.copy(music = false), everything.onMenu(settings))
+        assertTrue(MuiSearchTab.MUSIC in tabsFor(LiveTvSettings()))
     }
 
     @Test
@@ -50,6 +51,13 @@ class MuiSearchTabsTest {
         assertEquals(listOf(MuiSearchTab.NUTUBE), searchedPlaces(onlyNuTube))
         val hidden = onlyNuTube.copy(sideMenuHidden = SideMenuPages.YOUTUBE)
         assertEquals(searchPlaces(hidden), searchedPlaces(hidden))
+    }
+
+    @Test
+    fun `Live TV and On Demand are left out when their pages are off`() {
+        val off = LiveTvSettings(showInSidebar = false, onDemandEnabled = false)
+        assertEquals(listOf(MuiSearchTab.EVERYTHING, MuiSearchTab.CATALOG, MuiSearchTab.NUTUBE, MuiSearchTab.MUSIC), tabsFor(off))
+        assertEquals(everything.copy(live = false, onDemand = false), everythingScope(off))
     }
 
     @Test

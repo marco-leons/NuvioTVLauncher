@@ -63,7 +63,7 @@ private fun oldSwitches(origin: String, s: LiveTvSettings): Triple<Boolean, Bool
     else -> Triple(true, true, true)
 }
 
-/** What can be searched: Live TV, On Demand and nuTube only when they are on in the menu settings. */
+/** What can be searched: Live TV, On Demand, nuTube and Music only when their pages are on. */
 internal fun searchPlaces(s: LiveTvSettings): List<String> {
     val apps = SearchScope(live = false, catalog = false, onDemand = false, nuTube = true, music = true).onMenu(s)
     return (if (s.showInSidebar) listOf(MuiSearchTab.LIVE) else emptyList()) +
@@ -164,11 +164,12 @@ internal fun everythingScope(s: LiveTvSettings): SearchScope {
     )
 }
 
-/** What the empty search box says on the Everything tab with some sources off; null: as without them. */
+/** What the empty search box says on the Everything tab with some sources off; null: its usual text fits. */
 @Composable
 internal fun MuiSearchModel.partlyPlaceholder(): String? {
-    if (tab != MuiSearchTab.EVERYTHING || searchedPlaces(settings) == searchPlaces(settings)) return null
-    return stringResource(R.string.search_places_placeholder, searchedPlaces(settings).map { tabName(it) }.joinToString(", "))
+    val places = searchedPlaces(settings)
+    if (tab != MuiSearchTab.EVERYTHING || places.size == ALL_PLACES || places == listOf(MuiSearchTab.CATALOG)) return null
+    return stringResource(R.string.search_places_placeholder, places.map { tabName(it) }.joinToString(", "))
 }
 
 @Composable
@@ -230,8 +231,8 @@ internal fun MuiSearchTabs(
 }
 
 /**
- * The search settings, dropping down from the search tabs' button: which tab a search from the guide / from On Demand
- * opens on, how the Live TV results look, the channel preview and what is searched. The order of the results is in Settings.
+ * The search settings, dropping down from the search tabs' button: which addons are searched, what else is, which tab a search from the guide / from On Demand
+ * opens on, how the Live TV results look and the channel preview. The order of the results is in Settings.
  */
 @Composable
 internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) {
@@ -239,13 +240,20 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
     val allSettings = LocalAllSettings.current
     val guideStart = muiSearchStartTab(LiveTvSearchBridge.GUIDE, s)
     val onDemandStart = muiSearchStartTab(LiveTvSearchBridge.ON_DEMAND, s)
+    var addonsOpen by remember { mutableStateOf(false) }
     var placesOpen by remember { mutableStateOf(false) }
     val places = searchPlaces(s)
     val searched = searchedPlaces(s)
     val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
     PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(SettingsCategory.LIVE_TV) }) { first ->
+        NuvioMenuRow(stringResource(R.string.search_sources_title), onClick = { addonsOpen = true }, modifier = Modifier.focusRequester(first))
         NuvioMenuRow(
-            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart), modifier = Modifier.focusRequester(first),
+            stringResource(R.string.search_places_title), onClick = { placesOpen = true },
+            value = if (searched.size == places.size) stringResource(R.string.search_places_all)
+            else stringResource(R.string.search_sources_some, searched.size, places.size),
+        )
+        NuvioMenuRow(
+            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart),
             onClick = { model.update { it.copy(searchStartGuide = model.tabs.after(guideStart)) } },
         )
         NuvioMenuRow(
@@ -264,21 +272,16 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
         PanelSwitch(stringResource(R.string.iptv_settings_preview_channels_behind_search), s.searchPreview) {
             model.update { it.copy(searchPreview = !it.searchPreview) }
         }
-        NuvioMenuRow(
-            stringResource(R.string.search_places_title), onClick = { placesOpen = true },
-            value = if (searched.size == places.size) stringResource(R.string.search_places_all)
-            else stringResource(R.string.search_sources_some, searched.size, places.size),
-        )
+        if (addonsOpen) SearchSourcesDialog(onDismiss = { addonsOpen = false })
         if (placesOpen) SearchPlacesMenu(s, model.update, onDismiss = { placesOpen = false })
     }
 }
 
-/** Search Sources: what search looks through, and which addons for movies and series. The last one on stays on. */
+/** Search Sources: what search looks through, of the pages that are on. The last one on stays on. */
 @Composable
 internal fun SearchPlacesMenu(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSettings) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { first.tryRequestFocus() }
-    var addonsOpen by remember { mutableStateOf(false) }
     val searched = searchedPlaces(s)
     NuvioMenuDialog(
         title = stringResource(R.string.search_places_title), subtitle = stringResource(R.string.search_places_desc),
@@ -289,13 +292,11 @@ internal fun SearchPlacesMenu(s: LiveTvSettings, update: ((LiveTvSettings) -> Li
                 if (searched != listOf(place)) update { toggleSearchPlace(it, place) }
             }
         }
-        NuvioMenuRow(
-            stringResource(R.string.search_sources_title), enabled = MuiSearchTab.CATALOG in searched,
-            onClick = { addonsOpen = true },
-        )
     }
-    if (addonsOpen) SearchSourcesDialog(onDismiss = { addonsOpen = false })
 }
+
+/** Live TV, On Demand, Movies & Series, nuTube and Music. */
+private const val ALL_PLACES = 5
 
 private val RESULT_VIEWS = listOf("posters", "cards", "list")
 
