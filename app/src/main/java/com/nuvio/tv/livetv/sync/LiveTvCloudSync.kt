@@ -634,14 +634,12 @@ class LiveTvCloudSync @Inject constructor(
         apply(uid, parts.keep(parts.strip(incoming), current))
     }
 
-    /** The parts of the setup this TV syncs (for the settings screen). */
-    private val _enabledParts = MutableStateFlow(parts.enabled())
-    val enabledParts: StateFlow<Set<SyncPart>> = _enabledParts.asStateFlow()
+    /** Whether this TV syncs a part of the setup (for the settings screen). */
+    fun syncs(part: SyncPart): Boolean = parts.isOn(part)
 
     /** Switches a part of the setup on or off on this TV and syncs soon, so the saved copy catches up. */
     fun setPart(part: SyncPart, on: Boolean) {
         parts.set(part, on)
-        _enabledParts.value = parts.enabled()
         scope.launch { if (userId?.let { isEnabled(it) } == true) syncIfChanged() }
     }
 

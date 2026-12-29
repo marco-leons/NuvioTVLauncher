@@ -27,6 +27,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -65,7 +67,8 @@ internal fun MusicHomeScreen(
     onPlayMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit = {},
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
         localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty()
@@ -93,7 +96,8 @@ internal fun MusicHomeScreen(
             onPlayMix = onPlayMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
             onOpenAccountPlaylist = onOpenAccountPlaylist,
-            modifier = modifier
+            modifier = modifier,
+            onRadioPlayed = onRadioPlayed
         )
     }
 }
@@ -113,7 +117,8 @@ private fun MusicHomeFeed(
     onPlayMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onRadioPlayed: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
     val nearEnd by remember {
@@ -159,6 +164,8 @@ private fun MusicHomeFeed(
                 )
             }
         }
+        // Your Music (what you pinned) is the first row whenever it has something.
+        item(key = "your-music") { MusicYourMusicRow() }
         val curation = state.curation
         homeRows.visibleRows().forEach { row ->
             when (row) {
@@ -255,6 +262,9 @@ private fun MusicHomeFeed(
                             onOpen = onOpenAccountPlaylist
                         )
                     }
+                }
+                MusicHomeRow.RADIO -> item(key = "radio-stations") {
+                    com.nuvio.tv.radio.RadioMusicHomeRow(onPlayed = onRadioPlayed)
                 }
             }
         }
@@ -373,7 +383,43 @@ private fun MusicCuratedMixesRow(
                         browseId = mix.id,
                         isVideo = false
                     ),
+                    // A mix Music made here can't be pinned or opened again, and its cover song isn't the mix.
+                    onLongClick = {},
                     onClick = { onPlay(mix) }
+                )
+            }
+        }
+    }
+}
+
+/** The songs, albums, artists, playlists and stations pinned to Your Music; nothing when empty. */
+@Composable
+private fun MusicYourMusicRow() {
+    val context = LocalContext.current
+    val pins by remember { MusicHomePins.init(context); MusicHomePins.pins }.collectAsStateWithLifecycle()
+    if (pins.isEmpty()) return
+    Column(Modifier.fillMaxWidth()) {
+        MusicSectionHeader(title = stringResource(R.string.home_rows_music_pins_title))
+        Spacer(Modifier.height(10.dp))
+        val first = remember { androidx.compose.ui.focus.FocusRequester() }
+        LazyRow(
+            modifier = Modifier.musicRowEntry(first),
+            contentPadding = PaddingValues(horizontal = 27.dp),
+            horizontalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+            itemsIndexed(pins, key = { _, pin -> pin.key }) { index, pin ->
+                MusicCard(
+                    modifier = Modifier.musicFirstTile(first, index),
+                    item = ShelfItem(
+                        title = pin.title,
+                        subtitle = pin.subtitle,
+                        thumbnailUrl = MusicArtistArt.tile(pin.imageUrl),
+                        videoId = null,
+                        browseId = null,
+                        isVideo = false
+                    ),
+                    onLongClick = { MusicItemMenu.openPin(pin) },
+                    onClick = { MusicHomePins.play(context, pin) }
                 )
             }
         }
@@ -509,9 +555,9 @@ private fun MusicHero(
                     )
                     MusicArtwork(
                         url = item.thumbnailUrl,
+                        name = item.title,
                         modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(212.dp, 140.dp)),
                         cornerRadius = 14.dp,
-                        iconSize = 52.dp,
                         artworkPx = 1080
                     )
                 }

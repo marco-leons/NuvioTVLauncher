@@ -37,7 +37,6 @@ import kotlinx.coroutines.flow.first
 internal data class SettingsSearchDestination(
     val category: SettingsCategory,
     val section: String? = null,
-    val livePage: LiveTvPage? = null,
 )
 
 internal data class SettingsSearchResult(
@@ -46,6 +45,10 @@ internal data class SettingsSearchResult(
     val breadcrumb: String,
     val description: String = "",
     val destination: SettingsSearchDestination? = null,
+    /** The title in English whatever the app's language, for saving which setting it is. */
+    val stableTitle: String = title,
+    /** The title's string resource, for the rows named by one. */
+    @param:androidx.annotation.StringRes val titleRes: Int? = null,
 )
 
 internal class SettingsSearchJump(val destination: SettingsSearchDestination, val title: String) {
@@ -111,7 +114,7 @@ internal fun MainSettingsSearch(
 ) {
     val context = LocalContext.current
     val catalogue = remember(context, categories, essentialMode) {
-        settingsSearchCatalogue(categories, essentialMode, context::getString)
+        settingsSearchCatalogue(categories, essentialMode, string = context::getString)
     }
     val results = remember(catalogue, query) { findSettings(catalogue, query) }
     val list = rememberLazyListState()

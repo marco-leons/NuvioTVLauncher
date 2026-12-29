@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Προφίλ &amp; Συγχρονισμός</string>
     <string name="sharing_subtitle">Επιλέξτε ποια προφίλ χρησιμοποιούν κάθε ρύθμιση και ποιες ρυθμίσεις μεταφέρονται στις άλλες συσκευές σας.</string>
     <string name="sharing_copy_subtitle">Αντιγράψτε τις επιλεγμένες ρυθμίσεις σε άλλα προφίλ μία φορά. Τις ελέγχετε πριν αλλάξει οτιδήποτε.</string>
     <string name="sharing_back">Πίσω</string>
     <string name="sharing_dismiss">Επιλέξτε για απόρριψη</string>
     <string name="sharing_review_title">Έλεγχος αντιγραφής</string>
-    <string name="sharing_copy_title">Αντιγραφή ρυθμίσεων</string>
     <string name="sharing_copy_row_summary">Αντιγραφή των επιλεγμένων ρυθμίσεων σε άλλα προφίλ μία φορά.</string>
-    <string name="sharing_copy_main_only">Μόνο το κύριο προφίλ μπορεί να αντιγράφει ρυθμίσεις.</string>
     <string name="sharing_copy_direction">%1$s σε %2$s</string>
     <string name="sharing_copy_review_note">Οι ρυθμίσεις που δεν επιλέξατε, το ιστορικό παρακολούθησης και οι υπενθυμίσεις παραμένουν ως έχουν.</string>
     <string name="sharing_apply_copy">Εφαρμογή αντιγραφής</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Επιλογή προφίλ</string>
     <string name="sharing_main_profile">Κύριο προφίλ</string>
     <string name="sharing_unknown_setting">Ρύθμιση</string>
-    <string name="sharing_group_sync">Συγχρονισμός στις άλλες συσκευές σας</string>
     <string name="sharing_group_sync_off">Ο συγχρονισμός ρύθμισης είναι απενεργοποιημένος. Ενεργοποιήστε τον στις ρυθμίσεις Live TV για συγχρονισμό μεταξύ συσκευών.</string>
     <string name="sharing_group_profiles">Προφίλ σε αυτή την TV</string>
     <string name="sharing_group_settings">Όλες οι ρυθμίσεις</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Επιλέξτε τι συγχρονίζεται</string>
     <string name="sharing_choose_what_syncs_summary">Ανοίγει τα Προφίλ &amp; Συγχρονισμός, όπου μπορείτε επίσης να επιλέξετε μεμονωμένες ρυθμίσεις.</string>
     <string name="sharing_choose_settings">Επιλέξτε ρυθμίσεις…</string>
-    <string name="sharing_choose_settings_summary">Αντιγράψτε μόνο μερικές ρυθμίσεις, στις Ρυθμίσεις › Προφίλ &amp; Συγχρονισμός.</string>
     <string name="sharing_err_main_profile_change">Ανοίξτε το κύριο προφίλ για να αλλάξετε άλλα προφίλ.</string>
     <string name="sharing_err_profile_removed">Αυτό το προφίλ αφαιρέθηκε.</string>
     <string name="sharing_err_not_saved">Οι ρυθμίσεις δεν μπόρεσαν να αποθηκευτούν.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Χρώμα εικονιδίου εφαρμογής</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Προσαρμοσμένα χρώματα θέματος</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Επωνυμία IPTV στο εικονίδιο της εφαρμογής</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -679,4 +673,5 @@
         <item quantity="one">%d ρύθμιση</item>
         <item quantity="other">%d ρυθμίσεις</item>
     </plurals>
+    <string name="sharing_group_sync">Συγχρονισμός στις άλλες συσκευές σας</string>
 </resources>

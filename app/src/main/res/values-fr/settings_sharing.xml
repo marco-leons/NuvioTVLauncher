@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profils et synchronisation</string>
     <string name="sharing_subtitle">Choisissez quels profils utilisent chaque paramètre et quels paramètres vont sur vos autres appareils.</string>
     <string name="sharing_copy_subtitle">Copiez les paramètres choisis vers d’autres profils, une fois. Vous les vérifiez avant tout changement.</string>
     <string name="sharing_back">Retour</string>
     <string name="sharing_dismiss">Sélectionner pour fermer</string>
     <string name="sharing_review_title">Vérifier la copie</string>
-    <string name="sharing_copy_title">Copier les paramètres</string>
     <string name="sharing_copy_row_summary">Copier les paramètres choisis vers d’autres profils, une fois.</string>
-    <string name="sharing_copy_main_only">Seul le profil principal peut copier des paramètres.</string>
     <string name="sharing_copy_direction">%1$s vers %2$s</string>
     <string name="sharing_copy_review_note">Les paramètres que vous n’avez pas choisis, l’historique de visionnage et les rappels restent tels quels.</string>
     <string name="sharing_apply_copy">Appliquer la copie</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Choisir des profils</string>
     <string name="sharing_main_profile">Profil principal</string>
     <string name="sharing_unknown_setting">Paramètre</string>
-    <string name="sharing_group_sync">Synchroniser vers vos autres appareils</string>
     <string name="sharing_group_sync_off">La synchronisation de la configuration est désactivée. Activez-la dans les paramètres Live TV pour synchroniser entre appareils.</string>
     <string name="sharing_group_profiles">Profils sur ce téléviseur</string>
     <string name="sharing_group_settings">Tous les paramètres</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Choisir ce qui se synchronise</string>
     <string name="sharing_choose_what_syncs_summary">Ouvre Profils et synchronisation, où vous pouvez aussi choisir des paramètres individuels.</string>
     <string name="sharing_choose_settings">Choisir des paramètres…</string>
-    <string name="sharing_choose_settings_summary">Copiez seulement certains paramètres, dans Paramètres › Profils et synchronisation.</string>
     <string name="sharing_err_main_profile_change">Ouvrez le profil principal pour modifier d’autres profils.</string>
     <string name="sharing_err_profile_removed">Ce profil a été supprimé.</string>
     <string name="sharing_err_not_saved">Les paramètres n’ont pas pu être enregistrés.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Couleur de l’icône de l’application</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Couleurs de thème personnalisées</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Marquage IPTV sur l’icône de l’application</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -680,4 +674,5 @@
         <item quantity="many">%d paramètres</item>
         <item quantity="other">%d paramètres</item>
     </plurals>
+    <string name="sharing_group_sync">Synchroniser vers vos autres appareils</string>
 </resources>

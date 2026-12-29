@@ -56,7 +56,6 @@
     <string name="library_server_title_unsupported">Tytuły z Twojego serwera mediów nie mogą być dodane do tej biblioteki. Włącz Użyj metadanych z dodatków dla serwera, aby je tutaj zapisać.</string>
     <string name="library_source_servers">Serwery</string>
     <string name="library_servers_empty_title">Nie wybrano bibliotek</string>
-    <string name="library_servers_empty_message">Wybierz biblioteki do wyświetlenia w Ustawieniach, w sekcji Treść i odkrywanie, a następnie Serwery mediów.</string>
     <string name="library_server_load_failed">Nie udało się załadować %1$s</string>
     <string name="plex_add_description">Zaloguj się kodem na plex.tv/link.</string>
     <string name="plex_sign_in_subtitle">Połącz to urządzenie ze swoim kontem Plex. Hasła do Plex nigdy nie wpisujesz tutaj.</string>

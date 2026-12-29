@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Профили и синхронизация</string>
     <string name="sharing_subtitle">Выберите, какие профили используют каждую настройку и какие настройки отправляются на ваши другие устройства.</string>
     <string name="sharing_copy_subtitle">Один раз скопируйте выбранные настройки в другие профили. Вы проверяете их, прежде чем что-то изменится.</string>
     <string name="sharing_back">Назад</string>
     <string name="sharing_dismiss">Выберите, чтобы закрыть</string>
     <string name="sharing_review_title">Проверить копию</string>
-    <string name="sharing_copy_title">Копировать настройки</string>
     <string name="sharing_copy_row_summary">Один раз скопируйте выбранные настройки в другие профили.</string>
-    <string name="sharing_copy_main_only">Копировать настройки может только основной профиль.</string>
     <string name="sharing_copy_direction">%1$s → %2$s</string>
     <string name="sharing_copy_review_note">Настройки, которые вы не выбрали, история просмотров и напоминания останутся как есть.</string>
     <string name="sharing_apply_copy">Применить копию</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Выбрать профили</string>
     <string name="sharing_main_profile">Основной профиль</string>
     <string name="sharing_unknown_setting">Настройка</string>
-    <string name="sharing_group_sync">Синхронизировать с вашими другими устройствами</string>
     <string name="sharing_group_sync_off">Синхронизация настроек выключена. Включите её в настройках Live TV, чтобы синхронизировать между устройствами.</string>
     <string name="sharing_group_profiles">Профили на этом телевизоре</string>
     <string name="sharing_group_settings">Все настройки</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Выбрать, что синхронизируется</string>
     <string name="sharing_choose_what_syncs_summary">Открывает «Профили и синхронизация», где можно выбрать и отдельные настройки.</string>
     <string name="sharing_choose_settings">Выбрать настройки…</string>
-    <string name="sharing_choose_settings_summary">Копировать только некоторые настройки — в «Настройки › Профили и синхронизация».</string>
     <string name="sharing_err_main_profile_change">Откройте основной профиль, чтобы изменить другие профили.</string>
     <string name="sharing_err_profile_removed">Этот профиль был удалён.</string>
     <string name="sharing_err_not_saved">Не удалось сохранить настройки.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Цвет значка приложения</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Свои цвета темы</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Брендинг IPTV на значке приложения</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -681,4 +675,5 @@
         <item quantity="many">%d настроек</item>
         <item quantity="other">%d настройки</item>
     </plurals>
+    <string name="sharing_group_sync">Синхронизировать с вашими другими устройствами</string>
 </resources>

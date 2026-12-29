@@ -1,6 +1,7 @@
 package com.nuvio.tv.music
 
 import androidx.compose.animation.core.animateFloatAsState
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -305,9 +306,9 @@ private fun MusicDetailHeader(
         ) {
             MusicArtwork(
                 url = state.thumbnailUrl,
+                name = state.title,
                 modifier = Modifier.size(236.dp),
                 cornerRadius = if (state.type == BrowseType.ARTIST) 118.dp else 16.dp,
-                iconSize = 54.dp,
                 artworkPx = 1080
             )
             Column(Modifier.weight(1f)) {
@@ -372,7 +373,7 @@ private fun MusicDetailHeader(
                                 if (event.type == KeyEventType.KeyDown &&
                                     event.key == Key.DirectionDown
                                 ) {
-                                    runCatching { firstTrackFocus.requestFocus() }.isSuccess
+                                    firstTrackFocus.tryRequestFocus()
                                 } else false
                             }
                             .clickable(onClick = onPlay)
@@ -417,7 +418,7 @@ private fun MusicDetailHeader(
                                 if (event.type == KeyEventType.KeyDown &&
                                     event.key == Key.DirectionDown
                                 ) {
-                                    runCatching { firstTrackFocus.requestFocus() }.isSuccess
+                                    firstTrackFocus.tryRequestFocus()
                                 } else false
                             }
                             .clickable(onClick = onDownload)
@@ -481,6 +482,7 @@ private fun MusicDetailHeader(
                             )
                         }
                     }
+                    MusicHomePin.of(state)?.let { MusicPinButton(it) }
                 }
             }
         }

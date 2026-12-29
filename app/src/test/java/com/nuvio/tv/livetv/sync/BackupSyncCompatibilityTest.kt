@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sync
 
+import com.nuvio.tv.settings.sharing.SharingPolicy
 import android.content.Context
 import android.content.ContextWrapper
 import com.nuvio.tv.core.profile.ProfileManager
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import org.json.JSONObject
 import org.junit.Assert.*
+import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
@@ -30,6 +32,11 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [28])
 class BackupSyncCompatibilityTest {
+
+    @Before fun sharing() {
+        // As the app does at start: sharing choices saved in memory for the test.
+        com.nuvio.tv.settings.sharing.SharingPolicy.install(null) { true }
+    }
     private fun entry(value: String) = JSONObject().put("t", "str").put("v", value)
 
     @Test fun `TV reads existing Mobile backup envelopes without accepting unknown native file versions`() {
@@ -93,10 +100,13 @@ class BackupSyncCompatibilityTest {
         val key = "usenet_sources_v1_p2"
         assertEquals(SyncPart.LOGINS, SyncParts.partOf(key))
         assertEquals(SyncPart.BEHAVIOR, SyncParts.partOf(PlaybackSettingsBackup.ENABLED))
-        parts.set(SyncPart.LOGINS, false)
-        val saved = JSONObject().put(key, entry("saved"))
-        assertFalse(parts.strip(saved).has(key))
-        assertEquals("saved", parts.keep(JSONObject(), saved).getJSONObject(key).getString("v"))
+        SharingPolicy.install(null) { true }
+        try {
+            parts.set(SyncPart.LOGINS, false)
+            val saved = JSONObject().put(key, entry("saved"))
+            assertFalse(parts.strip(saved).has(key))
+            assertEquals("saved", parts.keep(JSONObject(), saved).getJSONObject(key).getString("v"))
+        } finally { SharingPolicy.install(null) { true } }
     }
 
     @Test fun `automatic Drive backup retains but never interprets the explicit device snapshot`() {
@@ -163,6 +173,7 @@ class BackupSyncCompatibilityTest {
             verify(exactly = 1) { repository.reloadAfterSync(any()) }
             assertTrue(LiveTvLoadReport.lines.value.last().contains("nothing to reload"))
         } finally {
+            preferences.close() // Stop its stores and jobs before the folder goes
             unmockkStatic(VpnBackup::class)
             directory.deleteRecursively()
         }

@@ -48,8 +48,6 @@
     <string name="music_account_qr">QR code to sign in</string>
 
     <string name="music_settings_screen_title">Music settings</string>
-    <string name="music_settings_subtitle">Playback, sound, downloads and timers</string>
-    <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
     <string name="music_settings_audio_quality">Audio Quality</string>
     <string name="music_settings_autoplay">Autoplay</string>
     <string name="music_settings_keep_playing">Keep Music Playing</string>
@@ -418,8 +416,6 @@
     <string name="music_settings_row_position">"%1$d of %2$d"</string>
     <string name="music_settings_row_hidden">"Hidden"</string>
     <string name="music_settings_pin_library">"Pin Your Library"</string>
-    <string name="music_settings_pin_library_detail">"Keep your playlists at the top of Home"</string>
-    <string name="music_settings_reset_rows">"Reset Home Rows"</string>
     <string name="music_settings_reset_rows_detail">"Put every row back in its usual place"</string>
     <string name="music_discover_learning">"Discover is still learning"</string>
     <string name="music_discover_weekly">"Discover Weekly"</string>

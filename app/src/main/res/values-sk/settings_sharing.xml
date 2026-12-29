@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profily a synchronizácia</string>
     <string name="sharing_subtitle">Vyberte, ktoré profily používajú jednotlivé nastavenia a ktoré nastavenia sa odošlú do vašich ďalších zariadení.</string>
     <string name="sharing_copy_subtitle">Jednorazovo skopírujte vybrané nastavenia do ďalších profilov. Pred zmenou si ich skontrolujete.</string>
     <string name="sharing_back">Späť</string>
     <string name="sharing_dismiss">Vyberte pre zavretie</string>
     <string name="sharing_review_title">Skontrolovať kópiu</string>
-    <string name="sharing_copy_title">Kopírovať nastavenia</string>
     <string name="sharing_copy_row_summary">Jednorazovo skopírujte vybrané nastavenia do ďalších profilov.</string>
-    <string name="sharing_copy_main_only">Nastavenia môže kopírovať iba hlavný profil.</string>
     <string name="sharing_copy_direction">%1$s do %2$s</string>
     <string name="sharing_copy_review_note">Nastavenia, ktoré ste nevybrali, história sledovania a pripomienky zostanú nezmenené.</string>
     <string name="sharing_apply_copy">Použiť kópiu</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Vybrať profily</string>
     <string name="sharing_main_profile">Hlavný profil</string>
     <string name="sharing_unknown_setting">Nastavenie</string>
-    <string name="sharing_group_sync">Synchronizovať do vašich ďalších zariadení</string>
     <string name="sharing_group_sync_off">Synchronizácia nastavení je vypnutá. Zapnite ju v nastaveniach Live TV, aby sa synchronizovalo medzi zariadeniami.</string>
     <string name="sharing_group_profiles">Profily na tomto televízore</string>
     <string name="sharing_group_settings">Všetky nastavenia</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Vybrať, čo sa synchronizuje</string>
     <string name="sharing_choose_what_syncs_summary">Otvorí Profily a synchronizáciu, kde môžete vybrať aj jednotlivé nastavenia.</string>
     <string name="sharing_choose_settings">Vybrať nastavenia…</string>
-    <string name="sharing_choose_settings_summary">Skopírujte len niektoré nastavenia v časti Nastavenia › Profily a synchronizácia.</string>
     <string name="sharing_err_main_profile_change">Otvorte hlavný profil, aby ste mohli meniť ďalšie profily.</string>
     <string name="sharing_err_profile_removed">Tento profil bol odstránený.</string>
     <string name="sharing_err_not_saved">Nastavenia sa nepodarilo uložiť.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Farba ikony aplikácie</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Vlastné farby motívu</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Značka IPTV na ikone aplikácie</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -681,4 +675,5 @@
         <item quantity="many">%d nastavení</item>
         <item quantity="other">%d nastavení</item>
     </plurals>
+    <string name="sharing_group_sync">Synchronizovať do vašich ďalších zariadení</string>
 </resources>

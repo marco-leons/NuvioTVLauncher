@@ -154,26 +154,6 @@ internal fun PlaybackVideoSection(
             enabled = enabled
         )
     }
-
-    if (settings.usesMpvEngine) {
-        SettingsSectionLabel(text = stringResource(R.string.playback_mpv_decoding_label))
-        SettingsActionRow(
-            title = stringResource(R.string.audio_mpv_hwdec_title),
-            subtitle = null,
-            value = mpvHardwareDecodeModeLabel(settings.mpvHardwareDecodeMode),
-            enabled = enabled,
-            onClick = { onOpenDialog(PlaybackDialog.MPV_HARDWARE_DECODE_MODE) }
-        )
-        SettingsToggleRow(
-            title = stringResource(R.string.audio_mpv_hi10p_gnext_sw_title),
-            subtitle = stringResource(R.string.audio_mpv_hi10p_gnext_sw_subtitle),
-            checked = settings.mpvHi10pGnextSoftwareFallbackEnabled,
-            onToggle = {
-                onUpdate { setMpvHi10pGnextSoftwareFallbackEnabled(!settings.mpvHi10pGnextSoftwareFallbackEnabled) }
-            },
-            enabled = enabled
-        )
-    }
 }
 
 @Composable
@@ -215,7 +195,7 @@ private fun dv7HandlingModeLabel(mode: Dv7HandlingMode): String = when (mode) {
 }
 
 @Composable
-private fun mpvHardwareDecodeModeLabel(mode: MpvHardwareDecodeMode): String = when (mode) {
+internal fun mpvHardwareDecodeModeLabel(mode: MpvHardwareDecodeMode): String = when (mode) {
     MpvHardwareDecodeMode.LEGACY_DIRECT_COPY -> stringResource(R.string.audio_mpv_hwdec_legacy_direct_copy)
     MpvHardwareDecodeMode.AUTO_SAFE -> stringResource(R.string.audio_mpv_hwdec_auto_safe)
     MpvHardwareDecodeMode.HARDWARE_COPY -> stringResource(R.string.audio_mpv_hwdec_hardware_copy)

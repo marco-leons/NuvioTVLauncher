@@ -66,16 +66,9 @@ internal fun PlaybackAudioSection(
 
     if (!isExoEngine) return
 
-    SettingsSectionLabel(text = stringResource(R.string.audio_advanced_section))
-    SettingsNote(text = stringResource(R.string.audio_advanced_warning), tone = SettingsNoteTone.Warning)
+    SettingsSectionLabel(text = stringResource(R.string.settings_audio_channels))
+    if (!settings.isPreferAppDecoder) SettingsNote(text = stringResource(R.string.settings_audio_downmix_needs_decoder))
 
-    SettingsActionRow(
-        title = stringResource(R.string.audio_decoder_priority),
-        subtitle = null,
-        value = decoderPriorityLabel(settings.decoderPriority),
-        enabled = enabled,
-        onClick = { onOpenDialog(PlaybackDialog.DECODER_PRIORITY) }
-    )
     SettingsToggleRow(
         title = stringResource(R.string.audio_enable_downmix_title),
         subtitle = stringResource(R.string.audio_enable_downmix_subtitle),
@@ -106,6 +99,17 @@ internal fun PlaybackAudioSection(
             onClick = { onOpenDialog(PlaybackDialog.DOWNMIX_LFE_LEVEL) }
         )
     }
+}
+
+/** Tunneled playback and optical output. */
+@Composable
+internal fun PlaybackAudioOutputSection(
+    settings: PlayerSettings,
+    onUpdate: PlaybackSettingsUpdate
+) {
+    val enabled = settings.playerPreference != PlayerPreference.EXTERNAL
+
+    SettingsNote(text = stringResource(R.string.audio_advanced_warning), tone = SettingsNoteTone.Warning)
     SettingsToggleRow(
         title = stringResource(R.string.audio_tunneled),
         subtitle = stringResource(R.string.audio_tunneled_sub),

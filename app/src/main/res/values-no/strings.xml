@@ -18,7 +18,7 @@
     <string name="error_state_fix_retry_soon">Prøv igjen om en stund.</string>
     <string name="error_state_issue_no_metadata_any_addon">Denne IDen kunne ikke laste detaljer fordi ingen av de installerte tilleggene returnerte metadata.</string>
     <string name="error_state_fix_no_metadata_any_addon">Prøv et annet tillegg, deaktiver \"Foretrekk eksternt metatillegg\" i Oppsettinnstillinger, eller bekreft at et installert tillegg støtter denne IDen.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ingen installerte tillegg støtter metadata for </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ingen installerte tillegg støtter metadata for "</string>
     <string name="error_state_prefix_no_addon_for_id">Ingen installerte tillegg kunne gi metadata for id=</string>
     <string name="error_state_fix_no_supported_metadata">Installer eller oppdater et tillegg som støtter denne innholdstypen, og prøv igjen.</string>
     <string name="error_state_prefix_tried_meta_addons">Prøvde metatillegg:</string>
@@ -191,8 +191,6 @@
     <string name="appearance_font_dialog_title">Velg skrift</string>
 
     <!-- ThemeSettingsScreen -->
-    <string name="appearance_title">Utseende</string>
-    <string name="appearance_subtitle">Velg fargetema, skrift og språk</string>
     <string name="cd_selected">Valgt</string>
 
     <!-- AboutScreen -->
@@ -207,13 +205,9 @@
     <string name="about_supporters_contributors_subtitle">Åpen anerkjennelse og prosjektkreditter</string>
 
     <!-- SettingsScreen categories -->
-    <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
-    <string name="settings_layout">Oppsett</string>
-    <string name="settings_integration">Integrasjoner</string>
     <string name="settings_playback">Avspilling</string>
     <string name="settings_advanced">Avansert</string>
-    <string name="settings_advanced_subtitle">Kjør nettverkshastighetsdiagnostikk</string>
     <string name="network_speed_test_run">Kjør hastighetstest</string>
     <string name="network_speed_test_running">Kjører hastighetstest</string>
     <string name="network_speed_test_subtitle">Mål nedlastingshastighet og ventetid</string>
@@ -228,21 +222,15 @@
     <string name="network_connection_ethernet">Ethernet</string>
     <string name="network_connection_offline">Frakoblet</string>
     <string name="settings_debug">Feilsøking</string>
-    <string name="settings_account_section_subtitle">Kontostatus og synkroniseringsstatus</string>
     <string name="account_stat_addons">tillegg</string>
     <string name="account_stat_plugins">programtillegg</string>
     <string name="account_stat_library">bibliotek</string>
     <string name="account_stat_progress">progresjon</string>
     <string name="account_stat_watched">sett</string>
-    <string name="settings_integrations_section">Integrasjoner</string>
-    <string name="settings_integrations_section_subtitle">Administrer tilgjengelige integrasjoner</string>
     <string name="settings_tmdb_subtitle">Kontroller for metadataberikelse</string>
     <string name="settings_mdblist_subtitle">Eksterne vurderingsleverandører</string>
-    <string name="settings_animeskip_subtitle">Tidsmerker for anime intro/outro</string>
 
     <!-- PlaybackSettingsScreen -->
-    <string name="playback_title">Avspillingsinnstillinger</string>
-    <string name="playback_subtitle">Konfigurer videoavspilling og undertekst</string>
     <string name="cd_decrease">Reduser</string>
     <string name="cd_increase">Øk</string>
     <string name="action_cancel">Avbryt</string>
@@ -279,7 +267,6 @@
     <string name="playback_player_external">Ekstern</string>
     <string name="playback_player_ask">Spør hver gang</string>
     <string name="playback_section_subtitles">Undertekster</string>
-    <string name="playback_section_subtitles_desc">Språk, stil og gjengivelsesmodus.</string>
     <string name="playback_afr_off">Av</string>
     <string name="playback_afr_off_sub">Ikke endre skjermoppdateringsfrekvens.</string>
     <string name="playback_afr_on_start">Ved start</string>
@@ -301,7 +288,6 @@
     <string name="audio_preferred_lang">Foretrukket lydspråk</string>
     <string name="audio_skip_silence">Hopp over stillhet</string>
     <string name="audio_skip_silence_sub">Hopp over stille deler av lyden under avspilling</string>
-    <string name="audio_advanced_section">Avansert lyd</string>
     <string name="audio_advanced_warning">Disse innstillingene kan forårsake problemer på noen enheter. Endre bare hvis du vet hva du gjør.</string>
     <string name="audio_decoder_device_only">Kun enhetsdekodere</string>
     <string name="audio_decoder_prefer_device">Foretrekk enhetsdekodere</string>
@@ -332,7 +318,6 @@
     <string name="sub_outline">Oversikt</string>
     <string name="sub_outline_sub">Legg til omriss rundt undertekst for bedre synlighet</string>
     <string name="sub_outline_color">Omriss farge</string>
-    <string name="sub_advanced_section">Avansert undertekstgjengivelse</string>
     <string name="sub_libass">Bruk libass for ASS/SSA-undertekster</string>
     <string name="sub_libass_sub">Eksperimentell: avansert ASS/SSA-gjengivelse (stiler, plassering, animasjoner)</string>
 
@@ -382,8 +367,6 @@
     <string name="autoplay_invalid_regex">Ugyldig regex-mønster</string>
 
     <!-- LayoutSettingsScreen -->
-    <string name="layout_title">Oppsettinnstillinger</string>
-    <string name="layout_subtitle">Juster hjemmeoppsettet, innholdsvisning og posteroppførsel</string>
     <string name="layout_classic">Klassisk visning</string>
     <string name="layout_grid">Rutenettsvisning</string>
     <string name="layout_modern">Moderne visning</string>
@@ -391,13 +374,10 @@
     <string name="layout_grid_desc">Bla gjennom alt i et vertikalt rutenett med en helt-rad</string>
     <string name="layout_modern_desc">Fast helt med en enkelt aktiv rad for raskere blanding</string>
     <string name="layout_section_home">Hjemmeoppsettet</string>
-    <string name="layout_section_home_desc">Velg struktur og heltkilde.</string>
     <string name="layout_landscape_posters">Landskapsplataler</string>
     <string name="layout_landscape_posters_sub">Bytt mellom portrett og landskapskort for moderne visning.</string>
     <string name="layout_hero_catalogs">Heltkataloger</string>
     <string name="layout_hero_catalogs_sub">Velg en eller flere kataloger for heltinnhold.</string>
-    <string name="layout_section_content">Hjemmeinnhold</string>
-    <string name="layout_section_content_desc">Kontroller hva som vises på hjemmet og søket.</string>
     <string name="layout_collapse_sidebar">Skjul sidestolpe</string>
     <string name="layout_collapse_sidebar_sub">Skjul sidestolpe som standard; vis når fokusert.</string>
     <string name="layout_modern_sidebar">Moderne sidefeltet</string>
@@ -418,8 +398,6 @@
     <string name="layout_catalog_type_sub">Vis typesuffiks ved siden av katalognavn (Film/Serie).</string>
     <string name="layout_hide_unreleased">Skjul usluttpet innhold</string>
     <string name="layout_hide_unreleased_sub">Skjul filmer og serier som ennå ikke er gitt ut.</string>
-    <string name="layout_section_detail">Detaljerside</string>
-    <string name="layout_section_detail_desc">Innstillinger for detalj- og episodesidene.</string>
     <string name="layout_blur_unwatched">Uskarpe usette episoder</string>
     <string name="layout_blur_unwatched_sub">Uskarp episodenminiatyrer til de er sett for å unngå spoilers.</string>
     <string name="layout_trailer_button">Vis trailerknapp</string>
@@ -659,8 +637,6 @@
     <string name="addon_confirm_confirm">Bekreft</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_title">Omorganiser hjemmekatalogier</string>
-    <string name="catalog_order_subtitle">Dette kontrollerer katalogradrekkefølgen på hjemmet (Klassisk + moderne + rutenett).</string>
     <string name="catalog_order_empty">Ingen hjemmekatalogier tilgjengelig ennå.</string>
     <string name="catalog_order_disabled_on_home">Deaktivert på hjemmet</string>
     <string name="catalog_order_enable">Aktiver</string>
@@ -809,7 +785,6 @@
     <!-- AccountSettingsContent -->
     <string name="account_loading">Laster\u2026</string>
     <string name="account_sync_description">Synkroniser biblioteket, seeframgang, tillegg og programtillegg på tvers av enheter.</string>
-    <string name="account_sync_restart_note">Sync er ikke sanntid på tvers av aktive enheter. Start denne enheten på nytt etter pålogging eller for å hente endringer gjort andre steder.</string>
     <string name="account_signin_qr_title">Logg inn med QR</string>
     <string name="account_signin_qr_subtitle">Skann en QR-kode og fullfør e-postlogging på telefonen din</string>
     <string name="account_signed_in_label">Logget inn</string>
@@ -971,6 +946,4 @@
     <string name="update_install">Installer</string>
     <string name="playback_player_auto">Automatisk (Best for innhold)</string>
     <string name="playback_player_auto_desc">ExoPlayer for filmer og serier · MPV for anime</string>
-    <string name="settings_home_screen_rows">Rader på startskjermen</string>
-    <string name="settings_home_screen_rows_subtitle">Velg rekkefølgen på radene på startskjermen</string>
 </resources>

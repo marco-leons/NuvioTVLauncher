@@ -15,17 +15,25 @@ class MainSettingsSearchTest {
     }
 
     @Test
-    fun `guide clock result retains its live tab and section`() {
-        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.LIVE_TV to "Live TV"), false) { id ->
+    fun `guide clock result leads to the Guide page`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.LIVE_GUIDE to "Guide"), false) { id ->
             when (id) {
                 R.string.iptv_settings_24_hour_clock -> "24-hour clock"
-                R.string.iptv_settings_guide -> "Guide"
                 else -> "resource $id"
             }
         }
         val result = findSettings(catalogue, "24-hour clock").single()
-        assertEquals("Live TV › Guide", result.breadcrumb)
-        assertEquals(SettingsSearchDestination(SettingsCategory.LIVE_TV, "layout", LiveTvPage.GUIDE), result.destination)
-        assertTrue(catalogue.all { it.category == SettingsCategory.LIVE_TV })
+        assertEquals("Guide", result.breadcrumb)
+        assertEquals(SettingsSearchDestination(SettingsCategory.LIVE_GUIDE), result.destination)
+        assertTrue(catalogue.all { it.category == SettingsCategory.LIVE_GUIDE })
+    }
+
+    @Test
+    fun `the Detail Page is found by its old name's words`() {
+        val catalogue = settingsSearchCatalogue(mapOf(SettingsCategory.DETAIL_PAGE to "Detail Page"), false) { id ->
+            if (id == R.string.settings_detail_page_subtitle) "Trailers, episodes and buttons on movie & show pages" else "resource $id"
+        }
+        assertEquals("Detail Page", findSettings(catalogue, "movie show page").single().title)
+        assertEquals("Detail Page", findSettings(catalogue, "Movie & Show Page").single().title)
     }
 }

@@ -133,7 +133,7 @@ class ParallelRangeChunkLeaseTest {
             .declaredConstructors.single().apply { isAccessible = true }.newInstance(allocation, allocation.buffer)
 
     private fun call(target: Any, name: String, vararg args: Any?): Any? = target.javaClass.declaredMethods
-        .single { it.name == name && it.parameterCount == args.size }
+        .single { (it.name == name || it.name.matches(Regex(Regex.escape(name) + "\\\$app_\\w+"))) && it.parameterCount == args.size }
         .apply { isAccessible = true }.invoke(target, *args)
 
     private fun releaseSessionBuffer(buffer: Any, poolCap: Int) {
@@ -368,6 +368,23 @@ class ParallelRangeChunkLeaseTest {
         assertEquals("bytes read from freed or reused chunk memory, ${reader.stats()}", 0, reader.mismatches)
         assertEquals(file.size.toLong(), reader.position)
         assertAllMemoryReturned()
+    }
+
+    @Test
+    fun `a buffer handed back while the pools are emptied is still freed`() {
+        val sizes = listOf(CHUNK, CHUNK * 2)
+        fun handBack(size: Long) = call(
+            ParallelRangeDataSource.Companion, "releaseSessionBuffer", pooledBuffer(memory.allocate(16)), size, 4
+        )
+        sizes.forEach { handBack(it) }
+        // Once both pools are empty, but before the emptying ends, a cancelled download hands back one more for each.
+        ParallelRangeDataSource.freeChunk = { allocation ->
+            memory.free(allocation)
+            if (memory.freed.get() == sizes.size) sizes.forEach { handBack(it) }
+        }
+        call(ParallelRangeDataSource.Companion, "clearGlobalPool")
+        sizes.forEach { ParallelRangeDataSource.drainIdleBuffers(it) }
+        assertEquals("every chunk freed exactly once", memory.allocated.get(), memory.freed.get())
     }
 
     private companion object {

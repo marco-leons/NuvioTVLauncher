@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Profiluri și sincronizare</string>
     <string name="sharing_subtitle">Alege ce profiluri folosesc fiecare setare și ce setări ajung pe celelalte dispozitive ale tale.</string>
     <string name="sharing_copy_subtitle">Copiază o singură dată setările alese în alte profiluri. Le verifici înainte să se schimbe ceva.</string>
     <string name="sharing_back">Înapoi</string>
     <string name="sharing_dismiss">Selectează ca să închizi</string>
     <string name="sharing_review_title">Verifică copierea</string>
-    <string name="sharing_copy_title">Copiază setările</string>
     <string name="sharing_copy_row_summary">Copiază o singură dată setările alese în alte profiluri.</string>
-    <string name="sharing_copy_main_only">Doar profilul principal poate copia setări.</string>
     <string name="sharing_copy_direction">%1$s către %2$s</string>
     <string name="sharing_copy_review_note">Setările pe care nu le-ai ales, istoricul de vizionare și mementourile rămân cum sunt.</string>
     <string name="sharing_apply_copy">Aplică copierea</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Alege profilurile</string>
     <string name="sharing_main_profile">Profil principal</string>
     <string name="sharing_unknown_setting">Setare</string>
-    <string name="sharing_group_sync">Sincronizează cu celelalte dispozitive ale tale</string>
     <string name="sharing_group_sync_off">Sincronizarea configurării este oprită. Pornește-o din setările Live TV ca să sincronizezi între dispozitive.</string>
     <string name="sharing_group_profiles">Profiluri pe acest TV</string>
     <string name="sharing_group_settings">Toate setările</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Alege ce se sincronizează</string>
     <string name="sharing_choose_what_syncs_summary">Deschide Profiluri și sincronizare, unde poți alege și setări individuale.</string>
     <string name="sharing_choose_settings">Alege setările…</string>
-    <string name="sharing_choose_settings_summary">Copiază doar unele setări, din Setări › Profiluri și sincronizare.</string>
     <string name="sharing_err_main_profile_change">Deschide profilul principal ca să schimbi alte profiluri.</string>
     <string name="sharing_err_profile_removed">Acest profil a fost eliminat.</string>
     <string name="sharing_err_not_saved">Setările nu au putut fi salvate.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Culoare pictogramă aplicație</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Culori temă personalizate</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Branding IPTV pe pictograma aplicației</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -680,4 +674,5 @@
         <item quantity="few">%d setări</item>
         <item quantity="other">%d de setări</item>
     </plurals>
+    <string name="sharing_group_sync">Sincronizează cu celelalte dispozitive ale tale</string>
 </resources>

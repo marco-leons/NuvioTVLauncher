@@ -2,7 +2,7 @@ package com.nuvio.tv.settings.sharing
 
 import com.nuvio.tv.R
 
-/** Translatable names for the Profiles & Sync page. Generated from SharingCatalog: keep in step when adding settings. */
+/** Translatable names for the Sync page and the copy steps. Generated from SharingCatalog: keep in step when adding settings. */
 internal object SharingStrings {
     fun label(field: SharingField): Int = labels[field.id] ?: R.string.sharing_unknown_setting
     fun section(section: String): Int = sections[section] ?: R.string.sharing_unknown_setting
@@ -123,10 +123,11 @@ internal object SharingStrings {
         "shared:livetv_app_icon/color" to R.string.sharing_f_shared_livetv_app_icon_color,
         "profile:theme_settings/selected_theme" to R.string.sharing_f_profile_theme_settings_selected_theme,
         "profile:theme_settings/custom_theme_colors" to R.string.sharing_f_profile_theme_settings_custom_theme_colors,
-        "shared:livetv_app_icon/iptv_branding" to R.string.sharing_f_shared_livetv_app_icon_iptv_branding,
+        "shared:livetv_app_icon/launcher_follows_icon_color" to R.string.sharing_f_shared_livetv_app_icon_launcher_colour,
         "shared:app_locale/locale_tag" to R.string.sharing_f_shared_app_locale_locale_tag,
         "profile:theme_settings/selected_font" to R.string.sharing_f_profile_theme_settings_selected_font,
         "profile:theme_settings/settings_ui_style" to R.string.sharing_f_profile_theme_settings_settings_ui_style,
+        "profile:theme_settings/settings_tabs" to R.string.sharing_f_profile_theme_settings_settings_tabs,
         "live/auto_backup_channel" to R.string.sharing_f_live_auto_backup_channel,
         "live/auto_play_last" to R.string.sharing_f_live_auto_play_last,
         "live/backup_group_by" to R.string.sharing_f_live_backup_group_by,
@@ -314,6 +315,7 @@ internal object SharingStrings {
         "live/side_menu_fit" to R.string.sharing_f_live_side_menu_fit,
         "live/side_menu_hidden" to R.string.sharing_f_live_side_menu_hidden,
         "live/side_menu_line" to R.string.sharing_f_live_side_menu_line,
+        "live/side_menu_nutube_line" to R.string.sharing_f_live_side_menu_nutube_line,
         "live/side_menu_order" to R.string.sharing_f_live_side_menu_order,
         "global:torrent/cache_size" to R.string.sharing_f_global_torrent_cache_size,
         "global:torrent/enable_upload" to R.string.sharing_f_global_torrent_enable_upload,

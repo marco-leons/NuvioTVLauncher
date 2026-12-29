@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">Perfis e Sincronização</string>
     <string name="sharing_subtitle">Escolha quais os perfis que usam cada definição e quais as definições que vão para os seus outros dispositivos.</string>
     <string name="sharing_copy_subtitle">Copie as definições escolhidas para outros perfis uma única vez. Verifique-as antes de qualquer alteração.</string>
     <string name="sharing_back">Voltar</string>
     <string name="sharing_dismiss">Selecione para fechar</string>
     <string name="sharing_review_title">Rever cópia</string>
-    <string name="sharing_copy_title">Copiar definições</string>
     <string name="sharing_copy_row_summary">Copie as definições escolhidas para outros perfis uma única vez.</string>
-    <string name="sharing_copy_main_only">Só o perfil principal pode copiar definições.</string>
     <string name="sharing_copy_direction">%1$s para %2$s</string>
     <string name="sharing_copy_review_note">As definições que não escolheu, o histórico de visualização e os lembretes ficam como estão.</string>
     <string name="sharing_apply_copy">Aplicar cópia</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">Escolher perfis</string>
     <string name="sharing_main_profile">Perfil principal</string>
     <string name="sharing_unknown_setting">Definição</string>
-    <string name="sharing_group_sync">Sincronizar com os seus outros dispositivos</string>
     <string name="sharing_group_sync_off">A sincronização de configuração está desligada. Ative-a nas definições de Live TV para sincronizar entre dispositivos.</string>
     <string name="sharing_group_profiles">Perfis nesta TV</string>
     <string name="sharing_group_settings">Todas as definições</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">Escolher o que sincroniza</string>
     <string name="sharing_choose_what_syncs_summary">Abre Perfis e Sincronização, onde também pode escolher definições individuais.</string>
     <string name="sharing_choose_settings">Escolher definições…</string>
-    <string name="sharing_choose_settings_summary">Copie apenas algumas definições, em Definições › Perfis e Sincronização.</string>
     <string name="sharing_err_main_profile_change">Abra o perfil principal para alterar outros perfis.</string>
     <string name="sharing_err_profile_removed">Este perfil foi removido.</string>
     <string name="sharing_err_not_saved">Não foi possível guardar as definições.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">Cor do ícone da aplicação</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">Cores personalizadas do tema</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">Marca IPTV no ícone da aplicação</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -680,4 +674,5 @@
         <item quantity="many">%d definições</item>
         <item quantity="other">%d definições</item>
     </plurals>
+    <string name="sharing_group_sync">Sincronizar com os seus outros dispositivos</string>
 </resources>

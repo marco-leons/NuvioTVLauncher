@@ -58,7 +58,7 @@
     <!-- Scanning audio on the device and USB drives. -->
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <!-- The Apps row wallpaper picture browser. -->
+    <!-- The Apps row wallpaper picture browser, and own photos in Ambient Mode. -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
 
     <uses-feature

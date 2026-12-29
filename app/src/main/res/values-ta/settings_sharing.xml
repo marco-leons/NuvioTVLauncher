@@ -1,14 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="settings_sharing_title">சுயவிவரங்கள் &amp; ஒத்திசைவு</string>
     <string name="sharing_subtitle">ஒவ்வொரு அமைப்பையும் எந்தச் சுயவிவரங்கள் பயன்படுத்தும், எந்த அமைப்புகள் உங்கள் மற்ற சாதனங்களுக்குச் செல்லும் என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="sharing_copy_subtitle">தேர்ந்தெடுக்கப்பட்ட அமைப்புகளை மற்ற சுயவிவரங்களுக்கு ஒருமுறை நகலெடுக்கவும். எதுவும் மாறுவதற்கு முன் நீங்கள் அவற்றைச் சரிபார்க்கலாம்.</string>
     <string name="sharing_back">பின்</string>
     <string name="sharing_dismiss">நீக்கத் தேர்ந்தெடுக்கவும்</string>
     <string name="sharing_review_title">நகலைச் சரிபார்க்கவும்</string>
-    <string name="sharing_copy_title">அமைப்புகளை நகலெடுக்கவும்</string>
     <string name="sharing_copy_row_summary">தேர்ந்தெடுக்கப்பட்ட அமைப்புகளை மற்ற சுயவிவரங்களுக்கு ஒருமுறை நகலெடுக்கவும்.</string>
-    <string name="sharing_copy_main_only">முக்கியச் சுயவிவரம் மட்டுமே அமைப்புகளை நகலெடுக்க முடியும்.</string>
     <string name="sharing_copy_direction">%1$s இலிருந்து %2$s க்கு</string>
     <string name="sharing_copy_review_note">நீங்கள் தேர்ந்தெடுக்காத அமைப்புகள், பார்த்த வரலாறு மற்றும் நினைவூட்டல்கள் அப்படியே இருக்கும்.</string>
     <string name="sharing_apply_copy">நகலைப் பயன்படுத்தவும்</string>
@@ -37,7 +34,6 @@
     <string name="sharing_choose_profiles">சுயவிவரங்களைத் தேர்ந்தெடுக்கவும்</string>
     <string name="sharing_main_profile">முக்கியச் சுயவிவரம்</string>
     <string name="sharing_unknown_setting">அமைப்பு</string>
-    <string name="sharing_group_sync">உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
     <string name="sharing_group_sync_off">அமைப்பு ஒத்திசைவு முடக்கப்பட்டுள்ளது. சாதனங்களுக்கு இடையில் ஒத்திசைக்க Live TV அமைப்புகளில் இதை இயக்கவும்.</string>
     <string name="sharing_group_profiles">இந்த TV இல் உள்ள சுயவிவரங்கள்</string>
     <string name="sharing_group_settings">எல்லா அமைப்புகளும்</string>
@@ -46,7 +42,6 @@
     <string name="sharing_choose_what_syncs">எது ஒத்திசைக்கிறது என்பதைத் தேர்ந்தெடுக்கவும்</string>
     <string name="sharing_choose_what_syncs_summary">சுயவிவரங்கள் &amp; ஒத்திசைவைத் திறக்கிறது, அங்கு நீங்கள் தனி அமைப்புகளையும் தேர்ந்தெடுக்கலாம்.</string>
     <string name="sharing_choose_settings">அமைப்புகளைத் தேர்ந்தெடுக்கவும்…</string>
-    <string name="sharing_choose_settings_summary">சில அமைப்புகளை மட்டும் நகலெடுக்கவும், அமைப்புகள் › சுயவிவரங்கள் &amp; ஒத்திசைவில்.</string>
     <string name="sharing_err_main_profile_change">மற்ற சுயவிவரங்களை மாற்ற முக்கியச் சுயவிவரத்தைத் திறக்கவும்.</string>
     <string name="sharing_err_profile_removed">இந்தச் சுயவிவரம் அகற்றப்பட்டது.</string>
     <string name="sharing_err_not_saved">அமைப்புகளைச் சேமிக்க முடியவில்லை.</string>
@@ -171,7 +166,6 @@
     <string name="sharing_f_shared_livetv_app_icon_color">ஆப் ஐகான் நிறம்</string>
     <string name="sharing_f_profile_theme_settings_selected_theme">@string/appearance_color_theme</string>
     <string name="sharing_f_profile_theme_settings_custom_theme_colors">தனிப்பயன் தீம் நிறங்கள்</string>
-    <string name="sharing_f_shared_livetv_app_icon_iptv_branding">ஆப் ஐகானில் IPTV பிராண்டிங்</string>
     <string name="sharing_f_shared_app_locale_locale_tag">@string/appearance_language</string>
     <string name="sharing_f_profile_theme_settings_selected_font">@string/sub_font</string>
     <string name="sharing_f_profile_theme_settings_settings_ui_style">@string/appearance_settings_style</string>
@@ -679,4 +673,5 @@
         <item quantity="one">%d அமைப்பு</item>
         <item quantity="other">%d அமைப்புகள்</item>
     </plurals>
+    <string name="sharing_group_sync">உங்கள் மற்ற சாதனங்களுடன் ஒத்திசைக்கவும்</string>
 </resources>

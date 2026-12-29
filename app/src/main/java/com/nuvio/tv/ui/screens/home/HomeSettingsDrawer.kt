@@ -11,10 +11,8 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
@@ -33,7 +31,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -43,9 +40,6 @@ import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
@@ -53,18 +47,20 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
+import com.nuvio.tv.core.party.ActiveParty
 import com.nuvio.tv.ui.components.InstalledAppActionsDialog
 import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
+import com.nuvio.tv.ui.screens.party.PartyDrawerContent
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-private enum class DrawerMode { MENU, APPS }
+private enum class DrawerMode { MENU, APPS, EDIT, PARTY }
 
 /**
  * The gear at the top right of Home: a side panel with Apps (the installed apps, opened right in the
- * panel), the launcher's settings and Android's own settings. Home closes it.
+ * panel), Watch Party, the launcher's settings and Android's own settings, and Edit Panel to choose its tiles. Home closes it.
  */
 @Composable
 fun HomeSettingsDrawer(
@@ -72,6 +68,8 @@ fun HomeSettingsDrawer(
     onOpenNuvioSettings: () -> Unit,
     modifier: Modifier = Modifier,
     onOpenLibrary: () -> Unit = {},
+    /** Watch with the party, from Watch Party in the panel. */
+    onOpenWatchParty: (ActiveParty) -> Unit = {},
     /** Open straight on the apps list (a remote button mapped to "Open Apps"). */
     startInApps: Boolean = false,
     appsViewModel: InstalledAppsViewModel = hiltViewModel()
@@ -83,7 +81,15 @@ fun HomeSettingsDrawer(
     val move = rememberAppMoveState()
     val first = remember { FocusRequester() }
 
-    val handleBack = { if (mode == DrawerMode.APPS) mode = DrawerMode.MENU else onDismiss() }
+    val editor = remember { GearPanelEditorState() }
+
+    val handleBack = {
+        when (mode) {
+            DrawerMode.MENU -> onDismiss()
+            DrawerMode.APPS, DrawerMode.PARTY -> mode = DrawerMode.MENU
+            DrawerMode.EDIT -> if (!editor.back()) mode = DrawerMode.MENU
+        }
+    }
 
     Dialog(
         onDismissRequest = handleBack,
@@ -99,7 +105,7 @@ fun HomeSettingsDrawer(
                 .background(Color.Black.copy(alpha = 0.65f))
                 // Home always means "go to the launcher's home page": close the panel, let the press through.
                 .onPreviewKeyEvent { event ->
-                    // An app is being carried: the app list takes the keys (Back and OK drop it).
+                    // An app or a tile is being carried: its list takes the keys (Back and OK drop it).
                     if (move.carrying != null) return@onPreviewKeyEvent false
                     val native = event.nativeKeyEvent
                     // Back steps back one level (the app list goes back to the menu, the menu closes).
@@ -121,19 +127,26 @@ fun HomeSettingsDrawer(
                     .width(440.dp)
                     .padding(24.dp)
                     .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
-                shape = RoundedCornerShape(24.dp),
-                colors = SurfaceDefaults.colors(containerColor = com.nuvio.tv.ui.components.LauncherGlass),
-                border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)))
+                // Nuvio's dialog surface (docs/THEME.md).
+                shape = RoundedCornerShape(NuvioTheme.radii.xl),
+                colors = SurfaceDefaults.colors(containerColor = NuvioTheme.colors.BackgroundElevated),
+                border = Border(BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border))
             ) {
                 when (mode) {
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
+                        move = move,
+                        onEdit = { editor.lastOpened = null; mode = DrawerMode.EDIT },
+                        onChooseApps = { editor.lastOpened = null; editor.choosingApps = true; mode = DrawerMode.EDIT },
                         onOpenApps = { mode = DrawerMode.APPS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
+                        onOpenWatchParty = { mode = DrawerMode.PARTY },
                         onDismiss = onDismiss
                     )
+                    DrawerMode.EDIT -> GearPanelEditor(editor)
+                    DrawerMode.PARTY -> PartyDrawerContent(onWatch = { onDismiss(); onOpenWatchParty(it) })
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             stringResource(R.string.apps_title),
@@ -194,27 +207,6 @@ fun HomeSettingsDrawer(
                 onDismiss = { actionsFor = null },
                 onHome = onDismiss
             )
-        }
-    }
-}
-
-@Composable
-private fun DrawerRow(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
-        onClick = onClick,
-        modifier = modifier.fillMaxWidth(),
-        shape = CardDefaults.shape(RoundedCornerShape(14.dp)),
-        colors = CardDefaults.colors(containerColor = Color.White.copy(alpha = 0.06f), focusedContainerColor = NuvioTheme.colors.FocusBackground),
-        border = CardDefaults.border(focusedBorder = Border(BorderStroke(2.dp, NuvioTheme.colors.FocusRing), shape = RoundedCornerShape(14.dp))),
-        scale = CardDefaults.scale(focusedScale = 1f)
-    ) {
-        Row(
-            Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-            Icon(icon, contentDescription = null, tint = Color.White)
-            Text(label, style = MaterialTheme.typography.titleMedium, color = Color.White)
         }
     }
 }

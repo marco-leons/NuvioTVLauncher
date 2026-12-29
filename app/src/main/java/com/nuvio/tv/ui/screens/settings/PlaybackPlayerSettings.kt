@@ -12,18 +12,44 @@ import com.nuvio.tv.data.local.PlayerSettings
 @Composable
 internal fun PlaybackPlayerSection(
     settings: PlayerSettings,
-    releaseDecoderOnBackground: Boolean,
     onUpdate: PlaybackSettingsUpdate,
     onOpenDialog: (PlaybackDialog) -> Unit
 ) {
-    val usesExternalPlayer = settings.playerPreference == PlayerPreference.EXTERNAL
-
     SettingsActionRow(
         title = stringResource(R.string.playback_default_player),
         subtitle = null,
         value = playerPreferenceLabel(settings.playerPreference),
         onClick = { onOpenDialog(PlaybackDialog.PLAYER_PREFERENCE) }
     )
+
+    if (settings.playerPreference != PlayerPreference.INTERNAL) {
+        SettingsSectionLabel(text = stringResource(R.string.playback_external_player_label))
+        SettingsToggleRow(
+            title = stringResource(R.string.playback_external_forward_subtitles),
+            subtitle = stringResource(R.string.playback_external_forward_subtitles_sub),
+            checked = settings.externalPlayerForwardSubtitles,
+            onToggle = { onUpdate { setExternalPlayerForwardSubtitles(!settings.externalPlayerForwardSubtitles) } }
+        )
+        SettingsToggleRow(
+            title = stringResource(R.string.playback_external_send_skip_segments),
+            subtitle = stringResource(R.string.playback_external_send_skip_segments_sub),
+            checked = settings.externalPlayerSendSkipSegments,
+            onToggle = { onUpdate { setExternalPlayerSendSkipSegments(!settings.externalPlayerSendSkipSegments) } }
+        )
+    }
+}
+
+/** Which engine and decoders play the video. */
+@Composable
+internal fun PlaybackEngineSection(
+    settings: PlayerSettings,
+    releaseDecoderOnBackground: Boolean,
+    onUpdate: PlaybackSettingsUpdate,
+    onOpenDialog: (PlaybackDialog) -> Unit
+) {
+    val usesExternalPlayer = settings.playerPreference == PlayerPreference.EXTERNAL
+
+    SettingsNote(text = stringResource(R.string.audio_advanced_warning), tone = SettingsNoteTone.Warning)
     SettingsActionRow(
         title = stringResource(R.string.playback_internal_player_engine),
         subtitle = null,
@@ -55,20 +81,33 @@ internal fun PlaybackPlayerSection(
             onToggle = { onUpdate { setReleaseDecoderOnBackground(!releaseDecoderOnBackground) } }
         )
     }
+    if (settings.usesExoPlayerEngine) {
+        SettingsActionRow(
+            title = stringResource(R.string.audio_decoder_priority),
+            subtitle = null,
+            value = decoderPriorityLabel(settings.decoderPriority),
+            enabled = !usesExternalPlayer,
+            onClick = { onOpenDialog(PlaybackDialog.DECODER_PRIORITY) }
+        )
+    }
 
-    if (settings.playerPreference != PlayerPreference.INTERNAL) {
-        SettingsSectionLabel(text = stringResource(R.string.playback_external_player_label))
-        SettingsToggleRow(
-            title = stringResource(R.string.playback_external_forward_subtitles),
-            subtitle = stringResource(R.string.playback_external_forward_subtitles_sub),
-            checked = settings.externalPlayerForwardSubtitles,
-            onToggle = { onUpdate { setExternalPlayerForwardSubtitles(!settings.externalPlayerForwardSubtitles) } }
+    if (settings.usesMpvEngine) {
+        SettingsSectionLabel(text = stringResource(R.string.playback_mpv_decoding_label))
+        SettingsActionRow(
+            title = stringResource(R.string.audio_mpv_hwdec_title),
+            subtitle = null,
+            value = mpvHardwareDecodeModeLabel(settings.mpvHardwareDecodeMode),
+            enabled = !usesExternalPlayer,
+            onClick = { onOpenDialog(PlaybackDialog.MPV_HARDWARE_DECODE_MODE) }
         )
         SettingsToggleRow(
-            title = stringResource(R.string.playback_external_send_skip_segments),
-            subtitle = stringResource(R.string.playback_external_send_skip_segments_sub),
-            checked = settings.externalPlayerSendSkipSegments,
-            onToggle = { onUpdate { setExternalPlayerSendSkipSegments(!settings.externalPlayerSendSkipSegments) } }
+            title = stringResource(R.string.audio_mpv_hi10p_gnext_sw_title),
+            subtitle = stringResource(R.string.audio_mpv_hi10p_gnext_sw_subtitle),
+            checked = settings.mpvHi10pGnextSoftwareFallbackEnabled,
+            onToggle = {
+                onUpdate { setMpvHi10pGnextSoftwareFallbackEnabled(!settings.mpvHi10pGnextSoftwareFallbackEnabled) }
+            },
+            enabled = !usesExternalPlayer
         )
     }
 }
