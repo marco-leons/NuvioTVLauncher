@@ -7,14 +7,14 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 86 in 62 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 85 in 61 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt`
 - `launcher/`
-  - `SidebarSettingsPanel.kt`
+  - `SettingsPopOut.kt`
 - `livetv/mui/`
   - `MuiBackups.kt`
   - `MuiGamePage.kt`
@@ -78,7 +78,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/settings/`
   - `LicensesAttributionsScreen.kt`
   - `SettingsDesignSystem.kt`
-  - `SettingsMenu.kt`
   - `SupportersContributorsScreen.kt`
   - `ThemeSamplePage.kt`
   - `ThemeUploadPage.kt`
@@ -95,7 +94,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 314 in 187 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 317 in 189 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -122,6 +121,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiProgramInfoDialog.kt`
   - `MuiRecordGame.kt`
   - `MuiScheduleRecording.kt` ×3
+  - `MuiSearch.kt`
   - `MuiSportsBar.kt` ×3
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -225,6 +225,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×2
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -321,19 +323,19 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 220 in 61 files.
+`NuvioMenuRow`. 224 in 62 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
   - `CamerasPanel.kt` ×17
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
-  - `SidebarSettingsPanel.kt` ×3
+  - `SidebarSettingsPanel.kt` ×2
 - `livetv/calendar/`
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
-  - `MuiSearch.kt` ×3
+  - `MuiSearch.kt` ×5
 - `livetv/ondemand/`
   - `PlaylistDownloadsScreen.kt` ×4
 - `livetv/record/`
@@ -381,6 +383,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×7
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×3
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
@@ -706,7 +710,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 180 in 85 files.
+Other values of the theme (`NuvioTheme.skin`). 180 in 84 files.
 
 - `./`
   - `MainActivity.kt`
@@ -714,7 +718,7 @@ Other values of the theme (`NuvioTheme.skin`). 180 in 85 files.
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
 - `launcher/`
-  - `SidebarSettingsPanel.kt`
+  - `SettingsPopOut.kt`
 - `livetv/mui/`
   - `MuiGlass.kt` ×3
   - `MuiKit.kt`
@@ -736,7 +740,7 @@ Other values of the theme (`NuvioTheme.skin`). 180 in 85 files.
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt` ×2
   - `NuvioDropDown.kt` ×10
-  - `NuvioMenu.kt` ×3
+  - `NuvioMenu.kt` ×4
   - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3
   - `NuvioPlayerParts.kt` ×3
@@ -795,7 +799,6 @@ Other values of the theme (`NuvioTheme.skin`). 180 in 85 files.
   - `PlaybackBufferNetworkSettings.kt` ×2
   - `ProfileIdleSettingsSection.kt`
   - `SettingsDesignSystem.kt` ×7
-  - `SettingsMenu.kt`
   - `SettingsScreen.kt` ×2
   - `SubtitleFontPicker.kt` ×2
   - `ThemeColorPicker.kt`
@@ -819,6 +822,7 @@ Windows that keep one look in every theme.
 | File | Why |
 |---|---|
 | `cameras/CameraView.kt` | A full-screen video. |
+| `launcher/SidebarSettingsPanel.kt` | Only the window; launcher/SettingsPopOut.kt draws its panel with skinPanel. |
 | `livetv/ui/RemoteButtonTester.kt` | A full black page to read key codes on. |
 | `mobile/MobileTouchDialog.kt` | Only adds touch to a dialog; the screens that use it draw the themed body. |
 | `music/MusicScreen.kt` | Whole pages of Music (Now Playing, Party, a video), painted like the page itself. |

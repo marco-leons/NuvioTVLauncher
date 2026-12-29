@@ -8,13 +8,28 @@ import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
  * A page asking Settings to open on one of its own sections (the nuTube page's gear goes to Settings → nuTube).
- * SettingsScreen takes the request when it composes and clears it.
+ * On a phone SettingsScreen takes the request when it composes and clears it; on a TV it opens in the side menu.
  */
 internal object SettingsCategoryLaunch {
     val pending = MutableStateFlow<SettingsCategory?>(null)
 
     /** The section of [pending]'s page to open and land on (Playback's Downloads), if any. */
     var pendingSection: PlaybackSection? = null
+
+    /**
+     * On a TV Settings come out of the side menu ([SidebarPageMenu]) instead of being a page, at [category] or else at the
+     * page you're on. False on a phone, which has the page.
+     */
+    fun openInMenu(category: SettingsCategory? = null): Boolean {
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) return false
+        val wanted = category ?: pending.value
+        pending.value = null
+        SidebarPageMenuRequest.openSettings(wanted)
+        return true
+    }
+
+    /** The same for a menu entry's [route]: false when it is another page's. */
+    fun openInMenu(route: String): Boolean = route == Screen.Settings.route && openInMenu()
 
     private const val OPENED_OVER = "settings_opened_over_page"
 
@@ -23,6 +38,7 @@ internal object SettingsCategoryLaunch {
      * Marked, so leaving for another section takes it off that page again: see [leaveSettingsOpenedOverPage].
      */
     fun openOver(navController: NavHostController, category: SettingsCategory?) {
+        if (openInMenu(category)) return
         if (category != null) pending.value = category
         navController.navigate(Screen.Settings.route) { launchSingleTop = true }
         navController.currentBackStackEntry?.savedStateHandle?.set(OPENED_OVER, true)

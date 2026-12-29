@@ -39,6 +39,7 @@ PIECES = [
 ON_PURPOSE = {
     "cameras/CameraView.kt": "A full-screen video.",
     "livetv/ui/RemoteButtonTester.kt": "A full black page to read key codes on.",
+    "launcher/SidebarSettingsPanel.kt": "Only the window; launcher/SettingsPopOut.kt draws its panel with skinPanel.",
     "mobile/MobileTouchDialog.kt": "Only adds touch to a dialog; the screens that use it draw the themed body.",
     "music/MusicScreen.kt": "Whole pages of Music (Now Playing, Party, a video), painted like the page itself.",
     "ui/components/Synopsis.kt": "A full page of text over the title's own artwork.",

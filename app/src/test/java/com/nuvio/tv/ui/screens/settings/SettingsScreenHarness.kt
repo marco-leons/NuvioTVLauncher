@@ -44,6 +44,7 @@ import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.launcher.AppIconSettingsState
+import com.nuvio.tv.launcher.LauncherEntryPoint
 import com.nuvio.tv.livetv.ondemand.OnDemandStatus
 import com.nuvio.tv.livetv.ondemand.VodDownloadFolder
 import com.nuvio.tv.livetv.ondemand.VodDownloads
@@ -53,6 +54,18 @@ import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.internal.GeneratedComponent
 import dagger.hilt.internal.GeneratedComponentManager
+import com.nuvio.tv.core.launcher.ButtonCaptureState
+import com.nuvio.tv.core.launcher.ButtonMapperPersistedState
+import com.nuvio.tv.data.mediaserver.ServersUiState
+import com.nuvio.tv.livetv.data.LiveTvStatus
+import com.nuvio.tv.livetv.model.LiveUserState
+import com.nuvio.tv.livetv.sync.CloudSyncState
+import com.nuvio.tv.livetv.sync.DriveSyncState
+import com.nuvio.tv.settings.sharing.SharingRules
+import com.nuvio.tv.settings.sharing.SharingViewModel
+import com.nuvio.tv.ui.screens.account.AccountUiState
+import com.nuvio.tv.ui.screens.account.AccountViewModel
+import com.nuvio.tv.ui.screens.discover.ask.AskAccessViewModel
 import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -63,6 +76,8 @@ class SettingsTestApp : Application(), GeneratedComponentManager<Any> {
     private val profiles = mockk<ProfileManager>(relaxed = true) {
         every { activeProfileId } returns MutableStateFlow(1)
         every { activeProfileReady } returns MutableStateFlow(true)
+        every { startupSplashEnabled } returns MutableStateFlow(true)
+        every { rememberLastProfileEnabled } returns MutableStateFlow(false)
     }
     private val downloads = mockk<VodDownloads>(relaxed = true) {
         every { folder(any()) } returns MutableStateFlow(VodDownloadFolder("usb", "USB Drive/Nuvio Downloads"))
@@ -78,14 +93,23 @@ class SettingsTestApp : Application(), GeneratedComponentManager<Any> {
     }
     private val component = mockk<GeneratedComponent>(
         moreInterfaces = arrayOf(
-            LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, HomeCardSizeEntryPoint::class, CalendarEntryPoint::class
+            LiveTvStartupEntryPoint::class, VodDownloadsEntryPoint::class, HomeCardSizeEntryPoint::class, CalendarEntryPoint::class, LauncherEntryPoint::class,
+            ProfileManagerEntryPoint::class
         )
     ) {
         every { (this@mockk as HomeCardSizeEntryPoint).layoutPreferences() } returns layout
         every { (this@mockk as CalendarEntryPoint).layoutPreferences() } returns layout
         every { (this@mockk as CalendarEntryPoint).liveTvPreferences() } returns liveTv
         every { (this@mockk as CalendarEntryPoint).liveCalendarRepository() } returns calendar
+        every { (this@mockk as CalendarEntryPoint).sportsRepository() } returns mockk(relaxed = true) { every { settings } returns MutableStateFlow(SportsSettings()) }
+        every { (this@mockk as CalendarEntryPoint).onDemandRepository() } returns mockk(relaxed = true) { every { hasContent } returns MutableStateFlow(true) }
         every { (this@mockk as LiveTvStartupEntryPoint).profileManager() } returns profiles
+        every { (this@mockk as ProfileManagerEntryPoint).profileManager() } returns profiles
+        every { (this@mockk as LauncherEntryPoint).installedAppsRepository() } returns mockk(relaxed = true) {
+            every { apps } returns MutableStateFlow(emptyList())
+            every { pinned } returns MutableStateFlow(emptyList())
+            every { labels } returns MutableStateFlow(emptyMap())
+        }
         every { (this@mockk as VodDownloadsEntryPoint).vodDownloads() } returns downloads
     }
 
@@ -158,6 +182,40 @@ internal class SettingsScreenHarness(
         put(mockk<LiveTvSettingsViewModel>(relaxed = true) {
             every { settings } returns MutableStateFlow(LiveTvSettings())
             every { onDemand.status } returns MutableStateFlow(OnDemandStatus())
+            every { onDemand.hasContent } returns MutableStateFlow(true)
+            every { playlists } returns MutableStateFlow(emptyList())
+            every { epgSources } returns MutableStateFlow(emptyList())
+            every { userState } returns MutableStateFlow(LiveUserState())
+            every { status } returns MutableStateFlow(LiveTvStatus())
+            every { accounts } returns MutableStateFlow(emptyMap())
+            every { profiles } returns MutableStateFlow(emptyList())
+            every { hiddenPlaylistsByProfile } returns MutableStateFlow(emptyMap())
+            every { posterTest } returns MutableStateFlow(null)
+            every { cloudSync.state } returns MutableStateFlow(CloudSyncState())
+            every { cloudSync.enabledParts } returns MutableStateFlow(emptySet())
+            every { cloudSync.connection } returns MutableStateFlow(DriveSyncState())
+            every { cloudSync.vault } returns null
+        })
+        put(mockk<AskAccessViewModel>(relaxed = true) { every { hasKeyKnown } returns MutableStateFlow(true) })
+        put(mockk<SharingViewModel>(relaxed = true) {
+            every { rules } returns MutableStateFlow(SharingRules())
+            every { profileList } returns MutableStateFlow(emptyList())
+            every { profileManager.activeProfileId } returns MutableStateFlow(1)
+            every { busy } returns MutableStateFlow(false)
+            every { message } returns MutableStateFlow(null)
+        })
+        put(mockk<AccountViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AccountUiState()) })
+        put(mockk<ButtonMapperViewModel>(relaxed = true) {
+            every { persistedState } returns MutableStateFlow(ButtonMapperPersistedState())
+            every { captureState } returns MutableStateFlow(ButtonCaptureState.Idle)
+            every { installedApps } returns MutableStateFlow(emptyList())
+        })
+        put(mockk<AdvancedSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AdvancedSettingsUiState()) })
+        put(mockk<DebugSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(DebugSettingsUiState()) })
+        put(mockk<TvSetupViewModel>(relaxed = true) { every { state } returns MutableStateFlow(TvSetupViewModel.State()) })
+        put(mockk<MediaServersViewModel>(relaxed = true) {
+            every { uiState } returns MutableStateFlow(ServersUiState())
+            every { refreshing } returns MutableStateFlow(null)
         })
         put(mockk<SportsViewModel>(relaxed = true) {
             every { settings } returns MutableStateFlow(SportsSettings())
@@ -172,6 +230,20 @@ internal class SettingsScreenHarness(
         put(mockk<InstalledAppsViewModel>(relaxed = true) { every { apps } returns MutableStateFlow(emptyList()) })
         put(mockk<IconPackSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(IconPackSettingsUiState()) })
         put(mockk<YouTubeViewModel>(relaxed = true))
+        put(mockk<DebridSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(DebridSettingsUiState()) })
+        put(mockk<UsenetSourcesViewModel>(relaxed = true) {
+            every { uiState } returns MutableStateFlow(UsenetSourcesUiState())
+            every { phoneSetup } returns MutableStateFlow(null)
+            every { providerTune } returns MutableStateFlow(null)
+            every { indexerStatuses } returns MutableStateFlow(emptyMap())
+            every { stats } returns MutableStateFlow(UsenetStatsUi())
+        })
+        put(mockk<TmdbSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(TmdbSettingsUiState()) })
+        put(mockk<MDBListSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(MDBListSettingsUiState()) })
+        put(mockk<AnimeSkipSettingsViewModel>(relaxed = true) {
+            every { clientId } returns MutableStateFlow("")
+            every { enabled } returns MutableStateFlow(true)
+        })
         put(mockk<YouTubeAccountViewModel>(relaxed = true) { every { state } returns MutableStateFlow(YouTubeAccountState()) })
     }
 

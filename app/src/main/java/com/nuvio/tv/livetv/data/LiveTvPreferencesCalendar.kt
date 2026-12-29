@@ -164,6 +164,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.searchResultsView] = s.searchResultsView
     p[Keys.searchStartGuide] = s.searchStartGuide
     p[Keys.searchStartOnDemand] = s.searchStartOnDemand
+    p[Keys.searchPlacesOff] = s.searchPlacesOff
     p[Keys.searchEverythingCatalog] = s.searchEverythingCatalog
     p[Keys.onDemandAddonPosters] = s.onDemandAddonPosters
     p[Keys.groupPlaylistHeadings] = s.groupPlaylistHeadings

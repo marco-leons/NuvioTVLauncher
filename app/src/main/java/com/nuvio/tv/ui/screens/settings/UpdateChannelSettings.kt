@@ -18,6 +18,7 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.findActivity
 import com.nuvio.tv.updater.UpdateChannel
 import com.nuvio.tv.updater.UpdateViewModel
 
@@ -27,7 +28,7 @@ internal fun UpdateChannelSettings(
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
-    val viewModel: UpdateViewModel = hiltViewModel(context as ComponentActivity)
+    val viewModel: UpdateViewModel = hiltViewModel(context.findActivity() as ComponentActivity) // The side menu's settings are in a window of their own
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     var showChannelDialog by rememberSaveable { mutableStateOf(false) }
     val privateTester = BuildConfig.NUVIO_CHANNEL == "test"

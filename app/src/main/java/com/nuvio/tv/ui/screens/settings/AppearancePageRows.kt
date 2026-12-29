@@ -78,9 +78,6 @@ internal fun AppearanceRows(first: FocusRequester, viewModel: ThemeSettingsViewM
     }
     NarrowSettingsGroup(stringResource(R.string.panel_look_settings)) {
         NarrowSettingsChoice(
-            stringResource(R.string.panel_look_settings_style), s.availableSettingsUiStyles, s.settingsUiStyle, { it.localizedName() }
-        ) { send(ThemeSettingsEvent.SelectSettingsUiStyle(it)) }
-        NarrowSettingsChoice(
             stringResource(R.string.panel_look_settings_theme), skins, skins.firstOrNull { it.key == s.settingsSkin.key } ?: AppSkin.CLASSIC, { skinName(it) }
         ) { send(ThemeSettingsEvent.SelectSettingsSkin(it)) }
     }

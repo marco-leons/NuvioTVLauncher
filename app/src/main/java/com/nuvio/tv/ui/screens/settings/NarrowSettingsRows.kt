@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -43,13 +44,15 @@ internal fun NarrowSettingsRow(
     modifier: Modifier = Modifier,
     enabled: Boolean = true,
     value: String? = null,
-    on: Boolean? = null
+    on: Boolean? = null,
+    icon: ImageVector? = null
 ) {
     val words = LocalRowsOnPages.current?.words?.get(title)
     NuvioMenuRow(
-        words?.name?.let { stringResource(it) } ?: title, onClick = onClick, modifier = modifier, enabled = enabled,
+        words?.name?.let { stringResource(it) } ?: title, onClick = onClick, modifier = modifier.settingsSearchTarget(title, enabled), enabled = enabled,
         value = on?.let { stringResource(if (it) R.string.launcher_settings_on else R.string.launcher_settings_off) },
-        description = value?.takeIf { it.isNotBlank() } ?: words?.note?.let { stringResource(it) },
+        description = value?.takeIf { it.isNotBlank() },
+        hint = words?.note?.let { stringResource(it) }, leading = rowIcon(title, icon),
     )
 }
 

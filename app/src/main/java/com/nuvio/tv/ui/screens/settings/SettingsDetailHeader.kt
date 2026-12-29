@@ -13,6 +13,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -23,6 +24,7 @@ internal fun SettingsDetailHeader(
     subtitle: String,
     modifier: Modifier = Modifier
 ) {
+    if (LocalNarrowMenu.current) return // The side menu's settings have the page's name over them
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN -> Column(
             modifier = modifier

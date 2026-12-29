@@ -346,6 +346,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         searchResultsView = p[Keys.searchResultsView] ?: d.searchResultsView,
         searchStartGuide = p[Keys.searchStartGuide] ?: d.searchStartGuide,
         searchStartOnDemand = p[Keys.searchStartOnDemand] ?: d.searchStartOnDemand,
+        searchPlacesOff = p[Keys.searchPlacesOff] ?: d.searchPlacesOff,
         searchEverythingCatalog = p[Keys.searchEverythingCatalog] ?: d.searchEverythingCatalog,
         onDemandAddonPosters = p[Keys.onDemandAddonPosters] ?: d.onDemandAddonPosters,
         groupPlaylistHeadings = p[Keys.groupPlaylistHeadings] ?: d.groupPlaylistHeadings,

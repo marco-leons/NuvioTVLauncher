@@ -125,7 +125,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             title = stringResource(R.string.settings_default_launcher),
             subtitle = stringResource(R.string.launcher_settings_subtitle)
         )
-        PagePanelLinks()
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
         val scroll = rememberScrollState()
         Box(Modifier.fillMaxSize()) {

@@ -220,7 +220,7 @@ internal fun LiveSection(
         Column(
             if (focusFirst != null) Modifier.focusRequester(focusFirst).focusGroup() else Modifier
         ) {
-            SettingsGroupCard {
+            if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) NarrowSettingsGroup(title, content) else SettingsGroupCard {
                 androidx.compose.foundation.layout.Row(
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.xxs),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,

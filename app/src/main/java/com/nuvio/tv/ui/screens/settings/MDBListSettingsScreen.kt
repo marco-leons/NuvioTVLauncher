@@ -77,6 +77,7 @@ import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.util.textBoxKeys
@@ -424,22 +425,26 @@ private fun RatingOrderRow(
         shape = rowShape,
         border = containerBorder
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 62.dp)
-                .padding(horizontal = 18.dp, vertical = 10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
+        val narrow = LocalNarrowMenu.current
+        val name: @Composable (Modifier) -> Unit = { room ->
             Text(
                 text = title,
                 style = MaterialTheme.typography.bodyLarge,
                 color = NuvioTheme.colors.TextPrimary.copy(alpha = contentAlpha),
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
+                modifier = room
             )
+        }
+        if (narrow) name(Modifier.padding(start = NuvioTheme.spacing.md, top = NuvioTheme.spacing.sm)) // No room for it beside its buttons
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .then(if (narrow) Modifier.padding(NuvioTheme.spacing.sm) else Modifier.heightIn(min = 62.dp).padding(horizontal = 18.dp, vertical = 10.dp)),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            if (!narrow) name(Modifier.weight(1f))
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
 

@@ -78,6 +78,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.partlyPlaceholder
 import com.nuvio.tv.livetv.ui.only
 import com.nuvio.tv.ui.screens.discover.ask.AskAccessViewModel
 import com.nuvio.tv.ui.screens.discover.ask.AskSearchLine
@@ -342,7 +343,8 @@ fun SearchScreen(
     // as set in Live TV settings) reads as what it searches, not as Nuvio's movie search: its own
     // wording, no Discover, no recent movie searches, and the addons aren't searched at all.
     LaunchedEffect(searchScope.catalog) { viewModel.setAddonSearchEnabled(searchScope.catalog) }
-    val searchPlaceholder = when {
+    val partlyPlaceholder = muiSearch?.partlyPlaceholder()
+    val searchPlaceholder = partlyPlaceholder ?: when {
         searchScope.catalog && (searchScope.nuTube || searchScope.music) -> stringResource(R.string.search_placeholder_everything)
         searchScope.catalog -> stringResource(R.string.search_placeholder)
         searchScope.nuTube -> stringResource(R.string.search_placeholder_nutube)
@@ -353,6 +355,7 @@ fun SearchScreen(
     }
     val searchStartSubtitle = when {
         searchScope.catalog -> null
+        partlyPlaceholder != null -> stringResource(R.string.search_start_subtitle)
         searchScope.nuTube -> stringResource(R.string.search_start_subtitle_nutube)
         searchScope.music -> stringResource(R.string.search_start_subtitle_music)
         searchScope.live -> stringResource(R.string.search_start_subtitle_live)

@@ -48,7 +48,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LocaleCache.kt`: LocaleCache
-- `MainSidebarLegacy.kt`: LegacySidebarScaffold(), classicSidebarOffset(), classicSidebarRoom()
+- `MainSidebarLegacy.kt`: LegacySidebarScaffold(), SIDE_BAR_INSET, classicSidebarOffset(), classicSidebarRoom(), LegacySidebarButton()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
 - `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), RADIO_MENU_ROUTE, navigateToDrawerRoute(), DISCOVER_PAGES, isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
@@ -187,8 +187,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeListRowsStore.kt`: HOME_LIST_ROWS_FEATURE, HOME_LIST_ROW_PREFIX, HOME_LIST_ROWS_MAX, HomeListRowsStore, homeListRowKey(), readHomeListRows()
 - `HomeRowMixing.kt`: HomeRowShuffle, homeRowDays(), ShuffledRows, CombinedRows, combinedWith()
 - `HomeRowPlace.kt`: HomeRowSpot, HomeRowPlace
+- `HomeStart.kt`: HomeStartAsk, HomeStart
 - `MdbListPublic.kt`: MdbListCard, MdbListTitle, MdbListPublic, parseMdbListCards(), parseMdbListTitles()
 - `PublicLists.kt`: PublicListSite, PublicListCard, PublicLists, parsePublicListLink()
+- `StarterHome.kt`: StarterRow, StarterHome, StarterLike, STARTER_GENRES, starterRows()
 
 ## tv/core/image
 
@@ -425,7 +427,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
-- `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), SidebarPanel(), PanelTitle()
+- `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), PopOutPane(), PopOutFrame(), PanelTitle(), ScrollingRows(), rememberScrollWithRoom()
 - `TvLinkEffect.kt`: TvLinkEffect(), TvLinkQuestion()
 
 ## tv/livetv/calendar
@@ -729,7 +731,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, LocalGlassButtons, GLASS_BUTTON_ALPHA, GLASS_SELECTED_ALPHA, buttonRest(), nuvioButtonColors(), +1
 - `NuvioDropDown.kt`: NuvioChoice, NuvioChoiceMenu(), LONG_MENU, NuvioLongMenu(), DropDownFrom(), DropDownRows(), DropDownPanel(), DropDownPlace, StillWindow()
-- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
+- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, LocalNarrowHint, NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
@@ -930,6 +932,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneHero.kt`: PhoneHeroTitle, PHONE_HERO_TITLES, phoneHeroTitles(), heroPreviewWith(), PhoneHero(), rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `SetupCompileCover.kt`: SetupCompileCover()
 
+## tv/ui/screens/homestart
+
+- `HomeStartScreen.kt`: HomeStartEntryPoint, HomeStartGate(), HomeStartScreen()
+- `HomeStartViewModel.kt`: HomeStartPage, HomeStartState, HomeStartViewModel
+
 ## tv/ui/screens/library
 
 - `LibraryCloud.kt`: CloudLibrarySelectorsRow(), CloudLibrarySearchRow(), CloudLibraryLoadingState(), CloudLibraryCard(), CloudFilePickerDialog()
@@ -1111,7 +1118,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePageRows.kt`: NuTubeSettingsGroups()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings(), OwnCardRows()
-- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, PanelWords, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage(), +2
+- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, PanelWords, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +9
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
@@ -1122,10 +1129,9 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
-- `SettingsMenu.kt`: settingsHaveOwnMenu(), inMenuOrder(), opensPage(), withMenuIcon(), pageSectionSpec(), PageLinkSettingsContent(), SettingsMenuPanel(), SettingsMenuItemHeight
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, settingsCategoryOf(), SideMenuPageSettings(), HomeRows(), HomeMoreRows()
+- `SideMenuPageSettings.kt`: SideMenuPageSettings(), HomeRows(), HomeMoreRows()
 - `SportsPageRows.kt`: SportsTeamsGroup(), SportsWatchingGroup(), SportsRemindersGroup(), SportsChannelsGroup(), SportsReplaysGroup()
 - `ThemePickerSettings.kt`: SkinPickerRow(), localizedName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
@@ -1366,6 +1372,9 @@ shared helpers: `docs/HELPERS.md`.
 - `CollectionPackTest.kt`: CollectionPackTest
 - `HomeListRowTest.kt`: HomeListRowTest
 - `HomeListRowsStoreTest.kt`: HomeListRowsStoreTest
+- `HomeRowMixingTest.kt`: HomeRowMixingTest
+- `HomeRowPlaceTest.kt`: HomeRowPlaceTest
+- `StarterHomeTest.kt`: StarterHomeTest
 
 ## app/src/test/java/com/nuvio/tv/core/image
 
@@ -1628,6 +1637,12 @@ shared helpers: `docs/HELPERS.md`.
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
 - `LinkSignInWaitTest.kt`: LinkSignInWaitTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/addon
+
+- `EditHomeScene.kt`: EditHomeScene, REMOTE, shot()
+- `EditHomeTest.kt`: EditHomeTest
+- `EditHomeViewModelTest.kt`: EditHomeViewModelTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
 
 - `AmbientPhotosTest.kt`: AmbientPhotosTest
@@ -1672,6 +1687,10 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/homestart
+
+- `HomeStartTest.kt`: HomeStartTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
@@ -2157,7 +2176,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
-- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel(), SidebarNavigationItem()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
 
@@ -2581,6 +2600,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileDataStore.kt`: profileDataStore, ProfileDataStore, ProfileJson
 - `ProfileDataStoreFactory.kt`: discoverLocationMigration, ProfileDataStoreFactory, syncShadowCopy(), ShadowCopyDataStore
 - `ProfileLockStateDataStore.kt`: ProfileLockStateDataStore
+- `SearchHiddenDataStore.kt`: SearchHiddenDataStore
 - `SearchHistoryDataStore.kt`: SearchHistoryDataStore
 - `SentrySettingsDataStore.kt`: sentrySettingsDataStore, SentrySettingsDataStore
 - `ServerConfigurationStore.kt`: ServerConfigurationStore
@@ -2955,6 +2975,8 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppIconActivities.kt`: AppIconDefault, AppIconArcticBlue, AppIconEmerald, AppIconRoseGold, AppIconCopper, AppIconGraphite
 - `AppIconManager.kt`: AppIconSettingsState, AppIconManager
+- `SettingsPopOut.kt`: PopOut(), POP_OUT_ICONS
+- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), POP_OUT_GEAR, PopOutLook, look()
 
 ## tv/livetv/branding
 
@@ -3119,7 +3141,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
-- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel(), after()
+- `MuiSearch.kt`: MuiSearchTab, searchPlaces(), searchedPlaces(), toggleSearchPlace(), tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), everythingScope(), partlyPlaceholder(), +4
 - `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +26
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12
@@ -4001,6 +4023,8 @@ shared helpers: `docs/HELPERS.md`.
 
 - `SearchEvent.kt`: SearchEvent
 - `SearchScreen.kt`: SearchScreen()
+- `SearchSources.kt`: SearchSource, searchSources(), visibleSearchTargets()
+- `SearchSourcesDialog.kt`: SearchSourcesState, SearchSourcesViewModel, SearchSourcesDialog(), SearchSourcesMenu(), SearchSourceMenu()
 - `SearchUiState.kt`: MIN_SEARCH_QUERY_LENGTH, submittedSearchQuery(), SearchUiState
 - `SearchViewModel.kt`: SearchViewModel
 
@@ -4051,7 +4075,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
-- `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `NetworkSettingsScreen.kt`: ProfileManagerEntryPoint, AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
@@ -4067,19 +4091,21 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackWebhookSettings.kt`: PlaybackWebhookSettings()
 - `PlexSignInDialog.kt`: PlexSignInDialog()
 - `PlexSignInFlow.kt`: PlexSignInStep, PlexCodePhase, PlexSignInState, PlexSignInFlow
+- `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
 - `ProfileSettingsViewModel.kt`: ProfileSettingsViewModel
 - `QualityRulesSettings.kt`: QualityRulesRows()
 - `RecordingPlaceDialogs.kt`: SaveRecordingsToDialog(), DrivePlaceDialog(), NetworkPlaceDialog()
+- `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
-- `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
+- `SettingsScreen.kt`: SettingsSectionSpec, settingsSectionSpec(), SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
-- `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
+- `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), sectionState(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
 - `SettingsValueRows.kt`: SliderSettingsItem(), ColorSettingsItem()
 - `SharingSettingsContent.kt`: SharingSections, SharingSettingsContent()
 - `SideMenuSettingsContent.kt`: SideMenuSettingsContent(), ArrowButton(), SettingsRoundButton(), CalendarSettingsContent()

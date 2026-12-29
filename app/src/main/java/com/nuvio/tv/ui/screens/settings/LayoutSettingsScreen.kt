@@ -112,7 +112,6 @@ fun LayoutSettingsContent(
             title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
             subtitle = stringResource(R.string.layout_subtitle)
         )
-        PagePanelLinks()
 
         Box(
             modifier = Modifier

@@ -703,11 +703,11 @@ data class SearchScope(
 internal fun SearchScope.only(section: String): Boolean =
     !live && !catalog && !onDemand && nuTube == (section == "nutube") && music == (section == "music")
 
-/** Without nuTube when it is taken off the side menu. Music is searched either way. */
+/** Without nuTube and Music when their pages are off. */
 internal fun SearchScope.onMenu(s: com.nuvio.tv.livetv.model.LiveTvSettings): SearchScope {
     val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
     val hidden = pages.hidden(s.sideMenuHidden)
-    return copy(nuTube = nuTube && pages.YOUTUBE !in hidden)
+    return copy(nuTube = nuTube && pages.YOUTUBE !in hidden, music = music && pages.MUSIC !in hidden)
 }
 
 /** Nuvio's search sections, in their default order. */

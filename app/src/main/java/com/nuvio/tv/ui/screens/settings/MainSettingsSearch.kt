@@ -32,6 +32,7 @@ import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.screens.account.InputField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.first
 
@@ -104,8 +105,8 @@ internal fun Modifier.settingsSearchTarget(title: String, enabled: Boolean): Mod
 }
 
 /**
- * The settings found for what is typed in the rail's [SettingsSearchField]. A phone has no rail, so there the box is on
- * the page. [focusIndex]: the result [initialFocusRequester] goes to, the one last opened when coming back from it.
+ * The settings found for what is typed in the rail's [SettingsSearchField]. A phone has no rail and
+ * the side menu's settings have none either, so there the box is on the page. [focusIndex]: the result [initialFocusRequester] goes to, the one last opened when coming back from it.
  */
 @Composable
 internal fun MainSettingsSearch(
@@ -118,11 +119,11 @@ internal fun MainSettingsSearch(
 ) {
     val list = rememberLazyListState(focusIndex)
     val title = stringResource(R.string.main_settings_search_title)
-    val phone = rememberIsMobileView()
+    val boxHere = rememberIsMobileView() || LocalNarrowMenu.current
     LaunchedEffect(query) { list.scrollToItem(focusIndex) }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(title = title, subtitle = stringResource(R.string.main_settings_search_hint))
-        if (phone) InputField(
+        if (boxHere) InputField(
             value = query,
             onValueChange = onQueryChange,
             placeholder = title,
@@ -141,7 +142,7 @@ internal fun MainSettingsSearch(
                     title = result.title,
                     subtitle = result.breadcrumb.ifBlank { result.description },
                     onClick = { onResult(index) },
-                    modifier = if (index == focusIndex && !phone) Modifier.focusRequester(initialFocusRequester) else Modifier
+                    modifier = if (index == focusIndex && !boxHere) Modifier.focusRequester(initialFocusRequester) else Modifier
                 )
             }
         }

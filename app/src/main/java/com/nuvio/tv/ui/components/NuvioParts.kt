@@ -81,7 +81,7 @@ fun NuvioGroupHeading(text: String, modifier: Modifier = Modifier, hint: String?
         text = if (hint == null) text else "$text · $hint",
         style = MaterialTheme.typography.labelMedium,
         color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.spokenHeading().then(modifier).padding(top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
+        modifier = Modifier.spokenHeading().then(modifier).padding(start = if (LocalNarrowMenu.current) NuvioTheme.spacing.md else NuvioTheme.spacing.none, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
     )
 }
 

@@ -207,6 +207,7 @@ internal object SharingStrings {
         "live/search_results_view" to R.string.sharing_f_live_search_results_view,
         "live/search_start_guide" to R.string.sharing_f_live_search_start_guide,
         "live/search_start_ondemand" to R.string.sharing_f_live_search_start_ondemand,
+        "live/search_places_off" to R.string.sharing_f_live_search_places_off,
         "live/search_everything_catalog" to R.string.sharing_f_live_search_everything_catalog,
         "live/search_preview" to R.string.sharing_f_live_search_preview,
         "live/sequential_numbers" to R.string.sharing_f_live_sequential_numbers,

@@ -113,7 +113,6 @@ internal fun DiscoverSettingsContent(
                 title = stringResource(R.string.nav_discover),
                 subtitle = stringResource(R.string.discover_settings_subtitle)
             )
-            PagePanelLinks()
         }
         if (!ready) {
             if (initialFocusRequester != null) item(key = "loading") {

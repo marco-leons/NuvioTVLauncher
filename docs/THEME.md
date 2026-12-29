@@ -32,7 +32,7 @@ tried the app tile's launcher style for menus on Dec 15 and chose stock Nuvio: d
 
 - A `NuvioDialog`: the item's name as its title, an optional line under it.
 - One full-width Nuvio button per action (card colour; white with dark text when focused), stacked with a gap.
-  Text only, no icons. An optional short value at the end, an optional short line under the label.
+  Text only, no icons (only the settings beside the side menu have them). An optional short value at the end, an optional short line under the label.
 - The first row has focus when the menu opens. The list scrolls when there are more rows than fit, and focus
   carries the scroll.
 
@@ -72,14 +72,18 @@ Menu rules:
   It drops down from the button (`rememberSettingsButton` on the button, `NuvioSettingsDropDown` for the panel; nuTube's
   profile picture: `NuvioMenuDropDown`), with five or six short rows and no descriptions, so it fits without scrolling.
 - A menu that opens from a button on the page is a drop-down (below). One that opens by holding OK stays in the middle.
-  The exception: holding OK on a side-menu page with settings opens those in a narrow panel, a quarter of the screen,
-  that pushes the page over (`launcher/SidebarSettingsPanel.kt`): Move, Hide, Appearance and All Settings at the top, and
-  under them all of the page's settings, which scroll. First come the rows of the page's settings button
+  The exception: on a TV all of Settings comes out of the side menu, a third of the screen wide, and pushes the page
+  over (`launcher/SidebarSettingsPanel.kt`, `SettingsPopOut.kt`). The menu's icons stay in place at full size, pinned apps
+  make room for the settings without a page, and the highlighted icon's settings stand beside it. Holding OK on a page
+  opens it there, Settings opens it at the page you're on. A page has Move and Hide over its settings, which scroll.
+  First come the rows of the page's settings button
   (`ui/screens/settings/SideMenuPageSettings.kt`, `PageSettingsPanels.kt`; `PanelSwitch` and `PanelRow` take a `note` of a
   few words, which only shows there), then Settings' own groups, which draw themselves small there
-  (`NarrowSettingsRows.kt`; the groups are in the `...PageRows.kt` files). Appearance opens in the same panel.
-  On a TV what's on that panel is only there: Settings leaves it out (`movedToPage`) and links to the page
-  (`PagePanelLinks.kt`). Add a row to the panel and its name goes in `PAGE_PANELS`; a shorter name or a note goes in
+  (`NarrowSettingsRows.kt`; the groups are in the `...PageRows.kt` files). A long row there keeps corners
+  that don't cut into its words, and doesn't grow with the highlight. What the highlighted one does (`hint`) is said
+  once, at the panel's bottom. Each has an icon there (`RowIcons.kt`, by the row's title): give a new setting one.
+  On a TV what's on that panel is only there: Settings' own groups leave it out (`movedToPage`,
+  `PagePanelLinks.kt`). Add a row to the panel and its name goes in `PAGE_PANELS`; a shorter name or a note goes in
   `PANEL_WORDS`.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).

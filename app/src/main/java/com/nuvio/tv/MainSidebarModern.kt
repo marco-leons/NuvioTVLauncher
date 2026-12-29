@@ -130,9 +130,7 @@ internal fun ModernSidebarScaffold(
         !com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
     val hideSidebarRail = currentRoute == Screen.Music.route // Only Music is full-bleed; the pill follows "Hide floating pill" elsewhere
     val sidebarTokens = NuvioComponents.tokens.sidebar
-    // Settings has its own side menu there (SettingsMenu.kt); this one opens over it.
-    val menuAway = sidebarCollapsed || currentRoute == Screen.Settings.route && com.nuvio.tv.ui.screens.settings.settingsHaveOwnMenu()
-    val collapsedSidebarWidth = if (menuAway) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
+    val collapsedSidebarWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else sidebarTokens.collapsedWidth
     val openSidebarWidth = modernSidebarOpenWidth(drawerItems.map { it.label })
 
     val focusManager = LocalFocusManager.current
@@ -143,7 +141,7 @@ internal fun ModernSidebarScaffold(
 
     var isSidebarExpanded by remember { mutableStateOf(false) }
     // Side-menu Move (hold OK on a page): what's shown, and the carried page keeps the focus.
-    androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, isSidebarExpanded) }
+    androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, isSidebarExpanded, modern = true) }
     com.nuvio.tv.launcher.SidebarCarriedFocus(drawerItems, drawerItemFocusRequesters)
     var sidebarCollapsePending by remember { mutableStateOf(false) }
     // The menu stays open while a page is carried (the dialog that chose Move can fold it away).
@@ -234,7 +232,7 @@ internal fun ModernSidebarScaffold(
         onCollapse = { isFloatingPillIconOnly = true }
     )
 
-    val sidebarVisible = showSidebar && (isSidebarExpanded || !menuAway)
+    val sidebarVisible = showSidebar && (isSidebarExpanded || !sidebarCollapsed)
     val sidebarHazeState = remember { HazeState() }
     // Panel is always laid out at full expanded width; open/close is
     // purely a graphicsLayer transform (scale + alpha) so Compose never
@@ -585,6 +583,8 @@ internal fun ModernSidebarScaffold(
                                 return@click
                             }
                             keyboardController?.hide()
+                            // Settings open in the menu itself, which stays as it is under them.
+                            if (com.nuvio.tv.launcher.SettingsCategoryLaunch.openInMenu(targetRoute)) return@click
                             onNavigate(targetRoute)
                             navigateToDrawerRoute(
                                 navController = navController,
@@ -601,7 +601,7 @@ internal fun ModernSidebarScaffold(
             }
 
             if (
-                !menuAway &&
+                !sidebarCollapsed &&
                 sidebarShowCollapsedPill &&
                 (selectedDrawerRoute != Screen.Search.route || com.nuvio.tv.mobile.rememberMenuPillAlways())
             ) {

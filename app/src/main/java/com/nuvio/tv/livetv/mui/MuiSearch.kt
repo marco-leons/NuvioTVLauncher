@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -26,8 +27,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.screens.search.SearchSourcesDialog
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.PageSettingsPanel
 import com.nuvio.tv.ui.screens.settings.PanelSwitch
@@ -39,6 +42,7 @@ import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
 import com.nuvio.tv.livetv.ui.onMenu
 import com.nuvio.tv.livetv.ui.parseSearchOrder
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.launch
 
 /** The Modern Interface search: its tabs, what each one searches, and the settings that shape them. */
@@ -59,15 +63,29 @@ private fun oldSwitches(origin: String, s: LiveTvSettings): Triple<Boolean, Bool
     else -> Triple(true, true, true)
 }
 
-/** The tabs this search offers: Live TV, On Demand and nuTube only when they are on in the menu settings. */
-internal fun tabsFor(s: LiveTvSettings): List<String> {
+/** What can be searched: Live TV, On Demand, nuTube and Music only when their pages are on. */
+internal fun searchPlaces(s: LiveTvSettings): List<String> {
     val apps = SearchScope(live = false, catalog = false, onDemand = false, nuTube = true, music = true).onMenu(s)
-    return listOf(MuiSearchTab.EVERYTHING) +
-        (if (s.showInSidebar) listOf(MuiSearchTab.LIVE) else emptyList()) +
+    return (if (s.showInSidebar) listOf(MuiSearchTab.LIVE) else emptyList()) +
         (if (s.onDemandEnabled) listOf(MuiSearchTab.ON_DEMAND) else emptyList()) +
         MuiSearchTab.CATALOG +
         listOfNotNull(MuiSearchTab.NUTUBE.takeIf { apps.nuTube }, MuiSearchTab.MUSIC.takeIf { apps.music })
 }
+
+/** [searchPlaces] without the ones turned off in Search Sources; all of them when that would leave none. */
+internal fun searchedPlaces(s: LiveTvSettings): List<String> {
+    val places = searchPlaces(s)
+    return (places - s.searchPlacesOff.split(',').toSet()).ifEmpty { places }
+}
+
+/** [s] with [place] turned on or off in Search Sources. */
+internal fun toggleSearchPlace(s: LiveTvSettings, place: String): LiveTvSettings {
+    val off = s.searchPlacesOff.split(',').filter { it.isNotEmpty() }
+    return s.copy(searchPlacesOff = (if (place in off) off - place else off + place).joinToString(","))
+}
+
+/** The tabs this search offers. */
+internal fun tabsFor(s: LiveTvSettings): List<String> = listOf(MuiSearchTab.EVERYTHING) + searchedPlaces(s)
 
 /**
  * The tab a search opened from [origin] starts on: the one picked in the search settings, or (for anyone who never
@@ -82,12 +100,13 @@ internal fun muiSearchStartTab(origin: String, s: LiveTvSettings): String {
     }
     if (picked in tabs) return picked
     val (live, onDemand, catalog) = oldSwitches(origin, s)
-    val l = live && s.showInSidebar
-    val o = onDemand && s.onDemandEnabled
+    val l = live && MuiSearchTab.LIVE in tabs
+    val o = onDemand && MuiSearchTab.ON_DEMAND in tabs
+    val c = catalog && MuiSearchTab.CATALOG in tabs
     return when {
-        l && !o && !catalog -> MuiSearchTab.LIVE
-        o && !l && !catalog -> MuiSearchTab.ON_DEMAND
-        catalog && !l && !o -> MuiSearchTab.CATALOG
+        l && !o && !c -> MuiSearchTab.LIVE
+        o && !l && !c -> MuiSearchTab.ON_DEMAND
+        c && !l && !o -> MuiSearchTab.CATALOG
         else -> MuiSearchTab.EVERYTHING
     }
 }
@@ -119,8 +138,6 @@ internal fun rememberMuiSearch(): MuiSearchModel? {
     val scope = rememberCoroutineScope()
     val tabs = tabsFor(s)
     val tab = picked?.takeIf { it in tabs } ?: muiSearchStartTab(origin, s)
-    val live = s.showInSidebar
-    val onDemand = s.onDemandEnabled
     val search = when (tab) {
         MuiSearchTab.LIVE -> SearchScope(live = true, catalog = false, onDemand = false)
         MuiSearchTab.ON_DEMAND -> SearchScope(live = false, catalog = false, onDemand = true)
@@ -128,14 +145,31 @@ internal fun rememberMuiSearch(): MuiSearchModel? {
         MuiSearchTab.NUTUBE -> SearchScope(live = false, catalog = false, onDemand = false, nuTube = true)
         MuiSearchTab.MUSIC -> SearchScope(live = false, catalog = false, onDemand = false, music = true)
         // Everything is everything, wherever search was opened: Live TV, On Demand, your add-ons' movies & series,
-        // nuTube and Music.
-        else -> SearchScope(live = live, catalog = true, onDemand = onDemand, nuTube = true, music = true).onMenu(s)
+        // nuTube and Music, but for what is turned off in Search Sources.
+        else -> everythingScope(s)
     }.copy(order = parseSearchOrder(s.searchOrder))
     return MuiSearchModel(
         origin = origin, settings = s, tab = tab, tabs = tabs, scope = search,
         setTab = { picked = it },
         update = { change -> scope.launch { prefs.updateSettings(change) } },
     )
+}
+
+/** What the Everything tab searches. */
+internal fun everythingScope(s: LiveTvSettings): SearchScope {
+    val places = searchedPlaces(s)
+    return SearchScope(
+        live = MuiSearchTab.LIVE in places, catalog = MuiSearchTab.CATALOG in places, onDemand = MuiSearchTab.ON_DEMAND in places,
+        nuTube = MuiSearchTab.NUTUBE in places, music = MuiSearchTab.MUSIC in places
+    )
+}
+
+/** What the empty search box says on the Everything tab with some sources off; null: its usual text fits. */
+@Composable
+internal fun MuiSearchModel.partlyPlaceholder(): String? {
+    val places = searchedPlaces(settings)
+    if (tab != MuiSearchTab.EVERYTHING || places.size == ALL_PLACES || places == listOf(MuiSearchTab.CATALOG)) return null
+    return stringResource(R.string.search_places_placeholder, places.map { tabName(it) }.joinToString(", "))
 }
 
 @Composable
@@ -197,7 +231,7 @@ internal fun MuiSearchTabs(
 }
 
 /**
- * The search settings, dropping down from the search tabs' button: which tab a search from the guide / from On Demand
+ * The search settings, dropping down from the search tabs' button: which addons are searched, what else is, which tab a search from the guide / from On Demand
  * opens on, how the Live TV results look and the channel preview. The order of the results is in Settings.
  */
 @Composable
@@ -206,10 +240,20 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
     val allSettings = LocalAllSettings.current
     val guideStart = muiSearchStartTab(LiveTvSearchBridge.GUIDE, s)
     val onDemandStart = muiSearchStartTab(LiveTvSearchBridge.ON_DEMAND, s)
+    var addonsOpen by remember { mutableStateOf(false) }
+    var placesOpen by remember { mutableStateOf(false) }
+    val places = searchPlaces(s)
+    val searched = searchedPlaces(s)
     val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
     PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(SettingsCategory.LIVE_TV) }) { first ->
+        NuvioMenuRow(stringResource(R.string.search_sources_title), onClick = { addonsOpen = true }, modifier = Modifier.focusRequester(first))
         NuvioMenuRow(
-            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart), modifier = Modifier.focusRequester(first),
+            stringResource(R.string.search_places_title), onClick = { placesOpen = true },
+            value = if (searched.size == places.size) stringResource(R.string.search_places_all)
+            else stringResource(R.string.search_sources_some, searched.size, places.size),
+        )
+        NuvioMenuRow(
+            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart),
             onClick = { model.update { it.copy(searchStartGuide = model.tabs.after(guideStart)) } },
         )
         NuvioMenuRow(
@@ -228,8 +272,31 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
         PanelSwitch(stringResource(R.string.iptv_settings_preview_channels_behind_search), s.searchPreview) {
             model.update { it.copy(searchPreview = !it.searchPreview) }
         }
+        if (addonsOpen) SearchSourcesDialog(onDismiss = { addonsOpen = false })
+        if (placesOpen) SearchPlacesMenu(s, model.update, onDismiss = { placesOpen = false })
     }
 }
+
+/** Search Sources: what search looks through, of the pages that are on. The last one on stays on. */
+@Composable
+internal fun SearchPlacesMenu(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSettings) -> Unit, onDismiss: () -> Unit) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { first.tryRequestFocus() }
+    val searched = searchedPlaces(s)
+    NuvioMenuDialog(
+        title = stringResource(R.string.search_places_title), subtitle = stringResource(R.string.search_places_desc),
+        onDismiss = onDismiss, suppressFirstKeyUp = false
+    ) {
+        searchPlaces(s).forEachIndexed { i, place ->
+            PanelSwitch(tabName(place), place in searched, if (i == 0) Modifier.focusRequester(first) else Modifier) {
+                if (searched != listOf(place)) update { toggleSearchPlace(it, place) }
+            }
+        }
+    }
+}
+
+/** Live TV, On Demand, Movies & Series, nuTube and Music. */
+private const val ALL_PLACES = 5
 
 private val RESULT_VIEWS = listOf("posters", "cards", "list")
 

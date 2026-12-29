@@ -1,9 +1,9 @@
 package com.nuvio.tv.launcher
 
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -15,25 +15,28 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.calendar.SideMenuPages
-import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.screens.settings.HomeRows
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsUiState
-import com.nuvio.tv.ui.screens.settings.PAGES_WITH_SETTINGS
 import com.nuvio.tv.ui.screens.settings.PanelRow
 import com.nuvio.tv.ui.screens.settings.PanelSwitch
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
+import com.nuvio.tv.ui.screens.settings.visibleSettingsCategories
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
@@ -44,36 +47,34 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
 
-/** Holding OK on a page in the side menu: its settings at the edge of the screen. */
+/** The settings that come out of the side menu: its icons, with the settings of the highlighted one beside them. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SidebarSettingsPanelTest {
     @get:Rule val compose = createComposeRule()
-    private var done by mutableStateOf("")
+    private var closed by mutableStateOf(false)
+    private val pages = mutableListOf<String>()
+    private val visible = visibleSettingsCategories(isEssentialMode = false, isDebugBuild = false)
 
-    /** The panel over a page that is pushed over by it. */
-    private fun show(name: String = "Live TV", rows: @Composable (FocusRequester) -> Unit) {
+    /** Over a page that is pushed over by it. */
+    private fun show(asked: String = SideMenuPages.HOME, modern: Boolean = false, rows: @Composable (PopOutEntry, FocusRequester) -> Unit = { entry, first ->
+        PanelRow("First of ${entry.id}", Modifier.focusRequester(first), "Guide") {}
+        PanelSwitch("Info Panel", true, note = R.string.panel_note_live_info) {}
+    }) {
+        val entries = popOutEntries(testMenu(), visible)
         compose.setContent {
             NuvioTheme {
                 Box(Modifier.fillMaxSize().besidePanel(0.dp).testTag("page"))
-                if (done != "all") SidebarPanel(
-                    name, canMove = true,
-                    onMove = { done = "move" }, onHide = { done = "hide" }, onAll = { done = "all" }, onClose = { done = "close" }
-                ) { _, first, _, _ ->
-                    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
-                    rows(first)
+                if (!closed) PopOutFrame({ closed = true }) {
+                    PopOut(entries, modern, asked, { pages += it }) { entry, _, first, _ -> ScrollingRows { rows(entry, first) } }
                 }
             }
         }
         settle()
-    }
-
-    private fun showSimple() = show { first ->
-        PanelRow("Opens On", Modifier.focusRequester(first), "Guide") {}
-        PanelSwitch("Info Panel", true, note = R.string.panel_note_live_info) {}
     }
 
     private fun pageLeft() = compose.onNodeWithTag("page").getUnclippedBoundsInRoot().left
@@ -88,64 +89,93 @@ class SidebarSettingsPanelTest {
         settle()
     }
 
-    @Test fun `it opens on the first setting, with Appearance, All Settings, Move and Hide right above`() {
-        showSimple()
-        compose.onNode(isFocused()).assert(hasText("Opens On"))
-        press(Key.DirectionUp)
-        compose.onNode(isFocused()).assert(hasText("Appearance"))
-        press(Key.DirectionUp)
-        compose.onNode(isFocused()).assert(hasText("All Settings"))
-        press(Key.DirectionRight)
-        press(Key.DirectionCenter)
-        assertEquals("move", done)
-    }
-
-    @Test fun `it takes a quarter of the screen and pushes the page over by as much`() {
-        showSimple()
-        assertEquals(240f, pageLeft().value, 0.5f)
-    }
-
-    @Test fun `closing it slides the page back first`() {
-        showSimple()
-        repeat(2) { press(Key.DirectionUp) }
-        compose.mainClock.autoAdvance = false
-        compose.onNode(isDialog()).performKeyInput { pressKey(Key.DirectionCenter) } // All Settings
-        val steps = (1..12).map { compose.mainClock.advanceTimeBy(32); SidebarPanelPush.share to done }
-        assertTrue("$steps", steps.any { (share, closed) -> share > 0f && share < 1f && closed == "" })
-        compose.mainClock.autoAdvance = true
+    private fun back() {
+        compose.runOnUiThread { (ShadowDialog.getLatestDialog() as androidx.activity.ComponentDialog).onBackPressedDispatcher.onBackPressed() }
         settle()
-        assertEquals("all", done)
+    }
+
+    private fun icon(name: String) = compose.onNode(isFocused()).assert(hasContentDescription(name))
+
+    @Test fun `it opens on the icon of the page, whose settings are beside it`() {
+        show()
+        icon("Home")
+        compose.onAllNodesWithText("First of home").assertCountEquals(1)
+        assertTrue(pages.isEmpty())
+    }
+
+    @Test fun `Right goes into the settings and brings the page up, Back goes to the icon and then away`() {
+        show()
+        press(Key.DirectionRight)
+        compose.onNode(isFocused()).assert(hasText("First of home"))
+        assertEquals(listOf(SideMenuPages.HOME), pages)
+        back()
+        icon("Home")
+        back()
+        assertTrue(closed)
         assertEquals(0f, pageLeft().value, 0.5f)
     }
 
-    @Test fun `Home's rows fit in it`() {
-        show("Home") { first -> HomeRows(LayoutSettingsUiState(), first, canReorder = true, onOpen = {}, onEvent = {}) }
-        compose.onNode(isFocused()).assert(hasText("Layout"))
-        compose.assertNothingCutOff { settle() }
+    @Test fun `going along the icons changes the settings beside them`() {
+        show()
+        press(Key.DirectionDown)
+        icon("Discover")
+        compose.onAllNodesWithText("First of discover").assertCountEquals(1)
+        repeat(2) { press(Key.DirectionUp) }
+        icon("Content & Addons")
+        press(Key.DirectionCenter)
+        compose.onNode(isFocused()).assert(hasText("First of CONTENT_DISCOVERY"))
+        press(Key.DirectionLeft)
+        icon("Content & Addons")
     }
 
+    @Test fun `it takes a third of the screen and pushes the page over by as much`() {
+        show()
+        assertEquals(320f, pageLeft().value, 0.5f)
+    }
+
+    @Test fun `the icons keep the menu's size and scroll, in both menus`() {
+        show(modern = true)
+        assertEquals(48f, compose.onNode(isFocused()).getUnclippedBoundsInRoot().run { right - left }.value, 0.5f)
+        repeat(30) { press(Key.DirectionDown) }
+        icon("Search Settings")
+        assertEquals(48f, compose.onNode(isFocused()).getUnclippedBoundsInRoot().run { right - left }.value, 0.5f)
+    }
+
+    @Test fun `the pages keep the menu's order, between what matters most and the rest, and apps go away`() {
+        val entries = popOutEntries(testMenu(), visible)
+        assertEquals(
+            listOf("SHARING", "APPEARANCE", "PLAYBACK", "CONTENT_DISCOVERY", "home", "discover", "search", "library", "apps", "calendar", "livetv", "sports", "youtube", "music"),
+            entries.filter { it.app == null }.map { it.id }.take(14)
+        )
+        assertTrue(entries.single { it.app != null }.id, !entries.single { it.app != null }.added)
+        val left = visible.filter { c -> entries.none { it.id == popOutEntryOf(c) } }
+        assertEquals("every part of Settings has an icon", listOf(SettingsCategory.SEARCH), left)
+        assertEquals("every page has one", SideMenuPages.DEFAULT_ORDER.toSet(), entries.mapNotNull { it.page }.toSet())
+        SideMenuPages.DEFAULT_ORDER.forEach { assertTrue(it, SidebarPageMenuRequest.routeOf(it) != null) }
+        show()
+        compose.onAllNodesWithContentDescriptionSpotify().assertCountEquals(0)
+    }
+
+    private fun androidx.compose.ui.test.SemanticsNodeInteractionsProvider.onAllNodesWithContentDescriptionSpotify() = onAllNodes(hasContentDescription("Spotify"))
+
     @Test fun `the rows with the longest names fit in it`() {
-        show("Sports") { first ->
-            PanelSwitch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), true, Modifier.focusRequester(first)) {}
-            PanelSwitch(stringResource(R.string.iptv_settings_skip_commercials), false) {}
+        show { _, first ->
+            Column { HomeRows(LayoutSettingsUiState(), first, canReorder = true, onOpen = {}, onEvent = {}) }
+            PanelSwitch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), true) {}
             PanelSwitch(stringResource(R.string.iptv_dvr_auto_skip), false, note = R.string.panel_note_auto_skip) {}
             PanelSwitch(stringResource(R.string.iptv_settings_play_straight_from_my_provider), false, note = R.string.panel_note_play_direct) {}
             PanelSwitch(stringResource(R.string.sportsui_sx_t_scoring_alerts_for_my_teams), true) {}
         }
+        press(Key.DirectionRight)
         compose.assertNothingCutOff { settle() }
     }
 
     @Test fun `a menu opened from it has ordinary rows`() {
         var narrow = true
-        show { first ->
+        show { _, first ->
             PanelRow("Opens On", Modifier.focusRequester(first), "Guide") {}
             NuvioMenuDialog("Pick One", onDismiss = {}) { narrow = LocalNarrowMenu.current }
         }
         assertEquals(false, narrow)
-    }
-
-    @Test fun `every page of the menu has a route, and only Search and Library have no settings`() {
-        PAGES_WITH_SETTINGS.forEach { assertTrue(it, SidebarPageMenuRequest.routeOf(it) != null) }
-        assertEquals(setOf(SideMenuPages.SEARCH, SideMenuPages.LIBRARY), SideMenuPages.DEFAULT_ORDER.toSet() - PAGES_WITH_SETTINGS)
     }
 }

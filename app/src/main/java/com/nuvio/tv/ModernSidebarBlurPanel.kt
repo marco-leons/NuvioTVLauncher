@@ -278,7 +278,7 @@ internal fun ModernSidebarBlurPanel(
 }
 
 @Composable
-private fun SidebarNavigationItem(
+internal fun SidebarNavigationItem(
     label: String,
     iconRes: Int?,
     icon: ImageVector?,
@@ -295,6 +295,8 @@ private fun SidebarNavigationItem(
     badge: Boolean = false,
     trailingIcon: ImageVector? = null,
     onLongClick: (() -> Unit)? = null,
+    /** Without its name: the settings stand beside it (SidebarSettingsPanel.kt). */
+    iconOnly: Boolean = false,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -381,8 +383,9 @@ private fun SidebarNavigationItem(
                     this.selected = selected
                 }
                 .fillMaxWidth()
-                .padding(horizontal = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = 7.dp), // Slimmer items, so every page fits in the one menu
-            verticalAlignment = Alignment.CenterVertically
+                .padding(horizontal = if (iconOnly) 0.dp else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = 7.dp), // Slimmer items, so every page fits in the one menu
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = if (iconOnly) Arrangement.Center else Arrangement.Start
         ) {
         Box(
             modifier = Modifier
@@ -439,6 +442,7 @@ private fun SidebarNavigationItem(
             // This app is playing (the dot fades in and out).
             com.nuvio.tv.ui.components.SidebarPlayingDot(visible = !badge && nowPlaying, color = accentColor, modifier = Modifier.align(Alignment.TopEnd))
         }
+        if (iconOnly) return@Row
         Spacer(modifier = Modifier.width(SidebarContentGap))
 
         // Every label the same size, small enough for all of them to fit (see

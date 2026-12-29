@@ -178,9 +178,7 @@ private fun NavGraphBuilder.rootComposable(
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        // Settings has its own side menu at the edge (SettingsMenu.kt)
-        val ownMenu = route == Screen.Settings.route && com.nuvio.tv.ui.screens.settings.settingsHaveOwnMenu()
-        PageBesideMenu(if (ownMenu) 0.dp else insetForMargin(LocalRootContentInset.current, margin)) {
+        PageBesideMenu(insetForMargin(LocalRootContentInset.current, margin)) {
             com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             WithPageCards(route) { content(backStackEntry) }
         }
@@ -1183,6 +1181,14 @@ private fun PlaybackNavHost(
         }
 
         rootComposable(Screen.Settings.route, margin = PAGE_START_MARGIN) {
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+                // A TV has them in the side menu; this is a back stack kept from before.
+                androidx.compose.runtime.LaunchedEffect(Unit) {
+                    if (!navController.popBackStack()) navController.navigate(Screen.Home.route) { popUpTo(Screen.Settings.route) { inclusive = true } }
+                    com.nuvio.tv.launcher.SettingsCategoryLaunch.openInMenu()
+                }
+                return@rootComposable
+            }
             // Fork: a profile the primary profile locked needs its PIN first (SettingsLockGate.kt).
             SettingsTheme { com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = {
                 if (!navController.popBackStack()) navController.navigate(Screen.Home.route)

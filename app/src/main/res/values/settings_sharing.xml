@@ -721,5 +721,6 @@
     <string name="sharing_sec_subtitle_look">Subtitle look</string>
     <string name="sharing_f_live_search_start_guide">Search tab from the guide</string>
     <string name="sharing_f_live_search_start_ondemand">Search tab from On Demand</string>
+    <string name="sharing_f_live_search_places_off">Sources left out of search</string>
     <string name="sharing_f_live_search_everything_catalog">Everything includes movies &amp; shows</string>
 </resources>

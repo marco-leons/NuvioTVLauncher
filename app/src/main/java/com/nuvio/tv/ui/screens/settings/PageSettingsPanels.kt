@@ -102,7 +102,7 @@ internal fun PageSettingsPanel(title: String, onClose: () -> Unit, onAll: () -> 
 internal fun PanelSwitch(label: String, on: Boolean, modifier: Modifier = Modifier, @StringRes note: Int? = null, onClick: () -> Unit) = NuvioMenuRow(
     label, onClick = onClick, modifier = modifier,
     value = stringResource(if (on) R.string.launcher_settings_on else R.string.launcher_settings_off),
-    description = if (note != null && LocalNarrowMenu.current) stringResource(note) else null,
+    hint = note?.let { stringResource(it) }, leading = rowIcon(label),
 )
 
 /** A row of a page's panel with a [value] to choose (under its name in the narrow one), or one that opens something ([note]: see [PanelSwitch]). */
@@ -112,7 +112,8 @@ internal fun PanelRow(label: String, modifier: Modifier = Modifier, value: Strin
     NuvioMenuRow(
         label, onClick = onClick, modifier = modifier,
         value = value.takeUnless { narrow },
-        description = if (narrow) value ?: note?.let { stringResource(it) } else null,
+        description = value.takeIf { narrow },
+        hint = note?.let { stringResource(it) }, leading = rowIcon(label),
     )
 }
 
