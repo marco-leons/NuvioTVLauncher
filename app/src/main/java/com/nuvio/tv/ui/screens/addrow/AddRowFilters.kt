@@ -51,6 +51,7 @@ import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioChoice
 import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.screens.addon.RowOffer
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.time.LocalDate
 import java.util.Locale
@@ -86,6 +87,19 @@ internal fun AddOwnFilters(viewModel: AddRowViewModel) {
     val name = names.title
     val onHome = AddRowViewModel.filterRow(filter, name).sourceKey in added
 
+    val edit = LocalRowPreview.current
+    val source = stringResource(R.string.add_row_own_rows)
+    if (edit != null) LaunchedEffect(state, name, onHome) {
+        edit.offer(if (onHome) null else RowOffer(name, source, state.items.mapNotNull { it.poster }, add = { viewModel.toggleFilter(name) }))
+    }
+    val addButton: @Composable () -> Unit = {
+        NuvioActionButton(
+            stringResource(if (onHome) R.string.add_row_remove else R.string.add_row_add),
+            onClick = { viewModel.toggleFilter(name) },
+            icon = if (onHome) Icons.Filled.Check else Icons.Filled.Add,
+            primary = !onHome
+        )
+    }
     Column(
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(NuvioTheme.spacing.sm),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
@@ -118,24 +132,27 @@ internal fun AddOwnFilters(viewModel: AddRowViewModel) {
             FilterButton(stringResource(R.string.add_row_filter_sort), HomeRowSort.entries.map { it to sortName(it) }, filter.sort) {
                 viewModel.setFilter(filter.copy(sort = it))
             }
+            if (edit != null) addButton()
+        }
+        if (edit != null) { // Home itself shows what the filters give.
+            if (state.failed || (state.items.isEmpty() && !state.loading)) PreviewNote(state)
+            return@Column
         }
         Text(name, style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary)
         Preview(state)
-        NuvioActionButton(
-            stringResource(if (onHome) R.string.add_row_remove else R.string.add_row_add),
-            onClick = { viewModel.toggleFilter(name) },
-            icon = if (onHome) Icons.Filled.Check else Icons.Filled.Add,
-            primary = !onHome
-        )
+        addButton()
     }
 }
 
 @Composable
+private fun PreviewNote(state: AddRowPreview) = Text(
+    stringResource(if (state.failed) R.string.add_row_failed_sub else R.string.add_row_preview_empty),
+    style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
+)
+
+@Composable
 private fun Preview(state: AddRowPreview) = Box(Modifier.fillMaxWidth().height(PREVIEW_HEIGHT), contentAlignment = Alignment.Center) {
-    if (state.items.isEmpty() && !state.loading) Text(
-        stringResource(if (state.failed) R.string.add_row_failed_sub else R.string.add_row_preview_empty),
-        style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary
-    )
+    if (state.items.isEmpty() && !state.loading) PreviewNote(state)
     LazyRow(
         Modifier.fillMaxSize().alpha(if (state.loading) STALE else 1f),
         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs),

@@ -6,6 +6,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
@@ -22,6 +23,8 @@ import com.nuvio.tv.data.local.DiscoverMixStore
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.addon.EditHomeMenuRow
+import com.nuvio.tv.ui.screens.addon.LocalEditHome
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -97,7 +100,15 @@ internal fun HomeMixMenu(
 internal fun homeMixMenu(onOpen: (String, String) -> Unit): (String, String) -> Unit {
     val viewModel: HomeMixMenuViewModel = hiltViewModel()
     var target by remember { mutableStateOf<HomeMixTarget?>(null) }
+    var plain by remember { mutableStateOf<Pair<String, String>?>(null) }
+    val mayEdit by rememberUpdatedState(LocalEditHome.current != null)
     val scope = rememberCoroutineScope()
+    plain?.let { (collectionId, folderId) ->
+        NuvioMenuDialog(title = stringResource(R.string.nav_home), onDismiss = { plain = null }) {
+            NuvioMenuRow(stringResource(R.string.discover_mixes_menu_open), onClick = { plain = null; onOpen(collectionId, folderId) })
+            EditHomeMenuRow(onDismiss = { plain = null })
+        }
+    }
     target?.let { held ->
         HomeMixMenu(
             target = held,
@@ -117,6 +128,11 @@ internal fun homeMixMenu(onOpen: (String, String) -> Unit): (String, String) -> 
         )
     }
     return remember(viewModel) {
-        { collectionId, folderId -> scope.launch { target = viewModel.target(collectionId, folderId) } }
+        { collectionId, folderId -> 
+            scope.launch {
+                target = viewModel.target(collectionId, folderId)
+                if (target == null && mayEdit) plain = collectionId to folderId
+            }
+         }
     }
 }

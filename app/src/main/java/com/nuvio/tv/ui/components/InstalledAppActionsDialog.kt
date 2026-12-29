@@ -25,6 +25,7 @@ import com.nuvio.tv.ui.screens.home.HomeGearPins
 import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.ui.screens.addon.EditHomeMenuRow
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.textBoxKeys
 
@@ -112,6 +113,7 @@ fun InstalledAppActionsDialog(
         if (iconChooser != null) NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
         if (canChangeBackground) NuvioMenuRow(stringResource(R.string.app_action_change_background), onClick = { choosingBackground = true })
         NuvioMenuRow(stringResource(R.string.app_action_info), onClick = { onDismiss(); onAppInfo() })
+        EditHomeMenuRow(onDismiss)
     }
 }
 

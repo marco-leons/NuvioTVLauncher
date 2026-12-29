@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.addrow
 
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -50,10 +51,13 @@ import com.nuvio.tv.ui.components.NuvioTabRow
 import com.nuvio.tv.ui.components.TabLine
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
 import com.nuvio.tv.ui.screens.addon.CatalogOrderViewModel
+import com.nuvio.tv.ui.screens.addon.EditHomeViewModel
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.DiscoverPickerViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
+
+private const val SUGGESTED = 8
 
 /** A line of small tabs over a page's cards, scrolling when they don't fit. */
 @Composable
@@ -77,7 +81,7 @@ internal fun AddDiscoverRows(viewModel: AddRowViewModel, slices: DiscoverPickerV
     val line = stringResource(R.string.nav_discover)
     AddRowGrid {
         items(state.tiles, key = { it.id }) { tile ->
-            AddRowCard(tile.title, line, listOfNotNull(tile.cover ?: tile.fallback), tile.id in saved, onClick = { viewModel.toggleSlice(tile.id) })
+            AddRowCard(tile.title, line, listOfNotNull(tile.cover ?: tile.fallback), tile.id in saved, load = { viewModel.slicePosters(tile.id) }, onClick = { viewModel.toggleSlice(tile.id) })
         }
     }
 }
@@ -88,11 +92,15 @@ internal fun AddPublicLists(viewModel: AddRowViewModel, toPageName: () -> Unit) 
     val state by viewModel.publicLists.collectAsState()
     val site by viewModel.site.collectAsState()
     val added by viewModel.added.collectAsState()
-    AddRowSearch(state.query, stringResource(R.string.add_row_search_lists)) { viewModel.findLists(it) }
-    AddRowTabs(
-        listOf<Pair<PublicListSite?, String>>(null to stringResource(R.string.add_row_all_sites)) + PublicListSite.entries.map { it to it.label },
-        site, viewModel::pickSite
-    )
+    val search: @Composable (Modifier) -> Unit = { AddRowSearch(state.query, stringResource(R.string.add_row_search_lists), it) { text -> viewModel.findLists(text) } }
+    val sites: @Composable () -> Unit = {
+        AddRowTabs(
+            listOf<Pair<PublicListSite?, String>>(null to stringResource(R.string.add_row_all_sites)) + PublicListSite.entries.map { it to it.label },
+            site, viewModel::pickSite
+        )
+    }
+    if (LocalRowPreview.current != null) Row(verticalAlignment = Alignment.CenterVertically) { search(Modifier.weight(1f)); sites() }
+    else { search(Modifier.fillMaxWidth()); sites() }
     AddRowResults(state, onRetry = { toPageName(); viewModel.findLists(state.query, now = true) }) {
         listCards(state.cards, added, viewModel)
     }
@@ -100,7 +108,10 @@ internal fun AddPublicLists(viewModel: AddRowViewModel, toPageName: () -> Unit) 
 
 /** The collections the viewer made, the packs others share, and film series. */
 @Composable
-internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewModel, packs: CollectionPacksViewModel, toPageName: () -> Unit) = AddRowPageColumn {
+internal fun AddCollections(
+    viewModel: AddRowViewModel, order: CatalogOrderViewModel, edit: EditHomeViewModel, packs: CollectionPacksViewModel, toPageName: () -> Unit
+) = AddRowPageColumn {
+    val pictures by edit.pictures.collectAsState()
     LaunchedEffect(Unit) { viewModel.openSeries(); packs.open() }
     var openPack by rememberSaveable { mutableStateOf<CollectionPack?>(null) }
     var closed by remember { mutableStateOf<CollectionPack?>(null) }
@@ -119,14 +130,14 @@ internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewM
     val yours = stringResource(R.string.add_row_your_collections)
     val shared = stringResource(R.string.add_row_packs)
     val series = stringResource(R.string.add_row_film_series)
-    AddRowSearch(state.query, stringResource(R.string.add_row_search_series)) { viewModel.findSeries(it) }
+    AddRowSearch(state.query, stringResource(R.string.add_row_search_series), Modifier.fillMaxWidth()) { viewModel.findSeries(it) }
     val searching = state.query.isNotBlank()
     if (searching && state.cards.isEmpty()) AddRowResults(state, onRetry = { toPageName(); viewModel.findSeries(state.query, now = true) }) {}
     else AddRowGrid(state = grid) {
         if (!searching) {
             if (own.isNotEmpty()) {
                 heading(yours)
-                homeItems(own, order)
+                homeItems(own, order, pictures, edit)
             }
             heading(shared)
             packCards(packStates, closed, card, onOpen = { toPageName(); openPack = it }, onRetry = packs::open)
@@ -138,7 +149,8 @@ internal fun AddCollections(viewModel: AddRowViewModel, order: CatalogOrderViewM
 
 /** The catalogs of the viewer's add-ons: on Home, or left off it. */
 @Composable
-internal fun AddAddonRows(order: CatalogOrderViewModel) {
+internal fun AddAddonRows(order: CatalogOrderViewModel, edit: EditHomeViewModel) {
+    val pictures by edit.pictures.collectAsState()
     val home by order.uiState.collectAsState()
     val byAddon = remember(home.items) { home.items.filter { it.isAddonCatalog }.groupBy { it.addonName } }
     when {
@@ -147,9 +159,39 @@ internal fun AddAddonRows(order: CatalogOrderViewModel) {
         else -> AddRowGrid {
             byAddon.forEach { (addon, items) ->
                 heading(addon)
-                homeItems(items, order)
+                homeItems(items, order, pictures, edit)
             }
         }
+    }
+}
+
+/** What isn't on Home now of the rows it came with, and a few to start with. */
+@Composable
+internal fun AddForYou(viewModel: AddRowViewModel, slices: DiscoverPickerViewModel, order: CatalogOrderViewModel, edit: EditHomeViewModel) {
+    LaunchedEffect(Unit) { viewModel.openLists(); slices.followAppLanguage() }
+    val pictures by edit.pictures.collectAsState()
+    val home by order.uiState.collectAsState()
+    val off = remember(home.items) { home.items.filter { it.isDisabled && !it.isAddonCatalog && !it.isOwnCollection } }
+    val tiles by slices.state.collectAsStateWithLifecycle()
+    val saved by viewModel.savedSlices.collectAsState()
+    val lists by viewModel.publicLists.collectAsState()
+    val added by viewModel.added.collectAsState()
+    val notHere = stringResource(R.string.edit_home_not_on_home)
+    val suggestions = stringResource(R.string.edit_home_suggestions)
+    val discover = stringResource(R.string.nav_discover)
+    AddRowGrid {
+        if (off.isNotEmpty()) {
+            heading(notHere)
+            homeItems(off, order, pictures, edit)
+            heading(suggestions)
+        }
+        items(tiles.tiles.take(SUGGESTED), key = { it.id }) { tile ->
+            AddRowCard(
+                tile.title, discover, listOfNotNull(tile.cover ?: tile.fallback), tile.id in saved,
+                load = { viewModel.slicePosters(tile.id) }, onClick = { viewModel.toggleSlice(tile.id) }
+            )
+        }
+        if (lists.query.isBlank()) listCards(lists.cards.take(SUGGESTED), added, viewModel)
     }
 }
 
@@ -166,8 +208,8 @@ internal fun AddOwnRows(section: HomeRowSection, viewModel: HomeRowsSetupViewMod
 }
 
 @Composable
-private fun AddRowSearch(query: String, hint: String, onQuery: (String) -> Unit) =
-    NuvioTextField(query, onQuery, Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xs), placeholder = hint)
+private fun AddRowSearch(query: String, hint: String, modifier: Modifier, onQuery: (String) -> Unit) =
+    NuvioTextField(query, onQuery, modifier.padding(horizontal = NuvioTheme.spacing.xs), placeholder = hint)
 
 @Composable
 private fun AddRowResults(state: AddRowCards, onRetry: () -> Unit, cards: LazyGridScope.() -> Unit) = when {
@@ -178,12 +220,13 @@ private fun AddRowResults(state: AddRowCards, onRetry: () -> Unit, cards: LazyGr
 
 private fun LazyGridScope.listCards(cards: List<PublicListCard>, added: Set<String>, viewModel: AddRowViewModel) =
     items(cards, key = { it.row.sourceKey }) { card ->
-        AddRowCard(card.row.name, card.line, card.pictures, card.row.sourceKey in added, onClick = { viewModel.toggle(card.row) })
+        AddRowCard(card.row.name, card.line, card.pictures, card.row.sourceKey in added, load = { viewModel.posters(card.row) }, onClick = { viewModel.toggle(card.row) })
     }
 
-private fun LazyGridScope.homeItems(items: List<CatalogOrderItem>, order: CatalogOrderViewModel) =
+private fun LazyGridScope.homeItems(items: List<CatalogOrderItem>, order: CatalogOrderViewModel, pictures: Map<String, List<String>>, edit: EditHomeViewModel) =
     items(items, key = { "home:" + it.key }) { item ->
-        AddRowCard(item.catalogName, item.addonName, emptyList(), !item.isDisabled, onClick = { order.toggleCatalogEnabled(item.disableKey) })
+        LaunchedEffect(item.key) { edit.wantPictures(item) }
+        AddRowCard(item.catalogName, item.addonName, pictures[item.key].orEmpty(), !item.isDisabled, onClick = { order.toggleCatalogEnabled(item.disableKey) })
     }
 
 private fun LazyGridScope.heading(text: String) = item(key = "h:$text", span = { GridItemSpan(maxLineSpan) }) { NuvioGroupHeading(text) }

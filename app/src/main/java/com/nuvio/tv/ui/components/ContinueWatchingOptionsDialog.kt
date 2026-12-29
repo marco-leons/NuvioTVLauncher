@@ -10,6 +10,7 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.domain.model.isSeriesLikeType
+import com.nuvio.tv.ui.screens.addon.EditHomeMenuRow
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
 import com.nuvio.tv.ui.screens.home.canMarkWatched
@@ -80,5 +81,6 @@ fun ContinueWatchingOptionsDialog(
             WatchQueueLine(remember(it) { QueuedTitle.of(it) }, onDone = onDismiss)
             DiscoverAddToMixLine(it, onDone = onDismiss)
         }
+        EditHomeMenuRow(onDismiss)
     }
 }

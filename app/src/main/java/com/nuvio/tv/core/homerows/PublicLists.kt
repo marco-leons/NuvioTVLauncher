@@ -82,7 +82,7 @@ class PublicLists @Inject constructor(
                     PublicListCard(link.copy(name = (list.title ?: TMDB).take(HOME_ROW_NAME_LIMIT)), TMDB, emptyList())
                 }
                 HomeListKind.TMDB_COLLECTION -> series(link.listId.toInt())
-                HomeListKind.FILTER -> null
+                HomeListKind.FILTER, HomeListKind.COMBINED -> null
             }
         }.getOrNull()
     }

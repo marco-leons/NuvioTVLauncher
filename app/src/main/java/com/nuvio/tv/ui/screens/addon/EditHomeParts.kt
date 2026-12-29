@@ -8,15 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Reorder
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,25 +24,23 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
-import coil3.compose.AsyncImage
 import com.nuvio.tv.R
-import com.nuvio.tv.core.image.sizedHomeArtworkUrl
+import com.nuvio.tv.core.homerows.HomeListRow
+import com.nuvio.tv.core.homerows.HomeRowShuffle
+import com.nuvio.tv.core.homerows.combinedWith
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rowDragHandle
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -55,58 +49,96 @@ import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
-import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-private const val PICTURE_WIDTH = 200
 private const val NAME_MOST = 80
-private val PICTURE_HEIGHT = 66.dp
 
-/** The first posters of a row, so it is recognised at a glance; none on a phone, where the name needs the room. */
+/** What can be done with a row in Edit Home besides moving it; null for what this row has no use for. */
+internal class RowActions(
+    val add: () -> Unit,
+    val remove: () -> Unit,
+    val rename: (() -> Unit)?,
+    val shuffle: (() -> Unit)?,
+    val combine: (() -> Unit)?,
+    val takeApart: (() -> Unit)?,
+    val options: (() -> Unit)?,
+    val sortApps: (() -> Unit)?
+) {
+    /** Behind More on a TV, in the order they stand there. */
+    val more: List<Pair<Int, () -> Unit>>
+        get() = listOf(
+            R.string.edit_home_rename to rename,
+            R.string.arrange_home_shuffle to shuffle,
+            R.string.edit_home_combine to combine,
+            R.string.edit_home_take_apart to takeApart,
+            R.string.arrange_home_sort_apps to sortApps,
+            R.string.edit_home_options to options
+        ).mapNotNull { (label, act) -> act?.let { label to it } }
+}
+
+/** All of it in one menu, for a finger. */
 @Composable
-internal fun RowPictures(pictures: List<String>) {
-    if (pictures.isEmpty() || rememberIsCompact()) return
-    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-        pictures.forEach { picture ->
-            AsyncImage(
-                model = sizedHomeArtworkUrl(picture, PICTURE_WIDTH),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.height(PICTURE_HEIGHT).aspectRatio(2f / 3f).clip(RoundedCornerShape(NuvioTheme.radii.xs))
-            )
-        }
+internal fun RowMenu(item: CatalogOrderItem, actions: RowActions, onDismiss: () -> Unit) {
+    val rows = listOf(R.string.edit_home_add_below to actions.add) + actions.more + (R.string.edit_home_remove to actions.remove)
+    NuvioMenuDialog(title = item.catalogName, onDismiss = onDismiss) {
+        rows.forEach { (label, act) -> NuvioMenuRow(stringResource(label), onClick = { onDismiss(); act() }) }
     }
 }
 
-/** The room of the three dots on a row without them, so its pictures stand under those of the other rows. */
+/** How often a row from lists or filters gets a new order. */
 @Composable
-internal fun NoRowMenu() = NuvioRowButton(onClick = {}, modifier = Modifier.alpha(0f).focusProperties { canFocus = false }.clearAndSetSemantics {}, enabled = false) {
-    Icon(Icons.Default.MoreVert, contentDescription = null)
-}
+internal fun ShuffleRowMenu(row: HomeListRow, onPick: (HomeRowShuffle?) -> Unit, onDismiss: () -> Unit) = NuvioChoiceMenu(
+    title = stringResource(R.string.arrange_home_shuffle),
+    choices = listOf(
+        NuvioChoice<HomeRowShuffle?>(null, stringResource(R.string.launcher_settings_off)),
+        NuvioChoice(HomeRowShuffle.DAILY, stringResource(R.string.arrange_home_shuffle_daily)),
+        NuvioChoice(HomeRowShuffle.WEEKLY, stringResource(R.string.arrange_home_shuffle_weekly))
+    ),
+    selected = row.shuffle,
+    onPick = { onPick(it); onDismiss() },
+    onDismiss = onDismiss
+)
 
-/** What can be done with a row besides moving it and turning it off; null for a row with nothing more. */
-internal class RowActions(val options: (() -> Unit)?, val rename: (() -> Unit)?, val sortApps: (() -> Unit)?, val remove: (() -> Unit)?) {
-    val any: Boolean get() = listOf(options, rename, sortApps, remove).any { it != null }
-}
-
+/** The other rows from lists and filters that fit in [row]; the one picked goes into it. */
 @Composable
-internal fun RowMenu(item: CatalogOrderItem, actions: RowActions, onDismiss: () -> Unit) {
+internal fun CombineRowMenu(row: HomeListRow, rows: List<HomeListRow>, onPick: (HomeListRow) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
-    val rows = listOf(
-        R.string.home_rows_edit to actions.options,
-        R.string.arrange_home_sort_apps to actions.sortApps,
-        R.string.arrange_home_rename to actions.rename,
-        R.string.add_row_remove to actions.remove
-    ).filter { it.second != null }
+    val others = remember(row, rows) { rows.filter { it.id != row.id && row.combinedWith(it) != null } }
     LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
-    NuvioMenuDialog(title = item.catalogName, onDismiss = onDismiss) {
-        rows.forEachIndexed { index, (label, act) ->
-            NuvioMenuRow(
-                stringResource(label),
-                onClick = { onDismiss(); act?.invoke() },
-                modifier = if (index == 0) Modifier.focusRequester(first) else Modifier
-            )
+    NuvioMenuDialog(
+        title = row.name,
+        subtitle = stringResource(if (others.isEmpty()) R.string.arrange_home_combine_none else R.string.arrange_home_combine_sub),
+        onDismiss = onDismiss
+    ) {
+        others.forEachIndexed { index, other ->
+            NuvioMenuRow(other.name, onClick = { onPick(other); onDismiss() }, modifier = if (index == 0) Modifier.focusRequester(first) else Modifier)
         }
+        if (others.isEmpty()) NuvioMenuRow(stringResource(R.string.action_close), onClick = onDismiss, modifier = Modifier.focusRequester(first))
+    }
+}
+
+/** What applies to all of Home's rows, seldom changed: behind the three dots at the top. */
+@Composable
+internal fun EditHomeMore(
+    followAddons: Boolean,
+    liveRowShown: Boolean,
+    onToggleFollowAddons: () -> Unit,
+    onLiveRow: () -> Unit,
+    onNames: () -> Unit,
+    onCollections: () -> Unit,
+    onDismiss: () -> Unit
+) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
+    @Composable fun state(on: Boolean) = stringResource(if (on) R.string.launcher_settings_on else R.string.launcher_settings_off)
+    NuvioMenuDialog(title = stringResource(R.string.arrange_home_more), onDismiss = onDismiss) {
+        NuvioMenuRow(
+            stringResource(R.string.catalog_order_follow_addons), onClick = onToggleFollowAddons, modifier = Modifier.focusRequester(first),
+            value = state(followAddons), description = stringResource(R.string.catalog_order_follow_addons_desc)
+        )
+        NuvioMenuRow(stringResource(R.string.settings_home_live_row), onClick = { onDismiss(); onLiveRow() }, value = state(liveRowShown))
+        NuvioMenuRow(stringResource(R.string.settings_home_row_names), onClick = { onDismiss(); onNames() })
+        NuvioMenuRow(stringResource(R.string.collections_card_title), onClick = { onDismiss(); onCollections() })
     }
 }
 
@@ -127,7 +159,7 @@ internal data class SortName(val key: String, val name: String, val detail: Stri
 
 /** The Apps row opened: its apps in Home's order, moved like the rows. Each step is kept at once; Back while moving puts the app back. */
 @Composable
-internal fun SortAppsPage(viewModel: ArrangeHomeViewModel, onBack: () -> Unit) {
+internal fun SortAppsPage(viewModel: EditHomeViewModel, onBack: () -> Unit) {
     val apps by viewModel.apps.collectAsState()
     var moving by remember { mutableStateOf<String?>(null) }
     var from by remember { mutableIntStateOf(0) }
@@ -175,7 +207,7 @@ internal fun SortNames(
         onMoveBy = onMoveBy,
         onConfirmMove = { onDrop() },
         onCancelMove = onCancel,
-        modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll),
+        modifier = Modifier.fillMaxSize(),
         scrollState = scroll,
         rowSpacing = NuvioTheme.spacing.md,
         contentPadding = padding,

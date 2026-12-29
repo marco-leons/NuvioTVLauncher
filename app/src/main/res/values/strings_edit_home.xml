@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="edit_home_title">Edit Home</string>
+    <string name="edit_home_add">Add a Row</string>
+    <string name="edit_home_add_end">Add a Row at the End</string>
+    <string name="edit_home_add_here">Add Here</string>
+    <string name="edit_home_undo">Undo</string>
+    <string name="edit_home_move">Move</string>
+    <string name="edit_home_drop">Drop Here</string>
+    <string name="edit_home_add_below">Add Below</string>
+    <string name="edit_home_remove">Remove</string>
+    <string name="edit_home_row_more">More</string>
+    <string name="edit_home_rename">Rename</string>
+    <string name="edit_home_combine">Combine</string>
+    <string name="edit_home_take_apart">Take Apart</string>
+    <string name="edit_home_options">Row Options</string>
+    <!-- Under the title. %1$s is a row's name -->
+    <plurals name="edit_home_rows">
+        <item quantity="one">%1$d row</item>
+        <item quantity="other">%1$d rows</item>
+    </plurals>
+    <string name="edit_home_moving">Moving %1$s</string>
+    <string name="edit_home_adding_below">Adding below %1$s</string>
+    <string name="edit_home_adding_top">Adding at the top</string>
+    <string name="edit_home_adding_end">Adding at the end</string>
+    <string name="edit_home_removed">%1$s is removed</string>
+    <string name="edit_home_empty">There are no rows on Home yet. Add the first one.</string>
+    <!-- Where a row stands: 3 of 8 -->
+    <string name="edit_home_place">Place %1$d of %2$d</string>
+    <string name="edit_home_gap">The new row comes here</string>
+    <string name="edit_home_preview">Preview, not added yet</string>
+    <string name="edit_home_for_you">For You</string>
+    <string name="edit_home_not_on_home">Not on Home Now</string>
+    <string name="edit_home_suggestions">Suggestions</string>
+    <!-- What a key does: the first is the key's name -->
+    <string name="edit_home_key_ok">OK</string>
+    <string name="edit_home_key_back">Back</string>
+    <string name="edit_home_key_up_down">Up and down</string>
+    <string name="edit_home_key_hold_up">Hold up</string>
+    <string name="edit_home_key_sides">Left and right</string>
+    <string name="edit_home_hint_drop">Drop it here</string>
+    <string name="edit_home_hint_move">Move it</string>
+    <string name="edit_home_hint_top">To the top</string>
+    <string name="edit_home_hint_put_back">Put it back</string>
+    <string name="edit_home_hint_rows">Next row</string>
+    <string name="edit_home_hint_buttons">Other buttons</string>
+    <string name="edit_home_hint_pick">Choose</string>
+    <string name="arrange_home_shuffle">Shuffle</string>
+    <string name="arrange_home_shuffle_daily">Every Day</string>
+    <string name="arrange_home_shuffle_weekly">Every Week</string>
+    <string name="arrange_home_combine_sub">Its titles go into this row, and that row goes away. You can take them apart again.</string>
+    <string name="arrange_home_combine_none">Add another list or your own filters first.</string>
+</resources>

@@ -11,6 +11,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.player.QueuedTitle
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.DiscoverTitle
+import com.nuvio.tv.ui.screens.addon.EditHomeMenuRow
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.components.WatchQueueLine
@@ -62,5 +63,6 @@ internal fun HomePosterOptionsDialog(
             DiscoverAddToMixLine(it, onDone = onDismiss)
             DiscoverPosterRateLine(DiscoverTitle(it.id, it.apiType, it.name, it.poster), addonBaseUrl = discoverAddonBaseUrl, onDone = onDismiss)
         }
+        EditHomeMenuRow(onDismiss)
     }
 }

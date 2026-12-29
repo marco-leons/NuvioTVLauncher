@@ -79,7 +79,7 @@ class CollectionPacks @Inject constructor(
         val new = wanted.filterNot { it.id in here }
         if (new.isEmpty()) return
         collections.setCollections(collections.getCurrentCollections() + new)
-        new.asReversed().forEach { place.putFirst(homeKey(it)) }
+        place.putNew(new.map(::homeKey))
         syncService.triggerPush()
     }
 

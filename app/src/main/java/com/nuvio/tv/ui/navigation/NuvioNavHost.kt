@@ -56,7 +56,9 @@ import com.nuvio.tv.ui.screens.CatalogSeeAllScreen
 import com.nuvio.tv.ui.screens.LayoutSelectionScreen
 import com.nuvio.tv.ui.screens.home.HomeScreen
 import com.nuvio.tv.ui.screens.addon.AddonManagerScreen
-import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
+import com.nuvio.tv.ui.screens.addon.EditHomeOnHome
+import com.nuvio.tv.ui.screens.addon.EditHomeScreen
+import com.nuvio.tv.ui.screens.addon.EditHomeStart
 import com.nuvio.tv.ui.screens.library.LibraryScreen
 import com.nuvio.tv.ui.screens.party.PartyScreen
 import com.nuvio.tv.ui.screens.plugin.PluginScreen
@@ -538,7 +540,7 @@ private fun PlaybackNavHost(
                     openMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } }
                 )
             ) {
-            com.nuvio.tv.ui.screens.home.HomeSizeScope {
+            EditHomeOnHome(onOpen = { navController.navigate(Screen.CatalogOrder.route) }) { com.nuvio.tv.ui.screens.home.HomeSizeScope {
             HomeScreen(
                 onOpenMusic = {
                     // Same options as the side menu, so the menu's Home (and Back) works from Music.
@@ -640,7 +642,7 @@ private fun PlaybackNavHost(
                     openHomeFolder(navController, discoverNav, collectionId, folderId)
                 }
             )
-            }
+            } }
             }
             }
         }
@@ -1297,15 +1299,11 @@ private fun PlaybackNavHost(
         }
 
         settingsComposable(Screen.CatalogOrder.route) {
-            CatalogOrderScreen(
-                onBackPress = { navController.popBackStack() },
-                onAddRow = { navController.navigate(Screen.AddRow.route) },
-                onNavigateToCollections = { navController.navigate(Screen.Collections.route) }
+            EditHomeScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
+                startAt = androidx.compose.runtime.remember { EditHomeStart.take() }
             )
-        }
-
-        settingsComposable(Screen.AddRow.route) {
-            com.nuvio.tv.ui.screens.addrow.AddRowScreen(onBack = { navController.popBackStack() })
         }
 
         settingsComposable(Screen.Collections.route) {

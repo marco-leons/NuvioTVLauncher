@@ -401,6 +401,10 @@ class DiscoverCatalogProvider @Inject constructor(
         )
     }
 
+    /** The posters a ready-made row would show, before it is on Home. */
+    suspend fun savedPosters(sliceId: String): List<String> =
+        savedRow(BASE_URL, ADDON_ID, "", CATALOG_SAVED + sliceId, "", 0, "").items.mapNotNull { it.poster }
+
     private suspend fun savedRow(
         addonBaseUrl: String, addonId: String, addonName: String, catalogId: String, catalogName: String, skip: Int,
         posterPattern: String

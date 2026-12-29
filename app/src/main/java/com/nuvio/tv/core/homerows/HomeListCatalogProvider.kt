@@ -38,6 +38,8 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.map
 import java.io.IOException
 import java.time.LocalDate
@@ -50,6 +52,7 @@ internal const val HOME_LIST_PAGE = 20
 data class HomeListPage(val items: List<MetaPreview>, val hasMore: Boolean)
 
 /** Rows from public lists, film series and the viewer's own filters. Nothing is loaded until a row has been added. */
+@OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 @Singleton
 class HomeListCatalogProvider @Inject constructor(
     @ApplicationContext private val appContext: Context,
@@ -61,6 +64,9 @@ class HomeListCatalogProvider @Inject constructor(
     private val folderSupport: Lazy<DiscoverFolderSupport>,
     private val limits: Lazy<RatingLimitGate>
 ) : BuiltInCatalogProvider {
+    private val shuffled = ShuffledRows()
+    private val combined = CombinedRows()
+
     @Volatile
     private var rowKeys: List<String> = emptyList()
 
@@ -71,6 +77,20 @@ class HomeListCatalogProvider @Inject constructor(
 
     override val defaultFirstKeys: List<String>
         get() = rowKeys
+
+    /** Shuffled rows get a new order on another day, and a row that was combined or taken apart other titles. */
+    override val rowChanges: Flow<Unit> = flow {
+        var before: Map<String, Any?>? = null
+        store.rows.flatMapLatest { rows ->
+            homeRowDays(rows.mapNotNullTo(HashSet()) { it.shuffle }).map { today ->
+                rows.associate { it.id to listOf(it.sourceKey, it.shuffle?.since(today)) }
+            }
+        }.collect { now ->
+            // A row that was only added or taken off is loaded or dropped by Home itself.
+            if (before?.any { (id, was) -> id in now && now[id] != was } == true) emit(Unit)
+            before = now
+        }
+    }
 
     override fun handles(baseUrl: String?): Boolean = baseUrl == BASE_URL
 
@@ -137,6 +157,11 @@ class HomeListCatalogProvider @Inject constructor(
 
     /** One page of [row]'s titles, also for a row that isn't kept yet (Add Row's preview). Fails when its list can't be reached. */
     suspend fun load(row: HomeListRow, page: Int = 1): HomeListPage {
+        val order = row.shuffle?.seed(row.sourceKey) ?: return inOrder(row, page)
+        return shuffled.page(row.sourceKey, order, page) { inOrder(row, it) }
+    }
+
+    private suspend fun inOrder(row: HomeListRow, page: Int): HomeListPage {
         val found = when (row.kind) {
             HomeListKind.MDBLIST -> mdbListPage(row, page)
             HomeListKind.TRAKT -> together(
@@ -146,6 +171,7 @@ class HomeListCatalogProvider @Inject constructor(
             HomeListKind.TMDB_COLLECTION ->
                 if (page > 1) HomeListPage(emptyList(), hasMore = false)
                 else together(listOf(tmdb.get().resolve(listSource(row, TmdbCollectionSourceType.COLLECTION)))).inReleaseOrder()
+            HomeListKind.COMBINED -> return combined.page(row, page) { part -> load(part, page) }
             HomeListKind.FILTER -> filterPage(row.filter ?: HomeRowFilter(), row.name, page)
         }
         return found.copy(items = limits.get().keepAllowed(found.items) { it.id to it.apiType })

@@ -66,23 +66,30 @@ class CatalogOrderViewModel @Inject constructor(
     fun enterMoveMode(key: String) {
         val items = _uiState.value.items
         val item = items.firstOrNull { it.key == key } ?: return
-        if (!item.canMove) return
+        // An add-on's catalog can only move once the rows no longer follow the add-ons.
+        if (!item.canMove && !item.isPinnedToTop && _uiState.value.followAddonsOrder) toggleFollowAddonsOrder(false)
+        else if (!item.canMove) return
         moveBaselineItems = items
         draftOrderKeys = items.map { it.key }
         _uiState.update { it.copy(movingKey = key) }
     }
 
+    /** Moves [key] one row on, past the rows that aren't on Home, and returns its place among those that are. */
     fun moveDuringDrag(key: String, direction: Int): Int? {
-        val draft = draftOrderKeys ?: return null
-        val reordered = if (_uiState.value.followAddonsOrder) {
-            reorderCollectionInDraft(draft, key, direction) ?: return null
-        } else {
-            reorderInDraft(draft, key, direction) ?: return null
-        }
-        val toIndex = reordered.indexOf(key)
+        val off = _uiState.value.items.filter { it.isDisabled && it.key != key }.mapTo(HashSet()) { it.key }
+        fun placeIn(order: List<String>) = order.filterNot { it in off }.indexOf(key)
+        var reordered = draftOrderKeys ?: return null
+        val from = placeIn(reordered)
+        do {
+            reordered = if (_uiState.value.followAddonsOrder) {
+                reorderCollectionInDraft(reordered, key, direction) ?: return null
+            } else {
+                reorderInDraft(reordered, key, direction) ?: return null
+            }
+        } while (placeIn(reordered) == from)
         draftOrderKeys = reordered
         applyDraftOrder(reordered)
-        return toIndex.takeIf { it >= 0 }
+        return placeIn(reordered).takeIf { it >= 0 }
     }
 
     fun confirmMove() {
@@ -317,6 +324,8 @@ class CatalogOrderViewModel @Inject constructor(
         }
         viewModelScope.launch {
             withContext(NonCancellable) {
+                // The rows stay as they are seen now.
+                if (!enabled) layoutPreferenceDataStore.setHomeCatalogOrderKeys(flagged.map { it.key })
                 layoutPreferenceDataStore.setFollowAddonsOrder(enabled)
                 homeCatalogSettingsSyncService.triggerPush()
             }
@@ -347,8 +356,9 @@ class CatalogOrderViewModel @Inject constructor(
     }
 
     fun toggleCatalogEnabled(disableKey: String) {
+        val older = _uiState.value.items.firstOrNull { it.disableKey == disableKey }?.legacyDisableKey
         val updatedDisabled = persistedDisabledKeys.toMutableSet().apply {
-            if (disableKey in this) remove(disableKey) else add(disableKey)
+            if (disableKey in this || older in this) removeAll(setOf(disableKey, older)) else add(disableKey)
         }
         persistedDisabledKeys = updatedDisabled
         viewModelScope.launch {
@@ -576,6 +586,7 @@ class CatalogOrderViewModel @Inject constructor(
             CatalogOrderItem(
                 key = entry.key,
                 disableKey = entry.disableKey,
+                legacyDisableKey = entry.legacyDisableKey,
                 catalogName = displayName,
                 addonName = entry.addonName,
                 addonId = entry.addonId,
@@ -769,6 +780,8 @@ data class CatalogOrderItem(
     val canMove: Boolean,
     /** Set for a Live TV or Sports row (it gets an Edit button). */
     val liveRow: com.nuvio.tv.livetv.home.HomeLiveRow? = null,
+    /** How older versions kept an add-on's catalog that is off. */
+    val legacyDisableKey: String? = null
 )
 
 private data class CatalogOrderEntry(

@@ -13,7 +13,10 @@ import java.time.LocalDate
 
 internal const val HOME_ROW_NAME_LIMIT = 80
 private const val SLUG_LIMIT = 200
-private const val RAW_LIMIT = 4_000
+private const val RAW_LIMIT = 16_000
+
+/** The most lists one row can hold. */
+internal const val HOME_ROW_PARTS_MAX = 8
 private const val FIRST_YEAR = 1880
 private const val LAST_YEAR = 2200
 private const val MOST_VOTES_TV = 50
@@ -22,7 +25,7 @@ private const val FEWEST_VOTES = 5
 
 /** Where a row someone added from Add Row gets its titles. */
 @Serializable
-enum class HomeListKind { MDBLIST, TRAKT, TMDB_LIST, TMDB_COLLECTION, FILTER }
+enum class HomeListKind { MDBLIST, TRAKT, TMDB_LIST, TMDB_COLLECTION, FILTER, COMBINED }
 
 /** What a row of the viewer's own filters shows. */
 @Serializable
@@ -57,13 +60,18 @@ data class HomeListRow(
     /** Trakt's or TMDB's number of the list or the film series. */
     val listId: Long = 0L,
     val filter: HomeRowFilter? = null,
-    val addedAt: Long = 0L
+    val addedAt: Long = 0L,
+    /** Null keeps the list's own order. */
+    val shuffle: HomeRowShuffle? = null,
+    /** The lists of a [HomeListKind.COMBINED] row, each as it was before. */
+    val parts: List<HomeListRow> = emptyList()
 ) {
     /** The same for two rows that show the same thing, whatever they are called. */
     val sourceKey: String
         get() = when (kind) {
             HomeListKind.MDBLIST -> "$kind:${owner.lowercase()}/${slug.lowercase()}"
             HomeListKind.FILTER -> "$kind:$filter"
+            HomeListKind.COMBINED -> parts.joinToString("+", "$kind:") { it.sourceKey }
             else -> "$kind:$listId"
         }
 }
@@ -95,6 +103,9 @@ internal fun decodeHomeListRow(raw: String): HomeListRow? {
     return row.takeIf { it.usable() }
 }
 
+/** Whether the row isn't too long to be read back. */
+internal fun HomeListRow.fits(): Boolean = encodeHomeListRow(this).length <= RAW_LIMIT
+
 internal fun HomeListRow.usable(): Boolean {
     if (name.isBlank() || name.length > HOME_ROW_NAME_LIMIT || id.isNotEmpty() && !ROW_ID.matches(id)) return false
     return when (kind) {
@@ -102,6 +113,7 @@ internal fun HomeListRow.usable(): Boolean {
         HomeListKind.TRAKT -> listId > 0
         HomeListKind.TMDB_LIST, HomeListKind.TMDB_COLLECTION -> listId in 1..Int.MAX_VALUE
         HomeListKind.FILTER -> filter?.usable() == true
+        HomeListKind.COMBINED -> parts.size in 2..HOME_ROW_PARTS_MAX && parts.all { it.kind != HomeListKind.COMBINED && it.usable() }
     }
 }
 

@@ -77,11 +77,11 @@ class HomeRowsSetupViewModel @Inject constructor(
     val vodGroups: StateFlow<List<VodRowChoice>> = choices.vodGroups
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyList())
 
-    /** Adds [row] at the top of Home (where you'll see it), ready to be moved. */
+    /** Adds [row] where Edit Home asked for it, or at the top of Home. */
     fun add(row: HomeLiveRow) {
         viewModelScope.launch {
             homeRows.add(row)
-            place.putFirst(row.key)
+            place.putNew(listOf(row.key))
         }
     }
 

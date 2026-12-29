@@ -66,6 +66,7 @@ class AddRowViewModel @Inject constructor(
     private val lists: PublicLists,
     private val catalog: HomeListCatalogProvider,
     private val folderSupport: DiscoverFolderSupport,
+    private val discoverRows: DiscoverCatalogProvider,
     discover: DiscoverStore
 ) : ViewModel() {
     private val _publicLists = MutableStateFlow(AddRowCards())
@@ -161,7 +162,7 @@ class AddRowViewModel @Inject constructor(
         } else {
             val kept = store.add(row)
             _full.value = kept == null && store.rows.first().size >= HOME_LIST_ROWS_MAX
-            if (kept != null) place.putFirst(homeListRowKey(kept.id))
+            if (kept != null) place.putNew(listOf(homeListRowKey(kept.id)))
         }
     }
 
@@ -169,8 +170,14 @@ class AddRowViewModel @Inject constructor(
         val key = BuiltInCatalogs.homeKey(DiscoverCatalogProvider.ADDON_ID, HomeListCatalogProvider.ROW_TYPE, DiscoverCatalogProvider.CATALOG_SAVED + id)
         val here = folderSupport.isSaved(id).first()
         folderSupport.toggleSaved(id)
-        if (here) place.forget(key) else place.putFirst(key)
+        if (here) place.forget(key) else place.putNew(listOf(key))
     }
+
+    /** The posters of a list that isn't on Home yet, for its preview there. */
+    suspend fun posters(row: HomeListRow): List<String> = catalog.load(row).items.mapNotNull { it.poster }
+
+    /** The posters of one of Discover's ready-made rows, for its preview. */
+    suspend fun slicePosters(id: String): List<String> = discoverRows.savedPosters(id)
 
     fun toggleFilter(name: String) = toggle(filterRow(_preview.value.filter, name))
 

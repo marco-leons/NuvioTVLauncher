@@ -1,11 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="add_row_title">Add Row</string>
-    <string name="add_row_subtitle">Pick a row to put it at the top of Home. Pick it again to take it off.</string>
-    <string name="add_row_public_lists">Public Lists</string>
-    <string name="add_row_make_your_own">Make Your Own</string>
-    <string name="add_row_addons">Your Add-ons</string>
-    <string name="add_row_live_sports">Live TV and Sports</string>
+    <string name="add_row_title">Add a Row</string>
+    <string name="add_row_public_lists">Lists</string>
+    <string name="add_row_make_your_own">Your Own</string>
+    <string name="add_row_addons">Add-ons</string>
+    <string name="add_row_live_sports">Live and Sports</string>
     <string name="add_row_own_rows">Lists and Filters</string>
     <string name="add_row_film_series">Film Series</string>
     <string name="add_row_your_collections">Your Collections</string>
@@ -34,8 +33,6 @@
     <string name="add_row_add">Add to Home</string>
     <string name="add_row_remove">Take Off Home</string>
     <string name="add_row_preview_empty">No titles match these filters.</string>
-    <string name="arrange_home_title">Arrange Home</string>
-    <string name="arrange_home_subtitle">Your rows, from top to bottom as on Home. Move a row by the lines at its end.</string>
     <string name="arrange_home_rename">Rename Row</string>
     <string name="arrange_home_rename_reset">Use the Row\'s Own Name</string>
     <string name="arrange_home_sort_apps">Sort Apps</string>

@@ -14,9 +14,11 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridScope
 import androidx.compose.foundation.lazy.grid.LazyGridState
+import androidx.compose.foundation.lazy.grid.LazyHorizontalGrid
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.shape.CircleShape
@@ -25,6 +27,13 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.staticCompositionLocalOf
+import androidx.compose.ui.focus.onFocusChanged
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.screens.addon.EditHomeViewModel
+import com.nuvio.tv.ui.screens.addon.RowOffer
+import com.nuvio.tv.ui.screens.addon.name
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -49,15 +58,34 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 private const val POSTER_WIDTH = 200
 private const val POSTERS_MOST = 5
 private val PICTURES_HEIGHT = 104.dp
+private val STRIP_PICTURES_HEIGHT = 76.dp
+private val CARD_WIDTH = 230.dp
 private val MARK = 28.dp
+
+/** Set in the picker under Home: its highlighted card is shown up there, in the place it would get. */
+internal val LocalRowPreview = staticCompositionLocalOf<EditHomeViewModel?> { null }
 
 /** One thing that can be a row: a strip of its [pictures], its name, a [line] saying what it is, and whether it is on Home. [opens]: it leads to more cards instead. */
 @Composable
-internal fun AddRowCard(title: String, line: String, pictures: List<String>, added: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, opens: Boolean = false) {
+internal fun AddRowCard(
+    title: String, line: String, pictures: List<String>, added: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, opens: Boolean = false,
+    /** Its posters, for its preview in Home, when [pictures] is only a cover. */
+    load: (suspend () -> List<String>)? = null
+) {
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
-    NuvioTile(onClick = onClick, modifier = modifier.fillMaxWidth().semantics { selected = added }, shape = shape) {
+    val edit = LocalRowPreview.current
+    val touch = rememberIsPhoneDevice()
+    val offer = if (added || opens) null else RowOffer(title, line, pictures, load, onClick)
+    val offered = edit?.offered?.collectAsState()?.value
+    // A finger looks first: the row shows in its place, and Add Here (or a second tap) adds it.
+    val press = { if (touch && edit != null && offer != null && offered?.name != offer.name) edit.offer(offer) else onClick() }
+    NuvioTile(
+        onClick = press, shape = shape,
+        modifier = modifier.then(if (edit != null) Modifier.width(CARD_WIDTH) else Modifier.fillMaxWidth())
+            .onFocusChanged { if (it.isFocused) edit?.offer(offer) }.semantics { selected = added }
+    ) {
         Column(Modifier.fillMaxWidth().background(NuvioTheme.colors.BackgroundCard)) {
-            if (pictures.isNotEmpty()) Row(Modifier.fillMaxWidth().height(PICTURES_HEIGHT)) {
+            if (pictures.isNotEmpty()) Row(Modifier.fillMaxWidth().height(if (edit != null) STRIP_PICTURES_HEIGHT else PICTURES_HEIGHT)) {
                 pictures.take(POSTERS_MOST).forEach { picture ->
                     AsyncImage(
                         model = sizedHomeArtworkUrl(picture, POSTER_WIDTH),
@@ -104,9 +132,16 @@ internal fun AddRowMark(added: Boolean, modifier: Modifier = Modifier) {
     }
 }
 
-/** The grid of cards every page of Add Row has, with room for a highlighted card at its edges. */
+/** The cards every page of Add a Row has: one line of them under Home, a grid on a page of their own. With room for a highlighted card at the edges. */
 @Composable
-internal fun AddRowGrid(modifier: Modifier = Modifier, state: LazyGridState = rememberLazyGridState(), content: LazyGridScope.() -> Unit) = LazyVerticalGrid(
+internal fun AddRowGrid(modifier: Modifier = Modifier, state: LazyGridState = rememberLazyGridState(), content: LazyGridScope.() -> Unit) = if (LocalRowPreview.current != null) LazyHorizontalGrid(
+    rows = GridCells.Fixed(1),
+    modifier = modifier.fillMaxSize(),
+    state = state,
+    contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+    content = content
+) else LazyVerticalGrid(
     columns = GridCells.Adaptive(mobileDp(230.dp, 160.dp)),
     modifier = modifier.fillMaxSize(),
     state = state,
