@@ -368,7 +368,7 @@ internal fun ArrowButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
 
 /** Smaller than the row it belongs to; a finger needs the usual size. */
 @Composable
-private fun settingsRoundSize() = when {
+internal fun settingsRoundSize() = when {
     com.nuvio.tv.ui.components.LocalNarrowMenu.current -> NuvioTheme.spacing.xl + NuvioTheme.spacing.xs
     com.nuvio.tv.mobile.rememberIsMobileView() -> com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
     else -> NuvioTheme.spacing.xxl

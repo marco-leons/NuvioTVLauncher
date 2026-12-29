@@ -13,7 +13,6 @@ import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -58,6 +57,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.SIDE_BAR_INSET
 import com.nuvio.tv.SidebarNavigationItem
 import com.nuvio.tv.ui.components.LocalNarrowHint
+import com.nuvio.tv.ui.components.NarrowHint
 import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.settingSpot
@@ -80,7 +80,6 @@ internal fun PopOut(
     modern: Boolean,
     asked: String,
     onPage: (String) -> Unit,
-    picture: @Composable (PopOutEntry) -> Unit = {},
     settings: @Composable (entry: PopOutEntry, entered: Boolean, first: FocusRequester, go: (String) -> Unit) -> Unit
 ) {
     val all = remember(entries) { entries.filter { it.app == null } + POP_OUT_GEAR }
@@ -185,11 +184,7 @@ internal fun PopOut(
                 key(shown.id) {
                     // Back goes from the settings to their icon, unless one of them has a Back of its own.
                     androidx.activity.compose.BackHandler(enabled = entered) { runCatching { requester(shown.id).requestFocus() } }
-                    val hint = remember { mutableStateOf<String?>(null) }
-                    Row(Modifier.fillMaxWidth().padding(end = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.weight(1f)) { PanelTitle(shown.look().name) }
-                        picture(shown)
-                    }
+                    val hint = remember { mutableStateOf<NarrowHint?>(null) }
                     Box(Modifier.weight(1f)) {
                         CompositionLocalProvider(LocalNarrowHint provides hint) { settings(shown, entered, first) { enter(it) } }
                     }
@@ -202,13 +197,13 @@ internal fun PopOut(
 
 /** What the highlighted setting does, under the settings and always as high, so they don't move. */
 @Composable
-private fun PanelFoot(text: String?) = Column(
+private fun PanelFoot(hint: NarrowHint?) = Column(
     Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.md + NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
 ) {
-    Box(Modifier.fillMaxWidth().height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.TextPrimary.copy(alpha = if (text == null) 0f else 0.14f)))
-    Text(text.orEmpty(), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis)
+    Box(Modifier.fillMaxWidth().height(NuvioTheme.spacing.hairline).background(NuvioTheme.colors.TextPrimary.copy(alpha = if (hint == null) 0f else 0.14f)))
+    Text(hint?.text.orEmpty(), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, minLines = 3, maxLines = 3, overflow = TextOverflow.Ellipsis)
     Text(
-        if (text == null) "" else stringResource(R.string.setting_about_hold), style = MaterialTheme.typography.labelSmall,
+        if (hint?.more != true) "" else stringResource(R.string.setting_about_hold), style = MaterialTheme.typography.labelSmall,
         color = NuvioTheme.colors.TextTertiary, maxLines = 1
     )
 }

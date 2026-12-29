@@ -2,6 +2,8 @@
 <!-- A page's settings beside it (hold OK on it in the side menu): short names, and a few words on what each does. -->
 <resources>
     <string name="panel_hide">Hide</string>
+    <string name="panel_move_about">Move this page up or down in the side menu</string>
+    <string name="panel_hide_about">Take this page out of the side menu. You can put it back in Settings, under Side Menu.</string>
     <!-- Home -->
     <string name="panel_home_layout">Layout</string>
     <string name="panel_home_rows">Rows</string>

@@ -75,7 +75,7 @@ Menu rules:
   The exception: on a TV all of Settings comes out of the side menu, a third of the screen wide, and pushes the page
   over (`launcher/SidebarSettingsPanel.kt`, `SettingsPopOut.kt`). The menu's icons stay in place at full size, pinned apps
   make room for the settings without a page, and the highlighted icon's settings stand beside it. Holding OK on a page
-  opens it there, Settings opens it at the page you're on. A page has Move and Hide over its settings, which scroll.
+  opens it there, Settings opens it at the page you're on. A page has Move and Hide as round buttons beside its name, and its settings scroll under them.
   All of it is Settings' own rows, which draw themselves small there (`NarrowSettingsRows.kt`), each setting once
   (`SideMenuPageSettings.kt`; the groups are in the `...PageRows.kt` files). `docs/SETTINGS.md` says how they are
   ordered, grouped and marked, and what a new setting needs. A long row there keeps corners that don't cut into its

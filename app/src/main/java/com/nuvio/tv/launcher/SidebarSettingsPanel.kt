@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -33,9 +34,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalConfiguration
@@ -52,7 +56,6 @@ import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
-import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.DrawerItem
 import com.nuvio.tv.NUTUBE_LABEL
@@ -61,8 +64,10 @@ import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.AutoResizeText
 import com.nuvio.tv.ui.components.LIST_TOP_FADE
+import com.nuvio.tv.ui.components.LocalNarrowHint
 import com.nuvio.tv.ui.components.LocalNarrowMenu
-import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.components.NarrowHint
+import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.SettingSpotlightEffect
 import com.nuvio.tv.ui.components.StillWindow
 import com.nuvio.tv.ui.components.listEdgeFade
@@ -74,7 +79,7 @@ import com.nuvio.tv.ui.screens.settings.PopOutState
 import com.nuvio.tv.ui.screens.settings.SettingsLockGate
 import com.nuvio.tv.ui.screens.settings.rememberPopOutSettings
 import com.nuvio.tv.ui.screens.settings.rememberRowIcons
-import com.nuvio.tv.ui.screens.settings.rowIcon
+import com.nuvio.tv.ui.screens.settings.settingsRoundSize
 import com.nuvio.tv.ui.screens.settings.settingsTitleStyle
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -134,7 +139,7 @@ internal fun SidebarSettingsPanel(
     val settings = rememberPopOutSettings() ?: return@PopOutFrame
     CompositionLocalProvider(LocalViewModelStoreOwner provides rememberPanelStoreOwner()) {
         PopOut(
-            entries = remember(menu, settings.visible) { popOutEntries(menu, settings.visible) }, modern = modern, asked = asked, onPage = onPage, picture = { PopOutPicture(it) }
+            entries = remember(menu, settings.visible) { popOutEntries(menu, settings.visible) }, modern = modern, asked = asked, onPage = onPage
         ) { entry, entered, first, go ->
             SettingsLockGate(onCancel = { leave(onClose) }) {
                 PopOutPane(
@@ -146,7 +151,7 @@ internal fun SidebarSettingsPanel(
     }
 }
 
-/** The settings of one [entry], with Move and Hide over them if it is a page in the menu. */
+/** The settings of one [entry] under its name, with Move and Hide beside that if it is a page in the menu. */
 @Composable
 internal fun PopOutPane(
     entry: PopOutEntry,
@@ -162,11 +167,16 @@ internal fun PopOutPane(
     onLeave: (then: () -> Unit) -> Unit
 ) = Column(Modifier.fillMaxSize()) {
     val page = entry.page
-    if (page != null && !entry.added) Box(Modifier.padding(horizontal = NuvioTheme.spacing.sm).padding(top = NuvioTheme.spacing.sm)) {
-        ButtonPair(
-            { NuvioMenuRow(stringResource(R.string.app_action_move), { onMove(page) }, it, enabled = canMove(page), leading = rowIcon("", Icons.Default.SwapVert)) },
-            { NuvioMenuRow(stringResource(R.string.panel_hide), { onHide(page) }, it, leading = rowIcon("", Icons.Default.VisibilityOff)) }
-        )
+    Row(
+        Modifier.fillMaxWidth().padding(end = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+    ) {
+        Box(Modifier.weight(1f)) { PanelTitle(entry.look().name) }
+        PopOutPicture(entry)
+        if (page != null && !entry.added) {
+            TitleButton(Icons.Default.SwapVert, stringResource(R.string.app_action_move), stringResource(R.string.panel_move_about), canMove(page)) { onMove(page) }
+            TitleButton(Icons.Default.VisibilityOff, stringResource(R.string.panel_hide), stringResource(R.string.panel_hide_about)) { onHide(page) }
+        }
     }
     Box(Modifier.weight(1f)) { PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave) }
 }
@@ -233,13 +243,15 @@ internal fun PanelTitle(name: String) {
     Text(sidebarLabelText(name), room, inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary), style = settingsTitleStyle(), color = NuvioTheme.colors.TextPrimary, maxLines = 1)
 }
 
-/** Two buttons beside each other. */
+/** A round button beside a page's name. What it does, [about], stands at the panel's bottom while it is highlighted. */
 @Composable
-private fun ButtonPair(start: @Composable (Modifier) -> Unit, end: @Composable (Modifier) -> Unit) =
-    Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        start(Modifier.weight(1f))
-        end(Modifier.weight(1f))
-    }
+private fun TitleButton(icon: ImageVector, name: String, about: String, enabled: Boolean = true, onClick: () -> Unit) {
+    val hints = LocalNarrowHint.current
+    NuvioRoundButton(
+        icon, name, onClick, Modifier.onFocusChanged { if (it.isFocused) hints?.value = NarrowHint(about, more = false) },
+        enabled = enabled, size = settingsRoundSize()
+    )
+}
 
 /** The settings, which scroll in the room there is; [content] gets how high that is. */
 @Composable

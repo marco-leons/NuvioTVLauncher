@@ -198,6 +198,7 @@ to change a line, change the KDoc.
   - `LocalRowsInCard`: On inside a card that holds a group of rows there: the card has their colour, so they have none of their own.
   - `narrowRowCorner()`: How round a row is in that panel: fully round ends would cut into the words of one with several lines.
   - `LocalNarrowHint`: Where that panel says what its highlighted row does (NuvioMenuRow's hint), once for all of them so the rows stay short.
+  - `NarrowHint`: What a row or button there does.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels).

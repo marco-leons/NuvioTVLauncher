@@ -13,6 +13,7 @@ import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isFocused
@@ -128,11 +129,11 @@ class SideMenuPageSettingsTest {
     @Test fun `VPN fits`() = fits(SettingsCategory.VPN)
     @Test fun `Advanced fits`() = fits(SettingsCategory.ADVANCED)
 
-    @Test fun `a page in the menu has Move and Hide over its settings`() {
+    @Test fun `a page in the menu has Move and Hide beside its name`() {
         show(SideMenuPages.HOME)
         compose.onNode(isFocused()).assert(hasText("Layout"))
         press(Key.DirectionUp)
-        compose.onNode(isFocused()).assert(hasText("Move") or hasText("Hide"))
+        compose.onNode(isFocused()).assert(hasContentDescription("Move") or hasContentDescription("Hide"))
     }
 
     @Test fun `the first rows are not there twice, and the page's own cards come last`() {

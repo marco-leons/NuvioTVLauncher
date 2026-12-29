@@ -72,7 +72,7 @@ A setting is defined once (`...PageRows.kt`) and drawn small or large by the row
 | Settings beside a page stand in cards, one per subject, with a short name over it | One long list of loose buttons gave no idea where a subject ended. |
 | The mark at a row's end says what OK does: On or Off, ‹ value ›, two names in a pill, ›, or nothing | "On", "Large" and "Guide" looked the same, so you had to press to find out if a row was a switch, a list or a page. |
 | On and Off are words, not drawn switches | Asked for: a page with twenty switches is busy. On has the theme's color, so you still see what is on. |
-| Move and Hide at the top of a page have an icon | Two bare words in a pill looked like fields to type in. |
+| Move and Hide are two round buttons beside the page's name | Asked for. They are not settings, and the first setting moves up a row. What they do stands at the bottom while one is highlighted. |
 | Music and Radio: Autoplay, Skip Silence, Pin Your Library are switches, and a row you move has ‹ › | They went from On to Off like a list, and a › promised a page that isn't there. |
 | A card ends after its last row | On Playback, Layout and Default Launcher it ran on to the bottom of the screen, empty. |
 | A row that folds out has ⌄ (and ⌃ when it is open) | It had the same › as a row that opens another page. |

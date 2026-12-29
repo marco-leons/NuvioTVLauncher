@@ -130,7 +130,10 @@ internal val LocalRowsInCard = staticCompositionLocalOf { false }
 internal fun narrowRowCorner(): Dp = minOf(NuvioTheme.skin.parts.controlCorner, NuvioTheme.radii.xxl)
 
 /** Where that panel says what its highlighted row does (NuvioMenuRow's hint), once for all of them so the rows stay short. */
-internal val LocalNarrowHint = staticCompositionLocalOf<MutableState<String?>?> { null }
+internal val LocalNarrowHint = staticCompositionLocalOf<MutableState<NarrowHint?>?> { null }
+
+/** What a row or button there does. [more]: holding OK on it says the rest. */
+internal class NarrowHint(val text: String, val more: Boolean)
 
 /**
  * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
@@ -166,7 +169,7 @@ fun NuvioMenuRow(
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
-            .then(if (hints == null) Modifier else Modifier.onFocusChanged { if (it.isFocused) hints.value = hint })
+            .then(if (hints == null) Modifier else Modifier.onFocusChanged { if (it.isFocused) hints.value = hint?.let { text -> NarrowHint(text, onLongClick != null) } })
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
         shape = ButtonDefaults.shape(if (narrow) skinShape(narrowRowCorner()) else skinControlShape()),
         scale = ButtonDefaults.scale(focusedScale = if (narrow) 1f else minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
