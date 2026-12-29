@@ -205,7 +205,7 @@ class TabletTouchTest {
         settle(20)
         SidebarPageMenuRequest.close()
         hold("Library")
-        assertEquals(SideMenuPages.LIBRARY, SidebarPageMenuRequest.page.value)
+        assertEquals(SideMenuPages.LIBRARY, SidebarPageMenuRequest.entry.value)
         assertEquals("not opened", null, openedPage)
         SidebarPageMenuRequest.close()
     }

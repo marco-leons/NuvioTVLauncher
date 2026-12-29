@@ -114,7 +114,7 @@ internal fun LegacySidebarScaffold(
     val drawerState = rememberDrawerState(initialValue = DrawerValue.Closed)
     val drawerItemFocusRequesters = rememberDrawerItemFocusRequesters(drawerItems)
     // Side-menu Move (hold OK on a page): what's shown, and the carried page keeps the focus.
-    androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, drawerState.currentValue == DrawerValue.Open) }
+    androidx.compose.runtime.SideEffect { com.nuvio.tv.launcher.SidebarPageMenuRequest.publish(drawerItems, drawerState.currentValue == DrawerValue.Open, modern = false) }
     com.nuvio.tv.launcher.SidebarCarriedFocus(drawerItems, drawerItemFocusRequesters)
     // The menu stays open while a page is carried (the dialog that chose Move can close it).
     val sidebarCarrying = com.nuvio.tv.launcher.SidebarPageMenuRequest.move.carrying
@@ -141,9 +141,7 @@ internal fun LegacySidebarScaffold(
     }
 
     val sidebarTokens = NuvioComponents.tokens.sidebar
-    // Settings has its own side menu there (SettingsMenu.kt); this one opens over it.
-    val settingsMenu = currentRoute == Screen.Settings.route && com.nuvio.tv.ui.screens.settings.settingsHaveOwnMenu()
-    val closedDrawerWidth = if (sidebarCollapsed || settingsMenu) NuvioTheme.spacing.none else classicSidebarWidth()
+    val closedDrawerWidth = if (sidebarCollapsed) NuvioTheme.spacing.none else classicSidebarWidth()
     val pill = NuvioTheme.skin.sideMenuPill
     // Against the edge, the closed menu is only as wide as its entries and an even margin, so the icons stand in its middle.
     val itemInset = if (pill) SIDE_PILL_INSET else SIDE_BAR_INSET
@@ -251,7 +249,7 @@ internal fun LegacySidebarScaffold(
         sidebarHasFocus = drawerHasFocus
     )
 
-    val pageSettings by com.nuvio.tv.launcher.SidebarPageMenuRequest.page.collectAsState()
+    val pageSettings by com.nuvio.tv.launcher.SidebarPageMenuRequest.entry.collectAsState()
     ModalNavigationDrawer(
         drawerState = drawerState,
         // Not over a page whose settings are open beside it
@@ -338,6 +336,8 @@ internal fun LegacySidebarScaffold(
                                             com.nuvio.tv.launcher.LauncherMenuActions.open(it)
                                             return@LegacySidebarButton
                                         }
+                                        // Settings open in the menu itself, which stays as it is under them.
+                                        if (com.nuvio.tv.launcher.SettingsCategoryLaunch.openInMenu(item.route)) return@LegacySidebarButton
                                         onNavigate(item.route)
                                         navigateToDrawerRoute(
                                             navController = navController,
@@ -524,7 +524,7 @@ internal fun LegacySidebarScaffold(
 private val SIDE_PILL_MARGIN = 16.dp
 
 /** The same for the menu standing against the edge. */
-private val SIDE_BAR_INSET = 6.dp
+internal val SIDE_BAR_INSET = 6.dp
 
 /** How wide the closed menu is: the pill with its margin, or the entries with [SIDE_BAR_INSET] either side. */
 @Composable
@@ -555,7 +555,7 @@ internal fun classicSidebarRoom(): androidx.compose.ui.unit.Dp =
     classicSidebarWidth() * (LocalForkPageInset.current / classicSidebarOffset())
 
 @Composable
-private fun LegacySidebarButton(
+internal fun LegacySidebarButton(
     label: String,
     iconRes: Int?,
     icon: ImageVector?,
@@ -566,6 +566,8 @@ private fun LegacySidebarButton(
     trailingIcon: ImageVector? = null,
     /** An app shortcut's logo and playing dot come from it. */
     launcherItem: DrawerItem? = null,
+    /** Without its name: the settings stand beside it (SidebarSettingsPanel.kt). */
+    iconOnly: Boolean = false,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -688,7 +690,7 @@ private fun LegacySidebarButton(
                     .offset(x = 13.dp + NuvioComponents.tokens.sidebar.iconSize - 6.dp, y = (-9).dp)
             )
         }
-        if (expanded) {
+        if (expanded && !iconOnly) {
             // Every label the same size, small enough for all of them to fit (see
             // SidebarLabel).
             SidebarLabel(

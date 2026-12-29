@@ -7,8 +7,10 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -27,28 +29,35 @@ import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.navigation.Screen
-import com.nuvio.tv.ui.screens.settings.LocalAllSettings
-import com.nuvio.tv.ui.screens.settings.PAGES_WITH_SETTINGS
 import com.nuvio.tv.ui.screens.settings.PlaybackSection
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
-import com.nuvio.tv.ui.screens.settings.settingsCategoryOf
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
 /**
- * Holding OK on a page in the side menu (Home, Search, Live TV, ...) goes to that page and opens its settings beside it
- * ([SidebarSettingsPanel]), with Move and Hide, the same as Settings › Sidebar › Pages. A page without settings
- * of its own (Search, Library), and every page on a phone, gets a small menu with just those two. Move works as on the Apps row: it picks the page
+ * Settings come out of the side menu ([SidebarSettingsPanel]): picking Settings opens them at the page you're on, holding
+ * OK on a page (Home, Search, Live TV, ...) at that page, with Move and Hide, the same as Settings › Sidebar › Pages.
+ * On a phone holding a page gets a small menu with just those two. Move works as on the Apps row: it picks the page
  * up, Up and Down carry it, and OK or Back puts it down. Pinned apps keep their own menu
- * ([LauncherSidebarAppMenu]), whose Move does the same here. Settings and the Live TV list's pages have
+ * ([LauncherSidebarAppMenu]), whose Move does the same here. The Live TV list's pages have
  * no menu. The side menus publish what they show ([publish]) so a step goes over pages that are hidden;
  * [SidebarPageMenu] (one hook in NuvioNavHost) shows the menu and saves the order.
  */
 object SidebarPageMenuRequest {
-    private val _page = MutableStateFlow<String?>(null)
-    val page = _page.asStateFlow()
+    private val _entry = MutableStateFlow<String?>(null)
+
+    /** The [PopOutEntry] whose settings are asked for ([HERE]: the page you're on); null: none are open. */
+    val entry = _entry.asStateFlow()
+
+    /** The side menu as it is now, whose pages the settings show too. */
+    private val _menu = MutableStateFlow<List<DrawerItem>>(emptyList())
+    val menu = _menu.asStateFlow()
+
+    /** The side menu is Nuvio's modern one, so its icons are drawn that way. */
+    var modern by mutableStateOf(false)
+        private set
 
     /** The ids of what the side menu shows, top to bottom (pages and pinned apps). */
     private val _shown = MutableStateFlow<List<String>>(emptyList())
@@ -61,7 +70,9 @@ object SidebarPageMenuRequest {
     var step: ((id: String, up: Boolean) -> Unit)? = null
 
     /** [open]: the side menu is showing; when it closes, whatever was carried is put down. */
-    fun publish(items: List<DrawerItem>, open: Boolean = true) {
+    fun publish(items: List<DrawerItem>, open: Boolean = true, modern: Boolean = false) {
+        this.modern = modern
+        if (items != _menu.value) _menu.value = items
         val ids = items.mapNotNull { idOf(it) }
         if (ids != _shown.value) _shown.value = ids
         if (move.carrying == null) return
@@ -104,10 +115,24 @@ object SidebarPageMenuRequest {
         }
     }
 
-    fun close() { _page.value = null }
+    fun close() { _entry.value = null }
 
-    /** Goes to the page and opens its settings, as holding OK on it does (Settings links to them: PagePanelLinks.kt). */
-    fun open(id: String) { _page.value = id }
+    /** Opens the settings at the [PopOutEntry] with this [id]. */
+    fun open(id: String) { _entry.value = id }
+
+    /** Opens them at a part of Settings, or at the page you're on. */
+    internal fun openSettings(category: SettingsCategory?) = open(
+        when {
+            category == null -> HERE
+            category == SettingsCategory.PLAYBACK && SettingsCategoryLaunch.pendingSection == PlaybackSection.DOWNLOADS -> {
+                SettingsCategoryLaunch.pendingSection = null
+                SideMenuPages.DOWNLOADS
+            }
+            else -> popOutEntryOf(category)
+        }
+    )
+
+    const val HERE = "here"
 
     /** What holding OK on [item] does, or null when it has no menu. */
     fun longClickFor(item: DrawerItem?): (() -> Unit)? {
@@ -115,7 +140,7 @@ object SidebarPageMenuRequest {
         item.appPackage?.let { pkg -> return { LauncherSidebarAppMenuRequest.show(pkg) } }
         if (item.isChild || item.pinnedBottom) return null
         val id = PAGE_BY_ROUTE[item.route] ?: return null
-        return { _page.value = id }
+        return { open(id) }
     }
 
     fun idOf(item: DrawerItem): String? = when {
@@ -126,6 +151,8 @@ object SidebarPageMenuRequest {
 
     /** The side menu's route of a page's id. */
     fun routeOf(id: String): String? = PAGE_BY_ROUTE.entries.firstOrNull { it.value == id }?.key
+
+    fun pageOf(route: String?): String? = PAGE_BY_ROUTE[route]
 
     private val PAGE_BY_ROUTE = mapOf(
         Screen.Home.route to SideMenuPages.HOME,
@@ -147,7 +174,7 @@ object SidebarPageMenuRequest {
 
 @Composable
 fun SidebarPageMenu(navController: NavHostController) {
-    val requested by SidebarPageMenuRequest.page.collectAsState()
+    val requested by SidebarPageMenuRequest.entry.collectAsState()
     val context = LocalContext.current
     val entry = remember { EntryPointAccessors.fromApplication(context.applicationContext, CalendarEntryPoint::class.java) }
     val prefs = remember { entry.liveTvPreferences() }
@@ -175,19 +202,11 @@ fun SidebarPageMenu(navController: NavHostController) {
     }
     SideEffect { SidebarPageMenuRequest.step = ::move }
 
-    val id = requested ?: return
-    val name = when (id) {
-        SideMenuPages.YOUTUBE -> com.nuvio.tv.NUTUBE_LABEL
-        SideMenuPages.MUSIC -> stringResource(R.string.music_nav_label)
-        SideMenuPages.RADIO -> stringResource(R.string.radio_nav_label)
-        else -> SideMenuPages.NAMES[id] ?: id
-    }
-
-    fun setHidden(off: Boolean) = update {
+    fun setHidden(id: String, off: Boolean) = update {
         it.copy(sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, id, off))
     }
 
-    fun hide() {
+    fun hide(id: String) {
         when (id) {
             SideMenuPages.HOME -> {
                 // Home can only leave the menu once the app opens on another page.
@@ -195,7 +214,7 @@ fun SidebarPageMenu(navController: NavHostController) {
                     LiveTvNotice.show(context.getString(R.string.iptv_side_menu_notice_pick_other_start))
                     return
                 }
-                setHidden(true)
+                setHidden(id, true)
             }
             SideMenuPages.DISCOVER -> scope.launch { layout.setDiscoverLocation(DiscoverLocation.IN_SEARCH) }
             SideMenuPages.CALENDAR -> update { it.copy(calendarInMenu = false) }
@@ -203,9 +222,51 @@ fun SidebarPageMenu(navController: NavHostController) {
             SideMenuPages.SPORTS -> sports.updateSettings { it.copy(showInSidebar = false) }
             SideMenuPages.ON_DEMAND -> update { it.copy(onDemandInSidebar = false) }
             SideMenuPages.RECORDINGS -> update { it.copy(recordingsInSidebar = false) }
-            else -> setHidden(true)
+            else -> setHidden(id, true)
         }
-        LiveTvNotice.show(context.getString(R.string.sidebar_page_hidden_notice, name))
+        LiveTvNotice.show(context.getString(R.string.sidebar_page_hidden_notice, SideMenuPages.NAMES[id] ?: id))
+    }
+
+    // A screen opened from the settings: Back from it lands in them again.
+    val current by navController.currentBackStackEntryAsState()
+    var cameFrom by remember { mutableStateOf<Pair<String, String>?>(null) } // The page under them, and the entry
+    LaunchedEffect(current?.id) {
+        val (page, entry) = cameFrom ?: return@LaunchedEffect
+        if (current?.id != page) return@LaunchedEffect
+        cameFrom = null
+        SidebarPageMenuRequest.open(entry)
+    }
+
+    val id = requested ?: return
+    if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+        val menu by SidebarPageMenuRequest.menu.collectAsState()
+        SidebarSettingsPanel(
+            menu = menu,
+            modern = SidebarPageMenuRequest.modern,
+            asked = id.takeUnless { it == SidebarPageMenuRequest.HERE } ?: pageAt(current?.destination?.route),
+            canMove = { shown.size > 1 && it in shown },
+            pageOwner = { page -> current?.takeIf { it.destination.route == SidebarPageMenuRequest.routeOf(page) } },
+            onPage = { page ->
+                val route = SidebarPageMenuRequest.routeOf(page)
+                val at = navController.currentDestination?.route
+                val there = if (route == com.nuvio.tv.RADIO_MENU_ROUTE) Screen.Music.route else route
+                // On the page already: it stays as it is (picking Home again would scroll it to the top).
+                if (route != null && (at != there || route != there)) navigateToDrawerRoute(navController, at, route)
+            },
+            onMove = { SidebarPageMenuRequest.pickUp(it, context) },
+            onHide = {
+                SidebarPageMenuRequest.close()
+                hide(it)
+            },
+            onOpen = { entry, go ->
+                SidebarPageMenuRequest.close()
+                val page = navController.currentBackStackEntry?.id
+                go(navController)
+                cameFrom = if (page != null && navController.currentBackStackEntry?.id != page) page to entry else null
+            },
+            onClose = { SidebarPageMenuRequest.close() }
+        )
+        return
     }
 
     val hideNote = when (id) {
@@ -219,43 +280,8 @@ fun SidebarPageMenu(navController: NavHostController) {
         else -> R.string.sidebar_page_hide_default
     }
 
-    if (id in PAGES_WITH_SETTINGS && !com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
-        val route = remember(id) { SidebarPageMenuRequest.routeOf(id) } ?: return
-        LaunchedEffect(id) {
-            val current = navController.currentDestination?.route
-            val there = if (route == com.nuvio.tv.RADIO_MENU_ROUTE) Screen.Music.route else route
-            // On the page already: it stays as it is (picking Home again would scroll it to the top).
-            if (current != there || route != there) navigateToDrawerRoute(navController, current, route)
-        }
-        // The page itself, once it's there: some rows make it load again.
-        val entry by navController.currentBackStackEntryAsState()
-        val allSettings = LocalAllSettings.current
-        SidebarSettingsPanel(
-            page = id,
-            name = name,
-            canMove = shown.size > 1 && id in shown, // Settings opens it for a page that is off the menu too
-            pageOwner = entry?.takeIf { it.destination.route == route },
-            onMove = { SidebarPageMenuRequest.pickUp(id, context) },
-            onHide = {
-                SidebarPageMenuRequest.close()
-                hide()
-            },
-            onOpen = { target ->
-                SidebarPageMenuRequest.close()
-                navController.navigate(target) { launchSingleTop = true }
-            },
-            onAll = { look ->
-                SidebarPageMenuRequest.close()
-                if (id == SideMenuPages.DOWNLOADS && !look) SettingsCategoryLaunch.pendingSection = PlaybackSection.DOWNLOADS
-                allSettings(if (look) SettingsCategory.APPEARANCE else settingsCategoryOf(id))
-            },
-            onClose = { SidebarPageMenuRequest.close() }
-        )
-        return
-    }
-
     NuvioMenuDialog(
-        title = name,
+        title = SideMenuPages.NAMES[id] ?: id,
         onDismiss = { SidebarPageMenuRequest.close() },
         onHome = { SidebarPageMenuRequest.close() }
     ) {
@@ -269,7 +295,7 @@ fun SidebarPageMenu(navController: NavHostController) {
             description = stringResource(hideNote),
             onClick = {
                 SidebarPageMenuRequest.close()
-                hide()
+                hide(id)
             }
         )
     }
@@ -288,6 +314,9 @@ fun sidebarCarried(item: DrawerItem?): Modifier {
         com.nuvio.tv.ui.theme.NuvioTheme.shapes.navItem
     )
 }
+
+/** The page of the menu that [route] is; Home on a screen that isn't in it. */
+private fun pageAt(route: String?): String = SidebarPageMenuRequest.pageOf(route) ?: SideMenuPages.HOME
 
 /** After each step the carried entry gets the focus back (the menu redraws in its new order). */
 @Composable

@@ -199,6 +199,7 @@ fun LauncherNavigationEffects(
         val targetRoute = mappedRoute ?: return@LaunchedEffect
         if (layoutChosen != true) return@LaunchedEffect
         host.pendingMappedRouteRequest.value = null
+        if (com.nuvio.tv.launcher.SettingsCategoryLaunch.openInMenu(targetRoute)) return@LaunchedEffect
         if (navController.currentDestination?.route == targetRoute) return@LaunchedEffect
         if (!navController.popBackStack(targetRoute, inclusive = false)) {
             navController.navigate(targetRoute) {

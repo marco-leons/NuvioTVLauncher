@@ -1106,7 +1106,7 @@ open class MainActivity : ComponentActivity() {
                     val openedVpnFile by com.nuvio.tv.ui.screens.settings.VpnOpenedFile.pending.collectAsState()
                     LaunchedEffect(navController, layoutChosen, openedVpnFile) {
                         if (openedVpnFile == null || !layoutChosen) return@LaunchedEffect
-                        navController.navigate(Screen.Settings.route) { launchSingleTop = true }
+                        com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.VPN)
                     }
 
                     LaunchedEffect(navController, layoutChosen, pendingDeepLink) {

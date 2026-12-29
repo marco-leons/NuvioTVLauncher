@@ -1,7 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.livetv.calendar.SideMenuPages
-
 /** A faint line in the rail separates the groups. */
 internal enum class SettingsRailGroup {
     /** You, and how the app looks. */
@@ -13,8 +11,7 @@ internal enum class SettingsRailGroup {
     SYSTEM
 }
 
-/** [page]: the side menu's page it is about, if any. [linkOnly]: all of that page's settings are beside it, on a TV. */
-internal enum class SettingsCategory(val group: SettingsRailGroup, val page: String? = null, val linkOnly: Boolean = false) {
+internal enum class SettingsCategory(val group: SettingsRailGroup) {
     SEARCH(SettingsRailGroup.PERSONAL),
     // Account & Profiles: profiles, sync to other devices, backups and the Nuvio account on one page.
     SHARING(SettingsRailGroup.PERSONAL),
@@ -27,18 +24,13 @@ internal enum class SettingsCategory(val group: SettingsRailGroup, val page: Str
     CONTENT_DISCOVERY(SettingsRailGroup.SOURCES),
     INTEGRATION(SettingsRailGroup.SOURCES), // Integrations, with Tracking first
     PLAYBACK(SettingsRailGroup.SOURCES), // Downloads is one of its sections
-    HOME_PAGE(SettingsRailGroup.PAGES, SideMenuPages.HOME, linkOnly = true),
-    APPS_PAGE(SettingsRailGroup.PAGES, SideMenuPages.APPS, linkOnly = true),
-    RECORDINGS_PAGE(SettingsRailGroup.PAGES, SideMenuPages.RECORDINGS, linkOnly = true),
-    DOWNLOADS_PAGE(SettingsRailGroup.PAGES, SideMenuPages.DOWNLOADS, linkOnly = true),
-    RADIO_PAGE(SettingsRailGroup.PAGES, SideMenuPages.RADIO, linkOnly = true),
-    DISCOVER(SettingsRailGroup.PAGES, SideMenuPages.DISCOVER),
-    LIVE_TV(SettingsRailGroup.PAGES, SideMenuPages.LIVE_TV), // Live TV fork
-    SPORTS(SettingsRailGroup.PAGES, SideMenuPages.SPORTS), // Live TV fork
-    YOUTUBE(SettingsRailGroup.PAGES, SideMenuPages.YOUTUBE),
-    MUSIC(SettingsRailGroup.PAGES, SideMenuPages.MUSIC),
-    ON_DEMAND(SettingsRailGroup.PAGES, SideMenuPages.ON_DEMAND), // Live TV fork
-    CALENDAR(SettingsRailGroup.PAGES, SideMenuPages.CALENDAR), // Live TV fork
+    DISCOVER(SettingsRailGroup.PAGES), // Discover
+    LIVE_TV(SettingsRailGroup.PAGES), // Live TV fork
+    SPORTS(SettingsRailGroup.PAGES), // Live TV fork
+    YOUTUBE(SettingsRailGroup.PAGES),
+    MUSIC(SettingsRailGroup.PAGES),
+    ON_DEMAND(SettingsRailGroup.PAGES), // Live TV fork
+    CALENDAR(SettingsRailGroup.PAGES), // Live TV fork
     LAUNCHER_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
     VPN(SettingsRailGroup.SYSTEM),
     ADVANCED(SettingsRailGroup.SYSTEM),
@@ -59,7 +51,7 @@ internal fun visibleSettingsCategories(
         SettingsCategory.NOTIFICATIONS -> isPhone
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false
-        else -> !category.linkOnly || !isPhone
+        else -> true
     }
 }
 

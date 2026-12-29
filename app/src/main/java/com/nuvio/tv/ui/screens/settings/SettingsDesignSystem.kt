@@ -283,11 +283,8 @@ internal fun SettingsStandaloneScaffold(
 internal fun SettingsWorkspaceSurface(
     modifier: Modifier = Modifier,
     classicContainer: Boolean = true,
-    /** Settings has a side menu of its own (SettingsMenu.kt), which stands at the edge: no frame round it all, and no margin. */
-    ownMenu: Boolean = false,
     content: @Composable BoxScope.() -> Unit
 ) {
-    if (ownMenu) return Box(modifier, content = content)
     if (isFlatSettingsStyle() || !classicContainer || com.nuvio.tv.mobile.rememberIsMobileView()) { // No framed container on the phone
         Box(
             modifier = modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
@@ -313,8 +310,7 @@ internal fun SettingsRailButton(
     onFocused: () -> Unit = {},
     icon: ImageVector? = null,
     rawIconRes: Int? = null,
-    suppressSelectedVisual: Boolean = false,
-    minHeight: Dp = SettingsRailItemHeight
+    suppressSelectedVisual: Boolean = false
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val zen = isFlatSettingsStyle()
@@ -356,7 +352,7 @@ internal fun SettingsRailButton(
         modifier = appliedModifier.mobileTap(onClick = onClick)
             .padding(top = NuvioTheme.spacing.xxs, bottom = NuvioTheme.spacing.xxs)
             .fillMaxWidth()
-            .heightIn(min = minHeight)
+            .heightIn(min = SettingsRailItemHeight)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -380,7 +376,7 @@ internal fun SettingsRailButton(
         Box(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = minHeight),
+                .heightIn(min = SettingsRailItemHeight),
             contentAlignment = Alignment.CenterStart
         ) {
             if (!soft) {
@@ -768,7 +764,7 @@ internal fun SettingsActionRow(
     valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
     if (rowOnPage(title)) return
-    if (LocalNarrowMenu.current) return NarrowSettingsRow(title, onClick, modifier, enabled, value)
+    if (LocalNarrowMenu.current) return NarrowSettingsRow(title, onClick, modifier, enabled, value, icon = leadingIcon)
     val contentAlpha = if (enabled) 1f else 0.4f
     // Beside the text on a narrow phone, a long value would squeeze it into a column of single words
     val valueUnder = com.nuvio.tv.mobile.rememberIsMobileView() && !value.isNullOrBlank() && value.length > PHONE_VALUE_BESIDE

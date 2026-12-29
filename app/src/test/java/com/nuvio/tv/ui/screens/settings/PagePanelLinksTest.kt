@@ -14,7 +14,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.ui.theme.NuvioTheme
-import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Rule
@@ -23,7 +22,7 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-/** Settings links to a page's own panel for what is on it (PagePanelLinks.kt). */
+/** What a page has beside it in the side menu is only there (PagePanelLinks.kt). */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = android.app.Application::class, qualifiers = "w960dp-h540dp-land-television-xhdpi")
@@ -31,28 +30,17 @@ class PagePanelLinksTest {
     @get:Rule val compose = createComposeRule()
     private fun string(id: Int) = ApplicationProvider.getApplicationContext<android.content.Context>().getString(id)
 
-    @After fun close() = SidebarPageMenuRequest.close()
-
-    @Test fun `every page with a panel is linked from Settings`() =
-        assertEquals(PAGES_WITH_SETTINGS, PAGE_PANELS.map { it.page }.toSet())
-
-    @Test fun `Home's settings leave out what its panel has and link to it`() {
+    @Test fun `Home's settings leave out what is with the page itself`() {
         compose.setContent {
             NuvioTheme {
-                CompositionLocalProvider(LocalRowsOnPages provides rowsOnPages(SettingsCategory.LAYOUT, null)) {
-                    Column {
-                        PagePanelLinks()
-                        LayoutHomeContentSection(LayoutSettingsUiState()) {}
-                    }
+                CompositionLocalProvider(LocalRowsOnPages provides rowsOnPages(SettingsCategory.LAYOUT)) {
+                    Column { LayoutHomeContentSection(LayoutSettingsUiState()) {} }
                 }
             }
         }
         compose.onNodeWithText(string(R.string.layout_poster_labels)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.layout_overall_ratings)).assertDoesNotExist()
         compose.onNodeWithText(string(R.string.layout_catalog_type)).assertDoesNotExist()
-        compose.onNodeWithText(string(R.string.panel_link_home)).requestFocus()
-        compose.onNodeWithText(string(R.string.panel_link_home)).performKeyInput { pressKey(Key.DirectionCenter) }
-        assertEquals(SideMenuPages.HOME, SidebarPageMenuRequest.page.value)
     }
 
     @Test fun `searching for a setting on a panel leads to its page, and for another to Settings`() {

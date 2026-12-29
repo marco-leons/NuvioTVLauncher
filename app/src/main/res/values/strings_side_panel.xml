@@ -223,7 +223,6 @@
     <string name="panel_note_my_themes">Make one or add one</string>
     <string name="panel_look_icon">App Icon</string>
     <string name="panel_look_settings">Settings Pages</string>
-    <string name="panel_look_settings_style">Layout</string>
     <string name="panel_look_settings_theme">Theme</string>
     <!-- Groups -->
     <string name="panel_group_size">Size and Banner</string>
@@ -231,18 +230,4 @@
     <string name="panel_group_cards">Cards on This Page</string>
     <string name="panel_home_cw_style">Card Style</string>
     <!-- Settings: a link to the page with these settings open -->
-    <string name="settings_menu_page_sub">All of its settings are on the page itself.</string>
-    <string name="panel_link_sub">Opens the page with its settings beside it</string>
-    <string name="panel_link_home">Home Page Settings</string>
-    <string name="panel_link_discover">Discover Page Settings</string>
-    <string name="panel_link_apps">Apps Page Settings</string>
-    <string name="panel_link_calendar">Calendar Page Settings</string>
-    <string name="panel_link_live_tv">Live TV Page Settings</string>
-    <string name="panel_link_recordings">Recordings Page Settings</string>
-    <string name="panel_link_sports">Sports Page Settings</string>
-    <string name="panel_link_on_demand">On Demand Page Settings</string>
-    <string name="panel_link_nutube">nuTube Page Settings</string>
-    <string name="panel_link_music">Music Page Settings</string>
-    <string name="panel_link_radio">Radio Page Settings</string>
-    <string name="panel_link_downloads">Downloads Page Settings</string>
 </resources>

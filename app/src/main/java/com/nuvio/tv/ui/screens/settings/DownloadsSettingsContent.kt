@@ -36,7 +36,7 @@ internal fun DownloadsSettingsSection() {
         }
         SettingsSectionLabel(stringResource(R.string.dls_quality))
         DownloadQualities(null, row)
-    } else PagePanelLink(PAGE_PANELS.first { it.page == com.nuvio.tv.livetv.calendar.SideMenuPages.DOWNLOADS })
+    }
     if (access != null) {
         SettingsSectionLabel(stringResource(R.string.dls_backup))
         SettingsActionRow(

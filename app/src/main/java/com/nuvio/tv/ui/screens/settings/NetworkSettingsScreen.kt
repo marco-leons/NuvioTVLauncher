@@ -90,7 +90,7 @@ private interface ClearCwCacheEntryPoint {
 
 @dagger.hilt.EntryPoint
 @dagger.hilt.InstallIn(dagger.hilt.components.SingletonComponent::class)
-private interface ProfileManagerEntryPoint {
+internal interface ProfileManagerEntryPoint {
     fun profileManager(): com.nuvio.tv.core.profile.ProfileManager
 }
 

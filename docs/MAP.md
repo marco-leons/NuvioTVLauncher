@@ -48,7 +48,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv
 
 - `LocaleCache.kt`: LocaleCache
-- `MainSidebarLegacy.kt`: LegacySidebarScaffold(), classicSidebarOffset(), classicSidebarRoom()
+- `MainSidebarLegacy.kt`: LegacySidebarScaffold(), SIDE_BAR_INSET, classicSidebarOffset(), classicSidebarRoom(), LegacySidebarButton()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
 - `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), RADIO_MENU_ROUTE, navigateToDrawerRoute(), DISCOVER_PAGES, isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
@@ -412,9 +412,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
 - `RecommendedSetup.kt`: RecommendedSetup
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
+- `SettingsPopOut.kt`: PopOut(), POP_OUT_ICONS
+- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), POP_OUT_GEAR, PopOutLook, look()
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
-- `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), SidebarPanel(), PanelTitle()
+- `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), PopOutPane(), PopOutFrame(), PanelTitle(), ScrollingRows(), rememberScrollWithRoom()
 - `TvLinkEffect.kt`: TvLinkEffect(), TvLinkQuestion()
 
 ## tv/livetv/calendar
@@ -717,7 +719,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, LocalGlassButtons, GLASS_BUTTON_ALPHA, GLASS_SELECTED_ALPHA, buttonRest(), nuvioButtonColors(), +1
 - `NuvioDropDown.kt`: NuvioChoice, NuvioChoiceMenu(), LONG_MENU, NuvioLongMenu(), DropDownFrom(), DropDownRows(), DropDownPanel(), DropDownPlace, StillWindow()
-- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
+- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), LocalNarrowMenu, LocalNarrowHint, NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
@@ -1086,21 +1088,22 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePageRows.kt`: NuTubeSettingsGroups()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings(), OwnCardRows()
-- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, PanelWords, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage(), +2
+- `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, PanelWords, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +9
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
+- `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
+- `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDepth.kt`: SettingsDepth, LocalSettingsDepth, rememberSettingsDepth(), ADVANCED_AREAS_KEY, AdvancedAreaRows(), AdvancedAreaRow(), title, summary, rememberUnlockingOpener()
 - `SettingsDetailHeader.kt`: SettingsDetailHeader()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
-- `SettingsMenu.kt`: settingsHaveOwnMenu(), inMenuOrder(), opensPage(), withMenuIcon(), pageSectionSpec(), PageLinkSettingsContent(), SettingsMenuPanel(), SettingsMenuItemHeight
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `SideMenuPageSettings.kt`: PAGES_WITH_SETTINGS, settingsCategoryOf(), SideMenuPageSettings(), HomeRows(), HomeMoreRows()
+- `SideMenuPageSettings.kt`: SideMenuPageSettings(), HomeRows(), HomeMoreRows()
 - `SportsPageRows.kt`: SportsTeamsGroup(), SportsWatchingGroup(), SportsRemindersGroup(), SportsChannelsGroup(), SportsReplaysGroup()
 - `ThemePickerSettings.kt`: SkinPickerRow(), localizedName(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
@@ -1440,6 +1443,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsTest.kt`: NowPlayingControlsTest
 - `PipFrameTest.kt`: PipFrameTest
 - `PipWindowTest.kt`: PipWindowTest
+- `PopOutTestMenu.kt`: testMenu()
 - `SidebarSettingsPanelTest.kt`: SidebarSettingsPanelTest
 - `TvLinkQuestionTest.kt`: TvLinkQuestionTest
 
@@ -2131,7 +2135,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LaunchIntentReplay.kt`: isFreshLaunchIntent()
 - `MainActivity.kt`: LocalSidebarExpanded, LocalRootContentInset, LocalForkPageInset, LocalOpenSidebar, LocalContentFocusRequester, SplashBackground, LocalSplashBackground, SIDEBAR_AUTO_COLLAPSE_DELAY_MS, SIDEBAR_FOCUS_RECOVERY_ATTEMPTS, MAX_SUPPORTED_FONT_SCALE, +4
-- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
+- `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel(), SidebarNavigationItem()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
 
@@ -4026,7 +4030,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
-- `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
+- `NetworkSettingsScreen.kt`: ProfileManagerEntryPoint, AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
 - `PlaybackAutoPlaySettings.kt`: PlaybackStreamSelectionSection(), PlaybackUpNextSection(), AutoPlaySettingsDialogs()
 - `PlaybackBufferNetworkSettings.kt`: PlaybackBufferNetworkSection(), PlaybackMemoryUsageCard()
@@ -4051,10 +4055,10 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()
-- `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
+- `SettingsScreen.kt`: SettingsSectionSpec, settingsSectionSpec(), SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsRowArrowRoom(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
-- `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
+- `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), sectionState(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
 - `SettingsValueRows.kt`: SliderSettingsItem(), ColorSettingsItem()
 - `SharingSettingsContent.kt`: SharingSections, SharingSettingsContent()
 - `SideMenuSettingsContent.kt`: SideMenuSettingsContent(), ArrowButton(), SettingsRoundButton(), CalendarSettingsContent()

@@ -194,7 +194,8 @@ to change a line, change the KDoc.
   - `NuvioMenuWidth`: How wide every menu and pick list is, so going from one into the next never makes the window jump.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
-  - `LocalNarrowMenu`: On where menu rows stand in the narrow panel beside a page (SidebarSettingsPanel.kt): less room in them, and less growth.
+  - `LocalNarrowMenu`: On where menu rows stand in the narrow panel beside a page (SidebarSettingsPanel.kt): less room in them, and no growth, which their edges would cut off.
+  - `LocalNarrowHint`: Where that panel says what its highlighted row does (NuvioMenuRow's hint), once for all of them so the rows stay short.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels).

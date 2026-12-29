@@ -24,7 +24,6 @@ import com.nuvio.tv.livetv.calendar.SideMenuPages
 internal class PagePanel(
     val page: String,
     val category: SettingsCategory,
-    @param:StringRes val title: Int,
     val top: List<Int>,
     val more: List<Int> = emptyList()
 ) {
@@ -33,7 +32,7 @@ internal class PagePanel(
 
 internal val PAGE_PANELS = listOf(
     PagePanel(
-        SideMenuPages.HOME, SettingsCategory.LAYOUT, R.string.panel_link_home,
+        SideMenuPages.HOME, SettingsCategory.LAYOUT,
         top = listOf(
             R.string.settings_home_screen_rows, R.string.collections_card_title, R.string.layout_fullscreen_hero_backdrop, R.string.layout_show_hero,
             R.string.layout_poster_labels, R.string.layout_overall_ratings, R.string.layout_hide_unreleased,
@@ -51,7 +50,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.DISCOVER, SettingsCategory.DISCOVER, R.string.panel_link_discover,
+        SideMenuPages.DISCOVER, SettingsCategory.DISCOVER,
         top = listOf(
             R.string.discover_your_taste, R.string.discover_picks_quick_title, R.string.discover_country_setting, R.string.discover_row_picked,
             R.string.discover_row_because, R.string.discover_ratings_enabled,
@@ -63,7 +62,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.APPS, SettingsCategory.DEFAULT_LAUNCHER, R.string.panel_link_apps,
+        SideMenuPages.APPS, SettingsCategory.DEFAULT_LAUNCHER,
         top = listOf(
             R.string.launcher_settings_apps_row_shown, R.string.launcher_settings_tile_style, R.string.launcher_settings_menu_tile_style,
             R.string.launcher_settings_app_names, R.string.launcher_settings_row_size, R.string.launcher_settings_row_orientation,
@@ -74,7 +73,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.CALENDAR, SettingsCategory.CALENDAR, R.string.panel_link_calendar,
+        SideMenuPages.CALENDAR, SettingsCategory.CALENDAR,
         top = listOf(
             R.string.iptv_side_menu_picking_an_episode_in_your_guide, R.string.iptv_settings_airing_today_leave_out_news,
         ),
@@ -85,7 +84,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.LIVE_TV, SettingsCategory.LIVE_TV, R.string.panel_link_live_tv,
+        SideMenuPages.LIVE_TV, SettingsCategory.LIVE_TV,
         top = listOf(
             R.string.mui_set_open_tab, R.string.iptv_settings_modern_size, R.string.iptv_settings_show_info_panel,
             R.string.iptv_settings_show_preview_window, R.string.iptv_settings_play_last_channel_in_the_preview, R.string.home_live_keep,
@@ -111,7 +110,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.RECORDINGS, SettingsCategory.LIVE_TV, R.string.panel_link_recordings,
+        SideMenuPages.RECORDINGS, SettingsCategory.LIVE_TV,
         top = listOf(
             R.string.iptv_settings_start_recording_early, R.string.iptv_settings_keep_recording_after, R.string.iptv_settings_skip_commercials,
             R.string.iptv_dvr_auto_skip,
@@ -122,7 +121,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.SPORTS, SettingsCategory.SPORTS, R.string.panel_link_sports,
+        SideMenuPages.SPORTS, SettingsCategory.SPORTS,
         top = listOf(
             R.string.sportsui_sx_t_hide_scores, R.string.sportsui_sx_t_only_games_on_my_channels, R.string.iptv_sports_best_channel_first,
             R.string.sportsui_sx_t_video_window_in_sports, R.string.sportsui_sx_t_remind_me_about_my_teams,
@@ -140,7 +139,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.ON_DEMAND, SettingsCategory.ON_DEMAND, R.string.panel_link_on_demand,
+        SideMenuPages.ON_DEMAND, SettingsCategory.ON_DEMAND,
         top = listOf(
             R.string.iptv_settings_default_sort_order, R.string.iptv_settings_merge_duplicates, R.string.iptv_settings_hide_non_english_titles,
             R.string.iptv_settings_play_straight_from_my_provider,
@@ -150,7 +149,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel( // Its account stays in Settings too: signing in is there
-        SideMenuPages.YOUTUBE, SettingsCategory.YOUTUBE, R.string.panel_link_nutube,
+        SideMenuPages.YOUTUBE, SettingsCategory.YOUTUBE,
         top = listOf(
             R.string.nutube_settings_thumbnail_previews, R.string.nutube_settings_autoplay_next_video, R.string.nutube_settings_hide_shorts,
             R.string.nutube_settings_hide_watched_videos,
@@ -167,7 +166,7 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.MUSIC, SettingsCategory.MUSIC, R.string.panel_link_music,
+        SideMenuPages.MUSIC, SettingsCategory.MUSIC,
         top = listOf(
             R.string.music_settings_audio_quality, R.string.music_settings_autoplay, R.string.music_settings_track_transition,
             R.string.music_settings_equalizer, R.string.music_settings_sleep_timer,
@@ -178,13 +177,13 @@ internal val PAGE_PANELS = listOf(
         )
     ),
     PagePanel(
-        SideMenuPages.RADIO, SettingsCategory.MUSIC, R.string.panel_link_radio,
+        SideMenuPages.RADIO, SettingsCategory.MUSIC,
         top = listOf(
             R.string.radio_settings_country, R.string.radio_scrobble_title,
         ),
     ),
     PagePanel( // One section of Playback, which leaves its rows out itself (DownloadsSettingsSection)
-        SideMenuPages.DOWNLOADS, SettingsCategory.PLAYBACK, R.string.panel_link_downloads,
+        SideMenuPages.DOWNLOADS, SettingsCategory.PLAYBACK,
         top = listOf(
             R.string.dls_movies, R.string.dls_videos, R.string.dl_music_tab, R.string.dls_video_quality, R.string.dls_song_quality,
         ),
@@ -332,25 +331,27 @@ internal fun panelOf(result: SettingsSearchResult, string: (Int) -> String): Str
 internal class RowsOnPages(
     val panels: List<PagePanel>,
     val rows: Set<String>,
-    val first: FocusRequester?,
-    /** On a panel itself: its own words for Settings' rows, by their names. */
+    /** In the side menu's settings: their own words for Settings' rows, by their names. */
     val words: Map<String, PanelWords> = emptyMap()
 )
 
 internal val LocalRowsOnPages = staticCompositionLocalOf<RowsOnPages?> { null }
 
 @Composable
-internal fun rowsOnPages(category: SettingsCategory, first: FocusRequester?): RowsOnPages? {
-    if (category == SettingsCategory.PLAYBACK || com.nuvio.tv.mobile.rememberIsPhoneDevice()) return null
-    val panels = PAGE_PANELS.filter { it.category == category }.ifEmpty { return null }
-    return RowsOnPages(panels, panels.flatMap { panel -> panel.rows.map { stringResource(it) } }.toSet(), first)
+internal fun rowsOnPages(category: SettingsCategory): RowsOnPages? {
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) return null
+    val panels = PAGE_PANELS.filter { it.category == category && category != SettingsCategory.PLAYBACK }
+    return RowsOnPages(panels, panels.flatMap { panel -> panel.rows.map { stringResource(it) } }.toSet(), panelWords())
 }
+
+@Composable
+private fun panelWords() = PANEL_WORDS.mapKeys { stringResource(it.key) }
 
 /** On the panel of [page]: Settings' own rows leave out the ones that are among its first, and have its words. */
 @Composable
 internal fun rowsOnPanel(page: String): RowsOnPages {
     val top = PAGE_PANELS.firstOrNull { it.page == page }?.top.orEmpty()
-    return RowsOnPages(emptyList(), top.map { stringResource(it) }.toSet(), null, PANEL_WORDS.mapKeys { stringResource(it.key) })
+    return RowsOnPages(emptyList(), top.map { stringResource(it) }.toSet(), panelWords())
 }
 
 /** Whether what a group of Settings has is on its page's panel, so Settings leaves the whole group out. */
@@ -360,20 +361,3 @@ internal fun movedToPage(): Boolean = LocalRowsOnPages.current?.panels?.isNotEmp
 /** Whether the row called [title] is on its page's panel, so Settings leaves it out. */
 @Composable
 internal fun rowOnPage(title: String): Boolean = LocalRowsOnPages.current?.rows?.contains(title) == true
-
-/** Under a Settings page's title: opens the page it's about, with its panel. */
-@Composable
-internal fun PagePanelLinks() {
-    val here = LocalRowsOnPages.current ?: return
-    here.panels.forEachIndexed { i, panel ->
-        PagePanelLink(panel, if (i == 0 && here.first != null) Modifier.focusRequester(here.first) else Modifier)
-    }
-}
-
-@Composable
-internal fun PagePanelLink(panel: PagePanel, modifier: Modifier = Modifier) = SettingsActionRow(
-    title = stringResource(panel.title),
-    subtitle = stringResource(R.string.panel_link_sub),
-    onClick = { SidebarPageMenuRequest.open(panel.page) },
-    modifier = modifier
-)

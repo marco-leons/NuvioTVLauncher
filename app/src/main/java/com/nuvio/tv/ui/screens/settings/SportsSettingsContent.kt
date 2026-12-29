@@ -89,7 +89,6 @@ fun SportsSettingsContent(
             title = stringResource(R.string.sportsui_sports),
             subtitle = stringResource(R.string.sportsui_settings_scores_and_schedules_and_which_of_your_channels)
         )
-        PagePanelLinks()
         LazyColumn(
             state = rememberSettingsSearchListState(),
             modifier = Modifier.fillMaxWidth().weight(1f),

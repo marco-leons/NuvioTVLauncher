@@ -45,6 +45,7 @@ internal fun BoxScope.SettingsVerticalScrollIndicators(
     forceBackward: Boolean = false,
     forceForward: Boolean = false
 ) {
+    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) return // They would lie over its rows
     AnimatedVisibility(
         visible = (state.canScrollBackward || forceBackward) && !suppressBackward,
         modifier = modifier

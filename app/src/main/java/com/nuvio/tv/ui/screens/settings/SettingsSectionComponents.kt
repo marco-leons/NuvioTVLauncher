@@ -64,7 +64,7 @@ internal fun SettingsCollapsibleSection(
         SettingsActionRow(
             title = title,
             subtitle = description,
-            value = stringResource(if (expanded) R.string.layout_open else R.string.layout_closed),
+            value = sectionState(expanded),
             onClick = onToggle,
             leadingIcon = icon,
             trailingIcon = if (expanded) Icons.Default.ExpandMore else Icons.AutoMirrored.Filled.KeyboardArrowRight,
@@ -80,12 +80,18 @@ internal fun SettingsCollapsibleSection(
     }
 }
 
+/** Whether a section is open, as its row says it. The narrow panel says so for an open one only. */
+@Composable
+internal fun sectionState(open: Boolean): String? =
+    if (open) stringResource(R.string.layout_open) else stringResource(R.string.layout_closed).takeUnless { com.nuvio.tv.ui.components.LocalNarrowMenu.current }
+
 @Composable
 internal fun SettingsSectionLabel(
     text: String,
     modifier: Modifier = Modifier,
     description: String? = null
 ) {
+    if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) return com.nuvio.tv.ui.components.NuvioMenuHeading(text)
     Column(
         modifier = modifier
             .fillMaxWidth()

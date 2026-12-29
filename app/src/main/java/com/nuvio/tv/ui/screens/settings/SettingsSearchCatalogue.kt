@@ -213,7 +213,7 @@ internal fun settingsSearchCatalogue(
         add(SettingsSearchResult(SettingsCategory.APPEARANCE, string(R.string.appearance_color_theme), it, string(R.string.appearance_color_theme_subtitle)))
     }
     group(SettingsCategory.APPEARANCE) {
-        row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
+        if (phone) row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
         row(R.string.appearance_launcher_theme, R.string.appearance_launcher_theme_subtitle)
         row(R.string.appearance_settings_theme, R.string.appearance_settings_theme_subtitle)
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)

@@ -186,6 +186,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
     val startLabel = if (startRoute == null) stringResource(R.string.nav_home) else startChoices.firstOrNull { it.first == s.openOn }?.second ?: stringResource(R.string.nav_home)
 
     val first = initialFocusRequester ?: remember { FocusRequester() }
+    val narrow = com.nuvio.tv.ui.components.LocalNarrowMenu.current
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
             title = stringResource(R.string.iptv_side_menu_menu_features),
@@ -213,8 +214,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                                 ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                                 ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
                             }
-                            // Upright, a phone has no room for the arrows beside the page's name: they stand under it.
-                            if (upright) Column {
+                            // Beside the side menu a page is moved with the Move over its own settings, which leaves the apps.
+                            if (narrow && !com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) page(start)
+                            // There, and on an upright phone, is no room for the arrows beside the name: they stand under it.
+                            else if (upright || narrow) Column {
                                 page(start.fillMaxWidth())
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }
                             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -380,7 +383,6 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
             title = stringResource(R.string.iptv_settings_sync_calendar),
             subtitle = stringResource(R.string.iptv_side_menu_when_your_shows_new_episodes_and_your_movies)
         )
-        PagePanelLinks()
         val list = rememberSettingsSearchListState()
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(

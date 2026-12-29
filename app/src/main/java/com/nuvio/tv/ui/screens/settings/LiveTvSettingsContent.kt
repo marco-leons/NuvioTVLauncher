@@ -215,7 +215,6 @@ internal fun LiveTvSettingsContent(
             title = context.getString(page.title),
             subtitle = if (status.loading && !flat) (status.message ?: context.getString(R.string.iptv_settings_updating)) else context.getString(page.subtitle)
         )
-        PagePanelLinks()
         // Live TV switched off (Settings → Sidebar): say so, with a way to turn it back on.
         if (!s.showInSidebar) {
             SettingsGroupCard {
@@ -581,7 +580,7 @@ internal fun LiveTvSettingsContent(
                     onToggle = { toggle("on_demand") },
                     focusFirst = firstFocus(LiveTvPage.ON_DEMAND)
                 ) {
-                    Text(
+                    if (!com.nuvio.tv.ui.components.LocalNarrowMenu.current) Text(
                         text = context.getString(R.string.iptv_settings_movies_and_series_from_xtream_logins_with_movies),
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary,

@@ -18,6 +18,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
+import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.AppNameMode
@@ -49,32 +50,11 @@ import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.YouTubeViewModel
 
-/** The side menu's pages with settings of their own ([SideMenuPageSettings]); Search and Library have none. */
-internal val PAGES_WITH_SETTINGS = setOf(
-    SideMenuPages.HOME, SideMenuPages.DISCOVER, SideMenuPages.APPS, SideMenuPages.CALENDAR, SideMenuPages.LIVE_TV,
-    SideMenuPages.RECORDINGS, SideMenuPages.SPORTS, SideMenuPages.ON_DEMAND, SideMenuPages.DOWNLOADS,
-    SideMenuPages.YOUTUBE, SideMenuPages.MUSIC, SideMenuPages.RADIO
-)
-
-/** Where All Settings goes from the panel of [page]. */
-internal fun settingsCategoryOf(page: String): SettingsCategory = when (page) {
-    SideMenuPages.HOME -> SettingsCategory.LAYOUT
-    SideMenuPages.DISCOVER -> SettingsCategory.DISCOVER
-    SideMenuPages.APPS -> SettingsCategory.DEFAULT_LAUNCHER
-    SideMenuPages.CALENDAR -> SettingsCategory.CALENDAR
-    SideMenuPages.SPORTS -> SettingsCategory.SPORTS
-    SideMenuPages.ON_DEMAND -> SettingsCategory.ON_DEMAND
-    SideMenuPages.DOWNLOADS -> SettingsCategory.PLAYBACK // Its Downloads section
-    SideMenuPages.YOUTUBE -> SettingsCategory.YOUTUBE
-    SideMenuPages.MUSIC, SideMenuPages.RADIO -> SettingsCategory.MUSIC
-    else -> SettingsCategory.LIVE_TV
-}
-
 /**
  * The settings of one page of the side menu ([page], a [SideMenuPages] id), as short rows for the panel beside it: first
  * what people change most, which pages with a settings button have there too (PageSettingsPanels.kt), then the rest,
  * which are Settings' own rows drawn small (NarrowSettingsRows.kt). [pageOwner]: the page itself, once it's there, for
- * the rows that make it load again. [onOpen]: a row leads to a screen of its own (a route). [onLeave] closes the panel
+ * the rows that make it load again. [onAccount]: to nuTube's sign-in, under these rows. [onOpen]: a row leads to a screen of its own (a route). [onLeave] closes the panel
  * and then goes on.
  */
 @Composable
@@ -83,7 +63,7 @@ internal fun SideMenuPageSettings(
     first: FocusRequester,
     pageOwner: ViewModelStoreOwner?,
     onOpen: (String) -> Unit,
-    onAll: () -> Unit,
+    onAccount: () -> Unit,
     onLeave: (then: () -> Unit) -> Unit
 ) = CompositionLocalProvider(LocalRowsOnPages provides rowsOnPanel(page)) {
     when (page) {
@@ -101,8 +81,8 @@ internal fun SideMenuPageSettings(
             AppsWallpaperAndIconRows()
             HiddenAppsSettingsRow()
         }
-        SideMenuPages.CALENDAR -> if (pageOwner != null) {
-            val calendar: com.nuvio.tv.livetv.calendar.CalendarViewModel = hiltViewModel(pageOwner)
+        SideMenuPages.CALENDAR -> {
+            val calendar: com.nuvio.tv.livetv.calendar.CalendarViewModel = hiltViewModel(pageOwner ?: checkNotNull(LocalViewModelStoreOwner.current))
             val settings by calendar.settings.collectAsStateWithLifecycle()
             CalendarRows(calendar, settings, first)
             CalendarSettingsGroups()
@@ -136,9 +116,9 @@ internal fun SideMenuPageSettings(
             )
         }
         SideMenuPages.DOWNLOADS -> DownloadsRows(first)
-        SideMenuPages.YOUTUBE -> if (pageOwner != null) {
-            val videos: YouTubeViewModel = hiltViewModel(pageOwner)
-            NuTubeRows(hiltViewModel(), videos, first, onAll)
+        SideMenuPages.YOUTUBE -> {
+            val videos: YouTubeViewModel = hiltViewModel(pageOwner ?: checkNotNull(LocalViewModelStoreOwner.current))
+            NuTubeRows(hiltViewModel(), videos, first, onAccount)
             NuTubeSettingsGroups(advanced = true)
         }
         SideMenuPages.MUSIC, SideMenuPages.RADIO -> MusicRows(first, radio = page == SideMenuPages.RADIO)
