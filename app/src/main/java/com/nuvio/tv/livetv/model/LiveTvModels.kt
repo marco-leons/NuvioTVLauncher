@@ -728,6 +728,8 @@ data class LiveTvSettings(
      */
     val searchStartGuide: String = "",
     val searchStartOnDemand: String = "",
+    /** What search leaves out, comma separated: "live", "ondemand", "catalog", "nutube" and "music". */
+    val searchPlacesOff: String = "",
     /** Modern Interface search: whether "Everything" also includes Nuvio's movies and shows ("on", "off", or "auto" = follow the old switch). */
     val searchEverythingCatalog: String = "auto",
     /** On Demand posters from your own addons (off = the provider's images only). */

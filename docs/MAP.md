@@ -90,6 +90,7 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsViewModel.kt`: InstalledAppsViewModel, AppIconChooser
 - `MainColour.kt`: mainColour()
 - `MenuIcons.kt`: MenuIcon, MenuIcons
+- `OwnPackDownload.kt`: OwnPackDownload
 - `RecentApps.kt`: RecentApps
 
 ## tv/core/audio
@@ -350,6 +351,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +2
 - `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSecondSubtitleStyle(), updateSecondSubtitleStyle(), setSecondSubtitleAutoLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), +17
 - `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +19
+- `SearchHiddenDataStore.kt`: SearchHiddenDataStore
 - `SecondSubtitleStyle.kt`: SecondSubtitlePosition, SecondSubtitleStyle
 
 ## tv/data/mediaserver
@@ -1044,6 +1046,8 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
 - `SearchInputField.kt`: SearchInputField()
 - `SearchRecent.kt`: RecentSearchesSection()
+- `SearchSources.kt`: SearchSource, searchSources(), visibleSearchTargets()
+- `SearchSourcesDialog.kt`: SearchSourcesState, SearchSourcesViewModel, SearchSourcesDialog(), SearchSourcesMenu(), SearchSourceMenu()
 
 ## tv/ui/screens/settings
 
@@ -1575,6 +1579,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSettingsDropTest.kt`: NuvioSettingsDropTest
 - `NuvioTileTest.kt`: NuvioTileTest
 - `OpenLinkTest.kt`: OpenLinkTest
+- `OwnIconPackMenusTest.kt`: OwnIconPackMenusTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 - `WatchQueuePagesTest.kt`: WatchQueuePagesTest
@@ -1657,6 +1662,11 @@ shared helpers: `docs/HELPERS.md`.
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/search
+
+- `SearchSourcesDialogTest.kt`: SearchSourcesDialogTest
+- `SearchSourcesTest.kt`: SearchSourcesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
@@ -2124,10 +2134,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernSidebarBlurPanel.kt`: SidebarPanelStart, SidebarPanelEnd, modernSidebarOpenWidth(), ModernSidebarBlurPanel()
 - `NuvioApplication.kt`: NuvioApplication
 - `SidebarLabels.kt`: SidebarLabelSizes, SidebarLabel()
-
-## tv/core/apps
-
-- `OwnPackDownload.kt`: OwnPackDownload
 
 ## tv/core/auth
 
@@ -3087,7 +3093,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
-- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel(), after()
+- `MuiSearch.kt`: MuiSearchTab, searchPlaces(), searchedPlaces(), toggleSearchPlace(), tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), everythingScope(), partlyPlaceholder(), +4
 - `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +26
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12

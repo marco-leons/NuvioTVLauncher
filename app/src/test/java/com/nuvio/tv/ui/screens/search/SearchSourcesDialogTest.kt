@@ -13,6 +13,8 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.CatalogExtra
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.mui.SearchPlacesMenu
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -64,6 +66,16 @@ class SearchSourcesDialogTest {
         compose.onNode(hasText("Addon 1") and hasText("On")).assertExists()
         compose.onNode(hasText("Addon 2") and hasText("Off")).assertExists()
         compose.onNode(hasText("Addon 3") and hasText("2 of 3")).assertExists()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    fun `what search looks through, with no addons to pick when movies and series are off`() {
+        val settings = LiveTvSettings(showInSidebar = true, onDemandEnabled = true, searchPlacesOff = "catalog,nutube")
+        show { SearchPlacesMenu(settings, {}) {} }
+        compose.onNode(hasText("Live TV") and hasText("On")).assertExists()
+        compose.onNode(hasText("nuTube") and hasText("Off")).assertExists()
+        compose.onNodeWithText("Addons in Search").assertIsNotEnabled()
         compose.assertNothingCutOff { settle() }
     }
 

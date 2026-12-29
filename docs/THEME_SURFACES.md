@@ -93,7 +93,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 308 in 185 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 311 in 187 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -120,6 +120,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiProgramInfoDialog.kt`
   - `MuiRecordGame.kt`
   - `MuiScheduleRecording.kt` ×3
+  - `MuiSearch.kt`
   - `MuiSportsBar.kt` ×3
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -220,6 +221,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×2
   - `ProfileSettingsCopyDialogs.kt` ×2
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×2
 - `ui/screens/settings/`
   - `AnimeSkipSettingsScreen.kt`
   - `AppIconPicker.kt` ×2
@@ -316,7 +319,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 207 in 58 files.
+`NuvioMenuRow`. 213 in 59 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -328,7 +331,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
-  - `MuiSearch.kt` ×3
+  - `MuiSearch.kt` ×5
 - `livetv/ondemand/`
   - `PlaylistDownloadsScreen.kt` ×4
 - `livetv/record/`
@@ -341,7 +344,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `mobile/`
   - `MobileNuTubeControls.kt`
 - `ui/components/`
-  - `AppIconChoiceDialog.kt` ×5
+  - `AppIconChoiceDialog.kt` ×6
   - `ContinueWatchingOptionsDialog.kt` ×7
   - `InstalledAppActionsDialog.kt` ×12
   - `NuvioDropDown.kt`
@@ -371,6 +374,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×7
+- `ui/screens/search/`
+  - `SearchSourcesDialog.kt` ×3
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`

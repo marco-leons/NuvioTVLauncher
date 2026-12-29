@@ -230,6 +230,7 @@ class LiveTvPreferences @Inject internal constructor(
         val searchResultsView = stringPreferencesKey("search_results_view")
         val searchStartGuide = stringPreferencesKey("search_start_guide")
         val searchStartOnDemand = stringPreferencesKey("search_start_ondemand")
+        val searchPlacesOff = stringPreferencesKey("search_places_off")
         val searchEverythingCatalog = stringPreferencesKey("search_everything_catalog")
         val onDemandAddonPosters = booleanPreferencesKey("on_demand_addon_posters")
         val groupPlaylistHeadings = booleanPreferencesKey("group_playlist_headings")
