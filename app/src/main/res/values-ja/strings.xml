@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">しばらくしてから再試行してください</string>
     <string name="error_state_issue_no_metadata_any_addon">インストール済みアドオンのいずれもメタデータを返さなかったため、このIDの詳細を読み込めませんでした</string>
     <string name="error_state_fix_no_metadata_any_addon">別のアドオンを試すか、レイアウト設定で「外部メタアドオンを優先」を無効にするか、インストール済みアドオンがこのIDに対応しているか確認してください</string>
-    <string name="error_state_prefix_no_supported_metadata">インストール済みアドオンでメタデータに対応しているものがありません: </string>
+    <string name="error_state_prefix_no_supported_metadata">"インストール済みアドオンでメタデータに対応しているものがありません: "</string>
     <string name="error_state_prefix_no_addon_for_id">インストール済みアドオンでこのIDのメタデータを提供できるものがありません: id=</string>
     <string name="error_state_fix_no_supported_metadata">このコンテンツタイプに対応したアドオンをインストールまたはアップデートして、再試行してください</string>
     <string name="error_state_prefix_tried_meta_addons">試したメタアドオン:</string>
@@ -462,7 +462,6 @@
     <string name="settings_layout">レイアウト</string>
     <string name="settings_content_discovery">コンテンツ &amp; ディスカバー</string>
     <string name="settings_content_discovery_subtitle">アドオン、プラグイン、カタログ、発見ソース</string>
-    <string name="settings_content_discovery_addons_subtitle">アドオン、カタログ順序、コレクションを管理</string>
     <string name="settings_content_discovery_plugins_subtitle">リポジトリとストリームプロバイダーを管理</string>
     <string name="settings_integration">連携</string>
     <string name="settings_playback">再生</string>

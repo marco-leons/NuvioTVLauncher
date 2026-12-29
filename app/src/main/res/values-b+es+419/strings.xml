@@ -108,7 +108,7 @@
     <string name="error_state_fix_retry_soon">intenta de nuevo en un momento.</string>
     <string name="error_state_issue_no_metadata_any_addon">Este id no pudo cargar los detalles porque ninguno de los addons instalados devolvió metadatos.</string>
     <string name="error_state_fix_no_metadata_any_addon">intenta con otro addon, desactiva \"Preferir addon de meta externo\" en los ajustes de Diseño, o confirma que un addon instalado soporta este id.</string>
-    <string name="error_state_prefix_no_supported_metadata">Ningún addon instalado soporta metadatos para </string>
+    <string name="error_state_prefix_no_supported_metadata">"Ningún addon instalado soporta metadatos para "</string>
     <string name="error_state_prefix_no_addon_for_id">Ningún addon instalado pudo proporcionar metadatos para el id=</string>
     <string name="error_state_fix_no_supported_metadata">instala o actualiza un addon que soporte este tipo de contenido, y luego reintenta.</string>
     <string name="error_state_prefix_tried_meta_addons">Addons de meta probados:</string>
@@ -470,7 +470,6 @@
     <string name="settings_layout">Diseño</string>
     <string name="settings_content_discovery">Contenido y descubrimiento</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, catálogos y fuentes de descubrimiento</string>
-    <string name="settings_content_discovery_addons_subtitle">Administrar add-ons, el orden de los catálogos y las colecciones</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrar repositorios y proveedores de streaming</string>
     <string name="settings_integration">Integraciones</string>
     <string name="settings_playback">Reproducción</string>
