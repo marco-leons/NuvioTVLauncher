@@ -125,7 +125,7 @@ internal object MusicLaunch {
 
 /**
  * The Music options, drawn by [choice] and [group] so the panel on the Music page ([quick]: a few of them) and the
- * Music category in Settings (all, or in Essential the quick ones and [radio]'s) write the same saved values.
+ * Music category in Settings (all, or in Essential the quick ones) write the same saved values.
  */
 @Composable
 internal fun MusicSettingsBody(
@@ -133,7 +133,6 @@ internal fun MusicSettingsBody(
     runtime: MusicRuntime?,
     /** Only what people change most, for the panel on the Music page. */
     quick: Boolean = false,
-    radio: Boolean = !quick,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit) -> Unit,
     action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
@@ -211,7 +210,7 @@ internal fun MusicSettingsBody(
 
         // Download quality moved to Settings › Downloads.
 
-        if (radio) group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
+        group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
 
         if (!quick) MusicHomeRowSettings(profile, choice, action, group)
 

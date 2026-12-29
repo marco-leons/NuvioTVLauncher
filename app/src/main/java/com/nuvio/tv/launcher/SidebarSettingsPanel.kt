@@ -139,12 +139,12 @@ internal fun SidebarSettingsPanel(
     val settings = rememberPopOutSettings() ?: return@PopOutFrame
     CompositionLocalProvider(LocalViewModelStoreOwner provides rememberPanelStoreOwner()) {
         PopOut(
-            entries = remember(menu, settings.visible) { popOutEntries(menu, settings.visible) }, modern = modern, asked = popOutEntryAt(asked, menu), onPage = onPage
+            entries = remember(menu, settings.visible) { popOutEntries(menu, settings.visible) }, modern = modern, asked = popOutEntryAt(asked), onPage = onPage
         ) { entry, entered, first, go ->
             SettingsLockGate(onCancel = { leave(onClose) }) {
                 PopOutPane(
                     entry, settings, entered, first, canMove, pageOwner, onMove = { leave { onMove(it) } }, onHide = { leave { onHide(it) } },
-                    onEntry = { go(popOutEntryAt(it, menu)) }, onOpen = { open -> leave { onOpen(entry.id, open) } }, onLeave = { then -> leave { onClose(); then() } }
+                    onEntry = { go(popOutEntryAt(it)) }, onOpen = { open -> leave { onOpen(entry.id, open) } }, onLeave = { then -> leave { onClose(); then() } }
                 )
             }
         }

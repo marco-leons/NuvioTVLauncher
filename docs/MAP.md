@@ -427,7 +427,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RecommendedSetup.kt`: RecommendedSetup
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
 - `SettingsPopOut.kt`: PopOut(), POP_OUT_ICONS
-- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), radioInMenu(), popOutEntryAt(), POP_OUT_GEAR, PopOutLook, look()
+- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), popOutEntryAt(), POP_OUT_GEAR, PopOutLook, look()
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
 - `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), PopOutPane(), PopOutFrame(), PanelTitle(), ScrollingRows(), rememberScrollWithRoom()

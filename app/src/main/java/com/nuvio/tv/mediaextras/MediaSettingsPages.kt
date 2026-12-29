@@ -64,7 +64,6 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                     profile = session.profile,
                     runtime = online,
                     quick = !LocalSettingsDepth.current.shows(AdvancedArea.MUSIC),
-                    radio = true,
                     choice = { title, detail, options, selected, onSelect ->
                         SettingsActionRow(
                             title = title,

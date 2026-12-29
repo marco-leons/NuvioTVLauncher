@@ -20,7 +20,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
-import com.nuvio.tv.launcher.radioInMenu
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
@@ -98,7 +97,7 @@ internal fun SideMenuPageSettings(
             NarrowSettingsGroup(null) { NuTubeAccountRow(hiltViewModel(), firstRow, onAccount) }
             NuTubeSettingsGroups(advanced = true)
         }
-        SideMenuPages.MUSIC, SideMenuPages.RADIO -> MusicRows(first, radio = page == SideMenuPages.RADIO)
+        SideMenuPages.MUSIC -> MusicRows(first)
     }
     remember(page) { CardPage.entries.firstOrNull { it.route == SidebarPageMenuRequest.routeOf(page) } }?.let {
         NarrowSettingsGroup(stringResource(R.string.panel_group_cards)) { OwnCardRows(it) }
@@ -170,10 +169,9 @@ private fun DiscoverGroups(first: Modifier, onOpen: (String) -> Unit, viewModel:
 }
 
 @Composable
-private fun MusicRows(first: FocusRequester, radio: Boolean) {
+private fun MusicRows(first: FocusRequester) {
     val session = LocalMediaAccess.current?.music ?: return
     val open by MusicRuntime.open.collectAsStateWithLifecycle()
-    val menu by SidebarPageMenuRequest.menu.collectAsStateWithLifecycle()
     val offAndOn = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on))
     val movesRow = stringResource(R.string.music_settings_home_rows_detail) // Left and Right move that row
     Column(Modifier.focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(settingsGroupGap())) {
@@ -181,8 +179,6 @@ private fun MusicRows(first: FocusRequester, radio: Boolean) {
             com.nuvio.tv.music.MusicSettingsBody(
                 profile = session.profile,
                 runtime = open?.takeIf { it.profile == session.profile },
-                quick = radio, // A station has no need for what is about songs
-                radio = radio || !radioInMenu(menu), // Without a page of its own, Radio is a tab of Music
                 choice = { title, about, options, selected, onSelect ->
                     if (options == offAndOn) NarrowSettingsRow(title, { onSelect(1 - selected) }, on = selected == 1, about = about)
                     else NarrowSettingsChoice(title, options.indices.toList(), selected, { options.getOrElse(it) { "" } }, about = about, onSelect = onSelect)
@@ -190,7 +186,7 @@ private fun MusicRows(first: FocusRequester, radio: Boolean) {
                 action = { title, about, value, modifier, onClick ->
                     NarrowSettingsRow(title, onClick, modifier, value = value, about = about, end = if (about == movesRow) RowEnd.STEPS else RowEnd.OPENS)
                 },
-                group = { title, content -> NarrowSettingsGroup(title.takeUnless { radio }, content) },
+                group = { title, content -> NarrowSettingsGroup(title, content) },
             )
         }
     }

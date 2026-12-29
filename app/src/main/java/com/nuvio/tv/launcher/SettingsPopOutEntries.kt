@@ -10,7 +10,6 @@ import androidx.compose.material.icons.filled.Extension
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.RocketLaunch
 import androidx.compose.material.icons.filled.VideoLibrary
@@ -40,7 +39,7 @@ internal data class PopOutEntry(
     val line: Boolean = false,
     /** There is one under it: the menu's own icons come next. */
     val lineBelow: Boolean = false,
-    /** An app pinned to the menu: it goes away as the settings come in. */
+    /** An app pinned to the menu, or Radio: it has no settings here, and goes away as they come in. */
     val app: DrawerItem? = null
 )
 
@@ -76,7 +75,7 @@ internal fun popOutEntryOf(category: SettingsCategory): String =
 
 /**
  * The icons from top to bottom, with a thin line between them: the first of the settings without a page, the pages as they
- * are in the side [menu] with the ones taken off it (not Radio, see [radioInMenu]), then the rest of the settings ([visible]: what Settings shows on this TV). Search has the gear's place.
+ * are in the side [menu] with the ones taken off it, then the rest of the settings ([visible]: what Settings shows on this TV). Search has the gear's place.
  */
 internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategory>): List<PopOutEntry> {
     fun page(id: String, item: DrawerItem?) = PopOutEntry(
@@ -84,7 +83,7 @@ internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategor
     )
     val inMenu = menu.mapNotNull { item ->
         val id = SidebarPageMenuRequest.idOf(item) ?: return@mapNotNull null
-        if (item.appPackage != null) PopOutEntry(id, added = false, line = item.sectionStart, app = item) else page(id, item)
+        if (item.appPackage != null || id == SideMenuPages.RADIO) PopOutEntry(id, added = false, line = item.sectionStart, app = item) else page(id, item)
     }
     val off = SideMenuPages.DEFAULT_ORDER.filter { id ->
         id != SideMenuPages.RADIO && inMenu.none { it.id == id } && (id != SideMenuPages.DISCOVER || SettingsCategory.DISCOVER in visible)
@@ -96,12 +95,8 @@ internal fun popOutEntries(menu: List<DrawerItem>, visible: List<SettingsCategor
         rest.map { PopOutEntry(it.name, category = it, line = it == rest.first()) }
 }
 
-/** Whether Radio is a page of its own in the side [menu]. If not it is a tab of Music, and its settings are with Music's. */
-internal fun radioInMenu(menu: List<DrawerItem>): Boolean = menu.any { SidebarPageMenuRequest.idOf(it) == SideMenuPages.RADIO }
-
-/** The icon that has the settings of [id]: Music for Radio, unless that is in the side [menu]. */
-internal fun popOutEntryAt(id: String, menu: List<DrawerItem>): String =
-    if (id == SideMenuPages.RADIO && !radioInMenu(menu)) SideMenuPages.MUSIC else id
+/** The icon that has the settings of the page [id]: Music for Radio, which is one of its tabs. */
+internal fun popOutEntryAt(id: String): String = if (id == SideMenuPages.RADIO) SideMenuPages.MUSIC else id
 
 /** The gear, which stays at the bottom: it finds a setting. */
 internal val POP_OUT_GEAR = PopOutEntry(SettingsCategory.SEARCH.name, category = SettingsCategory.SEARCH, added = false)
@@ -143,8 +138,7 @@ private fun pageLook(page: String): PopOutLook = when (page) {
             SideMenuPages.LIVE_TV -> PopOutLook(names.liveTv, Icons.Default.LiveTv)
             SideMenuPages.SPORTS -> PopOutLook(names.sports, Icons.Default.EmojiEvents)
             SideMenuPages.ON_DEMAND -> PopOutLook(names.onDemand, Icons.Default.VideoLibrary)
-            SideMenuPages.RECORDINGS -> PopOutLook(names.recordings, Icons.Default.RadioButtonChecked)
-            else -> PopOutLook(names.radio, Icons.Default.Radio)
+            else -> PopOutLook(names.recordings, Icons.Default.RadioButtonChecked)
         }
     }
 }

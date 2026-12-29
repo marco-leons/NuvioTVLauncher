@@ -161,12 +161,10 @@ class SidebarSettingsPanelTest {
         compose.onAllNodesWithContentDescriptionSpotify().assertCountEquals(0)
     }
 
-    @Test fun `Radio has its own settings while it is in the menu, and is with Music when it isn't`() {
+    @Test fun `Radio's settings are with Music, also while it is in the menu`() {
         val with = testMenu() + DrawerItem(route = RADIO_MENU_ROUTE, label = "Radio", icon = Icons.Default.Home)
-        assertEquals(1, popOutEntries(with, visible).count { it.id == SideMenuPages.RADIO })
-        assertEquals(SideMenuPages.RADIO, popOutEntryAt(SideMenuPages.RADIO, with))
-        assertEquals(0, popOutEntries(testMenu(), visible).count { it.id == SideMenuPages.RADIO })
-        assertEquals(SideMenuPages.MUSIC, popOutEntryAt(SideMenuPages.RADIO, testMenu()))
+        assertEquals(0, popOutEntries(with, visible).count { it.page == SideMenuPages.RADIO })
+        assertEquals(SideMenuPages.MUSIC, popOutEntryAt(SideMenuPages.RADIO))
     }
 
     private fun androidx.compose.ui.test.SemanticsNodeInteractionsProvider.onAllNodesWithContentDescriptionSpotify() = onAllNodes(hasContentDescription("Spotify"))

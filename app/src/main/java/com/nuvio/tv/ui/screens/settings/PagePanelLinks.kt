@@ -144,14 +144,8 @@ internal val PAGE_PANELS = listOf(
             R.string.music_settings_audio_quality, R.string.music_settings_autoplay, R.string.music_settings_track_transition,
             R.string.music_settings_equalizer, R.string.music_settings_sleep_timer,
             R.string.music_settings_skip_silence, R.string.music_settings_playback_speed, R.string.music_settings_pin_library,
-            R.string.music_settings_reset_rows,
+            R.string.music_settings_reset_rows, R.string.radio_settings_country, R.string.radio_scrobble_title,
         )
-    ),
-    PagePanel(
-        SideMenuPages.RADIO, SettingsCategory.MUSIC,
-        rows = listOf(
-            R.string.radio_settings_country, R.string.radio_scrobble_title,
-        ),
     ),
     PagePanel( // One section of Playback, which leaves its rows out itself (DownloadsSettingsSection)
         SideMenuPages.DOWNLOADS, SettingsCategory.PLAYBACK,
