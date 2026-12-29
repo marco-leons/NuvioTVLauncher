@@ -162,7 +162,7 @@ Everything since 1.3.0-beta.2.
 - Settings, tidied up from top to bottom: each page has its settings in cards by subject, with what you change most first and each setting there once.
 - Settings: a setting that needs another one stands under it, and is away while it would do nothing. A greyed-out one says why.
 - Settings on a TV: the part of the page that the highlighted setting changes lights up, such as the banner, the posters or the guide's info panel.
-- Settings: the end of a row shows what OK does: a switch, ‹ › to go through its values with Left and Right, or an arrow that opens something. Sliders show how far along they are, and the theme color has a dot of its color.
+- Settings: the end of a row shows what OK does: On or Off, ‹ › to go through its values with Left and Right, or an arrow that opens something. Sliders show how far along they are, and the theme color has a dot of its color.
 - Settings: what the highlighted setting does stands at the bottom. Hold OK on it for the whole explanation.
 - Settings › About: Update Channel is a switch between Stable and Beta, and Check for Updates answers in the button. Update Banner is under Install Updates Automatically, and only there while that is off.
 - Settings › Side Menu: smaller buttons in the list.

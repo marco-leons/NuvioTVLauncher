@@ -37,7 +37,7 @@ its name: `LocalSettingNeed` for a whole page ("Only in Nuvio's own player"), or
 
 | At the end | OK |
 |---|---|
-| a switch | turns it on or off |
+| On or Off | turns it on or off |
 | ‹ value › | goes to the next value; Left and Right go down and up (`PageChoice`, sliders: with a thin line for how far along) |
 | two names in a pill, one lit | goes to the other (`PairMark`) |
 | › | opens a page, a list or a dialog |
@@ -70,7 +70,8 @@ A setting is defined once (`...PageRows.kt`) and drawn small or large by the row
 | Change | Reason |
 |---|---|
 | Settings beside a page stand in cards, one per subject, with a short name over it | One long list of loose buttons gave no idea where a subject ended. |
-| The mark at a row's end says what OK does: switch, ‹ value ›, two names in a pill, ›, or nothing | "On", "Large" and "Guide" looked the same, so you had to press to find out if a row was a switch, a list or a page. |
+| The mark at a row's end says what OK does: On or Off, ‹ value ›, two names in a pill, ›, or nothing | "On", "Large" and "Guide" looked the same, so you had to press to find out if a row was a switch, a list or a page. |
+| On and Off are words, not drawn switches | Asked for: a page with twenty switches is busy. On has the theme's color, so you still see what is on. |
 | Move and Hide at the top of a page have an icon | Two bare words in a pill looked like fields to type in. |
 | Music and Radio: Autoplay, Skip Silence, Pin Your Library are switches, and a row you move has ‹ › | They went from On to Off like a list, and a › promised a page that isn't there. |
 | A card ends after its last row | On Playback, Layout and Default Launcher it ran on to the bottom of the screen, empty. |

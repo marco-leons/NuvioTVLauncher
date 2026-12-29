@@ -748,6 +748,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
 - `ScrollEdgeFade.kt`: ROW_FADE, LIST_TOP_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), clearOfFades(), distanceToStart(), +1
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
+- `SettingSpotlight.kt`: SettingSpot, SettingSpotlight, SettingSpotlightEffect(), settingSpot()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
@@ -1132,6 +1133,8 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
+- `SettingAbout.kt`: SettingParent, LocalSettingParent, SettingsUnder(), LocalSettingNeed, onOrOff(), settingAbout(), rememberSettingAbout()
+- `SettingSpots.kt`: BySettingName, SETTING_SPOTS
 - `SettingsDepth.kt`: SettingsDepth, LocalSettingsDepth, rememberSettingsDepth(), ADVANCED_AREAS_KEY, AdvancedAreaRows(), AdvancedAreaRow(), title, summary, rememberUnlockingOpener()
 - `SettingsDetailHeader.kt`: settingsTitleStyle(), SettingsDetailHeader()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
@@ -3588,7 +3591,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RefreshFilterChip.kt`: RefreshFilterChip()
 - `RewatchMarker.kt`: RewatchMarker()
 - `RewatchPromptOverlay.kt`: RewatchPromptOverlay()
-- `SettingSpotlight.kt`: SettingSpot, SettingSpotlight, SettingSpotlightEffect(), settingSpot()
 - `Shimmer.kt`: shimmer()
 - `Skeletons.kt`: StreamsSkeletonList(), StreamCardSkeleton(), MetaDetailsSkeleton(), SkeletonBar(), SkeletonShimmer, rememberSkeletonShimmer(), shimmerBackground(), rememberShimmerBrush()
 - `SourceStatusFilterChip.kt`: SourceChipStatus, SourceChipItem, SourceStatusFilterChip()
@@ -4107,8 +4109,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SentrySettingsDialog.kt`: SentrySettingsDialog()
 - `ServerSignInDialog.kt`: ServerSignInRequest, ServerSignInDialog()
 - `ServerSignInSteps.kt`: ServerSignInCode(), ServerSignInPicker(), ServerSignInPin(), ServerSignInStatus()
-- `SettingAbout.kt`: SettingParent, LocalSettingParent, SettingsUnder(), LocalSettingNeed, onOrOff(), settingAbout(), rememberSettingAbout()
-- `SettingSpots.kt`: BySettingName, SETTING_SPOTS
 - `SettingsCatalog.kt`: SettingsRailGroup, SettingsCategory, visibleSettingsCategories(), startsNewGroup()
 - `SettingsDesignSystem.kt`: SettingsContainerRadius, SettingsPillRadius, SettingsSecondaryCardRadius, SettingsRailItemHeight, SettingsZenRowShape, SettingsHorizonRowShape, SettingsHorizonGroupShape, settingsGroupShape(), settingsOptionRow(), isFlatSettingsStyle(), +23
 - `SettingsPickerDialogs.kt`: LanguageSelectionDialog(), ColorSelectionDialog(), ColorOption()

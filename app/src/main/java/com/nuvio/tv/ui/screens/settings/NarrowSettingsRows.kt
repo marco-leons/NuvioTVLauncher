@@ -61,7 +61,7 @@ import com.nuvio.tv.ui.util.isRtlLayout
  * Settings' own groups and rows as the narrow panel beside a page draws them (LocalNarrowMenu): the same calls, small
  * and with few words. A shorter name of their own for there is in [PANEL_NAMES].
  *
- * What stands at a row's end says what OK does: a switch turns something on or off, ‹ › goes through its values, an
+ * What stands at a row's end says what OK does: On or Off is a setting OK turns on or off, ‹ › goes through its values, an
  * arrow opens something, and nothing at all does what the row says at once (docs/SETTINGS.md).
  */
 
@@ -125,7 +125,7 @@ internal enum class RowEnd {
 }
 
 /**
- * One setting in the narrow panel. [on]: a switch; else its [value], beside its name or under it. [about]: the whole
+ * One setting in the narrow panel. [on]: On or Off at its end; else its [value], beside its name or under it. [about]: the whole
  * explanation, at the panel's bottom while the row is highlighted and in a window of its own when OK is held.
  */
 @Composable
@@ -160,7 +160,7 @@ internal fun NarrowSettingsRow(
         beside = if (end == RowEnd.STEPS && !value.isNullOrBlank()) { { StepValue(value, sample, share) } } else null,
         hint = whole, leading = rowIcon(title, icon),
         end = mark ?: when {
-            on != null -> { { PanelSwitchMark(on) } }
+            on != null -> { { OnOffMark(on) } }
             end == RowEnd.OPENS -> { { EndIcon(Icons.AutoMirrored.Filled.KeyboardArrowRight) } }
             else -> null
         },
@@ -183,7 +183,7 @@ private fun StepValue(value: String, sample: (@Composable () -> Unit)?, share: F
         Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null, tint = quiet, modifier = Modifier.size(NuvioTheme.spacing.lg))
     }
     if (share != null) Box(
-        Modifier.width(SWITCH_WIDE).height(NuvioTheme.spacing.xxs).clip(CircleShape).background(quiet.copy(alpha = 0.25f)), contentAlignment = Alignment.CenterStart
+        Modifier.width(SHARE_WIDE).height(NuvioTheme.spacing.xxs).clip(CircleShape).background(quiet.copy(alpha = 0.25f)), contentAlignment = Alignment.CenterStart
     ) { Box(Modifier.fillMaxWidth(share.coerceIn(0f, 1f)).height(NuvioTheme.spacing.xxs).background(quiet)) }
 }
 
@@ -192,28 +192,18 @@ private fun StepValue(value: String, sample: (@Composable () -> Unit)?, share: F
 internal fun ColorDot(color: Color) =
     Box(Modifier.size(NuvioTheme.spacing.md).clip(CircleShape).background(color).border(NuvioTheme.spacing.hairline, LocalContentColor.current.copy(alpha = 0.4f), CircleShape))
 
-/** A small switch in the row's own colours, so it stands out on the highlight too. */
+/** On or Off in words: a page full of drawn switches is too busy. On has the theme's colour, so what is on still stands out. */
 @Composable
-private fun PanelSwitchMark(on: Boolean) {
-    val lit = LocalContentColor.current != NuvioTheme.colors.TextPrimary // The highlight has words of another colour
+private fun OnOffMark(on: Boolean) {
     val ink = LocalContentColor.current
-    val track = when {
-        on && lit -> ink
-        on -> NuvioTheme.colors.Secondary
-        else -> ink.copy(alpha = 0.25f)
-    }
-    val knob = when {
-        on && lit -> NuvioButtonColors.focusedContainer
-        on -> NuvioTheme.colors.OnSecondary
-        else -> ink.copy(alpha = 0.7f)
-    }
-    Box(
-        Modifier.width(SWITCH_WIDE).height(NuvioTheme.spacing.lg + NuvioTheme.spacing.xs).clip(CircleShape).background(track).padding(NuvioTheme.spacing.xxs),
-        contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
-    ) { Box(Modifier.size(NuvioTheme.spacing.lg).clip(CircleShape).background(knob)) }
+    val lit = ink != NuvioTheme.colors.TextPrimary // The highlight has words of another colour
+    Text(
+        onOrOff(on), style = MaterialTheme.typography.labelLarge, maxLines = 1,
+        color = if (!on) ink.copy(alpha = 0.5f) else if (lit) ink else NuvioTheme.colors.Secondary
+    )
 }
 
-private val SWITCH_WIDE = 34.dp
+private val SHARE_WIDE = 34.dp
 
 /** A setting with steps in the narrow panel: Left and Right go down and up, OK up and round again ([onStep]'s wrap). */
 @Composable
