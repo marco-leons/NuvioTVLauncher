@@ -212,8 +212,20 @@ Once a NuTube video has been downloaded a **Videos** tab shows after Series (vid
 
 Downloads is also in the side menu (once anything is downloaded), on the **Downloads** button in Library, and in On Demand's top bar.
 
+### Edit Home
+Hold **OK** on anything on Home and choose **Edit Home**, or open it in Settings.
+
+| Button | Action |
+|---|---|
+| **▲ / ▼** | The next row, with the highlight on **Move** |
+| **◀ / ▶** | The row's other buttons: **Add Below**, **Remove**, **More** |
+| **OK** on **Move** | Picks the row up: **▲ / ▼** moves it, hold **▲** takes it to the top, **OK** drops it, **Back** puts it back |
+| **OK** on **Add Below** | Opens Add a Row; the highlighted row shows in its place on Home, **OK** adds it, **Back** closes it |
+| **OK** on **Remove** | Takes the row off · **Undo** at the top puts it back |
+| **Back** | Leaves Edit Home |
+
 ### Downloaded and Recordings rows on Home
-Added from **Reorder Home Catalogs → Add a row → Saved**.
+Added from **Edit Home → Add a Row**, under **Live and Sports** and **On Demand**.
 
 | Button | Action |
 |---|---|

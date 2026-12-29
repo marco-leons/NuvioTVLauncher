@@ -240,7 +240,7 @@ internal enum class DiscoverList(val wire: String, val features: List<String>) {
         private fun usable(row: JSONObject) = row.optString("id").isNotBlank() && row.optString("question").isNotBlank() &&
             row.has("name") && row.has("refreshedAt") && row.optJSONArray("items") != null
     },
-    /** Rows from public lists, film series and own filters, added to Home in Add Row. */
+    /** Rows from public lists, film series and own filters, added to Home in Add a Row. */
     LIST_ROWS("list_rows", listOf(HOME_LIST_ROWS_FEATURE)) {
         override fun read(prefs: Preferences, feature: String) = prefixed(prefs, HOME_LIST_ROW_PREFIX) { id, raw -> decodeHomeListRow(raw)?.id == id }
         override fun write(prefs: MutablePreferences, feature: String, items: Map<String, String>) =

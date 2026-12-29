@@ -56,6 +56,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
@@ -72,6 +73,7 @@ import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -133,11 +135,19 @@ internal fun EditHomeRow(
     ) {
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
             RowName(item.catalogName, listOfNotNull(source.takeIf { it.isNotBlank() }, state.note).joinToString(" · "), Modifier.weight(1f))
-            if (state.moving) Text(state.place, style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.Secondary, maxLines = 1)
+            if (state.moving) Text(state.place, Modifier.padding(horizontal = NuvioTheme.spacing.sm), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.Secondary, maxLines = 1)
             when {
                 touch -> FingerButtons(state, item.isPinnedToTop, onMenu, onMove)
-                state.showsMore -> MoreButtons(actions, onBack = { onMore(false) })
-                else -> RowButtons(state, item, actions, move, lit, onMove, onMore, onAddLit)
+                else -> Box(contentAlignment = Alignment.CenterEnd) {
+                    // The buttons that go away stay until the highlight is on the new ones, or it would jump to another row.
+                    var inMore by remember { mutableStateOf(false) }
+                    RowButtons(state, item, actions, move, lit && !state.showsMore, Modifier.focusProperties { canFocus = !inMore }, onMove, onMore, onAddLit)
+                    if (state.showsMore) MoreButtons(actions, Modifier.onFocusChanged { inMore = it.hasFocus }, onBack = {
+                        inMore = false
+                        move.tryRequestFocus()
+                        onMore(false)
+                    })
+                }
             }
         }
         RowPictures(pictures, names, item.icon, plain = item.liveRow != null || (item.addonId.isEmpty() && pictures.isEmpty()))
@@ -149,22 +159,22 @@ private fun RowName(name: String, line: String, modifier: Modifier) {
     val title: @Composable (Modifier) -> Unit = {
         Text(name, it, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-    val under: @Composable () -> Unit = {
-        if (line.isNotEmpty()) Text(line, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    val under: @Composable (Modifier) -> Unit = {
+        if (line.isNotEmpty()) Text(line, it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
-    if (com.nuvio.tv.mobile.rememberIsCompact()) Column(modifier) { title(Modifier); under() }
+    if (com.nuvio.tv.mobile.rememberIsCompact()) Column(modifier) { title(Modifier); under(Modifier) }
     else Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
-        title(Modifier.weight(1f, fill = false))
-        under()
+        title(Modifier.weight(2f, fill = false))
+        under(Modifier.weight(1f, fill = false))
     }
 }
 
 /** Move, Add Below, Remove and More. They keep their room while they aren't seen, so no row changes size under the highlight. */
 @Composable
 private fun RowButtons(
-    state: EditRowState, item: CatalogOrderItem, actions: RowActions, move: FocusRequester, lit: Boolean,
+    state: EditRowState, item: CatalogOrderItem, actions: RowActions, move: FocusRequester, lit: Boolean, modifier: Modifier,
     onMove: () -> Unit, onMore: (Boolean) -> Unit, onAddLit: (Boolean) -> Unit
-) = Row(Modifier.alpha(if (lit) 1f else 0f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+) = Row(modifier.alpha(if (lit) 1f else 0f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
     @Composable fun button(@StringRes label: Int, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, primary: Boolean = false) =
         NuvioActionButton(stringResource(label), onClick, modifier, icon = icon, primary = primary, compact = true)
     button(if (state.moving) R.string.edit_home_drop else R.string.edit_home_move, onMove, Modifier.focusRequester(move), primary = state.moving)
@@ -176,7 +186,7 @@ private fun RowButtons(
 
 /** What More changes the buttons into. Back changes them back. */
 @Composable
-private fun MoreButtons(actions: RowActions, onBack: () -> Unit) = Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+private fun MoreButtons(actions: RowActions, modifier: Modifier, onBack: () -> Unit) = Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
     val first = remember { FocusRequester() }
     BackHandler(onBack = onBack)
     LaunchedEffect(Unit) { first.requestFocusAfterFrames(0) }
@@ -194,11 +204,11 @@ private fun FingerButtons(state: EditRowState, pinned: Boolean, onMenu: () -> Un
     }
 }
 
+/** A row's posters, small. Without any it shows [names] on tiles, or [icon] when the row has no posters by nature ([plain]). */
 @Composable
-private fun RowPictures(pictures: List<String>, names: List<String>, icon: ImageVector, plain: Boolean) {
-    val height = mobileDp(104.dp, 92.dp)
+internal fun RowPictures(pictures: List<String>, names: List<String>, icon: ImageVector, plain: Boolean, height: Dp = mobileDp(104.dp, 92.dp)) {
     val shape = RoundedCornerShape(NuvioTheme.radii.sm)
-    LazyRow(
+    LazyRow( // clip-check: ok: only pictures, nothing in it takes the highlight
         Modifier.fillMaxWidth().height(height).clip(shape),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
         userScrollEnabled = rememberIsPhoneDevice()
@@ -207,16 +217,16 @@ private fun RowPictures(pictures: List<String>, names: List<String>, icon: Image
             pictures.isNotEmpty() -> items(pictures) { picture ->
                 AsyncImage(
                     model = sizedHomeArtworkUrl(picture, PICTURE_WIDTH), contentDescription = null, contentScale = ContentScale.Crop,
-                    modifier = Modifier.height(height).aspectRatio(2f / 3f).clip(shape).background(NuvioTheme.colors.BackgroundCard)
+                    modifier = Modifier.height(height).aspectRatio(2f / 3f).skinCard(shape, NuvioTheme.colors.BackgroundCard)
                 )
             }
             names.isNotEmpty() -> items(names) { name ->
-                Box(Modifier.height(height).aspectRatio(16f / 9f).background(NuvioTheme.colors.BackgroundCard, shape).padding(NuvioTheme.spacing.sm), Alignment.Center) {
+                Box(Modifier.height(height).aspectRatio(16f / 9f).skinCard(shape, NuvioTheme.colors.BackgroundCard).padding(NuvioTheme.spacing.sm), Alignment.Center) {
                     Text(name, style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
             else -> items(if (plain) PLAIN_TILES else ROW_PICTURES) {
-                Box(Modifier.height(height).aspectRatio(if (plain) 16f / 9f else 2f / 3f).background(NuvioTheme.colors.BackgroundCard, shape), Alignment.Center) {
+                Box(Modifier.height(height).aspectRatio(if (plain) 16f / 9f else 2f / 3f).skinCard(shape, NuvioTheme.colors.BackgroundCard), Alignment.Center) {
                     if (plain) Icon(icon, contentDescription = null, tint = NuvioTheme.colors.TextTertiary, modifier = Modifier.size(NuvioTheme.spacing.xxl))
                 }
             }
@@ -225,24 +235,26 @@ private fun RowPictures(pictures: List<String>, names: List<String>, icon: Image
 }
 
 /** What stands on the tiles of a row that has no posters to show here. */
-private val CatalogOrderItem.icon: ImageVector
-    get() = when (liveRow?.kind) {
-        HomeLiveRow.KIND_SPORTS -> Icons.Default.EmojiEvents
-        HomeLiveRow.KIND_CHANNELS -> Icons.Default.LiveTv
-        HomeLiveRow.KIND_MUSIC -> Icons.Default.LibraryMusic
-        HomeLiveRow.KIND_NUTUBE -> Icons.Default.PlayArrow
-        null -> if (key == INSTALLED_APPS_CATALOG_KEY) Icons.Default.Apps else Icons.Default.PlayArrow
-        else -> Icons.Default.Movie
-    }
+internal val CatalogOrderItem.icon: ImageVector get() = rowIcon(liveRow?.kind, key)
+
+/** The same by the [kind] of a [HomeLiveRow], or for any other row by its key. */
+internal fun rowIcon(kind: String?, key: String): ImageVector = when (kind) {
+    HomeLiveRow.KIND_SPORTS -> Icons.Default.EmojiEvents
+    HomeLiveRow.KIND_CHANNELS -> Icons.Default.LiveTv
+    HomeLiveRow.KIND_MUSIC -> Icons.Default.LibraryMusic
+    HomeLiveRow.KIND_NUTUBE -> Icons.Default.PlayArrow
+    null -> if (key == INSTALLED_APPS_CATALOG_KEY) Icons.Default.Apps else Icons.Default.PlayArrow
+    else -> Icons.Default.Movie
+}
 
 /**
  * The place a new row goes to: a dashed gap in Home. While [picking] it shows the row that is highlighted below, as it
- * would stand there. [onAdd] is for a finger, which looks first and adds after.
+ * would stand there. [scrollTo]: the page scrolls to it. [onAdd] is for a finger, which looks first and adds after.
  */
 @Composable
-internal fun NewRowSpot(picking: Boolean, offer: RowOffer?, pictures: List<String>, onAdd: (() -> Unit)?) {
+internal fun NewRowSpot(picking: Boolean, scrollTo: Boolean, offer: RowOffer?, pictures: List<String>, onAdd: (() -> Unit)?) {
     val here = remember { BringIntoViewRequester() }
-    LaunchedEffect(picking) {
+    if (scrollTo) LaunchedEffect(picking) {
         repeat(2) { withFrameNanos { } } // The picker takes its room first.
         here.bringIntoView()
     }

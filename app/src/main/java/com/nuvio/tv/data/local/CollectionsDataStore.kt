@@ -44,7 +44,7 @@ class CollectionsDataStore @Inject constructor(
     private val profileManager: ProfileManager
 ) {
     companion object {
-        private const val FEATURE = "collections"
+        internal const val FEATURE = "collections"
     }
 
     private fun store(profileId: Int = profileManager.activeProfileId.value) =

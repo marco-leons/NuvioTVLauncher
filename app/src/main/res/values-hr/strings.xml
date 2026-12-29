@@ -1670,7 +1670,6 @@
     <string name="addon_manage_from_phone_subtitle">Skeniraj QR kôd za upravljanje dodacima, katalozima i kolekcijama s mobitela</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Skeniraj QR kôd za instaliranje ili uklanjanje dodataka s mobitela</string>
     <string name="addon_manage_collections_from_phone_subtitle">Skeniraj QR kôd za upravljanje kolekcijama s mobitela</string>
-    <string name="addon_reorder_title">Promijeni redoslijed kataloga na početnom zaslonu</string>
     <string name="addon_reorder_subtitle">Određuje redoslijed redova kataloga i kolekcija na početnom zaslonu (Klasični + Moderni + Mrežni)</string>
     <string name="addon_qr_scan_instruction">Skeniraj mobitelom za upravljanje dodacima, katalozima i kolekcijama</string>
     <string name="addon_qr_addons_only_scan_instruction">Skeniraj mobitelom za instaliranje ili uklanjanje dodataka</string>
@@ -1697,7 +1696,6 @@
 
     <string name="catalog_order_follow_addons">Prati redoslijed dodataka</string>
     <string name="catalog_order_follow_addons_desc">Katalozi prate redoslijed iz manifesta dodataka. Kolekcije se i dalje mogu premještati između dodataka.</string>
-    <string name="catalog_order_empty">Još nema dostupnih kataloga za početni zaslon.</string>
     <string name="catalog_order_disabled_on_home">Onemogućeno na početnom zaslonu</string>
     <string name="catalog_order_enable">Omogući</string>
     <string name="catalog_order_disable">Onemogući</string>
@@ -3225,8 +3223,6 @@
     <string name="shuffle_enabled_unwatched">Nasumično uključeno · Nepogledane epizode</string>
     <string name="shuffle_disabled">Nasumično isključeno</string>
     <string name="shuffle_badge">Nasumična reprodukcija epizoda uključena</string>
-    <string name="settings_home_screen_rows">Retci početnog zaslona</string>
-    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redaka na početnom zaslonu</string>
     <string name="autosync_setting_title">Automatska sinkronizacija titlova</string>
     <string name="autosync_setting_description">Uskladi vrijeme odabranih titlova iz dodatka s titlovima ugrađenima u video.</string>
     <string name="autosync_tolerance_title">Tolerancija automatske sinkronizacije</string>

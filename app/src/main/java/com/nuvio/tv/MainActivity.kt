@@ -944,6 +944,8 @@ open class MainActivity : ComponentActivity() {
                                 }
                             }
                         )
+                    } else if (com.nuvio.tv.ui.screens.homestart.HomeStartGate(activeProfileId)) {
+                        startupDestination = StartupDestination.Setup
                     } else {
                     val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
                         com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)

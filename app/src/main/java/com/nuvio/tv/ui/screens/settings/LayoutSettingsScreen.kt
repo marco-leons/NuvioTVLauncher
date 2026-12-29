@@ -89,7 +89,7 @@ fun LayoutSettingsContent(
                 .onFocusChanged { if (it.isFocused && !leaving && returnRow == key) returnRow = null }
         )
         onNavigateToCatalogOrder?.let {
-            HomeRow("rows", R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle, Icons.Default.Reorder, it)
+            HomeRow("rows", R.string.edit_home_title, R.string.edit_home_settings_sub, Icons.Default.Reorder, it)
         }
         onNavigateToCollections?.let {
             HomeRow("collections", R.string.collections_card_title, R.string.collections_card_subtitle, Icons.Default.FolderOpen, it)

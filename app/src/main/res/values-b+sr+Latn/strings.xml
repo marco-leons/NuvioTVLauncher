@@ -1688,7 +1688,6 @@
     <string name="addon_manage_from_phone_subtitle">Skenirajte QR kod za upravljanje dodacima, katalozima i kolekcijama sa svog telefona</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Skenirajte QR kod za instalaciju ili uklanjanje dodataka sa svog telefona</string>
     <string name="addon_manage_collections_from_phone_subtitle">Skenirajte QR kod za upravljanje kolekcijama sa svog telefona</string>
-    <string name="addon_reorder_title">Reorganizujte početne kataloge</string>
     <string name="addon_reorder_subtitle">Kontroliše redosled redova kataloga i kolekcija na Početnoj (Klasični + Moderan + Mreža)</string>
     <string name="addon_qr_scan_instruction">Skenirajte telefonom za upravljanje dodacima, katalozima i kolekcijama</string>
     <string name="addon_qr_addons_only_scan_instruction">Skenirajte telefonom za instalaciju ili uklanjanje dodataka</string>
@@ -1715,7 +1714,6 @@
 
     <string name="catalog_order_follow_addons">Prati redosled dodataka</string>
     <string name="catalog_order_follow_addons_desc">Katalozi prate manifest redosled dodataka. Kolekcije se i dalje mogu premeštati između dodataka.</string>
-    <string name="catalog_order_empty">Još nema dostupnih početnih kataloga.</string>
     <string name="catalog_order_disabled_on_home">Onemogućeno na Početnoj</string>
     <string name="catalog_order_enable">Omogući</string>
     <string name="catalog_order_disable">Onemogući</string>
@@ -3287,8 +3285,6 @@
         <item quantity="other">%d klipova</item>
     </plurals>
 
-    <string name="settings_home_screen_rows">Redovi početnog ekrana</string>
-    <string name="settings_home_screen_rows_subtitle">Izaberite redosled redova na početnom ekranu</string>
     <string name="appearance_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
     <string name="appearance_app_icon_launcher_colour_on">"Uključeno: reč LAUNCHER u animaciji pokretanja uzima boje ikone"</string>
     <string name="appearance_app_icon_launcher_colour_off">"Isključeno: reč LAUNCHER u animaciji pokretanja je bela"</string>

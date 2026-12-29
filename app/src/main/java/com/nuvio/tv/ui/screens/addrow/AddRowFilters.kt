@@ -71,7 +71,7 @@ private const val PRIME_US = 9
 private const val PRIME_ELSEWHERE = 119
 
 /** Prime Video has another number outside the few countries that share the American one, so only the viewer's is offered. */
-private fun services(region: String): List<Pair<Int, String>> {
+internal fun services(region: String): List<Pair<Int, String>> {
     val american = region in setOf("US", "GB", "DE", "AT", "JP")
     return SERVICES.filter { it.first != if (american) PRIME_ELSEWHERE else PRIME_US }.map { (id, name) -> id to if (id == PRIME_ELSEWHERE) "Prime Video" else name }
 }

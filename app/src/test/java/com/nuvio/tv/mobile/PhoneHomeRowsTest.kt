@@ -1,20 +1,11 @@
 package com.nuvio.tv.mobile
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.lifecycle.ViewModelStore
-import androidx.lifecycle.ViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
-import com.nuvio.tv.livetv.home.AddHomeRowDialog
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.livetv.home.HomeRowOptionsDialog
 import com.nuvio.tv.livetv.home.HomeRowsSetupViewModel
 import com.nuvio.tv.livetv.model.LiveTvSettings
-import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
-import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
-import com.nuvio.tv.ui.screens.addon.CatalogOrderUiState
-import com.nuvio.tv.ui.screens.addon.CatalogOrderViewModel
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
@@ -30,7 +21,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
-/** Home's rows on an upright phone: the list of them, and the pop-ups that add and change one. */
+/** The pop-ups that change a row of Home, on an upright phone. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-port-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -63,22 +54,5 @@ class PhoneHomeRowsTest {
         compose.assertTapsFit()
     }
 
-    @Test fun `adding a row`() = check { AddHomeRowDialog(rows) {} }
-
     @Test fun `a Sports row's options`() = check { HomeRowOptionsDialog(sports, rows) {} }
-
-    @Test
-    fun `the list of rows`() {
-        val order = mockk<CatalogOrderViewModel>(relaxed = true) {
-            every { uiState } returns MutableStateFlow(CatalogOrderUiState(isLoading = false, items = (0..5).map {
-                CatalogOrderItem(
-                    key = "$it", disableKey = "$it", catalogName = if (it == 0) "Sports" else "Popular Movies $it", addonName = "Some Add-on", typeLabel = "movie",
-                    isDisabled = it == 2, canMoveUp = it > 0, canMoveDown = it < 5, canMove = true, liveRow = sports.takeIf { _ -> it == 0 }
-                )
-            }))
-        }
-        val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
-        val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
-        check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}) } }
-    }
 }

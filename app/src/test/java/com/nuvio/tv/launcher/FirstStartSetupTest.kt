@@ -23,17 +23,20 @@ class FirstStartSetupTest {
     private val state = MutableStateFlow<AuthState>(AuthState.SignedOut)
     private val sync = mockk<ProfileSettingsSyncService>()
     private val recommended = mockk<RecommendedSetup>(relaxed = true)
+    private val homeStart = mockk<com.nuvio.tv.core.homerows.HomeStartAsk>(relaxed = true)
     private val setup = FirstStartSetup(
         mockk<AuthManager> { every { authState } returns state },
         sync,
         mockk<ExperienceModeDataStore> { every { this@mockk.mode } returns this@FirstStartSetupTest.mode },
         mockk<LayoutPreferenceDataStore> { every { hasChosenLayout } returns chosen },
-        recommended
+        recommended,
+        homeStart,
+        mockk { every { activeProfileId } returns MutableStateFlow(2) }
     )
 
     @Test fun `without an account the recommended setup is applied`() = runTest {
         assertTrue(setup.run())
-        coVerify(exactly = 1) { recommended.apply() }
+        coVerifyOrder { homeStart.set(2, ask = true); recommended.apply() }
         coVerify(exactly = 0) { sync.pullCurrentProfileFromRemote() }
     }
 

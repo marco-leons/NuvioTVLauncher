@@ -1655,7 +1655,6 @@
     <string name="addon_manage_from_phone_subtitle">Quét mã QR để quản lý tiện ích, danh mục và bộ sưu tập từ điện thoại</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Quét mã QR để cài đặt hoặc gỡ bỏ tiện ích từ điện thoại</string>
     <string name="addon_manage_collections_from_phone_subtitle">Quét mã QR để quản lý các bộ sưu tập từ điện thoại</string>
-    <string name="addon_reorder_title">Sắp xếp lại danh mục trang chủ</string>
     <string name="addon_reorder_subtitle">Kiểm soát thứ tự hàng danh mục trên Trang chủ (Cổ điển + Hiện đại + Lưới)</string>
     <string name="addon_qr_scan_instruction">Quét bằng điện thoại để quản lý tiện ích, danh mục và bộ sưu tập</string>
     <string name="addon_qr_addons_only_scan_instruction">Quét bằng điện thoại để cài đặt hoặc gỡ bỏ tiện ích</string>
@@ -1681,7 +1680,6 @@
     <string name="addon_catalogs_types">Danh mục: %1$d - Loại: %2$s</string>
     <string name="catalog_order_follow_addons">Theo thứ tự các tiện ích</string>
     <string name="catalog_order_follow_addons_desc">Danh mục tuân theo thứ tự tệp kê khai của tiện ích. Bộ sưu tập vẫn có thể di chuyển được giữa các tiện ích.</string>
-    <string name="catalog_order_empty">Chưa có danh mục Trang chủ nào.</string>
     <string name="catalog_order_disabled_on_home">Đã tắt trên Trang chủ</string>
     <string name="catalog_order_enable">Bật</string>
     <string name="catalog_order_disable">Tắt</string>
@@ -3176,8 +3174,6 @@
     <string name="player_subtitles_turned_off">Đã tắt phụ đề</string>
     <string name="stream_resume_from_time">Xem tiếp từ %1$s</string>
     <string name="stream_resume_from_percent">Xem tiếp từ %1$d%%</string>
-    <string name="settings_home_screen_rows">Hàng trên màn hình chính</string>
-    <string name="settings_home_screen_rows_subtitle">Chọn thứ tự các hàng trên màn hình chính</string>
     <string name="player_disc_titles">Nội dung đĩa</string>
     <string name="player_disc_title_feature">Nội dung chính · %1$d phút</string>
     <string name="player_disc_title_extra">Nội dung bổ sung · %1$d phút</string>

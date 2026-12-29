@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 85 in 61 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 86 in 62 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -53,6 +53,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `P2pConsentDialog.kt`
   - `RewatchPromptOverlay.kt`
   - `TrackingAddonConsentDialog.kt`
+- `ui/screens/addrow/`
+  - `AddRowPicker.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
 - `ui/screens/library/`
@@ -93,7 +95,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 308 in 185 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 314 in 187 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -183,6 +185,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `WatchStatsDialog.kt`
 - `ui/screens/addon/`
   - `AddonManagerScreen.kt`
+  - `EditHomeParts.kt` ×4
 - `ui/screens/collection/`
   - `CollectionEditorControls.kt`
   - `CollectionEditorScreen.kt`
@@ -201,12 +204,14 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AskScreen.kt` ×2
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
-  - `HomeMixMenu.kt` ×2
+  - `HomeMixMenu.kt` ×3
   - `HomePosterOptionsDialog.kt`
   - `HomeQuickSettings.kt` ×2
   - `HomeTvInputs.kt`
   - `NotificationsDrawer.kt`
   - `SetupCompileCover.kt`
+- `ui/screens/homestart/`
+  - `HomeStartScreen.kt`
 - `ui/screens/library/`
   - `LibraryCloud.kt`
   - `LibraryListDialogs.kt`
@@ -316,7 +321,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 207 in 58 files.
+`NuvioMenuRow`. 220 in 61 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -341,7 +346,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `mobile/`
   - `MobileNuTubeControls.kt`
 - `ui/components/`
-  - `AppIconChoiceDialog.kt` ×5
+  - `AppIconChoiceDialog.kt` ×6
   - `ContinueWatchingOptionsDialog.kt` ×7
   - `InstalledAppActionsDialog.kt` ×12
   - `NuvioDropDown.kt`
@@ -353,6 +358,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverAskHost.kt`
 - `ui/screens/account/`
   - `ServerConnectionDialogs.kt` ×2
+- `ui/screens/addon/`
+  - `EditHomeParts.kt` ×9
+  - `EditHomeWayIn.kt`
 - `ui/screens/detail/`
   - `SeasonOptionsDialog.kt` ×2
 - `ui/screens/discover/`
@@ -363,10 +371,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PhoneMixOwn.kt`
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
-  - `HomeMixMenu.kt` ×5
+  - `HomeMixMenu.kt` ×6
   - `HomePosterOptionsDialog.kt` ×6
   - `HomeQuickSettings.kt` ×6
   - `HomeTvInputs.kt`
+- `ui/screens/homestart/`
+  - `HomeStartScreen.kt`
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
 - `ui/screens/profile/`
@@ -402,7 +412,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 28 in 18 files.
+`NuvioTab`, `NuvioTabSurface`. 29 in 19 files.
 
 - `livetv/ondemand/`
   - `OnDemandHomeScreen.kt`
@@ -414,6 +424,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuidePhoneList.kt`
 - `ui/components/`
   - `NuvioTabs.kt` ×2
+- `ui/screens/addrow/`
+  - `AddRowPicker.kt`
 - `ui/screens/discover/`
   - `DiscoverKindTabs.kt` ×2
   - `DiscoverPageParts.kt`
@@ -521,7 +533,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 120 in 62 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -566,6 +578,8 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `NuvioMenu.kt`
   - `NuvioTile.kt`
   - `Skeletons.kt`
+- `ui/screens/addon/`
+  - `EditHomeRow.kt` ×3
 - `ui/screens/calendar/`
   - `CalendarDayPanel.kt` ×2
 - `ui/screens/collection/`

@@ -20,6 +20,10 @@ suspend fun LiveTvPreferences.editHomeRows(transform: (String?) -> String) {
         p[my(Keys.homeRows, id)] = transform(profileView(p, id)[Keys.homeRows])
     }
 }
+
+/** Profile [id]'s rows on Home, as [LiveTvPreferences.homeRowsJson] has them for the open one. */
+suspend fun LiveTvPreferences.homeRowsOf(id: Int): String? = profileView(store.data.first(), id)[Keys.homeRows]
+
 suspend fun LiveTvPreferences.setPictureShape(key: String, shape: com.nuvio.tv.livetv.player.PictureShape) {
     // A stream choice, shared by every spot the channel appears in: kept on the original.
     val base = ChannelPlacement.baseKeyOf(key)

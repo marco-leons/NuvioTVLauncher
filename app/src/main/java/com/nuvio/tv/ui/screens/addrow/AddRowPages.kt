@@ -229,7 +229,10 @@ private fun LazyGridScope.homeItems(items: List<CatalogOrderItem>, order: Catalo
         AddRowCard(item.catalogName, item.addonName, pictures[item.key].orEmpty(), !item.isDisabled, onClick = { order.toggleCatalogEnabled(item.disableKey) })
     }
 
-private fun LazyGridScope.heading(text: String) = item(key = "h:$text", span = { GridItemSpan(maxLineSpan) }) { NuvioGroupHeading(text) }
+/** Over the cards of a page. In the picker under Home they are one line, and each card says itself what it is. */
+private fun LazyGridScope.heading(text: String) = item(key = "h:$text", span = { GridItemSpan(maxLineSpan) }) {
+    if (LocalRowPreview.current == null) NuvioGroupHeading(text)
+}
 
 /** An add-on's catalog, not one of the rows the app makes itself. */
 private val CatalogOrderItem.isAddonCatalog: Boolean get() = addonId.isNotEmpty() && !BuiltInCatalogs.isBuiltInKey(key)

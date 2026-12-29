@@ -21,7 +21,7 @@ import javax.inject.Inject
 /** A pack as far as it is read: [collections] is null while it loads or when it [failed]. */
 data class PackState(val collections: List<Collection>? = null, val failed: Boolean = false)
 
-/** The shared packs of collections in Add Row. */
+/** The shared packs of collections in Add a Row. */
 @HiltViewModel
 class CollectionPacksViewModel @Inject constructor(private val packs: CollectionPacks) : ViewModel() {
     private val _states = MutableStateFlow<Map<CollectionPack, PackState>>(emptyMap())

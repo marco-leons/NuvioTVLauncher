@@ -55,7 +55,10 @@ class LayoutPreferenceDataStore @Inject constructor(
 ) {
     companion object {
         private const val TAG = "LayoutPreferenceDS"
-        private const val FEATURE = "layout_settings"
+        internal const val FEATURE = "layout_settings"
+
+        /** What Home's own rows are saved under: their order, those that are off, and their names. */
+        internal val HOME_ROW_KEYS = setOf("home_catalog_order_keys", "disabled_home_catalog_keys", "custom_catalog_titles", "follow_addons_order")
         private const val DEFAULT_POSTER_CARD_WIDTH_DP = 126
         private const val DEFAULT_POSTER_CARD_HEIGHT_DP = 189
         private const val DEFAULT_POSTER_CARD_CORNER_RADIUS_DP = 12

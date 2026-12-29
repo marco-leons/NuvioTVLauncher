@@ -986,7 +986,6 @@
     <string name="addon_manage_from_phone_subtitle">Scannen Sie einen QR-Code, um Add-ons und Home-Kataloge von Ihrem Smartphone aus zu verwalten</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Scanne einen QR-Code um Add-Ons über dein Smartphone zu installieren oder zu löschen</string>
     <string name="addon_manage_collections_from_phone_subtitle">Scanne einen QR-Code um Sammlungen über dein Smartphone zu verwalten</string>
-    <string name="addon_reorder_title">Home-Kataloge neu anordnen</string>
     <string name="addon_reorder_subtitle">Steuert die Reihenfolge der Katalogzeilen auf der Startseite (klassisch + modern + Raster)</string>
     <string name="addon_qr_scan_instruction">Mit Ihrem Smartphone scannen, um Add-ons und Kataloge zu verwalten</string>
     <string name="addon_qr_addons_only_scan_instruction">Mit deinem Smartphone scannen, um Add-Ons zu installieren oder zu löschen</string>
@@ -1011,7 +1010,6 @@
     <!-- Katalogbestellungsbildschirm -->
     <string name="catalog_order_follow_addons">Add-On Reihenfolge berücksichtigen</string>
     <string name="catalog_order_follow_addons_desc">Kataloge folgen Add-On Reihenfolge. Sammlungen können weiterhin zwischen Add-Ons bewegt werden.</string>
-    <string name="catalog_order_empty">Es sind noch keine Home-Kataloge verfügbar.</string>
     <string name="catalog_order_disabled_on_home">Auf der Startseite deaktiviert</string>
     <string name="catalog_order_enable">Aktivieren</string>
     <string name="catalog_order_disable">Deaktivieren</string>
@@ -2034,8 +2032,6 @@
     <string name="trakt_comments_error_request_failed">Trakt comments request failed</string>
     <string name="trakt_library_error_fetch_list_items">Failed to fetch list items</string>
 
-    <string name="settings_home_screen_rows">Startbildschirm-Reihen</string>
-    <string name="settings_home_screen_rows_subtitle">Lege die Reihenfolge der Reihen auf deinem Startbildschirm fest</string>
     <string name="music_downloads_channel_name">"Musik-Downloads"</string>
     <string name="music_party_channel_name">"Musikparty"</string>
     <string name="about_update_optimize_install_subtitle">"Schnellerer erster Start nach einem Update, aber die App wird während der Installation etwa eine Minute lang geschlossen. Deaktivieren Sie diese Option, um stattdessen den Installationsbildschirm von Android zu verwenden"</string>

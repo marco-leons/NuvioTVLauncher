@@ -1245,7 +1245,6 @@
     <string name="addon_manage_from_phone_subtitle">Skano një kod QR për të menaxhuar shtesat, katalogët dhe koleksionet nga telefoni</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Skano një kod QR për të instaluar ose hequr shtesa nga telefoni</string>
     <string name="addon_manage_collections_from_phone_subtitle">Skano një kod QR për të menaxhuar koleksionet nga telefoni</string>
-    <string name="addon_reorder_title">Riorganizo katalogët e faqes kryesore</string>
     <string name="addon_reorder_subtitle">Kontrollon renditjen e katalogëve dhe koleksioneve në Faqen kryesore (Klasike + Moderne + Rrjetë)</string>
     <string name="addon_qr_scan_instruction">Skano me telefonin tënd për të menaxhuar shtesat, katalogët dhe koleksionet</string>
     <string name="addon_qr_addons_only_scan_instruction">Skano me telefonin tënd për të instaluar ose hequr shtesa</string>
@@ -1271,7 +1270,6 @@
     <string name="addon_catalogs_types">Katalogë: %1$d - Lloje: %2$s</string>
     <string name="catalog_order_follow_addons">Ndiq renditjen e shtesave</string>
     <string name="catalog_order_follow_addons_desc">Katalogët ndjekin renditjen e manifestit të shtesës. Koleksionet mund të zhvendosen ende midis shtesave.</string>
-    <string name="catalog_order_empty">Ende nuk ka katalogë të faqes kryesore.</string>
     <string name="catalog_order_disabled_on_home">Çaktivizuar në Faqen kryesore</string>
     <string name="catalog_order_enable">Aktivizo</string>
     <string name="catalog_order_disable">Çaktivizo</string>
@@ -2551,8 +2549,6 @@
     <string name="stream_test_error_prefix">Gabim: %1$s</string>
     <string name="stream_test_video_bitrate">Bitrate mesatar i videos: %1$s</string>
     <string name="stream_test_error_connection">Lidhja dështoi. Lidhja e transmetimit të luajtur së fundi mund të ketë skaduar ose të jetë e paarritshme. Ju lutemi luajeni videon përsëri dhe provoni sërish.</string>
-    <string name="settings_home_screen_rows">Rreshtat e ekranit kryesor</string>
-    <string name="settings_home_screen_rows_subtitle">Zgjidhni renditjen e rreshtave në ekranin kryesor</string>
     <string name="cw_premiere">"Premierë"</string>
     <string name="cw_premiere_date">"Premierë më %1$s"</string>
     <string name="cw_premiere_today">"Premierë sot"</string>

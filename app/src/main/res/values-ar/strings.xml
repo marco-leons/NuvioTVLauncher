@@ -1479,7 +1479,6 @@
     <string name="addon_manage_from_phone_subtitle">امسح رمز QR لإدارة الإضافات والقوائم والمجموعات من هاتفك</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">امسح رمز QR لتثبيت الإضافات أو إزالتها من هاتفك</string>
     <string name="addon_manage_collections_from_phone_subtitle">امسح رمز QR لإدارة المجموعات من هاتفك</string>
-    <string name="addon_reorder_title">إعادة ترتيب القوائم الرئيسية</string>
     <string name="addon_reorder_subtitle">يتحكم في ترتيب صفوف القوائم والمجموعات في الرئيسية (كلاسيكي + حديث + شبكي)</string>
     <string name="addon_qr_scan_instruction">امسح بهاتفك لإدارة الإضافات والقوائم والمجموعات</string>
     <string name="addon_qr_addons_only_scan_instruction">امسح بهاتفك لتثبيت الإضافات أو إزالتها</string>
@@ -1507,7 +1506,6 @@
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_follow_addons">اتباع ترتيب الإضافات</string>
     <string name="catalog_order_follow_addons_desc">تتبع القوائم ترتيب بيان الإضافة، لكن ما زال بإمكانك نقل المجموعات بين الإضافات.</string>
-    <string name="catalog_order_empty">لا توجد قوائم رئيسية متاحة بعد.</string>
     <string name="catalog_order_disabled_on_home">معطّل في الرئيسية</string>
     <string name="catalog_order_enable">تفعيل</string>
     <string name="catalog_order_disable">تعطيل</string>
@@ -3346,8 +3344,6 @@
     <string name="web_stream_badge_imported">استُورد رابط الشارة.</string>
     <string name="web_stream_badge_importing">جارٍ الاستيراد\u2026</string>
     <string name="web_stream_badge_load_error">تعذر تحميل إعدادات شارات البث</string>
-    <string name="settings_home_screen_rows">صفوف الشاشة الرئيسية</string>
-    <string name="settings_home_screen_rows_subtitle">اختر ترتيب الصفوف على شاشتك الرئيسية</string>
     <string name="music_downloads_channel_name">"تنزيلات الموسيقى"</string>
     <string name="music_party_channel_name">"حفلة موسيقية"</string>
     <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" يتبع لون الأيقونة"</string>

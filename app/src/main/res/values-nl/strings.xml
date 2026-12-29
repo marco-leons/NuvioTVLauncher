@@ -1637,7 +1637,6 @@
     <string name="addon_manage_from_phone_subtitle">Scan een QR-code om add-ons, catalogi en collecties te beheren vanaf je telefoon</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Scan een QR-code om add-ons vanaf je telefoon te installeren of te verwijderen</string>
     <string name="addon_manage_collections_from_phone_subtitle">Scan een QR-code om collecties vanaf je telefoon te beheren</string>
-    <string name="addon_reorder_title">Startcatalogi herschikken</string>
     <string name="addon_reorder_subtitle">Bepaalt de volgorde van catalogus- en collectierijen op het startscherm (Klassieke weergave + Moderne weergave + Rasterweergave)</string>
     <string name="addon_qr_scan_instruction">Scan met je telefoon om add-ons, catalogi en collecties te beheren</string>
     <string name="addon_qr_addons_only_scan_instruction">Scan met je telefoon om add-ons te installeren of te verwijderen</string>
@@ -1663,7 +1662,6 @@
     <string name="addon_catalogs_types">Catalogi: %1$d - Typen: %2$s</string>
     <string name="catalog_order_follow_addons">Volgorde van add-ons volgen</string>
     <string name="catalog_order_follow_addons_desc">Catalogi volgen de volgorde van het add-onmanifest. Collecties kunnen nog steeds tussen add-ons worden verplaatst.</string>
-    <string name="catalog_order_empty">Nog geen startcatalogi beschikbaar.</string>
     <string name="catalog_order_disabled_on_home">Uitgeschakeld op het startscherm</string>
     <string name="catalog_order_enable">Inschakelen</string>
     <string name="catalog_order_disable">Uitschakelen</string>
@@ -3167,8 +3165,6 @@
         <item quantity="one">%d clip</item>
         <item quantity="other">%d clips</item>
     </plurals>
-    <string name="settings_home_screen_rows">Rijen op startscherm</string>
-    <string name="settings_home_screen_rows_subtitle">Kies de volgorde van de rijen op je startscherm</string>
     <string name="music_downloads_channel_name">"Muziek downloaden"</string>
     <string name="music_party_channel_name">"Muziek feest"</string>
     <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" volgt pictogramkleur"</string>

@@ -1446,7 +1446,6 @@
     <string name="addon_manage_from_phone_subtitle">扫描 QR 码以从手机管理扩展、目录和收藏</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">扫描 QR 码以从手机安装或移除扩展</string>
     <string name="addon_manage_collections_from_phone_subtitle">扫描 QR 码以从手机管理收藏</string>
-    <string name="addon_reorder_title">重新排序首页目录</string>
     <string name="addon_reorder_subtitle">控制首页上的目录和收藏行顺序 (经典 + 现代 + 网格)</string>
     <string name="addon_qr_scan_instruction">用手机扫描以管理扩展、目录和收藏</string>
     <string name="addon_qr_addons_only_scan_instruction">用手机扫描以安装或移除扩展</string>
@@ -1473,7 +1472,6 @@
 
     <string name="catalog_order_follow_addons">遵循扩展顺序</string>
     <string name="catalog_order_follow_addons_desc">目录遵循扩展清单顺序。收藏仍可在扩展之间移动。</string>
-    <string name="catalog_order_empty">暂无可用的首页目录。</string>
     <string name="catalog_order_disabled_on_home">已在首页禁用</string>
     <string name="catalog_order_enable">启用</string>
     <string name="catalog_order_disable">禁用</string>
@@ -2887,8 +2885,6 @@
     <string name="stream_test_video_bitrate">平均视频比特率：%1$s</string>
     <string name="stream_test_error_connection">连接失败。上次播放的流链接可能已过期或无法访问。请重新播放视频并重试。</string>
 
-    <string name="settings_home_screen_rows">主屏幕行</string>
-    <string name="settings_home_screen_rows_subtitle">选择主屏幕上各行的顺序</string>
     <string name="cw_premiere">"首播"</string>
     <string name="cw_premiere_date">"%1$s首播"</string>
     <string name="cw_premiere_today">"今天首播"</string>

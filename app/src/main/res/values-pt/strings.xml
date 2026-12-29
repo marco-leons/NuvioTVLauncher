@@ -1253,7 +1253,6 @@
     <string name="addon_delete_yes">"Sim"</string>
     <string name="addons_badge_disabled">"Desativada"</string>
     <string name="addon_manage_from_phone_title">"Gerir a partir do telemóvel"</string>
-    <string name="addon_reorder_title">"Reordenar catálogos do Início"</string>
     <string name="addon_qr_collections_scan_instruction">"Leia com o seu telemóvel para gerir coleções"</string>
     <string name="addon_qr_close">"Fechar"</string>
     <string name="addon_confirm_title">"Confirmar alterações de extensões e catálogos"</string>
@@ -1272,7 +1271,6 @@
     <string name="addon_confirm_total_catalogs">"Total de catálogos: %1$d"</string>
     <string name="addon_catalogs_types">"Catálogos: %1$d - Tipos: %2$s"</string>
     <string name="catalog_order_follow_addons">"Seguir a ordem das extensões"</string>
-    <string name="catalog_order_empty">"Ainda não há catálogos de Início disponíveis."</string>
     <string name="catalog_order_disabled_on_home">"Desativado no Início"</string>
     <string name="catalog_order_enable">"Ativar"</string>
     <string name="catalog_order_disable">"Desativar"</string>

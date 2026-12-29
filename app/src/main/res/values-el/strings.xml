@@ -1530,7 +1530,6 @@
   <string name="addon_manage_from_phone_subtitle">Σαρώστε QR code για να διαχειριστείτε πρόσθετα και καταλόγους αρχικής οθόνης από το κινητό σας</string>
   <string name="addon_manage_addons_only_from_phone_subtitle">Σαρώστε QR code για εγκατάσταση ή αφαίρεση πρόσθετων από το κινητό σας</string>
   <string name="addon_manage_collections_from_phone_subtitle">Σαρώστε QR code για διαχείριση συλλογών από το κινητό σας</string>
-  <string name="addon_reorder_title">Αναδιάταξη καταλόγων αρχικής οθόνης</string>
   <string name="addon_reorder_subtitle">Ελέγχει τη σειρά των γραμμών καταλόγων στην Αρχική (Classic + Modern + Grid)</string>
   <string name="addon_qr_scan_instruction">Σαρώστε με το κινητό σας για διαχείριση πρόσθετων και καταλόγων</string>
   <string name="addon_qr_addons_only_scan_instruction">Σαρώστε με το κινητό σας για εγκατάσταση ή αφαίρεση πρόσθετων</string>
@@ -1555,7 +1554,6 @@
   <!-- CatalogOrderScreen -->
   <string name="catalog_order_follow_addons">Ακολουθεί τη σειρά πρόσθετων</string>
   <string name="catalog_order_follow_addons_desc">Οι κατάλογοι ακολουθούν τη σειρά manifest των πρόσθετων. Οι συλλογές μπορούν ακόμη να μετακινηθούν μεταξύ πρόσθετων.</string>
-  <string name="catalog_order_empty">Δεν υπάρχουν ακόμα διαθέσιμοι κατάλογοι αρχικής οθόνης.</string>
   <string name="catalog_order_disabled_on_home">Απενεργοποιημένο στην Αρχική</string>
   <string name="catalog_order_enable">Ενεργοποίηση</string>
   <string name="catalog_order_disable">Απενεργοποίηση</string>
@@ -3212,8 +3210,6 @@
   <string name="player_subtitles_turned_off">Υπότιτλοι ανενεργοί</string>
   <string name="stream_resume_from_time">Συνέχεια από %1$s</string>
   <string name="stream_resume_from_percent">Συνέχεια από %1$d%%</string>
-    <string name="settings_home_screen_rows">Σειρές αρχικής οθόνης</string>
-    <string name="settings_home_screen_rows_subtitle">Επιλέξτε τη σειρά των σειρών στην αρχική οθόνη</string>
   <string name="player_disc_titles">Τίτλοι δίσκου</string>
   <string name="player_disc_title_feature">Ταινία · %1$d λεπτά</string>
   <string name="player_disc_title_extra">Έξτρα · %1$d λεπτά</string>

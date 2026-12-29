@@ -1627,7 +1627,6 @@
     <string name="addon_manage_from_phone_subtitle">Escanea un código QR para administrar addons y catálogos de Inicio desde tu teléfono</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Escanea un código QR para instalar o eliminar add-ons desde tu teléfono</string>
     <string name="addon_manage_collections_from_phone_subtitle">Escanea un código QR para administrar las colecciones desde tu teléfono</string>
-    <string name="addon_reorder_title">Reordenar catálogos de inicio</string>
     <string name="addon_reorder_subtitle">Controla el orden de la fila de catálogos en Inicio (Clásico + Moderno + Cuadrícula)</string>
     <string name="addon_qr_scan_instruction">Escanea con tu teléfono para administrar addons y catálogos</string>
     <string name="addon_qr_addons_only_scan_instruction">Escanea con tu teléfono para instalar o eliminar add-ons</string>
@@ -1653,7 +1652,6 @@
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
     <string name="catalog_order_follow_addons">Seguir el orden de los addons</string>
     <string name="catalog_order_follow_addons_desc">Los catálogos siguen el orden definido en los addons. Las colecciones aún pueden moverse entre addons.</string>
-    <string name="catalog_order_empty">Aún no hay catálogos de inicio disponibles.</string>
     <string name="catalog_order_disabled_on_home">Deshabilitados en Inicio</string>
     <string name="catalog_order_enable">Habilitar</string>
     <string name="catalog_order_disable">Deshabilitar</string>
@@ -3092,8 +3090,6 @@
     <string name="autosync_status_failed">Fallido</string>
     <string name="stream_resume_from_time">Reanudar desde %1$s</string>
     <string name="stream_resume_from_percent">Reanudar desde el %1$d%%</string>
-    <string name="settings_home_screen_rows">Filas de la pantalla de inicio</string>
-    <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
     <string name="player_disc_titles">Títulos de discos</string>
     <string name="player_disc_title_feature">Título principal · %1$d min</string>
     <string name="player_disc_title_extra">Extra · %1$d min</string>

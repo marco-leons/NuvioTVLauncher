@@ -1693,7 +1693,6 @@
     <string name="addon_manage_from_phone_subtitle">QRコードをスキャンしてスマートフォンからアドオン、カタログ、コレクションを管理</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">QRコードをスキャンしてスマートフォンからアドオンをインストール・削除</string>
     <string name="addon_manage_collections_from_phone_subtitle">QRコードをスキャンしてスマートフォンからコレクションを管理</string>
-    <string name="addon_reorder_title">ホームカタログを並び替え</string>
     <string name="addon_reorder_subtitle">ホームのカタログ行の順序を制御(クラシック + モダン + グリッド)</string>
     <string name="addon_qr_scan_instruction">スマートフォンでスキャンしてアドオン、カタログ、コレクションを管理</string>
     <string name="addon_qr_addons_only_scan_instruction">スマートフォンでスキャンしてアドオンをインストール・削除</string>
@@ -1720,7 +1719,6 @@
 
     <string name="catalog_order_follow_addons">アドオン順に従う</string>
     <string name="catalog_order_follow_addons_desc">カタログはアドオンマニフェストの順序に従います。コレクションはアドオン間で移動できます。</string>
-    <string name="catalog_order_empty">ホームカタログはまだありません</string>
     <string name="catalog_order_disabled_on_home">ホームで無効</string>
     <string name="catalog_order_enable">有効にする</string>
     <string name="catalog_order_disable">無効にする</string>
@@ -3305,8 +3303,6 @@
     <string name="player_subtitles_turned_off">字幕オフ</string>
     <string name="stream_resume_from_time">%1$s から再開</string>
     <string name="stream_resume_from_percent">%1$d%% から再開</string>
-    <string name="settings_home_screen_rows">ホーム画面の行</string>
-    <string name="settings_home_screen_rows_subtitle">ホーム画面の行の並び順を選択します</string>
     <string name="player_disc_titles">ディスクのタイトル</string>
     <string name="player_disc_title_feature">本編 · %1$d分</string>
     <string name="player_disc_title_extra">特典 · %1$d分</string>

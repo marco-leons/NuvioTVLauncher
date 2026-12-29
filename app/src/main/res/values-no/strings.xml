@@ -630,7 +630,6 @@
     <string name="addon_empty">Ingen tillegg installert. Legg til ett for å komme i gang.</string>
     <string name="addon_manage_from_phone_title">Administrer fra telefon</string>
     <string name="addon_manage_from_phone_subtitle">Skann en QR-kode for å administrere tillegg og hjemmekatalogier fra telefonen din</string>
-    <string name="addon_reorder_title">Omorganiser hjemmekatalogier</string>
     <string name="addon_reorder_subtitle">Kontroller katalogradrekkefølgen på hjem (Klassisk + moderne + rutenett)</string>
     <string name="addon_qr_scan_instruction">Skann med telefonen din for å administrere tillegg og kataloger</string>
     <string name="addon_qr_close">Lukk</string>
@@ -646,7 +645,6 @@
     <string name="addon_confirm_confirm">Bekreft</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_empty">Ingen hjemmekatalogier tilgjengelig ennå.</string>
     <string name="catalog_order_disabled_on_home">Deaktivert på hjemmet</string>
     <string name="catalog_order_enable">Aktiver</string>
     <string name="catalog_order_disable">Deaktiver</string>
@@ -918,8 +916,6 @@
     <string name="update_install">Installer</string>
     <string name="playback_player_auto">Automatisk (Best for innhold)</string>
     <string name="playback_player_auto_desc">ExoPlayer for filmer og serier · MPV for anime</string>
-    <string name="settings_home_screen_rows">Rader på startskjermen</string>
-    <string name="settings_home_screen_rows_subtitle">Velg rekkefølgen på radene på startskjermen</string>
     <string name="tv_channel_continue_watching">"Fortsett å se"</string>
     <string name="layout_section_continue_watching">"Fortsett å se"</string>
     <string name="settings_card_depth_surface_continue_watching">"Fortsett å se"</string>

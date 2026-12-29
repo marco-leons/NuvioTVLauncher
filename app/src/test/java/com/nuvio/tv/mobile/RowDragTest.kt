@@ -6,7 +6,6 @@ import androidx.activity.ComponentActivity
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -21,16 +20,14 @@ import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performTouchInput
-import androidx.lifecycle.ViewModelStore
-import androidx.lifecycle.ViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.livetv.home.HomeRowsSetupViewModel
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
-import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
 import com.nuvio.tv.ui.screens.addon.CatalogOrderUiState
 import com.nuvio.tv.ui.screens.addon.CatalogOrderViewModel
+import com.nuvio.tv.ui.screens.addon.EditHomeScreen
+import com.nuvio.tv.ui.screens.addon.EditHomeViewModel
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.screens.settings.BackupOrderDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -110,12 +107,17 @@ class RowDragTest {
         val rows = mockk<HomeRowsSetupViewModel>(relaxed = true) {
             every { this@mockk.rows } returns MutableStateFlow(emptyList())
             every { emptyRowIds } returns MutableStateFlow(emptySet())
-            every { liveRowShown } returns MutableStateFlow(true)
-            every { liveSettings } returns MutableStateFlow(LiveTvSettings())
         }
-        val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
-        val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
-        show { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}) } }
+        val edit = mockk<EditHomeViewModel>(relaxed = true) {
+            every { pictures } returns MutableStateFlow(emptyMap())
+            every { lists } returns MutableStateFlow(emptyMap())
+            every { apps } returns MutableStateFlow(emptyList())
+            every { undo } returns MutableStateFlow(null)
+            every { offered } returns MutableStateFlow(null)
+            every { offeredPictures } returns MutableStateFlow(emptyMap())
+            every { landed } returns MutableStateFlow(null)
+        }
+        show { EditHomeScreen(onBack = {}, onNavigateToCollections = {}, order = order, edit = edit, setup = rows, picker = { _, _ -> }) }
         // Past the header, so the rows fill the page.
         finger { down(Offset(300f, 700f)); repeat(10) { moveBy(Offset(0f, -50f)) }; repeat(3) { advanceEventTime(100); move() }; up() }
         settle()

@@ -967,7 +967,6 @@
     <string name="addon_manage_from_phone_subtitle">உங்கள் தொலைபேசியில் இருந்து அட்ஆன்கள், கேட்டலாக்கள் மற்றும் தொகுப்புகளை நிர்வகிக்க க்யூஆர் குறியீட்டை ஸ்கேன் செய்யவும்</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">உங்கள் தொலைபேசியில் இருந்து அட்ஆன்களை நிறுவ அல்லது அகற்ற க்யூஆர் குறியீட்டை ஸ்கேன் செய்யவும்</string>
     <string name="addon_manage_collections_from_phone_subtitle">உங்கள் தொலைபேசியில் இருந்து தொகுப்புகளை நிர்வகிக்க க்யூஆர் குறியீட்டை ஸ்கேன் செய்யவும்</string>
-    <string name="addon_reorder_title">முகப்பு கேட்டலாக்களை மறுவரிசைப்படுத்து</string>
     <string name="addon_reorder_subtitle">முகப்பில் கேட்டலாக் மற்றும் தொகுப்பு வரிசை ஒழுங்கை கட்டுப்படுத்துகிறது (கிளாசிக் + மாடர்ன் + கிரிட்)</string>
     <string name="addon_qr_scan_instruction">அட்ஆன்கள், கேட்டலாக்கள் மற்றும் தொகுப்புகளை நிர்வகிக்க உங்கள் தொலைபேசியில் ஸ்கேன் செய்யவும்</string>
     <string name="addon_qr_addons_only_scan_instruction">அட்ஆன்களை நிறுவ அல்லது அகற்ற உங்கள் தொலைபேசியில் ஸ்கேன் செய்யவும்</string>
@@ -992,7 +991,6 @@
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_follow_addons">ஆடான்கள் வரிசையைப் பின்பற்று</string>
     <string name="catalog_order_follow_addons_desc">பட்டியல்கள் ஆடான் மேனிபெஸ்ட் வரிசையைப் பின்பற்றும். தொகுப்புகளை இன்னும் ஆடான்களுக்கு இடையில் நகர்த்தலாம்.</string>
-    <string name="catalog_order_empty">இன்னும் முகப்பு பட்டியல்கள் எதுவும் கிடைக்கவில்லை.</string>
     <string name="catalog_order_disabled_on_home">முகப்பில் முடக்கப்பட்டது</string>
     <string name="catalog_order_enable">இயக்கு</string>
     <string name="catalog_order_disable">முடக்கு</string>
@@ -1990,8 +1988,6 @@
     <string name="trakt_comments_error_request_failed">ட்ராக்ட் கருத்துகள் கோரிக்கை தோல்வியடைந்தது</string>
     <string name="trakt_library_error_fetch_list_items">பட்டியல் உருப்படிகளைப் பெற முடியவில்லை</string>
 
-    <string name="settings_home_screen_rows">முகப்புத் திரை வரிசைகள்</string>
-    <string name="settings_home_screen_rows_subtitle">உங்கள் முகப்புத் திரையில் வரிசைகளின் வரிசையைத் தேர்ந்தெடுக்கவும்</string>
     <string name="cw_next_up_short">"அடுத்தது"</string>
     <string name="cw_new_episode_short">"புதியது"</string>
     <string name="cw_premiere">"பிரீமியர்"</string>

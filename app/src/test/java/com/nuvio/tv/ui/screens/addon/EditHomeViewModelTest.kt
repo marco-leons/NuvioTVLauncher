@@ -30,7 +30,7 @@ import org.junit.Before
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class ArrangeHomeViewModelTest {
+class EditHomeViewModelTest {
     @Before fun before() = Dispatchers.setMain(StandardTestDispatcher())
     @After fun after() = Dispatchers.resetMain()
 
@@ -47,10 +47,10 @@ class ArrangeHomeViewModelTest {
             every { getCatalog(any(), any(), any(), any(), any(), any(), any(), any(), any(), any(), any()) } answers { asked += arg<String>(3); slow }
         }
         val installed = MutableStateFlow(emptyList<Addon>())
-        val viewModel = ArrangeHomeViewModel(
+        val viewModel = EditHomeViewModel(
             mockk<AddonRepository> { every { getInstalledAddons() } returns installed }, mockk<ServerCatalog> { every { addons } returns flowOf(emptyList()) },
             BuiltInCatalogs.None, mockk(relaxed = true), catalogs, mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true),
-            mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true)
+            mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true), mockk(relaxed = true)
         )
         names.forEach { name ->
             viewModel.wantPictures(

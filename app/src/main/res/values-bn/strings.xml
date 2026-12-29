@@ -1429,7 +1429,6 @@
     <string name="addon_manage_from_phone_subtitle">আপনার ফোন থেকে অ্যাডন, ক্যাটালগ এবং কালেকশন ম্যানেজ করতে একটি কিউআর কোড স্ক্যান করুন</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">আপনার ফোন থেকে অ্যাডন ইনস্টল বা রিমুভ করতে একটি কিউআর কোড স্ক্যান করুন</string>
     <string name="addon_manage_collections_from_phone_subtitle">আপনার ফোন থেকে কালেকশন ম্যানেজ করতে একটি কিউআর কোড স্ক্যান করুন</string>
-    <string name="addon_reorder_title">হোম ক্যাটালগ রিঅর্ডার করুন</string>
     <string name="addon_reorder_subtitle">হোমে (Classic + Modern + Grid) ক্যাটালগ এবং কালেকশন সারির ক্রম নিয়ন্ত্রণ করে</string>
     <string name="addon_qr_scan_instruction">অ্যাডন, ক্যাটালগ এবং কালেকশন ম্যানেজ করতে আপনার ফোন দিয়ে স্ক্যান করুন</string>
     <string name="addon_qr_addons_only_scan_instruction">অ্যাডন ইনস্টল বা রিমুভ করতে আপনার ফোন দিয়ে স্ক্যান করুন</string>
@@ -1455,7 +1454,6 @@
     <string name="addon_catalogs_types">ক্যাটালগ: %1$d - ধরন: %2$s</string>
     <string name="catalog_order_follow_addons">অ্যাডনের ক্রম অনুসরণ করুন</string>
     <string name="catalog_order_follow_addons_desc">ক্যাটালগগুলো অ্যাডন ম্যানিফেস্টের ক্রম অনুসরণ করে। কালেকশনগুলোকে এখনও অ্যাডনগুলোর মধ্যে সরানো যাবে।</string>
-    <string name="catalog_order_empty">এখনও কোনো হোম ক্যাটালগ উপলব্ধ নেই।</string>
     <string name="catalog_order_disabled_on_home">হোমে ডিজেবল করা আছে</string>
     <string name="catalog_order_enable">এনাবল করুন</string>
     <string name="catalog_order_disable">ডিজেবল করুন</string>
@@ -2854,8 +2852,6 @@
         <item quantity="one">%1$d মিনিট</item>
         <item quantity="other">%1$d মিনিট</item>
     </plurals>
-    <string name="settings_home_screen_rows">হোম স্ক্রিনের সারি</string>
-    <string name="settings_home_screen_rows_subtitle">আপনার হোম স্ক্রিনে সারিগুলোর ক্রম বেছে নিন</string>
     <string name="cw_premiere">"প্রিমিয়ার"</string>
     <string name="cw_premiere_date">"%1$s প্রিমিয়ার"</string>
     <string name="cw_premiere_today">"আজ প্রিমিয়ার"</string>

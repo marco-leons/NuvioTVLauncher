@@ -5,7 +5,7 @@
     <!-- Home -->
     <string name="panel_home_layout">Layout</string>
     <string name="panel_home_rows">Rows</string>
-    <string name="panel_note_home_rows">Order them or hide some</string>
+    <string name="panel_note_home_rows">Move, add or remove them</string>
     <string name="panel_note_collections">Catalogs grouped in folders</string>
     <string name="panel_home_backdrop">Fullscreen Backdrop</string>
     <string name="panel_note_home_backdrop">Artwork fills the screen</string>

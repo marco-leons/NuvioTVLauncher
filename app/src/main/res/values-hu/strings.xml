@@ -1651,7 +1651,6 @@
     <string name="addon_manage_from_phone_subtitle">Olvasd be a QR-kódot a kiegészítők, katalógusok és gyűjtemények telefonos kezeléséhez</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Olvasd be a QR-kódot kiegészítők telepítéséhez vagy eltávolításához a telefonodról</string>
     <string name="addon_manage_collections_from_phone_subtitle">Olvasd be a QR-kódot a gyűjtemények telefonos kezeléséhez</string>
-    <string name="addon_reorder_title">Kezdőlap katalógusainak sorrendje</string>
     <string name="addon_reorder_subtitle">A katalógus- és gyűjteménysorok sorrendje a kezdőlapon (Klasszikus + Modern + Rács)</string>
     <string name="addon_qr_scan_instruction">Olvasd be a telefonoddal a kiegészítők, katalógusok és gyűjtemények kezeléséhez</string>
     <string name="addon_qr_addons_only_scan_instruction">Olvasd be a telefonoddal kiegészítők telepítéséhez vagy eltávolításához</string>
@@ -1677,7 +1676,6 @@
     <string name="addon_catalogs_types">Katalógusok: %1$d – Típusok: %2$s</string>
     <string name="catalog_order_follow_addons">Kiegészítők sorrendjének követése</string>
     <string name="catalog_order_follow_addons_desc">A katalógusok a kiegészítők manifest sorrendjét követik. A gyűjtemények továbbra is mozgathatók a kiegészítők között.</string>
-    <string name="catalog_order_empty">Még nincsenek elérhető katalógusok.</string>
     <string name="catalog_order_disabled_on_home">Letiltva a kezdőlapon</string>
     <string name="catalog_order_enable">Engedélyezés</string>
     <string name="catalog_order_disable">Letiltás</string>
@@ -3172,8 +3170,6 @@
         <item quantity="one">%d klip</item>
         <item quantity="other">%d klip</item>
     </plurals>
-    <string name="settings_home_screen_rows">Kezdőképernyő sorai</string>
-    <string name="settings_home_screen_rows_subtitle">Válaszd ki a sorok sorrendjét a kezdőképernyőn</string>
     <string name="appearance_app_icon_launcher_colour">"A „LAUNCHER” követi az ikon színét"</string>
     <string name="appearance_app_icon_launcher_colour_on">"Be: az indítóanimációban a LAUNCHER szó az ikon színeit veszi fel"</string>
     <string name="appearance_app_icon_launcher_colour_off">"Ki: az indítóanimációban a LAUNCHER szó fehér"</string>

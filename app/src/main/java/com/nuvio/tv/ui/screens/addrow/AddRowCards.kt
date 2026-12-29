@@ -58,7 +58,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 private const val POSTER_WIDTH = 200
 private const val POSTERS_MOST = 5
 private val PICTURES_HEIGHT = 104.dp
-private val STRIP_PICTURES_HEIGHT = 76.dp
 private val CARD_WIDTH = 230.dp
 private val MARK = 28.dp
 
@@ -84,8 +83,8 @@ internal fun AddRowCard(
         modifier = modifier.then(if (edit != null) Modifier.width(CARD_WIDTH) else Modifier.fillMaxWidth())
             .onFocusChanged { if (it.isFocused) edit?.offer(offer) }.semantics { selected = added }
     ) {
-        Column(Modifier.fillMaxWidth().background(NuvioTheme.colors.BackgroundCard)) {
-            if (pictures.isNotEmpty()) Row(Modifier.fillMaxWidth().height(if (edit != null) STRIP_PICTURES_HEIGHT else PICTURES_HEIGHT)) {
+        Column(Modifier.fillMaxWidth().then(if (edit != null) Modifier.fillMaxHeight() else Modifier).background(NuvioTheme.colors.BackgroundCard)) {
+            if (pictures.isNotEmpty()) Row(Modifier.fillMaxWidth().then(if (edit != null) Modifier.weight(1f) else Modifier.height(PICTURES_HEIGHT))) {
                 pictures.take(POSTERS_MOST).forEach { picture ->
                     AsyncImage(
                         model = sizedHomeArtworkUrl(picture, POSTER_WIDTH),

@@ -33,7 +33,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -118,12 +117,13 @@ fun EditHomeScreen(
     val landed by edit.landed.collectAsState()
     LaunchedEffect(landed) {
         val key = landed ?: return@LaunchedEffect
+        if (!compact) { // There the picker is a page of its own, where several can be added.
+            delay(SETTLE_MS)
+            picking = null
+            edit.aimNowhere()
+            goTo = key
+        }
         edit.landedSeen()
-        if (compact) return@LaunchedEffect // Its picker is a page of its own, where several can be added.
-        delay(SETTLE_MS)
-        picking = null
-        edit.aimNowhere()
-        goTo = key
     }
     DisposableEffect(Unit) { onDispose { edit.aimNowhere() } }
     val closePicker: () -> Unit = {
@@ -159,7 +159,7 @@ fun EditHomeScreen(
     }
     val spot = picking ?: gap
     val newRow: @Composable () -> Unit = {
-        NewRowSpot(picking != null, offered, offered?.let { offeredPictures[it.name] ?: it.pictures }.orEmpty(), offered?.add.takeIf { touch })
+        NewRowSpot(picking != null, scrollTo = picking != null || spot == TOP, offered, offered?.let { offeredPictures[it.name] ?: it.pictures }.orEmpty(), offered?.add.takeIf { touch })
     }
 
     Column(Modifier.fillMaxSize().pageBackground()) {
@@ -203,7 +203,7 @@ fun EditHomeScreen(
                     modifier = Modifier.fillMaxSize(),
                     scrollState = scroll,
                     rowSpacing = NuvioTheme.spacing.xs,
-                    contentPadding = PaddingValues(start = side, end = side, top = NuvioTheme.spacing.xs, bottom = if (compact) PHONE_BUTTON_ROOM else NuvioTheme.spacing.xl),
+                    contentPadding = PaddingValues(start = side, end = side, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xl),
                     header = { if (spot == TOP) newRow() },
                     footer = {
                         if (!compact && moving == null && picking == null && rows.isNotEmpty()) Box(Modifier.padding(start = inner, top = NuvioTheme.spacing.md)) {
@@ -242,7 +242,7 @@ fun EditHomeScreen(
                             actions = actions,
                             move = move,
                             onMove = if (isMoving) onConfirmMove else onStartMove,
-                            onMore = { moreOf = item.key.takeIf { _ -> it }; if (!it) goTo = item.key },
+                            onMore = { moreOf = item.key.takeIf { _ -> it } },
                             onMenu = { dialogs.menu = item to actions },
                             onFocused = { if (moreOf != item.key) moreOf = null },
                             onAddLit = { gap = if (it) item.key else gap.takeIf { at -> at != item.key } }
@@ -251,18 +251,16 @@ fun EditHomeScreen(
                     }
                 }
             }
-            if (compact && moving == null) NuvioActionButton(
-                stringResource(R.string.edit_home_add), { pick(rows.lastOrNull()?.key ?: TOP) },
-                Modifier.align(Alignment.BottomCenter).padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md).fillMaxWidth(),
-                icon = Icons.Default.Add, primary = true
-            )
         }
+        if (compact) NuvioActionButton(
+            stringResource(R.string.edit_home_add), { pick(rows.lastOrNull()?.key ?: TOP) },
+            Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md).fillMaxWidth(),
+            icon = Icons.Default.Add, primary = true, enabled = moving == null
+        )
         if (picking != null) picker(false, closePicker)
         else if (keyHintsShown) KeyHints(moving != null, Modifier.padding(horizontal = side + inner, vertical = NuvioTheme.spacing.sm))
     }
 }
-
-private val PHONE_BUTTON_ROOM = 96.dp
 
 private fun List<CatalogOrderItem>.nameOf(key: String?): String = firstOrNull { it.key == key }?.catalogName.orEmpty()
 

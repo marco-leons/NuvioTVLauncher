@@ -1595,7 +1595,6 @@
     <string name="addon_manage_from_phone_subtitle">Leia um código QR para gerir extensões, catálogos e coleções a partir do seu telemóvel</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Leia um código QR para instalar ou remover extensões a partir do seu telemóvel</string>
     <string name="addon_manage_collections_from_phone_subtitle">Leia um código QR para gerir coleções a partir do seu telemóvel</string>
-    <string name="addon_reorder_title">Reordenar catálogos do Início</string>
     <string name="addon_reorder_subtitle">Controla a ordem das filas de catálogos e coleções no Início (Clássico + Moderno + Grelha)</string>
     <string name="addon_qr_scan_instruction">Leia com o seu telemóvel para gerir extensões, catálogos e coleções</string>
     <string name="addon_qr_addons_only_scan_instruction">Leia com o seu telemóvel para instalar ou remover extensões</string>
@@ -1621,7 +1620,6 @@
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
     <string name="catalog_order_follow_addons">Seguir a ordem das extensões</string>
     <string name="catalog_order_follow_addons_desc">Os catálogos seguem a ordem do manifesto da extensão. As coleções ainda podem ser movidas entre extensões.</string>
-    <string name="catalog_order_empty">Ainda não há catálogos de Início disponíveis.</string>
     <string name="catalog_order_disabled_on_home">Desativado no Início</string>
     <string name="catalog_order_enable">Ativar</string>
     <string name="catalog_order_disable">Desativar</string>
@@ -3011,8 +3009,6 @@
     <string name="profile_default_name">Perfil %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">Coleção TMDB %1$d</string>
-    <string name="settings_home_screen_rows">Linhas do ecrã inicial</string>
-    <string name="settings_home_screen_rows_subtitle">Escolha a ordem das linhas no ecrã inicial</string>
     <string name="player_disc_titles">Títulos do disco</string>
     <string name="player_disc_title_feature">Filme · %1$d min</string>
     <string name="player_disc_title_extra">Extra · %1$d min</string>

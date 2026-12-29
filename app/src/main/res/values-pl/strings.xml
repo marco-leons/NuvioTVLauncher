@@ -687,7 +687,6 @@
     <string name="addon_manage_from_phone_title">Zarządzaj z telefonu</string>
     <string name="addon_manage_from_phone_subtitle">Zeskanuj kod QR, aby zarządzać dodatkami, katalogami i kolekcjami z telefonu</string>
     <string name="addon_manage_collections_from_phone_subtitle">Zeskanuj kod QR, aby zarządzać kolekcjami z telefonu</string>
-    <string name="addon_reorder_title">Zmień kolejność katalogów</string>
     <string name="addon_reorder_subtitle">Kontroluje kolejność wierszy katalogów i kolekcji na ekranie głównym</string>
     <string name="addon_qr_scan_instruction">Zeskanuj telefonem, aby zarządzać dodatkami, katalogami i kolekcjami</string>
     <string name="addon_qr_collections_scan_instruction">Zeskanuj telefonem, aby zarządzać kolekcjami</string>
@@ -705,7 +704,6 @@
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_follow_addons">Zachowaj kolejność dodatków</string>
     <string name="catalog_order_follow_addons_desc">Katalogi ułożone według kolejności z manifestów dodatków. Kolekcje nadal można przesuwać między dodatkami.</string>
-    <string name="catalog_order_empty">Brak dostępnych katalogów.</string>
     <string name="catalog_order_disabled_on_home">Wyłączony na ekranie głównym</string>
     <string name="catalog_order_enable">Włącz</string>
     <string name="catalog_order_disable">Wyłącz</string>
@@ -3155,8 +3153,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Sterowanie zwiastunem</string>
     <string name="cd_seek_bar">Pasek przewijania</string>
-    <string name="settings_home_screen_rows">Rzędy ekranu głównego</string>
-    <string name="settings_home_screen_rows_subtitle">Wybierz kolejność rzędów na ekranie głównym</string>
     <string name="music_downloads_channel_name">"Pobieranie muzyki"</string>
     <string name="music_party_channel_name">"Impreza muzyczna"</string>
     <string name="episodes_cd_rewatched">Obejrzane ponownie</string>

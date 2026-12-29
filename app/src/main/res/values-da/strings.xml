@@ -1136,7 +1136,6 @@
     <string name="addon_manage_from_phone_subtitle">Scan en QR-kode for at administrere addons, kataloger og samlinger fra din telefon</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Scan en QR-kode for at installere eller fjerne add-ons fra din telefon</string>
     <string name="addon_manage_collections_from_phone_subtitle">Scan en QR-kode for at administrere samlinger fra din telefon</string>
-    <string name="addon_reorder_title">Omarranger hjem-kataloger</string>
     <string name="addon_reorder_subtitle">Styrer katalog- og samlingsrækkefølgen på Hjem (Klassisk + Moderne + Gitter)</string>
     <string name="addon_qr_scan_instruction">Scan med din telefon for at administrere addons, kataloger og samlinger</string>
     <string name="addon_qr_addons_only_scan_instruction">Scan med din telefon for at installere eller fjerne add-ons</string>
@@ -1163,7 +1162,6 @@
 
     <string name="catalog_order_follow_addons">Følg addon-rækkefølgen</string>
     <string name="catalog_order_follow_addons_desc">Kataloger følger addon-manifestets rækkefølge. Samlinger kan stadig flyttes mellem addons.</string>
-    <string name="catalog_order_empty">Ingen hjem-kataloger tilgængelige endnu.</string>
     <string name="catalog_order_disabled_on_home">Deaktiveret på Hjem</string>
     <string name="catalog_order_enable">Aktivér</string>
     <string name="catalog_order_disable">Deaktivér</string>
@@ -2382,8 +2380,6 @@
     <string name="profile_default_name">Profil %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDB Collection %1$d</string>
-    <string name="settings_home_screen_rows">Rækker på startskærmen</string>
-    <string name="settings_home_screen_rows_subtitle">Vælg rækkefølgen af rækker på din startskærm</string>
     <string name="cw_premiere">"Premiere"</string>
     <string name="calendar_premiere">"Premiere"</string>
     <string name="cw_premiere_date">"Premiere %1$s"</string>

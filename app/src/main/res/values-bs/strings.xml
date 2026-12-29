@@ -709,7 +709,6 @@
     <string name="addon_manage_from_phone_title">Upravljaj preko telefona</string>
     <string name="addon_manage_from_phone_subtitle">Skeniraj QR kod da upravljaš addonima, katalozima i kolekcijama sa svog telefona</string>
     <string name="addon_manage_collections_from_phone_subtitle">Skeniraj QR kod da upravljaš kolekcijama sa svog telefona</string>
-    <string name="addon_reorder_title">Promijeni redoslijed početnih kataloga</string>
     <string name="addon_reorder_subtitle">Kontroliše redoslijed redova kataloga i kolekcija na početnoj (Klasično + Moderno + Mreža)</string>
     <string name="addon_qr_scan_instruction">Skeniraj sa svojim telefonom da upravljaš addonima, katalozima i kolekcijama</string>
     <string name="addon_qr_collections_scan_instruction">Skeniraj sa svojim telefonom da upravljaš kolekcijama</string>
@@ -726,7 +725,6 @@
     <string name="addon_confirm_confirm">Potvrdi</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_empty">Još nema dostupnih početnih kataloga.</string>
     <string name="catalog_order_disabled_on_home">Onemogućeno na početnoj</string>
     <string name="catalog_order_enable">Omogući</string>
     <string name="catalog_order_disable">Onemogući</string>
@@ -1260,8 +1258,6 @@
     <string name="collections_tab_all">Sve</string>
     <string name="collections_tab_combined">Kombinovano</string>
 
-    <string name="settings_home_screen_rows">Redovi početnog ekrana</string>
-    <string name="settings_home_screen_rows_subtitle">Odaberite redoslijed redova na početnom ekranu</string>
     <string name="tv_channel_continue_watching">"Nastavi gledati"</string>
     <string name="layout_section_continue_watching">"Nastavi gledati"</string>
     <string name="settings_card_depth_surface_continue_watching">"Nastavi gledati"</string>

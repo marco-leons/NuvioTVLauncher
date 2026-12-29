@@ -1693,7 +1693,6 @@
     <string name="addon_manage_from_phone_subtitle">Escaneie um QR para gerenciar addons, catálogos e coleções pelo celular</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Leia o código QR para gerenciar addons pelo celular</string>
     <string name="addon_manage_collections_from_phone_subtitle">Escaneie um QR para gerenciar coleções pelo celular</string>
-    <string name="addon_reorder_title">Reordenar Tela inicial</string>
     <string name="addon_reorder_subtitle">Controla a ordem dos catálogos e coleções na Tela inicial (Clássico + Moderno + Grade)</string>
     <string name="addon_qr_scan_instruction">Escaneie com seu celular para gerenciar addons, catálogos e coleções</string>
     <string name="addon_qr_addons_only_scan_instruction">Leia com o celular para gerenciar Addons</string>
@@ -1720,7 +1719,6 @@
 
     <string name="catalog_order_follow_addons">Seguir ordem das Addons</string>
     <string name="catalog_order_follow_addons_desc">Catálogos seguem a ordem dos addons. Coleções podem mudar de addon.</string>
-    <string name="catalog_order_empty">Nenhum catálogo disponível no momento.</string>
     <string name="catalog_order_disabled_on_home">Oculto na Tela inicial</string>
     <string name="catalog_order_enable">Ativar</string>
     <string name="catalog_order_disable">Ocultar</string>
@@ -3314,8 +3312,6 @@
     </plurals>
     <string name="stream_resume_from_time">Continuar a partir de %1$s</string>
     <string name="stream_resume_from_percent">Continuar a partir de %1$d%%</string>
-    <string name="settings_home_screen_rows">Linhas da tela inicial</string>
-    <string name="settings_home_screen_rows_subtitle">Escolha a ordem das linhas na sua tela inicial</string>
     <string name="iptv_rec_rename_title">"Renomear gravação"</string>
     <string name="iptv_rec_rename">"Renomear"</string>
     <string name="iptv_rec_rename_hint">"Nome da gravação"</string>

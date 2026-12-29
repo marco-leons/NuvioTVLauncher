@@ -877,7 +877,6 @@
     <string name="addon_delete_yes">Да</string>
     <string name="addon_manage_from_phone_title">Управлять с телефона</string>
     <string name="addon_manage_from_phone_subtitle">Отсканируйте QR-код для управления аддонами, каталогами и коллекциями с вашего телефона</string>
-    <string name="addon_reorder_title">Изменить порядок каталогов</string>
     <string name="addon_reorder_subtitle">Управляет порядком строк каталогов и коллекций на главном экране (Классический + Современный + Сетка)</string>
     <string name="addon_qr_scan_instruction">Отсканируйте с помощью телефона для управления аддонами, каталогами и коллекциями</string>
     <string name="addon_qr_close">Закрыть</string>
@@ -893,7 +892,6 @@
     <string name="addon_confirm_confirm">Подтвердить</string>
 
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_empty">Пока нет каталогов для главного экрана.</string>
     <string name="catalog_order_disabled_on_home">Отключено на главном экране</string>
     <string name="catalog_order_enable">Включить</string>
     <string name="catalog_order_disable">Отключить</string>
@@ -2773,8 +2771,6 @@
     <string name="stream_test_video_bitrate">Средний битрейт видео: %1$s</string>
     <string name="stream_test_error_connection">Ошибка соединения. Возможно, ссылка на последний воспроизведённый поток устарела или недоступна. Воспроизведите видео заново и повторите попытку.</string>
 
-    <string name="settings_home_screen_rows">Ряды главного экрана</string>
-    <string name="settings_home_screen_rows_subtitle">Выберите порядок рядов на главном экране</string>
     <string name="music_downloads_channel_name">"Загрузка музыки"</string>
     <string name="music_party_channel_name">"Музыкальная вечеринка"</string>
     <string name="about_update_optimize_install_subtitle">"Более быстрый первый запуск после обновления, но приложение закрывается примерно на минуту во время установки. Выключите, чтобы вместо этого использовать экран установщика Android."</string>

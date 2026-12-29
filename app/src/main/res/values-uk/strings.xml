@@ -1131,7 +1131,6 @@
     <string name="addon_manage_from_phone_subtitle">Відскануйте QR-код для керування адонами, каталогами та колекціями з вашого телефону</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Відскануйте QR-код для встановлення або видалення адонів з телефону</string>
     <string name="addon_manage_collections_from_phone_subtitle">Відскануйте QR-код для керування колекціями з телефону</string>
-    <string name="addon_reorder_title">Змінити порядок каталогів</string>
     <string name="addon_reorder_subtitle">Керує порядком рядків каталогів та колекцій на головному екрані (Класичний + Сучасний + Сітка)</string>
     <string name="addon_qr_scan_instruction">Відскануйте з телефону для керування адонами, каталогами та колекціями</string>
     <string name="addon_qr_addons_only_scan_instruction">Відскануйте телефоном для встановлення або видалення адонів</string>
@@ -1158,7 +1157,6 @@
 
     <string name="catalog_order_follow_addons">Слідувати порядку адонів</string>
     <string name="catalog_order_follow_addons_desc">Каталоги слідують порядку маніфесту адона. Колекції все ще можна переміщати між адонами.</string>
-    <string name="catalog_order_empty">Поки що немає каталогів для головного екрана.</string>
     <string name="catalog_order_disabled_on_home">Вимкнено на головному екрані</string>
     <string name="catalog_order_enable">Увімкнути</string>
     <string name="catalog_order_disable">Вимкнути</string>
@@ -2403,8 +2401,6 @@
     <string name="profile_default_name">Профіль %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">Колекція TMDB %1$d</string>
-    <string name="settings_home_screen_rows">Ряди головного екрана</string>
-    <string name="settings_home_screen_rows_subtitle">Виберіть порядок рядів на головному екрані</string>
     <string name="cw_premiere">"Прем\'єра"</string>
     <string name="cw_premiere_date">"Прем\'єра %1$s"</string>
     <string name="cw_premiere_today">"Прем\'єра сьогодні"</string>

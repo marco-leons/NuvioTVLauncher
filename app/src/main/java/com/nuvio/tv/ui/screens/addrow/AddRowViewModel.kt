@@ -58,7 +58,7 @@ data class AddRowPreview(
     val failed: Boolean = false
 )
 
-/** Add Row: finds what can be a row, and puts it on Home or takes it off again. */
+/** Add a Row: finds what can be a row, and puts it on Home or takes it off again. */
 @HiltViewModel
 class AddRowViewModel @Inject constructor(
     private val store: HomeListRowsStore,

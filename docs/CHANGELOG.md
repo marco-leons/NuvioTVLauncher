@@ -2,6 +2,21 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## Next beta
+
+Everything since 1.3.0-beta.3.
+
+- Edit Home, in place of Reorder Home Catalogs: you change Home while looking at it. Hold OK on anything on Home and choose Edit Home, or open it in Settings. The highlighted row has its buttons on it: Move, Add Below, Remove and More.
+- Edit Home: a new row goes where you want it. Add Below opens a gap under the row, and there is a button to add one at the top and one at the end.
+- Edit Home: Remove takes a row off Home, and Undo puts it back. There are no hidden rows any more: a row is on Home, or it waits in Add a Row.
+- Edit Home: More renames a row, shuffles it every day or every week, puts two lists in one row, or takes them apart again. For the Apps row it sorts the apps.
+- Add a Row opens under Home, and the row you highlight shows in its place before you add it: Discover rows, lists, collections, your add-ons, Live TV and Sports, On Demand, nuTube and Music, or your own filters.
+- Add a Row: public lists from MDBList and Trakt without an account. Search them, or paste a link to a list on MDBList, Trakt or TMDB.
+- Add a Row: film series, such as every Harry Potter film, and rows from your own filters (genre, streaming service, years, rating and order).
+- Add a Row: collections other people share. Pick from Kaptain's Mega Collection, The Kollection and Nuvio Perfect Collections, one collection at a time or all at once, without setting up AIOMetadata. Signed in to Nuvio, you get their newest versions from nuvio.tv.
+- Edit Home on a phone or tablet: drag a row by the lines at its end, and its three dots have the rest.
+- A new profile picks how its Home looks: Film Lover, Match Day, Music and Apps, Family or Nuvio Standard, each shown before you choose. Or tick what you like, the genres and the streaming services, and Nuvio puts it together. You can also copy another profile's Home.
+
 ## 1.3.0-beta.3
 
 Everything since 1.3.0-beta.2.
@@ -229,11 +244,6 @@ Everything since 1.3.0-beta.1.
 - First-time setup: one Google sign-in on your phone connects nuTube and Music together, for your main profile.
 - Setup Sync is only offered to people signed in to Nuvio. Skip both the launcher setup and the Nuvio sign-in, and you go straight to Home.
 - First-time setup: in languages with long texts, the buttons under the QR code are no longer squashed.
-- Add Row is a page of its own: pick a Discover row, a public list, a collection, a catalog of your add-ons, or a Live TV, Sports, On Demand, nuTube or Music row, and it is at the top of Home. Pick it again to take it off.
-- Add Row: public lists from MDBList and Trakt without an account. Search them, or paste a link to a list on MDBList, Trakt or TMDB.
-- Add Row: film series, such as every Harry Potter film, and rows from your own filters (genre, streaming service, years, rating and order), with a preview.
-- Add Row: collections other people share. Pick from Kaptain's Mega Collection, The Kollection and Nuvio Perfect Collections, one collection at a time or all at once, without setting up AIOMetadata. Signed in to Nuvio, you get their newest versions from nuvio.tv.
-- Reorder Home Catalogs is now Arrange Home: each row shows its first posters, and its menu renames it, takes it off or sorts the apps of the Apps row.
 
 ## 1.3.0-beta.1
 

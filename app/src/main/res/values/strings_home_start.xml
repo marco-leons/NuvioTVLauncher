@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_start_title">How Should Home Look?</string>
+    <string name="home_start_sub">Highlight one to see it. You can change every row later.</string>
+    <string name="home_start_sub_touch">Tap one to see it. You can change every row later.</string>
+    <string name="home_start_choose">Choose What You Like</string>
+    <string name="home_start_choose_line">Tick a few things, Nuvio builds it</string>
+    <string name="home_start_film_lover">Film Lover</string>
+    <string name="home_start_film_lover_line">Awards, classics and hidden gems</string>
+    <string name="home_start_match_day">Match Day</string>
+    <string name="home_start_match_day_line">Live sports and channels first</string>
+    <string name="home_start_music_apps">Music and Apps</string>
+    <string name="home_start_music_apps_line">Apps on top, music right below</string>
+    <string name="home_start_family">Family</string>
+    <string name="home_start_family_line">Kids\' films up front</string>
+    <string name="home_start_standard">Nuvio Standard</string>
+    <string name="home_start_standard_line">The Home everyone starts with</string>
+    <string name="home_start_copy">Copy Another Profile\'s Home</string>
+    <string name="home_start_use">Use This Home</string>
+    <string name="home_start_others">Other Homes</string>
+    <string name="home_start_likes_title">What Do You Like?</string>
+    <string name="home_start_likes_sub">Pick as many as you want.</string>
+    <string name="home_start_taste_title">What Do You Watch, and Where?</string>
+    <string name="home_start_taste_sub">Only used to pick your rows. You can skip this.</string>
+    <string name="home_start_services">Streaming Services</string>
+    <string name="home_start_ready_title">Your Home Is Ready</string>
+    <plurals name="home_start_ready_sub">
+        <item quantity="one">%1$d row.</item>
+        <item quantity="other">%1$d rows, in this order.</item>
+    </plurals>
+    <string name="home_start_more_rows">And %1$d more</string>
+    <string name="home_start_go">Go to Home</string>
+    <string name="home_start_edit">Edit Home First</string>
+    <string name="home_start_like_films">Films and Series</string>
+    <string name="home_start_like_music">Music</string>
+    <string name="home_start_like_nutube">nuTube</string>
+    <string name="home_start_like_acclaimed">Top Rated and Oscars</string>
+    <string name="home_start_like_gems">Hidden Gems and Cult Films</string>
+    <string name="home_start_like_kids">Kids and Family</string>
+    <string name="home_start_row_apps">My Apps</string>
+    <string name="home_start_row_films">Popular Films</string>
+    <string name="home_start_row_series">Popular Series</string>
+    <string name="home_start_row_kids_films">Family Films</string>
+    <string name="home_start_row_kids_series">Family Series</string>
+    <string name="home_start_row_favorites">Favorite Channels</string>
+    <string name="home_start_row_recent">Recently Watched Channels</string>
+    <string name="home_start_row_playlists">Your Playlists</string>
+    <string name="home_start_row_quick_picks">Quick Picks</string>
+    <string name="home_start_row_service">Popular on %1$s</string>
+</resources>

@@ -35,7 +35,7 @@ internal val PAGE_PANELS = listOf(
     PagePanel(
         SideMenuPages.HOME, SettingsCategory.LAYOUT, R.string.panel_link_home,
         top = listOf(
-            R.string.settings_home_screen_rows, R.string.collections_card_title, R.string.layout_fullscreen_hero_backdrop, R.string.layout_show_hero,
+            R.string.edit_home_title, R.string.collections_card_title, R.string.layout_fullscreen_hero_backdrop, R.string.layout_show_hero,
             R.string.layout_poster_labels, R.string.layout_overall_ratings, R.string.layout_hide_unreleased,
         ),
         more = listOf(

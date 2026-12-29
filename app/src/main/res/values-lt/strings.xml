@@ -509,7 +509,6 @@
     <string name="addon_empty">Nėra įdiegtų priedų. Pridėkite vieną, kad pradėtumėte.</string>
     <string name="addon_manage_from_phone_title">Valdyti iš telefono</string>
     <string name="addon_manage_from_phone_subtitle">Skenuokite QR kodą, kad telefonu valdytumėte priedus, katalogus ir kolekcijas</string>
-    <string name="addon_reorder_title">Keisti pradinio ekrano katalogų tvarką</string>
     <string name="addon_reorder_subtitle">Nustato katalogų ir kolekcijų eiliškumą pradiniame ekrane (Klasikinis + Modernus + Tinklelis)</string>
     <string name="addon_qr_scan_instruction">Skenuokite telefonu, kad valdytumėte priedus, katalogus ir kolekcijas</string>
     <string name="addon_qr_close">Uždaryti</string>
@@ -524,7 +523,6 @@
     <string name="addon_confirm_reject">Atmesti</string>
     <string name="addon_confirm_confirm">Patvirtinti</string>
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_empty">Kol kas pradinio ekrano katalogų nėra.</string>
     <string name="catalog_order_disabled_on_home">Išjungta pradiniame ekrane</string>
     <string name="catalog_order_enable">Įjungti</string>
     <string name="catalog_order_disable">Išjungti</string>
@@ -2913,8 +2911,6 @@
     <string name="autosync_label_synced">Sinchronizuota automatiškai</string>
     <string name="stream_resume_from_time">Tęsti nuo %1$s</string>
     <string name="stream_resume_from_percent">Tęsti nuo %1$d%%</string>
-    <string name="settings_home_screen_rows">Pradžios ekrano eilutės</string>
-    <string name="settings_home_screen_rows_subtitle">Pasirinkite eilučių tvarką pradžios ekrane</string>
     <string name="cw_premiere">"Premjera"</string>
     <string name="cw_premiere_date">"Premjera %1$s"</string>
     <string name="cw_premiere_today">"Premjera šiandien"</string>

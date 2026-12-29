@@ -11,9 +11,6 @@ import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.ViewModelStore
-import androidx.lifecycle.ViewModelStoreOwner
-import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.livetv.home.HomeLiveRow
 import com.nuvio.tv.livetv.home.HomeRowOptionsDialog
@@ -26,11 +23,6 @@ import com.nuvio.tv.livetv.home.MusicRowSection
 import com.nuvio.tv.livetv.home.musicRowChoices
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.screens.addon.ArrangeHomeViewModel
-import com.nuvio.tv.ui.screens.addon.CatalogOrderItem
-import com.nuvio.tv.ui.screens.addon.CatalogOrderScreen
-import com.nuvio.tv.ui.screens.addon.CatalogOrderUiState
-import com.nuvio.tv.ui.screens.addon.CatalogOrderViewModel
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -107,23 +99,5 @@ class HomeRowDialogsLayoutTest {
                 )
             }
         }
-    }
-
-    @Test
-    fun `the page itself`() {
-        val order = mockk<CatalogOrderViewModel>(relaxed = true) {
-            every { uiState } returns MutableStateFlow(CatalogOrderUiState(isLoading = false, items = (0..5).map {
-                CatalogOrderItem(
-                    key = "$it", disableKey = "$it", catalogName = "A Catalog With Quite A Long Name $it", addonName = "Some Add-on", addonId = if (it == 3) "" else "addon", typeLabel = "Movie",
-                    isDisabled = it == 2, canMoveUp = it > 0, canMoveDown = it < 5, canMove = true, liveRow = music.takeIf { _ -> it == 0 }
-                )
-            }))
-        }
-        val arrange = mockk<ArrangeHomeViewModel>(relaxed = true) {
-            every { pictures } returns MutableStateFlow(listOf("1", "3").associateWith { List(5) { "file:///none$it.jpg" } })
-        }
-        val store = ViewModelStore().apply { put("androidx.lifecycle.ViewModelProvider.DefaultKey:" + HomeRowsSetupViewModel::class.java.canonicalName, rows) }
-        val owner = object : ViewModelStoreOwner { override val viewModelStore = store }
-        check { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { CatalogOrderScreen(order, onBackPress = {}, onNavigateToCollections = {}, arrange = arrange) } }
     }
 }

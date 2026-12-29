@@ -1498,7 +1498,6 @@
     <string name="addon_manage_from_phone_subtitle">Сканирайте QR код, за да управлявате добавки, каталози и колекции от телефона си</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Сканирайте QR код, за да инсталирате или премахнете добавки от телефона си</string>
     <string name="addon_manage_collections_from_phone_subtitle">Сканирайте QR код, за да управлявате колекции от телефона си</string>
-    <string name="addon_reorder_title">Пренареждане на началните каталози</string>
     <string name="addon_reorder_subtitle">Управлява реда на редовете в каталога и колекциите в началния екран (класически + модерен + мрежа)</string>
     <string name="addon_qr_scan_instruction">Сканирайте с телефона си, за да управлявате добавки, каталози и колекции</string>
     <string name="addon_qr_addons_only_scan_instruction">Сканирайте с телефона си, за да инсталирате или премахнете добавки</string>
@@ -1524,7 +1523,6 @@
     <string name="addon_catalogs_types">Каталози: %1$d - Типове: %2$s</string>
     <string name="catalog_order_follow_addons">Следвайте реда на добавките</string>
     <string name="catalog_order_follow_addons_desc">Каталозите следват реда на манифеста на добавките. Колекциите все още могат да се местят между добавките.</string>
-    <string name="catalog_order_empty">Все още няма налични каталози за дома.</string>
     <string name="catalog_order_disabled_on_home">Деактивирано на началната страница</string>
     <string name="catalog_order_enable">Активиране</string>
     <string name="catalog_order_disable">Деактивиране</string>
@@ -2914,8 +2912,6 @@
     <string name="autosync_label_synced">Автосинхронизирано</string>
     <string name="stream_resume_from_time">Възобновяване от %1$s</string>
     <string name="stream_resume_from_percent">Възобновяване от %1$d%%</string>
-    <string name="settings_home_screen_rows">Редове на началния екран</string>
-    <string name="settings_home_screen_rows_subtitle">Изберете реда на редовете на началния екран</string>
     <string name="cw_premiere">"Премиера"</string>
     <string name="cw_premiere_date">"Премиера на %1$s"</string>
     <string name="cw_premiere_today">"Премиера днес"</string>

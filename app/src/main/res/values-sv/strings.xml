@@ -1182,7 +1182,6 @@
     <string name="addon_manage_from_phone_title">Hantera från telefon</string>
     <string name="addon_manage_from_phone_subtitle">Skanna en QR-kod för att hantera tillägg, kataloger och samlingar från telefonen</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Skanna en QR-kod för att installera eller ta bort tillägg från telefonen</string>
-    <string name="addon_reorder_title">Ordna om katalogerna på startsidan</string>
     <string name="addon_reorder_subtitle">Bestäm i vilken ordning raderna för kataloger och samlingar visas på startsidan i klassisk layout, modern layout och rutnätslayout.</string>
     <string name="addon_qr_scan_instruction">Skanna med telefonen för att hantera tillägg, kataloger och samlingar</string>
     <string name="addon_qr_addons_only_scan_instruction">Skanna med telefonen för att installera eller ta bort tillägg</string>
@@ -1206,7 +1205,6 @@
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_follow_addons">Följ tilläggens ordning</string>
     <string name="catalog_order_follow_addons_desc">Katalogerna följer ordningen i tilläggens manifest. Samlingar kan fortfarande flyttas mellan tillägg.</string>
-    <string name="catalog_order_empty">Det finns ännu inga kataloger för startsidan.</string>
     <string name="catalog_order_disabled_on_home">Inaktiverad på startsidan</string>
     <string name="catalog_order_enable">Aktivera</string>
     <string name="catalog_order_disable">Inaktivera</string>
@@ -3784,8 +3782,6 @@
     <string name="usenet_ranking_condition_field">Villkorsfält</string>
     <string name="usenet_ranking_condition_operator">Jämförelseoperator</string>
 
-    <string name="settings_home_screen_rows">Rader på startskärmen</string>
-    <string name="settings_home_screen_rows_subtitle">Välj ordningen på raderna på startskärmen</string>
     <!-- usenet_sources.xml -->
     <string name="usenet_sources_title">Inbyggda Usenet-källor</string>
     <string name="usenet_builtin_enabled">Sök med inbyggda indexeringstjänster</string>

@@ -1446,7 +1446,6 @@
     <string name="addon_manage_from_phone_subtitle">掃描 QR 碼以從手機管理擴充套件、目錄和收藏</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">掃描 QR 碼以從手機安裝或移除擴充套件</string>
     <string name="addon_manage_collections_from_phone_subtitle">掃描 QR 碼以從手機管理收藏</string>
-    <string name="addon_reorder_title">重新排序首頁目錄</string>
     <string name="addon_reorder_subtitle">控制首頁上的目錄和收藏列順序 (經典 + 現代 + 網格)</string>
     <string name="addon_qr_scan_instruction">用手機掃描以管理擴充套件、目錄和收藏</string>
     <string name="addon_qr_addons_only_scan_instruction">用手機掃描以安裝或移除擴充套件</string>
@@ -1473,7 +1472,6 @@
 
     <string name="catalog_order_follow_addons">遵循擴充套件順序</string>
     <string name="catalog_order_follow_addons_desc">目錄遵循擴充套件清單順序。收藏仍可在擴充套件之間移動。</string>
-    <string name="catalog_order_empty">尚無可用的首頁目錄。</string>
     <string name="catalog_order_disabled_on_home">已在首頁停用</string>
     <string name="catalog_order_enable">啟用</string>
     <string name="catalog_order_disable">停用</string>
@@ -2887,8 +2885,6 @@
     <string name="stream_test_video_bitrate">平均影片位元率：%1$s</string>
     <string name="stream_test_error_connection">連線失敗。上次播放的串流連結可能已過期或無法存取。請重新播放影片並重試。</string>
 
-    <string name="settings_home_screen_rows">主畫面列</string>
-    <string name="settings_home_screen_rows_subtitle">選擇主畫面上各列的順序</string>
     <string name="cw_premiere">"首播"</string>
     <string name="cw_premiere_date">"%1$s首播"</string>
     <string name="cw_premiere_today">"今天首播"</string>

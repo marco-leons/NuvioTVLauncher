@@ -1682,7 +1682,6 @@
     <string name="addon_manage_from_phone_subtitle">יש לסרוק קוד QR לניהול תוספים, קטלוגים ואוספים מהטלפון</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">יש לסרוק קוד QR כדי להתקין או להסיר תוספים מהטלפון</string>
     <string name="addon_manage_collections_from_phone_subtitle">יש לסרוק קוד QR כדי לנהל אוספים מהטלפון</string>
-    <string name="addon_reorder_title">סידור מחדש של קטלוגי הבית</string>
     <string name="addon_reorder_subtitle">קביעת סדר שורות הקטלוג בבית (קלאסי + מודרני + רשת)</string>
     <string name="addon_qr_scan_instruction">יש לסרוק עם הטלפון לניהול תוספים, קטלוגים ואוספים</string>
     <string name="addon_qr_addons_only_scan_instruction">יש לסרוק עם הטלפון כדי להתקין או להסיר תוספים</string>
@@ -1709,7 +1708,6 @@
 
     <string name="catalog_order_follow_addons">לפי סדר התוספים</string>
     <string name="catalog_order_follow_addons_desc">הקטלוגים מסודרים לפי סדר המניפסט של התוסף. עדיין אפשר להזיז אוספים בין תוספים.</string>
-    <string name="catalog_order_empty">אין קטלוגי בית זמינים עדיין.</string>
     <string name="catalog_order_disabled_on_home">מושבת בבית</string>
     <string name="catalog_order_enable">הפעלה</string>
     <string name="catalog_order_disable">השבתה</string>
@@ -3268,8 +3266,6 @@
     <string name="autosync_status_failed">נכשל</string>
     <string name="stream_resume_from_time">המשך מ-%1$s</string>
     <string name="stream_resume_from_percent">המשך מ-%1$d%%</string>
-    <string name="settings_home_screen_rows">שורות במסך הבית</string>
-    <string name="settings_home_screen_rows_subtitle">בחרו את סדר השורות במסך הבית</string>
     <string name="player_disc_titles">כותרות הדיסק</string>
     <string name="player_disc_title_feature">סרט ראשי · %1$d דק׳</string>
     <string name="player_disc_title_extra">תוספת · %1$d דק׳</string>

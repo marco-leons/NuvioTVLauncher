@@ -9,6 +9,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.auth.AuthManager
+import com.nuvio.tv.core.homerows.HomeStartAsk
+import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.core.sync.ProfileSettingsSyncService
 import com.nuvio.tv.data.local.ExperienceModeDataStore
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
@@ -34,6 +36,8 @@ class FirstStartSetup @Inject constructor(
     private val experience: ExperienceModeDataStore,
     private val layout: LayoutPreferenceDataStore,
     private val recommended: RecommendedSetup,
+    private val homeStart: HomeStartAsk,
+    private val profiles: ProfileManager,
 ) {
     /** True when the recommended setup was applied; false when the profile turned out to have one. */
     suspend fun run(): Boolean {
@@ -43,6 +47,7 @@ class FirstStartSetup @Inject constructor(
             }
         }
         if (experience.mode.first() != null || layout.hasChosenLayout.first()) return false
+        homeStart.set(profiles.activeProfileId.value, ask = true) // Before the app sees that the profile is ready
         recommended.apply()
         return true
     }

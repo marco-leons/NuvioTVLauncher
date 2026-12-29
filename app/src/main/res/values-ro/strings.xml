@@ -1619,7 +1619,6 @@
     <string name="addon_manage_from_phone_subtitle">Scanează un cod QR pentru a gestiona addon-uri, cataloage și colecții de pe telefon</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Scanează un cod QR pentru a instala sau elimina addon-uri de pe telefon</string>
     <string name="addon_manage_collections_from_phone_subtitle">Scanează un cod QR pentru a gestiona colecțiile de pe telefon</string>
-    <string name="addon_reorder_title">Reordonează cataloagele de pe Acasă</string>
     <string name="addon_reorder_subtitle">Controlează ordinea rândurilor de cataloage și colecții pe Acasă (Clasic + Modern + Grilă)</string>
     <string name="addon_qr_scan_instruction">Scanează cu telefonul pentru a gestiona addon-uri, cataloage și colecții</string>
     <string name="addon_qr_addons_only_scan_instruction">Scanează cu telefonul pentru a instala sau elimina addon-uri</string>
@@ -1645,7 +1644,6 @@
     <string name="addon_catalogs_types">Cataloage: %1$d - Tipuri: %2$s</string>
     <string name="catalog_order_follow_addons">Urmează ordinea addon-urilor</string>
     <string name="catalog_order_follow_addons_desc">Cataloagele urmează ordinea din manifestul addon-urilor. Colecțiile pot fi mutate în continuare între addon-uri.</string>
-    <string name="catalog_order_empty">Nu există încă cataloage disponibile pentru Acasă.</string>
     <string name="catalog_order_disabled_on_home">Dezactivat pe Acasă</string>
     <string name="catalog_order_enable">Activează</string>
     <string name="catalog_order_disable">Dezactivează</string>
@@ -2213,8 +2211,6 @@
     <string name="update_open_settings">Deschide Setările</string>
     <string name="update_install">Instalează</string>
     <string name="update_ignore">Ignoră</string>
-    <string name="settings_home_screen_rows">Rândurile ecranului de pornire</string>
-    <string name="settings_home_screen_rows_subtitle">Alege ordinea rândurilor de pe ecranul de pornire</string>
     <!-- Update flow errors -->
     <string name="update_error_check_failed">Verificarea actualizărilor a eșuat</string>
     <string name="update_error_download_failed">Descărcarea a eșuat</string>

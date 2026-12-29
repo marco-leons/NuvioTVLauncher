@@ -514,7 +514,6 @@
     <string name="addon_empty">कोई ऐड-ऑन इंस्टॉल नहीं है। शुरू करने के लिए एक जोड़ें।</string>
     <string name="addon_manage_from_phone_title">फोन से मैनेज करें</string>
     <string name="addon_manage_from_phone_subtitle">अपने फोन से ऐड-ऑन और होम कैटलॉग मैनेज करने के लिए QR कोड स्कैन करें</string>
-    <string name="addon_reorder_title">होम कैटलॉग क्रम बदलें</string>
     <string name="addon_reorder_subtitle">होम पर कैटलॉग रो का क्रम नियंत्रित करता है (Classic + Modern + Grid)</string>
     <string name="addon_qr_scan_instruction">ऐड-ऑन और कैटलॉग मैनेज करने के लिए अपने फोन से स्कैन करें</string>
     <string name="addon_qr_close">बंद करें</string>
@@ -529,7 +528,6 @@
     <string name="addon_confirm_reject">अस्वीकार करें</string>
     <string name="addon_confirm_confirm">पुष्टि करें</string>
     <!-- CatalogOrderScreen -->
-    <string name="catalog_order_empty">अभी कोई होम कैटलॉग उपलब्ध नहीं है।</string>
     <string name="catalog_order_disabled_on_home">होम पर अक्षम</string>
     <string name="catalog_order_enable">सक्षम करें</string>
     <string name="catalog_order_disable">अक्षम करें</string>
@@ -758,8 +756,6 @@
     <string name="update_install">इंस्टॉल</string>
     <string name="playback_player_auto">ऑटो (सामग्री के लिए सर्वश्रेष्ठ)</string>
     <string name="playback_player_auto_desc">ExoPlayer मूवीज़ और टीवी शोज़ के लिए · MPV एनीमे के लिए</string>
-    <string name="settings_home_screen_rows">होम स्क्रीन की पंक्तियाँ</string>
-    <string name="settings_home_screen_rows_subtitle">अपनी होम स्क्रीन पर पंक्तियों का क्रम चुनें</string>
     <string name="network_download_label">"डाउनलोड करें"</string>
     <string name="tv_channel_continue_watching">"देखना जारी रखें"</string>
     <string name="layout_section_continue_watching">"देखना जारी रखें"</string>

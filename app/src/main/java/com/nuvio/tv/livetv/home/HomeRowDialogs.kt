@@ -56,8 +56,8 @@ private const val SEVERAL = "\u0000several"
 internal fun Heading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.sm))
 
 /**
- * Add Row's last steps for a row of the app's own: [list] picks what it shows (a group, a league, a category), or [row]
- * is picked already; then its card shape. Back from the shapes goes back to the list, and from the list to Add Row.
+ * Add a Row's last steps for a row of the app's own: [list] picks what it shows (a group, a league, a category), or [row]
+ * is picked already; then its card shape. Back from the shapes goes back to the list, and from the list to Add a Row.
  */
 @Composable
 internal fun HomeRowPickDialog(

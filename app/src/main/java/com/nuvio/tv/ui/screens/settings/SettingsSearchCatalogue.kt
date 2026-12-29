@@ -484,7 +484,7 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)
     }
     layout(LayoutSection.HOME_CONTENT) {
-            row(R.string.settings_home_screen_rows, R.string.settings_home_screen_rows_subtitle)
+            row(R.string.edit_home_title, R.string.edit_home_settings_sub)
             row(R.string.collections_card_title, R.string.collections_card_subtitle)
             row(R.string.layout_poster_labels, R.string.layout_modern_poster_labels_sub)
             row(R.string.layout_addon_name, R.string.layout_addon_name_sub)

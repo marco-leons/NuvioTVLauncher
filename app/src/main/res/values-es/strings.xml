@@ -1660,7 +1660,6 @@
     <string name="addon_manage_from_phone_subtitle">Escanea un código QR para administrar complementos y catálogos de inicio desde tu teléfono</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Escanea un código QR para instalar o eliminar complementos desde tu teléfono</string>
     <string name="addon_manage_collections_from_phone_subtitle">Escanea un código QR para administrar colecciones desde tu teléfono</string>
-    <string name="addon_reorder_title">Reordenar catálogos del inicio</string>
     <string name="addon_reorder_subtitle">Controla el orden de filas de catálogo en inicio (Clásico + Moderno + Cuadrícula)</string>
     <string name="addon_qr_scan_instruction">Escanea con tu teléfono para administrar complementos y catálogos</string>
     <string name="addon_qr_addons_only_scan_instruction">Escanea con tu teléfono para instalar o eliminar complementos</string>
@@ -1686,7 +1685,6 @@
     <string name="addon_catalogs_types">Catálogos: %1$d - Tipos: %2$s</string>
     <string name="catalog_order_follow_addons">Seguir el orden de los complementos</string>
     <string name="catalog_order_follow_addons_desc">Los catálogos siguen el orden del manifiesto del complemento. Las colecciones aún se pueden mover entre complementos.</string>
-    <string name="catalog_order_empty">No hay catálogos de inicio disponibles aún.</string>
     <string name="catalog_order_disabled_on_home">Deshabilitado en inicio</string>
     <string name="catalog_order_enable">Habilitar</string>
     <string name="catalog_order_disable">Deshabilitar</string>
@@ -3194,8 +3192,6 @@
         <item quantity="many">%d clips</item>
         <item quantity="other">%d clips</item>
     </plurals>
-    <string name="settings_home_screen_rows">Filas de la pantalla de inicio</string>
-    <string name="settings_home_screen_rows_subtitle">Elige el orden de las filas en tu pantalla de inicio</string>
     <string name="music_downloads_channel_name">"Descargas de música"</string>
     <string name="music_party_channel_name">"fiesta de musica"</string>
     <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" sigue el color del icono"</string>

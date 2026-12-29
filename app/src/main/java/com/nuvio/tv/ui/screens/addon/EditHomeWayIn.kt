@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.addon
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.res.stringResource
@@ -31,6 +32,10 @@ internal fun EditHomeOnHome(
     onOpen: () -> Unit, home: HomeViewModel = hiltViewModel(), profile: ProfileSettingsViewModel = hiltViewModel(), content: @Composable () -> Unit
 ) {
     val readOnly by profile.isAddonManagementReadOnly.collectAsStateWithLifecycle()
+    LaunchedEffect(Unit) {
+        if (EditHomeStart.openFirst) onOpen()
+        EditHomeStart.openFirst = false
+    }
     CompositionLocalProvider(
         LocalEditHome provides if (readOnly) null else ({ EditHomeStart.at(home.focusedRowKey()); onOpen() }),
         content = content
@@ -46,6 +51,9 @@ private fun HomeViewModel.focusedRowKey(): String? {
 /** The row Edit Home opens on, handed over by Home and read once. */
 internal object EditHomeStart {
     private var row: String? = null
+
+    /** A new profile asked for Edit Home before it sees its Home. */
+    var openFirst = false
     fun at(key: String?) { row = key }
     fun take(): String? = row.also { row = null }
 }

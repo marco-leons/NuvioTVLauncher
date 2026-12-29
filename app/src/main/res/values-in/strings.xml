@@ -1074,7 +1074,6 @@
     <string name="addon_manage_from_phone_subtitle">Pindai kode QR untuk mengelola addon, katalog, dan koleksi dari ponsel Anda</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Pindai kode QR untuk memasang atau menghapus add-on dari ponsel Anda</string>
     <string name="addon_manage_collections_from_phone_subtitle">Pindai kode QR untuk mengelola koleksi dari ponsel Anda</string>
-    <string name="addon_reorder_title">Susun ulang katalog beranda</string>
     <string name="addon_reorder_subtitle">Mengontrol urutan baris katalog dan koleksi di Beranda (Klasik + Modern + Grid)</string>
     <string name="addon_qr_scan_instruction">Pindai dengan ponsel Anda untuk mengelola addon, katalog, dan koleksi</string>
     <string name="addon_qr_addons_only_scan_instruction">Pindai dengan ponsel Anda untuk memasang atau menghapus add-on</string>
@@ -1099,7 +1098,6 @@
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_follow_addons">Ikuti urutan addon</string>
     <string name="catalog_order_follow_addons_desc">Katalog mengikuti urutan manifest addon. Koleksi tetap bisa dipindahkan antar addon.</string>
-    <string name="catalog_order_empty">Belum ada katalog beranda tersedia.</string>
     <string name="catalog_order_disabled_on_home">Dinonaktifkan di Beranda</string>
     <string name="catalog_order_enable">Aktifkan</string>
     <string name="catalog_order_disable">Nonaktifkan</string>
@@ -3119,8 +3117,6 @@
         <item quantity="other">Masih memuat setelah %1$d detik</item>
     </plurals>
 
-    <string name="settings_home_screen_rows">Baris Layar Beranda</string>
-    <string name="settings_home_screen_rows_subtitle">Pilih urutan baris di layar beranda Anda</string>
     <string name="cw_premiere">"Perdana"</string>
     <string name="cw_premiere_date">"Tayang perdana %1$s"</string>
     <string name="cw_premiere_today">"Tayang Perdana Hari Ini"</string>

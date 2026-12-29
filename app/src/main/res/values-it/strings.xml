@@ -1351,7 +1351,6 @@
     <string name="addon_manage_from_phone_subtitle">Scansiona un codice QR per gestire gli addon e i cataloghi Home dal tuo telefono</string>
     <string name="addon_manage_addons_only_from_phone_subtitle">Scansiona un codice QR per installare o rimuovere add-on dal tuo telefono</string>
     <string name="addon_manage_collections_from_phone_subtitle">Scansiona un codice QR per gestire le collezioni dal tuo telefono</string>
-    <string name="addon_reorder_title">Riordina cataloghi home</string>
     <string name="addon_reorder_subtitle">Controlla l\'ordine delle righe dei cataloghi nella Home (Classica + Moderna + Griglia)</string>
     <string name="addon_qr_scan_instruction">Scansiona con il tuo telefono per gestire addon e cataloghi</string>
     <string name="addon_qr_addons_only_scan_instruction">Scansiona con il tuo telefono per installare o rimuovere add-on</string>
@@ -1377,7 +1376,6 @@
     <string name="addon_catalogs_types">Cataloghi: %1$d - Tipi: %2$s</string>
     <string name="catalog_order_follow_addons">Segui l\'ordine degli addon</string>
     <string name="catalog_order_follow_addons_desc">I cataloghi seguono l\'ordine del manifest degli addon. Le collezioni possono comunque essere spostate tra gli addon.</string>
-    <string name="catalog_order_empty">Nessun catalogo home ancora disponibile.</string>
     <string name="catalog_order_disabled_on_home">Disabilitati nella Home</string>
     <string name="catalog_order_enable">Abilita</string>
     <string name="catalog_order_disable">Disabilita</string>
@@ -2931,8 +2929,6 @@
     <string name="autosync_label_synced">Sincro automatica</string>
     <string name="stream_resume_from_time">Riprendi da %1$s</string>
     <string name="stream_resume_from_percent">Riprendi dal %1$d%%</string>
-    <string name="settings_home_screen_rows">Righe della schermata Home</string>
-    <string name="settings_home_screen_rows_subtitle">Scegli l\'ordine delle righe nella schermata Home</string>
     <string name="episodes_cd_rewatched">Rivisto</string>
     <string name="episodes_mark_rewatched">Segna come rivisto</string>
     <string name="episodes_mark_not_rewatched">Segna come non rivisto</string>
