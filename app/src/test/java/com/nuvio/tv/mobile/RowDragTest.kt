@@ -112,12 +112,13 @@ class RowDragTest {
             every { pictures } returns MutableStateFlow(emptyMap())
             every { lists } returns MutableStateFlow(emptyMap())
             every { apps } returns MutableStateFlow(emptyList())
+            every { ownCollections } returns MutableStateFlow(emptySet())
             every { undo } returns MutableStateFlow(null)
             every { offered } returns MutableStateFlow(null)
             every { offeredPictures } returns MutableStateFlow(emptyMap())
             every { landed } returns MutableStateFlow(null)
         }
-        show { EditHomeScreen(onBack = {}, onNavigateToCollections = {}, order = order, edit = edit, setup = rows, picker = { _, _ -> }) }
+        show { EditHomeScreen(onBack = {}, onNavigateToCollections = {}, onEditCollection = {}, order = order, edit = edit, setup = rows, picker = { _, _ -> }) }
         // Past the header, so the rows fill the page.
         finger { down(Offset(300f, 700f)); repeat(10) { moveBy(Offset(0f, -50f)) }; repeat(3) { advanceEventTime(100); move() }; up() }
         settle()

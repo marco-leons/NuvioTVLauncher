@@ -54,6 +54,7 @@ import com.nuvio.tv.ui.components.NuvioMessage
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.TvReorderList
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.screens.addrow.AddRowPage
 import com.nuvio.tv.ui.screens.addrow.AddRowPanel
@@ -61,10 +62,14 @@ import com.nuvio.tv.ui.screens.settings.LiveTvHomeRowDialog
 import com.nuvio.tv.ui.screens.settings.RowNamesDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import kotlin.math.abs
 import kotlinx.coroutines.delay
 
 /** A new row goes above the first one. Any other place is the key of the row it goes under. */
 private const val TOP = ""
+
+/** What a collection's key on Home starts with, before its id. */
+private const val COLLECTION_KEY = "collection_"
 
 /** Home's order arrives a moment after a new row does. */
 private const val SETTLE_MS = 150L
@@ -77,6 +82,7 @@ private const val SETTLE_MS = 150L
 fun EditHomeScreen(
     onBack: () -> Unit,
     onNavigateToCollections: () -> Unit,
+    onEditCollection: (id: String) -> Unit,
     startAt: String? = null,
     order: CatalogOrderViewModel = hiltViewModel(),
     edit: EditHomeViewModel = hiltViewModel(),
@@ -91,6 +97,7 @@ fun EditHomeScreen(
     val pictures by edit.pictures.collectAsState()
     val lists by edit.lists.collectAsState()
     val apps by edit.apps.collectAsState()
+    val ownCollections by edit.ownCollections.collectAsState()
     val removed by edit.undo.collectAsState()
     val offered by edit.offered.collectAsState()
     val offeredPictures by edit.offeredPictures.collectAsState()
@@ -103,6 +110,7 @@ fun EditHomeScreen(
     var gap by remember { mutableStateOf<String?>(null) }
     var moreOf by remember { mutableStateOf<String?>(null) }
     var goTo by remember { mutableStateOf<String?>(null) }
+    var last by rememberSaveable { mutableStateOf(startAt) } // Where the highlight was, for the way back from a collection
     var sortingApps by rememberSaveable { mutableStateOf(false) }
     val addButton = remember { FocusRequester() }
     val dialogs = remember { EditHomeDialogs() }
@@ -133,7 +141,7 @@ fun EditHomeScreen(
         goTo = under
     }
     LaunchedEffect(home.isLoading) {
-        if (!home.isLoading && !touch && picking == null) goTo = startAt?.takeIf { key -> rows.any { it.key == key } } ?: rows.firstOrNull()?.key ?: TOP
+        if (!home.isLoading && !touch && picking == null) goTo = last?.takeIf { key -> rows.any { it.key == key } } ?: rows.firstOrNull()?.key ?: TOP
     }
     LaunchedEffect(goTo) { if (goTo == TOP) { addButton.requestFocusAfterFrames(); goTo = null } }
 
@@ -143,6 +151,8 @@ fun EditHomeScreen(
         SortAppsPage(edit, onBack = { sortingApps = false })
     }
     val scroll = rememberScrollState()
+    val arrival = rememberRowsArrival(ready = !home.isLoading)
+    val opensOn = remember(home.isLoading) { rows.indexOfFirst { it.key == last }.coerceAtLeast(0) }
     if (picking != null && compact) return Box(Modifier.fillMaxSize().pageBackground()) {
         MobileInnerPage()
         BackHandler(onBack = closePicker)
@@ -200,7 +210,7 @@ fun EditHomeScreen(
                     onMoveBy = order::moveDuringDrag,
                     onConfirmMove = { order.confirmMove() },
                     onCancelMove = { order.cancelMove() },
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().listEdgeFade(scroll),
                     scrollState = scroll,
                     rowSpacing = NuvioTheme.spacing.xs,
                     contentPadding = PaddingValues(start = side, end = side, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xl),
@@ -221,8 +231,9 @@ fun EditHomeScreen(
                     val move = remember { FocusRequester() }
                     LaunchedEffect(item.key) { edit.wantPictures(item) }
                     LaunchedEffect(goTo) { if (goTo == item.key) { if (!touch) move.requestFocusAfterFrames(); goTo = null } }
-                    val actions = dialogs.actionsOf(item, lists, edit, onAdd = { pick(item.key) }, onRemove = { remove(item) }, onSortApps = { sortingApps = true })
-                    Column {
+                    val actions = dialogs.actionsOf(item, lists, edit, onAdd = { pick(item.key) }, onRemove = { remove(item) }, onSortApps = { sortingApps = true },
+                        onEdit = item.key.removePrefix(COLLECTION_KEY).takeIf { it in ownCollections && item.key.startsWith(COLLECTION_KEY) }?.let { id -> { onEditCollection(id) } })
+                    Column(arrival.modifier(abs(rows.indexOf(item) - opensOn))) {
                         EditHomeRow(
                             item = item,
                             source = rowSource(item, lists[item.key]),
@@ -244,7 +255,7 @@ fun EditHomeScreen(
                             onMove = if (isMoving) onConfirmMove else onStartMove,
                             onMore = { moreOf = item.key.takeIf { _ -> it } },
                             onMenu = { dialogs.menu = item to actions },
-                            onFocused = { if (moreOf != item.key) moreOf = null },
+                            onFocused = { last = item.key; if (moreOf != item.key) moreOf = null },
                             onAddLit = { gap = if (it) item.key else gap.takeIf { at -> at != item.key } }
                         )
                         if (spot == item.key) newRow()
@@ -314,12 +325,14 @@ private class EditHomeDialogs {
     private var names by mutableStateOf(false)
 
     fun actionsOf(
-        item: CatalogOrderItem, lists: Map<String, HomeListRow>, edit: EditHomeViewModel, onAdd: () -> Unit, onRemove: () -> Unit, onSortApps: () -> Unit
+        item: CatalogOrderItem, lists: Map<String, HomeListRow>, edit: EditHomeViewModel, onAdd: () -> Unit, onRemove: () -> Unit, onSortApps: () -> Unit,
+        onEdit: (() -> Unit)?
     ): RowActions {
         val list = lists[item.key]
         return RowActions(
             add = onAdd,
             remove = onRemove,
+            edit = onEdit,
             rename = if (item.canRename) ({ renaming = item.key }) else null,
             shuffle = list?.let { { shuffling = item.key } },
             combine = if (list != null && lists.size > 1) ({ combining = item.key }) else null,

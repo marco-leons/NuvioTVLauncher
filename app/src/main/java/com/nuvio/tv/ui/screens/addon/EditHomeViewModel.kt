@@ -280,6 +280,10 @@ class EditHomeViewModel @Inject constructor(
         asked.remove(homeListRowKey(row.id))?.let(::wantPictures)
     }
 
+    /** The ids of the collections someone made or added, which can be changed. */
+    val ownCollections: StateFlow<Set<String>> = collections.collections.map { own -> own.mapTo(HashSet()) { it.id } }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
     /** The Apps row's apps as Home shows them. */
     val apps: StateFlow<List<InstalledApp>> = installedApps.homeApps.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptyList())
 

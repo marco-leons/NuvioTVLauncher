@@ -57,6 +57,7 @@ private const val NAME_MOST = 80
 internal class RowActions(
     val add: () -> Unit,
     val remove: () -> Unit,
+    val edit: (() -> Unit)?,
     val rename: (() -> Unit)?,
     val shuffle: (() -> Unit)?,
     val combine: (() -> Unit)?,
@@ -67,6 +68,7 @@ internal class RowActions(
     /** Behind More on a TV, in the order they stand there. */
     val more: List<Pair<Int, () -> Unit>>
         get() = listOf(
+            R.string.collections_editor_edit_collection to edit,
             R.string.edit_home_rename to rename,
             R.string.arrange_home_shuffle to shuffle,
             R.string.edit_home_combine to combine,

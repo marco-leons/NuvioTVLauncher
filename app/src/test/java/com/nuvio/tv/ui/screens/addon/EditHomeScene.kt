@@ -97,6 +97,7 @@ internal class EditHomeScene(rowNames: List<String> = List(9) { "A Catalog With 
         every { pictures } returns MutableStateFlow(state.value.items.filter { it.liveRow == null }.mapIndexed { i, item -> item.key to this@EditHomeScene.pictures(i) }.toMap())
         every { lists } returns MutableStateFlow(emptyMap())
         every { apps } returns MutableStateFlow(emptyList())
+        every { ownCollections } returns MutableStateFlow(setOf("2"))
         every { this@mockk.undo } returns this@EditHomeScene.undo
         every { this@mockk.offered } returns this@EditHomeScene.offered
         every { offeredPictures } returns MutableStateFlow(emptyMap())
@@ -142,11 +143,13 @@ internal class EditHomeScene(rowNames: List<String> = List(9) { "A Catalog With 
         }), CollectionPack.PERFECT to PackState(failed = true)))
         every { added } returns MutableStateFlow(setOf("1"))
     }
+    /** The collection whose editor was asked for. */
+    var edited: String? = null
     val models = AddRowModels(adding, slices, setup, packs)
 
     @Composable
     fun Page(startAt: String? = null) = NuvioTheme {
-        EditHomeScreen({}, {}, startAt, order, edit, setup) { page, onClose ->
+        EditHomeScreen({}, {}, { edited = it }, startAt, order, edit, setup) { page, onClose ->
             if (page) AddRowPage(order, edit, onClose, models) else AddRowPanel(order, edit, onClose, models)
         }
     }

@@ -753,7 +753,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
 - `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), darkGlassPanel(), skinCard(), skinPanelAround(), drawFocusGlow(), skinControlBorder(), skinRestFill(), skinFocusFill(), skinControlRing(), +7
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
-- `UntestedMark.kt`: UntestedMark()
 - `WatchQueueLine.kt`: rememberWatchQueue(), rememberQueueAction(), WatchQueueLine()
 
 ## tv/ui/components/posteroptions
@@ -3619,6 +3618,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/navigation
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
+- `EditHomeTransition.kt`: EditHomeTransition
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
@@ -3652,6 +3652,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem
+- `EditHomeArrival.kt`: RowsArrival, rememberRowsArrival()
 - `EssentialAddonSetupScreen.kt`: EssentialAddonSetupScreen()
 
 ## tv/ui/screens/ambient

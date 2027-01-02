@@ -2,6 +2,10 @@ package com.nuvio.tv.ui.screens.addon
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -158,6 +162,30 @@ class EditHomeTest {
         press(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter)
         back()
         assertEquals("Move", focused())
+    }
+
+    @Test
+    fun `More opens the editor of a collection of your own and Back returns to its row`() {
+        asTelevision()
+        var onPage by mutableStateOf(true)
+        show {
+            val pages = rememberSaveableStateHolder() // Keeps what the page saves while another one is open, as navigation does
+            if (onPage) pages.SaveableStateProvider("edit home") { scene.TvPage(startAt = "addon_movie_0") }
+        }
+        fun openEditor() {
+            press(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter)
+            assertEquals("Edit Collection", focused())
+            press(Key.DirectionCenter)
+            assertEquals("2", scene.edited)
+        }
+        press(Key.DirectionDown, Key.DirectionDown)
+        openEditor()
+        scene.edited = null
+        onPage = false; settle()
+        onPage = true; settle(12)
+        openEditor()
+        compose.shot("tv-collection")
+        compose.assertNothingCutOff { settle() }
     }
 
     @Test

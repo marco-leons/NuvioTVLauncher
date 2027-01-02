@@ -16,7 +16,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
-import com.nuvio.tv.ui.components.UntestedMark
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.ui.screens.settings.SettingsPanelPage
@@ -281,6 +280,8 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (NuTubePlayerTransition.applies(from, to)) {
                 NuTubePlayerTransition.enter
+            } else if (EditHomeTransition.applies(from, to)) {
+                EditHomeTransition.pageIn
             } else if (isStreamToPlayer(from, to) && isAutoPlayNav) {
                 EnterTransition.None
             } else {
@@ -299,6 +300,8 @@ private fun PlaybackNavHost(
                 ExitTransition.None
             } else if (isLeavingFramedHeroTrailer()) {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium), targetAlpha = 1f)
+            } else if (EditHomeTransition.applies(from, to)) {
+                EditHomeTransition.homeOut
             } else {
                 fadeOut(animationSpec = tween(NuvioMotion.tokens.durations.medium))
             }
@@ -311,6 +314,8 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (NuTubePlayerTransition.applies(from, to)) {
                 NuTubePlayerTransition.enter
+            } else if (EditHomeTransition.applies(from, to)) {
+                EditHomeTransition.homeIn
             } else if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 EnterTransition.None
             } else {
@@ -325,6 +330,8 @@ private fun PlaybackNavHost(
                 ?.toBooleanStrictOrNull() == true
             if (NuTubePlayerTransition.applies(from, to)) {
                 NuTubePlayerTransition.exit
+            } else if (EditHomeTransition.applies(from, to)) {
+                EditHomeTransition.pageOut
             } else if (isPlayerToStream(from, to) && isAutoPlayNav) {
                 ExitTransition.None
             } else {
@@ -1306,13 +1313,12 @@ private fun PlaybackNavHost(
         }
 
         settingsComposable(Screen.CatalogOrder.route) {
-            UntestedMark {
-                EditHomeScreen(
-                    onBack = { navController.popBackStack() },
-                    onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
-                    startAt = androidx.compose.runtime.remember { EditHomeStart.take() }
-                )
-            }
+            EditHomeScreen(
+                onBack = { navController.popBackStack() },
+                onNavigateToCollections = { navController.navigate(Screen.Collections.route) },
+                onEditCollection = { navController.navigate(Screen.CollectionEditor.createRoute(it)) },
+                startAt = androidx.compose.runtime.remember { EditHomeStart.take() }
+            )
         }
 
         settingsComposable(Screen.Collections.route) {
