@@ -768,6 +768,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/navigation
 
 - `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverMixesPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
+- `EditHomeTransition.kt`: EditHomeTransition
 - `NuTubePlayerTransition.kt`: NuTubePlayerTransition
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
@@ -786,6 +787,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerCards.kt`: AddonCard(), BuiltInUsenetCard()
 - `AddonManagerDialogs.kt`: QrCodeOverlay(), ConfirmAddonChangesDialog()
 - `AddonManagerEntryCards.kt`: AddonMessageOverlay(), ManageFromPhoneCard(), RefreshAddonsEntryCard()
+- `EditHomeArrival.kt`: RowsArrival, rememberRowsArrival()
 - `EditHomeParts.kt`: RowActions, RowMenu(), ShuffleRowMenu(), CombineRowMenu(), EditHomeMore(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
 - `EditHomeRow.kt`: EditRowState, EditHomeRow(), RowPictures(), icon, rowIcon(), NewRowSpot()
 - `EditHomeScreen.kt`: EditHomeScreen()
@@ -1643,6 +1645,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/navigation
 
+- `EditHomeTransitionTest.kt`: EditHomeTransitionTest
 - `NavSessionViewModelStoreTest.kt`: NavSessionViewModelStoreTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
@@ -3620,7 +3623,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/navigation
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
-- `EditHomeTransition.kt`: EditHomeTransition
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
 - `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
@@ -3654,7 +3656,6 @@ shared helpers: `docs/HELPERS.md`.
 - `AddonManagerUiState.kt`: BUILT_IN_USENET_KEY, AddonManagerUiState, BuiltInUsenetRow, PendingChangeInfo
 - `AddonManagerViewModel.kt`: AddonManagerViewModel
 - `CatalogOrderViewModel.kt`: CatalogOrderViewModel, CatalogOrderUiState, CatalogOrderItem
-- `EditHomeArrival.kt`: RowsArrival, rememberRowsArrival()
 - `EssentialAddonSetupScreen.kt`: EssentialAddonSetupScreen()
 
 ## tv/ui/screens/ambient
