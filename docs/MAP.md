@@ -1129,9 +1129,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +11
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
+- `PopOutParts.kt`: PopOutPartRows(), AppearancePartsGroup(), PopOutPartSettings(), EditHomeRow(), PopOutMorePreview(), DownloadsSettingsPage()
 - `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
+- `SearchPageSettings.kt`: SearchSettingsGroups()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingAbout.kt`: SettingParent, LocalSettingParent, SettingsUnder(), LocalSettingNeed, onOrOff(), settingAbout(), rememberSettingAbout()
 - `SettingSpots.kt`: BySettingName, SETTING_SPOTS
