@@ -229,6 +229,10 @@ internal class SettingsScreenHarness(
         })
         put(mockk<InstalledAppsViewModel>(relaxed = true) { every { apps } returns MutableStateFlow(emptyList()) })
         put(mockk<IconPackSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(IconPackSettingsUiState()) })
+        put(mockk<com.nuvio.tv.ui.screens.search.SearchSourcesViewModel>(relaxed = true) {
+            every { state } returns MutableStateFlow(null)
+            every { hiddenTypes } returns MutableStateFlow(emptySet())
+        })
         put(mockk<YouTubeViewModel>(relaxed = true))
         put(mockk<DebridSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(DebridSettingsUiState()) })
         put(mockk<UsenetSourcesViewModel>(relaxed = true) {

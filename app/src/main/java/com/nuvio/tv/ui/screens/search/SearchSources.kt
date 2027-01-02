@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
+import androidx.annotation.StringRes
+import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogDescriptor
 import com.nuvio.tv.domain.model.catalogRowStableKey
@@ -34,9 +36,26 @@ internal fun searchSources(addons: List<Addon>): List<SearchSource> = addons
     .map { addon -> SearchSource(addon, addon.catalogs.filter { it.isSearchable() }) }
     .filter { it.catalogs.isNotEmpty() }
 
-/** What a search asks: every searchable catalog that isn't [hidden]. */
+/** What an addon's catalog holds. A hidden one is kept with the hidden addons, under [key]. */
+internal enum class SearchType(@param:StringRes val title: Int, @param:StringRes val about: Int) {
+    MOVIES(R.string.search_type_movies, R.string.search_type_movies_about),
+    SERIES(R.string.search_type_series, R.string.search_type_series_about),
+    OTHER(R.string.search_type_other, R.string.search_type_other_about);
+
+    val key: String get() = "type:$name"
+
+    companion object {
+        fun of(catalog: CatalogDescriptor): SearchType = when (catalog.apiType.lowercase()) {
+            "movie" -> MOVIES
+            "series" -> SERIES
+            else -> OTHER
+        }
+    }
+}
+
+/** What a search asks: every searchable catalog that isn't [hidden], itself or its [SearchType]. */
 internal fun visibleSearchTargets(addons: List<Addon>, hidden: Set<String>): List<Pair<Addon, CatalogDescriptor>> =
-    searchSources(addons).flatMap { source -> source.shown(hidden).map { source.addon to it } }
+    searchSources(addons).flatMap { source -> source.shown(hidden).filter { SearchType.of(it).key !in hidden }.map { source.addon to it } }
 
 /**
  * A catalog is only searchable if a search is all it needs. One that also requires something we

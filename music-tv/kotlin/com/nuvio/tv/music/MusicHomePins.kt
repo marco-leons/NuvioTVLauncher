@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import android.widget.Toast
 import com.music.bitchord.data.YtMusicRepository
+import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.radio.RadioPlayback
@@ -118,15 +119,21 @@ internal object MusicHomePins {
                 emptyList()
             }
             if (songs.isEmpty()) Toast.makeText(app, app.getString(R.string.music_pin_open_failed, pin.title), Toast.LENGTH_SHORT).show()
-            else InAppMusic.playQueue(app, songs, 0)
+            else InAppMusic.playQueue(app, if (shuffled(app, pin)) songs.shuffled() else songs, 0)
         }
     }
+
+    private fun shuffled(app: Context, pin: MusicHomePin): Boolean = when (pin.kind) {
+        MusicHomePin.KIND_PLAYLIST -> BrowseType.PLAYLIST
+        MusicHomePin.KIND_COLLECTION -> browseTypeOf(pin.id)
+        else -> null
+    }?.let { MusicSettings.apply { init(app) }.startsShuffled(it) } == true
 
     /** Starts with the first songs listed; the page gives the queue the rest as it reads them. */
     private fun playSpotify(app: Context, pin: MusicHomePin) {
         scope.launch {
             val page = runCatching { InAppMusic.open(app).musicSpotify.open(app, pin.id) }.getOrNull()
-            val started = page?.playAll() == true
+            val started = page?.playAll(MusicSettings.startsShuffled(BrowseType.PLAYLIST)) == true
             page?.close()
             if (!started) Toast.makeText(app, app.getString(R.string.music_pin_open_failed, pin.title), Toast.LENGTH_SHORT).show()
         }

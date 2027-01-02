@@ -25,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -67,16 +68,17 @@ import com.nuvio.tv.ui.util.isRtlLayout
 
 /**
  * A group of settings in the narrow panel: its [title] over one card with its rows. A group in a group has no card of
- * its own. Without any rows (they are all on the page's own panel) nothing of it is there.
+ * its own. Without any rows (they are all on the page's own panel) nothing of it is there. [accent]: the card has the theme's colour.
  */
 @Composable
-internal fun NarrowSettingsGroup(title: String?, content: @Composable ColumnScope.() -> Unit) {
+internal fun NarrowSettingsGroup(title: String?, accent: Boolean = false, content: @Composable ColumnScope.() -> Unit) {
     val inside = LocalRowsInCard.current
     val room = NuvioTheme.spacing.xs
+    val fill = NuvioTheme.colors.BackgroundCard.let { if (accent) NuvioTheme.colors.Secondary.copy(alpha = 0.3f).compositeOver(it) else it }
     Layout(
         content = {
             Box { if (!title.isNullOrBlank()) NuvioMenuHeading(title) }
-            Box(if (inside) Modifier else Modifier.skinCard(skinShape(narrowRowCorner() + room), NuvioTheme.colors.BackgroundCard))
+            Box(if (inside) Modifier else Modifier.skinCard(skinShape(narrowRowCorner() + room), fill))
             Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
                 CompositionLocalProvider(LocalRowsInCard provides true) { content() }
             }
@@ -101,7 +103,7 @@ internal fun NarrowSettingsGroup(title: String?, content: @Composable ColumnScop
 /** A named part of a page's settings: a card of its own beside the page, a heading in Settings (none where its rows are only on the page). */
 @Composable
 internal fun SettingsPart(@StringRes title: Int, content: @Composable ColumnScope.() -> Unit) {
-    if (LocalNarrowMenu.current) return NarrowSettingsGroup(stringResource(title), content)
+    if (LocalNarrowMenu.current) return NarrowSettingsGroup(stringResource(title), content = content)
     if (!movedToPage()) SubHeading(stringResource(title))
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), content = content)
 }

@@ -576,7 +576,7 @@ internal fun SettingsGroupCard(
     subtitle: String? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    if (LocalNarrowMenu.current) return NarrowSettingsGroup(title, content)
+    if (LocalNarrowMenu.current) return NarrowSettingsGroup(title, content = content)
     when (NuvioTheme.settingsUiStyle) {
         SettingsUiStyle.ZEN, SettingsUiStyle.HORIZON -> Column(
             modifier = modifier

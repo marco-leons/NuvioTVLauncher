@@ -67,7 +67,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  * sounds, going back to the profile picker and the Home-button tools, with the phone page's, LauncherDeviceTools). Settings → Appearance and Sidebar no longer carry launcher cards.
  */
 @Composable
-internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
+internal fun DefaultLauncherSettingsContent(
+    initialFocusRequester: FocusRequester? = null,
+    /** Only what the Home button does: the side menu has the rest under Launcher and Apps. */
+    homeButton: Boolean = false
+) {
     val advanced = LocalSettingsDepth.current.shows(AdvancedArea.LAUNCHER)
     val setup = rememberLauncherSetupState()
     val context = LocalContext.current
@@ -81,14 +85,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     var openSections by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(listOf<String>()) }
 
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
-    val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
-    val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
-    val cardControls by remember { NowPlayingControls.shown(context) }.collectAsState()
-    var showControlsDialog by remember { mutableStateOf(false) }
-    if (showControlsDialog) NowPlayingControlsDialog(onDismiss = { showControlsDialog = false })
-    val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
-    val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
-    val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsState()
 
     val homeWorks = com.nuvio.tv.core.launcher.LauncherSetup.isDefaultHome(context) || setup.isAccessibilityActive
     // Shield and Google TV ignore the Home role: asking for it only bounces the user out to the TV's own launcher.
@@ -100,7 +96,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(R.string.settings_default_launcher),
+            title = stringResource(if (homeButton) R.string.launcher_settings_home_button else R.string.settings_default_launcher),
             subtitle = stringResource(R.string.launcher_settings_subtitle)
         )
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
@@ -139,57 +135,15 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
         )
 
-        if (!movedToPage()) Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
+        if (!homeButton && !movedToPage()) Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {
             AppsSettingsRows()
         }
 
-        Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_now_playing_card),
-            icon = Icons.Default.MusicNote,
-            description = stringResource(R.string.launcher_settings_now_playing_card_desc),
-            checked = nowPlayingCard,
-            onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) }
-        )
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_resume_after_video),
-            icon = Icons.Default.PlayArrow,
-            description = stringResource(R.string.launcher_settings_resume_after_video_desc),
-            checked = resumeAfterVideo,
-            onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
-        )
-        PageRow(
-            label = stringResource(R.string.launcher_settings_now_playing_controls),
-            icon = Icons.Default.Tune,
-            description = stringResource(R.string.launcher_settings_now_playing_controls_desc),
-            value = NowPlayingControl.entries.filter { it in cardControls }.map { stringResource(it.labelRes) }.joinToString(", ")
-                .ifEmpty { stringResource(R.string.launcher_settings_none) },
-            onClick = { showControlsDialog = true }
-        )
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_sports_scores),
-            icon = Icons.Default.SportsScore,
-            description = stringResource(R.string.launcher_settings_sports_scores_desc),
-            checked = sportsScores,
-            onToggle = { com.nuvio.tv.ui.screens.home.HomeSportsScores.setEnabled(context, !sportsScores) }
-        )
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_playing_dots),
-            icon = Icons.Default.FiberManualRecord,
-            description = stringResource(R.string.launcher_settings_playing_dots_desc),
-            checked = playingDots,
-            onToggle = { LauncherNowPlayingSettings.setPlayingDots(context, !playingDots) }
-        )
-        PageToggle(
-            label = stringResource(R.string.launcher_settings_playing_in_menu),
-            icon = Icons.Default.Menu,
-            description = stringResource(R.string.launcher_settings_playing_in_menu_desc),
-            checked = playingInMenu,
-            onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
-        )
+        if (!homeButton) Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
+            NowPlayingRows()
         }
 
-        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
+        if (!homeButton) Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
             LauncherClockWeatherSettings()
         }
 
@@ -289,6 +243,64 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     }
 }
 
+/** What Home and the side menu show while something is playing. */
+@Composable
+internal fun NowPlayingRows(first: Modifier = Modifier) {
+    val context = LocalContext.current
+    val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
+    val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
+    val cardControls by remember { NowPlayingControls.shown(context) }.collectAsState()
+    var showControlsDialog by remember { mutableStateOf(false) }
+    if (showControlsDialog) NowPlayingControlsDialog(onDismiss = { showControlsDialog = false })
+    val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
+    val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
+    val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsState()
+    PageToggle(
+        label = stringResource(R.string.launcher_settings_now_playing_card),
+        icon = Icons.Default.MusicNote,
+        description = stringResource(R.string.launcher_settings_now_playing_card_desc),
+        checked = nowPlayingCard,
+        onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) },
+        modifier = first
+    )
+    PageToggle(
+        label = stringResource(R.string.launcher_settings_resume_after_video),
+        icon = Icons.Default.PlayArrow,
+        description = stringResource(R.string.launcher_settings_resume_after_video_desc),
+        checked = resumeAfterVideo,
+        onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
+    )
+    PageRow(
+        label = stringResource(R.string.launcher_settings_now_playing_controls),
+        icon = Icons.Default.Tune,
+        description = stringResource(R.string.launcher_settings_now_playing_controls_desc),
+        value = NowPlayingControl.entries.filter { it in cardControls }.map { stringResource(it.labelRes) }.joinToString(", ")
+            .ifEmpty { stringResource(R.string.launcher_settings_none) },
+        onClick = { showControlsDialog = true }
+    )
+    PageToggle(
+        label = stringResource(R.string.launcher_settings_sports_scores),
+        icon = Icons.Default.SportsScore,
+        description = stringResource(R.string.launcher_settings_sports_scores_desc),
+        checked = sportsScores,
+        onToggle = { com.nuvio.tv.ui.screens.home.HomeSportsScores.setEnabled(context, !sportsScores) }
+    )
+    PageToggle(
+        label = stringResource(R.string.launcher_settings_playing_dots),
+        icon = Icons.Default.FiberManualRecord,
+        description = stringResource(R.string.launcher_settings_playing_dots_desc),
+        checked = playingDots,
+        onToggle = { LauncherNowPlayingSettings.setPlayingDots(context, !playingDots) }
+    )
+    PageToggle(
+        label = stringResource(R.string.launcher_settings_playing_in_menu),
+        icon = Icons.Default.Menu,
+        description = stringResource(R.string.launcher_settings_playing_in_menu_desc),
+        checked = playingInMenu,
+        onToggle = { LauncherNowPlayingSettings.setPlayingAppInMenu(context, !playingInMenu) }
+    )
+}
+
 /** The order the Tile style row steps through. */
 internal val TILE_STYLES = listOf(
     AppTileShape.BANNER,
@@ -369,8 +381,9 @@ private fun PageToggle(
     checked: Boolean,
     onToggle: () -> Unit,
     @Suppress("UNUSED_PARAMETER") icon: ImageVector? = null,
-    description: String? = null
-) = SettingsToggleRow(title = label, subtitle = description, checked = checked, onToggle = onToggle)
+    description: String? = null,
+    modifier: Modifier = Modifier
+) = SettingsToggleRow(title = label, subtitle = description, checked = checked, onToggle = onToggle, modifier = modifier)
 
 /** A setting with a few choices: OK or Right steps forward, Left steps back. */
 @Composable

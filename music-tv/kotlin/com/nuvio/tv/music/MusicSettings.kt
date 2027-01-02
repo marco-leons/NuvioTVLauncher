@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.music.bitchord.data.model.BrowseType
 import com.nuvio.tv.R
 import androidx.annotation.StringRes
 import android.content.Context
@@ -47,6 +48,8 @@ enum class MusicEqualizerPreset(val label: String) {
 class MusicSettingsStore internal constructor(private val profile: Int, private val lifetime: Job? = null) {
     private val KEY_QUALITY = "audio_quality"
     private val KEY_AUTOPLAY = "autoplay"
+    private val KEY_SHUFFLE_PLAYLISTS = "shuffle_playlists"
+    private val KEY_SHUFFLE_ALBUMS = "shuffle_albums"
     private val KEY_SKIP_SILENCE = "skip_silence"
     private val KEY_SPEED = "playback_speed"
     private val KEY_FADE = "fade_seconds"
@@ -65,6 +68,14 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
 
     private val _autoplay = MutableStateFlow(true)
     val autoplay: StateFlow<Boolean> = _autoplay.asStateFlow()
+
+    /** Play on a playlist starts it in a random order. */
+    private val _shufflePlaylists = MutableStateFlow(false)
+    val shufflePlaylists: StateFlow<Boolean> = _shufflePlaylists.asStateFlow()
+
+    /** The same for an album. */
+    private val _shuffleAlbums = MutableStateFlow(false)
+    val shuffleAlbums: StateFlow<Boolean> = _shuffleAlbums.asStateFlow()
 
     private val _skipSilence = MutableStateFlow(false)
     val skipSilence: StateFlow<Boolean> = _skipSilence.asStateFlow()
@@ -116,6 +127,8 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
             MusicAudioQuality.valueOf(store(KEY_QUALITY).getString(KEY_QUALITY, null).orEmpty())
         }.getOrDefault(MusicAudioQuality.HIGH)
         _autoplay.value = store(KEY_AUTOPLAY).getBoolean(KEY_AUTOPLAY, true)
+        _shufflePlaylists.value = store(KEY_SHUFFLE_PLAYLISTS).getBoolean(KEY_SHUFFLE_PLAYLISTS, false)
+        _shuffleAlbums.value = store(KEY_SHUFFLE_ALBUMS).getBoolean(KEY_SHUFFLE_ALBUMS, false)
         _skipSilence.value = store(KEY_SKIP_SILENCE).getBoolean(KEY_SKIP_SILENCE, false)
         _playbackSpeed.value = store(KEY_SPEED).getFloat(KEY_SPEED, 1.0f).coerceIn(0.5f, 2.0f)
         _fadeSeconds.value = store(KEY_FADE).getInt(KEY_FADE, 0).coerceIn(0, 4)
@@ -137,6 +150,23 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
     fun setAutoplay(value: Boolean) {
         _autoplay.value = value
         edit(KEY_AUTOPLAY) { putBoolean(KEY_AUTOPLAY, value) }
+    }
+
+    /** Whether Play on a page of this [type] starts it in a random order. */
+    internal fun startsShuffled(type: BrowseType): Boolean = when (type) {
+        BrowseType.PLAYLIST -> _shufflePlaylists.value
+        BrowseType.ALBUM -> _shuffleAlbums.value
+        else -> false
+    }
+
+    fun setShufflePlaylists(value: Boolean) {
+        _shufflePlaylists.value = value
+        edit(KEY_SHUFFLE_PLAYLISTS) { putBoolean(KEY_SHUFFLE_PLAYLISTS, value) }
+    }
+
+    fun setShuffleAlbums(value: Boolean) {
+        _shuffleAlbums.value = value
+        edit(KEY_SHUFFLE_ALBUMS) { putBoolean(KEY_SHUFFLE_ALBUMS, value) }
     }
 
     fun setSkipSilence(value: Boolean) {

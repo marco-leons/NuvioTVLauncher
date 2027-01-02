@@ -69,6 +69,8 @@ internal fun MusicDetailScreen(
     onShelfItemClick: (HomeShelf, Int) -> Unit,
     onLoadMore: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Whether Play starts it in a random order (Music's settings). */
+    shuffled: () -> Boolean = { false },
     pageArt: MusicPageArt = remember { MusicPageArt() }
 ) {
     val listState = rememberLazyListState()
@@ -141,7 +143,7 @@ internal fun MusicDetailScreen(
                 cover = if (artist) null else ({ size -> MusicCollectionCover(size, state.title, state.thumbnailUrl, onArtColor = onArt) })
             ) {
                 if (state.songs.isNotEmpty()) {
-                    MusicPlayButtons(playFocus, toSongs, onPlay = { onPlay(0) }, onShuffle = onShuffle)
+                    MusicPlayButtons(playFocus, toSongs, onPlay = { if (shuffled()) onShuffle() else onPlay(0) }, onShuffle = onShuffle)
                     MusicDownloadAllButton(state.songs, toSongs)
                 }
                 val context = LocalContext.current

@@ -149,6 +149,8 @@ internal fun MusicSettingsBody(
 
     val audioQuality by settings.audioQuality.collectAsState()
     val autoplay by settings.autoplay.collectAsState()
+    val shufflePlaylists by settings.shufflePlaylists.collectAsState()
+    val shuffleAlbums by settings.shuffleAlbums.collectAsState()
     val skipSilence by settings.skipSilence.collectAsState()
     val playbackSpeed by settings.playbackSpeed.collectAsState()
     val fadeSeconds by settings.fadeSeconds.collectAsState()
@@ -169,6 +171,15 @@ internal fun MusicSettingsBody(
                 stringResource(R.string.music_settings_autoplay), stringResource(R.string.music_settings_detail_radio),
                 listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (autoplay) 1 else 0,
                 { player()?.setAutoplay(it == 1) ?: settings.setAutoplay(it == 1) }
+            )
+            val offOn = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on))
+            if (!quick) choice(
+                stringResource(R.string.music_settings_shuffle_playlists), stringResource(R.string.music_settings_shuffle_playlists_about),
+                offOn, if (shufflePlaylists) 1 else 0, { settings.setShufflePlaylists(it == 1) }
+            )
+            if (!quick) choice(
+                stringResource(R.string.music_settings_shuffle_albums), stringResource(R.string.music_settings_shuffle_albums_about),
+                offOn, if (shuffleAlbums) 1 else 0, { settings.setShuffleAlbums(it == 1) }
             )
             choice(
                 stringResource(R.string.music_settings_track_transition), stringResource(R.string.music_settings_detail_gapless),

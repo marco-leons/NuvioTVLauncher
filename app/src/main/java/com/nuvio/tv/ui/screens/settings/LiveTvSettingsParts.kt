@@ -54,7 +54,9 @@ internal enum class LiveTvPage(
     PLAYBACK(R.string.iptv_settings_live_tv, R.string.iptv_settings_picture_sound_and_pausing, R.string.iptv_settings_playback),
     RECORDINGS(R.string.iptv_settings_live_tv, R.string.iptv_settings_recordings_tab_subtitle, R.string.iptv_settings_recordings),
     ON_DEMAND(R.string.iptv_settings_on_demand, R.string.iptv_settings_movies_and_shows_from_your_provider, R.string.iptv_settings_on_demand),
-    INTEGRATION(R.string.iptv_settings_live_tv, R.string.iptv_settings_how_live_tv_shows_up_in_the_rest, R.string.iptv_settings_integration)
+    INTEGRATION(R.string.iptv_settings_live_tv, R.string.iptv_settings_how_live_tv_shows_up_in_the_rest, R.string.iptv_settings_integration),
+    /** In the side menu the locks, reminders and reports are a page of their own; elsewhere they are on MAIN and GUIDE. */
+    SAFETY(R.string.iptv_settings_live_tv, R.string.popout_live_safety_about, R.string.popout_live_safety)
 }
 
 private val LIVE_TABS = listOf(LiveTvPage.MAIN, LiveTvPage.GUIDE, LiveTvPage.PLAYBACK, LiveTvPage.RECORDINGS, LiveTvPage.INTEGRATION)
@@ -217,7 +219,7 @@ internal fun LiveSection(
         Column(
             if (focusFirst != null) Modifier.focusRequester(focusFirst).focusGroup() else Modifier
         ) {
-            if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) NarrowSettingsGroup(title, content) else SettingsGroupCard {
+            if (com.nuvio.tv.ui.components.LocalNarrowMenu.current) NarrowSettingsGroup(title, content = content) else SettingsGroupCard {
                 androidx.compose.foundation.layout.Row(
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.xxs),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,

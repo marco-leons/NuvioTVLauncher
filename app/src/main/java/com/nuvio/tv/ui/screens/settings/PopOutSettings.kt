@@ -22,6 +22,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.domain.model.ExperienceMode
+import com.nuvio.tv.launcher.LAUNCHER_ENTRY
+import com.nuvio.tv.launcher.POP_OUT_MORE
 import com.nuvio.tv.launcher.PopOutEntry
 import com.nuvio.tv.launcher.ScrollingRows
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
@@ -58,7 +60,7 @@ private val UNKNOWN: Any = Any()
 
 /**
  * Every setting of one [entry] of the side menu. A page's own rows come first ([SideMenuPageSettings]) and what else
- * Settings has for it under them; the rest are the pages of Settings, drawn small (LocalNarrowMenu). [entered]: they have
+ * Settings has for it under them, drawn small (LocalNarrowMenu); behind the arrow are the pages of Settings as they are. [entered]: they have
  * been gone into, so [first] takes the highlight. [onEntry] goes to another entry, [onOpen] to a screen of its own.
  */
 @Composable
@@ -81,14 +83,22 @@ internal fun PopOutSettings(
         if (category != null) CategorySettings(category, state, first, onEntry, onOpen)
     }
     when {
+        entry.part != null -> PopOutPartSettings(entry.part, first)
+        entry.id == LAUNCHER_ENTRY -> ScrollingRows { NarrowSettingsGroup(null) { PopOutPartRows(LAUNCHER_ENTRY, first, onEntry) } }
+        entry.id == POP_OUT_MORE.id -> PopOutMorePreview(state.visible)
+        page == SideMenuPages.RECORDINGS -> LiveTvSettingsContent(page = LiveTvPage.RECORDINGS, initialFocusRequester = first)
+        page == SideMenuPages.DOWNLOADS -> DownloadsSettingsPage(first)
         page != null -> ScrollingRows { room ->
             val account = remember { FocusRequester() }
-            SideMenuPageSettings(page, first, pageOwner, onOpen = { route -> onOpen { it.navigate(route) { launchSingleTop = true } } }, onAccount = { runCatching { account.requestFocus() } }, onLeave = onLeave)
+            SideMenuPageSettings(page, first, pageOwner, onOpen = { route -> onOpen { it.navigate(route) { launchSingleTop = true } } }, onAccount = { runCatching { account.requestFocus() } }, onEntry = onEntry, onLeave = onLeave)
             // These scroll by themselves, in as much room as the panel has.
             if (category != null) Box(Modifier.fillMaxWidth().height(room - NuvioTheme.spacing.xl)) { Category(account.takeIf { page == SideMenuPages.YOUTUBE }) }
         }
-        category == SettingsCategory.APPEARANCE -> ScrollingRows { AppearanceRows(first) }
-        else -> Box(Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.sm).padding(top = NuvioTheme.spacing.sm)) { Category(first.takeIf { entered }) }
+        category == SettingsCategory.APPEARANCE -> ScrollingRows { AppearanceRows(first, onEntry) }
+        // Home has the rest of Layout, Launcher the rest of Default Launcher
+        category == SettingsCategory.LAYOUT -> LayoutSettingsContent(initialFocusRequester = first, only = listOf(LayoutSection.DETAIL_PAGE, LayoutSection.STREAMS))
+        category == SettingsCategory.DEFAULT_LAUNCHER -> DefaultLauncherSettingsContent(first, homeButton = true)
+        else -> Category(first.takeIf { entered })
     }
 }
 
@@ -167,7 +177,7 @@ private fun PopOutSearch(state: PopOutState, first: FocusRequester, onEntry: (St
     val open = rememberUnlockingOpener(state.depth) { result ->
         val page = panelOf(result, context::getString)
         state.search.jump = result.destination?.let { SettingsSearchJump(it, result.title) }
-        onEntry(page ?: popOutEntryOf(result.category))
+        onEntry(page ?: popOutEntryOf(result.category, result.destination))
     }
     MainSettingsSearch(query, { state.search.query = it }, results, focusIndex = 0, initialFocusRequester = first, onResult = { open(results[it]) })
 }

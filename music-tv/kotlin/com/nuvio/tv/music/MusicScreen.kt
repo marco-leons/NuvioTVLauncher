@@ -532,6 +532,7 @@ fun MusicScreen(
                         onShuffle = {
                             viewModel.shuffleDetail { played() }
                         },
+                        shuffled = { MusicSettings.startsShuffled(state.detail.type) },
                         pageArt = pageArt,
                         onRetry = {
                             val detail = state.detail
@@ -659,6 +660,7 @@ fun MusicScreen(
                                 play(openPlaylist.songs.map { it.toSong() }, index)
                             },
                             onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
+                            shuffled = { MusicSettings.startsShuffled(BrowseType.PLAYLIST) },
                             pageArt = pageArt,
                             onDelete = {
                                 MusicLibrary.deletePlaylist(openPlaylist.id)
@@ -1079,7 +1081,7 @@ internal class MusicBarButtons {
 }
 
 /** The browse id prefixes YouTube Music uses, for cards that don't carry a type. */
-private fun browseTypeOf(browseId: String): BrowseType = when {
+internal fun browseTypeOf(browseId: String): BrowseType = when {
     browseId.startsWith("MPREb") -> BrowseType.ALBUM
     browseId.startsWith("UC") -> BrowseType.ARTIST
     browseId.startsWith("VL") || browseId.startsWith("PL") ||

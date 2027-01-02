@@ -426,8 +426,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
 - `RecommendedSetup.kt`: RecommendedSetup
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
-- `SettingsPopOut.kt`: PopOut(), POP_OUT_ICONS
-- `SettingsPopOutEntries.kt`: PopOutEntry, popOutEntryOf(), popOutEntries(), popOutEntryAt(), POP_OUT_GEAR, PopOutLook, look()
+- `SettingsPopOut.kt`: PopOut(), LocalCameFrom, POP_OUT_ICONS
+- `SettingsPopOutEntries.kt`: PopOutEntry, PopOutPart, LAUNCHER_ENTRY, popOutEntryOf(), popOutEntries(), popOutEntryAt(), POP_OUT_MORE, POP_OUT_LESS, POP_OUT_SEARCH, PopOutLook, +1
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
 - `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), PopOutPane(), PopOutFrame(), PanelTitle(), ScrollingRows(), rememberScrollWithRoom()
@@ -1085,14 +1085,14 @@ shared helpers: `docs/HELPERS.md`.
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
 - `SearchInputField.kt`: SearchInputField()
 - `SearchRecent.kt`: RecentSearchesSection()
-- `SearchSources.kt`: SearchSource, searchSources(), visibleSearchTargets()
+- `SearchSources.kt`: SearchSource, searchSources(), SearchType, visibleSearchTargets()
 - `SearchSourcesDialog.kt`: SearchSourcesState, SearchSourcesViewModel, SearchSourcesDialog(), SearchSourcesMenu(), SearchSourceMenu()
 
 ## tv/ui/screens/settings
 
 - `AppIconSplashPreview.kt`: AppIconSplashPreview(), LauncherColourToggle()
 - `AppTileStyleDialog.kt`: AppTileStyleDialog()
-- `AppearancePageRows.kt`: AppearanceDialog, AppearanceRows(), CustomColorsDialog(), appLanguageName(), AppearanceDialogs()
+- `AppearancePageRows.kt`: AppearanceDialog, AppearanceRows(), SettingsThemeRow(), CustomColorsDialog(), appLanguageName(), AppearanceDialogs()
 - `AppsPageRows.kt`: AppsSettingsRows()
 - `ButtonCaptureDialog.kt`: ButtonCaptureDialog(), KnownRemoteButtonPickerDialog(), ButtonActionPickerDialog(), InstalledAppSelectorDialog(), ConfirmButtonMapperActionDialog(), CategorySectionLabel(), DialogOptionCard()
 - `ButtonMapperLabels.kt`: formatButtonActionLabel(), formatCapabilityBadge(), formatCategoryName()
@@ -1103,7 +1103,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsAuth.kt`: DebridDeviceAuthDialog(), DebridApiKeyDialog(), providerCredentialStatus()
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
-- `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), TILE_STYLES, label(), PageRow(), PageChoice()
+- `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), NowPlayingRows(), TILE_STYLES, label(), PageRow(), PageChoice()
 - `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverHomeGroup(), DiscoverTuneGroup(), DiscoverRatingGroup(), DiscoverThumbsPage()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
@@ -1124,7 +1124,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `NuTubePageRows.kt`: NuTubeSettingsGroups()
 - `OrderEditor.kt`
-- `PageCardSettings.kt`: PageCardSettings(), OwnCardRows()
+- `PageCardSettings.kt`: PageCardSettings(), OwnCardRows(), pageName()
 - `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +11
 - `PerformanceModeRow.kt`: PerformanceModeRow()
@@ -3155,7 +3155,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
-- `MuiSearch.kt`: MuiSearchTab, searchPlaces(), searchedPlaces(), toggleSearchPlace(), tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), everythingScope(), partlyPlaceholder(), +4
+- `MuiSearch.kt`: MuiSearchTab, searchPlaces(), searchedPlaces(), toggleSearchPlace(), tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), everythingScope(), partlyPlaceholder(), +8
 - `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +26
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12

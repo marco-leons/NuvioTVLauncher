@@ -106,9 +106,9 @@ internal class MusicSpotifyPage(
     fun play(row: Int): Boolean = start(state.value.songs, row)
 
     /** Plays from the top once the songs are listed. */
-    suspend fun playAll(): Boolean {
+    suspend fun playAll(shuffled: Boolean): Boolean {
         state.first { it.songs.isNotEmpty() || !it.loading }
-        return play(0)
+        return if (shuffled) shuffle() else play(0)
     }
 
     fun shuffle(): Boolean = start(state.value.songs.shuffled(), 0)

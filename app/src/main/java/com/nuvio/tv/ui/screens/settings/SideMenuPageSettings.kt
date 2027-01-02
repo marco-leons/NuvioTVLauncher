@@ -19,11 +19,9 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.HomeLayout
 import com.nuvio.tv.livetv.calendar.SideMenuPages
-import com.nuvio.tv.launcher.SidebarPageMenuRequest
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
-import com.nuvio.tv.ui.components.CardPage
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
@@ -34,7 +32,7 @@ import com.nuvio.tv.youtube.YouTubeViewModel
  * The settings of one page of the side menu ([page], a [SideMenuPages] id) for the panel beside it: Settings' own rows,
  * drawn small (NarrowSettingsRows.kt), each once, in groups from what people change most to least (docs/SETTINGS.md).
  * [pageOwner]: the page itself, once it's there, for the rows that make it load again. [onAccount]: to nuTube's
- * sign-in, under these rows. [onOpen]: a row leads to a screen of its own (a route). [onLeave] closes the panel and
+ * sign-in, under these rows. [onEntry] goes to another entry of the side menu's settings. [onOpen]: a row leads to a screen of its own (a route). [onLeave] closes the panel and
  * then goes on.
  */
 @Composable
@@ -44,6 +42,7 @@ internal fun SideMenuPageSettings(
     pageOwner: ViewModelStoreOwner?,
     onOpen: (String) -> Unit,
     onAccount: () -> Unit,
+    onEntry: (String) -> Unit,
     onLeave: (then: () -> Unit) -> Unit
 ) = CompositionLocalProvider(LocalRowsOnPages provides rowsOnPanel()) {
     val firstRow = Modifier.focusRequester(first)
@@ -55,19 +54,20 @@ internal fun SideMenuPageSettings(
             val readOnly by profile.isAddonManagementReadOnly.collectAsStateWithLifecycle()
             HomeSettingsGroups(state, firstRow, !readOnly, onOpen, layout::onEvent)
         }
+        SideMenuPages.SEARCH -> {
+            val live: LiveTvSettingsViewModel = hiltViewModel()
+            val settings by live.settings.collectAsStateWithLifecycle()
+            SearchSettingsGroups(settings, live::update, firstRow)
+        }
         SideMenuPages.DISCOVER -> DiscoverGroups(firstRow, onOpen)
         SideMenuPages.APPS -> AppsSettingsRows(firstRow)
         SideMenuPages.CALENDAR -> CalendarSettingsGroups(firstRow)
         SideMenuPages.LIVE_TV -> {
             val live: LiveTvSettingsViewModel = hiltViewModel()
             val settings by live.settings.collectAsStateWithLifecycle()
-            LiveTvGuideLayoutRows(settings, live::update, firstRow)
+            NarrowSettingsGroup(null) { PopOutPartRows(page, first, onEntry) }
+            LiveTvGuideLayoutRows(settings, live::update)
             LiveTvWatchingRows(settings, live::update)
-        }
-        SideMenuPages.RECORDINGS -> {
-            val recordings: LiveTvSettingsViewModel = hiltViewModel()
-            val settings by recordings.settings.collectAsStateWithLifecycle()
-            LiveTvRecordingRows(settings, recordings::update, firstRow)
         }
         SideMenuPages.SPORTS -> {
             val sports: SportsViewModel = hiltViewModel()
@@ -90,7 +90,6 @@ internal fun SideMenuPageSettings(
                 )
             }
         }
-        SideMenuPages.DOWNLOADS -> NarrowSettingsGroup(null) { DownloadsRows(first) }
         SideMenuPages.YOUTUBE -> {
             val videos: YouTubeViewModel = hiltViewModel(pageOwner ?: checkNotNull(LocalViewModelStoreOwner.current))
             ReloadNuTubePage(videos)
@@ -99,12 +98,9 @@ internal fun SideMenuPageSettings(
         }
         SideMenuPages.MUSIC -> MusicRows(first)
     }
-    remember(page) { CardPage.entries.firstOrNull { it.route == SidebarPageMenuRequest.routeOf(page) } }?.let {
-        NarrowSettingsGroup(stringResource(R.string.panel_group_cards)) { OwnCardRows(it) }
-    }
 }
 
-/** Home's settings: what it is made of, how it looks, then its rows and posters. */
+/** Home's settings: the page that changes its rows, how it looks, then its rows and posters. */
 @Composable
 internal fun HomeSettingsGroups(
     s: LayoutSettingsUiState,
@@ -113,7 +109,8 @@ internal fun HomeSettingsGroups(
     onOpen: (String) -> Unit,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    NarrowSettingsGroup(null) {
+    if (canReorder) EditHomeRow(first) { onOpen(Screen.CatalogOrder.route) }
+    NarrowSettingsGroup(stringResource(R.string.panel_group_size)) {
         NarrowSettingsChoice(
             stringResource(R.string.panel_home_layout), listOf(HomeLayout.MODERN, HomeLayout.GRID, HomeLayout.CLASSIC), s.selectedLayout,
             {
@@ -125,24 +122,16 @@ internal fun HomeSettingsGroups(
                     }
                 )
             },
-            modifier = first
+            modifier = if (canReorder) Modifier else first
         ) { onEvent(LayoutSettingsEvent.SelectLayout(it)) }
-        if (canReorder) SettingsActionRow(
-            title = stringResource(R.string.panel_home_rows),
-            subtitle = stringResource(R.string.edit_home_settings_sub),
-            onClick = { onOpen(Screen.CatalogOrder.route) }
-        )
-        SettingsActionRow(
-            title = stringResource(R.string.collections_card_title),
-            subtitle = stringResource(R.string.collections_card_subtitle),
-            onClick = { onOpen(Screen.Collections.route) }
-        )
+        LayoutHomeLayoutSection(s, onEvent)
     }
-    NarrowSettingsGroup(stringResource(R.string.panel_group_size)) { LayoutHomeLayoutSection(s, onEvent) }
     NarrowSettingsGroup(stringResource(R.string.panel_group_rows)) { LayoutHomeContentSection(s, onEvent) }
     NarrowSettingsGroup(stringResource(LayoutSection.CONTINUE_WATCHING.title)) { LayoutContinueWatchingSection(s, onEvent) }
-    if (s.focusedPosterHasOptions()) NarrowSettingsGroup(stringResource(LayoutSection.FOCUSED_POSTER.title)) { LayoutFocusedPosterSection(s, onEvent) }
-    NarrowSettingsGroup(stringResource(LayoutSection.POSTER_CARD.title)) { LayoutPosterCardSection(s, onEvent) }
+    NarrowSettingsGroup(stringResource(LayoutSection.POSTER_CARD.title)) {
+        LayoutPosterCardSection(s, onEvent)
+        if (s.focusedPosterHasOptions()) LayoutFocusedPosterSection(s, onEvent)
+    }
 }
 
 @Composable
@@ -186,7 +175,7 @@ private fun MusicRows(first: FocusRequester) {
                 action = { title, about, value, modifier, onClick ->
                     NarrowSettingsRow(title, onClick, modifier, value = value, about = about, end = if (about == movesRow) RowEnd.STEPS else RowEnd.OPENS)
                 },
-                group = { title, content -> NarrowSettingsGroup(title, content) },
+                group = { title, content -> NarrowSettingsGroup(title, content = content) },
             )
         }
     }

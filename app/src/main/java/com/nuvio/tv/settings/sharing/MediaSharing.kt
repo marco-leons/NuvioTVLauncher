@@ -31,6 +31,8 @@ internal object MediaSharing {
     val fields = listOf(
         field(MUSIC, "audio_quality", "Audio quality", "Audio and playback", "str"),
         field(MUSIC, "autoplay", "Autoplay", "Audio and playback", "b"),
+        field(MUSIC, "shuffle_playlists", "Shuffle playlists", "Audio and playback", "b"),
+        field(MUSIC, "shuffle_albums", "Shuffle albums", "Audio and playback", "b"),
         field(MUSIC, "skip_silence", "Skip silence", "Audio and playback", "b"),
         field(MUSIC, "playback_speed", "Playback speed", "Audio and playback", "f"),
         field(MUSIC, "fade_seconds", "Track transition", "Audio and playback", "i"),

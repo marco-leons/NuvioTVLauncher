@@ -64,6 +64,33 @@ only, so it costs the page nothing while Settings is closed.
 A setting is defined once (`...PageRows.kt`) and drawn small or large by the row itself. A page's own drop-down
 (`PageSettingsPanels.kt`) may repeat the five or six people change most; the panel beside the page may not.
 
+### 8. Which icon it is behind
+The side menu's icons are the contents of Settings (`SettingsPopOutEntries.kt`):
+
+- **Launcher** and **Appearance** first, then your pages in your own order. Their settings are a third of the screen wide
+  and stand beside the page. Icons are a little smaller than the menu's own, so an arrow fits under them.
+- **The arrow** brings the other icons, for what isn't about a page you can see: accounts, playback, integrations, the
+  Home button, VPN and so on, and the pages Recordings and Downloads. Those settings have the whole screen and look as
+  Settings always did. Search Settings is the last icon there.
+- A page of settings without an icon is a `PopOutPart`: a row in Launcher, Appearance or Live TV opens it, Back goes to
+  that row. Such rows come **first** on a page that has settings of its own, never under them.
+- A page's own cards are in Appearance, under Cards on Each Page. Everything about Search is on Search.
+
+## The sidebar with an arrow, and why
+
+| Change | Reason |
+|---|---|
+| Settings without a page went behind an arrow and open over the whole screen | Asked for. Beside a page you can see what you change; a VPN or an account shows nothing there and needs the room. |
+| Launcher is the first icon, with Sidebar, Quick Settings and Now Playing. Appearance is right under it | Asked for. |
+| Edit Home stands alone at the top of Home, in the theme's color, with a few words. Collections are in Edit Home, under More | Asked for. It opens a page of its own; the rest of Home's settings don't. |
+| Home: Layout is in Look, what the highlighted poster does is in Poster Card, the banner is the Homescreen Carousel, and names say "Movie & Series Labels" | Asked for. |
+| Live TV's Setup, Guide, Watching, Home Screen and Parental Controls are the first rows of Live TV | They were tabs under sixty settings, where nobody found them. |
+| Search has all of its settings, with Movies, Series and Other Types to leave out | Asked for. They were in Live TV, in Content & Addons and behind the page's own button. |
+| Cards on Each Page is in Appearance | Asked for. The same two rows closed every page. |
+| Library has no settings until the page itself is redone. Its place in the menu is in Launcher, Sidebar | Asked for. All it had were two rows about its cards. |
+| Settings Theme is in Launcher, Sidebar | Asked for. The settings are part of the sidebar. |
+| Music: Shuffle Playlists Automatically and Shuffle Albums Automatically | Asked for. |
+
 ## What changed in 1.3.0-beta.3, and why
 
 ### The rows
