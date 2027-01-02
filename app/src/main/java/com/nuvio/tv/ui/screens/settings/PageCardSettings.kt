@@ -66,8 +66,9 @@ internal fun OwnCardRows(page: CardPage, widths: List<PresetOption> = cardWidthO
     )
 }
 
+/** What a page with cards of its own is called. */
 @Composable
-private fun pageName(page: CardPage): String = when (page) {
+internal fun pageName(page: CardPage): String = when (page) {
     CardPage.DISCOVER -> stringResource(R.string.nav_discover)
     CardPage.SEARCH -> stringResource(R.string.nav_search)
     CardPage.LIBRARY -> stringResource(R.string.nav_library)

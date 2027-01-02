@@ -343,6 +343,8 @@ internal object SharingStrings {
         "live/side_menu_hidden" to R.string.sharing_f_live_side_menu_hidden,
         "media:music/audio_quality" to R.string.sharing_music_audio_quality,
         "media:music/autoplay" to R.string.sharing_music_autoplay,
+        "media:music/shuffle_playlists" to R.string.music_settings_shuffle_playlists,
+        "media:music/shuffle_albums" to R.string.music_settings_shuffle_albums,
         "media:music/skip_silence" to R.string.sharing_music_skip_silence,
         "media:music/playback_speed" to R.string.sharing_music_playback_speed,
         "media:music/fade_seconds" to R.string.sharing_music_fade_seconds,

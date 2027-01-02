@@ -27,6 +27,7 @@ import androidx.compose.ui.test.isDialog
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.pressKey
@@ -36,6 +37,10 @@ import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.screens.settings.HomeSettingsGroups
+import com.nuvio.tv.ui.screens.settings.LayoutSection
+import com.nuvio.tv.ui.screens.settings.LiveTvPage
+import com.nuvio.tv.ui.screens.settings.PopOutPartRows
+import com.nuvio.tv.ui.screens.settings.SettingsSearchDestination
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.screens.settings.LayoutSettingsUiState
 import com.nuvio.tv.ui.screens.settings.PanelRow
@@ -126,11 +131,11 @@ class SidebarSettingsPanelTest {
         icon("Discover")
         compose.onAllNodesWithText("First of discover").assertCountEquals(1)
         repeat(2) { press(Key.DirectionUp) }
-        icon("Integrations")
+        icon("Appearance")
         press(Key.DirectionCenter)
-        compose.onNode(isFocused()).assert(hasText("First of INTEGRATION"))
+        compose.onNode(isFocused()).assert(hasText("First of APPEARANCE"))
         press(Key.DirectionLeft)
-        icon("Integrations")
+        icon("Appearance")
     }
 
     @Test fun `it takes a third of the screen and pushes the page over by as much`() {
@@ -138,24 +143,94 @@ class SidebarSettingsPanelTest {
         assertEquals(320f, pageLeft().value, 0.5f)
     }
 
-    @Test fun `the icons keep the menu's size and scroll, in both menus`() {
+    @Test fun `the arrow is under the pages, and brings the other settings over the whole screen`() {
         show(modern = true)
-        assertEquals(48f, compose.onNode(isFocused()).getUnclippedBoundsInRoot().run { right - left }.value, 0.5f)
-        repeat(30) { press(Key.DirectionDown) }
+        assertEquals(42f, compose.onNode(isFocused()).getUnclippedBoundsInRoot().run { right - left }.value, 0.5f)
+        repeat(20) { press(Key.DirectionDown) }
+        icon("All Other Settings")
+        compose.onNodeWithText("First of MORE").assertExists()
+        press(Key.DirectionCenter)
+        icon("Account & Profiles")
+        assertTrue(compose.onNodeWithText("First of SHARING").getUnclippedBoundsInRoot().run { right - left }.value > 700f)
+        compose.onAllNodes(hasContentDescription("Home")).assertCountEquals(0)
+        press(Key.DirectionCenter)
+        compose.onNode(isFocused()).assert(hasText("First of SHARING"))
+        back()
+        icon("Account & Profiles")
+        repeat(20) { press(Key.DirectionDown) }
         icon("Search Settings")
-        assertEquals(48f, compose.onNode(isFocused()).getUnclippedBoundsInRoot().run { right - left }.value, 0.5f)
+        back()
+        icon("All Other Settings")
+        assertEquals(320f, pageLeft().value, 0.5f)
+        back()
+        assertTrue(closed)
     }
 
-    @Test fun `the pages keep the menu's order, between what matters most and the rest, and apps go away`() {
+    @Test fun `the up arrow goes back to the pages`() {
+        show("VPN")
+        icon("VPN")
+        repeat(20) { press(Key.DirectionUp) }
+        icon("Back to Your Pages")
+        press(Key.DirectionCenter)
+        icon("All Other Settings")
+    }
+
+    @Test fun `a part opens in its page's place, and Back goes to the row it came from`() {
+        var go: (String) -> Unit = {}
+        val entries = popOutEntries(testMenu(), visible)
+        compose.setContent {
+            NuvioTheme {
+                if (!closed) PopOutFrame({ closed = true }) {
+                    PopOut(entries, false, LAUNCHER_ENTRY, { pages += it }) { entry, _, first, to ->
+                        go = to
+                        ScrollingRows { if (entry.id == LAUNCHER_ENTRY) PopOutPartRows(LAUNCHER_ENTRY, first, to) else PanelRow("First of ${entry.id}", Modifier.focusRequester(first), "") {} }
+                    }
+                }
+            }
+        }
+        settle()
+        press(Key.DirectionRight)
+        compose.onNode(isFocused()).assert(hasText("Sidebar"))
+        repeat(2) { press(Key.DirectionDown) }
+        press(Key.DirectionCenter)
+        compose.onNode(isFocused()).assert(hasText("First of NOW_PLAYING"))
+        back()
+        compose.onNode(isFocused()).assert(hasText("Now Playing"))
+        compose.runOnUiThread { go(PopOutPart.LIVE_SETUP.id) }
+        settle()
+        assertEquals("the page comes up beside its parts", listOf(SideMenuPages.LIVE_TV), pages)
+        press(Key.DirectionLeft)
+        icon("Live TV")
+    }
+
+    @Test fun `what has moved is found where it is now`() {
+        fun at(category: SettingsCategory, section: String?, page: LiveTvPage? = null) = popOutEntryOf(category, SettingsSearchDestination(category, section, page))
+        assertEquals("CARD_DEPTH", at(SettingsCategory.LAYOUT, LayoutSection.CARD_DEPTH.name))
+        assertEquals("LAYOUT", at(SettingsCategory.LAYOUT, LayoutSection.STREAMS.name))
+        assertEquals("LIVE_SETUP", at(SettingsCategory.LIVE_TV, "sources", LiveTvPage.MAIN))
+        assertEquals("LIVE_SAFETY", at(SettingsCategory.LIVE_TV, "parental", LiveTvPage.MAIN))
+        assertEquals("SIDE_MENU", popOutEntryOf(SettingsCategory.SIDE_MENU))
+        val ids = popOutEntries(testMenu(), visible).map { it.id }
+        assertEquals("no id is there twice", ids.distinct(), ids)
+    }
+
+    @Test fun `the pages keep the menu's order under Launcher and Appearance, the rest is behind the arrow, and apps go away`() {
         val entries = popOutEntries(testMenu(), visible)
         assertEquals(
-            listOf("SHARING", "APPEARANCE", "PLAYBACK", "CONTENT_DISCOVERY", "INTEGRATION", "home", "discover", "search", "library", "apps", "calendar", "livetv", "sports", "youtube", "music"),
-            entries.filter { it.app == null }.map { it.id }.take(15)
+            listOf("LAUNCHER", "APPEARANCE", "home", "discover", "search", "apps", "calendar", "livetv", "sports", "youtube", "music", "ondemand"),
+            entries.filter { it.app == null && !it.low && it.parent == null }.map { it.id }
         )
-        assertTrue(entries.single { it.app != null }.id, !entries.single { it.app != null }.added)
+        assertEquals(
+            listOf(
+                "SHARING", "PLAYBACK", "CONTENT_DISCOVERY", "INTEGRATION", "LAYOUT", "DEFAULT_LAUNCHER", "LAUNCHER_BUTTONS", "VPN", "recordings", "downloads"
+            ),
+            entries.filter { it.low }.map { it.id }.take(10)
+        )
+        assertEquals(listOf("ADVANCED", "ABOUT"), entries.filter { it.low }.map { it.id }.takeLast(2))
+        assertTrue(entries.filter { it.app != null }.none { it.added })
         val left = visible.filter { c -> entries.none { it.id == popOutEntryOf(c) } }
         assertEquals("every part of Settings has an icon", listOf(SettingsCategory.SEARCH), left)
-        assertEquals("every page has one, but Radio is with Music", SideMenuPages.DEFAULT_ORDER.toSet() - SideMenuPages.RADIO, entries.mapNotNull { it.page }.toSet())
+        assertEquals("every page has one, but Radio is with Music and Library has none", SideMenuPages.DEFAULT_ORDER.toSet() - SideMenuPages.RADIO - SideMenuPages.LIBRARY, entries.mapNotNull { it.page }.toSet())
         SideMenuPages.DEFAULT_ORDER.forEach { assertTrue(it, SidebarPageMenuRequest.routeOf(it) != null) }
         show()
         compose.onAllNodesWithContentDescriptionSpotify().assertCountEquals(0)

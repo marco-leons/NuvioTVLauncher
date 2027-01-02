@@ -191,7 +191,7 @@ private val ROW_ICONS = listOf(
         R.string.iptv_settings_group_by_playlist, R.string.iptv_group_duplicate_channels, R.string.iptv_settings_guide_layout,
         R.string.iptv_settings_guide_listings, R.string.iptv_settings_live_tv_row_on_the_home_screen, R.string.nutube_settings_shown_tabs,
         R.string.autoplay_next_episode_fallback, R.string.autoplay_reuse_binge_group, R.string.playback_loading_overlay,
-        R.string.playback_pause_overlay, R.string.quality_trusted_groups_title, R.string.panel_home_rows,
+        R.string.playback_pause_overlay, R.string.quality_trusted_groups_title,
         R.string.launcher_settings_row_orientation, R.string.iptv_settings_line_above_live_tv, R.string.side_menu_line_above_nutube,
         R.string.sportsui_settings_preferred_channel_groups, R.string.tmdb_collections_title, R.string.mdblist_name,
         R.string.mdblist_library_lists

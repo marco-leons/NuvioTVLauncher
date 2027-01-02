@@ -114,10 +114,10 @@ internal fun Modifier.besidePanel(room: Dp): Modifier {
 }
 
 /**
- * All of Settings, coming out of the side menu: its icons stay where they are, the ones pinned for apps make room for the
- * settings without a page ([popOutEntries]), and beside them are the settings of the icon that is highlighted. Right or OK
- * goes into those, Back goes back to the icons and then away. It pushes the page over, so a change shows at once. The
- * icons are as large as in a menu with few pages: they scroll instead of shrinking.
+ * All of Settings, coming out of the side menu: its icons stay where they are, the ones pinned for apps go away
+ * ([popOutEntries]), and beside them are the settings of the icon that is highlighted. Right or OK goes into those, Back
+ * goes back to the icons and then away. It pushes the page over, so a change shows at once. What isn't about a page is
+ * behind the arrow at the bottom, and has the whole screen.
  *
  * [menu]: what the side menu shows, [modern]: which of the two it is. [asked]: the [PopOutEntry] to open at. [pageOwner]:
  * the page itself once it's there, see [PopOutSettings]. [onPage]: its settings are gone into, so it comes up beside
@@ -167,16 +167,24 @@ internal fun PopOutPane(
     onLeave: (then: () -> Unit) -> Unit
 ) = Column(Modifier.fillMaxSize()) {
     val page = entry.page
+    val buttons: @Composable () -> Unit = {
+        if (page != null && !entry.added) {
+            TitleButton(Icons.Default.SwapVert, stringResource(R.string.app_action_move), stringResource(R.string.panel_move_about), canMove(page)) { onMove(page) }
+            TitleButton(Icons.Default.VisibilityOff, stringResource(R.string.panel_hide), stringResource(R.string.panel_hide_about)) { onHide(page) }
+        }
+    }
+    // Over the whole screen it is a page of Settings, which has its own name on top.
+    if (entry.low) return@Column Box(Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.xl)) {
+        PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave)
+        Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { buttons() }
+    }
     Row(
         Modifier.fillMaxWidth().padding(end = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         Box(Modifier.weight(1f)) { PanelTitle(entry.look().name) }
         PopOutPicture(entry)
-        if (page != null && !entry.added) {
-            TitleButton(Icons.Default.SwapVert, stringResource(R.string.app_action_move), stringResource(R.string.panel_move_about), canMove(page)) { onMove(page) }
-            TitleButton(Icons.Default.VisibilityOff, stringResource(R.string.panel_hide), stringResource(R.string.panel_hide_about)) { onHide(page) }
-        }
+        buttons()
     }
     Box(Modifier.weight(1f)) { PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave) }
 }

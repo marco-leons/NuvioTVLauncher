@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The settings that come out of the side menu: Launcher, the arrow to all other settings, and what the pages lead to. -->
+<resources>
+    <string name="popout_more">All Other Settings</string>
+    <string name="popout_more_about">Press OK for the settings that aren\'t about a page. They open full screen.</string>
+    <string name="popout_less">Back to Your Pages</string>
+    <!-- Launcher -->
+    <string name="popout_sidebar_about">Its look, and the pages in it</string>
+    <string name="popout_quick_settings">Quick Settings</string>
+    <string name="popout_quick_settings_about">The bar with the clock and weather</string>
+    <string name="popout_now_playing_about">What Home shows while something plays</string>
+    <!-- Home -->
+    <string name="popout_edit_home_about">Move, add and remove rows, seen live</string>
+    <string name="popout_carousel">Homescreen Carousel</string>
+    <string name="popout_type_labels">Movie &amp; Series Labels</string>
+    <!-- Appearance -->
+    <string name="popout_parts">Parts of the App</string>
+    <string name="popout_cards">Cards on Each Page</string>
+    <string name="popout_cards_about">How wide and how round, page by page</string>
+    <string name="popout_cards_note">Home has its own, under Poster Card.</string>
+    <!-- Live TV -->
+    <string name="popout_live_setup_about">Playlists, guides, channels and groups</string>
+    <string name="popout_live_guide_about">Which listings are kept</string>
+    <string name="popout_live_watching">Watching</string>
+    <string name="popout_live_watching_about">Picture, sound, clock and buffer</string>
+    <string name="popout_live_home_about">Its row on Home, and On Demand streams</string>
+    <string name="popout_live_safety">Parental Controls &amp; Help</string>
+    <string name="popout_live_safety_about">PIN, reminders and reports</string>
+    <!-- Search -->
+    <string name="popout_search_through">What Search Looks Through</string>
+    <string name="popout_search_addons">Addons</string>
+    <string name="popout_search_results">Results</string>
+    <string name="popout_search_look">Live TV Results Look</string>
+    <string name="popout_search_look_about">How channels and shows look in the results.</string>
+    <string name="popout_search_opens">Opens On</string>
+    <string name="popout_search_from_guide">From the Guide</string>
+    <string name="popout_search_from_guide_about">The tab you start on when you search from the guide.</string>
+    <string name="popout_search_from_on_demand">From On Demand</string>
+    <string name="popout_search_from_on_demand_about">The tab you start on when you search from On Demand.</string>
+    <string name="search_type_movies">Movies</string>
+    <string name="search_type_movies_about">Off: no movies from your addons in the results.</string>
+    <string name="search_type_series">Series</string>
+    <string name="search_type_series_about">Off: no series from your addons in the results.</string>
+    <string name="search_type_other">Other Types</string>
+    <string name="search_type_other_about">Anything else your addons have, such as channels.</string>
+</resources>

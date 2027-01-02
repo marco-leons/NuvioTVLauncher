@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.widget.Toast
@@ -54,11 +55,13 @@ fun LayoutSettingsScreen(
 }
 
 @Composable
-fun LayoutSettingsContent(
+internal fun LayoutSettingsContent(
     viewModel: LayoutSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
     onNavigateToCatalogOrder: (() -> Unit)? = null,
-    onNavigateToCollections: (() -> Unit)? = null
+    onNavigateToCollections: (() -> Unit)? = null,
+    /** Just these sections; the only one stands open without its heading. */
+    only: List<LayoutSection>? = null
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val streamBadgeUiState by viewModel.streamBadgeUiState.collectAsStateWithLifecycle()
@@ -69,7 +72,7 @@ fun LayoutSettingsContent(
         depth = depth,
         focusedPosterHasOptions = uiState.focusedPosterHasOptions() && !com.nuvio.tv.mobile.rememberIsPhoneDevice(), // Nothing is highlighted on a touch screen
         movedToPage = movedToPage()
-    )
+    ).filter { only == null || it in only }
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(depth.all, jump?.destination?.section) {
         mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeUnless { depth.all }))
@@ -109,8 +112,8 @@ fun LayoutSettingsContent(
     ) {
         SettingsDetailHeader(
             // A phone shows one title: the name the page has in the list, beside the back arrow
-            title = stringResource(if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
-            subtitle = stringResource(R.string.layout_subtitle)
+            title = stringResource(if (only != null) R.string.layout_section_detail else if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
+            subtitle = stringResource(if (only != null) R.string.layout_section_detail_desc else R.string.layout_subtitle)
         )
 
         Box(
@@ -127,7 +130,11 @@ fun LayoutSettingsContent(
                         contentPadding = PaddingValues(bottom = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
-                        items(items = sections, key = { it.name }) { section ->
+                        if (only?.size == 1) item(key = only.single().name) {
+                            SettingsGroupCard(modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester).focusGroup() else Modifier) {
+                                LayoutSectionContent(only.single(), uiState, streamBadgeUiState, viewModel, customPosterQrFocusRequester, streamBadgeQrFocusRequester)
+                            }
+                        } else items(items = sections, key = { it.name }) { section ->
                             val expanded = section.name in expandedSections
                             SettingsCollapsibleSection(
                                 title = stringResource(section.title),

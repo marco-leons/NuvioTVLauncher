@@ -48,6 +48,10 @@
     <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
     <string name="music_settings_audio_quality">Audio Quality</string>
     <string name="music_settings_autoplay">Autoplay</string>
+    <string name="music_settings_shuffle_playlists">Shuffle Playlists Automatically</string>
+    <string name="music_settings_shuffle_playlists_about">Play on a playlist starts it in a random order. A song you pick yourself still plays first.</string>
+    <string name="music_settings_shuffle_albums">Shuffle Albums Automatically</string>
+    <string name="music_settings_shuffle_albums_about">Play on an album starts it in a random order. A song you pick yourself still plays first.</string>
     <string name="music_settings_keep_playing">Keep Music Playing</string>
     <string name="music_settings_track_transition">Track Transition</string>
     <string name="music_settings_skip_silence">Skip Silence</string>

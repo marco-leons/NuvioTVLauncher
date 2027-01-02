@@ -169,6 +169,7 @@ internal fun LiveTvSettingsContent(
     var tab by remember(jump) { mutableStateOf(jump?.destination?.livePage ?: LiveTvPage.MAIN) }
     @Suppress("NAME_SHADOWING") val page = if (hub) tab else page
     fun show(p: LiveTvPage) = page == p
+    val narrow = com.nuvio.tv.ui.components.LocalNarrowMenu.current
     val flat = page != LiveTvPage.MAIN
     /** The first section takes the focus when you come in from the list on the left (the tab row does, in a hub). */
     val firstRequester = if (hub) null else initialFocusRequester
@@ -586,7 +587,7 @@ internal fun LiveTvSettingsContent(
                         modifier = Modifier.padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm)
                     )
                     if (onDemandStatus.loading) LoadingLine(onDemandStatus.message ?: context.getString(R.string.iptv_settings_importing_movies_and_series))
-                    SettingsPart(R.string.iptv_settings_providers) {
+                    if (!movedToPage || playlists.any { it.hasVod }) SettingsPart(R.string.iptv_settings_providers) {
                         SettingsActionRow(
                             context.getString(R.string.iptv_settings_update_movies_series_now),
                             onDemandStatus.message ?: if (onDemandHas) context.getString(R.string.iptv_settings_imported_updates_once_a_day_by_itself) else context.getString(R.string.iptv_settings_nothing_imported_yet),
@@ -994,8 +995,8 @@ internal fun LiveTvSettingsContent(
                     open = "search_streams" in open,
                     onToggle = { toggle("search_streams") }
                 ) {
-                    SubHeading(context.getString(R.string.iptv_settings_search_results_order))
-                    SearchOrderList(
+                    if (!movedToPage) SubHeading(context.getString(R.string.iptv_settings_search_results_order))
+                    if (!movedToPage) SearchOrderList(
                         order = com.nuvio.tv.livetv.ui.parseSearchOrder(s.searchOrder),
                         onChange = { newOrder -> update { it.copy(searchOrder = newOrder.joinToString(",")) } }
                     )
@@ -1035,7 +1036,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Parental Controls
-            if (show(LiveTvPage.MAIN)) item(key = "parental") {
+            if (show(LiveTvPage.SAFETY) || show(LiveTvPage.MAIN) && !narrow) item(key = "parental") {
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_parental_controls),
                     summary = if (hasPin) context.getString(R.string.iptv_settings_on_1_s_locked, user.lockedGroups.size) else context.getString(R.string.playback_afr_off),
@@ -1081,7 +1082,7 @@ internal fun LiveTvSettingsContent(
             }
 
             // ------------------------------------------------------------ Reminders
-            if (show(LiveTvPage.GUIDE)) item(key = "reminders") {
+            if (show(LiveTvPage.SAFETY) || show(LiveTvPage.GUIDE) && !narrow) item(key = "reminders") {
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_reminders),
                     summary = if (user.reminders.isEmpty()) context.getString(R.string.iptv_settings_none_set) else context.getString(R.string.iptv_settings_1_s_upcoming, user.reminders.size),
@@ -1386,7 +1387,7 @@ internal fun LiveTvSettingsContent(
             // Downloads (where they save, quality): Settings › Playback › Downloads.
 
             // ------------------------------------------------------------ Help
-            if (show(LiveTvPage.MAIN)) item(key = "help") {
+            if (show(LiveTvPage.SAFETY) || show(LiveTvPage.MAIN) && !narrow) item(key = "help") {
                 val crashContext = androidx.compose.ui.platform.LocalContext.current
                 LiveSection(
                     title = context.getString(R.string.iptv_settings_help),

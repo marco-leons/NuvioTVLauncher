@@ -169,11 +169,12 @@ internal fun everythingScope(s: LiveTvSettings): SearchScope {
 internal fun MuiSearchModel.partlyPlaceholder(): String? {
     val places = searchedPlaces(settings)
     if (tab != MuiSearchTab.EVERYTHING || places.size == ALL_PLACES || places == listOf(MuiSearchTab.CATALOG)) return null
-    return stringResource(R.string.search_places_placeholder, places.map { tabName(it) }.joinToString(", "))
+    return stringResource(R.string.search_places_placeholder, places.map { searchTabName(it) }.joinToString(", "))
 }
 
+/** What a tab of Search is called. */
 @Composable
-private fun tabName(tab: String): String = when (tab) {
+internal fun searchTabName(tab: String): String = when (tab) {
     MuiSearchTab.LIVE -> stringResource(R.string.iptv_settings_live_tv)
     MuiSearchTab.ON_DEMAND -> stringResource(R.string.iptv_settings_on_demand)
     MuiSearchTab.CATALOG -> stringResource(R.string.iptv_settings_movies_series_2)
@@ -205,7 +206,7 @@ internal fun MuiSearchTabs(
     val tabs: @Composable () -> Unit = {
         model.tabs.forEachIndexed { i, t ->
             MuiTab(
-                tabName(t), selected = model.tab == t,
+                searchTabName(t), selected = model.tab == t,
                 modifier = keep.then(if (i == 0) Modifier.focusRequester(entry) else Modifier),
                 onClick = { model.setTab(t) },
             )
@@ -244,7 +245,7 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
     var placesOpen by remember { mutableStateOf(false) }
     val places = searchPlaces(s)
     val searched = searchedPlaces(s)
-    val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
+    val view = searchResultsView(s)
     PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(SettingsCategory.LIVE_TV) }) { first ->
         NuvioMenuRow(stringResource(R.string.search_sources_title), onClick = { addonsOpen = true }, modifier = Modifier.focusRequester(first))
         NuvioMenuRow(
@@ -253,20 +254,16 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
             else stringResource(R.string.search_sources_some, searched.size, places.size),
         )
         NuvioMenuRow(
-            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart),
+            stringResource(R.string.muisearch_opens_guide), value = searchTabName(guideStart),
             onClick = { model.update { it.copy(searchStartGuide = model.tabs.after(guideStart)) } },
         )
         NuvioMenuRow(
-            stringResource(R.string.muisearch_opens_on_demand), value = tabName(onDemandStart),
+            stringResource(R.string.muisearch_opens_on_demand), value = searchTabName(onDemandStart),
             onClick = { model.update { it.copy(searchStartOnDemand = model.tabs.after(onDemandStart)) } },
         )
         NuvioMenuRow(
             stringResource(R.string.muisearch_results_look),
-            value = stringResource(when (view) {
-                "posters" -> R.string.iptv_search_view_posters
-                "list" -> R.string.iptv_search_view_list
-                else -> R.string.iptv_search_view_cards
-            }),
+            value = searchViewName(view),
             onClick = { model.update { it.copy(searchResultsView = RESULT_VIEWS.after(view)) } },
         )
         PanelSwitch(stringResource(R.string.iptv_settings_preview_channels_behind_search), s.searchPreview) {
@@ -288,7 +285,7 @@ internal fun SearchPlacesMenu(s: LiveTvSettings, update: ((LiveTvSettings) -> Li
         onDismiss = onDismiss, suppressFirstKeyUp = false
     ) {
         searchPlaces(s).forEachIndexed { i, place ->
-            PanelSwitch(tabName(place), place in searched, if (i == 0) Modifier.focusRequester(first) else Modifier) {
+            PanelSwitch(searchTabName(place), place in searched, if (i == 0) Modifier.focusRequester(first) else Modifier) {
                 if (searched != listOf(place)) update { toggleSearchPlace(it, place) }
             }
         }
@@ -298,7 +295,20 @@ internal fun SearchPlacesMenu(s: LiveTvSettings, update: ((LiveTvSettings) -> Li
 /** Live TV, On Demand, Movies & Series, nuTube and Music. */
 private const val ALL_PLACES = 5
 
-private val RESULT_VIEWS = listOf("posters", "cards", "list")
+internal val RESULT_VIEWS = listOf("posters", "cards", "list")
+
+/** How Live TV's results look: one of [RESULT_VIEWS]. */
+internal fun searchResultsView(s: LiveTvSettings): String = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
+
+/** What one of [RESULT_VIEWS] is called. */
+@Composable
+internal fun searchViewName(view: String): String = stringResource(
+    when (view) {
+        "posters" -> R.string.iptv_search_view_posters
+        "list" -> R.string.iptv_search_view_list
+        else -> R.string.iptv_search_view_cards
+    }
+)
 
 /** The choice after [current], round to the first again. */
 internal fun List<String>.after(current: String): String = this[(indexOf(current) + 1) % size]

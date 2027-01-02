@@ -424,7 +424,7 @@
         <item quantity="other">%1$d hours</item>
     </plurals>
 
-    <string name="launcher_settings_subtitle">The Home button, app tiles and Now Playing.</string>
+    <string name="launcher_settings_subtitle">What the Home button on your remote opens</string>
 <string name="launcher_settings_section_home">Home Button</string>
 <string name="launcher_settings_home_button">Home Button</string>
 <string name="launcher_settings_home_works">Opens Nuvio</string>

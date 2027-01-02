@@ -214,10 +214,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                                 ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                                 ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
                             }
-                            // Beside the side menu a page is moved with the Move over its own settings, which leaves the apps.
-                            if (narrow && !com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) page(start)
+                            // Beside the side menu a page is moved with the Move over its own settings, which leaves the apps and Library.
+                            if (narrow && id != SideMenuPages.LIBRARY && !com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) page(start)
                             // There, and on an upright phone, is no room for the arrows beside the name: they stand under it.
-                            else if (upright || narrow) Column {
+                            else if (upright || narrow) Column(verticalArrangement = Arrangement.spacedBy(if (narrow) NuvioTheme.spacing.xs else 0.dp)) {
                                 page(start.fillMaxWidth())
                                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (narrow) NuvioTheme.spacing.xs else NuvioTheme.spacing.sm, Alignment.End)) { arrows() }
                             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -254,6 +254,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
                 if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
                     SettingsGroupCard(title = stringResource(R.string.iptv_settings_look)) {
+                        if (narrow) SettingsThemeRow()
                         if (depth.shows(AdvancedArea.SIDE_MENU)) {
                             val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
                             val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()

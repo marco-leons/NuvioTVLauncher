@@ -1,11 +1,16 @@
 package com.nuvio.tv.launcher
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -27,6 +32,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
@@ -46,10 +52,13 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.lerp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.LegacySidebarButton
@@ -57,6 +66,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.SIDE_BAR_INSET
 import com.nuvio.tv.SidebarNavigationItem
 import com.nuvio.tv.ui.components.LocalNarrowHint
+import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NarrowHint
 import com.nuvio.tv.ui.components.SettingSpot
 import com.nuvio.tv.ui.components.listEdgeFade
@@ -71,7 +81,7 @@ import kotlinx.coroutines.delay
 /**
  * The side menu's icons with the settings of the highlighted one beside them (see [SidebarSettingsPanel], which says what
  * those are): [settings] gets the entry, whether they have been gone into, what to highlight first then, and a way to
- * another entry. [picture] stands beside its name.
+ * another entry. An arrow at the bottom ([POP_OUT_MORE]) brings the other icons, whose settings grow over the whole screen.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -82,36 +92,66 @@ internal fun PopOut(
     onPage: (String) -> Unit,
     settings: @Composable (entry: PopOutEntry, entered: Boolean, first: FocusRequester, go: (String) -> Unit) -> Unit
 ) {
-    val all = remember(entries) { entries.filter { it.app == null } + POP_OUT_GEAR }
+    val all = remember(entries) { entries.filter { it.app == null } + POP_OUT_MORE + POP_OUT_SEARCH }
+    fun entryOf(id: String) = all.firstOrNull { it.id == id } ?: all.first()
+    fun iconOf(id: String) = entryOf(id).let { it.parent ?: it.id }
     val requesters = remember { mutableMapOf<String, FocusRequester>() }
     fun requester(id: String) = requesters.getOrPut(id) { FocusRequester() }
-    var highlighted by remember { mutableStateOf(asked) }
-    var shownId by remember { mutableStateOf(asked) }
-    val shown = all.firstOrNull { it.id == shownId } ?: all.first()
+    val start = entryOf(asked)
+    var highlighted by remember { mutableStateOf(iconOf(start.id)) }
+    var shownId by remember { mutableStateOf(start.id) }
+    val shown = entryOf(shownId)
+    var low by remember { mutableStateOf(start.low) }
+    /** The page of settings that was open in the entry shown now: its row is highlighted again. */
+    var cameFrom by remember { mutableStateOf<String?>(null) }
     var entered by remember { mutableStateOf(false) }
     var entering by remember { mutableIntStateOf(0) }
+    var toIcon by remember { mutableIntStateOf(0) }
     val first = remember(shown.id) { FocusRequester() }
     val beside = remember { FocusRequester() }
     val rtl = isRtlLayout()
 
-    fun enter(id: String) {
+    /** The other half of the icons, with [id] highlighted. */
+    fun turn(toLow: Boolean, id: String) {
+        low = toLow
         highlighted = id
         shownId = id
+        entered = false
+        toIcon++
+    }
+
+    fun enter(id: String) {
+        when (id) {
+            POP_OUT_MORE.id -> return turn(true, all.first { it.low }.id)
+            POP_OUT_LESS.id -> return turn(false, POP_OUT_MORE.id)
+        }
+        val entry = entryOf(id)
+        cameFrom = shownId.takeIf { entryOf(it).parent == entry.id }
+        low = entry.low
+        highlighted = iconOf(entry.id)
+        shownId = entry.id
         entered = true
         entering++
-        all.firstOrNull { it.id == id }?.page?.let(onPage)
+        (entry.page ?: entry.parent?.let { entryOf(it).page })?.let(onPage)
     }
 
     LaunchedEffect(asked) {
-        highlighted = asked
-        shownId = asked
-        requester(shown.id).requestFocusAfterFrames()
+        val entry = entryOf(asked)
+        low = entry.low
+        highlighted = iconOf(entry.id)
+        shownId = entry.id
+        if (entry.parent != null) { entered = true; entering++ } else toIcon++
     }
     // Passing over an icon doesn't build its settings, which would hold up the next step.
     LaunchedEffect(highlighted) {
-        if (highlighted == shownId) return@LaunchedEffect
+        if (highlighted == iconOf(shownId) || highlighted == POP_OUT_LESS.id) return@LaunchedEffect
         delay(SETTLE_MS)
+        cameFrom = null
         shownId = highlighted
+    }
+    LaunchedEffect(toIcon) {
+        if (toIcon == 0) return@LaunchedEffect
+        repeat(FOCUS_TRIES) { if (requester(highlighted).requestFocusAfterFrames()) return@LaunchedEffect }
     }
     LaunchedEffect(entering) {
         if (entering == 0) return@LaunchedEffect
@@ -121,22 +161,34 @@ internal fun PopOut(
 
     var out by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { out = true }
-    val rows = sidebarPanelWidth() - POP_OUT_ICONS
-    val away = with(LocalDensity.current) { rows.toPx() } * if (rtl) 1 else -1
+    val motion = NuvioMotion.tokens
+    val growing = motion.durations.medium
+    /** How far the settings have grown from a third of the screen to all of it. */
+    val whole by animateFloatAsState(if (shown.low) 1f else 0f, tween(growing, easing = motion.easings.emphasized), label = "popOutWhole")
+    val narrow = sidebarPanelWidth()
+    val wide = LocalConfiguration.current.screenWidthDp.dp
+    val rows = (if (shown.low) wide else narrow) - POP_OUT_ICONS
+    val away = with(LocalDensity.current) { (narrow - POP_OUT_ICONS).toPx() } * if (rtl) 1 else -1
     val corner = NuvioTheme.skin.parts.dialogCorner
-    Box(Modifier.width(sidebarPanelWidth()).fillMaxHeight()) {
+    Box(Modifier.width(if (shown.low || whole > 0f) wide else narrow).fillMaxHeight()) {
         // The panel grows out from under the icons, which stay put.
         Box(
-            Modifier.fillMaxSize()
+            Modifier
+                .layout { measurable, constraints ->
+                    val width = lerp(narrow, wide, whole).roundToPx()
+                    val panel = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+                    layout(width, panel.height) { panel.place(0, 0) }
+                }
+                .fillMaxHeight()
                 .graphicsLayer { translationX = (1f - SidebarPanelPush.share) * away; alpha = appear() }
-                .skinPanel(RoundedCornerShape(topEnd = corner, bottomEnd = corner), fill = NuvioTheme.colors.Background)
+                .skinPanel(RoundedCornerShape(topEnd = corner * (1f - whole), bottomEnd = corner * (1f - whole)), fill = NuvioTheme.colors.Background)
         )
         Column(
             Modifier.width(POP_OUT_ICONS).fillMaxHeight()
                 .graphicsLayer { alpha = appear() }
                 .settingSpot(SettingSpot.SIDE_MENU)
                 .padding(vertical = NuvioTheme.spacing.sm)
-                .focusProperties { onEnter = { requester(shown.id).requestFocus() } }
+                .focusProperties { onEnter = { requester(iconOf(shown.id)).requestFocus() } }
                 .focusGroup()
                 .onFocusChanged { if (it.hasFocus) entered = false }
                 .onPreviewKeyEvent { event ->
@@ -145,55 +197,88 @@ internal fun PopOut(
                     true
                 }
         ) {
-            val inSight = remember { BringIntoViewRequester() }
-            val growing = NuvioMotion.tokens.durations.medium
-            LaunchedEffect(Unit) { delay(growing.toLong()); inSight.bringIntoView() } // The ones above it came in and moved it down
             @Composable
             fun Icon(entry: PopOutEntry, modifier: Modifier = Modifier) = PopOutIcon(
-                entry, modern, selected = entry.id == shown.id,
+                entry, modern, selected = entry.id == iconOf(shown.id),
                 modifier.then(if (entry.app == null) Modifier.focusRequester(requester(entry.id)) else Modifier)
-                    .then(if (entry.id == shown.id) Modifier.bringIntoViewRequester(inSight) else Modifier)
                     .onFocusChanged { if (it.isFocused) highlighted = entry.id }
             ) { if (entry.app == null) enter(entry.id) }
 
-            val scroll = rememberScrollState()
-            CompositionLocalProvider(LocalBringIntoViewSpec provides rememberScrollWithRoom()) {
-                Column(Modifier.weight(1f).listEdgeFade(scroll).verticalScroll(scroll).padding(vertical = 4.dp)) {
-                    entries.forEach { entry ->
-                        key(entry.id) {
-                            AnimatedVisibility(
-                                visible = if (entry.app != null) !out else out || !entry.added,
-                                enter = expandVertically(tween(growing)) + fadeIn(tween(growing)),
-                                exit = shrinkVertically(tween(growing)) + fadeOut(tween(growing))
-                            ) { Column { if (entry.line) MenuLine(); Icon(entry); if (entry.lineBelow) MenuLine() } }
+            // The other half slides in from where its arrow points.
+            AnimatedContent(
+                low,
+                transitionSpec = {
+                    val down = if (targetState) 1 else -1
+                    (slideInVertically(tween(growing, easing = motion.easings.emphasized)) { it * down } + fadeIn(tween(growing))) togetherWith
+                        (slideOutVertically(tween(growing, easing = motion.easings.emphasized)) { -it * down } + fadeOut(tween(growing)))
+                },
+                modifier = Modifier.weight(1f).clipToBounds(),
+                label = "popOutIcons"
+            ) { half ->
+                // Back goes from the other icons to the arrow they came from.
+                androidx.activity.compose.BackHandler(enabled = half && low && !entered) { enter(POP_OUT_LESS.id) }
+                Column {
+                    val inSight = remember { BringIntoViewRequester() }
+                    LaunchedEffect(Unit) { delay(growing.toLong()); inSight.bringIntoView() } // The ones above it came in and moved it down
+                    if (half) Icon(POP_OUT_LESS)
+                    if (half) MenuLine()
+                    val scroll = rememberScrollState()
+                    CompositionLocalProvider(LocalBringIntoViewSpec provides rememberScrollWithRoom()) {
+                        Column(Modifier.weight(1f).listEdgeFade(scroll).verticalScroll(scroll).padding(vertical = NuvioTheme.spacing.xs)) {
+                            val icons = entries.filter { it.parent == null && it.low == half }
+                            icons.forEach { entry ->
+                                key(entry.id) {
+                                    AnimatedVisibility(
+                                        visible = half || if (entry.app != null) !out else out || !entry.added,
+                                        enter = expandVertically(tween(growing)) + fadeIn(tween(growing)),
+                                        exit = shrinkVertically(tween(growing)) + fadeOut(tween(growing))
+                                    ) {
+                                        Column {
+                                            if (entry.line && entry != icons.first()) MenuLine()
+                                            Icon(entry, if (entry.id == iconOf(shown.id)) Modifier.bringIntoViewRequester(inSight) else Modifier)
+                                            if (entry.lineBelow) MenuLine()
+                                        }
+                                    }
+                                }
+                            }
                         }
                     }
+                    Icon(if (half) POP_OUT_SEARCH else POP_OUT_MORE)
                 }
             }
-            Icon(POP_OUT_GEAR)
         }
-        Box(Modifier.align(Alignment.CenterEnd).width(rows).fillMaxHeight().clipToBounds()) {
+        Box(Modifier.padding(start = POP_OUT_ICONS).width(rows).fillMaxHeight().clipToBounds()) {
             Column(
                 Modifier.fillMaxSize()
-                    .graphicsLayer { translationX = (1f - SidebarPanelPush.share) * away; alpha = SidebarPanelPush.share }
+                    .graphicsLayer {
+                        translationX = (1f - SidebarPanelPush.share) * away
+                        alpha = SidebarPanelPush.share * if (shown.low) whole else 1f - whole
+                    }
                     .focusRequester(beside)
                     .focusGroup()
                     .onFocusChanged { if (it.hasFocus) entered = true }
                     .padding(top = NuvioTheme.spacing.lg, bottom = NuvioTheme.spacing.sm)
             ) {
                 key(shown.id) {
-                    // Back goes from the settings to their icon, unless one of them has a Back of its own.
-                    androidx.activity.compose.BackHandler(enabled = entered) { runCatching { requester(shown.id).requestFocus() } }
+                    // Back goes from the settings to what they came from, unless one of them has a Back of its own.
+                    androidx.activity.compose.BackHandler(enabled = entered) {
+                        shown.parent?.let(::enter) ?: runCatching { requester(shown.id).requestFocus() }
+                    }
                     val hint = remember { mutableStateOf<NarrowHint?>(null) }
                     Box(Modifier.weight(1f)) {
-                        CompositionLocalProvider(LocalNarrowHint provides hint) { settings(shown, entered, first) { enter(it) } }
+                        CompositionLocalProvider(LocalNarrowHint provides hint, LocalCameFrom provides cameFrom, LocalNarrowMenu provides !shown.low) {
+                            settings(shown, entered, first) { enter(it) }
+                        }
                     }
-                    PanelFoot(hint.value.takeIf { entered })
+                    if (!shown.low) PanelFoot(hint.value.takeIf { entered })
                 }
             }
         }
     }
 }
+
+/** The [PopOutPart] that was just open, whose row takes the highlight back; null: the first row does. */
+internal val LocalCameFrom = compositionLocalOf<String?> { null }
 
 /** What the highlighted setting does, under the settings and always as high, so they don't move. */
 @Composable
@@ -218,14 +303,14 @@ private fun MenuLine() = Box(
         .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f))
 )
 
-/** One icon, drawn by the side menu that is in use and at its full size. */
+/** One icon, drawn by the side menu that is in use: a little smaller, so that the arrow fits under them. */
 @Composable
 private fun PopOutIcon(entry: PopOutEntry, modern: Boolean, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val look = entry.look()
-    val place = modifier.padding(horizontal = SIDE_BAR_INSET, vertical = 2.dp).width(NuvioTheme.sizes.avatars.md)
+    val place = modifier.padding(horizontal = (POP_OUT_ICONS - ICON_WIDE) / 2, vertical = 2.dp).width(ICON_WIDE).height(ICON_HIGH)
     if (modern) SidebarNavigationItem(
         label = look.name, iconRes = look.iconRes, icon = look.icon, appIcon = entry.app?.appIcon, appIconGlyph = entry.app?.appIconGlyph == true,
-        isApp = entry.app != null, selected = selected, focusEnabled = entry.app == null, labelAlpha = 1f, iconScale = 1f,
+        isApp = entry.app?.appPackage != null, selected = selected, focusEnabled = entry.app == null, labelAlpha = 1f, iconScale = 1f,
         onFocusChanged = {}, modifier = place, iconOnly = true, onClick = onClick
     ) else LegacySidebarButton(
         label = look.name, iconRes = look.iconRes, icon = look.icon, selected = selected, expanded = entry.app == null,
@@ -235,6 +320,9 @@ private fun PopOutIcon(entry: PopOutEntry, modern: Boolean, selected: Boolean, m
 
 /** How wide the icons are: as the closed side menu at the screen's edge. */
 internal val POP_OUT_ICONS = NuvioTheme.sizes.avatars.md + SIDE_BAR_INSET * 2
+
+private val ICON_WIDE = 42.dp
+private val ICON_HIGH = 34.dp
 
 private const val SETTLE_MS = 180L
 private const val FOCUS_TRIES = 20

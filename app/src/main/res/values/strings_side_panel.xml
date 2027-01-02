@@ -6,7 +6,6 @@
     <string name="panel_hide_about">Take this page out of the side menu. You can put it back in Settings, under Side Menu.</string>
     <!-- Home -->
     <string name="panel_home_layout">Layout</string>
-    <string name="panel_home_rows">Rows</string>
     <string name="panel_home_backdrop">Fullscreen Backdrop</string>
     <string name="panel_home_hero">Big Banner</string>
     <string name="panel_home_labels">Poster Names</string>
@@ -35,11 +34,9 @@
     <string name="panel_note_auto_skip">No button to press</string>
     <string name="panel_note_play_direct">Skips the stream list</string>
     <!-- Home: its own rows, in short -->
-    <string name="panel_name_banner_fills_the_screen">Banner Fills the Screen</string>
     <string name="panel_name_center_the_first_row">Center the First Row</string>
     <string name="panel_name_glow_behind_posters">Glow Behind Posters</string>
     <string name="panel_name_add_on_names">Add-on Names</string>
-    <string name="panel_name_movies_or_shows_in_names">Movies or Shows in Names</string>
     <string name="panel_name_scroll_long_descriptions">Scroll Long Descriptions</string>
     <string name="panel_name_banner_catalogs">Banner Catalogs</string>
     <string name="panel_name_show_the_row">Show the Row</string>
@@ -143,7 +140,6 @@
     <!-- Groups -->
     <string name="panel_group_size">Look</string>
     <string name="panel_group_rows">Rows</string>
-    <string name="panel_group_cards">Cards on This Page</string>
     <string name="panel_home_cw_style">Card Style</string>
     <!-- Settings: a link to the page with these settings open -->
 </resources>

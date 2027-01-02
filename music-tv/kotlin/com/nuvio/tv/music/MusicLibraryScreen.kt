@@ -39,6 +39,8 @@ internal fun MusicLocalPlaylistScreen(
     onShuffle: () -> Unit,
     onDelete: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Whether Play starts it in a random order (Music's settings). */
+    shuffled: () -> Boolean = { false },
     pageArt: MusicPageArt = remember { MusicPageArt() }
 ) {
     val playing by rememberPlayingSong()
@@ -72,7 +74,7 @@ internal fun MusicLocalPlaylistScreen(
                 cover = { size -> MusicCollectionCover(size, playlist.name, url = null, mixed = songs, onArtColor = onArt) }
             ) {
                 if (songs.isNotEmpty()) {
-                    MusicPlayButtons(playFocus, onPlay = { onPlay(0) }, onShuffle = onShuffle)
+                    MusicPlayButtons(playFocus, onPlay = { if (shuffled()) onShuffle() else onPlay(0) }, onShuffle = onShuffle)
                     MusicDownloadAllButton(songs)
                 }
                 MusicRoundButton(Icons.Default.Delete, stringResource(R.string.music_p2_delete_playlist), named = true, onClick = onDelete)

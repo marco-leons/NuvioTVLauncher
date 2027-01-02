@@ -28,6 +28,7 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
@@ -47,6 +48,12 @@ internal class SearchSourcesViewModel @Inject constructor(
     ) { addons, servers, hidden ->
         SearchSourcesState(searchSources(addons.enabledAddons() + servers), hidden)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    /** The kinds of titles search leaves out. */
+    val hiddenTypes: StateFlow<Set<SearchType>> = store.hidden.map { hidden -> SearchType.entries.filter { it.key in hidden }.toSet() }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
+
+    fun toggle(type: SearchType) = change { if (type.key in it) it - type.key else it + type.key }
 
     fun toggle(source: SearchSource) = change { source.toggled(it) }
 

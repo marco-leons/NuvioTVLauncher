@@ -7,6 +7,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.PopOutPart
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 
@@ -17,7 +18,7 @@ import com.nuvio.tv.livetv.calendar.SideMenuPages
  */
 
 /**
- * A page's panel, as Settings links to it: the names in Settings of what it has ([rows]).
+ * A page's panel (or a PopOutPart), as Settings links to it: the names in Settings of what it has ([rows]).
  */
 internal class PagePanel(val page: String, val category: SettingsCategory, val rows: List<Int>)
 
@@ -36,6 +37,16 @@ internal val PAGE_PANELS = listOf(
             R.string.layout_trailer_muted, R.string.layout_trailer_continue_in_details, R.string.layout_landscape_posters,
             R.string.layout_always_show_landscape_clearlogo, R.string.layout_show_library_badge, R.string.launcher_settings_interface_size,
             R.string.launcher_settings_text_size, R.string.layout_expand_delay, R.string.layout_card_width, R.string.layout_card_radius,
+        )
+    ),
+    PagePanel(SideMenuPages.SEARCH, SettingsCategory.LIVE_TV, rows = listOf(R.string.iptv_settings_preview_channels_behind_search)),
+    PagePanel(SideMenuPages.SEARCH, SettingsCategory.CONTENT_DISCOVERY, rows = listOf(R.string.search_sources_title)),
+    PagePanel(PopOutPart.SIDEBAR.id, SettingsCategory.APPEARANCE, rows = listOf(R.string.appearance_settings_theme)),
+    PagePanel(
+        PopOutPart.NOW_PLAYING.id, SettingsCategory.DEFAULT_LAUNCHER,
+        rows = listOf(
+            R.string.launcher_settings_now_playing_card, R.string.launcher_settings_resume_after_video, R.string.launcher_settings_now_playing_controls,
+            R.string.launcher_settings_sports_scores, R.string.launcher_settings_playing_dots, R.string.launcher_settings_playing_in_menu,
         )
     ),
     PagePanel(
@@ -163,11 +174,11 @@ private val PANEL_NAMES = mapOf(
     R.string.layout_poster_labels to R.string.panel_home_labels,
     R.string.layout_overall_ratings to R.string.panel_home_ratings,
     R.string.layout_hide_unreleased to R.string.panel_home_unreleased,
-    R.string.layout_hero_landing to R.string.panel_name_banner_fills_the_screen,
+    R.string.layout_hero_landing to R.string.popout_carousel,
     R.string.layout_hero_landing_centred_row to R.string.panel_name_center_the_first_row,
     R.string.layout_classic_focus_gradient to R.string.panel_name_glow_behind_posters,
     R.string.layout_addon_name to R.string.panel_name_add_on_names,
-    R.string.layout_catalog_type to R.string.panel_name_movies_or_shows_in_names,
+    R.string.layout_catalog_type to R.string.popout_type_labels,
     R.string.layout_hero_description_auto_scroll to R.string.panel_name_scroll_long_descriptions,
     R.string.layout_hero_catalogs to R.string.panel_name_banner_catalogs,
     R.string.layout_cw_enabled to R.string.panel_name_show_the_row,
@@ -190,6 +201,7 @@ private val PANEL_NAMES = mapOf(
     R.string.layout_show_library_badge to R.string.panel_name_in_library_badge,
     R.string.layout_reset_default to R.string.panel_name_reset_posters,
     // Discover
+    R.string.search_sources_title to R.string.popout_search_addons,
     R.string.discover_country_setting to R.string.panel_discover_country,
     R.string.discover_row_because to R.string.panel_discover_because,
     R.string.discover_leave_out to R.string.panel_name_leave_out_genres,

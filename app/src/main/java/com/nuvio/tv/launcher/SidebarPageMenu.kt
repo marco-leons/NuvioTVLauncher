@@ -315,8 +315,12 @@ fun sidebarCarried(item: DrawerItem?): Modifier {
     )
 }
 
-/** The page of the menu that [route] is; Home on a screen that isn't in it. */
-private fun pageAt(route: String?): String = SidebarPageMenuRequest.pageOf(route) ?: SideMenuPages.HOME
+/** The page of the menu that [route] is; Home on a screen that isn't in it, Launcher on Library, which has no settings of its own yet. */
+private fun pageAt(route: String?): String = when (val page = SidebarPageMenuRequest.pageOf(route)) {
+    null -> SideMenuPages.HOME
+    SideMenuPages.LIBRARY -> LAUNCHER_ENTRY
+    else -> page
+}
 
 /** After each step the carried entry gets the focus back (the menu redraws in its new order). */
 @Composable

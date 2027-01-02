@@ -45,7 +45,7 @@ import kotlinx.coroutines.launch
 
 /** Settings → Launcher → Quick Settings Bar: Home's top bar ([TopBarEditor]), what shows in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
 @Composable
-internal fun LauncherClockWeatherSettings() {
+internal fun LauncherClockWeatherSettings(first: Modifier = Modifier) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val clockMode by LauncherClockFormat.mode.collectAsState()
@@ -61,7 +61,8 @@ internal fun LauncherClockWeatherSettings() {
         label = stringResource(R.string.launcher_settings_top_bar_order),
         icon = Icons.Default.SwapHoriz,
         description = stringResource(R.string.launcher_settings_top_bar_order_desc),
-        onClick = { ordering = true }
+        onClick = { ordering = true },
+        modifier = first
     )
     if (ordering) TopBarEditor(onDone = { ordering = false })
     HiddenTilesSettingsRow()

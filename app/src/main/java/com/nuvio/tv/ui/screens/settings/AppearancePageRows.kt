@@ -28,6 +28,7 @@ import com.nuvio.tv.domain.model.AppIconOption
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.ThemeChoice
+import com.nuvio.tv.launcher.LocalCameFrom
 import com.nuvio.tv.ui.theme.MyTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.theme.getFontFamily
@@ -43,20 +44,19 @@ internal enum class AppearanceDialog { MY_THEMES, FONT, LANGUAGE, APP_ICON }
 
 /** Appearance as rows for the narrow panel: what you change shows on the page beside it at once. */
 @Composable
-internal fun AppearanceRows(first: FocusRequester, viewModel: ThemeSettingsViewModel = hiltViewModel()) {
+internal fun AppearanceRows(first: FocusRequester, onEntry: (String) -> Unit, viewModel: ThemeSettingsViewModel = hiltViewModel()) {
     val s by viewModel.uiState.collectAsStateWithLifecycle()
     val appIcon by viewModel.appIconState.collectAsStateWithLifecycle()
     val send = viewModel::onEvent
     var dialog by remember { mutableStateOf<AppearanceDialog?>(null) }
     var customColors by remember { mutableStateOf(false) }
     val skins = AppSkin.entries + s.myThemes
-    @Composable
-    fun skinName(skin: ThemeChoice) = if (skin is MyTheme) skin.theme.name else (skin as AppSkin).localizedName()
+    val back = LocalCameFrom.current != null // To the row of the part that was open
 
     NarrowSettingsGroup(null) {
         NarrowSettingsChoice(
             stringResource(R.string.panel_look_theme), skins, skins.firstOrNull { it.key == s.launcherSkin.key } ?: AppSkin.CLASSIC, { skinName(it) },
-            modifier = Modifier.focusRequester(first)
+            modifier = if (back) Modifier else Modifier.focusRequester(first)
         ) { send(ThemeSettingsEvent.SelectLauncherSkin(it)) }
         NarrowSettingsChoice(
             stringResource(R.string.panel_look_color), s.availableThemes - AppTheme.CUSTOM, s.selectedTheme, { it.localizedName() },
@@ -78,6 +78,7 @@ internal fun AppearanceRows(first: FocusRequester, viewModel: ThemeSettingsViewM
         NarrowSettingsRow(stringResource(R.string.appearance_font), { dialog = AppearanceDialog.FONT }, value = s.selectedFont.displayName)
         SettingsActionRow(title = stringResource(R.string.my_themes), subtitle = null, onClick = { dialog = AppearanceDialog.MY_THEMES })
     }
+    AppearancePartsGroup(first.takeIf { back }, onEntry)
     AmbientModeSettingsCard()
     NarrowSettingsGroup(stringResource(R.string.panel_look_app)) {
         NarrowSettingsRow(stringResource(R.string.appearance_language), { dialog = AppearanceDialog.LANGUAGE }, value = appLanguageName())
@@ -85,13 +86,23 @@ internal fun AppearanceRows(first: FocusRequester, viewModel: ThemeSettingsViewM
             viewModel.onEvent(ThemeSettingsEvent.DismissAppIconFailure)
             dialog = AppearanceDialog.APP_ICON
         }, value = appIcon.selected.localizedName())
-        NarrowSettingsChoice(
-            stringResource(R.string.panel_look_settings_theme), skins, skins.firstOrNull { it.key == s.settingsSkin.key } ?: AppSkin.CLASSIC, { skinName(it) }
-        ) { send(ThemeSettingsEvent.SelectSettingsSkin(it)) }
     }
 
     if (customColors) CustomColorsDialog(viewModel) { customColors = false }
     AppearanceDialogs(dialog, viewModel) { dialog = null }
+}
+
+@Composable
+private fun skinName(skin: ThemeChoice) = if (skin is MyTheme) skin.theme.name else (skin as AppSkin).localizedName()
+
+/** The theme of the side menu's settings: with the Sidebar's own settings, which they are part of. */
+@Composable
+internal fun SettingsThemeRow(viewModel: ThemeSettingsViewModel = hiltViewModel()) {
+    val s by viewModel.uiState.collectAsStateWithLifecycle()
+    val skins = AppSkin.entries + s.myThemes
+    NarrowSettingsChoice(
+        stringResource(R.string.panel_look_settings_theme), skins, skins.firstOrNull { it.key == s.settingsSkin.key } ?: AppSkin.CLASSIC, { skinName(it) }
+    ) { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
 }
 
 /** Picks the colours of the Custom theme. */
