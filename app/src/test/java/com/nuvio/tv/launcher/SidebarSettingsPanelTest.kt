@@ -217,20 +217,23 @@ class SidebarSettingsPanelTest {
     @Test fun `the pages keep the menu's order under Launcher and Appearance, the rest is behind the arrow, and apps go away`() {
         val entries = popOutEntries(testMenu(), visible)
         assertEquals(
-            listOf("LAUNCHER", "APPEARANCE", "home", "discover", "search", "apps", "calendar", "livetv", "sports", "youtube", "music", "ondemand"),
+            listOf("LAUNCHER", "APPEARANCE", "home", "discover", "search", "apps", "calendar", "livetv", "sports", "youtube", "music"),
             entries.filter { it.app == null && !it.low && it.parent == null }.map { it.id }
         )
         assertEquals(
             listOf(
-                "SHARING", "PLAYBACK", "CONTENT_DISCOVERY", "INTEGRATION", "LAYOUT", "DEFAULT_LAUNCHER", "LAUNCHER_BUTTONS", "VPN", "recordings", "downloads"
+                "SHARING", "PLAYBACK", "CONTENT_DISCOVERY", "INTEGRATION", "LAYOUT", "LAUNCHER_BUTTONS", "VPN"
             ),
-            entries.filter { it.low }.map { it.id }.take(10)
+            entries.filter { it.low }.map { it.id }.take(7)
+        )
+        assertEquals(
+            "the pages that aren't in the menu have a group of their own", setOf("ondemand", "recordings", "downloads", "radio"), entries.filter { it.low && it.page != null }.map { it.id }.toSet()
         )
         assertEquals(listOf("ADVANCED", "ABOUT"), entries.filter { it.low }.map { it.id }.takeLast(2))
         assertTrue(entries.filter { it.app != null }.none { it.added })
         val left = visible.filter { c -> entries.none { it.id == popOutEntryOf(c) } }
         assertEquals("every part of Settings has an icon", listOf(SettingsCategory.SEARCH), left)
-        assertEquals("every page has one, but Radio is with Music and Library has none", SideMenuPages.DEFAULT_ORDER.toSet() - SideMenuPages.RADIO - SideMenuPages.LIBRARY, entries.mapNotNull { it.page }.toSet())
+        assertEquals("every page has one, but Library has none while it is in the menu", SideMenuPages.DEFAULT_ORDER.toSet() - SideMenuPages.LIBRARY, entries.mapNotNull { it.page }.toSet())
         SideMenuPages.DEFAULT_ORDER.forEach { assertTrue(it, SidebarPageMenuRequest.routeOf(it) != null) }
         show()
         compose.onAllNodesWithContentDescriptionSpotify().assertCountEquals(0)

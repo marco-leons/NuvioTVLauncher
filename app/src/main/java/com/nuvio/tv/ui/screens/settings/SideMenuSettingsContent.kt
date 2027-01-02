@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.runtime.Composable
@@ -187,6 +189,14 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
 
     val first = initialFocusRequester ?: remember { FocusRequester() }
     val narrow = com.nuvio.tv.ui.components.LocalNarrowMenu.current
+    val gearRow: @Composable () -> Unit = {
+        SettingsToggleRow(
+            title = stringResource(R.string.iptv_gear_settings),
+            subtitle = stringResource(R.string.iptv_side_menu_off_settings_leaves_the_side_menu_the_gear),
+            checked = SideMenuPages.SETTINGS !in hidden,
+            onToggle = { setHidden(SideMenuPages.SETTINGS, SideMenuPages.SETTINGS !in hidden) }
+        )
+    }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
             title = stringResource(R.string.iptv_side_menu_menu_features),
@@ -196,11 +206,28 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
         Box(Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(
                 state = list,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().then(if (narrow) Modifier.listEdgeFade(list) else Modifier),
                 contentPadding = PaddingValues(bottom = 18.dp),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
-                item(key = "pages") {
+                if (narrow) item(key = "pages") {
+                    EditSidebarRow(
+                        lines = order.map { id ->
+                            val r = rowFor(id)
+                            val app = com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)
+                            val look = if (app) null else com.nuvio.tv.launcher.pageLook(id)
+                            EditLine(
+                                id, r.title, if (look == null) Icons.Default.Apps else look.icon, r.on, iconRes = look?.iconRes, about = if (r.on) r.value.orEmpty() else "",
+                                choice = if (r.value != null) stringResource(R.string.popout_edit_choose) else null,
+                                extra = if (app) ({ com.nuvio.tv.launcher.MenuNameButton(id, pinnedPages) }) else null, onToggle = r.onClick
+                            )
+                        },
+                        modifier = Modifier.focusRequester(first),
+                        onMove = ::move,
+                        onReset = { update { it.copy(sideMenuOrder = "") } }
+                    )
+                }
+                if (!narrow) item(key = "pages") {
                     SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(touchHint(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the, R.string.phone_menu_pages_hint))) {
                         order.forEachIndexed { index, id ->
                             val start = if (index == 0) Modifier.focusRequester(first) else Modifier // Where the page opens
@@ -214,23 +241,16 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                                 ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                                 ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
                             }
-                            // Beside the side menu a page is moved with the Move over its own settings, which leaves the apps and Library.
-                            if (narrow && id != SideMenuPages.LIBRARY && !com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) page(start)
-                            // There, and on an upright phone, is no room for the arrows beside the name: they stand under it.
-                            else if (upright || narrow) Column(verticalArrangement = Arrangement.spacedBy(if (narrow) NuvioTheme.spacing.xs else 0.dp)) {
+                            // An upright phone has no room for the arrows beside the name: they stand under it.
+                            if (upright) Column {
                                 page(start.fillMaxWidth())
-                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(if (narrow) NuvioTheme.spacing.xs else NuvioTheme.spacing.sm, Alignment.End)) { arrows() }
+                                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.End)) { arrows() }
                             } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                 page(start.weight(1f))
                                 arrows()
                             }
                         }
-                        SettingsToggleRow(
-                            title = stringResource(R.string.iptv_gear_settings),
-                            subtitle = stringResource(R.string.iptv_side_menu_off_settings_leaves_the_side_menu_the_gear),
-                            checked = SideMenuPages.SETTINGS !in hidden,
-                            onToggle = { setHidden(SideMenuPages.SETTINGS, SideMenuPages.SETTINGS !in hidden) }
-                        )
+                        gearRow()
                         SettingsActionRow(
                             title = stringResource(R.string.iptv_side_menu_put_back_the_usual_order),
                             subtitle = null,
@@ -254,7 +274,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null) {
                 }
                 if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
                     SettingsGroupCard(title = stringResource(R.string.iptv_settings_look)) {
-                        if (narrow) SettingsThemeRow()
+                        if (narrow) {
+                            SettingsThemeRow()
+                            gearRow()
+                        }
                         if (depth.shows(AdvancedArea.SIDE_MENU)) {
                             val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
                             val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()

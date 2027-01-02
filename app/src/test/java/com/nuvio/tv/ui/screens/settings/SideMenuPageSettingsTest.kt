@@ -31,10 +31,12 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.launcher.LAUNCHER_ENTRY
 import com.nuvio.tv.launcher.POP_OUT_ICONS
+import com.nuvio.tv.launcher.LocalPopOutEntries
 import com.nuvio.tv.launcher.POP_OUT_MORE
 import com.nuvio.tv.launcher.PopOutFrame
 import com.nuvio.tv.launcher.PopOutPane
 import com.nuvio.tv.launcher.PopOutPart
+import com.nuvio.tv.launcher.isSettings
 import com.nuvio.tv.launcher.popOutEntries
 import com.nuvio.tv.launcher.sidebarPanelWidth
 import com.nuvio.tv.launcher.testMenu
@@ -63,13 +65,14 @@ class SideMenuPageSettingsTest {
             harness.Content {
                 PopOutFrame(onClose = {}) {
                     val settings = rememberPopOutSettings() ?: return@PopOutFrame
-                    val entry = remember { (popOutEntries(testMenu(), settings.visible) + POP_OUT_MORE).first { it.id == page } }
+                    val entries = remember { popOutEntries(testMenu(), settings.visible) + POP_OUT_MORE }
+                    val entry = remember { entries.first { it.id == page } }
                     val first = remember { FocusRequester() }
                     LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
                     val wide = if (entry.low) LocalConfiguration.current.screenWidthDp.dp else sidebarPanelWidth()
                     Box(Modifier.width(wide - POP_OUT_ICONS)) { // Without the icons, whose own test is SidebarSettingsPanelTest
-                        CompositionLocalProvider(LocalNarrowMenu provides !entry.low) {
-                            PopOutPane(entry, settings, true, first, { true }, { harness.owner }, {}, {}, {}, {}, {})
+                        CompositionLocalProvider(LocalNarrowMenu provides !entry.isSettings, LocalPopOutEntries provides entries) {
+                            PopOutPane(entry, settings, true, first, { true }, { harness.owner }, {}, {}, {}, {}, {}, {})
                         }
                     }
                 }
@@ -116,7 +119,7 @@ class SideMenuPageSettingsTest {
         compose.assertNothingCutOff { settle() }
     }
 
-    @Test fun `Launcher's fit`() = fits(LAUNCHER_ENTRY, "Now Playing")
+    @Test fun `Launcher's fit`() = fits(LAUNCHER_ENTRY, "Home Button")
     @Test fun `Quick Settings fit`() = fits(PopOutPart.QUICK_SETTINGS.id)
     @Test fun `Now Playing fits`() = fits(PopOutPart.NOW_PLAYING.id)
     @Test fun `the cards of each page fit`() = fits(PopOutPart.CARDS.id, "Library")
@@ -124,6 +127,8 @@ class SideMenuPageSettingsTest {
     @Test fun `Custom Poster Source fits`() = fits(PopOutPart.CUSTOM_POSTERS.id)
     @Test fun `Live TV's Setup fits`() = fits(PopOutPart.LIVE_SETUP.id)
     @Test fun `Live TV's Guide fits`() = fits(PopOutPart.LIVE_GUIDE.id)
+    @Test fun `Live TV's Info Panel fits`() = fits(PopOutPart.LIVE_INFO.id)
+    @Test fun `Radio's fit`() = fits(SideMenuPages.RADIO)
     @Test fun `Live TV's Watching fits`() = fits(PopOutPart.LIVE_WATCHING.id)
     @Test fun `Live TV's Home Screen fits`() = fits(PopOutPart.LIVE_HOME.id)
     @Test fun `Live TV's Parental Controls fit`() = fits(PopOutPart.LIVE_SAFETY.id, "Parental Controls")
@@ -153,7 +158,7 @@ class SideMenuPageSettingsTest {
     @Test fun `Player Interface fits`() = fitsInside(SettingsCategory.PLAYBACK, "Player Interface") {
         "Set Up for This Device" in it // Scrolled out of view above, where only a remote's Up brings it back
     }
-    @Test fun `the detail page's fit`() = fitsInside(SettingsCategory.LAYOUT, "Detail Page")
+    @Test fun `the detail page's fit`() = fits(SettingsCategory.LAYOUT)
 
     @Test fun `Account and Profiles fits`() = fits(SettingsCategory.SHARING)
     @Test fun `Playback fits`() = fits(SettingsCategory.PLAYBACK)
@@ -177,5 +182,40 @@ class SideMenuPageSettingsTest {
         compose.onNode(isFocused()).assert(hasText("Setup"))
         compose.onNode(hasText("Show Info Panel")).assertDoesNotExist()
         compose.onAllNodes(hasText("Info Panel")).assertCountEquals(1)
+    }
+
+    private fun click(text: String) {
+        compose.onAllNodes(hasText(text) and hasClickAction()).onLast().performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+    }
+
+    /** The page that opens from [row] of [entry]'s settings. */
+    private fun edits(entry: String, row: String, second: String) {
+        show(entry)
+        compose.onNode(isFocused()).assert(hasText(row))
+        click(row)
+        compose.onAllNodes(isFocused()).onLast().assert(hasText("Move"))
+        compose.onAllNodes(hasText(second)).onLast().assertIsDisplayed()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `Edit Music Home's fit`() = edits(SideMenuPages.MUSIC, "Edit Music Home", "Your Playlists")
+    @Test fun `Edit nuTube's fit`() = edits(SideMenuPages.YOUTUBE, "Edit nuTube", "Subscriptions")
+    @Test fun `Edit Sidebar's fit`() = edits(SettingsCategory.SIDE_MENU.name, "Edit Sidebar", "Apps")
+
+    @Test fun `a page is put back only after asking`() {
+        show(SideMenuPages.SEARCH)
+        compose.onNode(hasContentDescription("Reset This Page")).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.onAllNodes(isFocused()).onLast().assert(hasText("Cancel"))
+        click("Cancel")
+        compose.onNode(hasText("Reset This Page?")).assertDoesNotExist()
+    }
+
+    @Test fun `a page that isn't in the menu can be added to it, and one without settings of its own has no Reset`() {
+        show(SideMenuPages.DOWNLOADS)
+        compose.onNode(hasText("Add to Sidebar")).assertIsDisplayed()
+        compose.onNode(hasContentDescription("Hide")).assertDoesNotExist()
+        compose.onNode(hasContentDescription("Reset This Page")).assertDoesNotExist()
     }
 }

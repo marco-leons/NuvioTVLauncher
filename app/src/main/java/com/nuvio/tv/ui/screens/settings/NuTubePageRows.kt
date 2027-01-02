@@ -69,17 +69,19 @@ internal fun NuTubeSettingsGroups(advanced: Boolean) {
             value = cardSizeChoices().first { it.value == cardSize }.title,
             onClick = { pickingCardSize = true }
         )
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_settings_shown_tabs),
-            subtitle = stringResource(R.string.nutube_settings_pick_which_tabs_show_along_the_top),
-            value = stringResource(R.string.nutube_x_of_y, tabOrder.count { it.name !in hiddenTabs }, tabOrder.size),
-            onClick = { pickingTabs = true }
-        )
-        SettingsActionRow(
-            title = stringResource(R.string.nutube_settings_change_the_order),
-            subtitle = stringResource(R.string.nutube_settings_pick_a_tab_then_move_it_up_or),
-            onClick = { reordering = true }
-        )
+        if (!LocalInPopOut.current) { // There they are moved and hidden on a page of their own (EditNuTubeRow)
+            SettingsActionRow(
+                title = stringResource(R.string.nutube_settings_shown_tabs),
+                subtitle = stringResource(R.string.nutube_settings_pick_which_tabs_show_along_the_top),
+                value = stringResource(R.string.nutube_x_of_y, tabOrder.count { it.name !in hiddenTabs }, tabOrder.size),
+                onClick = { pickingTabs = true }
+            )
+            SettingsActionRow(
+                title = stringResource(R.string.nutube_settings_change_the_order),
+                subtitle = stringResource(R.string.nutube_settings_pick_a_tab_then_move_it_up_or),
+                onClick = { reordering = true }
+            )
+        }
         if (reordering) {
             // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
             OrderEditor(

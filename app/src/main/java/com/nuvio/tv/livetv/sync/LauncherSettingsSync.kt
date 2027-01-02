@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.sync
 
 import android.content.Context
 import android.content.SharedPreferences
+import com.nuvio.tv.core.profile.ActiveProfile
 import com.nuvio.tv.core.profile.ProfileManager
 import org.json.JSONArray
 import org.json.JSONObject
@@ -182,19 +183,37 @@ internal object LauncherSettingsSync {
                     else -> entry.getString("v")
                 }
                 if (current[key] == value) continue
-                when (value) {
-                    is Boolean -> edit.putBoolean(key, value)
-                    is Int -> edit.putInt(key, value)
-                    is Long -> edit.putLong(key, value)
-                    is Float -> edit.putFloat(key, value)
-                    is Set<*> -> edit.putStringSet(key, value.filterIsInstance<String>().toSet())
-                    else -> edit.putString(key, value as String)
-                }
+                put(edit, key, value)
                 changed = true
             }
             edit.commit()
         }
         if (changed) reloadStores(context)
+    }
+
+    /**
+     * Gives the settings in [files] the value listed with each, as on a new TV. Written down instead of taken away: a
+     * setting that is missing comes back from the saved copy. A profile's own file is the active one's.
+     */
+    fun reset(context: Context, files: Map<String, Map<String, Any>>) {
+        for ((name, settings) in files) {
+            val prefs = prefs(context, if (byName.getValue(name).perProfile) ActiveProfile.prefsName(name) else name)
+            val edit = prefs.edit()
+            for ((key, value) in settings) if (prefs.contains(key)) put(edit, key, value)
+            edit.apply()
+        }
+        reloadStores(context)
+    }
+
+    private fun put(edit: SharedPreferences.Editor, key: String, value: Any) {
+        when (value) {
+            is Boolean -> edit.putBoolean(key, value)
+            is Int -> edit.putInt(key, value)
+            is Long -> edit.putLong(key, value)
+            is Float -> edit.putFloat(key, value)
+            is Set<*> -> edit.putStringSet(key, value.filterIsInstance<String>().toSet())
+            else -> edit.putString(key, value as String)
+        }
     }
 
     /** The stores that read their file once and keep it in memory. */

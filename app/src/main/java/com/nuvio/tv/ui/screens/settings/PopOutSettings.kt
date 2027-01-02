@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.LocalContext
@@ -20,9 +21,11 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.nuvio.tv.R
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.launcher.LAUNCHER_ENTRY
+import com.nuvio.tv.launcher.POP_OUT_FIND
 import com.nuvio.tv.launcher.POP_OUT_MORE
 import com.nuvio.tv.launcher.PopOutEntry
 import com.nuvio.tv.launcher.ScrollingRows
@@ -58,6 +61,9 @@ internal fun rememberPopOutSettings(experience: ExperienceModeSettingsViewModel 
 
 private val UNKNOWN: Any = Any()
 
+/** These are the settings that come out of the side menu, where some have a page of their own that Settings folds away. */
+internal val LocalInPopOut = staticCompositionLocalOf { false }
+
 /**
  * Every setting of one [entry] of the side menu. A page's own rows come first ([SideMenuPageSettings]) and what else
  * Settings has for it under them, drawn small (LocalNarrowMenu); behind the arrow are the pages of Settings as they are. [entered]: they have
@@ -73,7 +79,7 @@ internal fun PopOutSettings(
     onEntry: (String) -> Unit,
     onOpen: (go: (NavHostController) -> Unit) -> Unit,
     onLeave: (then: () -> Unit) -> Unit
-) = CompositionLocalProvider(LocalSettingsDepth provides state.depth, LocalSettingsSearchJump provides state.search.jump) {
+) = CompositionLocalProvider(LocalSettingsDepth provides state.depth, LocalSettingsSearchJump provides state.search.jump, LocalInPopOut provides true) {
     val sharing by SharingLaunch.pending.collectAsStateWithLifecycle()
     LaunchedEffect(sharing) { if (sharing != null && entry.category != SettingsCategory.SHARING) onEntry(SettingsCategory.SHARING.name) }
     val page = entry.page
@@ -85,9 +91,11 @@ internal fun PopOutSettings(
     when {
         entry.part != null -> PopOutPartSettings(entry.part, first)
         entry.id == LAUNCHER_ENTRY -> ScrollingRows { NarrowSettingsGroup(null) { PopOutPartRows(LAUNCHER_ENTRY, first, onEntry) } }
-        entry.id == POP_OUT_MORE.id -> PopOutMorePreview(state.visible)
-        page == SideMenuPages.RECORDINGS -> LiveTvSettingsContent(page = LiveTvPage.RECORDINGS, initialFocusRequester = first)
-        page == SideMenuPages.DOWNLOADS -> DownloadsSettingsPage(first)
+        entry.id == POP_OUT_MORE.id -> PopOutMorePreview()
+        entry.id == POP_OUT_FIND.id -> PopOutNote(R.string.popout_find_about)
+        page == SideMenuPages.LIBRARY -> PopOutNote(R.string.popout_library_none)
+        page == SideMenuPages.RADIO -> PopOutNote(R.string.popout_radio_none)
+        page == SideMenuPages.RECORDINGS -> LivePart(LiveTvPage.RECORDINGS, first)
         page != null -> ScrollingRows { room ->
             val account = remember { FocusRequester() }
             SideMenuPageSettings(page, first, pageOwner, onOpen = { route -> onOpen { it.navigate(route) { launchSingleTop = true } } }, onAccount = { runCatching { account.requestFocus() } }, onEntry = onEntry, onLeave = onLeave)
@@ -95,9 +103,8 @@ internal fun PopOutSettings(
             if (category != null) Box(Modifier.fillMaxWidth().height(room - NuvioTheme.spacing.xl)) { Category(account.takeIf { page == SideMenuPages.YOUTUBE }) }
         }
         category == SettingsCategory.APPEARANCE -> ScrollingRows { AppearanceRows(first, onEntry) }
-        // Home has the rest of Layout, Launcher the rest of Default Launcher
+        // Home and Appearance have the rest of Layout
         category == SettingsCategory.LAYOUT -> LayoutSettingsContent(initialFocusRequester = first, only = listOf(LayoutSection.DETAIL_PAGE, LayoutSection.STREAMS))
-        category == SettingsCategory.DEFAULT_LAUNCHER -> DefaultLauncherSettingsContent(first, homeButton = true)
         else -> Category(first.takeIf { entered })
     }
 }

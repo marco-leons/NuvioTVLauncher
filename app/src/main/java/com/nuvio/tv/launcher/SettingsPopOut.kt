@@ -92,16 +92,16 @@ internal fun PopOut(
     onPage: (String) -> Unit,
     settings: @Composable (entry: PopOutEntry, entered: Boolean, first: FocusRequester, go: (String) -> Unit) -> Unit
 ) {
-    val all = remember(entries) { entries.filter { it.app == null } + POP_OUT_MORE + POP_OUT_SEARCH }
+    val all = remember(entries) { entries.filter { it.app == null } + POP_OUT_MORE + POP_OUT_FIND + POP_OUT_SEARCH }
     fun entryOf(id: String) = all.firstOrNull { it.id == id } ?: all.first()
-    fun iconOf(id: String) = entryOf(id).let { it.parent ?: it.id }
     val requesters = remember { mutableMapOf<String, FocusRequester>() }
     fun requester(id: String) = requesters.getOrPut(id) { FocusRequester() }
     val start = entryOf(asked)
-    var highlighted by remember { mutableStateOf(iconOf(start.id)) }
     var shownId by remember { mutableStateOf(start.id) }
     val shown = entryOf(shownId)
     var low by remember { mutableStateOf(start.low) }
+    fun iconOf(id: String) = if (id == POP_OUT_SEARCH.id && !low) POP_OUT_FIND.id else entryOf(id).let { it.parent ?: it.id }
+    var highlighted by remember { mutableStateOf(iconOf(start.id)) }
     /** The page of settings that was open in the entry shown now: its row is highlighted again. */
     var cameFrom by remember { mutableStateOf<String?>(null) }
     var entered by remember { mutableStateOf(false) }
@@ -125,14 +125,14 @@ internal fun PopOut(
             POP_OUT_MORE.id -> return turn(true, all.first { it.low }.id)
             POP_OUT_LESS.id -> return turn(false, POP_OUT_MORE.id)
         }
-        val entry = entryOf(id)
+        val entry = if (id == POP_OUT_FIND.id) POP_OUT_SEARCH else entryOf(id)
         cameFrom = shownId.takeIf { entryOf(it).parent == entry.id }
-        low = entry.low
+        if (entry.id != POP_OUT_SEARCH.id) low = entry.low // It is at the bottom of both halves
         highlighted = iconOf(entry.id)
         shownId = entry.id
         entered = true
         entering++
-        (entry.page ?: entry.parent?.let { entryOf(it).page })?.let(onPage)
+        if (!entry.low) (entry.page ?: entry.parent?.let { entryOf(it).page })?.let(onPage)
     }
 
     LaunchedEffect(asked) {
@@ -141,6 +141,11 @@ internal fun PopOut(
         highlighted = iconOf(entry.id)
         shownId = entry.id
         if (entry.parent != null) { entered = true; entering++ } else toIcon++
+    }
+    // A page that was just put in the menu, or taken off it, is on the other half now.
+    LaunchedEffect(entries) {
+        if (shown.id == POP_OUT_SEARCH.id || shown.low == low) return@LaunchedEffect
+        turn(shown.low, iconOf(shown.id))
     }
     // Passing over an icon doesn't build its settings, which would hold up the next step.
     LaunchedEffect(highlighted) {
@@ -243,7 +248,8 @@ internal fun PopOut(
                             }
                         }
                     }
-                    Icon(if (half) POP_OUT_SEARCH else POP_OUT_MORE)
+                    Icon(if (half) POP_OUT_SEARCH else POP_OUT_FIND)
+                    if (!half) Icon(POP_OUT_MORE)
                 }
             }
         }
@@ -262,15 +268,16 @@ internal fun PopOut(
                 key(shown.id) {
                     // Back goes from the settings to what they came from, unless one of them has a Back of its own.
                     androidx.activity.compose.BackHandler(enabled = entered) {
-                        shown.parent?.let(::enter) ?: runCatching { requester(shown.id).requestFocus() }
+                        if (iconOf(shown.id) == POP_OUT_FIND.id) turn(false, POP_OUT_FIND.id)
+                        else shown.parent?.let(::enter) ?: runCatching { requester(shown.id).requestFocus() }
                     }
                     val hint = remember { mutableStateOf<NarrowHint?>(null) }
                     Box(Modifier.weight(1f)) {
-                        CompositionLocalProvider(LocalNarrowHint provides hint, LocalCameFrom provides cameFrom, LocalNarrowMenu provides !shown.low) {
+                        CompositionLocalProvider(LocalNarrowHint provides hint, LocalCameFrom provides cameFrom, LocalNarrowMenu provides !shown.isSettings, LocalPopOutEntries provides entries) {
                             settings(shown, entered, first) { enter(it) }
                         }
                     }
-                    if (!shown.low) PanelFoot(hint.value.takeIf { entered })
+                    if (!shown.isSettings) PanelFoot(hint.value.takeIf { entered })
                 }
             }
         }
@@ -279,6 +286,9 @@ internal fun PopOut(
 
 /** The [PopOutPart] that was just open, whose row takes the highlight back; null: the first row does. */
 internal val LocalCameFrom = compositionLocalOf<String?> { null }
+
+/** Everything that has an icon or a page here ([popOutEntries]). */
+internal val LocalPopOutEntries = compositionLocalOf<List<PopOutEntry>> { emptyList() }
 
 /** What the highlighted setting does, under the settings and always as high, so they don't move. */
 @Composable

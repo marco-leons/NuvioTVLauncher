@@ -41,7 +41,10 @@ internal enum class PlaybackSection(
     PLAYER(R.string.playback_section_player_title, R.string.playback_section_player_title_desc, Icons.Default.SmartDisplay),
     VIDEO(R.string.video_section, R.string.playback_section_video_desc, Icons.Default.VideoSettings),
     BUFFER_NETWORK(R.string.playback_section_buffer_network, R.string.playback_section_buffer_network_desc, Icons.Default.NetworkCheck),
-    P2P(R.string.settings_p2p_title, R.string.settings_p2p_subtitle, Icons.Default.Hub)
+    P2P(R.string.settings_p2p_title, R.string.settings_p2p_subtitle, Icons.Default.Hub);
+
+    /** Hardly anyone needs it unless something plays badly. */
+    val technical: Boolean get() = this >= PLAYER || this == SEEK_THUMBNAILS
 }
 
 internal fun visiblePlaybackSections(settings: PlayerSettings): List<PlaybackSection> =

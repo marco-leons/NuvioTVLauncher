@@ -426,8 +426,8 @@ shared helpers: `docs/HELPERS.md`.
 - `PipWindowHost.kt`: PipWindowHost(), PipFrame(), PipSizeSettingRow()
 - `RecommendedSetup.kt`: RecommendedSetup
 - `SettingsCategoryLaunch.kt`: SettingsCategoryLaunch
-- `SettingsPopOut.kt`: PopOut(), LocalCameFrom, POP_OUT_ICONS
-- `SettingsPopOutEntries.kt`: PopOutEntry, PopOutPart, LAUNCHER_ENTRY, popOutEntryOf(), popOutEntries(), popOutEntryAt(), POP_OUT_MORE, POP_OUT_LESS, POP_OUT_SEARCH, PopOutLook, +1
+- `SettingsPopOut.kt`: PopOut(), LocalCameFrom, LocalPopOutEntries, POP_OUT_ICONS
+- `SettingsPopOutEntries.kt`: PopOutEntry, isSettings, PopOutPart, LAUNCHER_ENTRY, popOutEntryOf(), popOutEntries(), popOutEntryAt(), POP_OUT_MORE, POP_OUT_LESS, POP_OUT_FIND, +4
 - `SherpaRuntime.kt`: SherpaRuntime
 - `SidebarPageMenu.kt`: SidebarPageMenuRequest, SidebarPageMenu(), sidebarCarried(), SidebarCarriedFocus()
 - `SidebarSettingsPanel.kt`: SidebarPanelPush, sidebarPanelWidth(), besidePanel(), SidebarSettingsPanel(), PopOutPane(), PopOutFrame(), PanelTitle(), ScrollingRows(), rememberScrollWithRoom()
@@ -790,7 +790,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EditHomeArrival.kt`: RowsArrival, rememberRowsArrival()
 - `EditHomeParts.kt`: RowActions, RowMenu(), ShuffleRowMenu(), CombineRowMenu(), EditHomeMore(), RenameRowDialog(), SortName, SortAppsPage(), SortNames()
 - `EditHomeRow.kt`: EditRowState, EditHomeRow(), RowPictures(), icon, rowIcon(), NewRowSpot()
-- `EditHomeScreen.kt`: EditHomeScreen()
+- `EditHomeScreen.kt`: EditHomeScreen(), KeyHints()
 - `EditHomeViewModel.kt`: ROW_PICTURES, RowOffer, EditHomeViewModel, name, canRemove, canRename
 - `EditHomeWayIn.kt`: LocalEditHome, EditHomeMenuRow(), EditHomeOnHome(), EditHomeStart
 
@@ -1106,6 +1106,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), NowPlayingRows(), TILE_STYLES, label(), PageRow(), PageChoice()
 - `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverHomeGroup(), DiscoverTuneGroup(), DiscoverRatingGroup(), DiscoverThumbsPage()
+- `EditListPage.kt`: EditLine, EditListPage(), EditListContent()
+- `EditListRows.kt`: EditPageRow(), EditMusicHomeRow(), EditNuTubeRow(), EditSidebarRow()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
@@ -1113,7 +1115,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
 - `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
-- `LiveTvPageRows.kt`: LiveTvGuideLayoutRows(), LiveTvWatchingRows(), LiveTvRecordingRows(), LiveTvBrowsingRows()
+- `LiveTvPageRows.kt`: LiveTvGuideLayoutRows(), LiveTvInfoPanelRows(), LiveTvWatchingRows(), LiveTvRecordingRows(), LiveTvBrowsingRows()
 - `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow()
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +1
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
@@ -1126,12 +1128,14 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePageRows.kt`: NuTubeSettingsGroups()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings(), OwnCardRows(), pageName()
+- `PageDefaults.kt`: PageDefaults
 - `PagePanelLinks.kt`: PagePanel, PAGE_PANELS, panelOf(), RowsOnPages, LocalRowsOnPages, rowsOnPages(), rowsOnPanel(), movedToPage(), rowOnPage()
+- `PageReset.kt`: PageResetViewModel, PageResetScope(), PageResetDialog()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), PanelRow(), SportsRows(), NuTubePanel(), +11
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
-- `PopOutParts.kt`: PopOutPartRows(), AppearancePartsGroup(), PopOutPartSettings(), EditHomeRow(), PopOutMorePreview(), DownloadsSettingsPage()
-- `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), PopOutSettings(), PopOutPicture()
+- `PopOutParts.kt`: PopOutPartRows(), AppearancePartsGroup(), PopOutPartSettings(), LivePart(), PopOutMorePreview(), PopOutNote()
+- `PopOutSettings.kt`: PopOutState, rememberPopOutSettings(), LocalInPopOut, PopOutSettings(), PopOutPicture()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `RowIcons.kt`: LocalRowIcons, rememberRowIcons(), rowIcon()
 - `SearchPageSettings.kt`: SearchSettingsGroups()

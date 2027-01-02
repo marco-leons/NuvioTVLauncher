@@ -112,7 +112,7 @@ internal fun LayoutSettingsContent(
     ) {
         SettingsDetailHeader(
             // A phone shows one title: the name the page has in the list, beside the back arrow
-            title = stringResource(if (only != null) R.string.layout_section_detail else if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
+            title = stringResource(if (only != null) R.string.popout_title_pages else if (com.nuvio.tv.mobile.rememberIsMobileView()) R.string.settings_layout else R.string.layout_title),
             subtitle = stringResource(if (only != null) R.string.layout_section_detail_desc else R.string.layout_subtitle)
         )
 

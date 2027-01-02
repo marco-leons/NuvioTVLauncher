@@ -80,10 +80,10 @@ internal val PAGE_PANELS = listOf(
     PagePanel(
         SideMenuPages.LIVE_TV, SettingsCategory.LIVE_TV,
         rows = listOf(
-            R.string.mui_set_open_tab, R.string.iptv_settings_modern_size, R.string.iptv_settings_show_info_panel,
+            R.string.mui_set_open_tab, R.string.iptv_settings_modern_size,
             R.string.iptv_settings_show_preview_window, R.string.iptv_settings_play_last_channel_in_the_preview, R.string.home_live_keep,
             R.string.iptv_settings_modern_full_bar, R.string.iptv_settings_modern_flags, R.string.iptv_settings_smaller_info_panel_preview,
-            R.string.iptv_settings_show_posters, R.string.iptv_settings_show_playlist_name_in_info_panel, R.string.iptv_settings_show_channel_names,
+            R.string.iptv_settings_show_posters, R.string.iptv_settings_show_channel_names,
             R.string.iptv_settings_detailed_guide_rows, R.string.iptv_settings_two_line_channel_names, R.string.iptv_settings_show_channel_numbers,
             R.string.iptv_settings_show_channel_logos, R.string.iptv_settings_outline_the_playing_channel,
             R.string.iptv_settings_show_times_in_the_guide, R.string.iptv_settings_show_episode_numbers, R.string.iptv_settings_show_the_now_line,
@@ -95,7 +95,13 @@ internal val PAGE_PANELS = listOf(
             R.string.iptv_settings_overlay_keep_list_open_when_changing_channel,
             R.string.iptv_settings_overlay_show_schedule_and_details_beside_the_list, R.string.iptv_settings_channel_up_down_moves_within,
             R.string.iptv_settings_channel_surfing_browse_before_switching, R.string.iptv_settings_reverse_channel_up_down,
-            R.string.iptv_settings_play_bar_background, R.string.iptv_settings_info_bar_stays_for, R.string.iptv_settings_show_channel_name_logo,
+            R.string.iptv_settings_play_bar_background, R.string.iptv_settings_info_bar_stays_for,
+        )
+    ),
+    PagePanel(
+        PopOutPart.LIVE_INFO.id, SettingsCategory.LIVE_TV,
+        rows = listOf(
+            R.string.iptv_settings_show_info_panel, R.string.iptv_settings_show_playlist_name_in_info_panel, R.string.iptv_settings_show_channel_name_logo,
             R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_show_title, R.string.iptv_settings_show_start_end_time,
             R.string.iptv_settings_show_time_left, R.string.iptv_settings_show_category, R.string.iptv_settings_show_progress_bar,
             R.string.iptv_settings_show_description,

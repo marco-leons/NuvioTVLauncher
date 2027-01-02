@@ -32,7 +32,7 @@ object NuTubeStillWatching {
 
     /** The choices in Settings, in hours; 0 never asks. */
     val choices = listOf(0, 1, 2, 3, 4)
-    private const val DEFAULT_HOURS = 2
+    internal const val DEFAULT_HOURS = 2
 
     private fun prefs(context: Context) =
         context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)

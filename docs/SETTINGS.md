@@ -69,11 +69,17 @@ The side menu's icons are the contents of Settings (`SettingsPopOutEntries.kt`):
 
 - **Launcher** and **Appearance** first, then your pages in your own order. Their settings are a third of the screen wide
   and stand beside the page. Icons are a little smaller than the menu's own, so an arrow fits under them.
-- **The arrow** brings the other icons, for what isn't about a page you can see: accounts, playback, integrations, the
-  Home button, VPN and so on, and the pages Recordings and Downloads. Those settings have the whole screen and look as
-  Settings always did. Search Settings is the last icon there.
+- Only pages that are in the side menu have an icon there.
+- **The arrow** brings the other icons, for what isn't about a page you can see: accounts, playback, integrations, VPN
+  and so on. Those settings have the whole screen and look as Settings always did. The pages that aren't in the menu are
+  a group of their own there, each with Add to Sidebar.
+- Search Settings is an icon above the arrow and the last one behind it.
 - A page of settings without an icon is a `PopOutPart`: a row in Launcher, Appearance or Live TV opens it, Back goes to
   that row. Such rows come **first** on a page that has settings of its own, never under them.
+- What is moved, shown and hidden has one page over the whole screen (`EditListPage`), and one row in the theme's color at
+  the top that opens it: Edit Home, Edit Music Home, Edit nuTube, Edit Sidebar.
+- **Reset This Page** is the round button at a page's top, and asks first. What it puts back is in `PageDefaults.kt`: add a
+  new setting of a page there. What someone made or filled in (accounts, lists, rows, a PIN) is never put back.
 - A page's own cards are in Appearance, under Cards on Each Page. Everything about Search is on Search.
 
 ## The sidebar with an arrow, and why
@@ -90,6 +96,15 @@ The side menu's icons are the contents of Settings (`SettingsPopOutEntries.kt`):
 | Library has no settings until the page itself is redone. Its place in the menu is in Launcher, Sidebar | Asked for. All it had were two rows about its cards. |
 | Settings Theme is in Launcher, Sidebar | Asked for. The settings are part of the sidebar. |
 | Music: Shuffle Playlists Automatically and Shuffle Albums Automatically | Asked for. |
+| Above the arrow are only the pages in the menu, with Launcher and Appearance. The others have a group behind it, with Add to Sidebar | Asked for. |
+| Live TV's Info Panel has a page of its own | Ten switches about one panel stood in the middle of the guide's. |
+| Detail Page and Streams are one icon, Title Pages | Two icons for what you see after picking one title. |
+| Sidebar and Quick Settings are only in Launcher, and where downloads are kept only in Downloads | Two ways to one place looked like two settings. |
+| Playback starts with subtitles, audio and what plays next; the technical sections are folded under Advanced | Most people never need a buffer or a decoder. |
+| The Home button is in Launcher, App Language in Appearance | Where you would look first. |
+| Search Settings has an icon above the arrow too | It was the last of all icons. |
+| Edit Music Home, Edit nuTube and Edit Sidebar work as Edit Home | One way to move and hide things. |
+| Reset This Page | To try things without having to remember how they were. |
 
 ## What changed in 1.3.0-beta.3, and why
 

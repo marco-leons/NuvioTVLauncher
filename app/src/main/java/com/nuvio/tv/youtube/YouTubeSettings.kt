@@ -61,6 +61,16 @@ object YouTubeSettings {
     /** Settings Sync wrote this from another TV: Home's nuTube row is built again (the rest is read fresh each time). */
     fun reload() { _homeRowChanges.value = _homeRowChanges.value + 1 }
 
+    /** What each setting is before anyone changes it, for "Reset This Page". Your tabs, playlists, and hidden words and channels aren't in it. */
+    internal fun newTvChoices(): Map<String, Any> = mapOf(
+        KEY_SPONSORBLOCK to true, KEY_CATEGORIES to defaultCategories, KEY_SPONSOR_NOTICE to true, KEY_SPONSOR_ASK to false, KEY_QUALITY to 0,
+        KEY_AUTOPLAY to true, KEY_KEEP_ON_BACK to false, KEY_HIDE_SHORTS to false, KEY_HIDE_WATCHED to false, KEY_HIDE_UPCOMING to true,
+        KEY_REMEMBER_TAB to true, KEY_SPEED to 1f, KEY_VOLUME_OFFSET_DB to 0, KEY_DEARROW_TITLES to true, KEY_DEARROW_THUMBS to true, KEY_CODEC to "auto",
+        KEY_AUDIO_PREFERENCE to AUDIO_AUTO, KEY_COMPATIBILITY to COMPATIBILITY_AUTO, KEY_AUTO_SUBTITLES to true, KEY_CARD_SIZE to 0, KEY_PREVIEW_SOUND to false,
+        KEY_VIDEO_PREVIEWS to !(PerformanceMode.smallBox || com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier),
+        KEY_CONTENT_REGION to "", KEY_CONTINUE_WATCHING_HOME to false
+    )
+
     fun continueWatchingOnHome(context: Context) =
         prefs(context).getBoolean(KEY_CONTINUE_WATCHING_HOME, false)
 

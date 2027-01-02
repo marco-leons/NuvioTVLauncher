@@ -227,6 +227,25 @@ fun SidebarPageMenu(navController: NavHostController) {
         LiveTvNotice.show(context.getString(R.string.sidebar_page_hidden_notice, SideMenuPages.NAMES[id] ?: id))
     }
 
+    /** Puts a page in the menu, turning its feature on if it was off. */
+    fun add(id: String) {
+        when (id) {
+            SideMenuPages.DISCOVER -> scope.launch { layout.setDiscoverLocation(DiscoverLocation.IN_SIDEBAR) }
+            SideMenuPages.LIVE_TV -> update { it.copy(showInSidebar = true) }
+            SideMenuPages.SPORTS -> sports.updateSettings { it.copy(showInSidebar = true) }
+            SideMenuPages.ON_DEMAND -> {
+                update { it.copy(onDemandEnabled = true, onDemandInSidebar = true) }
+                // The menu has it once there is something to watch
+                if (!entry.onDemandRepository().hasContent.value) return LiveTvNotice.show(context.getString(R.string.popout_add_on_demand_notice))
+            }
+            SideMenuPages.RECORDINGS -> update { it.copy(recordingsInSidebar = true) }
+            else -> update {
+                it.copy(sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, id, false), calendarInMenu = it.calendarInMenu || id == SideMenuPages.CALENDAR)
+            }
+        }
+        LiveTvNotice.show(context.getString(R.string.popout_added_notice, SideMenuPages.NAMES[id] ?: id))
+    }
+
     // A screen opened from the settings: Back from it lands in them again.
     val current by navController.currentBackStackEntryAsState()
     var cameFrom by remember { mutableStateOf<Pair<String, String>?>(null) } // The page under them, and the entry
@@ -258,6 +277,7 @@ fun SidebarPageMenu(navController: NavHostController) {
                 SidebarPageMenuRequest.close()
                 hide(it)
             },
+            onAdd = ::add,
             onOpen = { entry, go ->
                 SidebarPageMenuRequest.close()
                 val page = navController.currentBackStackEntry?.id

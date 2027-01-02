@@ -143,6 +143,7 @@ internal class SettingsScreenHarness(
                 areas.value = if (secondArg()) areas.value + firstArg<AdvancedArea>() else areas.value - firstArg<AdvancedArea>()
             }
         })
+        put(mockk<PageResetViewModel>(relaxed = true))
         put(mockk<PartyViewModel>(relaxed = true) { every { party.available } returns MutableStateFlow(false) })
         put(mockk<ThemeSettingsViewModel>(relaxed = true) {
             every { uiState } returns MutableStateFlow(

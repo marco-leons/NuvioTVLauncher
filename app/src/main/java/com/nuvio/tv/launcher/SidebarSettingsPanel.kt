@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.runtime.Composable
@@ -29,6 +31,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -67,12 +70,14 @@ import com.nuvio.tv.ui.components.LIST_TOP_FADE
 import com.nuvio.tv.ui.components.LocalNarrowHint
 import com.nuvio.tv.ui.components.LocalNarrowMenu
 import com.nuvio.tv.ui.components.NarrowHint
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.SettingSpotlightEffect
 import com.nuvio.tv.ui.components.StillWindow
 import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.screens.settings.LocalRowIcons
+import com.nuvio.tv.ui.screens.settings.PageResetScope
 import com.nuvio.tv.ui.screens.settings.PopOutPicture
 import com.nuvio.tv.ui.screens.settings.PopOutSettings
 import com.nuvio.tv.ui.screens.settings.PopOutState
@@ -133,6 +138,7 @@ internal fun SidebarSettingsPanel(
     onPage: (String) -> Unit,
     onMove: (String) -> Unit,
     onHide: (String) -> Unit,
+    onAdd: (String) -> Unit,
     onOpen: (entry: String, go: (NavHostController) -> Unit) -> Unit,
     onClose: () -> Unit
 ) = PopOutFrame(onClose) { leave ->
@@ -143,7 +149,7 @@ internal fun SidebarSettingsPanel(
         ) { entry, entered, first, go ->
             SettingsLockGate(onCancel = { leave(onClose) }) {
                 PopOutPane(
-                    entry, settings, entered, first, canMove, pageOwner, onMove = { leave { onMove(it) } }, onHide = { leave { onHide(it) } },
+                    entry, settings, entered, first, canMove, pageOwner, onMove = { leave { onMove(it) } }, onHide = { leave { onHide(it) } }, onAdd = onAdd,
                     onEntry = { go(popOutEntryAt(it)) }, onOpen = { open -> leave { onOpen(entry.id, open) } }, onLeave = { then -> leave { onClose(); then() } }
                 )
             }
@@ -151,7 +157,7 @@ internal fun SidebarSettingsPanel(
     }
 }
 
-/** The settings of one [entry] under its name, with Move and Hide beside that if it is a page in the menu. */
+/** The settings of one [entry] under its name, and beside that what can be done with a page: Move and Hide in the menu, or Add to it, and Reset. */
 @Composable
 internal fun PopOutPane(
     entry: PopOutEntry,
@@ -162,32 +168,43 @@ internal fun PopOutPane(
     pageOwner: (String) -> ViewModelStoreOwner?,
     onMove: (String) -> Unit,
     onHide: (String) -> Unit,
+    onAdd: (String) -> Unit,
     onEntry: (String) -> Unit,
     onOpen: (go: (NavHostController) -> Unit) -> Unit,
     onLeave: (then: () -> Unit) -> Unit
 ) = Column(Modifier.fillMaxSize()) {
     val page = entry.page
-    val buttons: @Composable () -> Unit = {
-        if (page != null && !entry.added) {
-            TitleButton(Icons.Default.SwapVert, stringResource(R.string.app_action_move), stringResource(R.string.panel_move_about), canMove(page)) { onMove(page) }
-            TitleButton(Icons.Default.VisibilityOff, stringResource(R.string.panel_hide), stringResource(R.string.panel_hide_about)) { onHide(page) }
+    val settingsOf: @Composable () -> Unit = { PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave) }
+    // A page of Settings has its own name on top.
+    if (entry.isSettings) return@Column Box(Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.xl)) {
+        PageResetScope(entry.id) { reset, times ->
+            key(times) { settingsOf() }
+            if (reset != null) Box(Modifier.align(Alignment.TopEnd).padding(top = NuvioTheme.spacing.xs)) { ResetButton(reset) }
         }
     }
-    // Over the whole screen it is a page of Settings, which has its own name on top.
-    if (entry.low) return@Column Box(Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.xl)) {
-        PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave)
-        Row(Modifier.align(Alignment.TopEnd), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) { buttons() }
+    PageResetScope(entry.id) { reset, times ->
+        Row(
+            Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.xs, end = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+        ) {
+            Box(Modifier.weight(1f)) { PanelTitle(entry.look().name) }
+            PopOutPicture(entry)
+            if (page != null && !entry.added) {
+                TitleButton(Icons.Default.SwapVert, stringResource(R.string.app_action_move), stringResource(R.string.panel_move_about), canMove(page)) { onMove(page) }
+                TitleButton(Icons.Default.VisibilityOff, stringResource(R.string.panel_hide), stringResource(R.string.panel_hide_about)) { onHide(page) }
+            } else if (page != null) NuvioActionButton(stringResource(R.string.popout_add_page), { onAdd(page) }, icon = Icons.Default.Add, primary = true)
+            if (reset != null) ResetButton(reset)
+        }
+        Box(Modifier.weight(1f).then(if (entry.low) Modifier.fillMaxWidth(WIDE_ROWS) else Modifier)) { key(times) { settingsOf() } }
     }
-    Row(
-        Modifier.fillMaxWidth().padding(end = NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-    ) {
-        Box(Modifier.weight(1f)) { PanelTitle(entry.look().name) }
-        PopOutPicture(entry)
-        buttons()
-    }
-    Box(Modifier.weight(1f)) { PopOutSettings(entry, settings, entered, first, page?.let(pageOwner), onEntry, onOpen, onLeave) }
 }
+
+/** How much of the whole screen the rows of a page take there: any wider and a row's value is far from its name. */
+private const val WIDE_ROWS = 0.62f
+
+@Composable
+private fun ResetButton(onReset: () -> Unit) =
+    TitleButton(Icons.Default.RestartAlt, stringResource(R.string.popout_reset), stringResource(R.string.popout_reset_about), onClick = onReset)
 
 /** What the panel's settings load goes away with it, instead of staying as long as the app. */
 @Composable

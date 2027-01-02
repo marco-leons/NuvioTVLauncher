@@ -90,10 +90,15 @@ internal fun SideMenuPageSettings(
                 )
             }
         }
+        SideMenuPages.DOWNLOADS -> {
+            NarrowSettingsGroup(null) { DownloadsRows(first) }
+            NarrowSettingsGroup(null) { DownloadsSettingsSection() }
+        }
         SideMenuPages.YOUTUBE -> {
             val videos: YouTubeViewModel = hiltViewModel(pageOwner ?: checkNotNull(LocalViewModelStoreOwner.current))
             ReloadNuTubePage(videos)
-            NarrowSettingsGroup(null) { NuTubeAccountRow(hiltViewModel(), firstRow, onAccount) }
+            EditNuTubeRow(firstRow)
+            NarrowSettingsGroup(null) { NuTubeAccountRow(hiltViewModel(), Modifier, onAccount) }
             NuTubeSettingsGroups(advanced = true)
         }
         SideMenuPages.MUSIC -> MusicRows(first)
@@ -109,7 +114,7 @@ internal fun HomeSettingsGroups(
     onOpen: (String) -> Unit,
     onEvent: (LayoutSettingsEvent) -> Unit
 ) {
-    if (canReorder) EditHomeRow(first) { onOpen(Screen.CatalogOrder.route) }
+    if (canReorder) EditPageRow(R.string.edit_home_title, R.string.popout_edit_home_about, first) { onOpen(Screen.CatalogOrder.route) }
     NarrowSettingsGroup(stringResource(R.string.panel_group_size)) {
         NarrowSettingsChoice(
             stringResource(R.string.panel_home_layout), listOf(HomeLayout.MODERN, HomeLayout.GRID, HomeLayout.CLASSIC), s.selectedLayout,
@@ -162,18 +167,19 @@ private fun MusicRows(first: FocusRequester) {
     val session = LocalMediaAccess.current?.music ?: return
     val open by MusicRuntime.open.collectAsStateWithLifecycle()
     val offAndOn = listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on))
-    val movesRow = stringResource(R.string.music_settings_home_rows_detail) // Left and Right move that row
-    Column(Modifier.focusRequester(first).focusGroup(), verticalArrangement = Arrangement.spacedBy(settingsGroupGap())) {
+    Column(verticalArrangement = Arrangement.spacedBy(settingsGroupGap())) {
         key(session) {
+            EditMusicHomeRow(session.profile, Modifier.focusRequester(first))
             com.nuvio.tv.music.MusicSettingsBody(
                 profile = session.profile,
                 runtime = open?.takeIf { it.profile == session.profile },
+                homeRows = false,
                 choice = { title, about, options, selected, onSelect ->
                     if (options == offAndOn) NarrowSettingsRow(title, { onSelect(1 - selected) }, on = selected == 1, about = about)
                     else NarrowSettingsChoice(title, options.indices.toList(), selected, { options.getOrElse(it) { "" } }, about = about, onSelect = onSelect)
                 },
                 action = { title, about, value, modifier, onClick ->
-                    NarrowSettingsRow(title, onClick, modifier, value = value, about = about, end = if (about == movesRow) RowEnd.STEPS else RowEnd.OPENS)
+                    NarrowSettingsRow(title, onClick, modifier, value = value, about = about)
                 },
                 group = { title, content -> NarrowSettingsGroup(title, content = content) },
             )

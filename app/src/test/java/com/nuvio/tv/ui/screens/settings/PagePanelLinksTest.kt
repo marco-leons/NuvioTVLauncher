@@ -11,6 +11,7 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.input.key.Key
 import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.R
+import com.nuvio.tv.launcher.PopOutPart
 import com.nuvio.tv.launcher.SidebarPageMenuRequest
 import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -53,6 +54,7 @@ class PagePanelLinksTest {
         assertEquals(SideMenuPages.DOWNLOADS, page(R.string.dls_video_quality))
         assertEquals(SideMenuPages.APPS, page(R.string.launcher_settings_wallpaper))
         assertEquals(SideMenuPages.LIVE_TV, page(R.string.iptv_settings_show_channel_logos))
+        assertEquals(PopOutPart.LIVE_INFO.id, page(R.string.iptv_settings_show_progress_bar))
         assertNull(page(R.string.iptv_settings_quick_channels))
     }
 }

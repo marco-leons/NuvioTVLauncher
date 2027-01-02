@@ -4,11 +4,35 @@
     <string name="popout_more">All Other Settings</string>
     <string name="popout_more_about">Press OK for the settings that aren\'t about a page. They open full screen.</string>
     <string name="popout_less">Back to Your Pages</string>
+    <!-- Every page -->
+    <string name="popout_reset">Reset This Page</string>
+    <string name="popout_reset_about">Puts these settings back as they came</string>
+    <string name="popout_reset_ask">Reset This Page?</string>
+    <string name="popout_reset_ask_about">Its settings go back to how they came. Your accounts, playlists, favorites, rows and lists stay.</string>
+    <string name="popout_reset_do">Reset</string>
+    <string name="popout_find_about">Press OK to find any setting by name.</string>
+    <!-- Pages that aren\'t in the side menu -->
+    <string name="popout_add_page">Add to Sidebar</string>
+    <string name="popout_added_notice">%1$s is in your sidebar</string>
+    <string name="popout_add_on_demand_notice">On Demand shows once a playlist has movies or series</string>
+    <string name="popout_library_none">Library has no settings of its own yet.</string>
+    <string name="popout_radio_none">Radio\'s settings are with Music\'s.</string>
+    <!-- Edit pages -->
+    <string name="popout_edit_music">Edit Music Home</string>
+    <string name="popout_edit_rows_about">Move, show and hide its rows</string>
+    <string name="popout_edit_nutube">Edit nuTube</string>
+    <string name="popout_edit_tabs_about">Move, show and hide its tabs</string>
+    <string name="popout_edit_sidebar">Edit Sidebar</string>
+    <string name="popout_edit_sidebar_about">Move, show and hide its pages</string>
+    <string name="popout_edit_hidden">Hidden</string>
+    <string name="popout_edit_choose">Choose</string>
+    <string name="popout_edit_usual">Usual Order</string>
     <!-- Launcher -->
     <string name="popout_sidebar_about">Its look, and the pages in it</string>
     <string name="popout_quick_settings">Quick Settings</string>
     <string name="popout_quick_settings_about">The bar with the clock and weather</string>
     <string name="popout_now_playing_about">What Home shows while something plays</string>
+    <string name="popout_home_button_about">What your remote\'s Home button opens</string>
     <!-- Home -->
     <string name="popout_edit_home_about">Move, add and remove rows, seen live</string>
     <string name="popout_carousel">Homescreen Carousel</string>
@@ -21,11 +45,17 @@
     <!-- Live TV -->
     <string name="popout_live_setup_about">Playlists, guides, channels and groups</string>
     <string name="popout_live_guide_about">Which listings are kept</string>
+    <string name="popout_live_info">Info Panel</string>
+    <string name="popout_live_info_about">What it says about a channel</string>
     <string name="popout_live_watching">Watching</string>
     <string name="popout_live_watching_about">Picture, sound, clock and buffer</string>
     <string name="popout_live_home_about">Its row on Home, and On Demand streams</string>
     <string name="popout_live_safety">Parental Controls &amp; Help</string>
     <string name="popout_live_safety_about">PIN, reminders and reports</string>
+    <!-- Playback and Title Pages -->
+    <string name="popout_playback_advanced">Advanced</string>
+    <string name="popout_playback_advanced_about">Buffer, network, decoders and more</string>
+    <string name="popout_title_pages">Title Pages</string>
     <!-- Search -->
     <string name="popout_search_through">What Search Looks Through</string>
     <string name="popout_search_addons">Addons</string>

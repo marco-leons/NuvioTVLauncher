@@ -20,22 +20,22 @@ import com.nuvio.tv.music.MusicAudioQuality
 /**
  * Settings › Playback › Downloads: every download choice in one place. Where movies, nuTube videos and songs are
  * saved, nuTube's video quality and Music's song quality, and Google Drive for songs. The ⚙ on the Downloads page
- * opens this section. [everything]: on a TV the folders and qualities are only on the Downloads page's own settings.
+ * opens this section. On a TV the folders and qualities are only on the Downloads page's own settings.
  */
 @Composable
-internal fun DownloadsSettingsSection(everything: Boolean = com.nuvio.tv.mobile.rememberIsPhoneDevice(), first: FocusRequester = remember { FocusRequester() }) {
+internal fun DownloadsSettingsSection() {
     val profile = com.nuvio.tv.livetv.ondemand.activeDownloadProfile()
     val access = LocalMediaAccess.current
     val row: DownloadRow = { title, hint, value, modifier, onClick ->
         SettingsActionRow(title = title, subtitle = hint, value = value, modifier = modifier, onClick = onClick)
     }
-    if (everything) {
+    if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
         if (profile != null) {
             SettingsSectionLabel(stringResource(R.string.dls_where))
-            DownloadPlaces(profile, first, row)
+            DownloadPlaces(profile, remember { FocusRequester() }, row)
         }
         SettingsSectionLabel(stringResource(R.string.dls_quality))
-        DownloadQualities(first.takeIf { profile == null }, row)
+        DownloadQualities(null, row)
     }
     if (access != null) {
         SettingsSectionLabel(stringResource(R.string.dls_backup))

@@ -7,6 +7,8 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Build
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.R
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.domain.model.AdvancedArea
 import com.nuvio.tv.ui.components.P2pConsentDialog
@@ -24,6 +27,8 @@ import com.nuvio.tv.ui.components.P2pConsentDialog
 internal object PlaybackSettingsTestTags {
     fun section(section: PlaybackSection): String = "playback_section_${section.name.lowercase()}"
 }
+
+private const val PLAYBACK_ADVANCED = "advanced_sections"
 
 @Composable
 internal fun PlaybackSettingsSections(
@@ -38,12 +43,16 @@ internal fun PlaybackSettingsSections(
     onClearTorrentCache: () -> Unit,
     initialFocusRequester: FocusRequester? = null
 ) {
-    val sections = visiblePlaybackSections(playerSettings)
     val jump = LocalSettingsSearchJump.current
+    val folds = LocalInPopOut.current // The technical ones stay folded under Advanced there, and Downloads has its own page
+    val all = visiblePlaybackSections(playerSettings).filterNot { folds && it == PlaybackSection.DOWNLOADS }
+    var advanced by rememberSaveable { mutableStateOf(all.any { it.technical && it.name == jump?.destination?.section }) }
+    val sections = all.filterNot { folds && it.technical }
+    val shown: List<PlaybackSection?> = if (!folds) all else sections + null + all.filter { advanced && it.technical } // null: the row of Advanced
     var expandedSections by rememberSaveable(jump?.destination?.section) { mutableStateOf(listOfNotNull(jump?.destination?.section)) }
     val depth = LocalSettingsDepth.current
     // Its own switch (the last row) brought this page here in place of Essential's: start where the highlight is.
-    val listState = rememberSettingsSearchListState(remember { if (depth.pressed.value == AdvancedArea.PLAYBACK) sections.size else 0 })
+    val listState = rememberSettingsSearchListState(remember { if (depth.pressed.value == AdvancedArea.PLAYBACK) shown.size else 0 })
 
     Box(modifier = Modifier.fillSettingsPage()) {
         LazyColumn(
@@ -52,7 +61,11 @@ internal fun PlaybackSettingsSections(
             contentPadding = PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            items(items = sections, key = { it.name }) { section ->
+            items(items = shown, key = { it?.name ?: PLAYBACK_ADVANCED }) { section ->
+                if (section == null) return@items SettingsActionRow(
+                    title = stringResource(R.string.popout_playback_advanced), subtitle = stringResource(R.string.popout_playback_advanced_about),
+                    value = sectionState(advanced), leadingIcon = Icons.Default.Build, trailingIcon = foldIcon(advanced), onClick = { advanced = !advanced }
+                )
                 val expanded = section.name in expandedSections
                 SettingsCollapsibleSection(
                     title = stringResource(section.title),
@@ -66,7 +79,7 @@ internal fun PlaybackSettingsSections(
                             expandedSections + section.name
                         }
                     },
-                    focusRequester = if (section == sections.first()) initialFocusRequester else null,
+                    focusRequester = if (section == shown.first()) initialFocusRequester else null,
                     modifier = Modifier.testTag(PlaybackSettingsTestTags.section(section))
                 ) {
                     PlaybackSectionContent(

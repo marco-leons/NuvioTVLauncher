@@ -71,36 +71,7 @@ internal fun LiveTvGuideLayoutRows(s: LiveTvSettings, update: ((LiveTvSettings) 
         )
     }
     SettingsPart(R.string.iptv_settings_top_of_the_guide) {
-        SettingsToggleRow(
-            stringResource(R.string.iptv_settings_show_info_panel),
-            stringResource(R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster),
-            s.showProgramDetails,
-            { update { it.copy(showProgramDetails = !it.showProgramDetails) } }
-        )
-        SettingsUnder(stringResource(R.string.iptv_settings_show_info_panel), shown = s.showProgramDetails) {
-            val hidden = BarPart.parse(s.guideInfoHidden)
-            @Composable
-            fun part(title: Int, about: Int, part: String) = SettingsToggleRow(stringResource(title), stringResource(about), part !in hidden, {
-                update {
-                    val cur = BarPart.parse(it.guideInfoHidden)
-                    it.copy(guideInfoHidden = BarPart.join(if (part in cur) cur - part else cur + part))
-                }
-            })
-            part(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the, GuideInfoPart.CHANNEL)
-            part(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name, GuideInfoPart.TAGS)
-            part(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title, GuideInfoPart.TITLE)
-            part(R.string.iptv_settings_show_start_end_time, R.string.iptv_settings_like_8_00_pm_9_00_pm, GuideInfoPart.TIME)
-            part(R.string.iptv_settings_show_time_left, R.string.iptv_settings_like_25_min_left, GuideInfoPart.LEFT)
-            part(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports, GuideInfoPart.CATEGORY)
-            part(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are, GuideInfoPart.PROGRESS)
-            part(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show, GuideInfoPart.DESCRIPTION)
-            SettingsToggleRow(
-                stringResource(R.string.iptv_settings_show_playlist_name_in_info_panel),
-                stringResource(R.string.iptv_settings_which_playlist_the_highlighted_channel_comes_from),
-                s.showPlaylistInInfo,
-                { update { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) } }
-            )
-        }
+        if (!LocalInPopOut.current) LiveTvInfoPanelRows(s, update)
         SettingsToggleRow(
             stringResource(R.string.iptv_settings_show_preview_window),
             stringResource(R.string.iptv_settings_the_small_video_of_the_highlighted_channel_in),
@@ -199,6 +170,42 @@ internal fun LiveTvGuideLayoutRows(s: LiveTvSettings, update: ((LiveTvSettings) 
 }
 
 private enum class WatchingPick { OPEN_GROUP, ZAP, BANNER }
+
+/** The panel at the top of the guide, and what stands in it. In the side menu's settings they have a page of their own. */
+@Composable
+internal fun LiveTvInfoPanelRows(s: LiveTvSettings, update: ((LiveTvSettings) -> LiveTvSettings) -> Unit, first: Modifier = Modifier) {
+    SettingsToggleRow(
+        stringResource(R.string.iptv_settings_show_info_panel),
+        stringResource(R.string.iptv_settings_the_panel_with_the_highlighted_show_s_poster),
+        s.showProgramDetails,
+        { update { it.copy(showProgramDetails = !it.showProgramDetails) } },
+        modifier = first
+    )
+    SettingsUnder(stringResource(R.string.iptv_settings_show_info_panel), shown = s.showProgramDetails) {
+        val hidden = BarPart.parse(s.guideInfoHidden)
+        @Composable
+        fun part(title: Int, about: Int, part: String) = SettingsToggleRow(stringResource(title), stringResource(about), part !in hidden, {
+            update {
+                val cur = BarPart.parse(it.guideInfoHidden)
+                it.copy(guideInfoHidden = BarPart.join(if (part in cur) cur - part else cur + part))
+            }
+        })
+        part(R.string.iptv_settings_show_channel_name_logo, R.string.iptv_settings_the_channel_line_at_the_top_of_the, GuideInfoPart.CHANNEL)
+        part(R.string.iptv_settings_show_live_catch_up_tags, R.string.iptv_settings_the_small_tags_beside_the_channel_name, GuideInfoPart.TAGS)
+        part(R.string.iptv_settings_show_title, R.string.iptv_settings_the_big_show_title, GuideInfoPart.TITLE)
+        part(R.string.iptv_settings_show_start_end_time, R.string.iptv_settings_like_8_00_pm_9_00_pm, GuideInfoPart.TIME)
+        part(R.string.iptv_settings_show_time_left, R.string.iptv_settings_like_25_min_left, GuideInfoPart.LEFT)
+        part(R.string.iptv_settings_show_category, R.string.iptv_settings_like_drama_or_sports, GuideInfoPart.CATEGORY)
+        part(R.string.iptv_settings_show_progress_bar, R.string.iptv_settings_how_far_into_the_show_you_are, GuideInfoPart.PROGRESS)
+        part(R.string.iptv_settings_show_description, R.string.iptv_settings_the_text_about_the_show, GuideInfoPart.DESCRIPTION)
+        SettingsToggleRow(
+            stringResource(R.string.iptv_settings_show_playlist_name_in_info_panel),
+            stringResource(R.string.iptv_settings_which_playlist_the_highlighted_channel_comes_from),
+            s.showPlaylistInInfo,
+            { update { it.copy(showPlaylistInInfo = !it.showPlaylistInInfo) } }
+        )
+    }
+}
 
 /**
  * Opening Live TV, its video on Home and changing channels. [onQuickChannels] and [onChannelOrder]: these two have

@@ -94,7 +94,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 318 in 190 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 319 in 191 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -263,6 +263,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NetworkFolderDialog.kt`
   - `NowPlayingControlsDialog.kt`
   - `OrderEditor.kt`
+  - `PageReset.kt`
   - `PerformanceModeRow.kt`
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×2
@@ -831,6 +832,7 @@ Windows that keep one look in every theme.
 | `ui/screens/detail/EpisodeOptionsOverlay.kt` | A full page over the episode's own artwork (docs/THEME.md); its buttons follow the theme. |
 | `ui/screens/detail/SharedTrailerOverlay.kt` | A full-screen video. |
 | `ui/screens/profile/ProfileSelectionPin.kt` | A full page in the profile's own colours. |
+| `ui/screens/settings/EditListPage.kt` | A whole page (Edit Music Home, Edit nuTube, Edit Sidebar), painted like a page. |
 | `ui/screens/settings/SettingsLockGate.kt` | The PIN page, full screen. |
 | `youtube/NuTubeRelatedPage.kt` | A full page over the playing video, in the page's own colour. |
 | `youtube/ShortsPlayer.kt` | A full-screen video. |

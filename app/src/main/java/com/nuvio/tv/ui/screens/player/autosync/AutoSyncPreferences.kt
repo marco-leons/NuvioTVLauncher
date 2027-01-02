@@ -32,7 +32,7 @@ internal object AutoSyncPreferences {
 
     /** Keep the original timing when the needed correction is at most this; 0 disables it. */
     val syncToleranceOptionsMs = listOf(0, 100, 200, 300, 400, 500)
-    private const val DEFAULT_SYNC_TOLERANCE_MS = 300
+    internal const val DEFAULT_SYNC_TOLERANCE_MS = 300
     private val _syncToleranceMs = MutableStateFlow(DEFAULT_SYNC_TOLERANCE_MS)
     val syncToleranceMs: StateFlow<Int> = _syncToleranceMs.asStateFlow()
 

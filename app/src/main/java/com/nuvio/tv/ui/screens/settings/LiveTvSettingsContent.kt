@@ -64,6 +64,7 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
 import com.nuvio.tv.livetv.ui.TextInputDialog
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -237,6 +238,7 @@ internal fun LiveTvSettingsContent(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
+                .then(if (LocalInPopOut.current) Modifier.listEdgeFade(listState) else Modifier)
                 .onPreviewKeyEvent { e ->
                     // Going up onto the first rows of a section: bring its heading into view too
                     // (it was left cut off at the top, as if behind the tabs).

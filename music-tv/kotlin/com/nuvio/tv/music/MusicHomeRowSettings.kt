@@ -32,6 +32,8 @@ import com.nuvio.tv.mobile.rememberIsPhoneDevice
 @Composable
 internal fun MusicHomeRowSettings(
     profile: Int,
+    /** Without them only the pin is here. */
+    rows: Boolean,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit) -> Unit,
     action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
@@ -51,6 +53,7 @@ internal fun MusicHomeRowSettings(
             listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (config.pinLibrary) 1 else 0,
             { MusicHomeRows.setPinLibrary(it == 1) }
         )
+        if (!rows) return@group
         config.order.forEachIndexed { index, row ->
             // Keyed, so the focus goes along with a row that moves.
             key(row.id) {

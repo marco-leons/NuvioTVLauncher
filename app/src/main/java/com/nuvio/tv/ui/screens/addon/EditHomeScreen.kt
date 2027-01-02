@@ -294,7 +294,7 @@ private fun rowSource(item: CatalogOrderItem, list: HomeListRow?): String = when
 
 /** What the remote's keys do on this page now. */
 @Composable
-private fun KeyHints(moving: Boolean, modifier: Modifier) = Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+internal fun KeyHints(moving: Boolean, modifier: Modifier) = Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
     val hints = if (moving) listOf(
         R.string.edit_home_key_up_down to R.string.edit_home_hint_move,
         R.string.edit_home_key_hold_up to R.string.edit_home_hint_top,

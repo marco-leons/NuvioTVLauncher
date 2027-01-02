@@ -133,6 +133,8 @@ internal fun MusicSettingsBody(
     runtime: MusicRuntime?,
     /** Only what people change most, for the panel on the Music page. */
     quick: Boolean = false,
+    /** The rows of Music's Home can be moved and hidden here, and not on a page of their own. */
+    homeRows: Boolean = true,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit) -> Unit,
     action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
@@ -223,7 +225,7 @@ internal fun MusicSettingsBody(
 
         group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
 
-        if (!quick) MusicHomeRowSettings(profile, choice, action, group)
+        if (!quick) MusicHomeRowSettings(profile, homeRows, choice, action, group)
 
         // The one sleep timer for the whole app, never saved as a setting.
         val timer = SleepTimer.running(context).collectAsState().value
