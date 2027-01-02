@@ -35,14 +35,14 @@ class HomeStartAsk @Inject constructor(@ApplicationContext context: Context) {
 
     fun set(profileId: Int, ask: Boolean) {
         val next = if (ask) saved() + "$profileId" else saved() - "$profileId"
-        prefs.edit().putStringSet(PROFILES, next).apply()
+        prefs.edit().putStringSet(ASKING, next).apply()
         _asking.value = next
     }
 
-    private fun saved(): Set<String> = _asking.value ?: prefs.getStringSet(PROFILES, null).orEmpty().toSet()
+    private fun saved(): Set<String> = _asking.value ?: prefs.getStringSet(ASKING, null).orEmpty().toSet()
 
     private companion object {
-        const val PROFILES = "profiles"
+        const val ASKING = "profiles"
     }
 }
 
